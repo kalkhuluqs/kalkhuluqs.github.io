@@ -1,0 +1,78 @@
+<p class="intro">Integral tidak hanya mengukur besaran geometri. Dalam fisika, banyak besaran diperoleh dengan menjumlahkan sumbangan kecil yang berubah-ubah dari satu tempat ke tempat lain. Bab ini membahas dua di antaranya: kerja yang dilakukan oleh gaya yang tidak tetap, dan gaya yang diberikan zat cair pada dinding wadah. Pada kedua masalah, polanya sama dengan bab-bab sebelumnya: potong menjadi bagian kecil, taksir sumbangan setiap bagian, jumlahkan, lalu ambil limit.</p>
+<h2>Kerja oleh Gaya yang Berubah-ubah</h2>
+<p class="lead">Kerja oleh gaya tetap didefinisikan sebagai gaya dikali jarak. Jika gayanya berubah sepanjang lintasan, lintasan dipotong menjadi bagian kecil yang pada setiap bagiannya gaya dianggap hampir tetap.</p>
+<p>Jika gaya tetap <span class="math inline">\(F\)</span> memindahkan benda sejauh <span class="math inline">\(d\)</span> searah gaya, kerja yang dilakukan adalah <span class="math inline">\(W=Fd\)</span>. Dalam satuan SI, gaya diukur dalam newton (N), jarak dalam meter (m), dan kerja dalam joule (J), dengan <span class="math inline">\(1\ \text{J}=1\ \text{N}\cdot\text{m}\)</span>.</p>
+<p>Misalkan benda bergerak sepanjang sumbu <span class="math inline">\(x\)</span> dari <span class="math inline">\(x=a\)</span> ke <span class="math inline">\(x=b\)</span> di bawah gaya <span class="math inline">\(F(x)\)</span> yang kontinu. Pada subinterval <span class="math inline">\([x_{k-1},x_k]\)</span>, gaya kira-kira tetap sebesar <span class="math inline">\(F(c_k)\)</span>, sehingga kerjanya kira-kira <span class="math inline">\(F(c_k)\,\Delta x_k\)</span>. Jumlah kerja pada semua subinterval adalah jumlah Riemann.</p>
+<div class="box def"><p class="lb">Definisi 13.1 (Kerja oleh gaya yang berubah-ubah)</p>
+<p>Kerja yang dilakukan oleh gaya kontinu <span class="math inline">\(F(x)\)</span> yang searah sumbu <span class="math inline">\(x\)</span> untuk memindahkan benda dari <span class="math inline">\(x=a\)</span> ke <span class="math inline">\(x=b\)</span> adalah
+<span class="math display">\[W=\int_a^bF(x)\,dx.\]</span></p>
+</div>
+<p>Contoh penting gaya yang berubah-ubah adalah gaya pegas. Menurut <b>hukum Hooke</b>, gaya yang diperlukan untuk meregangkan atau memampatkan pegas sejauh <span class="math inline">\(x\)</span> dari panjang alaminya sebanding dengan <span class="math inline">\(x\)</span>:
+<span class="math display">\[F(x)=kx,\]</span>
+dengan <span class="math inline">\(k\)</span> adalah <b>konstanta pegas</b>. Hukum ini berlaku selama regangannya tidak terlalu besar.</p>
+<p class="lead">Contoh berikut menentukan konstanta pegas dari satu pengukuran, lalu menghitung kerja untuk regangan tambahan.</p>
+<div class="box ex"><p class="lb">Contoh 13.1</p>
+<p>Panjang alami sebuah pegas 20 cm. Gaya 30 N meregangkannya menjadi 25 cm. Berapa kerja yang diperlukan untuk meregangkan pegas dari panjang 25 cm menjadi 35 cm?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Regangan 5 cm <span class="math inline">\(=0{,}05\)</span> m memerlukan gaya 30 N, sehingga <span class="math inline">\(k=30/0{,}05=600\)</span> N/m. Panjang 25 cm dan 35 cm berpadanan dengan regangan <span class="math inline">\(x=0{,}05\)</span> m dan <span class="math inline">\(x=0{,}15\)</span> m. Maka
+<span class="math display">\[W=\int_{0{,}05}^{0{,}15}600x\,dx=300\left(0{,}15^2-0{,}05^2\right)=300(0{,}02)=6\ \text{J}.\]</span></p>
+</details>
+</div>
+<p class="lead">Mengangkat tali atau rantai yang tergantung juga melibatkan gaya yang berubah, karena bagian yang masih tergantung makin pendek.</p>
+<div class="box ex"><p class="lb">Contoh 13.2</p>
+<p>Sebuah rantai sepanjang 20 m dengan massa 2 kg per meter tergantung dari puncak gedung. Berapa kerja yang diperlukan untuk menarik seluruh rantai ke puncak? Gunakan <span class="math inline">\(g=9{,}8\)</span> m/s².</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Potong rantai menjadi bagian-bagian kecil. Bagian sepanjang <span class="math inline">\(\Delta y\)</span> yang berada <span class="math inline">\(y\)</span> meter di bawah puncak memiliki berat <span class="math inline">\(2(9{,}8)\,\Delta y=19{,}6\,\Delta y\)</span> newton dan harus diangkat sejauh <span class="math inline">\(y\)</span> meter. Maka
+<span class="math display">\[W=\int_0^{20}19{,}6\,y\,dy=9{,}8\,(20)^2=3920\ \text{J}.\]</span></p>
+</details>
+</div>
+<h2>Memompa Zat Cair</h2>
+<p class="lead">Ketika zat cair dipompa keluar dari tangki, setiap lapisan zat cair diangkat sejauh yang berbeda. Karena itu, tangki dipotong menjadi lapisan-lapisan mendatar yang tipis.</p>
+<p>Langkah menghitung kerja memompa zat cair adalah sebagai berikut:</p><ol><li>pasang sumbu <span class="math inline">\(y\)</span> tegak dan tentukan letak titik asalnya;</li><li>potong zat cair menjadi lapisan mendatar setebal <span class="math inline">\(\Delta y\)</span> pada ketinggian <span class="math inline">\(y\)</span>;</li><li>hitung volume lapisan, lalu beratnya, yaitu volume dikali berat jenis <span class="math inline">\(w\)</span>;</li><li>tentukan jarak yang harus ditempuh lapisan tersebut untuk sampai ke tempat keluarnya;</li><li>kerja lapisan adalah berat dikali jarak; integralkan untuk seluruh ketinggian zat cair.</li></ol>
+<p>Untuk air, berat jenisnya <span class="math inline">\(w=\rho g=1000\cdot9{,}8=9800\)</span> N/m³.</p>
+<figure class="tzf"><img class="tz" src="fig/ki13-1.svg" alt="Kiri: tangki tabung dengan sebuah lapisan air mendatar setebal Δy pada ketinggian y yang harus diangkat sejauh 5 − y. Kanan: pelat segitiga tegak di dalam air dengan pita mendatar pada kedalaman y"><figcaption>Kiri: lapisan air pada ketinggian <span class="math inline">\(y\)</span> diangkat sejauh <span class="math inline">\(5-y\)</span>. Kanan: pita mendatar pada kedalaman <span class="math inline">\(y\)</span> menerima tekanan <span class="math inline">\(wy\)</span>.</figcaption></figure>
+<p class="lead">Contoh pertama adalah tangki berbentuk tabung, yang luas lapisannya sama di setiap ketinggian.</p>
+<div class="box ex"><p class="lb">Contoh 13.3</p>
+<p>Sebuah tangki berbentuk tabung tegak berjari-jari 2 m dan bertinggi 5 m penuh berisi air. Berapa kerja yang diperlukan untuk memompa seluruh air ke tepi atas tangki?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ukur <span class="math inline">\(y\)</span> dari dasar tangki. Lapisan pada ketinggian <span class="math inline">\(y\)</span> setebal <span class="math inline">\(\Delta y\)</span> bervolume <span class="math inline">\(\pi(2)^2\Delta y=4\pi\,\Delta y\)</span> m³ dan berbobot <span class="math inline">\(9800\cdot4\pi\,\Delta y\)</span> N. Lapisan ini harus diangkat sejauh <span class="math inline">\(5-y\)</span> m. Maka
+<span class="math display">\[W=\int_0^5 39\,200\pi\,(5-y)\,dy=39\,200\pi\left[5y-\frac{y^2}{2}\right]_0^5=39\,200\pi\,(12{,}5)=490\,000\pi\ \text{J},\]</span>
+yaitu sekitar <span class="math inline">\(1{,}54\times10^6\)</span> J.</p>
+</details>
+</div>
+<p class="lead">Jika luas lapisan berubah terhadap ketinggian, jari-jarinya ditentukan dengan perbandingan segitiga sebangun.</p>
+<div class="box ex"><p class="lb">Contoh 13.4</p>
+<p>Sebuah tangki berbentuk kerucut terbalik memiliki jari-jari tepi atas 3 m dan tinggi 6 m. Tangki berisi air sampai kedalaman 4 m. Berapa kerja yang diperlukan untuk memompa seluruh air ke sebuah pipa yang berada 1 m di atas tepi tangki?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ukur <span class="math inline">\(y\)</span> dari puncak kerucut di bawah. Dengan segitiga sebangun, jari-jari lapisan pada ketinggian <span class="math inline">\(y\)</span> adalah <span class="math inline">\(r=y/2\)</span>, sehingga volumenya <span class="math inline">\(\pi y^2\Delta y/4\)</span>. Lapisan tersebut diangkat ke ketinggian <span class="math inline">\(7\)</span> m, yaitu sejauh <span class="math inline">\(7-y\)</span>. Maka
+<span class="math display">\[W=\int_0^4 9800\cdot\frac{\pi y^2}{4}(7-y)\,dy=2450\pi\left[\frac{7y^3}{3}-\frac{y^4}{4}\right]_0^4=2450\pi\cdot\frac{256}{3}\approx6{,}57\times10^5\ \text{J}.\]</span></p>
+</details>
+</div>
+<h2>Gaya Fluida</h2>
+<p class="lead">Zat cair menekan setiap permukaan yang tercelup di dalamnya. Tekanan bertambah sebanding dengan kedalaman, sehingga gaya pada dinding tegak harus dihitung dengan integral.</p>
+<p>Pada kedalaman <span class="math inline">\(h\)</span>, tekanan zat cair dengan berat jenis <span class="math inline">\(w\)</span> adalah <span class="math inline">\(p=wh\)</span>. Pada permukaan mendatar seluas <span class="math inline">\(A\)</span> di kedalaman tetap <span class="math inline">\(h\)</span>, gaya yang bekerja adalah <span class="math inline">\(F=pA=whA\)</span>.</p>
+<p>Pada pelat tegak, kedalaman berubah dari satu titik ke titik lain. Potong pelat menjadi pita-pita mendatar. Pita pada kedalaman <span class="math inline">\(y\)</span> dengan panjang <span class="math inline">\(L(y)\)</span> dan tebal <span class="math inline">\(\Delta y\)</span> hampir berada pada kedalaman tetap, sehingga gaya padanya kira-kira <span class="math inline">\(w\,y\,L(y)\,\Delta y\)</span>.</p>
+<div class="box def"><p class="lb">Definisi 13.2 (Gaya fluida pada pelat tegak)</p>
+<p>Jika sebuah pelat tegak tercelup dalam zat cair berberat jenis <span class="math inline">\(w\)</span> dari kedalaman <span class="math inline">\(y=a\)</span> sampai <span class="math inline">\(y=b\)</span>, dan panjang pita mendatarnya pada kedalaman <span class="math inline">\(y\)</span> adalah <span class="math inline">\(L(y)\)</span>, maka gaya fluida pada satu sisi pelat adalah
+<span class="math display">\[F=\int_a^b w\,y\,L(y)\,dy.\]</span></p>
+</div>
+<p class="lead">Contoh berikut menghitung gaya pada pelat yang lebarnya mengecil terhadap kedalaman.</p>
+<div class="box ex"><p class="lb">Contoh 13.5</p>
+<p>Sebuah pelat berbentuk segitiga sama kaki dengan alas 4 m dan tinggi 3 m tercelup tegak dalam air, dengan alas berada tepat di permukaan air dan puncaknya mengarah ke bawah. Tentukan gaya air pada satu sisi pelat.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ukur <span class="math inline">\(y\)</span> sebagai kedalaman dari permukaan air. Lebar pelat berkurang secara linear dari 4 m di <span class="math inline">\(y=0\)</span> sampai 0 di <span class="math inline">\(y=3\)</span>, sehingga <span class="math inline">\(L(y)=\tfrac43(3-y)\)</span>. Maka
+<span class="math display">\[F=\int_0^3 9800\,y\cdot\frac43(3-y)\,dy=9800\cdot\frac43\left[\frac{3y^2}{2}-\frac{y^3}{3}\right]_0^3=9800\cdot\frac43\cdot\frac92=58\,800\ \text{N}.\]</span></p>
+</details>
+</div>
+<p class="lead">Untuk pelat persegi panjang, hasil integral dapat diperiksa dengan tekanan pada titik tengahnya.</p>
+<div class="box ex"><p class="lb">Contoh 13.6</p>
+<p>Sebuah pintu air berbentuk persegi panjang dengan lebar 2 m dan tinggi 1,5 m dipasang tegak dengan tepi atasnya 3 m di bawah permukaan air. Tentukan gaya air pada pintu tersebut.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pintu terbentang dari kedalaman 3 m sampai 4,5 m dengan lebar tetap <span class="math inline">\(L(y)=2\)</span>. Maka
+<span class="math display">\[F=\int_3^{4{,}5}9800\cdot y\cdot2\,dy=9800\left[y^2\right]_3^{4{,}5}=9800\,(20{,}25-9)=110\,250\ \text{N}.\]</span>
+Sebagai pemeriksaan, tekanan pada kedalaman titik tengah pintu, 3,75 m, dikalikan luas pintu <span class="math inline">\(3\)</span> m² juga memberikan <span class="math inline">\(9800\cdot3{,}75\cdot3=110\,250\)</span> N.</p>
+</details>
+</div>
+<div class="box soal"><p class="lb">Latihan dari Thomas’ Calculus, Subbab 6.5</p>
+<p>Kerjakan soal-soal berikut dari buku Thomas’ Calculus edisi ke-14:</p><ul><li>nomor 1–8: kerja dari grafik gaya dan kerja pada pegas;</li><li>nomor 9–14: kerja oleh gaya yang berubah-ubah, seperti mengangkat tali, rantai, dan ember;</li><li>nomor 15–24: kerja memompa zat cair dari wadah;</li><li>nomor 35–50: gaya fluida pada pelat yang tercelup.</li></ul>
+</div>

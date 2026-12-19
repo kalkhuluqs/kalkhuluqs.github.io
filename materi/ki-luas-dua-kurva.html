@@ -1,0 +1,61 @@
+<p class="intro">Sejauh ini integral dipakai untuk menghitung luas daerah di antara sebuah grafik dan sumbu <span class="math inline">\(x\)</span>. Bab ini memperluasnya untuk daerah yang dibatasi oleh dua kurva. Gagasannya tetap sama, yaitu memotong daerah menjadi pita-pita tipis, tetapi kini tinggi setiap pita adalah selisih kedua kurva. Kita juga akan melihat bahwa pemotongan secara mendatar, yaitu integrasi terhadap <span class="math inline">\(y\)</span>, kadang jauh lebih sederhana.</p>
+<h2>Integrasi terhadap <i>x</i></h2>
+<p class="lead">Kita mulai dengan daerah yang dibatasi di atas oleh satu kurva dan di bawah oleh kurva lain.</p>
+<p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dengan <span class="math inline">\(f(x)\ge g(x)\)</span>. Bagi <span class="math inline">\([a,b]\)</span> dengan sebuah partisi dan bentuk persegi panjang tegak pada setiap subinterval. Persegi panjang ke-<span class="math inline">\(k\)</span> memiliki lebar <span class="math inline">\(\Delta x_k\)</span> dan tinggi <span class="math inline">\(f(c_k)-g(c_k)\)</span>, sehingga luasnya kira-kira
+<span class="math display">\[\Delta A_k\approx\bigl[f(c_k)-g(c_k)\bigr]\Delta x_k.\]</span>
+Jumlah semua luas ini adalah jumlah Riemann bagi <span class="math inline">\(f-g\)</span>. Ketika norma partisi menuju nol, jumlah tersebut menuju integral <span class="math inline">\(f-g\)</span>.</p>
+<figure class="tzf"><img class="tz" src="fig/ki08-1.svg" alt="Daerah di antara parabola y = x² dan garis y = x + 2, dengan sebuah pita tegak selebar Δx"><figcaption>Daerah di antara <span class="math inline">\(y=x+2\)</span> dan <span class="math inline">\(y=x^2\)</span>. Pita tegak memiliki tinggi <span class="math inline">\((x+2)-x^2\)</span> dan lebar <span class="math inline">\(\Delta x\)</span>.</figcaption></figure>
+<div class="box def"><p class="lb">Definisi 8.1 (Luas daerah di antara dua kurva)</p>
+<p>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu dengan <span class="math inline">\(f(x)\ge g(x)\)</span> pada <span class="math inline">\([a,b]\)</span>, luas daerah di antara kurva <span class="math inline">\(y=f(x)\)</span> dan <span class="math inline">\(y=g(x)\)</span> dari <span class="math inline">\(x=a\)</span> sampai <span class="math inline">\(x=b\)</span> adalah
+<span class="math display">\[A=\int_a^b\bigl[f(x)-g(x)\bigr]\,dx.\]</span></p>
+</div>
+<p>Rumus ini berlaku di mana pun letak kedua kurva terhadap sumbu <span class="math inline">\(x\)</span>, asalkan <span class="math inline">\(f\)</span> berada di atas <span class="math inline">\(g\)</span>. Langkah-langkah yang dianjurkan adalah:</p><ol><li>sketsa kedua kurva dan arsir daerahnya;</li><li>tentukan titik potong kedua kurva untuk memperoleh batas integral;</li><li>tentukan kurva atas dan kurva bawah;</li><li>integralkan selisih "atas dikurangi bawah".</li></ol>
+<p class="lead">Contoh pertama mengikuti langkah-langkah tersebut secara lengkap untuk daerah pada gambar di atas.</p>
+<div class="box ex"><p class="lb">Contoh 8.1</p>
+<p>Tentukan luas daerah yang dibatasi oleh parabola <span class="math inline">\(y=x^2\)</span> dan garis <span class="math inline">\(y=x+2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Titik potong diperoleh dari <span class="math inline">\(x^2=x+2\)</span>, yaitu <span class="math inline">\(x^2-x-2=(x-2)(x+1)=0\)</span>, sehingga <span class="math inline">\(x=-1\)</span> dan <span class="math inline">\(x=2\)</span>. Pada interval tersebut garis berada di atas parabola, misalnya di <span class="math inline">\(x=0\)</span> nilai garis 2 sedangkan nilai parabola 0. Maka
+<span class="math display">\[A=\int_{-1}^{2}\left(x+2-x^2\right)dx=\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}=\frac{10}{3}-\left(-\frac76\right)=\frac92.\]</span></p>
+</details>
+</div>
+<p class="lead">Jika kedua kurva berpotongan di dalam interval, kurva atas dan kurva bawah bertukar tempat. Integral harus dipecah pada titik potongnya.</p>
+<div class="box ex"><p class="lb">Contoh 8.2</p>
+<p>Tentukan luas daerah di antara <span class="math inline">\(y=\sin x\)</span> dan <span class="math inline">\(y=\cos x\)</span> pada <span class="math inline">\([0,\pi/2]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kedua kurva berpotongan ketika <span class="math inline">\(\sin x=\cos x\)</span>, yaitu di <span class="math inline">\(x=\pi/4\)</span>. Pada <span class="math inline">\([0,\pi/4]\)</span> kurva kosinus berada di atas, sedangkan pada <span class="math inline">\([\pi/4,\pi/2]\)</span> kurva sinus berada di atas. Jadi
+<span class="math display">\[A=\int_0^{\pi/4}(\cos x-\sin x)\,dx+\int_{\pi/4}^{\pi/2}(\sin x-\cos x)\,dx.\]</span>
+Integral pertama bernilai <span class="math inline">\(\bigl[\sin x+\cos x\bigr]_0^{\pi/4}=\sqrt2-1\)</span>, dan integral kedua bernilai <span class="math inline">\(\bigl[-\cos x-\sin x\bigr]_{\pi/4}^{\pi/2}=\sqrt2-1\)</span>. Luasnya <span class="math inline">\(2\sqrt2-2\approx0{,}828\)</span>.</p>
+</details>
+</div>
+<h2>Integrasi terhadap <i>y</i></h2>
+<p class="lead">Jika batas kiri dan batas kanan daerah lebih mudah dinyatakan sebagai fungsi dari <span class="math inline">\(y\)</span>, daerah tersebut sebaiknya dipotong menjadi pita mendatar.</p>
+<p>Jika daerah dibatasi di kanan oleh <span class="math inline">\(x=f(y)\)</span> dan di kiri oleh <span class="math inline">\(x=g(y)\)</span> untuk <span class="math inline">\(c\le y\le d\)</span>, setiap pita mendatar memiliki panjang <span class="math inline">\(f(y)-g(y)\)</span> dan tebal <span class="math inline">\(\Delta y\)</span>. Dengan penalaran yang sama, diperoleh rumus berikut.</p>
+<div class="box def"><p class="lb">Definisi 8.2 (Luas dengan integrasi terhadap y)</p>
+<p>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu dengan <span class="math inline">\(f(y)\ge g(y)\)</span> pada <span class="math inline">\([c,d]\)</span>, luas daerah di antara <span class="math inline">\(x=f(y)\)</span> dan <span class="math inline">\(x=g(y)\)</span> dari <span class="math inline">\(y=c\)</span> sampai <span class="math inline">\(y=d\)</span> adalah
+<span class="math display">\[A=\int_c^d\bigl[f(y)-g(y)\bigr]\,dy.\]</span>
+Di sini integrannya adalah "kanan dikurangi kiri".</p>
+</div>
+<p class="lead">Contoh berikut menghitung luas yang sama dengan dua cara, sehingga keuntungan masing-masing cara terlihat jelas.</p>
+<div class="box ex"><p class="lb">Contoh 8.3</p>
+<p>Tentukan luas daerah di kuadran pertama yang dibatasi oleh parabola <span class="math inline">\(y=x^2\)</span>, garis <span class="math inline">\(y=2-x\)</span>, dan sumbu <span class="math inline">\(x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Parabola dan garis berpotongan di titik <span class="math inline">\((1,1)\)</span>; garis memotong sumbu <span class="math inline">\(x\)</span> di <span class="math inline">\(x=2\)</span>.</p>
+<p>Cara pertama, terhadap <span class="math inline">\(x\)</span>. Batas atas daerah berganti di <span class="math inline">\(x=1\)</span>: pada <span class="math inline">\([0,1]\)</span> batas atasnya parabola, sedangkan pada <span class="math inline">\([1,2]\)</span> batas atasnya garis. Maka
+<span class="math display">\[A=\int_0^1x^2\,dx+\int_1^2(2-x)\,dx=\frac13+\frac12=\frac56.\]</span></p>
+<p>Cara kedua, terhadap <span class="math inline">\(y\)</span>. Untuk <span class="math inline">\(0\le y\le1\)</span>, batas kirinya <span class="math inline">\(x=\sqrt y\)</span> dan batas kanannya <span class="math inline">\(x=2-y\)</span>. Maka
+<span class="math display">\[A=\int_0^1\left(2-y-\sqrt y\right)dy=\left[2y-\frac{y^2}{2}-\frac23y^{3/2}\right]_0^1=\frac56.\]</span>
+Integrasi terhadap <span class="math inline">\(y\)</span> hanya memerlukan satu integral.</p>
+</details>
+</div>
+<p class="lead">Untuk daerah yang dibatasi parabola mendatar, integrasi terhadap <span class="math inline">\(y\)</span> hampir selalu menjadi pilihan terbaik.</p>
+<div class="box ex"><p class="lb">Contoh 8.4</p>
+<p>Tentukan luas daerah yang dibatasi oleh parabola <span class="math inline">\(x=y^2\)</span> dan garis <span class="math inline">\(x=y+6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Titik potong diperoleh dari <span class="math inline">\(y^2=y+6\)</span>, yaitu <span class="math inline">\((y-3)(y+2)=0\)</span>, sehingga <span class="math inline">\(y=-2\)</span> dan <span class="math inline">\(y=3\)</span>. Untuk <span class="math inline">\(-2\le y\le3\)</span> garis berada di kanan parabola. Maka
+<span class="math display">\[A=\int_{-2}^{3}\left(y+6-y^2\right)dy=\left[\frac{y^2}{2}+6y-\frac{y^3}{3}\right]_{-2}^{3}=\frac{27}{2}+\frac{22}{3}=\frac{125}{6}.\]</span>
+Jika dihitung terhadap <span class="math inline">\(x\)</span>, daerah ini harus dipecah menjadi dua bagian dengan batas bawah yang berbeda.</p>
+</details>
+</div>
+<div class="box soal"><p class="lb">Latihan dari Thomas’ Calculus, Subbab 5.6</p>
+<p>Kerjakan soal-soal berikut dari buku Thomas’ Calculus edisi ke-14:</p><ul><li>nomor 25–40: luas total daerah berarsir pada gambar;</li><li>nomor 41–70: luas daerah yang dibatasi oleh kurva dan garis, terhadap <span class="math inline">\(x\)</span> maupun terhadap <span class="math inline">\(y\)</span>;</li><li>nomor 73–82: soal-soal lanjutan tentang luas di antara kurva.</li></ul>
+</div>

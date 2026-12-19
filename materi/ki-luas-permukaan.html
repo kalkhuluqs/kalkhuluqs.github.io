@@ -1,0 +1,60 @@
+<p class="intro">Ketika sebuah kurva diputar mengelilingi sumbu, terbentuk sebuah permukaan, misalnya permukaan bola, kerucut, atau mangkuk. Bab ini menurunkan rumus luas permukaan tersebut. Seperti pada panjang kurva, kurva didekati oleh ruas-ruas garis, tetapi kini setiap ruas yang diputar membentuk pita berbentuk kerucut terpancung.</p>
+<h2>Rumus Luas Permukaan</h2>
+<p class="lead">Bahan dasar rumus ini adalah luas selimut kerucut terpancung, yang dapat diperoleh dari geometri bidang.</p>
+<p>Jika sebuah ruas garis dengan panjang <span class="math inline">\(\ell\)</span> yang ujung-ujungnya berjarak <span class="math inline">\(r_1\)</span> dan <span class="math inline">\(r_2\)</span> dari sumbu putar diputar mengelilingi sumbu tersebut, terbentuk selimut kerucut terpancung dengan luas
+<span class="math display">\[2\pi\cdot\frac{r_1+r_2}{2}\cdot\ell,\]</span>
+yaitu keliling lingkaran pada jari-jari rata-rata dikalikan panjang ruas garis.</p>
+<p>Misalkan <span class="math inline">\(f\ge0\)</span> mulus pada <span class="math inline">\([a,b]\)</span> dan kurva <span class="math inline">\(y=f(x)\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>. Dekati kurva dengan poligon seperti pada bab panjang kurva. Ruas ke-<span class="math inline">\(k\)</span> memiliki panjang <span class="math inline">\(\sqrt{1+[f'(c_k)]^2}\,\Delta x_k\)</span> dan jari-jari rata-ratanya kira-kira <span class="math inline">\(f(c_k)\)</span>. Pita yang terbentuk memiliki luas kira-kira
+<span class="math display">\[\Delta S_k\approx2\pi f(c_k)\sqrt{1+\bigl[f'(c_k)\bigr]^2}\;\Delta x_k.\]</span></p>
+<figure class="tzf"><img class="tz" src="fig/ki12-1.svg" alt="Permukaan putar dari kurva y = √x mengelilingi sumbu x, dengan satu pita berbentuk kerucut terpancung yang disorot"><figcaption>Permukaan putar didekati oleh pita-pita berbentuk kerucut terpancung.</figcaption></figure>
+<p>Jumlah luas pita adalah jumlah Riemann, dan limitnya menghasilkan rumus berikut.</p>
+<div class="box thm"><p class="lb">Teorema 12.1 (Luas permukaan putar mengelilingi sumbu x)</p>
+<p>Jika <span class="math inline">\(f\ge0\)</span> mulus pada <span class="math inline">\([a,b]\)</span>, luas permukaan yang terbentuk dengan memutar kurva <span class="math inline">\(y=f(x)\)</span>, <span class="math inline">\(a\le x\le b\)</span>, mengelilingi sumbu <span class="math inline">\(x\)</span> adalah
+<span class="math display">\[S=\int_a^b2\pi f(x)\sqrt{1+\bigl[f'(x)\bigr]^2}\,dx.\]</span></p>
+</div>
+<p>Rumus ini mudah diingat dalam bentuk <span class="math inline">\(S=\int 2\pi\,(\text{jari-jari})\,ds\)</span>, dengan <span class="math inline">\(ds=\sqrt{1+(dy/dx)^2}\,dx\)</span> adalah unsur panjang busur.</p>
+<div class="box blk"><p><strong>Pemeriksaan dengan kerucut</strong></p>
+<p>Ruas garis <span class="math inline">\(y=\frac{r}{h}x\)</span>, <span class="math inline">\(0\le x\le h\)</span>, yang diputar mengelilingi sumbu <span class="math inline">\(x\)</span> membentuk selimut kerucut berjari-jari <span class="math inline">\(r\)</span> dan bertinggi <span class="math inline">\(h\)</span>. Rumus di atas memberikan
+<span class="math display">\[S=\int_0^h2\pi\frac{r}{h}x\sqrt{1+\frac{r^2}{h^2}}\,dx=\pi r\sqrt{r^2+h^2},\]</span>
+sesuai dengan rumus geometri <span class="math inline">\(\pi r\ell\)</span> dengan <span class="math inline">\(\ell\)</span> panjang garis pelukis.</p>
+</div>
+<p class="lead">Contoh pertama menurunkan rumus luas permukaan bola.</p>
+<div class="box ex"><p class="lb">Contoh 12.1</p>
+<p>Tunjukkan bahwa luas permukaan bola berjari-jari <span class="math inline">\(r\)</span> adalah <span class="math inline">\(4\pi r^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Permukaan bola terbentuk dengan memutar <span class="math inline">\(y=\sqrt{r^2-x^2}\)</span>, <span class="math inline">\(-r\le x\le r\)</span>, mengelilingi sumbu <span class="math inline">\(x\)</span>. Turunannya <span class="math inline">\(y'=-x/\sqrt{r^2-x^2}\)</span>, sehingga
+<span class="math display">\[\sqrt{1+(y')^2}=\sqrt{\frac{r^2-x^2+x^2}{r^2-x^2}}=\frac{r}{\sqrt{r^2-x^2}}.\]</span>
+Hasil kali <span class="math inline">\(y\sqrt{1+(y')^2}\)</span> sama dengan <span class="math inline">\(r\)</span>, sehingga
+<span class="math display">\[S=\int_{-r}^{r}2\pi r\,dx=4\pi r^2.\]</span>
+Secara tegas, turunan <span class="math inline">\(y\)</span> tidak terdefinisi di <span class="math inline">\(x=\pm r\)</span>, tetapi integrannya kontinu sehingga hasil ini tetap sah.</p>
+</details>
+</div>
+<p class="lead">Pada contoh berikut, integralnya diselesaikan dengan substitusi.</p>
+<div class="box ex"><p class="lb">Contoh 12.2</p>
+<p>Tentukan luas permukaan yang terbentuk dengan memutar kurva <span class="math inline">\(y=x^3\)</span>, <span class="math inline">\(0\le x\le1\)</span>, mengelilingi sumbu <span class="math inline">\(x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan <span class="math inline">\(y'=3x^2\)</span>,
+<span class="math display">\[S=\int_0^12\pi x^3\sqrt{1+9x^4}\,dx.\]</span>
+Substitusi <span class="math inline">\(u=1+9x^4\)</span>, <span class="math inline">\(du=36x^3\,dx\)</span>, mengubah batasnya menjadi <span class="math inline">\(1\)</span> dan <span class="math inline">\(10\)</span>:
+<span class="math display">\[S=\frac{2\pi}{36}\int_1^{10}u^{1/2}\,du=\frac{\pi}{18}\cdot\frac23\left[u^{3/2}\right]_1^{10}=\frac{\pi}{27}\left(10\sqrt{10}-1\right)\approx3{,}563.\]</span></p>
+</details>
+</div>
+<h2>Pemutaran Mengelilingi Sumbu y</h2>
+<p class="lead">Jika sumbu putarnya sumbu <span class="math inline">\(y\)</span>, jari-jari diukur sebagai jarak mendatar ke sumbu <span class="math inline">\(y\)</span>, dan kurva sebaiknya dinyatakan sebagai <span class="math inline">\(x=g(y)\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 12.2 (Luas permukaan putar mengelilingi sumbu y)</p>
+<p>Jika <span class="math inline">\(g\ge0\)</span> mulus pada <span class="math inline">\([c,d]\)</span>, luas permukaan yang terbentuk dengan memutar kurva <span class="math inline">\(x=g(y)\)</span>, <span class="math inline">\(c\le y\le d\)</span>, mengelilingi sumbu <span class="math inline">\(y\)</span> adalah
+<span class="math display">\[S=\int_c^d2\pi g(y)\sqrt{1+\bigl[g'(y)\bigr]^2}\,dy.\]</span></p>
+</div>
+<p class="lead">Contoh berikut menghitung luas permukaan sebuah mangkuk berbentuk paraboloida.</p>
+<div class="box ex"><p class="lb">Contoh 12.3</p>
+<p>Kurva <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(0\le x\le\sqrt2\)</span>, diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Tentukan luas permukaan mangkuk yang terbentuk.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Nyatakan kurva sebagai <span class="math inline">\(x=g(y)=\sqrt y\)</span> untuk <span class="math inline">\(0\le y\le2\)</span>. Maka <span class="math inline">\(g'(y)=\dfrac{1}{2\sqrt y}\)</span> dan
+<span class="math display">\[g(y)\sqrt{1+\bigl[g'(y)\bigr]^2}=\sqrt y\sqrt{1+\frac{1}{4y}}=\sqrt{y+\tfrac14}.\]</span>
+Jadi
+<span class="math display">\[S=2\pi\int_0^2\sqrt{y+\tfrac14}\,dy=\frac{4\pi}{3}\left[\left(y+\tfrac14\right)^{3/2}\right]_0^2=\frac{4\pi}{3}\left(\frac{27}{8}-\frac18\right)=\frac{13\pi}{3}.\]</span></p>
+</details>
+</div>
+<div class="box soal"><p class="lb">Latihan dari Thomas’ Calculus, Subbab 6.4</p>
+<p>Kerjakan soal-soal berikut dari buku Thomas’ Calculus edisi ke-14:</p><ul><li>nomor 1–8: menyusun integral luas permukaan putar dan menaksir nilainya;</li><li>nomor 13–23: menghitung luas permukaan putar mengelilingi sumbu yang ditentukan.</li></ul>
+</div>

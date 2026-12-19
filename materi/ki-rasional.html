@@ -1,0 +1,67 @@
+<p class="intro">Fungsi rasional adalah hasil bagi dua polinomial. Integral fungsi rasional sederhana seperti <span class="math inline">\(1/(x-2)\)</span> atau <span class="math inline">\(1/(x^2+4)\)</span> sudah ada di tabel, tetapi integral seperti <span class="math inline">\(\int\frac{5x-1}{x^2-x-2}\,dx\)</span> belum. Bab ini membahas metode pecahan parsial, yaitu cara menguraikan fungsi rasional menjadi jumlah pecahan-pecahan sederhana yang masing-masing dapat diintegralkan dengan rumus dasar.</p>
+<h2>Pecahan Sejati dan Pembagian Polinomial</h2>
+<p class="lead">Metode pecahan parsial hanya berlaku untuk pecahan sejati. Karena itu, langkah pertama adalah memastikan derajat pembilang lebih kecil daripada derajat penyebut.</p>
+<p>Fungsi rasional <span class="math inline">\(f(x)=P(x)/Q(x)\)</span> disebut <b>pecahan sejati</b> jika derajat <span class="math inline">\(P\)</span> lebih kecil daripada derajat <span class="math inline">\(Q\)</span>. Jika tidak, bagi <span class="math inline">\(P\)</span> dengan <span class="math inline">\(Q\)</span> untuk memperoleh
+<span class="math display">\[\frac{P(x)}{Q(x)}=S(x)+\frac{R(x)}{Q(x)},\]</span>
+dengan <span class="math inline">\(S\)</span> polinomial hasil bagi dan <span class="math inline">\(R\)</span> sisa pembagian yang derajatnya lebih kecil daripada derajat <span class="math inline">\(Q\)</span>. Polinomial <span class="math inline">\(S\)</span> mudah diintegralkan, sehingga yang perlu diuraikan hanyalah pecahan sejati <span class="math inline">\(R/Q\)</span>.</p>
+<h2>Metode Pecahan Parsial</h2>
+<p class="lead">Setiap polinomial berkoefisien real dapat difaktorkan atas faktor linear dan faktor kuadrat yang tidak dapat difaktorkan lagi. Bentuk faktor-faktor penyebut menentukan bentuk pecahan parsialnya.</p>
+<p>Setelah penyebut <span class="math inline">\(Q(x)\)</span> difaktorkan, setiap faktornya menyumbang suku-suku berikut pada uraian pecahan parsial:</p><ul><li>faktor linear <span class="math inline">\((x-r)\)</span> yang muncul satu kali menyumbang <span class="math inline">\(\dfrac{A}{x-r}\)</span>;</li><li>faktor linear berulang <span class="math inline">\((x-r)^m\)</span> menyumbang <span class="math inline">\(\dfrac{A_1}{x-r}+\dfrac{A_2}{(x-r)^2}+\cdots+\dfrac{A_m}{(x-r)^m}\)</span>;</li><li>faktor kuadrat tak tereduksi <span class="math inline">\(x^2+px+q\)</span> (dengan <span class="math inline">\(p^2-4q\lt0\)</span>) menyumbang <span class="math inline">\(\dfrac{Bx+C}{x^2+px+q}\)</span>;</li><li>faktor kuadrat tak tereduksi berulang <span class="math inline">\((x^2+px+q)^m\)</span> menyumbang <span class="math inline">\(m\)</span> suku serupa dengan pangkat penyebut <span class="math inline">\(1,2,\ldots,m\)</span>.</li></ul>
+<p>Konstanta-konstanta <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>, dan seterusnya ditentukan dengan mengalikan kedua ruas dengan <span class="math inline">\(Q(x)\)</span>, lalu menyamakan koefisien pangkat yang sama, atau dengan memasukkan nilai-nilai <span class="math inline">\(x\)</span> yang menyederhanakan persamaan, terutama akar-akar penyebut.</p>
+<p class="lead">Kasus paling sederhana adalah penyebut yang terfaktor menjadi faktor-faktor linear yang berbeda.</p>
+<div class="box ex"><p class="lb">Contoh 18.1</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int\frac{5x-1}{x^2-x-2}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Penyebutnya <span class="math inline">\(x^2-x-2=(x-2)(x+1)\)</span>, sehingga
+<span class="math display">\[\frac{5x-1}{(x-2)(x+1)}=\frac{A}{x-2}+\frac{B}{x+1},\qquad 5x-1=A(x+1)+B(x-2).\]</span>
+Untuk <span class="math inline">\(x=2\)</span> diperoleh <span class="math inline">\(9=3A\)</span>, jadi <span class="math inline">\(A=3\)</span>. Untuk <span class="math inline">\(x=-1\)</span> diperoleh <span class="math inline">\(-6=-3B\)</span>, jadi <span class="math inline">\(B=2\)</span>. Maka
+<span class="math display">\[\int\frac{5x-1}{x^2-x-2}\,dx=3\ln\lvert x-2\rvert+2\ln\lvert x+1\rvert+C.\]</span></p>
+</details>
+</div>
+<p class="lead">Faktor linear berulang memerlukan satu suku untuk setiap pangkatnya. Contoh berikut juga memperlihatkan bahwa sebagian konstanta dapat bernilai nol.</p>
+<div class="box ex"><p class="lb">Contoh 18.2</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int\frac{x^2+1}{x(x-1)^2}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tuliskan
+<span class="math display">\[\frac{x^2+1}{x(x-1)^2}=\frac{A}{x}+\frac{B}{x-1}+\frac{C}{(x-1)^2},\qquad x^2+1=A(x-1)^2+Bx(x-1)+Cx.\]</span>
+Untuk <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(A=1\)</span>. Untuk <span class="math inline">\(x=1\)</span> diperoleh <span class="math inline">\(C=2\)</span>. Koefisien <span class="math inline">\(x^2\)</span> memberikan <span class="math inline">\(1=A+B\)</span>, sehingga <span class="math inline">\(B=0\)</span>. Maka
+<span class="math display">\[\int\left(\frac1x+\frac{2}{(x-1)^2}\right)dx=\ln\lvert x\rvert-\frac{2}{x-1}+C.\]</span></p>
+</details>
+</div>
+<p class="lead">Faktor kuadrat yang tidak dapat difaktorkan menyumbang suku dengan pembilang linear. Integralnya menghasilkan logaritma dan arctan.</p>
+<div class="box ex"><p class="lb">Contoh 18.3</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int\frac{2x^2+x+4}{x\left(x^2+4\right)}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tuliskan
+<span class="math display">\[\frac{2x^2+x+4}{x(x^2+4)}=\frac{A}{x}+\frac{Bx+C}{x^2+4},\qquad 2x^2+x+4=A\left(x^2+4\right)+(Bx+C)\,x.\]</span>
+Untuk <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(A=1\)</span>. Menyamakan koefisien <span class="math inline">\(x^2\)</span> memberikan <span class="math inline">\(2=A+B\)</span>, sehingga <span class="math inline">\(B=1\)</span>; koefisien <span class="math inline">\(x\)</span> memberikan <span class="math inline">\(C=1\)</span>. Maka
+<span class="math display">\[\int\left(\frac1x+\frac{x}{x^2+4}+\frac{1}{x^2+4}\right)dx=\ln\lvert x\rvert+\frac12\ln\left(x^2+4\right)+\frac12\tan^{-1}\frac x2+C.\]</span></p>
+</details>
+</div>
+<h2>Pecahan Tak Sejati dan Faktor Kuadrat Umum</h2>
+<p class="lead">Jika fungsi rasionalnya bukan pecahan sejati, pembagian polinomial dilakukan terlebih dahulu.</p>
+<div class="box ex"><p class="lb">Contoh 18.4</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int\frac{x^3-x^2+2}{x^2-x}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pembagian memberikan <span class="math inline">\(x^3-x^2+2=x\left(x^2-x\right)+2\)</span>, sehingga
+<span class="math display">\[\frac{x^3-x^2+2}{x^2-x}=x+\frac{2}{x(x-1)}=x-\frac2x+\frac{2}{x-1}.\]</span>
+Uraian pecahan parsial pada langkah terakhir diperoleh seperti pada contoh pertama. Maka
+<span class="math display">\[\int\frac{x^3-x^2+2}{x^2-x}\,dx=\frac{x^2}{2}-2\ln\lvert x\rvert+2\ln\lvert x-1\rvert+C.\]</span></p>
+</details>
+</div>
+<p class="lead">Jika penyebutnya berupa kuadrat tak tereduksi yang belum berbentuk <span class="math inline">\(u^2+a^2\)</span>, lengkapkan kuadratnya lalu pisahkan pembilang menjadi turunan penyebut ditambah sebuah konstanta.</p>
+<div class="box ex"><p class="lb">Contoh 18.5</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int\frac{x+3}{x^2+2x+5}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Lengkapkan kuadrat: <span class="math inline">\(x^2+2x+5=(x+1)^2+4\)</span>. Tulis pembilangnya sebagai <span class="math inline">\((x+1)+2\)</span>, sehingga
+<span class="math display">\[\int\frac{x+3}{x^2+2x+5}\,dx=\int\frac{x+1}{(x+1)^2+4}\,dx+\int\frac{2}{(x+1)^2+4}\,dx.\]</span>
+Integral pertama diselesaikan dengan <span class="math inline">\(u=(x+1)^2+4\)</span>, dan integral kedua dengan rumus arctan. Hasilnya
+<span class="math display">\[\frac12\ln\left(x^2+2x+5\right)+\tan^{-1}\frac{x+1}{2}+C.\]</span></p>
+</details>
+</div>
+<div class="box blk"><p><strong>Ringkasan langkah</strong></p>
+<p>Untuk mengintegralkan fungsi rasional <span class="math inline">\(P/Q\)</span>: (1) jika derajat <span class="math inline">\(P\ge\)</span> derajat <span class="math inline">\(Q\)</span>, lakukan pembagian polinomial; (2) faktorkan <span class="math inline">\(Q\)</span> atas faktor linear dan kuadrat tak tereduksi; (3) tuliskan bentuk pecahan parsialnya dan tentukan konstanta-konstantanya; (4) integralkan setiap suku dengan rumus logaritma, pangkat, atau arctan.</p>
+</div>
+<div class="box soal"><p class="lb">Latihan dari Thomas’ Calculus, Subbab 8.5</p>
+<p>Kerjakan soal-soal berikut dari buku Thomas’ Calculus edisi ke-14:</p><ul><li>nomor 1–8: menguraikan pecahan menjadi pecahan parsial;</li><li>nomor 9–16: integral dengan faktor linear yang berbeda;</li><li>nomor 17–20: integral dengan faktor linear berulang;</li><li>nomor 21–32: integral dengan faktor kuadrat tak tereduksi;</li><li>nomor 33–38: integral pecahan tak sejati;</li><li>nomor 39–54: beragam integral fungsi rasional.</li></ul>
+</div>

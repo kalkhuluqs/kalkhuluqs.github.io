@@ -1,0 +1,95 @@
+<p class="intro">Dua gagasan besar telah kita kenal secara terpisah: antiturunan yang membalik diferensiasi, dan integral tertentu yang didefinisikan sebagai limit jumlah Riemann. Teorema Fundamental Kalkulus menyatakan bahwa keduanya berkaitan erat. Akibatnya, integral tertentu dapat dihitung dengan antiturunan tanpa menghitung limit jumlah sama sekali. Bab ini membahas teorema tersebut beserta penerapannya pada luas total dan perubahan neto.</p>
+<h2>Teorema Nilai Rata-Rata untuk Integral</h2>
+<p class="lead">Sebelum membuktikan Teorema Fundamental Kalkulus, kita memerlukan satu hasil pendukung tentang nilai rata-rata fungsi kontinu.</p>
+<div class="box thm"><p class="lb">Teorema 5.1 (Teorema Nilai Rata-Rata untuk integral)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka terdapat <span class="math inline">\(c\in[a,b]\)</span> sehingga
+<span class="math display">\[f(c)=\frac{1}{b-a}\int_a^b f(x)\,dx.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Fungsi kontinu pada interval tertutup mencapai nilai minimum <span class="math inline">\(m\)</span> dan maksimum <span class="math inline">\(M\)</span>. Menurut sifat ketaksamaan integral, <span class="math inline">\(m(b-a)\le\int_a^b f(x)\,dx\le M(b-a)\)</span>, sehingga nilai rata-rata <span class="math inline">\(f\)</span> terletak di antara <span class="math inline">\(m\)</span> dan <span class="math inline">\(M\)</span>. Menurut Teorema Nilai Antara, fungsi kontinu <span class="math inline">\(f\)</span> mencapai setiap nilai di antara <span class="math inline">\(m\)</span> dan <span class="math inline">\(M\)</span>, termasuk nilai rata-rata tersebut.</p>
+</div>
+<p>Secara geometris, teorema ini menyatakan bahwa untuk fungsi kontinu tak negatif selalu ada sebuah persegi panjang di atas <span class="math inline">\([a,b]\)</span> yang tingginya berupa nilai fungsi di suatu titik dan luasnya sama dengan luas daerah di bawah grafik.</p>
+<p class="lead">Contoh berikut menemukan titik <span class="math inline">\(c\)</span> yang dijamin oleh teorema tersebut.</p>
+<div class="box ex"><p class="lb">Contoh 5.1</p>
+<p>Tentukan titik <span class="math inline">\(c\)</span> pada <span class="math inline">\([0,3]\)</span> yang memenuhi Teorema Nilai Rata-Rata untuk integral bagi <span class="math inline">\(f(x)=x^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan rumus integral dasar, <span class="math inline">\(\int_0^3 x^2\,dx=9\)</span>, sehingga nilai rata-ratanya <span class="math inline">\(9/3=3\)</span>. Persamaan <span class="math inline">\(c^2=3\)</span> pada <span class="math inline">\([0,3]\)</span> memberikan <span class="math inline">\(c=\sqrt3\approx1{,}732\)</span>.</p>
+</details>
+</div>
+<h2>Teorema Fundamental Kalkulus Bagian Pertama</h2>
+<p class="lead">Bagian pertama teorema ini memandang integral dengan batas atas yang berubah-ubah sebagai sebuah fungsi, lalu menentukan turunannya.</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>. Untuk setiap <span class="math inline">\(x\in[a,b]\)</span>, definisikan
+<span class="math display">\[F(x)=\int_a^x f(t)\,dt.\]</span>
+Untuk <span class="math inline">\(f\)</span> tak negatif, <span class="math inline">\(F(x)\)</span> adalah luas daerah di bawah grafik <span class="math inline">\(f\)</span> dari <span class="math inline">\(a\)</span> sampai <span class="math inline">\(x\)</span>. Ketika <span class="math inline">\(x\)</span> bertambah sedikit sebesar <span class="math inline">\(h\)</span>, luas tersebut bertambah kira-kira sebesar sebuah persegi panjang sempit dengan tinggi <span class="math inline">\(f(x)\)</span> dan lebar <span class="math inline">\(h\)</span>. Jadi laju perubahan <span class="math inline">\(F\)</span> terhadap <span class="math inline">\(x\)</span> semestinya sama dengan <span class="math inline">\(f(x)\)</span>.</p>
+<figure class="tzf"><img class="tz" src="fig/ki05-1.svg" alt="Fungsi luas F(x) sebagai luas di bawah grafik f dari a sampai x, dengan pita sempit selebar h di sebelah kanan x"><figcaption>Fungsi luas <span class="math inline">\(F(x)=\int_a^x f(t)\,dt\)</span>. Pertambahan luas dari <span class="math inline">\(x\)</span> ke <span class="math inline">\(x+h\)</span> kira-kira <span class="math inline">\(f(x)\,h\)</span>.</figcaption></figure>
+<div class="box thm"><p class="lb">Teorema 5.2 (Teorema Fundamental Kalkulus, Bagian 1)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka fungsi <span class="math inline">\(F(x)=\int_a^x f(t)\,dt\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, terdiferensialkan pada <span class="math inline">\((a,b)\)</span>, dan
+<span class="math display">\[\frac{d}{dx}\int_a^x f(t)\,dt=f(x).\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(h\neq0\)</span> yang cukup kecil, sifat penjumlahan interval memberikan
+<span class="math display">\[\frac{F(x+h)-F(x)}{h}=\frac1h\int_x^{x+h}f(t)\,dt.\]</span>
+Ruas kanan adalah nilai rata-rata <span class="math inline">\(f\)</span> pada interval antara <span class="math inline">\(x\)</span> dan <span class="math inline">\(x+h\)</span>. Menurut Teorema Nilai Rata-Rata untuk integral, nilai tersebut sama dengan <span class="math inline">\(f(c_h)\)</span> untuk suatu <span class="math inline">\(c_h\)</span> di antara <span class="math inline">\(x\)</span> dan <span class="math inline">\(x+h\)</span>. Ketika <span class="math inline">\(h\to0\)</span>, <span class="math inline">\(c_h\to x\)</span>, dan karena <span class="math inline">\(f\)</span> kontinu, <span class="math inline">\(f(c_h)\to f(x)\)</span>. Jadi <span class="math inline">\(F'(x)=f(x)\)</span>.</p>
+</div>
+<p>Teorema ini mengandung dua pesan penting. Pertama, setiap fungsi kontinu memiliki antiturunan, yaitu fungsi luasnya. Kedua, diferensiasi membatalkan integrasi.</p>
+<p class="lead">Contoh berikut menerapkan teorema tersebut, termasuk ketika batas atasnya berupa fungsi dari <span class="math inline">\(x\)</span> sehingga aturan rantai diperlukan.</p>
+<div class="box ex"><p class="lb">Contoh 5.2</p>
+<p>Tentukan turunan terhadap <span class="math inline">\(x\)</span> dari
+<span class="math display">\[\text{(a)}\ \int_1^x\sqrt{1+t^4}\,dt,\qquad\text{(b)}\ \int_0^{x^2}\cos t\,dt,\qquad\text{(c)}\ \int_{\sin x}^{2}\frac{dt}{1+t^2}.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Langsung dari teorema, turunannya <span class="math inline">\(\sqrt{1+x^4}\)</span>.</p>
+<p>(b) Tulis <span class="math inline">\(u=x^2\)</span>. Dengan aturan rantai,
+<span class="math display">\[\frac{d}{dx}\int_0^{u}\cos t\,dt=\cos u\cdot\frac{du}{dx}=2x\cos(x^2).\]</span></p>
+<p>(c) Balik batasnya terlebih dahulu: <span class="math inline">\(\int_{\sin x}^2=-\int_2^{\sin x}\)</span>. Dengan aturan rantai,
+<span class="math display">\[\frac{d}{dx}\left(-\int_2^{\sin x}\frac{dt}{1+t^2}\right)=-\frac{\cos x}{1+\sin^2x}.\]</span></p>
+</details>
+</div>
+<h2>Teorema Fundamental Kalkulus Bagian Kedua</h2>
+<p class="lead">Bagian kedua teorema ini adalah alat hitung utama dalam kalkulus integral: integral tertentu dihitung dengan mengevaluasi sebuah antiturunan di kedua batasnya.</p>
+<div class="box thm"><p class="lb">Teorema 5.3 (Teorema Fundamental Kalkulus, Bagian 2)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(F\)</span> adalah sembarang antiturunan dari <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span>, maka
+<span class="math display">\[\int_a^b f(x)\,dx=F(b)-F(a).\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Menurut bagian pertama, <span class="math inline">\(G(x)=\int_a^x f(t)\,dt\)</span> adalah antiturunan dari <span class="math inline">\(f\)</span>. Dua antiturunan pada sebuah interval berbeda hanya pada konstanta, sehingga <span class="math inline">\(G(x)=F(x)+C\)</span> untuk setiap <span class="math inline">\(x\in[a,b]\)</span>. Karena <span class="math inline">\(G(a)=0\)</span>, diperoleh <span class="math inline">\(C=-F(a)\)</span>. Akibatnya
+<span class="math display">\[\int_a^b f(t)\,dt=G(b)=F(b)-F(a).\]</span></p>
+</div>
+<p>Selisih <span class="math inline">\(F(b)-F(a)\)</span> biasa ditulis <span class="math inline">\(\bigl[F(x)\bigr]_a^b\)</span> atau <span class="math inline">\(F(x)\big|_a^b\)</span>. Karena konstanta <span class="math inline">\(C\)</span> selalu saling menghapus dalam selisih tersebut, antiturunan mana pun boleh dipakai.</p>
+<p class="lead">Dengan teorema ini, luas yang pada bab-bab sebelumnya dihitung melalui limit jumlah Riemann kini dapat diperoleh dalam satu baris.</p>
+<div class="box ex"><p class="lb">Contoh 5.3</p>
+<p>Hitung integral berikut.
+<span class="math display">\[\text{(a)}\ \int_0^2(x^2+1)\,dx,\qquad\text{(b)}\ \int_0^{\pi}\sin x\,dx,\qquad\text{(c)}\ \int_1^4\left(3\sqrt{x}-\frac{2}{x^2}\right)dx.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(\displaystyle\left[\frac{x^3}{3}+x\right]_0^2=\frac83+2=\frac{14}{3}\)</span>, sama dengan hasil limit jumlah Riemann pada bab ketiga.</p>
+<p>(b) <span class="math inline">\(\displaystyle\bigl[-\cos x\bigr]_0^{\pi}=-\cos\pi+\cos0=2\)</span>. Jadi satu lengkung grafik sinus melingkupi luas tepat 2.</p>
+<p>(c) Antiturunan dari <span class="math inline">\(3x^{1/2}-2x^{-2}\)</span> adalah <span class="math inline">\(2x^{3/2}+2x^{-1}\)</span>, sehingga
+<span class="math display">\[\left[2x^{3/2}+\frac2x\right]_1^4=\left(16+\frac12\right)-(2+2)=\frac{25}{2}.\]</span></p>
+</details>
+</div>
+<h2>Luas Total dan Perubahan Neto</h2>
+<p class="lead">Integral tertentu menghitung luas bertanda. Untuk menghitung luas total, bagian-bagian di bawah sumbu <span class="math inline">\(x\)</span> harus dihitung terpisah dan diambil nilai mutlaknya.</p>
+<p>Langkah menghitung luas total daerah di antara grafik <span class="math inline">\(f\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span> adalah sebagai berikut:</p><ol><li>tentukan titik-titik potong grafik dengan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span>;</li><li>bagi <span class="math inline">\([a,b]\)</span> menjadi subinterval sesuai titik-titik tersebut;</li><li>integralkan <span class="math inline">\(f\)</span> pada setiap subinterval;</li><li>jumlahkan nilai mutlak hasil-hasilnya.</li></ol>
+<p class="lead">Contoh berikut memperlihatkan perbedaan antara integral dan luas total.</p>
+<div class="box ex"><p class="lb">Contoh 5.4</p>
+<p>Tentukan integral dan luas total daerah di antara grafik <span class="math inline">\(f(x)=x^3-x\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([-1,2]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Persamaan <span class="math inline">\(x^3-x=x(x-1)(x+1)=0\)</span> memberikan <span class="math inline">\(x=-1,0,1\)</span>. Antiturunannya <span class="math inline">\(F(x)=\tfrac14x^4-\tfrac12x^2\)</span>, sehingga
+<span class="math display">\[\int_{-1}^{0}f=\frac14,\qquad\int_0^1 f=-\frac14,\qquad\int_1^2 f=\frac94.\]</span>
+Integral pada <span class="math inline">\([-1,2]\)</span> adalah <span class="math inline">\(\tfrac14-\tfrac14+\tfrac94=\tfrac94\)</span>, sedangkan luas totalnya <span class="math inline">\(\tfrac14+\tfrac14+\tfrac94=\tfrac{11}{4}\)</span>.</p>
+</details>
+</div>
+<p>Karena <span class="math inline">\(F\)</span> adalah antiturunan dari <span class="math inline">\(F'\)</span>, bagian kedua teorema dapat dibaca sebagai berikut: integral dari laju perubahan suatu besaran sama dengan <b>perubahan neto</b> besaran tersebut,
+<span class="math display">\[\int_a^b F'(x)\,dx=F(b)-F(a).\]</span>
+Jika <span class="math inline">\(F'\)</span> adalah kecepatan, integralnya adalah perpindahan; jika <span class="math inline">\(F'\)</span> adalah laju aliran air, integralnya adalah perubahan volume air.</p>
+<p class="lead">Contoh berikut membedakan perpindahan dan jarak tempuh, kali ini secara eksak.</p>
+<div class="box ex"><p class="lb">Contoh 5.5</p>
+<p>Sebuah partikel bergerak dengan kecepatan <span class="math inline">\(v(t)=t^2-4t+3\)</span> m/s untuk <span class="math inline">\(0\le t\le4\)</span>. Tentukan perpindahan dan jarak total yang ditempuhnya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Antiturunan <span class="math inline">\(v\)</span> adalah <span class="math inline">\(s(t)=\tfrac13t^3-2t^2+3t\)</span>. Perpindahannya
+<span class="math display">\[\int_0^4 v(t)\,dt=s(4)-s(0)=\frac{64}{3}-32+12=\frac43\ \text{m}.\]</span>
+Kecepatan bernilai nol di <span class="math inline">\(t=1\)</span> dan <span class="math inline">\(t=3\)</span>, dan negatif di antara keduanya. Integral pada <span class="math inline">\([0,1]\)</span>, <span class="math inline">\([1,3]\)</span>, dan <span class="math inline">\([3,4]\)</span> berturut-turut <span class="math inline">\(\tfrac43\)</span>, <span class="math inline">\(-\tfrac43\)</span>, dan <span class="math inline">\(\tfrac43\)</span>. Jarak totalnya <span class="math inline">\(\tfrac43+\tfrac43+\tfrac43=4\)</span> m.</p>
+</details>
+</div>
+<div class="box soal"><p class="lb">Latihan dari Thomas’ Calculus, Subbab 5.4</p>
+<p>Kerjakan soal-soal berikut dari buku Thomas’ Calculus edisi ke-14:</p><ul><li>nomor 1–28: menghitung integral tertentu dengan Teorema Fundamental Kalkulus Bagian 2;</li><li>nomor 33–46: menentukan turunan integral dengan Teorema Fundamental Kalkulus Bagian 1;</li><li>nomor 47–54: menentukan luas total daerah di antara grafik dan sumbu <span class="math inline">\(x\)</span>;</li><li>nomor 55–60: masalah nilai awal yang penyelesaiannya dinyatakan sebagai integral.</li></ul>
+</div>
