@@ -1,10 +1,62 @@
-<p class="intro">Integral yang memuat pangkat dan hasil kali fungsi trigonometri sangat sering muncul, misalnya dalam fisika gelombang dan deret Fourier. Bab ini membahas strategi untuk tiga kelompok integral tersebut: pangkat sinus dan kosinus, pangkat tangen dan secan, serta hasil kali sinus dan kosinus dengan sudut berbeda. Kuncinya selalu sama, yaitu memakai identitas trigonometri untuk mengubah integran menjadi bentuk yang dapat diselesaikan dengan substitusi.</p>
+<p class="intro">Fungsi trigonometri muncul di hampir semua cabang matematika terapan, misalnya gerak harmonik, gelombang, dan deret Fourier. Bab ini membahas integral yang memuat fungsi trigonometri dalam empat kelompok: integral keenam fungsi trigonometri dasar, pangkat sinus dan kosinus, pangkat tangen dan secan, serta hasil kali sinus dan kosinus dengan sudut berbeda. Kuncinya selalu sama, yaitu memakai rumus turunan dan identitas trigonometri untuk mengubah integran menjadi bentuk yang dapat diselesaikan dengan substitusi.</p>
+<h2>Integral Fungsi Trigonometri Dasar</h2>
+<p class="lead">Kita mulai dengan integral keenam fungsi trigonometri itu sendiri. Integral sinus dan kosinus diperoleh langsung dari rumus turunan, sedangkan empat fungsi lainnya memerlukan substitusi.</p>
+<div class="box thm"><p class="lb">Teorema 17.1 (Integral fungsi trigonometri dasar)</p>
+<p><span class="math display">\[\int\sin x\,dx=-\cos x+C,\qquad\int\cos x\,dx=\sin x+C,\]</span>
+<span class="math display">\[\int\tan x\,dx=\ln\lvert\sec x\rvert+C,\qquad\int\cot x\,dx=\ln\lvert\sin x\rvert+C,\]</span>
+<span class="math display">\[\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C,\qquad\int\csc x\,dx=-\ln\lvert\csc x+\cot x\rvert+C.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dua rumus pertama diperoleh dari <span class="math inline">\((\cos x)'=-\sin x\)</span> dan <span class="math inline">\((\sin x)'=\cos x\)</span>. Untuk tangen, tulis <span class="math inline">\(\tan x=\sin x/\cos x\)</span> dan substitusikan <span class="math inline">\(u=\cos x\)</span>:
+<span class="math display">\[\int\tan x\,dx=-\int\frac{du}{u}=-\ln\lvert\cos x\rvert+C=\ln\lvert\sec x\rvert+C.\]</span>
+Untuk kotangen, tulis <span class="math inline">\(\cot x=\cos x/\sin x\)</span> dan substitusikan <span class="math inline">\(u=\sin x\)</span>. Rumus secan telah dibuktikan pada bab Rumus Integrasi Dasar dengan mengalikan integran dengan <span class="math inline">\((\sec x+\tan x)/(\sec x+\tan x)\)</span>. Untuk kosekan, kalikan dengan <span class="math inline">\((\csc x+\cot x)/(\csc x+\cot x)\)</span>:
+<span class="math display">\[\int\csc x\,dx=\int\frac{\csc^2x+\csc x\cot x}{\csc x+\cot x}\,dx.\]</span>
+Dengan <span class="math inline">\(u=\csc x+\cot x\)</span> diperoleh <span class="math inline">\(du=-(\csc x\cot x+\csc^2x)\,dx\)</span>, sehingga integralnya <span class="math inline">\(-\ln\lvert u\rvert+C\)</span>.</p>
+</div>
+<p>Selain keenam fungsi tersebut, integral <span class="math inline">\(\sec^2x\)</span>, <span class="math inline">\(\csc^2x\)</span>, <span class="math inline">\(\sec x\tan x\)</span>, dan <span class="math inline">\(\csc x\cot x\)</span> langsung diperoleh dari rumus turunan tangen, kotangen, secan, dan kosekan. Jika sudutnya berbentuk <span class="math inline">\(ax+b\)</span>, aturan berikut dapat dipakai.</p>
+<div class="box thm"><p class="lb">Teorema 17.2 (Integral dengan sudut linear)</p>
+<p>Jika <span class="math inline">\(F\)</span> adalah antiturunan dari <span class="math inline">\(f\)</span> dan <span class="math inline">\(a\neq0\)</span>, maka
+<span class="math display">\[\int f(ax+b)\,dx=\frac1aF(ax+b)+C.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Substitusikan <span class="math inline">\(u=ax+b\)</span>, sehingga <span class="math inline">\(dx=du/a\)</span> dan <span class="math inline">\(\int f(ax+b)\,dx=\tfrac1a\int f(u)\,du=\tfrac1aF(u)+C\)</span>.</p>
+</div>
+<p class="lead">Contoh berikut menerapkan tabel di atas pada fungsi dengan sudut linear.</p>
+<div class="box ex"><p class="lb">Contoh 17.1</p>
+<p>Hitung
+<span class="math display">\[\text{(a)}\ \int\left(2\sin3x+\sec^2\frac x2\right)dx,\qquad\text{(b)}\ \int\tan(2x-1)\,dx.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Dengan aturan sudut linear,
+<span class="math display">\[\int\left(2\sin3x+\sec^2\frac x2\right)dx=-\frac23\cos3x+2\tan\frac x2+C.\]</span>
+(b) Dengan <span class="math inline">\(a=2\)</span>,
+<span class="math display">\[\int\tan(2x-1)\,dx=\frac12\ln\lvert\sec(2x-1)\rvert+C.\]</span></p>
+</details>
+</div>
+<p class="lead">Rumus integral tangen, kotangen, dan secan sering menghasilkan logaritma dari bilangan yang sederhana pada integral tertentu.</p>
+<div class="box ex"><p class="lb">Contoh 17.2</p>
+<p>Hitung
+<span class="math display">\[\text{(a)}\ \int_{\pi/6}^{\pi/2}\cot x\,dx,\qquad\text{(b)}\ \int_0^{\pi/4}\sec x\,dx.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(\displaystyle\Bigl[\ln\lvert\sin x\rvert\Bigr]_{\pi/6}^{\pi/2}=\ln1-\ln\frac12=\ln2.\)</span></p>
+<p>(b) <span class="math inline">\(\displaystyle\Bigl[\ln\lvert\sec x+\tan x\rvert\Bigr]_0^{\pi/4}=\ln\left(\sqrt2+1\right)-\ln1=\ln\left(\sqrt2+1\right)\approx0{,}881.\)</span></p>
+</details>
+</div>
+<p class="lead">Jika sudutnya bukan fungsi linear, substitusi biasa tetap diperlukan.</p>
+<div class="box ex"><p class="lb">Contoh 17.3</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int x\sec^2\left(x^2\right)dx\)</span> dan <span class="math inline">\(\displaystyle\int\frac{\sin\sqrt x}{\sqrt x}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk integral pertama, substitusi <span class="math inline">\(u=x^2\)</span>, <span class="math inline">\(du=2x\,dx\)</span>, menghasilkan
+<span class="math display">\[\frac12\int\sec^2u\,du=\frac12\tan\left(x^2\right)+C.\]</span>
+Untuk integral kedua, substitusi <span class="math inline">\(u=\sqrt x\)</span>, <span class="math inline">\(du=\dfrac{dx}{2\sqrt x}\)</span>, menghasilkan
+<span class="math display">\[2\int\sin u\,du=-2\cos\sqrt x+C.\]</span></p>
+</details>
+</div>
 <h2>Pangkat Sinus dan Kosinus</h2>
-<p class="lead">Kita mulai dengan integral berbentuk <span class="math inline">\(\int\sin^mx\cos^nx\,dx\)</span> dengan <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> bilangan bulat tak negatif. Strateginya bergantung pada apakah pangkatnya ganjil atau genap.</p>
+<p class="lead">Kelompok kedua adalah integral berbentuk <span class="math inline">\(\int\sin^mx\cos^nx\,dx\)</span> dengan <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> bilangan bulat tak negatif. Strateginya bergantung pada apakah pangkatnya ganjil atau genap.</p>
 <p>Tiga kasus berikut mencakup semua kemungkinan:</p><ol><li><b>Pangkat sinus ganjil.</b> Sisihkan satu faktor <span class="math inline">\(\sin x\)</span>, ubah sisanya dengan <span class="math inline">\(\sin^2x=1-\cos^2x\)</span>, lalu substitusikan <span class="math inline">\(u=\cos x\)</span>.</li><li><b>Pangkat kosinus ganjil.</b> Sisihkan satu faktor <span class="math inline">\(\cos x\)</span>, ubah sisanya dengan <span class="math inline">\(\cos^2x=1-\sin^2x\)</span>, lalu substitusikan <span class="math inline">\(u=\sin x\)</span>.</li><li><b>Kedua pangkat genap.</b> Turunkan pangkatnya dengan identitas setengah sudut</li></ol><p><span class="math display">\[\sin^2x=\frac{1-\cos2x}{2},\qquad\cos^2x=\frac{1+\cos2x}{2}.\]</span></p>
 <p>Jika kedua pangkat ganjil, kasus 1 maupun kasus 2 dapat dipakai.</p>
 <p class="lead">Contoh berikut memperlihatkan kasus pangkat sinus ganjil.</p>
-<div class="box ex"><p class="lb">Contoh 17.1</p>
+<div class="box ex"><p class="lb">Contoh 17.4</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int\sin^3x\cos^2x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Sisihkan satu faktor sinus dan ubah <span class="math inline">\(\sin^2x\)</span> menjadi <span class="math inline">\(1-\cos^2x\)</span>:
@@ -14,7 +66,7 @@ Dengan <span class="math inline">\(u=\cos x\)</span>, <span class="math inline">
 </details>
 </div>
 <p class="lead">Kasus pangkat kosinus ganjil diselesaikan dengan cara yang simetris.</p>
-<div class="box ex"><p class="lb">Contoh 17.2</p>
+<div class="box ex"><p class="lb">Contoh 17.5</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int\cos^5x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Tulis <span class="math inline">\(\cos^5x=\left(1-\sin^2x\right)^2\cos x\)</span>. Dengan <span class="math inline">\(u=\sin x\)</span>, <span class="math inline">\(du=\cos x\,dx\)</span>,
@@ -22,7 +74,7 @@ Dengan <span class="math inline">\(u=\cos x\)</span>, <span class="math inline">
 </details>
 </div>
 <p class="lead">Jika kedua pangkat genap, identitas setengah sudut dipakai berulang kali sampai pangkatnya hilang.</p>
-<div class="box ex"><p class="lb">Contoh 17.3</p>
+<div class="box ex"><p class="lb">Contoh 17.6</p>
 <p>Hitung
 <span class="math display">\[\text{(a)}\ \int\sin^2x\cos^2x\,dx,\qquad\text{(b)}\ \int\cos^4x\,dx.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -35,7 +87,7 @@ Integralkan suku demi suku:
 </details>
 </div>
 <p class="lead">Identitas yang sama juga dapat menghilangkan akar kuadrat dari integran.</p>
-<div class="box ex"><p class="lb">Contoh 17.4</p>
+<div class="box ex"><p class="lb">Contoh 17.7</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int_0^{\pi}\sqrt{1-\cos2x}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan identitas <span class="math inline">\(1-\cos2x=2\sin^2x\)</span>, integrannya menjadi <span class="math inline">\(\sqrt2\,\lvert\sin x\rvert=\sqrt2\sin x\)</span> pada <span class="math inline">\([0,\pi]\)</span>. Maka
@@ -46,7 +98,7 @@ Integralkan suku demi suku:
 <p class="lead">Untuk integral <span class="math inline">\(\int\tan^mx\sec^nx\,dx\)</span>, pasangan identitas yang dipakai adalah <span class="math inline">\(\sec^2x=1+\tan^2x\)</span> beserta dua rumus turunan: <span class="math inline">\((\tan x)'=\sec^2x\)</span> dan <span class="math inline">\((\sec x)'=\sec x\tan x\)</span>.</p>
 <p>Strategi yang umum dipakai:</p><ol><li><b>Pangkat secan genap (<span class="math inline">\(n\ge2\)</span>).</b> Sisihkan <span class="math inline">\(\sec^2x\)</span>, ubah sisa secan menjadi tangen, lalu substitusikan <span class="math inline">\(u=\tan x\)</span>.</li><li><b>Pangkat tangen ganjil.</b> Sisihkan <span class="math inline">\(\sec x\tan x\)</span>, ubah sisa tangen menjadi secan, lalu substitusikan <span class="math inline">\(u=\sec x\)</span>.</li><li><b>Hanya pangkat tangen.</b> Pecah <span class="math inline">\(\tan^mx=\tan^{m-2}x\left(\sec^2x-1\right)\)</span> secara berulang.</li></ol>
 <p class="lead">Contoh berikut memperlihatkan ketiga strategi tersebut.</p>
-<div class="box ex"><p class="lb">Contoh 17.5</p>
+<div class="box ex"><p class="lb">Contoh 17.8</p>
 <p>Hitung
 <span class="math display">\[\text{(a)}\ \int\sec^4x\,dx,\qquad\text{(b)}\ \int\tan^3x\sec^3x\,dx,\qquad\text{(c)}\ \int\tan^3x\,dx.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -54,12 +106,12 @@ Integralkan suku demi suku:
 <span class="math display">\[\int\left(1+u^2\right)du=\tan x+\frac{\tan^3x}{3}+C.\]</span>
 (b) Sisihkan <span class="math inline">\(\sec x\tan x\)</span> dan tulis <span class="math inline">\(\tan^2x=\sec^2x-1\)</span>. Dengan <span class="math inline">\(u=\sec x\)</span>,
 <span class="math display">\[\int\left(u^2-1\right)u^2\,du=\frac{\sec^5x}{5}-\frac{\sec^3x}{3}+C.\]</span>
-(c) Tulis <span class="math inline">\(\tan^3x=\tan x\sec^2x-\tan x\)</span>. Suku pertama diselesaikan dengan <span class="math inline">\(u=\tan x\)</span>, dan suku kedua dengan rumus integral tangen:
+(c) Tulis <span class="math inline">\(\tan^3x=\tan x\sec^2x-\tan x\)</span>. Suku pertama diselesaikan dengan <span class="math inline">\(u=\tan x\)</span>, dan suku kedua dengan rumus integral tangen pada awal bab ini:
 <span class="math display">\[\int\tan^3x\,dx=\frac{\tan^2x}{2}-\ln\lvert\sec x\rvert+C.\]</span></p>
 </details>
 </div>
 <p class="lead">Integral <span class="math inline">\(\sec^3x\)</span> tidak tercakup oleh strategi di atas dan diselesaikan dengan integral parsial. Hasilnya sering dipakai, misalnya pada perhitungan panjang kurva parabola.</p>
-<div class="box ex"><p class="lb">Contoh 17.6</p>
+<div class="box ex"><p class="lb">Contoh 17.9</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int\sec^3x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pilih <span class="math inline">\(u=\sec x\)</span> dan <span class="math inline">\(dv=\sec^2x\,dx\)</span>, sehingga <span class="math inline">\(du=\sec x\tan x\,dx\)</span> dan <span class="math inline">\(v=\tan x\)</span>. Maka
@@ -70,13 +122,13 @@ Pindahkan <span class="math inline">\(\int\sec^3x\,dx\)</span> ke ruas kiri, lal
 </div>
 <h2>Hasil Kali Sinus dan Kosinus</h2>
 <p class="lead">Integral berbentuk <span class="math inline">\(\int\sin mx\cos nx\,dx\)</span>, <span class="math inline">\(\int\sin mx\sin nx\,dx\)</span>, dan <span class="math inline">\(\int\cos mx\cos nx\,dx\)</span> diselesaikan dengan mengubah hasil kali menjadi jumlah.</p>
-<div class="box thm"><p class="lb">Teorema 17.1 (Rumus hasil kali menjadi jumlah)</p>
+<div class="box thm"><p class="lb">Teorema 17.3 (Rumus hasil kali menjadi jumlah)</p>
 <p><span class="math display">\[\sin A\cos B=\tfrac12\left[\sin(A-B)+\sin(A+B)\right],\]</span>
 <span class="math display">\[\sin A\sin B=\tfrac12\left[\cos(A-B)-\cos(A+B)\right],\]</span>
 <span class="math display">\[\cos A\cos B=\tfrac12\left[\cos(A-B)+\cos(A+B)\right].\]</span></p>
 </div>
 <p class="lead">Dengan rumus tersebut, hasil kali dua fungsi trigonometri dengan sudut berbeda menjadi dua suku sederhana.</p>
-<div class="box ex"><p class="lb">Contoh 17.7</p>
+<div class="box ex"><p class="lb">Contoh 17.10</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int\sin5x\cos3x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan rumus pertama, <span class="math inline">\(\sin5x\cos3x=\tfrac12\left(\sin2x+\sin8x\right)\)</span>. Maka
@@ -88,6 +140,10 @@ Pindahkan <span class="math inline">\(\int\sec^3x\,dx\)</span> ke ruas kiri, lal
 <span class="math display">\[\int_{-\pi}^{\pi}\sin mx\sin nx\,dx=\int_{-\pi}^{\pi}\cos mx\cos nx\,dx=0,\]</span>
 sedangkan <span class="math inline">\(\int_{-\pi}^{\pi}\sin mx\cos nx\,dx=0\)</span> untuk semua bilangan bulat positif <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>. Sifat ini menjadi dasar deret Fourier, yang menguraikan sebuah fungsi periodik menjadi jumlah gelombang sinus dan kosinus.</p>
 </div>
-<div class="box soal"><p class="lb">Latihan dari Thomas’ Calculus, Subbab 8.3</p>
-<p>Kerjakan soal-soal berikut dari buku Thomas’ Calculus edisi ke-14:</p><ul><li>nomor 1–22: integral pangkat sinus dan kosinus;</li><li>nomor 23–32: integral yang memuat akar kuadrat bentuk trigonometri;</li><li>nomor 33–50: integral pangkat tangen dan secan;</li><li>nomor 51–56: integral hasil kali sinus dan kosinus;</li><li>nomor 57–68: beragam integral yang memerlukan identitas trigonometri.</li></ul>
-</div>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis integral trigonometri pada bab ini dan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Integral fungsi trigonometri dasar</p><ol start="1"><li><span class="math inline">\(\displaystyle\int\left(3\sin2x-\cos\frac x3\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int\tan3x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sec2x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\csc\frac x2\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{\pi/3}\tan x\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–11: Pangkat sinus dan kosinus</p><ol start="6"><li><span class="math inline">\(\displaystyle\int\sin^5x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sin^2x\cos^3x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\cos^23x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sin^4x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sin^3x\sqrt{\cos x}\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 12–16: Pangkat tangen dan secan</p><ol start="12"><li><span class="math inline">\(\displaystyle\int\tan^2x\sec^2x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sec^6x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\tan^5x\sec x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\tan^4x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{\pi/4}\sec^4x\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–20: Hasil kali sinus dan kosinus</p><ol start="17"><li><span class="math inline">\(\displaystyle\int\sin3x\cos5x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sin2x\sin4x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\cos x\cos7x\,dx\)</span></li><li>Tunjukkan bahwa untuk bilangan bulat positif <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>, <span class="math inline">\(\int_{-\pi}^{\pi}\cos mx\cos nx\,dx\)</span> bernilai <span class="math inline">\(0\)</span> jika <span class="math inline">\(m\neq n\)</span> dan <span class="math inline">\(\pi\)</span> jika <span class="math inline">\(m=n\)</span>.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 8.3.</p>
