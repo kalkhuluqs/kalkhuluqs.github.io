@@ -1,287 +1,111 @@
-<p class="intro">Aturan penjumlahan pada Bab 1 hanya berlaku untuk himpunan yang saling lepas. Prinsip inklusi dan eksklusi memperluasnya ke himpunan yang beririsan dengan menambah dan mengurangi ukuran irisan secara bergantian. Bab ini juga menerapkannya untuk menghitung fungsi surjektif dan derangement.</p>
-<h2>Pendahuluan</h2><p class="lead">Aturan penjumlahan hanya berlaku untuk himpunan yang saling lepas. Bagian ini meninjau kembali aturan tersebut, lalu memperluasnya untuk dua dan tiga himpunan yang beririsan.</p>
-<h3>Prinsip penjumlahan</h3><p class="lead">Untuk himpunan yang saling lepas, banyak anggota gabungannya cukup diperoleh dengan menjumlahkan banyak anggota setiap himpunan.</p>
-<div class="box thm"><p class="lb">Teorema 11.1 (Prinsip penjumlahan)</p><p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> adalah himpunan berhingga dengan <span class="math inline">\(A\cap B=\varnothing\)</span>, maka <span class="math inline">\(|A\cup B|=|A|+|B|\)</span>.</p>
+<p class="intro">Aturan penjumlahan pada Bab 1 hanya berlaku untuk himpunan yang saling lepas. Dalam banyak persoalan, himpunan-himpunan yang terlibat saling beririsan, misalnya bilangan yang habis dibagi <span class="math inline">\(2\)</span> dan bilangan yang habis dibagi <span class="math inline">\(3\)</span>. Prinsip inklusi dan eksklusi memperbaiki penghitungan ganda yang timbul dengan menambahkan dan mengurangkan ukuran irisan secara bergantian. Bab ini membahas prinsip tersebut untuk dua, tiga, dan banyak himpunan, bentuknya untuk menghitung objek yang tidak memiliki sifat mana pun, serta penerapannya pada keterbagian, fungsi phi Euler, penyelesaian bilangan bulat berbatas, fungsi surjektif, bilangan Stirling jenis kedua, dan susunan acak.</p>
+<h2>Dua dan Tiga Himpunan</h2>
+<p class="lead">Jika dua himpunan beririsan, menjumlahkan ukurannya menghitung unsur irisan dua kali. Koreksinya adalah mengurangkan ukuran irisan satu kali.</p>
+<p>Untuk himpunan berhingga yang saling lepas, <span class="math inline">\(|A_1\cup\cdots\cup A_k|=|A_1|+\cdots+|A_k|\)</span>. Ini adalah aturan penjumlahan dalam bahasa himpunan.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md11-001.svg" alt="Himpunan-himpunan yang saling lepas"><figcaption>Aturan penjumlahan untuk himpunan saling lepas.</figcaption></figure>
+<div class="box thm"><p class="lb">Teorema 11.1 (Prinsip inklusi dan eksklusi untuk dua himpunan)</p>
+<p>Untuk himpunan berhingga <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>,
+<span class="math display">\[|A\cup B|=|A|+|B|-|A\cap B|.\]</span></p>
 </div>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md11-001.svg"/></figure>
-<p>Setiap anggota gabungan dihitung tepat satu kali karena kedua himpunan saling lepas. Jika kedua himpunan beririsan, penjumlahan langsung menghitung anggota irisan dua kali.</p>
-<h3>Prinsip inklusi dan eksklusi untuk dua himpunan</h3><p class="lead">Jika dua himpunan beririsan, anggota irisannya terhitung dua kali ketika banyak anggota keduanya dijumlahkan, sehingga perlu dikurangkan satu kali.</p>
-<div class="box thm"><p class="lb">Teorema 11.2 (PIE untuk dua himpunan)</p><p>Untuk setiap dua himpunan berhingga <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>, berlaku <span class="math display">\[|A\cup B|=|A|+|B|-|A\cap B|.\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Himpunan <span class="math inline">\(A\cup B\)</span> adalah gabungan saling lepas dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\setminus A\)</span>, sedangkan <span class="math inline">\(B\)</span> adalah gabungan saling lepas dari <span class="math inline">\(B\setminus A\)</span> dan <span class="math inline">\(A\cap B\)</span>. Jadi <span class="math inline">\(|A\cup B|=|A|+|B|-|A\cap B|\)</span>.</p>
 </div>
-<p>Jumlahkan <span class="math inline">\(|A|\)</span> dan <span class="math inline">\(|B|\)</span> sebagai langkah inklusi. Kurangi <span class="math inline">\(|A\cap B|\)</span> satu kali sebagai langkah eksklusi. Setelah koreksi, setiap anggota gabungan dihitung tepat satu kali.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md11-002.svg"/></figure>
-<p class="lead">Contoh berikut menerapkan prinsip inklusi dan eksklusi untuk dua himpunan pada data keanggotaan klub.</p><div class="box ex"><p class="lb">Contoh 11.1</p><p>Dari <span class="math inline">\(60\)</span> mahasiswa, sebanyak <span class="math inline">\(32\)</span> mengikuti klub pemrograman, <span class="math inline">\(28\)</span> mengikuti klub matematika, dan <span class="math inline">\(12\)</span> mengikuti keduanya. Tentukan banyak mahasiswa yang:</p>
-<ol>
-<li><p>mengikuti sedikitnya satu klub;</p></li>
-<li><p>tidak mengikuti klub mana pun;</p></li>
-<li><p>mengikuti tepat satu klub.</p></li>
-</ol>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Misalkan <span class="math inline">\(S\)</span> adalah seluruh mahasiswa, <span class="math inline">\(A\)</span> anggota klub pemrograman, dan <span class="math inline">\(B\)</span> anggota klub matematika. Data irisan <span class="math inline">\(|A\cap B|=12\)</span> sudah termasuk di dalam <span class="math inline">\(|A|=32\)</span> dan <span class="math inline">\(|B|=28\)</span>.</p></details></div>
-<h3>Pembahasan: dua kelompok peserta</h3>
-<p>Dengan PIE, banyak mahasiswa yang mengikuti sedikitnya satu klub adalah <span class="math display">\[|A\cup B|=32+28-12=48.\]</span> Banyak mahasiswa yang tidak mengikuti klub mana pun adalah <span class="math inline">\(|S|-|A\cup B|=60-48=12\)</span>. Banyak mahasiswa yang mengikuti tepat satu klub adalah <span class="math display">\[|A\setminus B|+|B\setminus A|
-=(32-12)+(28-12)=36.\]</span> Keempat kelompok saling lepas berukuran <span class="math inline">\(20\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(12\)</span>, dan <span class="math inline">\(12\)</span>, dengan jumlah <span class="math inline">\(60\)</span>.</p>
-<h3>PIE untuk tiga himpunan</h3><p class="lead">Untuk tiga himpunan, koreksinya dilakukan dalam dua tahap: irisan setiap dua himpunan dikurangkan, lalu irisan ketiganya ditambahkan kembali.</p>
-<div class="box thm"><p class="lb">Teorema 11.3</p><p>Untuk himpunan berhingga <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span>, <span class="math display">\[\begin{aligned}
-|A\cup B\cup C|
-&amp;=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.
-\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md11-002.svg" alt="Diagram Venn dua himpunan yang beririsan"><figcaption>Diagram Venn dua himpunan.</figcaption></figure>
+<div class="box ex"><p class="lb">Contoh 11.1</p>
+<p>Dari <span class="math inline">\(60\)</span> mahasiswa, <span class="math inline">\(32\)</span> mengikuti klub pemrograman, <span class="math inline">\(28\)</span> mengikuti klub matematika, dan <span class="math inline">\(12\)</span> mengikuti keduanya. Tentukan banyak mahasiswa yang mengikuti sedikitnya satu klub, yang tidak mengikuti klub mana pun, dan yang mengikuti tepat satu klub.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> berturut-turut anggota klub pemrograman dan klub matematika. Banyak mahasiswa yang mengikuti sedikitnya satu klub adalah <span class="math inline">\(|A\cup B|=32+28-12=48\)</span>, sehingga <span class="math inline">\(60-48=12\)</span> mahasiswa tidak mengikuti klub mana pun. Banyak yang mengikuti tepat satu klub adalah <span class="math inline">\((32-12)+(28-12)=36\)</span>. Keempat kelompok saling lepas berukuran <span class="math inline">\(20\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(12\)</span>, dan <span class="math inline">\(12\)</span>, dengan jumlah <span class="math inline">\(60\)</span>.</p>
+</details>
 </div>
-<p>Jumlahkan banyak anggota masing-masing himpunan. Kurangi banyak anggota semua irisan dua himpunan. Tambahkan kembali banyak anggota irisan ketiga himpunan.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md11-003.svg"/></figure>
-<p>Angka pada diagram menyatakan banyak himpunan yang memuat anggota pada daerah tersebut. Anggota tepat satu himpunan dihitung <span class="math inline">\(1\)</span> kali. Anggota tepat dua himpunan dihitung <span class="math inline">\(2-1=1\)</span> kali. Anggota ketiga himpunan dihitung <span class="math inline">\(3-3+1=1\)</span> kali. Anggota di luar gabungan tidak dihitung.</p>
-<h2>Prinsip Inklusi dan Eksklusi</h2><p class="lead">Pola pada dua dan tiga himpunan dapat diperumum untuk sembarang banyak himpunan. Bentuk umum inilah yang disebut prinsip inklusi dan eksklusi.</p>
-<h3>PIE untuk banyak himpunan</h3><p class="lead">Pola penambahan dan pengurangan secara bergantian tersebut berlaku untuk sembarang banyak himpunan.</p>
-<div class="box thm"><p class="lb">Teorema 11.4 (Prinsip inklusi dan eksklusi)</p><p>Untuk <span class="math inline">\(q\geq2\)</span> himpunan berhingga <span class="math inline">\(A_1,\ldots,A_q\)</span>, <span class="math display">\[\begin{aligned}
-\left|\bigcup_{i=1}^{q}A_i\right|
-&amp;=\sum_{i=1}^{q}|A_i|
--\sum_{1\leq i&lt;j\leq q}|A_i\cap A_j|\quad+\sum_{1\leq i&lt;j&lt;k\leq q}|A_i\cap A_j\cap A_k|
--\cdots\\
-&amp;\quad+(-1)^{q+1}|A_1\cap\cdots\cap A_q|.
-\end{aligned}\]</span></p>
+<p>Untuk tiga himpunan, penjumlahan <span class="math inline">\(|A|+|B|+|C|\)</span> menghitung unsur pada irisan dua himpunan dua kali dan unsur pada irisan ketiganya tiga kali. Mengurangkan ketiga irisan dua himpunan memperbaiki kelompok pertama, tetapi menghapus seluruh hitungan unsur pada irisan ketiganya, sehingga irisan itu harus ditambahkan kembali:
+<span class="math display">\[|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.\]</span></p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md11-003.svg" alt="Diagram Venn tiga himpunan"><figcaption>Diagram Venn tiga himpunan.</figcaption></figure>
+<h2>Prinsip Inklusi dan Eksklusi Umum</h2>
+<p class="lead">Pola bergantian tambah dan kurang berlanjut untuk banyak himpunan berapa pun.</p>
+<div class="box thm"><p class="lb">Teorema 11.2 (Prinsip inklusi dan eksklusi)</p>
+<p>Untuk himpunan berhingga <span class="math inline">\(A_1,\ldots,A_n\)</span>,
+<span class="math display">\[\left|\bigcup_{i=1}^{n}A_i\right|=\sum_{i}|A_i|-\sum_{i&lt;j}|A_i\cap A_j|+\sum_{i&lt;j&lt;k}|A_i\cap A_j\cap A_k|-\cdots+(-1)^{n+1}|A_1\cap\cdots\cap A_n|.\]</span></p>
 </div>
-<p>Irisan sejumlah ganjil himpunan bertanda positif, sedangkan irisan sejumlah genap himpunan bertanda negatif. Setiap kombinasi indeks dihitung sekali; urutan indeks tidak diperhitungkan.</p>
-<h3>Bukti PIE</h3>
-<p>Ambil anggota <span class="math inline">\(x\)</span> yang berada dalam tepat <span class="math inline">\(r\geq1\)</span> dari <span class="math inline">\(q\)</span> himpunan. Anggota <span class="math inline">\(x\)</span> dihitung <span class="math inline">\(\binom rk\)</span> kali pada jumlah semua irisan <span class="math inline">\(k\)</span> himpunan. Jadi, kontribusi total <span class="math inline">\(x\)</span> pada ruas kanan PIE adalah <span class="math display">\[\binom r1-\binom r2+\cdots+(-1)^{r+1}\binom rr
-=1-(1-1)^r=1.\]</span> Jika <span class="math inline">\(x\)</span> tidak berada dalam himpunan mana pun, kontribusinya <span class="math inline">\(0\)</span>. Dengan demikian, setiap anggota gabungan dihitung tepat satu kali dan anggota di luar gabungan tidak dihitung.</p>
-<h3>Langkah penggunaan PIE</h3>
-<p>(1) Tentukan himpunan semesta dan objek yang akan dihitung. (2) Nyatakan syarat-syarat sebagai himpunan bagian yang sesuai. (3) Hitung banyak anggota setiap himpunan dan irisan-irisan yang diperlukan. (4) Substitusikan ke rumus PIE dengan tanda yang berselang-seling. (5) Gunakan komplemen jika yang ditanyakan adalah objek yang tidak memenuhi satu pun syarat.</p>
-<p class="lead">Prinsip inklusi dan eksklusi sering dipakai untuk menghitung bilangan yang habis dibagi oleh beberapa bilangan.</p><div class="box ex"><p class="lb">Contoh 11.2 (Keterbagian bilangan)</p><p>Misalkan <span class="math inline">\(S=\{1,2,\ldots,500\}\)</span>. Tentukan banyak bilangan dalam <span class="math inline">\(S\)</span> yang habis dibagi oleh <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, atau <span class="math inline">\(5\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>, definisikan <span class="math inline">\(B_k=\{x\in S:k\mid x\}\)</span>. Banyak kelipatan <span class="math inline">\(k\)</span> di dalam <span class="math inline">\(S\)</span> adalah <span class="math inline">\(|B_k|=\left\lfloor500/k\right\rfloor\)</span>. Suatu bilangan habis dibagi oleh <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> jika dan hanya jika habis dibagi oleh <span class="math inline">\(\operatorname{KPK}(a,b)\)</span>. Karena itu, <span class="math inline">\(B_a\cap B_b=B_{\operatorname{KPK}(a,b)}\)</span>; yang dicari adalah <span class="math inline">\(|B_2\cup B_3\cup B_5|\)</span>.</p></details></div>
-<h3>Pembahasan: menghitung semua irisan</h3>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Himpunan</th>
-<th style="text-align: left;">Perhitungan</th>
-<th style="text-align: left;">Banyak anggota</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(B_2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/2\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(250\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(B_3\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/3\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(166\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(B_5\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/5\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(100\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(B_2\cap B_3=B_6\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/6\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(83\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(B_2\cap B_5=B_{10}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/10\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(50\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(B_3\cap B_5=B_{15}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/15\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(33\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(B_2\cap B_3\cap B_5=B_{30}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\lfloor500/30\rfloor\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(16\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Cukup ditunjukkan bahwa setiap unsur <span class="math inline">\(x\)</span> dari gabungan dihitung tepat sekali oleh ruas kanan. Misalkan <span class="math inline">\(x\)</span> termuat dalam tepat <span class="math inline">\(r\ge1\)</span> himpunan. Maka <span class="math inline">\(x\)</span> dihitung <span class="math inline">\(\binom r1\)</span> kali pada jumlah pertama, <span class="math inline">\(\binom r2\)</span> kali pada jumlah kedua, dan seterusnya. Jadi kontribusinya adalah
+<span class="math display">\[\binom r1-\binom r2+\binom r3-\cdots+(-1)^{r+1}\binom rr=1-(1-1)^r=1,\]</span>
+menurut teorema binomial.</p>
 </div>
-<p>Gunakan KPK untuk setiap irisan. Perkalian pembagi hanya dapat langsung digunakan ketika pembaginya saling relatif prima.</p>
-<h3>Pembahasan: sedikitnya satu dan tidak satu pun</h3>
-<p>Dengan PIE tiga himpunan, <span class="math display">\[\begin{aligned}
-|B_2\cup B_3\cup B_5|
-&amp;=(250+166+100)-(83+50+33)+16\\
-&amp;=366.
-\end{aligned}\]</span> Jadi, terdapat <span class="math inline">\(366\)</span> bilangan yang habis dibagi oleh sedikitnya satu dari <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>. Banyak bilangan yang tidak habis dibagi oleh satu pun dari <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span> adalah <span class="math display">\[|S\setminus(B_2\cup B_3\cup B_5)|=500-366=134.\]</span> Pertanyaan tentang <em>tepat satu</em> dan <em>tepat dua</em> memerlukan koreksi penghitungan yang berbeda.</p>
-<h2>PIE untuk Komplemen</h2><p class="lead">Sering kali yang ingin dihitung justru banyak objek yang tidak memenuhi satu pun sifat. Dengan menerapkan prinsip inklusi dan eksklusi pada komplemen, banyak tersebut dapat dihitung, misalnya pada masalah solusi bilangan bulat dengan batas atas.</p>
-<h3>PIE untuk irisan komplemen</h3><p class="lead">Dengan mengambil komplemen terhadap himpunan semesta, prinsip inklusi dan eksklusi menghitung banyak anggota yang tidak termuat dalam satu pun himpunan.</p>
-<div class="box thm"><p class="lb">Teorema 11.5 (Irisan komplemen)</p><p>Misalkan <span class="math inline">\(A_1,\ldots,A_q\subseteq S\)</span> dan <span class="math inline">\(\overline A_i=S\setminus A_i\)</span>. Maka <span class="math display">\[\begin{aligned}
-\left|\bigcap_{i=1}^{q}\overline A_i\right|
-&amp;=|S|-\sum_{i=1}^{q}|A_i|
-+\sum_{1\leq i&lt;j\leq q}|A_i\cap A_j|-\sum_{1\leq i&lt;j&lt;k\leq q}|A_i\cap A_j\cap A_k|
-+\cdots\\
-&amp;\quad+(-1)^q|A_1\cap\cdots\cap A_q|.
-\end{aligned}\]</span></p>
+<p>Dalam praktik, prinsip ini sering dipakai dalam bentuk komplemen. Misalkan <span class="math inline">\(S\)</span> himpunan semesta berhingga dan <span class="math inline">\(A_1,\ldots,A_n\subseteq S\)</span> himpunan objek yang memiliki sifat ke-<span class="math inline">\(1\)</span> sampai ke-<span class="math inline">\(n\)</span>. Banyak objek yang tidak memiliki satu pun sifat adalah
+<span class="math display">\[\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|=|S|-\sum_i|A_i|+\sum_{i&lt;j}|A_i\cap A_j|-\cdots+(-1)^n|A_1\cap\cdots\cap A_n|.\]</span>
+Jika ukuran irisan hanya bergantung pada banyak himpunan yang diiriskan, misalnya setiap irisan <span class="math inline">\(k\)</span> himpunan berukuran <span class="math inline">\(N_k\)</span>, rumusnya menyederhana menjadi <span class="math inline">\(\sum_{k=0}^{n}(-1)^k\binom nkN_k\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 11.2</p>
+<p>Misalkan <span class="math inline">\(S=\{1,2,\ldots,500\}\)</span>. Tentukan banyak bilangan di <span class="math inline">\(S\)</span> yang habis dibagi <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, atau <span class="math inline">\(5\)</span>, dan banyak bilangan yang tidak habis dibagi satu pun di antaranya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(B_d\)</span> himpunan kelipatan <span class="math inline">\(d\)</span> di <span class="math inline">\(S\)</span>, sehingga <span class="math inline">\(|B_d|=\lfloor500/d\rfloor\)</span>. Bilangan habis dibagi <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> yang relatif prima tepat ketika habis dibagi <span class="math inline">\(ab\)</span>. Jadi
+<span class="math display">\[|B_2\cup B_3\cup B_5|=(250+166+100)-(83+50+33)+16=366,\]</span>
+dan banyak bilangan yang tidak habis dibagi <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, maupun <span class="math inline">\(5\)</span> adalah <span class="math inline">\(500-366=134\)</span>.</p>
+</details>
 </div>
-<p>Menurut hukum De Morgan, <span class="math inline">\(\bigcap_i\overline A_i=S\setminus\bigcup_i A_i\)</span>. Ruas kiri menghitung anggota <span class="math inline">\(S\)</span> yang tidak berada di himpunan <span class="math inline">\(A_i\)</span> mana pun. Rumus diperoleh dengan mengurangkan ukuran gabungan dari <span class="math inline">\(|S|\)</span>.</p>
-<h3>Solusi bilangan bulat tak negatif tanpa batas atas</h3><p class="lead">Sebelum menangani batas atas, kita ingat kembali banyak solusi tanpa batas atas, yang diperoleh dengan metode bintang dan sekat.</p>
-<div class="box thm"><p class="lb">Teorema 11.6 (Metode bintang dan sekat)</p><p>Untuk bilangan bulat <span class="math inline">\(N\geq0\)</span> dan <span class="math inline">\(r\geq1\)</span>, banyak solusi bilangan bulat tak negatif dari <span class="math display">\[x_1+x_2+\cdots+x_r=N\]</span> adalah <span class="math inline">\(\displaystyle\binom{N+r-1}{r-1}\)</span>.</p>
+<h2>Fungsi Phi Euler dan Saringan Eratosthenes</h2>
+<p class="lead">Penerapan klasik prinsip inklusi dan eksklusi dalam teori bilangan adalah menghitung bilangan yang relatif prima terhadap suatu bilangan, dan menghitung bilangan prima.</p>
+<p>Fungsi <b>phi Euler</b> <span class="math inline">\(\varphi(n)\)</span> menyatakan banyak bilangan di <span class="math inline">\(\{1,\ldots,n\}\)</span> yang relatif prima terhadap <span class="math inline">\(n\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 11.3</p>
+<p>Jika <span class="math inline">\(n=p_1^{a_1}p_2^{a_2}\cdots p_r^{a_r}\)</span> dengan <span class="math inline">\(p_1,\ldots,p_r\)</span> prima berbeda, maka
+<span class="math display">\[\varphi(n)=n\left(1-\frac{1}{p_1}\right)\left(1-\frac{1}{p_2}\right)\cdots\left(1-\frac{1}{p_r}\right).\]</span></p>
 </div>
-<p>Gunakan <span class="math inline">\(N\)</span> bintang dan <span class="math inline">\(r-1\)</span> sekat. Banyak bintang di setiap bagian menyatakan nilai satu variabel. Memilih posisi sekat di antara <span class="math inline">\(N+r-1\)</span> posisi menghasilkan <span class="math inline">\(\binom{N+r-1}{r-1}\)</span> susunan. Untuk <span class="math inline">\(x_1+x_2+x_3=15\)</span>, tanpa batas atas, banyak solusinya adalah <span class="math inline">\(\binom{17}{2}=136\)</span>.</p>
-<p class="lead">Batas atas pada peubah dapat ditangani dengan menghitung solusi yang melanggar batas, lalu mengurangkannya dari seluruh solusi.</p><div class="box ex"><p class="lb">Contoh 11.3</p><p>Tentukan banyak solusi bilangan bulat tak negatif dari <span class="math display">\[x_1+x_2+x_3=15\]</span> dengan batasan <span class="math inline">\(x_1\leq5\)</span>, <span class="math inline">\(x_2\leq6\)</span>, dan <span class="math inline">\(x_3\leq7\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Rumus bintang dan sekat menghitung semua solusi tanpa memperhatikan batas atas. Pelanggaran batas atas berturut-turut adalah <span class="math inline">\(x_1\geq6\)</span>, <span class="math inline">\(x_2\geq7\)</span>, dan <span class="math inline">\(x_3\geq8\)</span>. Hitung solusi yang tidak memenuhi satu pun sifat pelanggaran tersebut dengan PIE untuk komplemen.</p><p>Misalkan <span class="math inline">\(S=\{(x_1,x_2,x_3)\in\mathbb Z_{\geq0}^{\,3}:x_1+x_2+x_3=15\}\)</span>. Definisikan himpunan <span class="math display">\[\begin{aligned}
-A_1&amp;=\{x\in S:x_1\geq6\},\\
-A_2&amp;=\{x\in S:x_2\geq7\},\\
-A_3&amp;=\{x\in S:x_3\geq8\}.
-\end{aligned}\]</span> Solusi yang dicari adalah <span class="math inline">\(S\setminus(A_1\cup A_2\cup A_3)\)</span>. Banyak seluruh solusi adalah <span class="math inline">\(|S|=\binom{17}{2}=136\)</span>. Untuk menghitung irisan, kurangi variabel yang melanggar dengan ambang minimal pelanggarannya.</p></details></div>
-<h3>Pembahasan: satu batas dilanggar</h3>
-<p>Untuk himpunan <span class="math inline">\(A_1\)</span>, gunakan substitusi <span class="math inline">\(y_1=x_1-6\geq0\)</span> sehingga <span class="math inline">\(y_1+x_2+x_3=9\)</span>. Dengan cara yang sama, diperoleh <span class="math display">\[\begin{aligned}
-|A_1|&amp;=\binom{9+2}{2}=\binom{11}{2}=55,\\
-|A_2|&amp;=\binom{8+2}{2}=\binom{10}{2}=45,\\
-|A_3|&amp;=\binom{7+2}{2}=\binom{9}{2}=36.
-\end{aligned}\]</span> Maka <span class="math inline">\(|A_1|+|A_2|+|A_3|=55+45+36=136\)</span>. Penjumlahan ketiga ukuran menghitung berulang solusi yang melanggar lebih dari satu batas.</p>
-<h3>Pembahasan: dua dan tiga batas dilanggar</h3>
-<p>Untuk <span class="math inline">\(A_1\cap A_2\)</span>, substitusi <span class="math inline">\(y_1=x_1-6\)</span> dan <span class="math inline">\(y_2=x_2-7\)</span> menghasilkan <span class="math inline">\(y_1+y_2+x_3=2\)</span>. Ketiga irisan dua himpunan memberikan <span class="math display">\[\begin{aligned}
-|A_1\cap A_2|&amp;=\binom{15-6-7+2}{2}=\binom42=6,\\
-|A_1\cap A_3|&amp;=\binom{15-6-8+2}{2}=\binom32=3,\\
-|A_2\cap A_3|&amp;=\binom{15-7-8+2}{2}=\binom22=1.
-\end{aligned}\]</span> Jadi, <span class="math inline">\(\sum_{i&lt;j}|A_i\cap A_j|=6+3+1=10\)</span>. Ketiga pelanggaran sekaligus mensyaratkan <span class="math inline">\(x_1+x_2+x_3\geq6+7+8=21&gt;15\)</span>. Maka <span class="math inline">\(|A_1\cap A_2\cap A_3|=0\)</span>.</p>
-<h3>Pembahasan: hasil solusi berbatas</h3>
-<p>Dengan rumus untuk tidak satu pun sifat, <span class="math display">\[\begin{aligned}
-|S\setminus(A_1\cup A_2\cup A_3)|&amp;=|S|-\sum_{i=1}^3|A_i|+\sum_{i&lt;j}|A_i\cap A_j|\\
-&amp;\quad-|A_1\cap A_2\cap A_3|\\
-&amp;=136-136+10-0=10.
-\end{aligned}\]</span> Jadi, terdapat <strong>10 solusi</strong> yang memenuhi semua batas atas. Pemeriksaan lain: tetapkan <span class="math inline">\(a=5-x_1\)</span>, <span class="math inline">\(b=6-x_2\)</span>, dan <span class="math inline">\(c=7-x_3\)</span>. Persamaan berubah menjadi <span class="math inline">\(a+b+c=3\)</span>. Setiap solusi tak negatif persamaan baru memenuhi <span class="math inline">\(a\leq3\)</span>, <span class="math inline">\(b\leq3\)</span>, <span class="math inline">\(c\leq3\)</span>, sehingga batas semula otomatis terpenuhi. Banyaknya adalah <span class="math inline">\(\binom52=10\)</span>.</p>
-<h2>Aplikasi: Banyaknya Fungsi Surjektif</h2><p class="lead">Penerapan pertama prinsip inklusi dan eksklusi adalah menghitung fungsi surjektif, yaitu fungsi yang setiap anggota kodomainnya memiliki prapeta.</p>
-<h3>Fungsi surjektif dan distribusi objek</h3><p class="lead">Fungsi surjektif berpadanan dengan distribusi objek ke dalam kotak sehingga tidak ada kotak yang kosong.</p>
-<div class="box def"><p class="lb">Definisi 11.1 (Fungsi surjektif)</p><p>Fungsi <span class="math inline">\(f:A\to B\)</span> disebut <strong>surjektif</strong> atau <em>onto</em> jika setiap <span class="math inline">\(b\in B\)</span> merupakan nilai <span class="math inline">\(f(a)\)</span> untuk sedikitnya satu <span class="math inline">\(a\in A\)</span>. Dengan kata lain, <span class="math inline">\(f(A)=B\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Sebuah bilangan tidak relatif prima terhadap <span class="math inline">\(n\)</span> tepat ketika habis dibagi salah satu <span class="math inline">\(p_i\)</span>. Misalkan <span class="math inline">\(A_i\)</span> himpunan kelipatan <span class="math inline">\(p_i\)</span> di <span class="math inline">\(\{1,\ldots,n\}\)</span>. Irisan <span class="math inline">\(A_{i_1}\cap\cdots\cap A_{i_k}\)</span> adalah himpunan kelipatan <span class="math inline">\(p_{i_1}\cdots p_{i_k}\)</span>, berukuran <span class="math inline">\(n/(p_{i_1}\cdots p_{i_k})\)</span>. Bentuk komplemen prinsip inklusi dan eksklusi memberikan
+<span class="math display">\[\varphi(n)=n-\sum_i\frac{n}{p_i}+\sum_{i&lt;j}\frac{n}{p_ip_j}-\cdots=n\prod_{i=1}^{r}\left(1-\frac1{p_i}\right).\]</span></p>
 </div>
-<p>Menghitung fungsi surjektif setara dengan mendistribusikan objek berbeda ke kotak berbeda tanpa kotak kosong. Contohnya, menempatkan pekerjaan berbeda kepada pegawai berbeda sehingga setiap pegawai mendapat sedikitnya satu pekerjaan. Untai panjang <span class="math inline">\(m\)</span> yang memuat seluruh <span class="math inline">\(n\)</span> simbol juga menyatakan fungsi surjektif dari himpunan posisi ke himpunan simbol. Jika <span class="math inline">\(|A|=m&lt;n=|B|\)</span>, tidak ada fungsi surjektif <span class="math inline">\(A\to B\)</span>.</p>
-<h3>Banyak fungsi surjektif</h3><p class="lead">Prinsip inklusi dan eksklusi, yang diterapkan pada fungsi-fungsi yang melewatkan sebagian unsur kodomain, menghasilkan rumus berikut.</p>
-<div class="box thm"><p class="lb">Teorema 11.7</p><p>Untuk <span class="math inline">\(m,n\geq1\)</span>, banyak fungsi surjektif dari <span class="math inline">\(m\)</span> unsur ke <span class="math inline">\(n\)</span> unsur adalah <span class="math display">\[\operatorname{Onto}(m,n)=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m.\]</span> Khusus untuk <span class="math inline">\(m\geq n\geq2\)</span>, <span class="math display">\[\begin{aligned}
-\operatorname{Onto}(m,n)=n^m-\binom n1(n-1)^m+\binom n2(n-2)^m-\cdots+(-1)^{n-1}\binom n{n-1}.
-\end{aligned}\]</span></p>
+<p>Sebagai contoh, <span class="math inline">\(\varphi(360)=360\cdot\tfrac12\cdot\tfrac23\cdot\tfrac45=96\)</span>. Gagasan yang sama mendasari <b>saringan Eratosthenes</b>. Bilangan komposit <span class="math inline">\(m\le100\)</span> memiliki faktor prima <span class="math inline">\(p\le\sqrt{100}=10\)</span>, yaitu <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, atau <span class="math inline">\(7\)</span>. Jadi banyak prima di antara <span class="math inline">\(2,\ldots,100\)</span> sama dengan <span class="math inline">\(4\)</span> (yaitu <span class="math inline">\(2,3,5,7\)</span> sendiri) ditambah banyak bilangan di <span class="math inline">\(\{2,\ldots,100\}\)</span> yang tidak habis dibagi satu pun dari keempat prima itu. Dengan prinsip inklusi dan eksklusi, banyak bilangan di <span class="math inline">\(\{1,\ldots,100\}\)</span> yang tidak habis dibagi <span class="math inline">\(2,3,5,7\)</span> adalah
+<span class="math display">\[100-(50+33+20+14)+(16+10+7+6+4+2)-(3+2+1+0)+0=22.\]</span>
+Bilangan <span class="math inline">\(1\)</span> termasuk di dalamnya, sehingga banyak prima tidak lebih dari <span class="math inline">\(100\)</span> adalah <span class="math inline">\(4+22-1=25\)</span>.</p>
+<h2>Penyelesaian Bilangan Bulat Berbatas</h2>
+<p class="lead">Rumus bintang dan sekat menghitung penyelesaian tanpa batas atas. Batas atas ditangani dengan memandang setiap pelanggaran sebagai sebuah sifat.</p>
+<p>Ingat bahwa banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+\cdots+x_k=r\)</span> adalah <span class="math inline">\(\binom{r+k-1}{k-1}\)</span>. Pelanggaran batas <span class="math inline">\(x_i\ge c_i+1\)</span> dihitung dengan substitusi <span class="math inline">\(y_i=x_i-(c_i+1)\)</span>, yang mengurangi ruas kanan.</p>
+<div class="box ex"><p class="lb">Contoh 11.3</p>
+<p>Tentukan banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+x_2+x_3=15\)</span> dengan <span class="math inline">\(x_1\le5\)</span>, <span class="math inline">\(x_2\le6\)</span>, dan <span class="math inline">\(x_3\le7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tanpa batas atas ada <span class="math inline">\(\binom{17}{2}=136\)</span> penyelesaian. Misalkan <span class="math inline">\(A_1\)</span>, <span class="math inline">\(A_2\)</span>, <span class="math inline">\(A_3\)</span> berturut-turut himpunan penyelesaian dengan <span class="math inline">\(x_1\ge6\)</span>, <span class="math inline">\(x_2\ge7\)</span>, dan <span class="math inline">\(x_3\ge8\)</span>. Dengan substitusi, <span class="math inline">\(|A_1|=\binom{11}{2}=55\)</span>, <span class="math inline">\(|A_2|=\binom{10}{2}=45\)</span>, dan <span class="math inline">\(|A_3|=\binom92=36\)</span>. Untuk irisan dua himpunan, <span class="math inline">\(|A_1\cap A_2|=\binom42=6\)</span>, <span class="math inline">\(|A_1\cap A_3|=\binom32=3\)</span>, dan <span class="math inline">\(|A_2\cap A_3|=\binom22=1\)</span>. Irisan ketiganya kosong karena <span class="math inline">\(6+7+8&gt;15\)</span>. Jadi banyak penyelesaian yang dicari adalah
+<span class="math display">\[136-(55+45+36)+(6+3+1)-0=10.\]</span>
+Hasil ini dapat diperiksa dengan substitusi <span class="math inline">\(a=5-x_1\)</span>, <span class="math inline">\(b=6-x_2\)</span>, <span class="math inline">\(c=7-x_3\)</span>, yang mengubah persoalan menjadi <span class="math inline">\(a+b+c=3\)</span> dengan <span class="math inline">\(a,b,c\ge0\)</span>; banyaknya <span class="math inline">\(\binom52=10\)</span>.</p>
+</details>
 </div>
-<p>Karena <span class="math inline">\(m&gt;0\)</span>, suku terakhir <span class="math inline">\(0^m\)</span> bernilai <span class="math inline">\(0\)</span>.</p>
-<h3>Bukti rumus fungsi surjektif dengan PIE</h3>
-<p>Misalkan <span class="math inline">\(B=\{b_1,\ldots,b_n\}\)</span> dan <span class="math inline">\(S\)</span> himpunan semua fungsi <span class="math inline">\(A\to B\)</span>. Maka <span class="math inline">\(|S|=n^m\)</span>. Untuk setiap <span class="math inline">\(i\)</span>, definisikan <span class="math inline">\(A_i=\{f\in S:b_i\notin f(A)\}\)</span>, yaitu himpunan fungsi yang tidak menggunakan nilai <span class="math inline">\(b_i\)</span>. Jika <span class="math inline">\(k\)</span> nilai tertentu dihindari, setiap anggota domain memiliki <span class="math inline">\(n-k\)</span> pilihan nilai, sehingga ukuran irisan yang bersesuaian adalah <span class="math inline">\((n-k)^m\)</span>. Terdapat <span class="math inline">\(\binom nk\)</span> pilihan kumpulan <span class="math inline">\(k\)</span> nilai tersebut. Fungsi surjektif adalah anggota <span class="math inline">\(S\setminus\bigcup_i A_i\)</span>. Dengan PIE untuk komplemen, <span class="math display">\[\operatorname{Onto}(m,n)=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m.\]</span></p>
-<p class="lead">Rumus banyak fungsi surjektif dapat dipakai untuk masalah pembagian tugas berikut.</p><div class="box ex"><p class="lb">Contoh 11.4</p><p>Lima pekerjaan berbeda akan diberikan kepada empat pegawai berbeda. Setiap pekerjaan dikerjakan oleh tepat satu pegawai. Berapa banyak pembagian jika setiap pegawai mendapat sedikitnya satu pekerjaan?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Pekerjaan membentuk domain, sedangkan pegawai membentuk kodomain. Pegawai boleh memperoleh lebih dari satu pekerjaan. Syarat setiap pegawai memperoleh pekerjaan berarti fungsi penugasan harus surjektif.</p><p>Dengan rumus fungsi surjektif, <span class="math display">\[\begin{aligned}
-\operatorname{Onto}(5,4)
-&amp;=4^5-\binom41 3^5+\binom42 2^5-\binom43 1^5\\
-&amp;=1024-972+192-4=240.
-\end{aligned}\]</span> Pemeriksaan: pembagian jumlah pekerjaan harus berbentuk <span class="math inline">\((2,1,1,1)\)</span>. Pilih pegawai yang memperoleh dua pekerjaan dalam <span class="math inline">\(4\)</span> cara, pilih dua pekerjaan dalam <span class="math inline">\(\binom52\)</span> cara, lalu bagikan tiga pekerjaan lain dalam <span class="math inline">\(3!\)</span> cara. Hasilnya adalah <span class="math inline">\(4\binom52\,3!=240\)</span>.</p></details></div>
-<h2>Aplikasi: Permutasi dan Derangement</h2><p class="lead">Penerapan kedua adalah menghitung derangement, yaitu permutasi yang tidak menyisakan satu pun objek pada posisi semula.</p>
-<h3>Menghitung permutasi yang memuat blok tertentu</h3>
-<p>Suatu rangkaian huruf berurutan dengan urutan internal yang sudah ditentukan dapat diperlakukan sebagai satu objek. Pada permutasi <span class="math inline">\(N\)</span> huruf berbeda, mewajibkan sebuah blok sepanjang <span class="math inline">\(\ell\)</span> menghasilkan <span class="math inline">\((N-\ell+1)!\)</span> susunan. Jika beberapa blok menggunakan huruf yang saling lepas, setiap blok dapat disatukan secara bersamaan. Banyak objek tersisa adalah <span class="math inline">\(N-\sum_j(\ell_j-1)\)</span>. Untuk menghitung susunan yang menghindari semua blok, terapkan PIE pada sifat memuat blok tersebut. Jika dua pola berbagi huruf, periksa dahulu apakah keduanya dapat muncul bersamaan. Ukuran irisan tidak selalu diperoleh hanya dengan menyatukan blok.</p>
-<h3>Derangement dan titik tetap</h3><p class="lead">Masalah derangement memerlukan pengertian titik tetap suatu permutasi.</p>
-<div class="box def"><p class="lb">Definisi 11.2 (Derangement)</p><p>Titik <span class="math inline">\(i\)</span> disebut <strong>titik tetap</strong> permutasi <span class="math inline">\(\pi\)</span> jika <span class="math inline">\(\pi(i)=i\)</span>. Sebuah <strong>derangement</strong> adalah permutasi tanpa titik tetap. Banyak derangement pada <span class="math inline">\(n\)</span> objek ditulis <span class="math inline">\(D_n\)</span>.</p>
+<h2>Fungsi Surjektif dan Bilangan Stirling Jenis Kedua</h2>
+<p class="lead">Membagikan objek berbeda ke kotak berbeda sehingga tidak ada kotak kosong sama dengan menghitung fungsi surjektif.</p>
+<div class="box thm"><p class="lb">Teorema 11.4</p>
+<p>Banyak fungsi surjektif dari himpunan berukuran <span class="math inline">\(m\)</span> ke himpunan berukuran <span class="math inline">\(n\)</span> adalah
+<span class="math display">\[\operatorname{Onto}(m,n)=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m.\]</span></p>
 </div>
-<p>Terhadap urutan asal <span class="math inline">\(12345\)</span>, permutasi <span class="math inline">\(21453\)</span> merupakan derangement karena tidak ada unsur yang tetap di tempat semula. Permutasi <span class="math inline">\(21543\)</span> bukan derangement karena unsur <span class="math inline">\(4\)</span> tetap pada posisi keempat. Untuk <span class="math inline">\(n=3\)</span>, hanya ada dua derangement, yaitu <span class="math inline">\(231\)</span> dan <span class="math inline">\(312\)</span>, sehingga <span class="math inline">\(D_3=2\)</span>. Gunakan konvensi <span class="math inline">\(D_0=1\)</span>; untuk satu objek, <span class="math inline">\(D_1=0\)</span>.</p>
-<h3>Rumus banyak derangement</h3><p class="lead">Dengan menerapkan prinsip inklusi dan eksklusi pada himpunan permutasi yang memiliki titik tetap, diperoleh rumus berikut.</p>
-<div class="box thm"><p class="lb">Teorema 11.8</p><p>Untuk <span class="math inline">\(n\geq0\)</span>, banyak derangement dari <span class="math inline">\(n\)</span> objek berbeda adalah <span class="math display">\[\begin{aligned}
-D_n
-&amp;=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)!=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}.
-\end{aligned}\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ada <span class="math inline">\(n^m\)</span> fungsi seluruhnya. Misalkan <span class="math inline">\(A_i\)</span> himpunan fungsi yang tidak memetakan apa pun ke unsur ke-<span class="math inline">\(i\)</span> kodomain. Irisan <span class="math inline">\(k\)</span> himpunan seperti itu adalah himpunan fungsi ke <span class="math inline">\(n-k\)</span> unsur sisanya, berukuran <span class="math inline">\((n-k)^m\)</span>. Fungsi surjektif adalah fungsi yang tidak termuat dalam <span class="math inline">\(A_i\)</span> mana pun, sehingga rumusnya diperoleh dari bentuk komplemen.</p>
 </div>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
-<th style="text-align: right;">0</th>
-<th style="text-align: right;">1</th>
-<th style="text-align: right;">2</th>
-<th style="text-align: right;">3</th>
-<th style="text-align: right;">4</th>
-<th style="text-align: right;">5</th>
-<th style="text-align: right;">6</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(D_n\)</span></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">265</td>
-</tr>
-</tbody>
-</table></div>
+<div class="box ex"><p class="lb">Contoh 11.4</p>
+<p>Lima pekerjaan berbeda dibagikan kepada empat pegawai sehingga setiap pegawai mendapat sedikitnya satu pekerjaan. Ada berapa cara?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Banyaknya adalah <span class="math inline">\(\operatorname{Onto}(5,4)=4^5-4\cdot3^5+6\cdot2^5-4\cdot1^5=1024-972+192-4=240\)</span>. Pemeriksaan langsung: satu pegawai pasti mendapat dua pekerjaan dan tiga lainnya masing-masing satu, sehingga banyaknya <span class="math inline">\(4\cdot\binom52\cdot3!=240\)</span>.</p>
+</details>
 </div>
-<p>Tanda berselang-seling mengoreksi permutasi yang memiliki satu atau lebih titik tetap.</p>
-<h3>Bukti rumus derangement</h3>
-<p>Misalkan <span class="math inline">\(S\)</span> himpunan seluruh permutasi <span class="math inline">\(n\)</span> objek. Maka <span class="math inline">\(|S|=n!\)</span>. Untuk setiap <span class="math inline">\(i\)</span>, definisikan <span class="math inline">\(A_i=\{\pi\in S:\pi(i)=i\}\)</span>, yaitu himpunan permutasi yang menetapkan unsur <span class="math inline">\(i\)</span>. Jika <span class="math inline">\(k\)</span> unsur tertentu ditetapkan, <span class="math inline">\(n-k\)</span> unsur lainnya bebas dipermutasi. Karena itu, ukuran irisannya <span class="math inline">\((n-k)!\)</span>. Terdapat <span class="math inline">\(\binom nk\)</span> pilihan kumpulan <span class="math inline">\(k\)</span> unsur yang ditetapkan. Derangement tidak berada dalam satu pun <span class="math inline">\(A_i\)</span>. Dengan PIE untuk komplemen, <span class="math display">\[D_n=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)!
-=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}.\]</span></p>
-<p class="lead">Persoalan topi adalah contoh klasik derangement.</p><div class="box ex"><p class="lb">Contoh 11.5 (Persoalan topi)</p><p>Sebanyak <span class="math inline">\(n\)</span> orang menitipkan topi, masing-masing satu topi. Ketika topi dikembalikan, seluruh <span class="math inline">\(n!\)</span> pembagian topi dianggap memiliki peluang yang sama. Tentukan peluang bahwa tidak ada orang yang menerima topinya sendiri.</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Pasangkan setiap topi dengan pemilik asalnya. Pembagian topi merupakan permutasi, sedangkan tidak ada pemilik yang mendapat topinya sendiri berarti tidak ada titik tetap. Kejadian yang diinginkan terdiri atas seluruh derangement.</p></details></div>
-<h3>Pembahasan: peluang tidak ada topi yang tepat</h3>
-<p>Banyak pembagian yang memenuhi syarat adalah <span class="math inline">\(D_n\)</span>. Karena seluruh pembagian berpeluang sama, <span class="math display">\[\mathbb P(\text{tidak ada topi yang tepat})
-=\frac{D_n}{n!}
-=\sum_{k=0}^{n}\frac{(-1)^k}{k!}.\]</span> Dari deret eksponensial, <span class="math inline">\(\displaystyle e^{-1}=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!}\)</span>. Jadi, ketika <span class="math inline">\(n\to\infty\)</span>, peluang tersebut menuju <span class="math inline">\(e^{-1}\approx0{,}367879\)</span>. Untuk <span class="math inline">\(n\geq1\)</span>, sifat deret berselang-seling memberikan batas galat <span class="math display">\[\left|\frac{D_n}{n!}-\frac1e\right|&lt;\frac1{(n+1)!}.\]</span></p>
-<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
-<div class="box soal"><p class="lb">Soal 11.1</p><p>Sebanyak <span class="math inline">\(102\)</span> siswa mengikuti ujian Bahasa Mandarin, Bahasa Inggris, dan Matematika. Sebanyak <span class="math inline">\(92\)</span> siswa lulus Bahasa Mandarin, <span class="math inline">\(75\)</span> lulus Bahasa Inggris, dan <span class="math inline">\(63\)</span> lulus Matematika. Diketahui bahwa:</p>
-<ol>
-<li><p>paling banyak <span class="math inline">\(65\)</span> siswa lulus Bahasa Mandarin dan Bahasa Inggris;</p></li>
-<li><p>paling banyak <span class="math inline">\(54\)</span> siswa lulus Bahasa Mandarin dan Matematika;</p></li>
-<li><p>paling banyak <span class="math inline">\(48\)</span> siswa lulus Bahasa Inggris dan Matematika.</p></li>
-</ol>
-<p>Tentukan banyak maksimum siswa yang mungkin lulus ketiga mata pelajaran. Buktikan bahwa nilai maksimum tersebut dapat dicapai.</p>
+<p>Jika kotak-kotaknya identik, setiap pembagian ke kotak tak kosong terhitung <span class="math inline">\(n!\)</span> kali dalam <span class="math inline">\(\operatorname{Onto}(m,n)\)</span>, sesuai banyak cara memberi nama kotak. Bilangan
+<span class="math display">\[S(m,n)=\frac{1}{n!}\operatorname{Onto}(m,n)=\frac{1}{n!}\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m\]</span>
+disebut <b>bilangan Stirling jenis kedua</b>; bilangan ini menyatakan banyak partisi himpunan berukuran <span class="math inline">\(m\)</span> menjadi <span class="math inline">\(n\)</span> blok tak kosong. Misalnya <span class="math inline">\(S(5,4)=240/24=10\)</span>, dan <span class="math inline">\(S(4,2)=\frac12(16-2\cdot1)=7\)</span>. Bilangan ini juga memenuhi relasi <span class="math inline">\(S(m,n)=S(m-1,n-1)+nS(m-1,n)\)</span>, yang diperoleh dengan memperhatikan apakah unsur terakhir membentuk blok sendiri.</p>
+<h2>Susunan Acak</h2>
+<p class="lead">Persoalan klasik: berapa peluang tidak ada satu orang pun yang menerima kembali topinya sendiri?</p>
+<p>Permutasi <span class="math inline">\(\sigma\)</span> dari <span class="math inline">\(\{1,\ldots,n\}\)</span> disebut <b>susunan acak</b> (<i>derangement</i>) jika <span class="math inline">\(\sigma(i)\ne i\)</span> untuk setiap <span class="math inline">\(i\)</span>, yaitu tidak memiliki titik tetap. Banyaknya ditulis <span class="math inline">\(D_n\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 11.5</p>
+<p>Untuk setiap <span class="math inline">\(n\ge1\)</span>,
+<span class="math display">\[D_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}=n!\left(1-\frac1{1!}+\frac1{2!}-\cdots+\frac{(-1)^n}{n!}\right).\]</span></p>
 </div>
-<div class="box soal"><p class="lb">Soal 11.2</p><p>Misalkan <span class="math inline">\(A,B,C\subseteq S\)</span>, dengan <span class="math inline">\(S\)</span> berhingga dan <span class="math inline">\(\overline A=S\setminus A\)</span>, <span class="math inline">\(\overline B=S\setminus B\)</span>.</p>
-<ol>
-<li><p>Buktikan bahwa <span class="math inline">\(|\overline A\cap\overline B\cap C|=|C|-|A\cap C|-|B\cap C|+|A\cap B\cap C|\)</span>.</p></li>
-<li><p>Gunakan identitas tersebut untuk menentukan banyak bilangan dalam <span class="math inline">\(\{1,\ldots,1000\}\)</span> yang habis dibagi oleh <span class="math inline">\(3\)</span>, tetapi tidak habis dibagi oleh <span class="math inline">\(5\)</span> maupun <span class="math inline">\(7\)</span>.</p></li>
-</ol>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_i\)</span> himpunan permutasi dengan <span class="math inline">\(\sigma(i)=i\)</span>. Irisan <span class="math inline">\(k\)</span> himpunan seperti itu terdiri atas permutasi yang menetapkan <span class="math inline">\(k\)</span> unsur tertentu, berukuran <span class="math inline">\((n-k)!\)</span>. Bentuk komplemen memberikan <span class="math inline">\(D_n=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)!=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}\)</span>.</p>
 </div>
-<div class="box soal"><p class="lb">Soal 11.3</p><p>Tentukan banyak bilangan bulat positif yang merupakan pembagi dari sedikitnya satu di antara tiga bilangan <span class="math inline">\(10^{60}, 20^{50}, 30^{40}\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 11.5</p>
+<p>Sebanyak <span class="math inline">\(n\)</span> orang menitipkan topi, dan topi dikembalikan secara acak sehingga semua <span class="math inline">\(n!\)</span> cara pengembalian sama mungkin. Tentukan peluang tidak ada orang yang menerima topinya sendiri, lalu tentukan limitnya untuk <span class="math inline">\(n\to\infty\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Peluangnya <span class="math inline">\(\dfrac{D_n}{n!}=\displaystyle\sum_{k=0}^{n}\frac{(-1)^k}{k!}\)</span>. Deret ini adalah jumlah parsial deret Maclaurin <span class="math inline">\(e^{-1}\)</span>, sehingga peluangnya menuju <span class="math inline">\(e^{-1}\approx0{,}3679\)</span>. Karena deretnya berselang-seling, galatnya tidak melebihi <span class="math inline">\(\frac{1}{(n+1)!}\)</span>; untuk <span class="math inline">\(n\ge6\)</span> peluangnya sudah sama dengan <span class="math inline">\(e^{-1}\)</span> sampai tiga angka desimal. Akibat menarik lainnya adalah <span class="math inline">\(D_n\)</span> sama dengan bilangan bulat terdekat ke <span class="math inline">\(n!/e\)</span>; misalnya <span class="math inline">\(D_4=9\)</span> dan <span class="math inline">\(D_5=44\)</span>.</p>
+</details>
 </div>
-<div class="box soal"><p class="lb">Soal 11.4</p><p>Tentukan banyak bilangan bulat positif yang kurang dari <span class="math inline">\(10000\)</span> dan tidak berbentuk <span class="math inline">\(a^k\)</span> untuk bilangan bulat <span class="math inline">\(a\geq1\)</span> dan <span class="math inline">\(k\geq2\)</span>. Jadi, seluruh pangkat sempurna dengan eksponen sedikitnya dua harus dikecualikan.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.5</p><p>Bilangan bulat positif disebut <em>bebas kuadrat</em> jika tidak habis dibagi oleh kuadrat bilangan bulat yang lebih besar dari <span class="math inline">\(1\)</span>. Tentukan banyak bilangan bebas kuadrat yang kurang dari <span class="math inline">\(100\)</span>.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.6</p><p>Misalkan <span class="math inline">\(n=p_1^{a_1}\cdots p_r^{a_r}\)</span>, dengan <span class="math inline">\(p_1,\ldots,p_r\)</span> prima berbeda dan <span class="math inline">\(a_i\geq1\)</span>. Definisikan <span class="math inline">\(\varphi(n)\)</span> sebagai banyak bilangan <span class="math inline">\(t\in\{1,\ldots,n\}\)</span> yang relatif prima terhadap <span class="math inline">\(n\)</span>. Buktikan dengan PIE bahwa <span class="math display">\[\varphi(n)=n\prod_{i=1}^{r}\left(1-\frac1{p_i}\right).\]</span></p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.7</p><p>Jumlah mahasiswa yang mengambil Kalkulus, Matematika Diskret, Struktur Data, dan Bahasa Pemrograman berturut-turut adalah <span class="math inline">\(507\)</span>, <span class="math inline">\(292\)</span>, <span class="math inline">\(312\)</span>, dan <span class="math inline">\(344\)</span>. Di antara mereka, sebanyak <span class="math inline">\(14\)</span> mengambil Kalkulus dan Struktur Data, <span class="math inline">\(213\)</span> mengambil Kalkulus dan Bahasa Pemrograman, <span class="math inline">\(211\)</span> mengambil Matematika Diskret dan Struktur Data, serta <span class="math inline">\(43\)</span> mengambil Matematika Diskret dan Bahasa Pemrograman. Tidak ada mahasiswa yang mengambil Kalkulus dan Matematika Diskret secara bersamaan. Tidak ada pula mahasiswa yang mengambil Struktur Data dan Bahasa Pemrograman secara bersamaan. Tentukan banyak mahasiswa yang mengambil sedikitnya satu dari keempat mata kuliah tersebut.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.8</p><p>Lima himpunan masing-masing memiliki <span class="math inline">\(10000\)</span> anggota. Setiap irisan dua himpunan memiliki <span class="math inline">\(1000\)</span> anggota, setiap irisan tiga himpunan memiliki <span class="math inline">\(100\)</span> anggota, setiap irisan empat himpunan memiliki <span class="math inline">\(10\)</span> anggota, dan irisan kelima himpunan memiliki <span class="math inline">\(1\)</span> anggota. Tentukan ukuran gabungan kelima himpunan tersebut.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.9</p><p>Seseorang memiliki enam teman. Ketika makan malam di suatu restoran, ia bertemu setiap teman sebanyak <span class="math inline">\(12\)</span> kali, setiap pasangan teman <span class="math inline">\(6\)</span> kali, setiap tiga teman <span class="math inline">\(4\)</span> kali, setiap empat teman <span class="math inline">\(3\)</span> kali, setiap lima teman <span class="math inline">\(2\)</span> kali, dan keenam teman <span class="math inline">\(1\)</span> kali. Ia juga makan di restoran itu <span class="math inline">\(8\)</span> kali tanpa bertemu satu pun temannya. Berapa kali ia makan di restoran tersebut seluruhnya?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.10</p><p>Misalkan <span class="math inline">\(r,n\in\mathbb N\)</span> dengan <span class="math inline">\(r\geq n\)</span>.</p>
-<ol>
-<li><p>Tentukan banyak cara mendistribusikan <span class="math inline">\(r\)</span> objek identik ke dalam <span class="math inline">\(n\)</span> kotak berbeda sehingga tidak ada kotak kosong.</p></li>
-<li><p>Hitung persoalan yang sama menggunakan PIE untuk membuktikan identitas <span class="math display">\[\sum_{i=0}^{n-1}(-1)^i\binom ni
-\binom{r+n-i-1}{r}
-=\binom{r-1}{n-1}.\]</span></p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 11.11</p><p>Misalkan <span class="math inline">\(B\subseteq A\)</span>, dengan <span class="math inline">\(|A|=n\)</span>, <span class="math inline">\(|B|=m\)</span>, dan <span class="math inline">\(m\leq r\leq n\)</span>.</p>
-<ol>
-<li><p>Tentukan banyak himpunan bagian <span class="math inline">\(X\subseteq A\)</span> yang memenuhi <span class="math inline">\(|X|=r\)</span> dan <span class="math inline">\(B\subseteq X\)</span>.</p></li>
-<li><p>Gunakan PIE untuk memperoleh hasil yang sama dan buktikan <span class="math display">\[\binom{n-m}{n-r}
-=\sum_{i=0}^{m}(-1)^i\binom mi\binom{n-i}{r}.\]</span></p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 11.12</p><p>Tentukan banyak solusi bilangan bulat dari <span class="math display">\[x_1+x_2+x_3+x_4=20\]</span> dengan batasan <span class="math inline">\(1\leq x_1\leq5, 0\leq x_2\leq7,
-4\leq x_3\leq8, 2\leq x_4\leq6\)</span>. Tuliskan substitusi yang menghilangkan batas bawah sebelum menerapkan PIE.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.13</p><p>Tentukan banyak rute terpendek dari <span class="math inline">\(X\)</span> ke <span class="math inline">\(Y\)</span> pada kisi berikut jika ruas <span class="math inline">\(AB\)</span>, <span class="math inline">\(BC\)</span>, dan <span class="math inline">\(BD\)</span> seluruhnya dihapus. Ruas yang dihapus ditunjukkan dengan garis tebal.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md11-004.svg"/></figure><p>Gunakan <span class="math inline">\(X=(0,0)\)</span>, <span class="math inline">\(Y=(8,4)\)</span>, <span class="math inline">\(A=(2,1)\)</span>, <span class="math inline">\(B=(3,1)\)</span>, <span class="math inline">\(C=(3,2)\)</span>, dan <span class="math inline">\(D=(4,1)\)</span>.</p></div>
-<div class="box soal"><p class="lb">Soal 11.14</p><p>Tentukan banyak susunan berbeda dari multihimpunan <span class="math display">\[\{a,a,a,b,b,b,c,c,c\}\]</span> sedemikian sehingga tidak ada dua huruf berurutan yang sama.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.15</p><p>Tentukan banyak permutasi dari seluruh <span class="math inline">\(26\)</span> huruf alfabet Inggris yang tidak memuat satu pun dari kata <code>fish</code>, <code>rat</code>, dan <code>bird</code> sebagai blok huruf berurutan. Setiap huruf digunakan tepat sekali.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.16</p><p>Untuk <span class="math inline">\(n\in\mathbb N\)</span>:</p>
-<ol>
-<li><p>Tentukan banyak untai biner panjang <span class="math inline">\(n\)</span> yang tidak memuat blok <span class="math inline">\(01\)</span>.</p></li>
-<li><p>Gunakan PIE untuk membuktikan <span class="math display">\[n+1=\sum_{i=0}^{\lfloor n/2\rfloor}
-(-1)^i\binom{n-i}{i}\,2^{n-2i}.\]</span></p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 11.17</p><p>Tentukan banyak susunan linear dari <span class="math inline">\(n\)</span> pasangan berbeda <span class="math inline">\(\{H_i,W_i\}\)</span>, <span class="math inline">\(1\leq i\leq n\)</span>, dengan syarat <span class="math inline">\(H_i\)</span> tidak bersebelahan dengan <span class="math inline">\(W_i\)</span> untuk setiap <span class="math inline">\(i\)</span>. Seluruh <span class="math inline">\(2n\)</span> orang berbeda.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.18</p><p>Sebanyak <span class="math inline">\(n\)</span> anak laki-laki datang bersama ayah dan ibunya masing-masing. Seluruh <span class="math inline">\(3n\)</span> orang berbeda. Mereka dibagi menjadi <span class="math inline">\(n\)</span> kelompok yang tidak diberi label; setiap kelompok berisi satu anak, satu ayah, dan satu ibu. Tentukan banyak pembagian jika tidak ada anak yang satu kelompok dengan kedua orang tuanya sekaligus. Seorang anak boleh satu kelompok dengan tepat satu orang tuanya.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.19</p><p>Tujuh pekerjaan berbeda akan diberikan kepada tiga pegawai berbeda. Setiap pekerjaan dikerjakan oleh tepat satu pegawai. Tentukan banyak pembagian jika setiap pegawai memperoleh sedikitnya satu pekerjaan dan pekerjaan yang paling sulit harus diberikan kepada pegawai terbaik.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 11.20</p><p>Gunakan <span class="math inline">\(D_0=1\)</span> dan <span class="math inline">\(D_1=0\)</span>.</p>
-<ol>
-<li><p>Buktikan secara kombinatorial bahwa <span class="math inline">\(D_n=(n-1)(D_{n-1}+D_{n-2})\)</span> untuk <span class="math inline">\(n\geq2\)</span>.</p></li>
-<li><p>Gunakan hasil tersebut untuk membuktikan <span class="math inline">\(D_n=nD_{n-1}+(-1)^n\)</span> untuk <span class="math inline">\(n\geq1\)</span>.</p></li>
-<li><p>Buktikan bahwa untuk <span class="math inline">\(n\geq1\)</span>, <span class="math inline">\(D_n\)</span> genap jika dan hanya jika <span class="math inline">\(n\)</span> ganjil.</p></li>
-</ol>
-</div>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Prinsip inklusi dan eksklusi</p><ol start="1"><li>Sebanyak <span class="math inline">\(102\)</span> siswa mengikuti ujian Bahasa Mandarin, Bahasa Inggris, dan Matematika; <span class="math inline">\(92\)</span> lulus Bahasa Mandarin, <span class="math inline">\(75\)</span> lulus Bahasa Inggris, dan <span class="math inline">\(63\)</span> lulus Matematika. Paling banyak <span class="math inline">\(65\)</span> lulus Mandarin dan Inggris, paling banyak <span class="math inline">\(54\)</span> lulus Mandarin dan Matematika, dan paling banyak <span class="math inline">\(48\)</span> lulus Inggris dan Matematika. Tentukan banyak maksimum siswa yang lulus ketiganya dan tunjukkan bahwa nilai ini dapat dicapai.</li><li>Jumlah mahasiswa yang mengambil Kalkulus, Matematika Diskret, Struktur Data, dan Bahasa Pemrograman berturut-turut <span class="math inline">\(507\)</span>, <span class="math inline">\(292\)</span>, <span class="math inline">\(312\)</span>, dan <span class="math inline">\(344\)</span>. Sebanyak <span class="math inline">\(14\)</span> mengambil Kalkulus dan Struktur Data, <span class="math inline">\(213\)</span> Kalkulus dan Bahasa Pemrograman, <span class="math inline">\(211\)</span> Matematika Diskret dan Struktur Data, <span class="math inline">\(43\)</span> Matematika Diskret dan Bahasa Pemrograman, serta tidak ada yang mengambil Kalkulus bersama Matematika Diskret maupun Struktur Data bersama Bahasa Pemrograman. Tentukan banyak mahasiswa yang mengambil sedikitnya satu mata kuliah.</li><li>Lima himpunan masing-masing berukuran <span class="math inline">\(10\,000\)</span>; setiap irisan dua, tiga, empat, dan lima himpunan berturut-turut berukuran <span class="math inline">\(1000\)</span>, <span class="math inline">\(100\)</span>, <span class="math inline">\(10\)</span>, dan <span class="math inline">\(1\)</span>. Tentukan ukuran gabungannya.</li><li>Seseorang bertemu setiap temannya <span class="math inline">\(12\)</span> kali, setiap pasangan teman <span class="math inline">\(6\)</span> kali, setiap tiga teman <span class="math inline">\(4\)</span> kali, setiap empat teman <span class="math inline">\(3\)</span> kali, setiap lima teman <span class="math inline">\(2\)</span> kali, dan keenam temannya <span class="math inline">\(1\)</span> kali ketika makan malam di sebuah restoran, serta <span class="math inline">\(8\)</span> kali tidak bertemu teman sama sekali. Berapa kali ia makan di restoran tersebut?</li><li>Buktikan bahwa <span class="math inline">\(|\overline A\cap\overline B\cap C|=|C|-|A\cap C|-|B\cap C|+|A\cap B\cap C|\)</span>, lalu tentukan banyak bilangan di <span class="math inline">\(\{1,\ldots,1000\}\)</span> yang habis dibagi <span class="math inline">\(3\)</span> tetapi tidak habis dibagi <span class="math inline">\(5\)</span> maupun <span class="math inline">\(7\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Teori bilangan</p><ol start="6"><li>Tentukan banyak bilangan bulat positif yang membagi sedikitnya satu di antara <span class="math inline">\(10^{60}\)</span>, <span class="math inline">\(20^{50}\)</span>, dan <span class="math inline">\(30^{40}\)</span>.</li><li>Tentukan banyak bilangan bulat positif kurang dari <span class="math inline">\(10\,000\)</span> yang bukan pangkat sempurna <span class="math inline">\(a^k\)</span> dengan <span class="math inline">\(k\ge2\)</span>.</li><li>Tentukan banyak bilangan bebas kuadrat yang kurang dari <span class="math inline">\(100\)</span>.</li><li>Hitung <span class="math inline">\(\varphi(1001)\)</span> dan <span class="math inline">\(\varphi(2^{10}\cdot3^5)\)</span>, lalu buktikan bahwa <span class="math inline">\(\varphi(n)\)</span> genap untuk <span class="math inline">\(n\ge3\)</span>.</li><li>Gunakan saringan Eratosthenes dan prinsip inklusi dan eksklusi untuk menentukan banyak bilangan prima yang tidak lebih dari <span class="math inline">\(200\)</span>.</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md11-004.svg" alt="Kisi dengan ruas AB, BC, dan BD yang ditebalkan"><figcaption>Kisi untuk Soal 13.</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 11–13: Penyelesaian berbatas dan lintasan pada kisi</p><ol start="11"><li>Tentukan banyak penyelesaian bilangan bulat <span class="math inline">\(x_1+x_2+x_3+x_4=20\)</span> dengan <span class="math inline">\(1\le x_1\le5\)</span>, <span class="math inline">\(0\le x_2\le7\)</span>, <span class="math inline">\(4\le x_3\le8\)</span>, dan <span class="math inline">\(2\le x_4\le6\)</span>.</li><li>Misalkan <span class="math inline">\(r\ge n\)</span>. Hitung banyak cara membagikan <span class="math inline">\(r\)</span> objek identik ke <span class="math inline">\(n\)</span> kotak berbeda tanpa kotak kosong dengan dua cara, lalu buktikan <span class="math inline">\(\sum_{i=0}^{n-1}(-1)^i\binom ni\binom{r+n-i-1}{r}=\binom{r-1}{n-1}\)</span>.</li><li>Tentukan banyak lintasan terpendek dari <span class="math inline">\(X=(0,0)\)</span> ke <span class="math inline">\(Y=(8,4)\)</span> pada kisi di atas jika ruas <span class="math inline">\(AB\)</span>, <span class="math inline">\(BC\)</span>, dan <span class="math inline">\(BD\)</span> dihapus, dengan <span class="math inline">\(A=(2,1)\)</span>, <span class="math inline">\(B=(3,1)\)</span>, <span class="math inline">\(C=(3,2)\)</span>, dan <span class="math inline">\(D=(4,1)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Fungsi surjektif, bilangan Stirling, dan susunan acak</p><ol start="14"><li>Tentukan banyak cara membagikan tujuh hadiah berbeda kepada empat anak sehingga setiap anak mendapat sedikitnya satu hadiah.</li><li>Hitung <span class="math inline">\(S(6,3)\)</span> dengan rumus inklusi dan eksklusi, lalu periksa dengan relasi <span class="math inline">\(S(m,n)=S(m-1,n-1)+nS(m-1,n)\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\sum_{n=0}^{m}S(m,n)\,x(x-1)\cdots(x-n+1)=x^m\)</span> untuk setiap bilangan bulat positif <span class="math inline">\(x\)</span> dengan menghitung banyak fungsi dari himpunan berukuran <span class="math inline">\(m\)</span> ke himpunan berukuran <span class="math inline">\(x\)</span>.</li><li>Tentukan banyak susunan multihimpunan <span class="math inline">\(\{a,a,a,b,b,b,c,c,c\}\)</span> sehingga tidak ada dua huruf sama yang bersebelahan.</li><li>Tentukan banyak permutasi ke-<span class="math inline">\(26\)</span> huruf alfabet yang tidak memuat kata <i>fish</i>, <i>rat</i>, maupun <i>bird</i> sebagai blok huruf berurutan.</li><li>Buktikan bahwa <span class="math inline">\(D_n=nD_{n-1}+(-1)^n\)</span> untuk <span class="math inline">\(n\ge1\)</span>, lalu hitung <span class="math inline">\(D_7\)</span>.</li><li>Sepuluh surat dimasukkan secara acak ke sepuluh amplop beralamat. Tentukan peluang tepat satu surat masuk ke amplop yang benar.</li></ol></div>
+<p class="note">Rujukan pada referensi utama: Rosen (2019), Subbab 8.5 dan 8.6; Chen dan Koh (1992), Subbab 4.1–4.2, 4.4–4.7.</p>

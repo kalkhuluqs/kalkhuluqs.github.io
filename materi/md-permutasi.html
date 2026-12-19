@@ -1,268 +1,133 @@
-<p class="intro">Bab sebelumnya menunjukkan bahwa tugas bertahap dihitung dengan aturan perkalian. Ketika tugas itu berupa menyusun atau memilih objek, perhitungannya menghasilkan dua konsep utama: permutasi, yang memperhatikan urutan, dan kombinasi, yang tidak memperhatikan urutan. Bab ini juga membahas perumumannya, yaitu susunan dengan unsur berulang dan pemilihan dengan pengulangan.</p>
-<h2>Permutasi</h2><p class="lead">Banyak masalah pencacahan berupa menyusun objek dalam urutan tertentu, seperti menentukan juara pertama, kedua, dan ketiga. Susunan yang memperhatikan urutan ini disebut permutasi. Bagian ini membahas permutasi tanpa dan dengan pengulangan, serta permutasi siklik untuk susunan melingkar.</p>
-<div class="box def"><p class="lb">Definisi 2.1 (Permutasi-\(k\))</p><p>Diberikan sebanyak <span class="math inline">\(n\)</span> objek berbeda. Sebuah permutasi-<span class="math inline">\(k\)</span> dari <span class="math inline">\(n\)</span> objek tersebut adalah jajaran dari <span class="math inline">\(k\)</span> objek yang urutannya diperhatikan. Banyaknya permutasi-<span class="math inline">\(k\)</span> dari <span class="math inline">\(n\)</span> objek berbeda tanpa pengulangan dinotasikan dengan <span class="math inline">\(P(n,k)\)</span>.</p>
+<p class="intro">Dua pertanyaan dasar dalam pencacahan adalah banyak cara <i>menyusun</i> objek dengan memperhatikan urutan dan banyak cara <i>memilih</i> objek tanpa memperhatikan urutan. Jawaban atas pertanyaan pertama adalah permutasi, sedangkan jawaban atas pertanyaan kedua adalah kombinasi. Bab ini membahas keduanya, termasuk permutasi melingkar, permutasi objek yang tidak semuanya berbeda, kombinasi dengan pengulangan, masalah distribusi objek ke dalam kotak, dan cara membangkitkan semua permutasi secara berurutan.</p>
+<h2>Permutasi</h2>
+<p class="lead">Permutasi adalah susunan berurutan. Mengubah urutan menghasilkan permutasi yang berbeda.</p>
+<div class="box def"><p class="lb">Definisi 2.1 (Permutasi-<span class="math inline">\(r\)</span>)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> himpunan dengan <span class="math inline">\(n\)</span> unsur dan <span class="math inline">\(0\le r\le n\)</span>. <b>Permutasi-<span class="math inline">\(r\)</span></b> dari <span class="math inline">\(A\)</span> adalah barisan terurut <span class="math inline">\(r\)</span> unsur berbeda dari <span class="math inline">\(A\)</span>. Banyak permutasi-<span class="math inline">\(r\)</span> dari himpunan berukuran <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(P(n,r)\)</span>. Permutasi-<span class="math inline">\(n\)</span> disebut juga <b>permutasi</b> dari <span class="math inline">\(A\)</span>.</p>
 </div>
-<p class="lead">Untuk melihat pengertian permutasi secara konkret, perhatikan susunan unsur-unsur sebuah himpunan kecil berikut.</p><div class="box ex"><p class="lb">Contoh 2.1</p><p>Misalkan <span class="math inline">\(S = \{1, 2, 3\}\)</span>. Susunan terurut <span class="math inline">\(3, 1, 2\)</span> adalah sebuah permutasi dari <span class="math inline">\(S\)</span>. Susunan terurut <span class="math inline">\(3, 2\)</span> adalah sebuah <span class="math inline">\(2\)</span>-permutasi dari <span class="math inline">\(S\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 2.1</p>
+<p>Untuk <span class="math inline">\(0\le r\le n\)</span>,
+<span class="math display">\[P(n,r)=n(n-1)(n-2)\cdots(n-r+1)=\frac{n!}{(n-r)!}.\]</span>
+Khususnya, banyak permutasi dari <span class="math inline">\(n\)</span> objek berbeda adalah <span class="math inline">\(P(n,n)=n!\)</span>.</p>
 </div>
-<p class="lead">Permutasi tidak harus memakai semua unsur. Contoh berikut mendaftar semua 2-permutasi dari himpunan tiga unsur.</p><div class="box ex"><p class="lb">Contoh 2.2</p><p>Misalkan <span class="math inline">\(S = \{a, b, c\}\)</span>. <span class="math inline">\(2\)</span>-permutasi dari <span class="math inline">\(S\)</span> adalah susunan terurut <span class="math inline">\(a, b\)</span>; <span class="math inline">\(a, c\)</span>; <span class="math inline">\(b, a\)</span>; <span class="math inline">\(b, c\)</span>; <span class="math inline">\(c, a\)</span>; dan <span class="math inline">\(c, b\)</span>. Oleh karena itu, terdapat enam <span class="math inline">\(2\)</span>-permutasi dari himpunan dengan tiga elemen ini. Berdasarkan aturan perkalian: <span class="math display">\[P(3, 2) = 3 \cdot 2 = 6\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Posisi pertama dapat diisi <span class="math inline">\(n\)</span> cara, posisi kedua <span class="math inline">\(n-1\)</span> cara karena unsur yang sudah dipakai tidak boleh dipakai lagi, dan seterusnya sampai posisi ke-<span class="math inline">\(r\)</span> yang dapat diisi <span class="math inline">\(n-r+1\)</span> cara. Menurut aturan perkalian, hasilnya adalah hasil kali bilangan-bilangan tersebut.</p>
 </div>
-<p class="lead">Rumus banyak permutasi-\(k\) dapat langsung dipakai untuk masalah penentuan juara.</p><div class="box ex"><p class="lb">Contoh 2.3</p><p>Berapa banyak cara untuk memilih pemenang hadiah pertama, kedua, dan ketiga dari 100 orang berbeda yang mengikuti kontes?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Karena urutan pemenang penting, banyak cara memilihnya adalah: <span class="math display">\[P(100, 3) = 100 \cdot 99 \cdot 98 = 970.200\]</span></p></details></div>
-<p class="lead">Contoh berikut adalah variasi masalah juara dalam bentuk pembagian medali.</p><div class="box ex"><p class="lb">Contoh 2.4</p><p>Delapan pelari berlomba (emas, perak, perunggu). Berapa banyak cara memberikan medali?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Banyak cara memberikan medali: <span class="math display">\[P(8, 3) = 8 \cdot 7 \cdot 6 = 336\]</span></p></details></div>
-<div class="box thm"><p class="lb">Teorema 2.1</p><p>Jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(k\)</span> dua bilangan bulat positif dengan <span class="math inline">\(k\leq n\)</span>, maka <span class="math display">\[P(n,k)=n(n-1)(n-2)\dots(n-k+1)=\frac{n!}{(n-k)!}.\]</span></p>
+<p>Dengan konvensi <span class="math inline">\(0!=1\)</span>, rumus tersebut juga berlaku untuk <span class="math inline">\(r=0\)</span>: hanya ada satu barisan kosong.</p>
+<div class="box ex"><p class="lb">Contoh 2.1</p>
+<p>Sepuluh pelari mengikuti final lomba lari. Berapa banyak kemungkinan susunan peraih medali emas, perak, dan perunggu?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Susunan peraih medali adalah barisan terurut tiga pelari berbeda dari sepuluh pelari, sehingga banyaknya <span class="math inline">\(P(10,3)=10\cdot9\cdot8=720\)</span>.</p>
+</details>
 </div>
-<p>Jika <span class="math inline">\(n\)</span> bilangan bulat positif, maka <span class="math display">\[1\cdot 2\cdot 3\cdots n=n!.\]</span> Selain itu, didefinisikan <span class="math inline">\(0!=1\)</span>.</p>
-<p class="lead">Ketika setiap anggota tim memegang jabatan yang berbeda, urutan pemilihan menjadi penting sehingga masalahnya adalah permutasi.</p><div class="box ex"><p class="lb">Contoh 2.5</p><p>Dari 10 mahasiswa akan dibentuk tim beranggotakan 4 orang berbeda yang terdiri dari satu ketua, satu wakil ketua, satu sekretaris, dan satu bendahara. Karena urutan jabatan diperhatikan, <span class="math display">\[P(10,4)=\frac{10!}{(10-4)!}=10\cdot 9\cdot 8\cdot 7=5040.\]</span></p>
+<p>Persoalan permutasi dengan syarat tambahan biasanya diselesaikan dengan menempatkan objek yang bersyarat lebih dahulu, atau dengan menganggap beberapa objek yang harus berdampingan sebagai satu blok.</p>
+<div class="box ex"><p class="lb">Contoh 2.2</p>
+<p>Enam laki-laki dan empat perempuan akan berbaris dalam satu baris. Berapa banyak susunan jika (a) keempat perempuan harus berdampingan; (b) tidak ada dua perempuan yang berdampingan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Anggap keempat perempuan sebagai satu blok. Blok tersebut bersama enam laki-laki membentuk <span class="math inline">\(7\)</span> objek yang dapat disusun dengan <span class="math inline">\(7!\)</span> cara, dan di dalam blok keempat perempuan dapat disusun dengan <span class="math inline">\(4!\)</span> cara. Jadi terdapat <span class="math inline">\(7!\cdot4!=5040\cdot24=120\,960\)</span> susunan.</p>
+<p>(b) Susun dahulu keenam laki-laki dengan <span class="math inline">\(6!\)</span> cara. Terbentuk <span class="math inline">\(7\)</span> celah, yaitu sebelum laki-laki pertama, di antara dua laki-laki, dan sesudah laki-laki terakhir. Setiap perempuan menempati celah yang berbeda, sehingga penempatannya adalah permutasi-<span class="math inline">\(4\)</span> dari <span class="math inline">\(7\)</span> celah. Jadi terdapat <span class="math inline">\(6!\cdot P(7,4)=720\cdot840=604\,800\)</span> susunan.</p>
+</details>
 </div>
-<p class="lead">Kadang beberapa objek harus selalu berdampingan. Cara yang umum adalah menganggap kelompok tersebut sebagai satu objek.</p><div class="box ex"><p class="lb">Contoh 2.6</p><p>Berapa banyak permutasi dari huruf-huruf <span class="math inline">\(ABCDEFGH\)</span> yang memuat string <span class="math inline">\(ABC\)</span>?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Karena huruf-huruf <span class="math inline">\(ABC\)</span> harus muncul sebagai satu blok, kita dapat mencari jawabannya dengan menghitung permutasi dari 6 objek, yaitu blok <span class="math inline">\(ABC\)</span> serta huruf individual <span class="math inline">\(D, E, F, G\)</span>, dan <span class="math inline">\(H\)</span>. Karena ke-6 objek ini dapat disusun dalam urutan apa saja: <span class="math display">\[\text{Total permutasi} = 6! = 720.\]</span></p></details></div>
-<h3>Permutasi Berulang</h3><p class="lead">Pada permutasi sebelumnya, setiap objek hanya boleh dipakai sekali. Jika objek boleh dipakai berulang, setiap posisi memiliki banyak pilihan yang sama.</p>
-<div class="box thm"><p class="lb">Teorema 2.2</p><p>Banyaknya permutasi-<span class="math inline">\(k\)</span> dari himpunan <span class="math inline">\(n\)</span> objek berbeda dengan pengulangan adalah <span class="math inline">\(n^k\)</span>.</p>
+<h2>Permutasi Melingkar</h2>
+<p class="lead">Pada susunan melingkar, tidak ada posisi pertama: yang penting hanyalah siapa duduk di sebelah siapa.</p>
+<p>Dua susunan <span class="math inline">\(r\)</span> objek pada sebuah lingkaran dianggap sama jika yang satu dapat diperoleh dari yang lain dengan rotasi. Setiap permutasi melingkar dapat "dipotong" di <span class="math inline">\(r\)</span> tempat untuk menghasilkan <span class="math inline">\(r\)</span> permutasi-<span class="math inline">\(r\)</span> yang berbeda, sehingga menurut aturan pembagian banyak <b>permutasi melingkar-<span class="math inline">\(r\)</span></b> dari <span class="math inline">\(n\)</span> objek adalah
+<span class="math display">\[Q(n,r)=\frac{P(n,r)}{r},\qquad\text{khususnya}\qquad Q(n,n)=(n-1)!.\]</span>
+Jika susunan juga dianggap sama apabila dibalik, seperti manik-manik pada kalung yang dapat dibalik, maka untuk <span class="math inline">\(n\ge3\)</span> banyaknya menjadi <span class="math inline">\((n-1)!/2\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 2.3</p>
+<p>Tujuh orang duduk mengelilingi meja bundar. Berapa banyak susunan yang membuat dua orang tertentu, <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>, tidak duduk bersebelahan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Seluruhnya ada <span class="math inline">\(Q(7,7)=6!=720\)</span> susunan. Untuk menghitung susunan dengan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> bersebelahan, anggap keduanya satu blok; blok tersebut bersama lima orang lain membentuk <span class="math inline">\(6\)</span> objek pada lingkaran, yang dapat disusun dengan <span class="math inline">\(5!=120\)</span> cara, dan di dalam blok <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dapat bertukar tempat. Jadi ada <span class="math inline">\(2\cdot120=240\)</span> susunan dengan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> bersebelahan, dan <span class="math inline">\(720-240=480\)</span> susunan dengan keduanya tidak bersebelahan.</p>
+</details>
 </div>
-<p class="lead">Permutasi berulang muncul secara alami pada barisan biner, karena setiap posisi dapat diisi angka yang sama.</p><div class="box ex"><p class="lb">Contoh 2.7</p><p>Berapa banyak barisan biner 5-angka?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Banyaknya barisan biner 5-angka adalah <span class="math display">\[2^5=32.\]</span></p></details></div>
-<p class="lead">Contoh berikut memperluas gagasan yang sama untuk string huruf.</p><div class="box ex"><p class="lb">Contoh 2.8</p><p>Berapa banyak string panjang <span class="math inline">\(r\)</span> yang dapat dibentuk dari huruf kapital alfabet Inggris?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Berdasarkan aturan perkalian, karena ada 26 huruf dan setiap huruf dapat digunakan berulang kali, terdapat sebanyak <span class="math inline">\(26^r\)</span> string.</p></details></div>
-<h3>Permutasi Siklik</h3><p class="lead">Ketika objek disusun melingkar, susunan yang hanya berbeda karena perputaran dianggap sama. Susunan seperti ini disebut permutasi siklik.</p>
-<div class="box def"><p class="lb">Definisi 2.2 (Permutasi Siklik)</p><p>Permutasi siklik adalah permutasi objek yang disusun melingkar. Dua permutasi siklik dikatakan ekuivalen jika yang satu dapat diperoleh dari yang lain melalui putaran.</p>
+<h2>Kombinasi</h2>
+<p class="lead">Kombinasi adalah pilihan tanpa urutan. Banyak kombinasi diperoleh dari banyak permutasi dengan menghilangkan pengaruh urutan.</p>
+<div class="box def"><p class="lb">Definisi 2.2 (Kombinasi-<span class="math inline">\(r\)</span>)</p>
+<p><b>Kombinasi-<span class="math inline">\(r\)</span></b> dari himpunan <span class="math inline">\(A\)</span> adalah himpunan bagian <span class="math inline">\(A\)</span> yang beranggotakan <span class="math inline">\(r\)</span> unsur. Banyak kombinasi-<span class="math inline">\(r\)</span> dari himpunan berukuran <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(C(n,r)\)</span> atau <span class="math inline">\(\binom nr\)</span>, dibaca "<span class="math inline">\(n\)</span> pilih <span class="math inline">\(r\)</span>".</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 2.3</p><p>Jika <span class="math inline">\(PS(n,k)\)</span> menyatakan banyak permutasi-<span class="math inline">\(k\)</span> siklik dari <span class="math inline">\(n\)</span> objek berbeda, maka <span class="math display">\[PS(n,k)=\frac{P(n,k)}{k}=\frac{n!}{k(n-k)!}.\]</span> Khususnya, <span class="math display">\[PS(n,n)=(n-1)!.\]</span></p>
+<div class="box thm"><p class="lb">Teorema 2.2</p>
+<p>Untuk <span class="math inline">\(0\le r\le n\)</span>,
+<span class="math display">\[\binom nr=\frac{P(n,r)}{r!}=\frac{n!}{r!\,(n-r)!}.\]</span>
+Akibatnya <span class="math inline">\(\binom nr=\binom n{n-r}\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 2.4 (Permutasi Siklik Tanpa Memperhatikan Arah)</p><p>Jika <span class="math inline">\(PS^{*}(n,k)\)</span> menyatakan banyak permutasi-<span class="math inline">\(k\)</span> siklik dari <span class="math inline">\(n\)</span> objek tanpa memperhatikan arah putaran, maka <span class="math display">\[PS^{*}(n,k)=\frac{PS(n,k)}{2}=\frac{n!}{2k(n-k)!}.\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap permutasi-<span class="math inline">\(r\)</span> diperoleh dengan memilih himpunan <span class="math inline">\(r\)</span> unsur lalu mengurutkannya. Menurut aturan perkalian, <span class="math inline">\(P(n,r)=\binom nr\cdot r!\)</span>. Kesamaan <span class="math inline">\(\binom nr=\binom n{n-r}\)</span> mengikuti dari rumus, atau dari bijeksi yang memasangkan setiap himpunan bagian dengan komplemennya.</p>
 </div>
-<p class="lead">Contoh berikut menggabungkan pemilihan objek dengan penyusunan melingkar.</p><div class="box ex"><p class="lb">Contoh 2.9</p><p>Dari 30 manik-manik berlabel <span class="math inline">\(1,2,3,\ldots,30\)</span> akan dibuat kalung yang terdiri dari 25 manik-manik berbeda. Berapa banyak kalung yang mungkin terbentuk?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Banyak kalung yang mungkin terbentuk adalah <span class="math display">\[PS^{*}(30,25)=\frac{30!}{2(25)(30-25)!}=\frac{30!}{3600}.\]</span></p></details></div>
-<h2>Kombinasi</h2><p class="lead">Pada masalah lain, urutan tidak penting; yang diperhatikan hanyalah objek mana yang terpilih, misalnya ketika memilih anggota tim. Pemilihan semacam ini disebut kombinasi. Bagian ini menurunkan rumus kombinasi dan membahas kombinasi dengan pengulangan.</p>
-<div class="box def"><p class="lb">Definisi 2.3 (Kombinasi-\(k\))</p><p>Diberikan sebanyak <span class="math inline">\(n\)</span> objek berbeda. Sebuah kombinasi-<span class="math inline">\(k\)</span> dari <span class="math inline">\(n\)</span> objek adalah pemilihan <span class="math inline">\(k\)</span> objek yang urutannya tidak diperhatikan. Banyaknya kombinasi-<span class="math inline">\(k\)</span> dari <span class="math inline">\(n\)</span> objek berbeda tanpa pengulangan dinotasikan dengan <span class="math inline">\(C(n,k)\)</span> atau <span class="math display">\[\binom{n}{k}.\]</span></p>
+<div class="box ex"><p class="lb">Contoh 2.4</p>
+<p>Dari <span class="math inline">\(7\)</span> laki-laki dan <span class="math inline">\(5\)</span> perempuan akan dibentuk panitia beranggotakan <span class="math inline">\(5\)</span> orang. Berapa banyak panitia yang memuat sedikitnya dua perempuan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bagi menurut banyak perempuan <span class="math inline">\(w\)</span> di panitia, <span class="math inline">\(w=2,3,4,5\)</span>:
+<span class="math display">\[\binom52\binom73+\binom53\binom72+\binom54\binom71+\binom55\binom70=350+210+35+1=596.\]</span>
+Cara lain adalah melalui komplemen. Seluruhnya ada <span class="math inline">\(\binom{12}5=792\)</span> panitia, dan panitia dengan paling banyak satu perempuan ada <span class="math inline">\(\binom75+\binom51\binom74=21+175=196\)</span>. Hasilnya sama, <span class="math inline">\(792-196=596\)</span>.</p>
+</details>
 </div>
-<p class="lead">Berbeda dengan permutasi, kombinasi tidak memperhatikan urutan. Contoh berikut memperlihatkan perbedaan tersebut.</p><div class="box ex"><p class="lb">Contoh 2.10</p><p>Misalkan <span class="math inline">\(S = \{1, 2, 3, 4\}\)</span>. Himpunan <span class="math inline">\(\{1, 3, 4\}\)</span> adalah sebuah <span class="math inline">\(3\)</span>-kombinasi dari <span class="math inline">\(S\)</span> (urutan elemen di dalam himpunan tidak penting).</p>
+<p>Kesalahan yang sering terjadi pada soal "sedikitnya" adalah memilih dua perempuan lebih dahulu lalu memilih tiga anggota lain secara bebas, yang menghasilkan <span class="math inline">\(\binom52\binom{10}3=1200\)</span>. Jawaban ini terlalu besar karena panitia dengan tiga perempuan atau lebih terhitung beberapa kali.</p>
+<h2>Permutasi dengan Pengulangan</h2>
+<p class="lead">Jika objek boleh dipakai berulang atau beberapa objek identik, rumus permutasi harus disesuaikan.</p>
+<p>Jika setiap unsur dari himpunan berukuran <span class="math inline">\(n\)</span> boleh dipakai berulang kali, banyak barisan dengan panjang <span class="math inline">\(r\)</span> adalah <span class="math inline">\(n^r\)</span> menurut aturan perkalian. Situasi lain muncul ketika objek yang disusun tidak semuanya dapat dibedakan.</p>
+<div class="box thm"><p class="lb">Teorema 2.3</p>
+<p>Banyak susunan berbeda dari <span class="math inline">\(n\)</span> objek yang terdiri atas <span class="math inline">\(n_1\)</span> objek identik jenis pertama, <span class="math inline">\(n_2\)</span> objek identik jenis kedua, <span class="math inline">\(\ldots\)</span>, dan <span class="math inline">\(n_k\)</span> objek identik jenis ke-<span class="math inline">\(k\)</span>, dengan <span class="math inline">\(n_1+\cdots+n_k=n\)</span>, adalah
+<span class="math display">\[\frac{n!}{n_1!\,n_2!\cdots n_k!}.\]</span></p>
 </div>
-<p class="lead">Untuk himpunan kecil, semua kombinasi dapat didaftar sehingga rumusnya dapat diperiksa secara langsung.</p><div class="box ex"><p class="lb">Contoh 2.11</p><p>Kita melihat bahwa <span class="math inline">\(C(4, 2) = 6\)</span>, karena <span class="math inline">\(2\)</span>-kombinasi dari <span class="math inline">\(\{a, b, c, d\}\)</span> adalah enam subset: <span class="math display">\[\{a, b\}, \{a, c\}, \{a, d\}, \{b, c\}, \{b, d\}, \text{ dan } \{c, d\}\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih <span class="math inline">\(n_1\)</span> dari <span class="math inline">\(n\)</span> posisi untuk objek jenis pertama, lalu <span class="math inline">\(n_2\)</span> dari <span class="math inline">\(n-n_1\)</span> posisi sisanya untuk jenis kedua, dan seterusnya. Banyak caranya adalah
+<span class="math display">\[\binom n{n_1}\binom{n-n_1}{n_2}\cdots\binom{n_k}{n_k}=\frac{n!}{n_1!\,n_2!\cdots n_k!},\]</span>
+karena faktor-faktor faktorial di tengah saling menghapus.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 2.5 (Kombinasi)</p><p>Misalkan <span class="math inline">\(n\)</span> dan <span class="math inline">\(k\)</span> bilangan bulat nonnegatif dengan <span class="math inline">\(k\leq n\)</span>. Banyaknya kombinasi-<span class="math inline">\(k\)</span> dari <span class="math inline">\(n\)</span> objek berbeda tanpa pengulangan adalah <span class="math display">\[C(n,k)=\binom{n}{k}=\frac{n!}{k!(n-k)!}.\]</span></p>
+<div class="box ex"><p class="lb">Contoh 2.5</p>
+<p>Berapa banyak susunan huruf yang berbeda dari kata MATEMATIKA? Berapa banyak yang ketiga huruf A-nya berdampingan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kata MATEMATIKA terdiri atas <span class="math inline">\(10\)</span> huruf: A tiga kali, M dua kali, T dua kali, serta E, I, dan K masing-masing sekali. Banyak susunan adalah
+<span class="math display">\[\frac{10!}{3!\,2!\,2!}=\frac{3\,628\,800}{24}=151\,200.\]</span>
+Jika ketiga A berdampingan, anggap AAA sebagai satu huruf baru. Tersisa <span class="math inline">\(8\)</span> objek, yaitu AAA, M dua kali, T dua kali, E, I, dan K, sehingga banyak susunannya <span class="math inline">\(\dfrac{8!}{2!\,2!}=10\,080\)</span>.</p>
+</details>
 </div>
-<div class="box thm"><p class="lb">Akibat 2.1</p><p>Untuk <span class="math inline">\(0\leq k\leq n\)</span> berlaku <span class="math display">\[C(n,k)=C(n,n-k).\]</span></p>
+<h2>Kombinasi dengan Pengulangan</h2>
+<p class="lead">Memilih <span class="math inline">\(r\)</span> objek dari <span class="math inline">\(n\)</span> jenis dengan pengulangan setara dengan menyusun bintang dan sekat.</p>
+<p>Misalkan sebuah toko roti menjual <span class="math inline">\(n\)</span> jenis roti, dan kita membeli <span class="math inline">\(r\)</span> roti dengan jenis yang boleh berulang. Pembelian ditentukan oleh banyak roti <span class="math inline">\(x_i\)</span> dari setiap jenis, sehingga yang dihitung adalah banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+x_2+\cdots+x_n=r\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 2.4</p>
+<p>Banyak kombinasi-<span class="math inline">\(r\)</span> dengan pengulangan dari <span class="math inline">\(n\)</span> jenis objek, yaitu banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+\cdots+x_n=r\)</span>, adalah
+<span class="math display">\[\binom{n+r-1}{r}=\binom{n+r-1}{n-1}.\]</span></p>
 </div>
-<p class="lead">Pembentukan tim tanpa jabatan merupakan contoh khas kombinasi.</p><div class="box ex"><p class="lb">Contoh 2.12</p><p>Dari 10 mahasiswa akan dipilih 6 orang sebagai tim bola voli. Berapa banyak tim yang mungkin terbentuk?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Karena urutan pemain tidak diperhatikan, banyak tim yang mungkin terbentuk adalah <span class="math display">\[C(10,6)=\frac{10!}{6!(10-6)!}=210.\]</span></p></details></div>
-<p class="lead">Contoh berikut menggabungkan kombinasi dengan aturan perkalian, karena bola merah dan bola putih dipilih secara terpisah.</p><div class="box ex"><p class="lb">Contoh 2.13</p><p>Sebuah kotak berisi 5 bola merah dan 10 bola putih. Berapa banyak cara mengambil 6 bola sehingga terdapat tepat 2 bola merah?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Banyak cara mengambil 6 bola sehingga terdapat tepat 2 bola merah adalah <span class="math display">\[C(5,2)C(10,4)=10\cdot 210=2100.\]</span></p></details></div>
-<p class="lead">Kombinasi juga dipakai untuk menghitung banyak susunan kartu dalam permainan.</p><div class="box ex"><p class="lb">Contoh 2.14</p><p>Berapa banyak tangan poker berisi 5 kartu yang dapat dibagikan dari tumpukan standar 52 kartu?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Karena urutan pembagian kartu tidak penting, banyak tangan poker yang dapat dibentuk adalah: <span class="math display">\[C(52, 5) = \frac{52!}{5!47!} = \frac{52 \cdot 51 \cdot 50 \cdot 49 \cdot 48}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = 2.598.960\]</span></p></details></div>
-<h3>Kombinasi Berulang</h3><p class="lead">Kombinasi juga dapat dilakukan dengan pengulangan, yaitu ketika objek dari jenis yang sama boleh dipilih lebih dari sekali.</p>
-<div class="box thm"><p class="lb">Teorema 2.6</p><p>Misalkan <span class="math inline">\(n\)</span> bilangan bulat positif dan <span class="math inline">\(k\)</span> bilangan bulat nonnegatif. Banyaknya kombinasi-<span class="math inline">\(k\)</span> dari <span class="math inline">\(n\)</span> objek berbeda dengan pengulangan adalah <span class="math display">\[C^{*}(n,k)=C(n+k-1,k)=\frac{(n+k-1)!}{k!(n-1)!}.\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Nyatakan setiap penyelesaian dengan barisan <span class="math inline">\(r\)</span> bintang dan <span class="math inline">\(n-1\)</span> sekat: <span class="math inline">\(x_1\)</span> bintang, sebuah sekat, <span class="math inline">\(x_2\)</span> bintang, sebuah sekat, dan seterusnya. Misalnya, untuk <span class="math inline">\(n=4\)</span> dan <span class="math inline">\(r=6\)</span>, penyelesaian <span class="math inline">\((2,0,3,1)\)</span> ditulis <span class="math inline">\(\star\star\,|\,|\,\star\star\star\,|\,\star\)</span>. Pemasangan ini bijektif, dan sebuah barisan ditentukan oleh posisi <span class="math inline">\(n-1\)</span> sekat di antara <span class="math inline">\(n+r-1\)</span> posisi.</p>
 </div>
-<p class="lead">Kombinasi dengan pengulangan muncul ketika kita memilih beberapa objek dari jenis-jenis yang persediaannya tak terbatas.</p><div class="box ex"><p class="lb">Contoh 2.15</p><p>Di atas meja terdapat empat jenis roti berbeda. Banyak roti untuk setiap jenis diasumsikan tak terbatas. Berapa banyak cara memilih 5 potong roti?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Banyak cara memilih 5 potong roti adalah <span class="math display">\[C^{*}(4,5)=C(4+5-1,5)=C(8,5)=56.\]</span></p></details></div>
-<p class="lead">Contoh berikut menyajikan situasi serupa dengan buah-buahan.</p><div class="box ex"><p class="lb">Contoh 2.16</p><p>Berapa cara untuk memilih empat buah buah dari mangkuk berisi apel, jeruk, dan pir (urutan tidak penting, pengulangan diizinkan)?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Dengan mendaftar seluruh kemungkinan, terdapat 15 cara berbeda. Masalah ini ekuivalen dengan mencari <span class="math inline">\(4\)</span>-kombinasi dengan pengulangan yang diizinkan dari himpunan 3 elemen <span class="math inline">\(\{\text{apel}, \text{jeruk}, \text{pir}\}\)</span>.</p></details></div>
-<p class="lead">Gagasan yang sama berlaku untuk pemilihan lembaran uang dari beberapa pecahan.</p><div class="box ex"><p class="lb">Contoh 2.17</p><p>Berapa banyak cara memilih lima lembar uang dari kotak yang berisi uang pecahan <span class="math inline">\(\$1, \$2, \$5, \$10, \$20, \$50,\)</span> dan <span class="math inline">\(\$100\)</span>?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Karena urutan pemilihan tidak penting dan jenis uang dapat dipilih berulang, masalah ini adalah <span class="math inline">\(5\)</span>-kombinasi dengan pengulangan dari himpunan <span class="math inline">\(7\)</span> elemen.</p><p>Dengan menggunakan rumus kombinasi dengan pengulangan <span class="math inline">\(C(n + r - 1, r)\)</span>, diperoleh: <span class="math display">\[C(7 + 5 - 1, 5) = C(11, 5) = \frac{11!}{5!6!} = 462\]</span></p><p>Jadi, terdapat <span class="math inline">\(462\)</span> cara berbeda untuk memilih kelima lembar uang tersebut.</p></details></div>
-<p class="lead">Kombinasi dengan pengulangan juga menghitung banyak solusi bilangan bulat tak negatif dari suatu persamaan linear.</p><div class="box ex"><p class="lb">Contoh 2.18</p><p>Berapa banyak solusi bulat non-negatif <span class="math inline">\(x_1,x_2,x_3\geq 0\)</span> dari persamaan <span class="math inline">\(x_1 + x_2 + x_3 = 11\)</span>?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Persamaan ini ekuivalen dengan mendistribusikan <span class="math inline">\(11\)</span> objek identik ke dalam <span class="math inline">\(3\)</span> wadah berbeda (variabel <span class="math inline">\(x_1, x_2,\)</span> dan <span class="math inline">\(x_3\)</span>), di mana setiap wadah boleh kosong karena nilai variabel merupakan bilangan bulat non-negatif (<span class="math inline">\(x_i \ge 0\)</span>).</p><p>Masalah ini dapat diselesaikan menggunakan konsep kombinasi dengan pengulangan, di mana jumlah variabel adalah <span class="math inline">\(n = 3\)</span> dan total nilai yang didistribusikan adalah <span class="math inline">\(r = 11\)</span>. Berdasarkan rumus kombinasi dengan pengulangan <span class="math inline">\(C(n + r - 1, r)\)</span>: <span class="math display">\[C(3 + 11 - 1, 11) = C(13, 11)=\frac{13 \cdot 12}{2 \cdot 1} = 78\]</span></p><p>Jadi, terdapat <span class="math inline">\(78\)</span> solusi bulat non-negatif yang memenuhi persamaan tersebut.</p></details></div>
-<h3>Ringkasan</h3>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Tipe</strong></th>
-<th style="text-align: center;"><strong>Pengulangan?</strong></th>
-<th style="text-align: center;"><strong>Rumus</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(r\)</span>-permutasi</td>
-<td style="text-align: center;">Tidak</td>
-<td style="text-align: center;"><span class="math inline">\(\displaystyle\frac{n!}{(n-r)!}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(r\)</span>-kombinasi</td>
-<td style="text-align: center;">Tidak</td>
-<td style="text-align: center;"><span class="math inline">\(\displaystyle\frac{n!}{r!(n-r)!}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(r\)</span>-permutasi</td>
-<td style="text-align: center;">Ya</td>
-<td style="text-align: center;"><span class="math inline">\(n^r\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(r\)</span>-kombinasi</td>
-<td style="text-align: center;">Ya</td>
-<td style="text-align: center;"><span class="math inline">\(\displaystyle\frac{(n+r-1)!}{r!(n-1)!}\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<div class="box ex"><p class="lb">Contoh 2.6</p>
+<p>Berapa banyak penyelesaian bilangan bulat dari <span class="math inline">\(x_1+x_2+x_3+x_4=20\)</span> dengan <span class="math inline">\(x_1\ge2\)</span>, <span class="math inline">\(x_2\ge0\)</span>, <span class="math inline">\(x_3\ge3\)</span>, dan <span class="math inline">\(x_4\ge1\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Substitusi <span class="math inline">\(y_1=x_1-2\)</span>, <span class="math inline">\(y_2=x_2\)</span>, <span class="math inline">\(y_3=x_3-3\)</span>, dan <span class="math inline">\(y_4=x_4-1\)</span> mengubah soal menjadi <span class="math inline">\(y_1+y_2+y_3+y_4=14\)</span> dengan semua <span class="math inline">\(y_i\ge0\)</span>. Menurut teorema bintang dan sekat, banyaknya <span class="math inline">\(\binom{14+3}{3}=\binom{17}3=680\)</span>.</p>
+</details>
 </div>
-<h2>Perumuman Permutasi dan Kombinasi</h2><p class="lead">Permutasi dan kombinasi dapat diperumum untuk objek yang tidak semuanya berbeda serta untuk masalah membagi objek ke dalam beberapa kotak. Kedua perumuman ini menghasilkan rumus yang sama.</p>
-<h3>Permutasi dengan Beberapa Objek Identik</h3><p class="lead">Jika beberapa objek yang disusun identik, menukar objek-objek identik tidak menghasilkan susunan baru. Akibatnya, banyak permutasi harus dibagi dengan banyak cara menukar objek-objek tersebut.</p>
-<div class="box thm"><p class="lb">Teorema 2.7</p><p>Banyak permutasi berbeda dari <span class="math inline">\(n\)</span> objek dengan <span class="math inline">\(n_1\)</span> objek jenis 1, <span class="math inline">\(n_2\)</span> objek jenis 2, dst., adalah <span class="math inline">\(\displaystyle\frac{n!}{n_1!n_2!\cdots n_k!}\)</span>.</p>
+<p>Batas atas, misalnya <span class="math inline">\(x_1\le5\)</span>, tidak dapat ditangani dengan substitusi sederhana. Persoalan seperti itu diselesaikan dengan prinsip inklusi dan eksklusi pada Bab 11 atau dengan fungsi pembangkit pada Bab 6.</p>
+<h2>Masalah Distribusi</h2>
+<p class="lead">Banyak persoalan pencacahan dapat dirumuskan ulang sebagai menempatkan bola ke dalam kotak. Jawabannya bergantung pada apakah bola dan kotak dapat dibedakan.</p>
+<p>Misalkan <span class="math inline">\(n\)</span> bola akan dimasukkan ke dalam <span class="math inline">\(k\)</span> kotak. Tabel berikut merangkum keempat kemungkinan, tanpa syarat bahwa setiap kotak harus terisi.</p>
+<div class="scroll"><table><thead><tr><th>Bola</th><th>Kotak</th><th>Banyak cara</th><th>Alasan</th></tr></thead><tbody><tr><td>berbeda</td><td>berbeda</td><td><span class="math inline">\(k^n\)</span></td><td>setiap bola memilih kotaknya</td></tr><tr><td>identik</td><td>berbeda</td><td><span class="math inline">\(\binom{n+k-1}{k-1}\)</span></td><td>bintang dan sekat</td></tr><tr><td>berbeda</td><td>identik</td><td><span class="math inline">\(S(n,1)+\cdots+S(n,k)\)</span></td><td>partisi himpunan</td></tr><tr><td>identik</td><td>identik</td><td>banyak partisi <span class="math inline">\(n\)</span> menjadi paling banyak <span class="math inline">\(k\)</span> bagian</td><td>partisi bilangan</td></tr></tbody></table></div>
+<p>Bilangan <span class="math inline">\(S(n,j)\)</span> pada baris ketiga disebut <b>bilangan Stirling jenis kedua</b>, yaitu banyak cara mempartisi himpunan berukuran <span class="math inline">\(n\)</span> menjadi <span class="math inline">\(j\)</span> blok tak kosong. Bilangan ini memenuhi relasi
+<span class="math display">\[S(n,j)=S(n-1,j-1)+j\,S(n-1,j),\]</span>
+karena unsur ke-<span class="math inline">\(n\)</span> membentuk blok sendiri atau masuk ke salah satu dari <span class="math inline">\(j\)</span> blok partisi unsur-unsur lainnya. Rumus eksplisitnya diturunkan dengan prinsip inklusi dan eksklusi pada Bab 11, sedangkan partisi bilangan dibahas dengan fungsi pembangkit pada Bab 6.</p>
+<p>Jika bola berbeda dan banyak bola pada setiap kotak ditentukan, yaitu <span class="math inline">\(n_1,\ldots,n_k\)</span> dengan jumlah <span class="math inline">\(n\)</span>, banyak cara penempatannya adalah <span class="math inline">\(n!/(n_1!\cdots n_k!)\)</span>, sama dengan banyak susunan objek yang tidak semuanya berbeda.</p>
+<div class="box ex"><p class="lb">Contoh 2.7</p>
+<p>Lima buku berbeda dibagikan kepada tiga mahasiswa. Berapa banyak cara pembagian jika (a) tidak ada batasan; (b) setiap mahasiswa menerima sedikitnya satu buku; (c) mahasiswa pertama menerima tiga buku dan dua lainnya masing-masing satu buku?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Setiap buku memilih penerimanya, sehingga ada <span class="math inline">\(3^5=243\)</span> cara.</p>
+<p>(b) Banyak cara mempartisi lima buku menjadi tiga kelompok tak kosong adalah <span class="math inline">\(S(5,3)\)</span>, lalu ketiga kelompok diberikan kepada tiga mahasiswa dengan <span class="math inline">\(3!\)</span> cara. Dari relasi rekursi diperoleh <span class="math inline">\(S(5,3)=S(4,2)+3S(4,3)=7+3\cdot6=25\)</span>, sehingga banyak caranya <span class="math inline">\(6\cdot25=150\)</span>.</p>
+<p>(c) Banyak caranya <span class="math inline">\(\dfrac{5!}{3!\,1!\,1!}=20\)</span>.</p>
+</details>
 </div>
-<p class="lead">Kata yang memuat huruf berulang adalah contoh klasik permutasi objek yang tidak semuanya berbeda.</p><div class="box ex"><p class="lb">Contoh 2.19</p><p>Berapa banyak string berbeda yang dapat dibuat dengan menyusun kembali huruf-huruf pada kata <em>SUCCESS</em>?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Kata ini memiliki 3 huruf S, 2 huruf C, 1 huruf U, dan 1 huruf E (total 7 huruf). <span class="math display">\[C(7, 3)C(4, 2)C(2, 1)C(1, 1) = \frac{7!}{3!4!} \cdot \frac{4!}{2!2!} \cdot \frac{2!}{1!1!} \cdot \frac{1!}{1!0!} = \frac{7!}{3!2!1!1!} = 420\]</span></p></details></div>
-<h3>Objek dan Tempat Terbedakan</h3><p class="lead">Masalah distribusi menanyakan banyak cara menempatkan objek ke dalam kotak. Kasus pertama adalah ketika objek maupun kotaknya dapat dibedakan.</p>
-<div class="box thm"><p class="lb">Teorema 2.8</p><p>Banyak cara mendistribusikan <span class="math inline">\(n\)</span> objek terbedakan ke dalam <span class="math inline">\(k\)</span> kotak terbedakan sehingga kotak <span class="math inline">\(i\)</span> berisi <span class="math inline">\(n_i\)</span> objek adalah <span class="math inline">\(\displaystyle\frac{n!}{n_1!n_2!\cdots n_k!}\)</span>.</p>
+<h2>Membangkitkan Permutasi dan Kombinasi</h2>
+<p class="lead">Dalam pemrograman sering diperlukan daftar <i>semua</i> permutasi atau kombinasi. Urutan leksikografis memberikan cara yang sistematis.</p>
+<p>Permutasi dari <span class="math inline">\(\{1,\ldots,n\}\)</span> diurutkan secara <b>leksikografis</b>, seperti kata dalam kamus: <span class="math inline">\(a_1a_2\cdots a_n\)</span> mendahului <span class="math inline">\(b_1b_2\cdots b_n\)</span> jika pada posisi pertama yang berbeda berlaku <span class="math inline">\(a_i&lt;b_i\)</span>. Permutasi berikutnya dari <span class="math inline">\(a_1a_2\cdots a_n\)</span> diperoleh dengan langkah berikut.</p>
+<ol><li>Cari indeks terbesar <span class="math inline">\(j\)</span> dengan <span class="math inline">\(a_j&lt;a_{j+1}\)</span>. Jika tidak ada, permutasi tersebut adalah yang terakhir.</li><li>Di antara <span class="math inline">\(a_{j+1},\ldots,a_n\)</span>, cari unsur terkecil yang lebih besar daripada <span class="math inline">\(a_j\)</span>, lalu tukarkan dengan <span class="math inline">\(a_j\)</span>.</li><li>Balik urutan unsur-unsur sesudah posisi <span class="math inline">\(j\)</span> sehingga menjadi naik.</li></ol>
+<div class="box ex"><p class="lb">Contoh 2.8</p>
+<p>Tentukan permutasi yang tepat sesudah <span class="math inline">\(362541\)</span> dalam urutan leksikografis.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Indeks terbesar dengan <span class="math inline">\(a_j&lt;a_{j+1}\)</span> adalah <span class="math inline">\(j=3\)</span>, karena <span class="math inline">\(2&lt;5\)</span> sedangkan <span class="math inline">\(5&gt;4&gt;1\)</span>. Unsur terkecil di sebelah kanan yang lebih besar daripada <span class="math inline">\(2\)</span> adalah <span class="math inline">\(4\)</span>; menukarkannya menghasilkan <span class="math inline">\(364521\)</span>. Membalik bagian sesudah posisi ketiga, yaitu <span class="math inline">\(521\)</span>, menjadi <span class="math inline">\(125\)</span> menghasilkan <span class="math inline">\(364125\)</span>.</p>
+</details>
 </div>
-<p class="lead">Pembagian kartu kepada beberapa pemain dapat dipandang sebagai distribusi objek terbedakan ke kotak terbedakan.</p><div class="box ex"><p class="lb">Contoh 2.20</p><p>Berapa banyak cara membagikan 5 kartu kepada masing-masing dari 4 pemain dari tumpukan standar 52 kartu?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Menggunakan aturan perkalian untuk kotak terbedakan: <span class="math display">\[C(52, 5)C(47, 5)C(42, 5)C(37, 5) = \frac{52!}{5!5!5!5!32!}\]</span></p></details></div>
-<h3>Objek Identik ke Kotak Terbedakan</h3>
-<p class="lead">Jika objeknya identik tetapi kotaknya terbedakan, yang diperhatikan hanyalah banyak objek di setiap kotak. Masalah ini setara dengan kombinasi dengan pengulangan.</p><div class="box ex"><p class="lb">Contoh 2.21</p><p>Berapa banyak cara menempatkan 10 bola identik ke dalam 8 wadah terbedakan?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Masalah ini ekuivalen dengan mencari <span class="math inline">\(10\)</span>-kombinasi dengan pengulangan dari himpunan 8 elemen: <span class="math display">\[C(8 + 10 - 1, 10) = C(17, 10) = \frac{17!}{10!7!} = 19.448\]</span></p></details></div>
-<h3>Objek Terbedakan ke Kotak Identik</h3>
-<p class="lead">Jika kotaknya identik, yang penting hanyalah cara objek dikelompokkan, bukan kotak mana yang menerima kelompok tersebut. Masalah ini diselesaikan dengan menghitung kasus demi kasus.</p><div class="box ex"><p class="lb">Contoh 2.22</p><p>Berapa banyak cara mengemas enam buku berbeda ke dalam empat kotak identik (kapasitas kotak bebas)?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Kita kelompokkan berdasarkan bentuk partisi bilangan bulat dari 6 ke dalam paling banyak 4 bagian.</p><p><strong>Partisi <span class="math inline">\((6)\)</span></strong>: <span class="math inline">\(\binom{6}{6} = 1\)</span>. <strong>Partisi <span class="math inline">\((5,1)\)</span></strong>: <span class="math inline">\(\binom{6}{5}\binom{1}{1} = 6\)</span>. <strong>Partisi <span class="math inline">\((4,2)\)</span></strong>: <span class="math inline">\(\binom{6}{4}\binom{2}{2} = 15\)</span>. <strong>Partisi <span class="math inline">\((4,1,1)\)</span></strong>: <span class="math inline">\(\frac{\binom{6}{4}\binom{2}{1}\binom{1}{1}}{2!} = 15\)</span> (ada 2 kotak ukuran 1). <strong>Partisi <span class="math inline">\((3,3)\)</span></strong>: <span class="math inline">\(\frac{\binom{6}{3}\binom{3}{3}}{2!} = 10\)</span> (ada 2 kotak ukuran 3).</p><p><strong>Partisi <span class="math inline">\((3,2,1)\)</span></strong>: <span class="math inline">\(\binom{6}{3}\binom{3}{2}\binom{1}{1} = 60\)</span>. <strong>Partisi <span class="math inline">\((3,1,1,1)\)</span></strong>: <span class="math inline">\(\frac{\binom{6}{3}\binom{3}{1}\binom{2}{1}\binom{1}{1}}{3!} = 20\)</span> (ada 3 kotak ukuran 1). <strong>Partisi <span class="math inline">\((2,2,2)\)</span></strong>: <span class="math inline">\(\frac{\binom{6}{2}\binom{4}{2}\binom{2}{2}}{3!} = 15\)</span> (ada 3 kotak ukuran 2). <strong>Partisi <span class="math inline">\((2,2,1,1)\)</span></strong>: <span class="math inline">\(\frac{\binom{6}{2}\binom{4}{2}\binom{2}{1}\binom{1}{1}}{2! \, 2!} = 45\)</span> (2 kotak ukuran 2, 2 kotak ukuran 1).</p><p>Total keseluruhan = <span class="math inline">\(1 + 6 + 15 + 15 + 10 + 60 + 20 + 15 + 45 = \mathbf{187}\)</span> cara.</p></details></div>
-<h3>Objek Identik ke Kotak Identik</h3>
-<p class="lead">Kasus terakhir adalah objek identik dan kotak identik. Masalah ini setara dengan menuliskan suatu bilangan sebagai jumlah bilangan-bilangan bulat positif.</p><div class="box ex"><p class="lb">Contoh 2.23</p><p>Berapa banyak cara mengemas enam salinan buku yang sama ke dalam empat kotak identik (kapasitas kotak bebas)?</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Dengan mendaftar semua partisi bilangan bulat dari 6 ke dalam paling banyak 4 bagian (disusun menurun): <span class="math inline">\((6)\)</span>, <span class="math inline">\((5,1)\)</span>, <span class="math inline">\((4,2)\)</span>, <span class="math inline">\((4,1,1)\)</span>, <span class="math inline">\((3,3)\)</span>, <span class="math inline">\((3,2,1)\)</span>, <span class="math inline">\((3,1,1,1)\)</span>, <span class="math inline">\((2,2,2)\)</span>, dan <span class="math inline">\((2,2,1,1)\)</span>. Total terdapat 9 cara yang diperbolehkan.</p></details></div>
-<h3>Ringkasan</h3>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Objek</strong></th>
-<th style="text-align: left;"><strong>Kotak (Tempat)</strong></th>
-<th style="text-align: left;"><strong>Rumus / Metode Penghitungan</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Terbedakan</td>
-<td style="text-align: left;">Terbedakan</td>
-<td style="text-align: left;"><span class="math inline">\(k^n\)</span> atau <span class="math inline">\(\displaystyle\frac{n!}{n_1!n_2!\cdots n_k!}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Identik</td>
-<td style="text-align: left;">Terbedakan</td>
-<td style="text-align: left;"><span class="math inline">\(\displaystyle C(n + r - 1, r) = \frac{(n+r-1)!}{r!(n-1)!}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Terbedakan</td>
-<td style="text-align: left;">Identik</td>
-<td style="text-align: left;">Jumlah semua partisi</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Identik</td>
-<td style="text-align: left;">Identik</td>
-<td style="text-align: left;">Banyak partisi bilangan bulat (<em>integer partitions</em>)</td>
-</tr>
-</tbody>
-</table></div>
-<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
-<div class="box soal"><p class="lb">Soal 2.1</p><p>Berapa banyak kemungkinan untuk posisi juara pertama, kedua, dan ketiga (<em>win, place, and show</em>) dalam pacuan kuda yang diikuti oleh 12 kuda jika semua urutan finis mungkin terjadi?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.2</p><p>Terdapat enam kandidat gubernur yang berbeda di suatu negara bagian. Dalam berapa banyak urutan berbeda nama-nama kandidat tersebut dapat dicetak pada surat suara?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.3</p><p>Berapa banyak string bit dengan panjang 10 yang memuat:</p>
-<ol type="a">
-<li><p>tepat empat buah angka 1?</p></li>
-<li><p>paling banyak empat buah angka 1?</p></li>
-<li><p>paling sedikit empat buah angka 1?</p></li>
-<li><p>jumlah angka 0 dan 1 yang sama banyak?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.4</p><p>Suatu kelompok terdiri dari <span class="math inline">\(n\)</span> pria dan <span class="math inline">\(n\)</span> wanita. Berapa banyak cara menyusun orang-orang ini dalam satu barisan jika pria dan wanita berselang-seling?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.5</p><p>Berapa banyak cara memilih suatu himpunan yang terdiri dari dua bilangan bulat positif yang kurang dari 100?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.6</p><p>Berapa banyak cara memilih himpunan yang terdiri dari lima huruf dari alfabet bahasa Inggris?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.7</p><p>Berapa banyak subset dengan jumlah elemen ganjil yang dimiliki oleh suatu himpunan dengan 10 elemen?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.8</p><p>Berapa banyak permutasi dari huruf-huruf <span class="math inline">\(ABCDEFG\)</span> yang memuat:</p>
-<ol type="a">
-<li><p>string <span class="math inline">\(BCD\)</span>?</p></li>
-<li><p>string <span class="math inline">\(CFGA\)</span>?</p></li>
-<li><p>string <span class="math inline">\(BA\)</span> dan <span class="math inline">\(GF\)</span>?</p></li>
-<li><p>string <span class="math inline">\(ABC\)</span> dan <span class="math inline">\(DE\)</span>?</p></li>
-<li><p>string <span class="math inline">\(ABC\)</span> dan <span class="math inline">\(CDE\)</span>?</p></li>
-<li><p>string <span class="math inline">\(CBA\)</span> dan <span class="math inline">\(BED\)</span>?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.9</p><p>Seratus tiket, bernomor <span class="math inline">\(1, 2, 3, \dots, 100\)</span>, dijual kepada 100 orang berbeda untuk sebuah undian. Empat hadiah berbeda diberikan, termasuk hadiah utama (perjalanan ke Tahiti). Berapa banyak cara memberikan hadiah-hadiah tersebut jika:</p>
-<ol type="a">
-<li><p>tidak ada pembatasan?</p></li>
-<li><p>orang yang memegang tiket 47 memenangkan hadiah utama?</p></li>
-<li><p>orang yang memegang tiket 47 memenangkan salah satu hadiah?</p></li>
-<li><p>orang yang memegang tiket 47 tidak memenangkan hadiah?</p></li>
-<li><p>orang yang memegang tiket 19 dan 47 keduanya memenangkan hadiah?</p></li>
-<li><p>orang yang memegang tiket 19, 47, dan 73 semuanya memenangkan hadiah?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.10</p><p>Tiga belas orang dalam tim sofbol hadir untuk bertanding.</p>
-<ol type="a">
-<li><p>Berapa banyak cara memilih 10 pemain untuk turun ke lapangan?</p></li>
-<li><p>Berapa banyak cara menugaskan 10 posisi dengan memilih pemain dari 13 orang yang hadir?</p></li>
-<li><p>Dari 13 orang yang hadir, tiga di antaranya adalah wanita. Berapa banyak cara memilih 10 pemain untuk turun ke lapangan jika setidaknya salah satu dari pemain tersebut harus wanita?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.11</p><p>Tujuh wanita dan sembilan pria berada di jajaran pengajar departemen matematika di suatu sekolah.</p>
-<ol type="a">
-<li><p>Berapa banyak cara memilih sebuah komite yang terdiri dari lima anggota departemen jika setidaknya satu wanita harus ada di dalam komite tersebut?</p></li>
-<li><p>Berapa banyak cara memilih sebuah komite yang terdiri dari lima anggota departemen jika setidaknya satu wanita dan setidaknya satu pria harus ada di dalam komite tersebut?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.12</p><p>Alfabet bahasa Inggris terdiri dari 21 konsonan dan lima vokal. Berapa banyak string yang terdiri dari enam huruf kecil alfabet bahasa Inggris yang memuat:</p>
-<ol type="a">
-<li><p>tepat satu vokal?</p></li>
-<li><p>tepat dua vokal?</p></li>
-<li><p>setidaknya satu vokal?</p></li>
-<li><p>setidaknya dua vokal?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.13</p><p>Misalkan sebuah departemen berisi 10 pria dan 15 wanita. Berapa banyak cara untuk membentuk sebuah komite dengan enam anggota jika jumlah wanita harus lebih banyak daripada pria?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.14</p><p>Berapa banyak string bit yang memuat tepat delapan angka 0 dan sepuluh angka 1 jika setiap angka 0 harus langsung diikuti oleh angka 1?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.15</p><p>Berapa banyak string bit yang memuat tepat lima angka 0 dan empat belas angka 1 jika setiap angka 0 harus langsung diikuti oleh dua angka 1?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.16</p><p>Berapa banyak string dari 20 digit desimal yang memuat dua buah angka 0, empat buah angka 1, tiga buah angka 2, satu buah angka 3, dua buah angka 4, tiga buah angka 5, dua buah angka 7, dan tiga buah angka 9?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.17</p><p>Misalkan sebuah keluarga besar memiliki 14 anak, termasuk dua pasang anak tiga kembar yang identik, tiga pasang anak kembar yang identik, dan dua anak tunggal. Berapa banyak cara untuk mendudukkan anak-anak ini dalam sebuah barisan kursi jika anak-anak kembar tiga atau kembar yang identik tidak dapat dibedakan satu sama lain?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.18</p><p>Berapa banyak string berbeda yang dapat dibuat dari huruf-huruf dalam kata <em>ABRACADABRA</em>, dengan menggunakan semua huruf tersebut?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.19</p><p>Berapa banyak cara untuk mendistribusikan lima bola ke dalam tujuh kotak jika setiap kotak harus berisi paling banyak satu bola dalam hal:</p>
-<ol type="a">
-<li><p>baik bola maupun kotak terbedakan (<em>labeled</em>)?</p></li>
-<li><p>bola terbedakan, tetapi kotak tidak terbedakan (<em>unlabeled</em>)?</p></li>
-<li><p>bola tidak terbedakan, tetapi kotak terbedakan (<em>labeled</em>)?</p></li>
-<li><p>baik bola maupun kotak tidak terbedakan (<em>unlabeled</em>)?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.20</p><p>Seorang pemandu wisata asal Swedia memiliki cara cerdas agar kliennya dapat mengenali dirinya. Ia memiliki 13 pasang sepatu dengan model yang sama, yang disesuaikan sedemikian rupa sehingga setiap pasang memiliki warna yang unik. Berapa banyak cara baginya untuk memilih satu sepatu kiri dan satu sepatu kanan dari 13 pasang sepatu tersebut jika:</p>
-<ol type="a">
-<li><p>tanpa pembatasan dan warna apa yang ada di kaki mana itu penting?</p></li>
-<li><p>sehingga warna sepatu kiri dan kanan berbeda serta warna apa yang ada di kaki mana itu penting?</p></li>
-<li><p>sehingga warna sepatu kiri dan kanan berbeda tetapi warna apa yang ada di kaki mana tidak penting?</p></li>
-<li><p>tanpa pembatasan, tetapi warna apa yang ada di kaki mana tidak penting?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.21</p><p>Berapa banyak cara untuk memilih delapan koin dari celengan yang berisi 100 koin sen yang identik dan 80 koin nikel yang identik?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.22</p><p>Berapa banyak kombinasi berbeda dari koin sen, nikel, dime, kuarter, dan setengah dolar yang dapat disimpan dalam celengan jika celengan tersebut berisi 20 koin?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.23</p><p>Seorang penerbit buku memiliki 3.000 salinan buku matematika diskret. Berapa banyak cara untuk menyimpan buku-buku tersebut di tiga gudang mereka jika salinan-salinan buku tersebut tidak terbedakan?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.24</p><p>Setiap hari seorang siswa secara acak memilih sebuah sandwich untuk makan siang dari tumpukan sandwich terbungkus. Jika ada enam jenis sandwich, berapa banyak cara berbeda bagi siswa tersebut untuk memilih sandwich selama tujuh hari dalam seminggu jika urutan pemilihan sandwich tersebut penting?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.25</p><p>Berapa banyak cara untuk menetapkan tiga pekerjaan kepada lima pegawai jika setiap pegawai dapat diberi lebih dari satu pekerjaan?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.26</p><p>Berapa banyak cara untuk memilih lima elemen tak terurut dari sebuah himpunan dengan tiga elemen jika pengulangan diperbolehkan?</p>
-</div>
-<div class="box soal"><p class="lb">Soal 2.27</p><p>Sebuah toko bagel menyediakan bagel bawang (<em>onion</em>), biji poppy (<em>poppy seed</em>), telur (<em>egg</em>), asin (<em>salty</em>), pumpernickel, biji wijen (<em>sesame seed</em>), kismis (<em>raisin</em>), dan bagel biasa (<em>plain</em>). Berapa banyak cara untuk memilih:</p>
-<ol type="a">
-<li><p>enam bagel?</p></li>
-<li><p>selusin (12) bagel?</p></li>
-<li><p>dua selusin (24) bagel?</p></li>
-<li><p>selusin bagel dengan setidaknya satu buah dari setiap jenis?</p></li>
-<li><p>selusin bagel dengan setidaknya tiga bagel telur dan tidak lebih dari dua bagel asin?</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 2.28</p><p>Berapa banyak solusi yang ada untuk persamaan: <span class="math display">\[x_1 + x_2 + x_3 + x_4 + x_5 = 21\]</span> di mana <span class="math inline">\(x_i\)</span> untuk <span class="math inline">\(i = 1, 2, 3, 4, 5\)</span> adalah bilangan bulat non-negatif sedemikian rupa sehingga:</p>
-<ol type="a">
-<li><p><span class="math inline">\(x_1 \ge 1\)</span>?</p></li>
-<li><p><span class="math inline">\(x_i \ge 2\)</span> untuk <span class="math inline">\(i = 1, 2, 3, 4, 5\)</span>?</p></li>
-<li><p><span class="math inline">\(0 \le x_1 \le 10\)</span>?</p></li>
-<li><p><span class="math inline">\(0 \le x_1 \le 3\)</span>, <span class="math inline">\(1 \le x_2 &lt; 4\)</span>, dan <span class="math inline">\(x_3 \ge 15\)</span>?</p></li>
-</ol>
-</div>
+<p>Kombinasi-<span class="math inline">\(r\)</span> dari <span class="math inline">\(\{1,\ldots,n\}\)</span> dapat dibangkitkan dengan cara serupa: tulis setiap kombinasi sebagai barisan naik <span class="math inline">\(a_1&lt;\cdots&lt;a_r\)</span>, cari indeks terbesar <span class="math inline">\(i\)</span> dengan <span class="math inline">\(a_i\ne n-r+i\)</span>, naikkan <span class="math inline">\(a_i\)</span> satu, lalu isi posisi sesudahnya dengan bilangan-bilangan berurutan.</p>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Permutasi dan permutasi melingkar</p><ol start="1"><li>Berapa banyak cara menyusun huruf-huruf <span class="math inline">\(A,B,C,D,E,F\)</span> sehingga <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> tidak berdampingan? sehingga <span class="math inline">\(A\)</span> berada di sebelah kiri <span class="math inline">\(B\)</span> (tidak harus berdampingan)?</li><li>Lima pasangan suami istri berbaris dalam satu baris sehingga setiap pasangan berdampingan. Berapa banyak susunannya?</li><li>Berapa banyak bilangan lima angka berbeda yang dapat dibentuk dari <span class="math inline">\(0,1,2,\ldots,9\)</span> dan habis dibagi <span class="math inline">\(5\)</span>?</li><li>Empat laki-laki dan empat perempuan duduk mengelilingi meja bundar dengan laki-laki dan perempuan berselang-seling. Berapa banyak susunannya?</li><li>Berapa banyak kalung berbeda yang dapat dibuat dari <span class="math inline">\(8\)</span> manik-manik berwarna berbeda, jika kalung dapat diputar dan dibalik?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Kombinasi</p><ol start="6"><li>Dari <span class="math inline">\(10\)</span> soal ujian, seorang mahasiswa harus menjawab <span class="math inline">\(7\)</span> soal, termasuk sedikitnya <span class="math inline">\(3\)</span> dari <span class="math inline">\(5\)</span> soal pertama. Berapa banyak pilihan soal yang mungkin?</li><li>Berapa banyak untai biner dengan panjang <span class="math inline">\(12\)</span> yang memuat tepat lima angka <span class="math inline">\(1\)</span>? yang memuat paling banyak tiga angka <span class="math inline">\(1\)</span>?</li><li>Berapa banyak segitiga yang titik sudutnya dipilih dari <span class="math inline">\(12\)</span> titik pada sebuah lingkaran? Berapa banyak segi empat?</li><li>Sebuah tim beranggotakan <span class="math inline">\(6\)</span> orang dipilih dari <span class="math inline">\(8\)</span> mahasiswa dan <span class="math inline">\(6\)</span> mahasiswi, dengan syarat sedikitnya dua mahasiswi dan sedikitnya dua mahasiswa. Tentukan banyak tim yang mungkin dengan dua cara.</li><li>Berapa banyak lintasan terpendek pada kisi persegi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((7,4)\)</span> yang melewati titik <span class="math inline">\((3,2)\)</span>?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Permutasi dengan pengulangan dan kombinasi dengan pengulangan</p><ol start="11"><li>Berapa banyak susunan huruf kata KOMBINATORIKA? Berapa banyak yang diawali dan diakhiri huruf K?</li><li>Berapa banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+x_2+x_3+x_4+x_5=15\)</span>? Berapa banyak dengan setiap <span class="math inline">\(x_i\ge2\)</span>?</li><li>Berapa banyak cara membeli <span class="math inline">\(12\)</span> donat dari toko yang menjual <span class="math inline">\(6\)</span> jenis donat, jika sedikitnya satu donat cokelat harus dibeli?</li><li>Berapa banyak bilangan bulat dari <span class="math inline">\(1\)</span> sampai <span class="math inline">\(10^6\)</span> yang jumlah angka-angkanya sama dengan <span class="math inline">\(9\)</span>?</li><li>Berapa banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+x_2+x_3\le10\)</span>? (Petunjuk: tambahkan variabel sisa.)</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Distribusi dan pembangkitan</p><ol start="16"><li>Tujuh bola identik dimasukkan ke dalam empat kotak berbeda. Berapa banyak cara jika tidak ada kotak yang kosong?</li><li>Tujuh bola berbeda dimasukkan ke dalam empat kotak berbeda sehingga kotak pertama berisi tiga bola dan setiap kotak lain berisi dua, satu, dan satu bola berturut-turut. Berapa banyak caranya?</li><li>Hitung <span class="math inline">\(S(n,2)\)</span> dan <span class="math inline">\(S(n,n-1)\)</span> dalam bentuk tertutup, lalu periksa dengan relasi rekursi untuk <span class="math inline">\(n=5\)</span>.</li><li>Tentukan permutasi berikutnya dari <span class="math inline">\(1342\)</span>, <span class="math inline">\(45321\)</span>, dan <span class="math inline">\(6714235\)</span> dalam urutan leksikografis.</li><li>Tentukan kombinasi-<span class="math inline">\(4\)</span> berikutnya dari <span class="math inline">\(\{1,\ldots,8\}\)</span> sesudah <span class="math inline">\(\{1,3,7,8\}\)</span> dan sesudah <span class="math inline">\(\{2,5,6,8\}\)</span>.</li></ol></div>
+<p class="note">Rujukan pada referensi utama: Rosen (2019), Subbab 6.3, 6.5, dan 6.6; Chen dan Koh (1992), Subbab 1.2–1.4, 1.6, dan 1.7.</p>

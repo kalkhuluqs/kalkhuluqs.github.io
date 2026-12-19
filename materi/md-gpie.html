@@ -1,441 +1,112 @@
-<p class="intro">Bab terakhir ini memperumum prinsip inklusi dan eksklusi dari bab sebelumnya. Dengan notasi $\omega(k)$ untuk jumlah ukuran semua irisan $k$ himpunan, kita dapat menghitung banyak objek yang memenuhi tepat $m$ sifat atau paling sedikit $m$ sifat. Hasil ini kemudian diterapkan pada rute terpendek pada kisi dan permutasi dengan posisi terlarang.</p>
-<h2>Generalisasi PIE</h2><p class="lead">Prinsip inklusi dan eksklusi menghitung objek yang tidak memenuhi satu pun sifat. Generalisasinya menghitung objek yang memenuhi tepat $m$ sifat, dengan bantuan notasi $\omega(k)$ untuk jumlah ukuran irisan.</p>
-<h3>Sifat dan himpunan bagian</h3><p class="lead">Generalisasi prinsip inklusi dan eksklusi dinyatakan dalam bahasa sifat. Setiap sifat menentukan satu himpunan bagian dari himpunan semesta.</p>
-<div class="box def"><p class="lb">Definisi 12.1 (Sifat dan himpunan)</p><p>Misalkan <span class="math inline">\(S\)</span> himpunan semesta berhingga dan <span class="math inline">\(P_i\)</span> suatu sifat. Himpunan <span class="math display">\[A_i=\{x\in S:x\text{ memenuhi sifat }P_i\}\]</span> memuat tepat anggota <span class="math inline">\(S\)</span> yang memenuhi sifat tersebut.</p>
+<p class="intro">Prinsip inklusi dan eksklusi pada bab sebelumnya menghitung objek yang memiliki sedikitnya satu sifat atau tidak memiliki sifat mana pun. Sering kali pertanyaannya lebih halus: berapa banyak objek yang memiliki tepat <span class="math inline">\(m\)</span> sifat, atau sedikitnya <span class="math inline">\(m\)</span> sifat? Bab ini memperumum prinsip inklusi dan eksklusi untuk menjawab pertanyaan tersebut, lalu menerapkannya pada permutasi dengan banyak titik tetap tertentu, lintasan terpendek pada kisi dengan ruas terlarang, dan permutasi dengan posisi terlarang melalui polinomial benteng.</p>
+<h2>Banyak Objek dengan Tepat <span class="math inline">\(m\)</span> Sifat</h2>
+<p class="lead">Kuncinya adalah membedakan dua cara menghitung: menurut objek dan menurut himpunan sifat.</p>
+<p>Misalkan <span class="math inline">\(S\)</span> himpunan berhingga objek dan <span class="math inline">\(P_1,\ldots,P_n\)</span> sejumlah sifat yang mungkin dimiliki objek-objek tersebut. Untuk himpunan indeks <span class="math inline">\(\{i_1,\ldots,i_k\}\)</span>, tuliskan <span class="math inline">\(\omega(P_{i_1}P_{i_2}\cdots P_{i_k})\)</span> untuk banyak objek yang memiliki <i>sedikitnya</i> sifat-sifat <span class="math inline">\(P_{i_1},\ldots,P_{i_k}\)</span>, dan definisikan
+<span class="math display">\[\omega(0)=|S|,\qquad \omega(k)=\sum_{i_1&lt;\cdots&lt;i_k}\omega(P_{i_1}\cdots P_{i_k}),\quad k=1,\ldots,n.\]</span>
+Misalkan pula <span class="math inline">\(E(m)\)</span> banyak objek yang memiliki <i>tepat</i> <span class="math inline">\(m\)</span> sifat dan <span class="math inline">\(L(m)\)</span> banyak objek yang memiliki <i>sedikitnya</i> <span class="math inline">\(m\)</span> sifat.</p>
+<p>Bilangan <span class="math inline">\(\omega(k)\)</span> bukan banyak objek, melainkan hasil penghitungan berganda: objek yang memiliki tepat <span class="math inline">\(r\)</span> sifat dihitung <span class="math inline">\(\binom rk\)</span> kali dalam <span class="math inline">\(\omega(k)\)</span>, karena ada <span class="math inline">\(\binom rk\)</span> cara memilih <span class="math inline">\(k\)</span> di antara sifat-sifatnya. Jadi
+<span class="math display">\[\omega(k)=\sum_{r=k}^{n}\binom rk E(r).\]</span>
+Prinsip inklusi dan eksklusi yang diperumum membalik hubungan ini.</p>
+<div class="box thm"><p class="lb">Teorema 12.1 (Prinsip inklusi dan eksklusi yang diperumum)</p>
+<p>Untuk <span class="math inline">\(m=0,1,\ldots,n\)</span>,
+<span class="math display">\[E(m)=\sum_{k=m}^{n}(-1)^{k-m}\binom km\,\omega(k)=\omega(m)-\binom{m+1}{m}\omega(m+1)+\binom{m+2}{m}\omega(m+2)-\cdots.\]</span></p>
 </div>
-<p>Pernyataan bahwa <span class="math inline">\(x\)</span> memenuhi <span class="math inline">\(P_i\)</span> setara dengan <span class="math inline">\(x\in A_i\)</span>. Contoh: jika <span class="math inline">\(S=\{1,\ldots,10\}\)</span> dan <span class="math inline">\(P\)</span> adalah sifat kurang dari <span class="math inline">\(5\)</span>, maka <span class="math inline">\(A=\{1,2,3,4\}\)</span>. Jika <span class="math inline">\(P\)</span> adalah sifat habis dibagi oleh <span class="math inline">\(3\)</span>, maka <span class="math inline">\(A=\{3,6,9\}\)</span>. Satu objek dapat memenuhi tidak satu pun, sebagian, atau semua sifat yang diberikan.</p>
-<h3>Banyak objek yang memenuhi tepat <span class="math inline">\(m\)</span> sifat</h3><p class="lead">Besaran yang ingin dihitung adalah banyak objek yang memenuhi tepat \(m\) sifat.</p>
-<div class="box def"><p class="lb">Definisi 12.2</p><p>Untuk sifat <span class="math inline">\(P_1,\ldots,P_q\)</span> pada <span class="math inline">\(S\)</span>, definisikan <span class="math display">\[E(m)=\bigl|\{x\in S:x\text{ memenuhi tepat }m\text{ sifat}\}\bigr|,
-\quad 0\leq m\leq q.\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Substitusikan <span class="math inline">\(\omega(k)=\sum_{r\ge k}\binom rkE(r)\)</span> ke ruas kanan. Koefisien <span class="math inline">\(E(r)\)</span>, untuk <span class="math inline">\(r\ge m\)</span>, adalah
+<span class="math display">\[\sum_{k=m}^{r}(-1)^{k-m}\binom km\binom rk=\binom rm\sum_{k=m}^{r}(-1)^{k-m}\binom{r-m}{k-m}=\binom rm(1-1)^{r-m},\]</span>
+yang bernilai <span class="math inline">\(1\)</span> jika <span class="math inline">\(r=m\)</span> dan <span class="math inline">\(0\)</span> jika <span class="math inline">\(r&gt;m\)</span>. Di sini dipakai identitas <span class="math inline">\(\binom km\binom rk=\binom rm\binom{r-m}{k-m}\)</span>.</p>
 </div>
-<p><span class="math inline">\(E(0)\)</span> menghitung objek yang tidak memenuhi satu pun sifat. <span class="math inline">\(E(1)\)</span> menghitung objek yang memenuhi tepat satu sifat. <span class="math inline">\(E(q)\)</span> menghitung objek yang memenuhi semua sifat. Kelompok-kelompok ini saling lepas dan mencakup seluruh <span class="math inline">\(S\)</span>, sehingga <span class="math inline">\(\sum_{m=0}^{q}E(m)=|S|\)</span>.</p>
-<h3>Banyak objek pada irisan sifat tertentu</h3><p class="lead">Untuk menghitung \(E(m)\), kita memerlukan banyak objek yang memenuhi beberapa sifat sekaligus.</p>
-<div class="box def"><p class="lb">Definisi 12.3 (Irisan sifat)</p><p>Untuk indeks berbeda <span class="math inline">\(i_1,\ldots,i_k\)</span>, notasi <span class="math display">\[\omega(P_{i_1}P_{i_2}\cdots P_{i_k})
-=|A_{i_1}\cap A_{i_2}\cap\cdots\cap A_{i_k}|\]</span> menyatakan banyak objek yang memenuhi semua sifat yang disebutkan.</p>
+<p>Untuk <span class="math inline">\(m=0\)</span>, teorema ini kembali menjadi bentuk komplemen prinsip inklusi dan eksklusi biasa: <span class="math inline">\(E(0)=\omega(0)-\omega(1)+\omega(2)-\cdots\)</span>. Dengan cara serupa dapat dibuktikan rumus untuk banyak objek yang memiliki sedikitnya <span class="math inline">\(m\)</span> sifat:
+<span class="math display">\[L(m)=\sum_{k=m}^{n}(-1)^{k-m}\binom{k-1}{m-1}\omega(k),\qquad m\ge1.\]</span>
+Untuk <span class="math inline">\(m=1\)</span>, rumus ini adalah prinsip inklusi dan eksklusi untuk gabungan.</p>
+<div class="box ex"><p class="lb">Contoh 12.1</p>
+<p>Untuk <span class="math inline">\(S=\{1,\ldots,500\}\)</span>, tentukan banyak bilangan yang habis dibagi tepat nol, tepat satu, tepat dua, dan ketiga bilangan <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-001.svg" alt="Diagram Venn tiga himpunan kelipatan"><figcaption>Tiga sifat keterbagian pada <span class="math inline">\(\{1,\ldots,500\}\)</span>. Daerah bertanda (1), (2), (3), dan (4) berturut-turut memuat bilangan yang memiliki tepat nol, satu, dua, dan tiga sifat.</figcaption></figure>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dari contoh pada bab sebelumnya,
+<span class="math display">\[\omega(0)=500,\quad\omega(1)=250+166+100=516,\quad\omega(2)=83+50+33=166,\quad\omega(3)=16.\]</span>
+Prinsip yang diperumum memberikan
+<span class="math display">\[E(0)=500-516+166-16=134,\qquad E(1)=516-2\cdot166+3\cdot16=232,\]</span>
+<span class="math display">\[E(2)=166-3\cdot16=118,\qquad E(3)=16.\]</span>
+Periksa: <span class="math inline">\(134+232+118+16=500\)</span>, dan <span class="math inline">\(L(1)=232+118+16=366\)</span>, sesuai dengan hasil sebelumnya. Diagram Venn berikut memperlihatkan ukuran setiap daerah; misalnya, daerah "hanya kelipatan <span class="math inline">\(2\)</span>" berukuran <span class="math inline">\(250-83-50+16=133\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-002.svg" alt="Diagram Venn dengan ukuran setiap daerah"><figcaption>Ukuran setiap daerah pada diagram Venn.</figcaption></figure>
+</details>
 </div>
-<p>Objek yang dihitung boleh juga memenuhi sifat lain yang tidak disebutkan. Jadi, <span class="math inline">\(\omega(P_1P_2)\)</span> tidak selalu sama dengan banyak objek yang memenuhi tepat dua sifat. Untuk tiga sifat, objek yang memenuhi <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span>, dan <span class="math inline">\(P_3\)</span> ikut dihitung dalam <span class="math inline">\(\omega(P_1P_2)\)</span>.</p>
-<h3>Jumlah semua irisan berukuran <span class="math inline">\(k\)</span></h3><p class="lead">Ukuran irisan tersebut kemudian dijumlahkan untuk semua pilihan \(k\) sifat.</p>
-<div class="box def"><p class="lb">Definisi 12.4 (Notasi \(\omega(k)\))</p><p>Tetapkan <span class="math inline">\(\omega(0)=|S|\)</span>. Untuk <span class="math inline">\(1\leq k\leq q\)</span>, definisikan <span class="math display">\[\omega(k)=
-\sum_{1\leq i_1&lt;\cdots&lt;i_k\leq q}
-\omega(P_{i_1}\cdots P_{i_k}).\]</span></p>
+<h2>Permutasi dengan Tepat <span class="math inline">\(m\)</span> Titik Tetap</h2>
+<p class="lead">Susunan acak adalah permutasi tanpa titik tetap. Prinsip yang diperumum menghitung permutasi dengan banyak titik tetap berapa pun.</p>
+<p>Misalkan <span class="math inline">\(P_i\)</span> sifat "<span class="math inline">\(\sigma(i)=i\)</span>" pada himpunan permutasi <span class="math inline">\(\{1,\ldots,n\}\)</span>. Setiap irisan <span class="math inline">\(k\)</span> sifat berukuran <span class="math inline">\((n-k)!\)</span>, sehingga <span class="math inline">\(\omega(k)=\binom nk(n-k)!=\frac{n!}{k!}\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 12.2</p>
+<p>Banyak permutasi <span class="math inline">\(\{1,\ldots,n\}\)</span> dengan tepat <span class="math inline">\(m\)</span> titik tetap adalah
+<span class="math display">\[D(n,m)=\binom nm D_{n-m}=\frac{n!}{m!}\sum_{j=0}^{n-m}\frac{(-1)^j}{j!}.\]</span></p>
 </div>
-<p>Khusus untuk <span class="math inline">\(q=3\)</span>, <span class="math display">\[\begin{aligned}
-\omega(1)&amp;=|A_1|+|A_2|+|A_3|,\\
-\omega(2)&amp;=|A_1\cap A_2|+|A_1\cap A_3|+|A_2\cap A_3|,\\
-\omega(3)&amp;=|A_1\cap A_2\cap A_3|.
-\end{aligned}\]</span> Nilai <span class="math inline">\(\omega(k)\)</span> menjumlahkan ukuran irisan, sehingga satu objek dapat dihitung lebih dari sekali.</p>
-<h3>Hubungan antara <span class="math inline">\(\omega(k)\)</span> dan <span class="math inline">\(E(m)\)</span></h3><p class="lead">Kedua besaran yang baru didefinisikan dihubungkan oleh teorema berikut.</p>
-<div class="box thm"><p class="lb">Teorema 12.1</p><p>Untuk <span class="math inline">\(0\leq k\leq q\)</span>, berlaku <span class="math display">\[\omega(k)=\sum_{j=k}^{q}\binom jk E(j).\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Menurut prinsip yang diperumum, <span class="math inline">\(E(m)=\sum_{k=m}^{n}(-1)^{k-m}\binom km\frac{n!}{k!}\)</span>. Dengan <span class="math inline">\(j=k-m\)</span>, suku-sukunya adalah <span class="math inline">\((-1)^j\frac{n!}{m!\,j!}\)</span>. Rumus pertama juga dapat diperoleh langsung: pilih <span class="math inline">\(m\)</span> titik tetap, lalu susun sisanya secara acak.</p>
 </div>
-<p>Objek yang memenuhi tepat <span class="math inline">\(j\)</span> sifat berada dalam <span class="math inline">\(\binom jk\)</span> irisan dari <span class="math inline">\(k\)</span> sifat. Contoh: untuk <span class="math inline">\(q=3\)</span>, objek yang memenuhi semua sifat dihitung <span class="math inline">\(\binom32=3\)</span> kali dalam <span class="math inline">\(\omega(2)\)</span>. Akibatnya, <span class="math inline">\(\omega(2)=E(2)+3E(3)\)</span> dan <span class="math inline">\(\omega(1)=E(1)+2E(2)+3E(3)\)</span>. Hubungan ini dapat dibalik untuk memperoleh <span class="math inline">\(E(m)\)</span> dari nilai-nilai <span class="math inline">\(\omega(k)\)</span>.</p>
-<h3>Prinsip inklusi dan eksklusi yang diperumum</h3><p class="lead">Dengan membalik hubungan tersebut, diperoleh rumus untuk \(E(m)\).</p>
-<div class="box thm"><p class="lb">Teorema 12.2 (GPIE)</p><p>Misalkan <span class="math inline">\(P_1,\ldots,P_q\)</span> sifat pada himpunan berhingga <span class="math inline">\(S\)</span>. Untuk setiap <span class="math inline">\(0\leq m\leq q\)</span>,</p>
-<p><span class="math display">\[\begin{aligned}
-E(m)&amp;=\omega(m)-\binom{m+1}{m}\omega(m+1)\\
-&amp;\quad+\binom{m+2}{m}\omega(m+2)-\cdots
-+(-1)^{q-m}\binom qm\omega(q).
-\end{aligned}\]</span></p>
+<p>Sebagai contoh, banyak permutasi <span class="math inline">\(\{1,\ldots,5\}\)</span> dengan tepat dua titik tetap adalah <span class="math inline">\(\binom52D_3=10\cdot2=20\)</span>.</p>
+<h2>Lintasan Terpendek dengan Ruas Terlarang</h2>
+<p class="lead">Lintasan terpendek pada kisi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((a,b)\)</span> berjumlah <span class="math inline">\(\binom{a+b}{a}\)</span>. Jika beberapa ruas harus dihindari atau dilewati, setiap ruas menjadi sebuah sifat.</p>
+<div class="box ex"><p class="lb">Contoh 12.2</p>
+<p>Pada kisi berikut, <span class="math inline">\(O=(0,0)\)</span>, <span class="math inline">\(P=(10,5)\)</span>, dan ruas khusus <span class="math inline">\(AB\)</span>, <span class="math inline">\(CD\)</span>, <span class="math inline">\(EF\)</span>, <span class="math inline">\(GH\)</span> dengan <span class="math inline">\(A=(2,2)\)</span>, <span class="math inline">\(B=(3,2)\)</span>, <span class="math inline">\(C=(4,2)\)</span>, <span class="math inline">\(D=(5,2)\)</span>, <span class="math inline">\(E=(6,2)\)</span>, <span class="math inline">\(F=(6,3)\)</span>, <span class="math inline">\(G=(7,2)\)</span>, <span class="math inline">\(H=(7,3)\)</span>. Tentukan banyak lintasan terpendek dari <span class="math inline">\(O\)</span> ke <span class="math inline">\(P\)</span> yang tidak melewati satu pun ruas khusus, dan yang melewati tepat dua ruas khusus.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-003.svg" alt="Kisi dari O ke P dengan empat ruas khusus"><figcaption>Kisi dengan empat ruas khusus.</figcaption></figure>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Setiap lintasan terdiri atas <span class="math inline">\(10\)</span> langkah ke kanan dan <span class="math inline">\(5\)</span> langkah ke atas, sehingga <span class="math inline">\(\omega(0)=\binom{15}{5}=3003\)</span>. Misalkan <span class="math inline">\(P_1,\ldots,P_4\)</span> berturut-turut sifat melewati <span class="math inline">\(AB\)</span>, <span class="math inline">\(CD\)</span>, <span class="math inline">\(EF\)</span>, dan <span class="math inline">\(GH\)</span>. Lintasan yang melewati sebuah ruas dipecah menjadi bagian sebelum ruas, ruas itu sendiri, dan bagian sesudahnya. Misalnya <span class="math inline">\(\omega(P_1)=\binom42\binom{10}{3}=720\)</span>, dan dengan cara serupa
+<span class="math display">\[\omega(P_2)=\binom62\binom83=840,\quad\omega(P_3)=\binom82\binom62=420,\quad\omega(P_4)=\binom92\binom52=360,\]</span>
+sehingga <span class="math inline">\(\omega(1)=2340\)</span>. Untuk pasangan ruas, bagian di antara kedua ruas pada baris <span class="math inline">\(y=2\)</span> hanya dapat dilalui dengan satu cara:
+<span class="math display">\[\omega(P_1P_2)=336,\ \omega(P_1P_3)=90,\ \omega(P_1P_4)=60,\ \omega(P_2P_3)=225,\ \omega(P_2P_4)=150.\]</span>
+Ruas <span class="math inline">\(EF\)</span> dan <span class="math inline">\(GH\)</span> tidak dapat dilewati bersama: sesudah melewati <span class="math inline">\(EF\)</span>, lintasan berada di <span class="math inline">\(y=3\)</span> dan tidak dapat turun kembali ke <span class="math inline">\(G\)</span>; sebaliknya, sesudah melewati <span class="math inline">\(GH\)</span>, lintasan sudah berada di kanan <span class="math inline">\(E\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-004.svg" alt="Ruas EF dan GH yang tidak dapat dilewati bersama"><figcaption>Ruas <span class="math inline">\(EF\)</span> dan <span class="math inline">\(GH\)</span> tidak dapat dilewati oleh lintasan yang sama.</figcaption></figure>
+<p>Jadi <span class="math inline">\(\omega(P_3P_4)=0\)</span> dan <span class="math inline">\(\omega(2)=861\)</span>. Untuk tiga ruas, hanya <span class="math inline">\(\omega(P_1P_2P_3)=90\)</span> dan <span class="math inline">\(\omega(P_1P_2P_4)=60\)</span> yang tidak nol, sehingga <span class="math inline">\(\omega(3)=150\)</span> dan <span class="math inline">\(\omega(4)=0\)</span>. Prinsip yang diperumum memberikan
+<span class="math display">\[E(0)=3003-2340+861-150+0=1374,\qquad E(2)=861-3\cdot150+6\cdot0=411.\]</span>
+Sebagai pemeriksaan, <span class="math inline">\(E(1)=2340-2\cdot861+3\cdot150=1068\)</span> dan <span class="math inline">\(E(3)=150\)</span>, sehingga <span class="math inline">\(1374+1068+411+150=3003\)</span>.</p>
+</details>
 </div>
-<p>Rumus ini menghitung objek yang memenuhi <strong>tepat</strong> <span class="math inline">\(m\)</span> sifat, termasuk kasus <span class="math inline">\(m=0\)</span>.</p>
-<h3>Bukti generalisasi PIE</h3>
-<p>Ambil objek yang memenuhi tepat <span class="math inline">\(j\)</span> sifat. Jika <span class="math inline">\(j&lt;m\)</span>, objek tersebut tidak memberi kontribusi pada ruas kanan. Jika <span class="math inline">\(j\geq m\)</span>, kontribusinya adalah <span class="math display">\[\begin{aligned}
-\sum_{k=m}^{j}(-1)^{k-m}\binom km\binom jk
-&amp;=\binom jm\sum_{k=m}^{j}(-1)^{k-m}\binom{j-m}{k-m}\\
-&amp;=\begin{cases}1,&amp;j=m,\\0,&amp;j&gt;m.\end{cases}
-\end{aligned}\]</span> Kesamaan pertama menggunakan identitas <span class="math inline">\(\binom jk\binom km=\binom jm\binom{j-m}{k-m}\)</span>. Untuk <span class="math inline">\(j&gt;m\)</span>, jumlah berselang-seling tersebut adalah <span class="math inline">\((1-1)^{j-m}=0\)</span>; untuk <span class="math inline">\(j=m\)</span>, jumlahnya hanya satu suku. Jadi, tepat objek yang memenuhi <span class="math inline">\(m\)</span> sifat dihitung satu kali.</p>
-<h3>Bentuk khusus untuk tiga sifat</h3><p class="lead">Untuk tiga sifat, rumus generalisasi dapat dituliskan secara eksplisit.</p>
-<div class="box thm"><p class="lb">Teorema 12.3</p><p>Untuk <span class="math inline">\(q=3\)</span>, generalisasi PIE memberikan <span class="math display">\[\begin{aligned}
-E(0)&amp;=\omega(0)-\omega(1)+\omega(2)-\omega(3),\\
-E(1)&amp;=\omega(1)-2\omega(2)+3\omega(3),\\
-E(2)&amp;=\omega(2)-3\omega(3),\\
-E(3)&amp;=\omega(3).
-\end{aligned}\]</span></p>
+<h2>Permutasi dengan Posisi Terlarang</h2>
+<p class="lead">Banyak persoalan penugasan melarang unsur tertentu menempati posisi tertentu. Larangan seperti itu dapat digambarkan sebagai petak terlarang pada papan catur.</p>
+<p>Misalkan untuk setiap posisi <span class="math inline">\(j\in\{1,\ldots,n\}\)</span> diberikan himpunan <span class="math inline">\(X_j\)</span> unsur yang tidak boleh ditempatkan pada posisi tersebut. Pada papan <span class="math inline">\(n\times n\)</span>, baris <span class="math inline">\(j\)</span> menyatakan posisi ke-<span class="math inline">\(j\)</span>, kolom <span class="math inline">\(i\)</span> menyatakan unsur <span class="math inline">\(i\)</span>, dan petak <span class="math inline">\((j,i)\)</span> dengan <span class="math inline">\(i\in X_j\)</span> diberi tanda terlarang. Sebuah permutasi berpadanan dengan penempatan <span class="math inline">\(n\)</span> benteng yang tidak saling menyerang, yaitu satu benteng di setiap baris dan setiap kolom.</p>
+<div class="box def"><p class="lb">Definisi 12.1 (Bilangan benteng dan polinomial benteng)</p>
+<p>Misalkan <span class="math inline">\(F\)</span> himpunan petak terlarang. <b>Bilangan benteng</b> <span class="math inline">\(r_k(F)\)</span> adalah banyak cara menempatkan <span class="math inline">\(k\)</span> benteng yang tidak saling menyerang pada petak-petak <span class="math inline">\(F\)</span>, dengan <span class="math inline">\(r_0(F)=1\)</span>. <b>Polinomial benteng</b> <span class="math inline">\(F\)</span> adalah <span class="math inline">\(R_F(t)=\sum_{k\ge0}r_k(F)t^k\)</span>.</p>
 </div>
-<p>Banyak objek yang memenuhi sedikitnya satu sifat adalah <span class="math display">\[|S|-E(0)=\omega(1)-\omega(2)+\omega(3).\]</span> Koefisien pada rumus <em>tepat satu</em> berbeda dari koefisien pada rumus gabungan.</p>
-<h3>Empat jenis pertanyaan tentang sifat</h3>
-<p class="lead">Contoh berikut memperlihatkan beberapa jenis pertanyaan tentang sifat keterbagian yang dapat dijawab dengan generalisasi prinsip inklusi dan eksklusi.</p><div class="box ex"><p class="lb">Contoh 12.1</p><p>Untuk <span class="math inline">\(S=\{1,\ldots,500\}\)</span>, tetapkan <span class="math inline">\(B_d=\{x\in S:d\mid x\}\)</span>. Hitung banyak bilangan yang habis dibagi oleh:</p>
-<ol>
-<li><p>tidak satu pun dari <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>;</p></li>
-<li><p>tepat satu dari <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>;</p></li>
-<li><p>tepat dua dari <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>;</p></li>
-<li><p>ketiga bilangan <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>.</p></li>
-</ol>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-001.svg"/></figure></div>
-<h3>Kembali ke contoh bilangan 1 sampai 500</h3>
-<p>Untuk sifat habis dibagi oleh <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>, diperoleh <span class="math display">\[\begin{aligned}
-\omega(0)&amp;=500,\qquad \omega(1)=250+166+100=516,\\
-\omega(2)&amp;=83+50+33=166,\qquad \omega(3)=16.
-\end{aligned}\]</span> Dengan generalisasi PIE, <span class="math display">\[\begin{aligned}
-E(0)&amp;=500-516+166-16=134,\\
-E(1)&amp;=516-2(166)+3(16)=232,\\
-E(2)&amp;=166-3(16)=118,\\
-E(3)&amp;=16.
-\end{aligned}\]</span> Pemeriksaan: <span class="math inline">\(134+232+118+16=500\)</span> dan <span class="math inline">\(232+118+16=366\)</span>.</p>
-<h3>Diagram Venn hasil perhitungan</h3>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-002.svg"/></figure>
-<p>Daerah tepat satu sifat berjumlah <span class="math inline">\(133+66+33=232\)</span>. Daerah tepat dua sifat berjumlah <span class="math inline">\(67+34+17=118\)</span>. Daerah tiga sifat berisi <span class="math inline">\(16\)</span> bilangan. Daerah di luar gabungan berisi <span class="math inline">\(134\)</span> bilangan. Contoh: daerah hanya <span class="math inline">\(B_2\)</span> berukuran <span class="math inline">\(250-83-50+16=133\)</span>.</p>
-<p class="lead">Jika objek dan sifatnya diberikan dalam tabel, nilai \(\omega(k)\) dapat dihitung langsung, lalu \(E(m)\) diperoleh dari rumus generalisasi.</p><div class="box ex"><p class="lb">Contoh 12.2 (Empat sifat)</p><p>Misalkan <span class="math inline">\(S=\{1,2,\ldots,14\}\)</span>. Tanda <span class="math inline">\(\checkmark\)</span> pada baris <span class="math inline">\(P_i\)</span> dan kolom <span class="math inline">\(j\)</span> berarti objek <span class="math inline">\(j\)</span> memenuhi sifat <span class="math inline">\(P_i\)</span>. Tentukan <span class="math inline">\(E(m)\)</span> untuk <span class="math inline">\(m=0,1,2,3,4\)</span>.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;"><span class="math inline">\(S\)</span></th>
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-<th style="text-align: center;">7</th>
-<th style="text-align: center;">8</th>
-<th style="text-align: center;">9</th>
-<th style="text-align: center;">10</th>
-<th style="text-align: center;">11</th>
-<th style="text-align: center;">12</th>
-<th style="text-align: center;">13</th>
-<th style="text-align: center;">14</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(P_4\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(\checkmark\)</span></td>
-</tr>
-</tbody>
-</table></div>
-</div><details class="pb"><summary>Lihat pembahasan</summary><p>Sebagai contoh, objek <span class="math inline">\(1\)</span> memenuhi semua sifat, sedangkan objek <span class="math inline">\(5\)</span> tidak memenuhi satu pun sifat. Objek <span class="math inline">\(9\)</span> memenuhi <span class="math inline">\(P_1\)</span> dan <span class="math inline">\(P_3\)</span>, sehingga memenuhi tepat dua sifat.</p></details></div>
-<h3>Pembahasan: irisan satu dan dua sifat</h3>
-<p>Dari tabel, diperoleh <span class="math display">\[\begin{aligned}
-\omega(P_1)&amp;=5,&amp;\omega(P_2)&amp;=9,&amp;\omega(P_1P_2)&amp;=3,&amp;\omega(P_1P_4)&amp;=2,&amp;\omega(P_2P_4)&amp;=5,\\
-\omega(P_3)&amp;=6,&amp;\omega(P_4)&amp;=6.&amp;\omega(P_1P_3)&amp;=3,&amp;\omega(P_2P_3)&amp;=4,&amp;\omega(P_3P_4)&amp;=5.
-\end{aligned}\]</span> Misalnya, objek yang memenuhi <span class="math inline">\(P_1\)</span> adalah <span class="math inline">\(\{1,4,8,9,12\}\)</span>. Contoh: <span class="math inline">\(\omega(P_2P_3)=4\)</span> karena objek <span class="math inline">\(\{1,3,8,11\}\)</span> memenuhi kedua sifat tersebut.</p>
-<h3>Pembahasan: irisan tiga dan empat sifat</h3>
-<p>Irisan tiga sifat dan irisan empat sifat memberikan <span class="math display">\[\begin{aligned}
-\omega(P_1P_2P_3)&amp;=2,&amp;\omega(P_1P_2P_4)&amp;=2,\\
-\omega(P_1P_3P_4)&amp;=2,&amp;\omega(P_2P_3P_4)&amp;=4,\\
-\omega(P_1P_2P_3P_4)&amp;=2.
-\end{aligned}\]</span> Dengan menjumlahkan semua irisan berukuran sama, diperoleh <span class="math display">\[\begin{aligned}
-\omega(0)&amp;=14,\\
-\omega(1)&amp;=5+9+6+6=26,\\
-\omega(2)&amp;=3+3+2+4+5+5=22,\\
-\omega(3)&amp;=2+2+2+4=10,\qquad \omega(4)=2.
-\end{aligned}\]</span></p>
-<h3>Pembahasan: menghitung <span class="math inline">\(E(m)\)</span></h3>
-<p>Untuk <span class="math inline">\(q=4\)</span>, gunakan koefisien binomial pada generalisasi PIE: <span class="math display">\[\begin{aligned}
-E(4)&amp;=\omega(4)=2,\\
-E(3)&amp;=\omega(3)-4\omega(4)=10-8=2,\\
-E(2)&amp;=\omega(2)-3\omega(3)+6\omega(4)\\
-&amp;=22-30+12=4,\\
-E(1)&amp;=\omega(1)-2\omega(2)+3\omega(3)-4\omega(4)\\
-&amp;=26-44+30-8=4,\\
-E(0)&amp;=\omega(0)-\omega(1)+\omega(2)-\omega(3)+\omega(4)\\
-&amp;=14-26+22-10+2=2.
-\end{aligned}\]</span></p>
-<h3>Pemeriksaan langsung pada tabel sifat</h3>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Banyak sifat</th>
-<th style="text-align: center;"><span class="math inline">\(E(m)\)</span></th>
-<th style="text-align: left;">Objek yang memenuhi tepat <span class="math inline">\(m\)</span> sifat</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\{5,7\}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\{2,6,12,13\}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\{4,9,10,14\}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\{3,11\}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\{1,8\}\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<div class="box thm"><p class="lb">Teorema 12.3</p>
+<p>Banyak permutasi yang tidak menempatkan satu pun unsur pada posisi terlarangnya adalah
+<span class="math display">\[p=\sum_{k=0}^{n}(-1)^kr_k(F)(n-k)!.\]</span></p>
 </div>
-<p>Jumlah seluruh objek: <span class="math inline">\(\sum_{m=0}^{4}E(m)=2+4+4+2+2=14\)</span>. Jumlah kemunculan sifat: <span class="math inline">\(\sum_{m=0}^{4}mE(m)=4+8+6+8=26=\omega(1)\)</span>. Hasil rumus sesuai dengan pengelompokan langsung dari tabel.</p>
-<h3>Tidak memenuhi satu pun sifat</h3><p class="lead">Kasus \(m=0\) mengembalikan prinsip inklusi dan eksklusi yang telah dikenal.</p>
-<div class="box thm"><p class="lb">Akibat 12.1</p><p>Untuk <span class="math inline">\(q\)</span> sifat pada himpunan berhingga <span class="math inline">\(S\)</span>, banyak objek yang tidak memenuhi satu pun sifat adalah <span class="math display">\[\begin{aligned}
-E(0)&amp;=\omega(0)-\omega(1)+\omega(2)-\cdots+(-1)^q\omega(q)=\sum_{k=0}^{q}(-1)^k\omega(k).
-\end{aligned}\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_j\)</span> himpunan permutasi yang benteng pada baris <span class="math inline">\(j\)</span>-nya terletak pada petak terlarang. Jumlah ukuran semua irisan <span class="math inline">\(k\)</span> himpunan <span class="math inline">\(A_j\)</span> sama dengan banyak cara memilih <span class="math inline">\(k\)</span> petak terlarang yang tidak saling menyerang, yaitu <span class="math inline">\(r_k(F)\)</span>, dikalikan banyak cara melengkapi penempatan pada <span class="math inline">\(n-k\)</span> baris dan kolom sisanya, yaitu <span class="math inline">\((n-k)!\)</span>. Rumusnya diperoleh dari bentuk komplemen prinsip inklusi dan eksklusi.</p>
 </div>
-<p>Rumus diperoleh dengan mengambil <span class="math inline">\(m=0\)</span> pada GPIE dan menggunakan <span class="math inline">\(\binom{k}{0}=1\)</span>. Jika syarat yang diinginkan sulit dihitung langsung, definisikan sifat-sifat pelanggarannya. Objek yang memenuhi semua syarat semula kemudian dihitung oleh <span class="math inline">\(E(0)\)</span>.</p>
-<h3>Permutasi dengan tepat m titik tetap</h3><p class="lead">Generalisasi ini juga menghitung permutasi yang memiliki tepat \(m\) titik tetap.</p>
-<div class="box thm"><p class="lb">Teorema 12.4</p><p>Untuk <span class="math inline">\(0\leq m\leq n\)</span>, banyak permutasi <span class="math inline">\(n\)</span> objek dengan tepat <span class="math inline">\(m\)</span> titik tetap adalah <span class="math display">\[\binom nm D_{n-m}.\]</span></p>
+<p>Untuk susunan acak, petak terlarang adalah diagonal utama, dan setiap <span class="math inline">\(k\)</span> petak diagonal tidak saling menyerang, sehingga <span class="math inline">\(r_k=\binom nk\)</span> dan rumus di atas kembali menjadi rumus <span class="math inline">\(D_n\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 12.3</p>
+<p>Untuk <span class="math inline">\(n=4\)</span>, posisi <span class="math inline">\(1,2,3,4\)</span> berturut-turut tidak boleh ditempati unsur <span class="math inline">\(\{1,2\}\)</span>, <span class="math inline">\(\{2,3\}\)</span>, <span class="math inline">\(\{3,4\}\)</span>, dan <span class="math inline">\(\{1,4\}\)</span>. Tentukan banyak permutasi yang memenuhi semua larangan.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-005.svg" alt="Papan 4 kali 4 dengan delapan petak terlarang dan penempatan benteng untuk permutasi 3412"><figcaption>Petak terlarang dan penempatan benteng untuk permutasi <span class="math inline">\(3412\)</span>.</figcaption></figure>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ada <span class="math inline">\(8\)</span> petak terlarang, sehingga <span class="math inline">\(r_1=8\)</span>. Dari <span class="math inline">\(\binom82=28\)</span> pasangan petak, <span class="math inline">\(4\)</span> pasangan sebaris dan <span class="math inline">\(4\)</span> pasangan sekolom, sehingga <span class="math inline">\(r_2=20\)</span>. Dengan menghitung serupa diperoleh <span class="math inline">\(r_3=16\)</span>, dan <span class="math inline">\(r_4=2\)</span>, yaitu dua penempatan yang masing-masing mengikuti salah satu "diagonal" petak terlarang. Jadi
+<span class="math display">\[p=4!-8\cdot3!+20\cdot2!-16\cdot1!+2\cdot0!=24-48+40-16+2=2.\]</span>
+Kedua permutasi tersebut adalah <span class="math inline">\(3412\)</span> dan <span class="math inline">\(4123\)</span>.</p>
+</details>
 </div>
-<p>Ingat bahwa <span class="math inline">\(D_r\)</span> adalah banyak derangement dari <span class="math inline">\(r\)</span> objek, dengan <span class="math inline">\(D_0=1\)</span> dan <span class="math inline">\(D_1=0\)</span>. Pilih <span class="math inline">\(m\)</span> unsur yang tetap di tempatnya dalam <span class="math inline">\(\binom nm\)</span> cara. Unsur lainnya harus membentuk derangement terhadap posisi yang tersisa, sehingga terdapat <span class="math inline">\(D_{n-m}\)</span> cara. Jika seluruh permutasi berpeluang sama, peluang tepat <span class="math inline">\(m\)</span> titik tetap adalah <span class="math inline">\(\binom nm D_{n-m}/n!\)</span>.</p>
-<h2>Aplikasi: Rute Terpendek pada Kisi</h2><p class="lead">Generalisasi prinsip inklusi dan eksklusi dapat dipakai untuk menghitung rute terpendek pada kisi yang harus menghindari titik atau ruas tertentu.</p>
-<p class="lead">Generalisasi prinsip inklusi dan eksklusi juga dapat dipakai untuk menghitung rute terpendek pada kisi yang menghindari ruas-ruas tertentu.</p><div class="box ex"><p class="lb">Contoh 12.3</p><p>Pada kisi berikut, tentukan banyak rute terpendek dari <span class="math inline">\(O\)</span> ke <span class="math inline">\(P\)</span> apabila:</p>
-<ol>
-<li><p>keempat ruas <span class="math inline">\(AB\)</span>, <span class="math inline">\(CD\)</span>, <span class="math inline">\(EF\)</span>, dan <span class="math inline">\(GH\)</span> dihapus;</p></li>
-<li><p>setiap rute harus melewati tepat dua dari keempat ruas tersebut.</p></li>
-</ol>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-003.svg"/></figure></div>
-<h3>Pembahasan: semesta rute dan empat sifat</h3>
-<p>Gunakan koordinat <span class="math inline">\(O=(0,0)\)</span> dan <span class="math inline">\(P=(10,5)\)</span>. Setiap rute terpendek terdiri atas <span class="math inline">\(10\)</span> langkah ke kanan dan <span class="math inline">\(5\)</span> langkah ke atas. Jadi, <span class="math inline">\(\omega(0)=|S|=\binom{15}{5}=3003\)</span>. Definisikan sifat rute sebagai berikut: <span class="math display">\[\begin{aligned}
-P_1&amp;:\text{ melewati }AB,&amp;P_2&amp;:\text{ melewati }CD,\\
-P_3&amp;:\text{ melewati }EF,&amp;P_4&amp;:\text{ melewati }GH.
-\end{aligned}\]</span> Keempat ruas dihapus berarti tidak satu pun sifat terpenuhi: hitung <span class="math inline">\(E(0)\)</span>. Rute melewati tepat dua ruas berarti tepat dua sifat terpenuhi: hitung <span class="math inline">\(E(2)\)</span>.</p>
-<h3>Pembahasan: melewati satu ruas</h3>
-<p>Rute yang melalui ruas berarah maju <span class="math inline">\(AB\)</span> dipecah menjadi <span class="math inline">\(O\to A\)</span>, ruas <span class="math inline">\(A\to B\)</span>, dan <span class="math inline">\(B\to P\)</span>. Karena <span class="math inline">\(A=(2,2)\)</span> dan <span class="math inline">\(B=(3,2)\)</span>, diperoleh <span class="math display">\[\omega(P_1)=\binom42\cdot1\cdot\binom{10}{3}=720.\]</span> Faktor pertama dan terakhir menghitung pilihan sebelum dan sesudah ruas wajib. Ruas wajib sendiri hanya memberi satu pilihan.</p>
-<h3>Pembahasan: semua irisan satu sifat</h3>
-<p>Gunakan titik <span class="math inline">\(C=(4,2)\)</span>, <span class="math inline">\(D=(5,2)\)</span>, <span class="math inline">\(E=(6,2)\)</span>, <span class="math inline">\(F=(6,3)\)</span>, <span class="math inline">\(G=(7,2)\)</span>, dan <span class="math inline">\(H=(7,3)\)</span>. Dengan memecah rute sebelum dan sesudah ruas wajib, <span class="math display">\[\begin{aligned}
-\omega(P_1)&amp;=\binom42\binom{10}{3}=720,\\
-\omega(P_2)&amp;=\binom62\binom83=840,\\
-\omega(P_3)&amp;=\binom82\binom62=420,\\
-\omega(P_4)&amp;=\binom92\binom52=360.
-\end{aligned}\]</span> Maka <span class="math inline">\(\omega(1)=720+840+420+360=2340\)</span>.</p>
-<h3>Pembahasan: semua irisan dua sifat</h3>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Irisan sifat</th>
-<th style="text-align: left;">Perhitungan</th>
-<th style="text-align: left;">Nilai</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(P_1P_2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\binom42\binom83\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(336\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(P_1P_3\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\binom42\binom62\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(90\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(P_1P_4\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\binom42\binom52\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(60\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(P_2P_3\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\binom62\binom62\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(225\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(P_2P_4\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\binom62\binom52\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(150\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(P_3P_4\)</span></td>
-<td style="text-align: left;">tidak dapat dilalui bersama</td>
-<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<p>Perhitungan bilangan benteng menjadi lebih mudah jika petak terlarang dapat dipecah menjadi bagian-bagian yang tidak berbagi baris maupun kolom.</p>
+<div class="box thm"><p class="lb">Teorema 12.4</p>
+<p>Jika <span class="math inline">\(F=F_1\cup F_2\)</span> dan petak-petak <span class="math inline">\(F_1\)</span> tidak sebaris maupun sekolom dengan petak-petak <span class="math inline">\(F_2\)</span>, maka <span class="math inline">\(R_F(t)=R_{F_1}(t)\,R_{F_2}(t)\)</span>.</p>
 </div>
-<p>Pada lima pasangan pertama, bagian penghubung antara kedua ruas wajib hanya dapat dilalui dengan satu cara. Jadi, <span class="math inline">\(\omega(2)=336+90+60+225+150=861\)</span>.</p>
-<h3>Pembahasan: EF dan GH tidak dapat dilalui bersama</h3>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-004.svg"/></figure>
-<p>Jika rute melalui <span class="math inline">\(EF\)</span>, rute mencapai <span class="math inline">\(F=(6,3)\)</span>. Untuk kemudian melalui <span class="math inline">\(GH\)</span>, rute harus mencapai <span class="math inline">\(G=(7,2)\)</span>, yang memerlukan langkah ke bawah. Jika rute melalui <span class="math inline">\(GH\)</span> lebih dahulu, rute mencapai <span class="math inline">\(H=(7,3)\)</span>. Untuk melalui <span class="math inline">\(EF\)</span>, rute harus kembali ke <span class="math inline">\(E=(6,2)\)</span>. Maka <span class="math inline">\(\omega(P_3P_4)=0\)</span>; setiap irisan lebih besar yang memuat kedua sifat tersebut juga bernilai <span class="math inline">\(0\)</span>.</p>
-<h3>Pembahasan: irisan tiga dan empat sifat</h3>
-<p>Hanya dua irisan tiga sifat yang mungkin dipenuhi: <span class="math display">\[\begin{aligned}
-\omega(P_1P_2P_3)&amp;=\binom42\binom62=90,\\
-\omega(P_1P_2P_4)&amp;=\binom42\binom52=60,\\
-\omega(P_1P_3P_4)&amp;=0,\qquad
-\omega(P_2P_3P_4)=0.
-\end{aligned}\]</span> Jadi, <span class="math inline">\(\omega(3)=90+60=150\)</span>. Karena <span class="math inline">\(P_3\)</span> dan <span class="math inline">\(P_4\)</span> tidak dapat dipenuhi bersamaan, <span class="math inline">\(\omega(4)=0\)</span>. Data yang akan digunakan ialah <span class="math display">\[(\omega(0),\omega(1),\omega(2),\omega(3),\omega(4))
-=(3003,2340,861,150,0).\]</span></p>
-<p>Jika keempat ruas dihapus, banyak rute terpendek adalah <span class="math display">\[\begin{aligned}
-E(0)&amp;=\omega(0)-\omega(1)+\omega(2)-\omega(3)+\omega(4)\\
-&amp;=3003-2340+861-150+0={1374}.
-\end{aligned}\]</span> Jika harus melewati tepat dua dari keempat ruas, banyak rutenya adalah <span class="math display">\[\begin{aligned}
-E(2)&amp;=\omega(2)-\binom32\omega(3)+\binom42\omega(4)\\
-&amp;=861-3(150)+6(0)={411}.
-\end{aligned}\]</span> Menggunakan <span class="math inline">\(\omega(2)\)</span> langsung akan menghitung rute yang melewati tiga ruas sebanyak <span class="math inline">\(\binom32=3\)</span> kali.</p>
-<h3>Pemeriksaan distribusi rute</h3>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Banyak ruas khusus</th>
-<th style="text-align: center;"><span class="math inline">\(E(m)\)</span></th>
-<th style="text-align: left;">Perhitungan</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(1374\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(3003-2340+861-150\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(1068\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(2340-2(861)+3(150)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(411\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(861-3(150)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(150\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(150-4(0)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\omega(4)\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Benteng pada <span class="math inline">\(F_1\)</span> tidak pernah menyerang benteng pada <span class="math inline">\(F_2\)</span>, sehingga <span class="math inline">\(r_k(F)=\sum_{i=0}^{k}r_i(F_1)r_{k-i}(F_2)\)</span>, yaitu koefisien <span class="math inline">\(t^k\)</span> pada hasil kali kedua polinomial.</p>
 </div>
-<p>Jumlah seluruh rute: <span class="math inline">\(1374+1068+411+150+0=3003=\binom{15}{5}\)</span>. Jumlah kemunculan ruas khusus: <span class="math inline">\(1068+2(411)+3(150)=2340=\omega(1)\)</span>.</p>
-<h2>Aplikasi: Permutasi dengan Posisi Terlarang</h2><p class="lead">Penerapan terakhir adalah menghitung permutasi ketika beberapa objek dilarang menempati posisi tertentu. Masalah ini dimodelkan dengan menempatkan benteng pada papan catur dan diselesaikan melalui polinom benteng.</p>
-<h3>Himpunan posisi yang dilarang</h3><p class="lead">Masalah posisi terlarang dirumuskan dengan himpunan posisi yang boleh ditempati setiap objek.</p>
-<div class="box def"><p class="lb">Definisi 12.5 (Posisi terlarang)</p><p>Misalkan <span class="math inline">\(X_1,\ldots,X_n\subseteq\{1,\ldots,n\}\)</span>. Definisikan <span class="math display">\[P(X_1,\ldots,X_n)
-=\{\pi_1\cdots\pi_n:\pi\text{ permutasi dan }\pi_j\notin X_j
-\text{ untuk setiap }j\}.\]</span></p>
+<div class="box ex"><p class="lb">Contoh 12.4</p>
+<p>Tentukan banyak cara menempatkan enam benteng yang tidak saling menyerang pada papan <span class="math inline">\(6\times6\)</span> berikut sehingga tidak ada benteng pada petak bertanda <span class="math inline">\(\times\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-006.svg" alt="Papan 6 kali 6 dengan dua kelompok petak terlarang"><figcaption>Papan <span class="math inline">\(6\times6\)</span> dengan petak terlarang.</figcaption></figure>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Petak terlarang terbagi menjadi <span class="math inline">\(F_1\)</span>, tiga petak di kiri atas, dan <span class="math inline">\(F_2\)</span>, empat petak yang membentuk persegi <span class="math inline">\(2\times2\)</span>; keduanya tidak berbagi baris maupun kolom. Pada <span class="math inline">\(F_1\)</span> ada <span class="math inline">\(3\)</span> cara menempatkan satu benteng dan <span class="math inline">\(1\)</span> cara menempatkan dua benteng, sehingga <span class="math inline">\(R_{F_1}(t)=1+3t+t^2\)</span>. Pada <span class="math inline">\(F_2\)</span>, <span class="math inline">\(R_{F_2}(t)=1+4t+2t^2\)</span>. Maka
+<span class="math display">\[R_F(t)=(1+3t+t^2)(1+4t+2t^2)=1+7t+15t^2+10t^3+2t^4,\]</span>
+dan banyak penempatan yang dicari adalah
+<span class="math display">\[6!-7\cdot5!+15\cdot4!-10\cdot3!+2\cdot2!=720-840+360-60+4=184.\]</span></p>
+</details>
 </div>
-<p>Banyak permutasi yang memenuhi larangan tersebut ditulis <span class="math inline">\(p(X_1,\ldots,X_n)=|P(X_1,\ldots,X_n)|\)</span>. Indeks <span class="math inline">\(j\)</span> menyatakan posisi, sedangkan anggota <span class="math inline">\(X_j\)</span> menyatakan unsur yang dilarang pada posisi tersebut. Kasus <span class="math inline">\(X_j=\{j\}\)</span> untuk semua <span class="math inline">\(j\)</span> menghasilkan derangement.</p>
-<p class="lead">Contoh kecil berikut memperlihatkan masalah posisi terlarang untuk \(n=4\).</p><div class="box ex"><p class="lb">Contoh 12.4</p><p>Ambil <span class="math inline">\(n=4\)</span> dengan <span class="math inline">\(X_1=\{1,2\}\)</span>, <span class="math inline">\(X_2=\{2,3\}\)</span>, <span class="math inline">\(X_3=\{3,4\}\)</span>, <span class="math inline">\(X_4=\{1,4\}\)</span>.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-005.svg"/></figure><details class="pb"><summary>Lihat pembahasan</summary><p>Baris <span class="math inline">\(j\)</span> menyatakan posisi ke-<span class="math inline">\(j\)</span>; kolom <span class="math inline">\(i\)</span> menyatakan unsur <span class="math inline">\(i\)</span>. Tanda <span class="math inline">\(\times\)</span> menandai petak terlarang. Titik hitam menyatakan benteng untuk permutasi <span class="math inline">\(3412\)</span>. Satu benteng di setiap baris dan kolom menjamin setiap posisi diisi satu unsur dan setiap unsur dipakai satu kali. Hanya <span class="math inline">\(3412\)</span> dan <span class="math inline">\(4123\)</span> yang memenuhi semua larangan, sehingga <span class="math inline">\(p=2\)</span>.</p></details></div>
-<h3>Bilangan benteng</h3><p class="lead">Larangan tersebut dapat digambarkan sebagai petak terlarang pada papan catur, dan penempatan objek sebagai penempatan benteng yang tidak saling menyerang.</p>
-<div class="box def"><p class="lb">Definisi 12.6 (Bilangan benteng)</p><p>Misalkan <span class="math inline">\(F\)</span> himpunan petak terlarang pada papan <span class="math inline">\(n\times n\)</span>. Bilangan <span class="math inline">\(r_k(F)\)</span> adalah banyak cara menempatkan <span class="math inline">\(k\)</span> benteng yang tidak saling menyerang pada petak-petak <span class="math inline">\(F\)</span>. Tetapkan <span class="math inline">\(r_0(F)=1\)</span>.</p>
-</div>
-<h3>Rumus posisi terlarang</h3><p class="lead">Dengan bilangan benteng, prinsip inklusi dan eksklusi memberikan rumus berikut.</p>
-<div class="box thm"><p class="lb">Teorema 12.5</p><p>Banyak penempatan <span class="math inline">\(n\)</span> benteng yang tidak saling menyerang dan tidak menempati satu pun petak terlarang adalah <span class="math display">\[p(X_1,\ldots,X_n)=\sum_{k=0}^{n}(-1)^k r_k(F)(n-k)!.\]</span></p>
-</div>
-<p>Bilangan <span class="math inline">\(r_k\)</span> dihitung pada <strong>petak terlarang</strong>, sedangkan hasil akhir menghitung penempatan yang <strong>menghindari</strong> petak terlarang.</p>
-<h3>Bukti rumus posisi terlarang</h3>
-<p>Misalkan <span class="math inline">\(A_j\)</span> adalah himpunan penempatan penuh yang benteng pada baris <span class="math inline">\(j\)</span> berada pada petak terlarang. Untuk irisan <span class="math inline">\(k\)</span> himpunan <span class="math inline">\(A_j\)</span>, benteng pada <span class="math inline">\(k\)</span> baris tersebut harus menempati petak terlarang dalam kolom-kolom berbeda. Jumlah seluruh pilihan <span class="math inline">\(k\)</span> petak terlarang yang tidak saling menyerang adalah <span class="math inline">\(r_k(F)\)</span>. Setiap pilihan dapat dilengkapi dengan <span class="math inline">\((n-k)!\)</span> penempatan pada baris dan kolom yang tersisa. Jadi, <span class="math display">\[\sum_{1\leq i_1&lt;\cdots&lt;i_k\leq n}
-|A_{i_1}\cap\cdots\cap A_{i_k}|
-=r_k(F)(n-k)!.\]</span> Terapkan PIE untuk menghitung penempatan penuh yang tidak berada dalam satu pun <span class="math inline">\(A_j\)</span>.</p>
-<h3>Polinom benteng</h3><p class="lead">Bilangan-bilangan benteng dapat dihimpun dalam satu polinomial.</p>
-<div class="box def"><p class="lb">Definisi 12.7 (Polinom benteng)</p><p>Polinom benteng suatu himpunan petak <span class="math inline">\(F\)</span> adalah <span class="math display">\[R_F(t)=\sum_{k=0}^{n}r_k(F)t^k.\]</span></p>
-</div>
-<h3>Menggabungkan bagian papan yang independen</h3><p class="lead">Perhitungan polinom benteng menjadi lebih mudah jika petak terlarang dapat dipisah menjadi bagian-bagian yang tidak berbagi baris maupun kolom.</p>
-<div class="box thm"><p class="lb">Teorema 12.6</p><p>Jika <span class="math inline">\(F=F_1\cup F_2\)</span> dan kedua bagian tidak berbagi baris maupun kolom, maka <span class="math inline">\(R_F(t)=R_{F_1}(t)R_{F_2}(t)\)</span>.</p>
-</div>
-<p>Jika <span class="math inline">\(i\)</span> benteng diletakkan pada <span class="math inline">\(F_1\)</span> dan <span class="math inline">\(k-i\)</span> pada <span class="math inline">\(F_2\)</span>, benteng dari kedua bagian tidak akan saling menyerang. Karena itu, <span class="math inline">\(r_k(F)=\sum_{i=0}^{k}r_i(F_1)r_{k-i}(F_2)\)</span>, yaitu koefisien hasil kali kedua polinom.</p>
-<p class="lead">Dengan polinom benteng, penempatan benteng pada papan dengan petak terlarang dapat dihitung secara sistematis.</p><div class="box ex"><p class="lb">Contoh 12.5</p><p>Tentukan banyak cara menempatkan enam benteng yang tidak saling menyerang pada papan berikut sehingga tidak ada benteng pada petak bertanda <span class="math inline">\(\times\)</span>.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-006.svg"/></figure><details class="pb"><summary>Lihat pembahasan</summary><p>Bagian <span class="math inline">\(F_1\)</span> terdiri atas tiga petak berwarna biru di kiri atas. Bagian <span class="math inline">\(F_2\)</span> terdiri atas empat petak berwarna jingga pada persegi <span class="math inline">\(2\times2\)</span>. Kedua bagian tidak berbagi baris maupun kolom, sehingga dapat dihitung secara independen.</p></details></div>
-<h3>Pembahasan: menghitung bilangan benteng</h3>
-<p>Pada <span class="math inline">\(F_1\)</span>, terdapat <span class="math inline">\(3\)</span> pilihan satu benteng dan <span class="math inline">\(1\)</span> pilihan dua benteng yang tidak saling menyerang. Maka <span class="math inline">\(R_{F_1}(t)=1+3t+t^2\)</span>. Pada <span class="math inline">\(F_2\)</span>, terdapat <span class="math inline">\(4\)</span> pilihan satu benteng dan <span class="math inline">\(2\)</span> pilihan dua benteng. Maka <span class="math inline">\(R_{F_2}(t)=1+4t+2t^2\)</span>. Dengan mengalikan kedua polinom, <span class="math display">\[\begin{aligned}
-R_F(t)&amp;=(1+3t+t^2)(1+4t+2t^2)\\
-&amp;=1+7t+15t^2+10t^3+2t^4.
-\end{aligned}\]</span> Jadi, <span class="math inline">\((r_0,r_1,\ldots,r_6)=(1,7,15,10,2,0,0)\)</span>.</p>
-<p>Rumus posisi terlarang memberikan <span class="math display">\[\begin{aligned}
-p&amp;=6!-7(5!)+15(4!)-10(3!)+2(2!)\\
-&amp;=720-840+360-60+4\\
-&amp;=184.
-\end{aligned}\]</span> Jadi, terdapat <strong>184 penempatan</strong> yang memenuhi seluruh larangan. Untuk derangement, petak terlarang berada pada diagonal utama. Setiap <span class="math inline">\(k\)</span> petak diagonal tidak saling menyerang, sehingga <span class="math inline">\(r_k=\binom nk\)</span>. Rumus umum kemudian kembali menjadi <span class="math inline">\(D_n=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)!\)</span>.</p>
-<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
-<div class="box soal"><p class="lb">Soal 12.1</p><p>Untuk setiap <span class="math inline">\(m=0,1,2,3,4\)</span>, tentukan banyak bilangan dalam <span class="math display">\[S=\{1,2,\ldots,120\}\]</span> yang habis dibagi oleh tepat <span class="math inline">\(m\)</span> dari empat bilangan <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, dan <span class="math inline">\(7\)</span>. Gunakan hasil tersebut untuk menentukan banyak bilangan prima yang tidak melebihi <span class="math inline">\(120\)</span>. Jelaskan mengapa cara tersebut menghitung semua bilangan prima yang dimaksud.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 12.2</p><p>Misalkan <span class="math inline">\(p,q\in\mathbb N\)</span> dengan <span class="math inline">\(p\)</span> ganjil. Terdapat <span class="math inline">\(pq\)</span> manik-manik dalam <span class="math inline">\(q\)</span> warna, masing-masing warna sebanyak <span class="math inline">\(p\)</span> buah. Manik-manik dengan warna sama identik. Tentukan banyak susunan linear yang memenuhi:</p>
-<ol>
-<li><p>setiap warna muncul dalam paling banyak dua blok;</p></li>
-<li><p>setiap blok memiliki sedikitnya dua manik-manik.</p></li>
-</ol>
-<p>Di sini, blok adalah bagian berurutan maksimal yang seluruh manik-maniknya berwarna sama.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 12.3</p><p>Misalkan <span class="math inline">\(x_1,\ldots,x_n\)</span> berbeda dan multihimpunan <span class="math inline">\(A\)</span> memuat tepat <span class="math inline">\(k\)</span> salinan setiap <span class="math inline">\(x_j\)</span>. Untuk <span class="math inline">\(0\leq m\leq n\)</span>, misalkan <span class="math inline">\(\alpha(m)\)</span> banyak susunan linear yang memiliki tepat <span class="math inline">\(m\)</span> jenis unsur dengan seluruh <span class="math inline">\(k\)</span> salinannya muncul dalam satu blok. Buktikan bahwa <span class="math display">\[\alpha(m)=
-\binom nm
-\sum_{i=m}^{n}(-1)^{i-m}\binom{n-m}{i-m}
-\frac{\bigl(kn-i(k-1)\bigr)!}{(k!)^{\,n-i}}.\]</span> Salinan dari jenis unsur yang sama tidak dibedakan.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 12.4</p><p>Tersedia <span class="math inline">\(\lambda\)</span> warna berbeda. Untuk masing-masing graf berikut, tentukan banyak pewarnaan titik sehingga setiap dua titik bertetangga memiliki warna berbeda. Warna yang tersedia tidak harus seluruhnya digunakan.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-007.svg"/></figure></div>
-<div class="box soal"><p class="lb">Soal 12.5</p><p>Sebanyak <span class="math inline">\(n\)</span> orang berbeda ditempatkan ke dalam <span class="math inline">\(q\)</span> ruangan berbeda. Setiap orang ditempatkan dalam tepat satu ruangan; ruangan boleh kosong. Untuk <span class="math inline">\(1\leq m\leq q\)</span>, <span class="math inline">\(k\geq1\)</span>, dan <span class="math inline">\(mk\leq n\)</span>, tentukan banyak penempatan jika <strong>tepat <span class="math inline">\(m\)</span> ruangan</strong> masing-masing berisi tepat <span class="math inline">\(k\)</span> orang. Ruangan lainnya harus memiliki jumlah penghuni yang berbeda dari <span class="math inline">\(k\)</span>.</p>
-<p>Nyatakan sifat <span class="math inline">\(P_i\)</span> sebagai peristiwa ruangan ke-<span class="math inline">\(i\)</span> berisi tepat <span class="math inline">\(k\)</span> orang, kemudian gunakan GPIE.</p></div>
-<div class="box soal"><p class="lb">Soal 12.6</p><p>Sebuah mesin memasukkan <span class="math inline">\(100\)</span> surat berbeda secara acak ke dalam <span class="math inline">\(100\)</span> amplop beralamat berbeda. Setiap amplop menerima satu surat dan semua pembagian memiliki peluang yang sama.</p>
-<p>Tentukan peluang bahwa:</p>
-<ol>
-<li><p>tidak ada surat yang masuk ke amplop yang tepat;</p></li>
-<li><p>tepat satu surat masuk ke amplop yang tepat;</p></li>
-<li><p>tepat <span class="math inline">\(98\)</span> surat masuk ke amplop yang tepat;</p></li>
-<li><p>tepat <span class="math inline">\(99\)</span> surat masuk ke amplop yang tepat;</p></li>
-<li><p>seluruh surat masuk ke amplop yang tepat.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 12.7</p><p>Tentukan banyak penempatan enam benteng yang tidak saling menyerang pada papan berikut, dengan syarat tidak ada benteng pada petak bertanda <span class="math inline">\(\times\)</span>.</p>
-<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md12-008.svg"/></figure></div>
+<p>Salah satu penerapan terkenal dari metode ini adalah <b>masalah ménage</b>: berapa banyak cara mendudukkan <span class="math inline">\(n\)</span> pasangan suami-istri di meja bundar sehingga laki-laki dan perempuan berselang-seling dan tidak ada orang yang duduk di sebelah pasangannya? Setelah posisi para istri ditetapkan, para suami harus menghindari dua kursi di sebelah istrinya masing-masing, dan petak terlarangnya membentuk pola seperti contoh <span class="math inline">\(n=4\)</span> di atas. Bilangan benteng pola tersebut adalah <span class="math inline">\(r_k=\frac{2n}{2n-k}\binom{2n-k}{k}\)</span>, sehingga banyak cara mendudukkan para suami adalah <span class="math inline">\(\sum_{k=0}^{n}(-1)^k\frac{2n}{2n-k}\binom{2n-k}{k}(n-k)!\)</span>. Untuk <span class="math inline">\(n=4\)</span>, nilainya <span class="math inline">\(2\)</span>, sesuai dengan contoh tadi.</p>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Prinsip inklusi dan eksklusi yang diperumum</p><ol start="1"><li>Untuk <span class="math inline">\(m=0,1,2,3,4\)</span>, tentukan banyak bilangan di <span class="math inline">\(\{1,\ldots,120\}\)</span> yang habis dibagi tepat <span class="math inline">\(m\)</span> di antara <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, dan <span class="math inline">\(7\)</span>. Gunakan hasilnya untuk menentukan banyak bilangan prima yang tidak melebihi <span class="math inline">\(120\)</span>.</li><li>Buktikan rumus <span class="math inline">\(L(m)=\sum_{k=m}^{n}(-1)^{k-m}\binom{k-1}{m-1}\omega(k)\)</span> dengan cara yang serupa dengan bukti prinsip yang diperumum.</li><li>Buktikan bahwa <span class="math inline">\(\sum_{m=0}^{n}E(m)=\omega(0)\)</span> dan <span class="math inline">\(\sum_{m=1}^{n}mE(m)=\omega(1)\)</span>.</li><li>Dari <span class="math inline">\(200\)</span> responden, <span class="math inline">\(120\)</span> menyukai teh, <span class="math inline">\(90\)</span> menyukai kopi, <span class="math inline">\(60\)</span> menyukai cokelat; <span class="math inline">\(50\)</span> menyukai teh dan kopi, <span class="math inline">\(30\)</span> teh dan cokelat, <span class="math inline">\(25\)</span> kopi dan cokelat, serta <span class="math inline">\(10\)</span> menyukai ketiganya. Tentukan banyak responden yang menyukai tepat satu dan tepat dua minuman.</li><li>Tentukan banyak untai dengan panjang <span class="math inline">\(6\)</span> atas <span class="math inline">\(\{0,1,2\}\)</span> yang memuat tepat dua di antara ketiga angka tersebut.</li><li>Tentukan banyak cara menempatkan <span class="math inline">\(n\)</span> orang berbeda ke <span class="math inline">\(q\)</span> ruangan berbeda (ruangan boleh kosong) sehingga tepat <span class="math inline">\(m\)</span> ruangan masing-masing berisi tepat <span class="math inline">\(k\)</span> orang.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–11: Titik tetap dan susunan</p><ol start="7"><li>Sebuah mesin memasukkan <span class="math inline">\(100\)</span> surat secara acak ke <span class="math inline">\(100\)</span> amplop beralamat. Tentukan peluang tepat <span class="math inline">\(m\)</span> surat masuk ke amplop yang benar untuk <span class="math inline">\(m=0,1,98,99,100\)</span>.</li><li>Tentukan banyak permutasi <span class="math inline">\(\{1,\ldots,8\}\)</span> yang memiliki sedikitnya dua titik tetap.</li><li>Buktikan bahwa <span class="math inline">\(\sum_{m=0}^{n}m\,D(n,m)=n!\)</span> untuk <span class="math inline">\(n\ge1\)</span>, lalu tafsirkan hasil ini sebagai nilai harapan banyak titik tetap permutasi acak.</li><li>Sebanyak <span class="math inline">\(pq\)</span> manik-manik terdiri atas <span class="math inline">\(q\)</span> warna, masing-masing <span class="math inline">\(p\)</span> buah dengan <span class="math inline">\(p\)</span> ganjil. Tentukan banyak susunan linear sehingga setiap warna muncul dalam paling banyak dua blok dan setiap blok memuat sedikitnya dua manik-manik.</li><li>Misalkan multihimpunan <span class="math inline">\(A\)</span> memuat tepat <span class="math inline">\(k\)</span> salinan dari setiap <span class="math inline">\(x_1,\ldots,x_n\)</span>. Buktikan bahwa banyak susunan linear <span class="math inline">\(A\)</span> yang tepat <span class="math inline">\(m\)</span> jenis unsurnya muncul dalam satu blok adalah <span class="math inline">\(\binom nm\sum_{i=m}^{n}(-1)^{i-m}\binom{n-m}{i-m}\dfrac{(kn-i(k-1))!}{(k!)^{n-i}}\)</span>.</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-007.svg" alt="Beberapa graf untuk Soal 12"><figcaption>Graf untuk Soal 12.</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 12–14: Lintasan dan pewarnaan</p><ol start="12"><li>Tersedia <span class="math inline">\(\lambda\)</span> warna. Untuk setiap graf pada gambar di atas, tentukan banyak pewarnaan titik sehingga dua titik bertetangga berbeda warna, dengan memandang setiap sisi yang dilanggar sebagai sebuah sifat.</li><li>Pada kisi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((6,4)\)</span>, tentukan banyak lintasan terpendek yang melewati tepat satu di antara ruas <span class="math inline">\((1,1)\)</span>–<span class="math inline">\((2,1)\)</span>, <span class="math inline">\((3,2)\)</span>–<span class="math inline">\((4,2)\)</span>, dan <span class="math inline">\((4,3)\)</span>–<span class="math inline">\((5,3)\)</span>.</li><li>Tentukan banyak lintasan terpendek dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((5,5)\)</span> yang tidak melewati titik <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((2,2)\)</span>, <span class="math inline">\((3,3)\)</span>, maupun <span class="math inline">\((4,4)\)</span>.</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-008.svg" alt="Papan dengan petak terlarang untuk Soal 15"><figcaption>Papan untuk Soal 15.</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 15–20: Posisi terlarang dan polinomial benteng</p><ol start="15"><li>Tentukan banyak penempatan enam benteng yang tidak saling menyerang pada papan di atas sehingga tidak ada benteng pada petak bertanda <span class="math inline">\(\times\)</span>.</li><li>Tentukan polinomial benteng papan <span class="math inline">\(n\times n\)</span> yang petak terlarangnya adalah diagonal utama dan diagonal tepat di atasnya.</li><li>Empat orang <span class="math inline">\(A,B,C,D\)</span> menukar kado. <span class="math inline">\(A\)</span> tidak mau menerima kado dari <span class="math inline">\(B\)</span>, <span class="math inline">\(B\)</span> tidak mau dari <span class="math inline">\(A\)</span> maupun <span class="math inline">\(C\)</span>, <span class="math inline">\(C\)</span> tidak mau dari <span class="math inline">\(D\)</span>, dan tidak ada yang menerima kadonya sendiri. Tentukan banyak cara pertukaran.</li><li>Buktikan bahwa <span class="math inline">\(R_F(t)=R_{F-s}(t)+t\,R_{F_s}(t)\)</span>, dengan <span class="math inline">\(s\)</span> sebuah petak di <span class="math inline">\(F\)</span>, <span class="math inline">\(F-s\)</span> papan tanpa petak <span class="math inline">\(s\)</span>, dan <span class="math inline">\(F_s\)</span> papan tanpa baris dan kolom petak <span class="math inline">\(s\)</span>.</li><li>Gunakan rumus bilangan benteng pada masalah ménage untuk menentukan banyak cara mendudukkan para suami jika <span class="math inline">\(n=5\)</span>.</li><li>Tentukan banyak permutasi <span class="math inline">\(\sigma\)</span> dari <span class="math inline">\(\{1,\ldots,6\}\)</span> sehingga <span class="math inline">\(\sigma(i)\ne i\)</span> dan <span class="math inline">\(\sigma(i)\ne i+1\)</span> untuk setiap <span class="math inline">\(i\)</span>, dengan <span class="math inline">\(7\)</span> dibaca sebagai <span class="math inline">\(1\)</span>.</li></ol></div>
+<p class="note">Rujukan pada referensi utama: Chen dan Koh (1992), Subbab 4.3, 4.4, 4.6, dan 4.8; Rosen (2019), Subbab 8.6.</p>

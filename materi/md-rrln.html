@@ -1,164 +1,97 @@
-<p class="intro">Relasi rekurensi pada bab sebelumnya hanya melibatkan suku-suku barisan itu sendiri. Pada relasi rekurensi linear nonhomogen terdapat suku tambahan $F(n)$. Solusi umumnya adalah jumlah solusi homogen dari bab sebelumnya dan satu solusi khusus yang bentuknya ditebak berdasarkan bentuk $F(n)$.</p>
-<h2>Relasi Rekurensi Linear Nonhomogen</h2><p class="lead">Relasi nonhomogen memiliki ruas kanan $f(n)$ yang tidak nol. Solusinya diperoleh dengan menjumlahkan solusi umum bagian homogen dan satu solusi partikular yang bentuknya disesuaikan dengan $f(n)$, misalnya polinomial atau eksponensial.</p>
-<div class="box def"><p class="lb">Definisi 8.1 (Relasi rekurensi linear nonhomogen)</p><p>Relasi linear berorde <span class="math inline">\(r\)</span> berbentuk <span class="math display">\[c_0a_n+c_1a_{n-1}+\cdots+c_ra_{n-r}=f(n),\]</span> dengan <span class="math inline">\(c_i\)</span> konstanta, <span class="math inline">\(c_0,c_r\neq0\)</span>, <span class="math inline">\(n\geq r\geq1\)</span>, dan <span class="math inline">\(f\)</span> fungsi dari <span class="math inline">\(n\)</span>. Relasi ini <strong>homogen</strong> jika <span class="math inline">\(f(n)=0\)</span> untuk semua <span class="math inline">\(n\)</span> dan <strong>tak homogen</strong> jika tidak demikian.</p>
+<p class="intro">Relasi rekurensi pada bab sebelumnya hanya melibatkan suku-suku barisan itu sendiri. Dalam banyak persoalan, setiap langkah juga menambahkan suatu besaran yang bergantung pada <span class="math inline">\(n\)</span>: satu perpindahan tambahan pada menara Hanoi, sejumlah perbandingan pada algoritma pengurutan, atau setoran tetap pada sebuah tabungan. Relasi seperti itu disebut nonhomogen. Bab ini membahas struktur penyelesaiannya, cara menebak penyelesaian khusus untuk ruas kanan berbentuk polinomial dan eksponensial, prinsip superposisi, serta penerapannya pada relasi rekurensi bagi-dan-kuasai.</p>
+<h2>Bentuk Umum dan Struktur Penyelesaian</h2>
+<p class="lead">Penyelesaian relasi nonhomogen selalu terdiri atas dua bagian: bagian yang sudah dapat kita tangani dan satu penyelesaian tambahan.</p>
+<div class="box def"><p class="lb">Definisi 8.1 (Relasi rekurensi linear nonhomogen)</p>
+<p>Relasi rekurensi linear berorde <span class="math inline">\(r\)</span> dengan koefisien konstan adalah relasi berbentuk
+<span class="math display">\[c_0a_n+c_1a_{n-1}+\cdots+c_ra_{n-r}=f(n),\qquad n\ge r,\]</span>
+dengan <span class="math inline">\(c_0,\ldots,c_r\)</span> konstanta, <span class="math inline">\(c_0\ne0\)</span>, <span class="math inline">\(c_r\ne0\)</span>, dan <span class="math inline">\(f\)</span> fungsi dari <span class="math inline">\(n\)</span>. Relasi ini <b>homogen</b> jika <span class="math inline">\(f(n)=0\)</span> untuk setiap <span class="math inline">\(n\)</span>, dan <b>nonhomogen</b> jika tidak demikian. Relasi yang diperoleh dengan mengganti <span class="math inline">\(f(n)\)</span> dengan <span class="math inline">\(0\)</span> disebut <b>relasi homogen terkait</b>.</p>
 </div>
-<p>Orde 1: <span class="math inline">\(a_n-2a_{n-1}=1\)</span>. Orde 1: <span class="math inline">\(a_n-a_{n-1}=3\binom{n+2}{3}\)</span>. Orde 2: <span class="math inline">\(a_n+7a_{n-1}+12a_{n-2}=2^n\)</span>.</p>
-<h3>Solusi homogen dan solusi partikular</h3><p class="lead">Solusi relasi nonhomogen selalu dapat diuraikan menjadi dua bagian, seperti dinyatakan dalam teorema berikut.</p>
-<div class="box thm"><p class="lb">Teorema 8.1 (Struktur solusi umum)</p><p>Jika <span class="math inline">\(a_n^{(h)}\)</span> solusi umum bagian homogen dan <span class="math inline">\(a_n^{(p)}\)</span> satu solusi partikular relasi semula, maka solusi umumnya <span class="math display">\[a_n=a_n^{(h)}+a_n^{(p)}.\]</span></p>
+<p>Sebagai contoh, <span class="math inline">\(a_n-2a_{n-1}=1\)</span> dan <span class="math inline">\(a_n-a_{n-1}=3\binom{n+2}{3}\)</span> adalah relasi nonhomogen berorde satu, sedangkan <span class="math inline">\(a_n+7a_{n-1}+12a_{n-2}=2^n\)</span> adalah relasi nonhomogen berorde dua. Kunci penyelesaiannya adalah pengamatan sederhana berikut: selisih dua penyelesaian relasi nonhomogen selalu merupakan penyelesaian relasi homogen terkait.</p>
+<div class="box thm"><p class="lb">Teorema 8.1 (Struktur penyelesaian)</p>
+<p>Misalkan <span class="math inline">\(\{p_n\}\)</span> suatu penyelesaian relasi nonhomogen, yang disebut <b>penyelesaian khusus</b>. Setiap penyelesaian relasi nonhomogen berbentuk
+<span class="math display">\[a_n=a_n^{(h)}+p_n,\]</span>
+dengan <span class="math inline">\(a_n^{(h)}\)</span> suatu penyelesaian relasi homogen terkait.</p>
 </div>
-<p><strong>Langkah 1.</strong> Ganti ruas kanan dengan nol. Cari <span class="math inline">\(a_n^{(h)}\)</span> melalui persamaan karakteristik. <strong>Langkah 2.</strong> Cari satu <span class="math inline">\(a_n^{(p)}\)</span> yang memenuhi relasi semula. <strong>Langkah 3.</strong> Jumlahkan kedua bagian, lalu gunakan kondisi awal.</p>
-<h3>Ruas kanan polinomial</h3>
-<p class="lead">Jika ruas kanan berupa polinomial, solusi partikular dicari dalam bentuk polinomial berderajat sama, seperti pada contoh berikut.</p><div class="box ex" data-id="cth:polinomial"><p class="lb">Contoh 8.1</p><p>Selesaikan <span class="math inline">\(a_n-3a_{n-1}=2-2n^2\)</span> untuk <span class="math inline">\(n\geq1\)</span>, dengan <span class="math inline">\(a_0=3\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Bagian homogennya <span class="math inline">\(a_n-3a_{n-1}=0\)</span> memiliki persamaan karakteristik <span class="math inline">\(x-3=0\)</span>. Jadi, <span class="math inline">\(a_n^{(h)}=A3^n\)</span>. Karena ruas kanan berderajat 2, kita mencoba <span class="math inline">\(a_n^{(p)}=Bn^2+Cn+D\)</span>. Substitusi ke relasi semula memberikan <span class="math display">\[(Bn^2+Cn+D)-3\{B(n-1)^2+C(n-1)+D\}=2-2n^2.\]</span></p><p>Samakan koefisien <span class="math inline">\(n^2\)</span>, <span class="math inline">\(n\)</span>, dan konstanta pada Contoh <span class="ref" data-r="cth:polinomial">8.1</span>: <span class="math display">\[\begin{cases}
-      B-3B=-2,\\
-      C+6B-3C=0,\\
-      D-3B+3C-3D=2.
-    \end{cases}\]</span> Diperoleh <span class="math inline">\(B=1\)</span>, <span class="math inline">\(C=3\)</span>, dan <span class="math inline">\(D=2\)</span>. Jadi, <span class="math inline">\(a_n=A3^n+n^2+3n+2\)</span>. Karena <span class="math inline">\(a_0=3\)</span>, berlaku <span class="math inline">\(3=A+2\)</span>, sehingga <span class="math inline">\(A=1\)</span>. Solusi yang memenuhi kondisi awal adalah <span class="math inline">\(a_n=3^n+n^2+3n+2\)</span> untuk <span class="math inline">\(n\geq0\)</span>.</p></details></div>
-<h3>Ruas kanan eksponensial</h3>
-<p class="lead">Jika ruas kanan berbentuk eksponensial, solusi partikular dicari dalam bentuk eksponensial dengan basis yang sama, dikalikan \(n\) apabila basis tersebut merupakan akar karakteristik.</p><div class="box ex" data-id="cth:eksponensial"><p class="lb">Contoh 8.2</p><p>Selesaikan <span class="math inline">\(a_n-3a_{n-1}+2a_{n-2}=2^n\)</span>, <span class="math inline">\(n\geq2\)</span>, dengan <span class="math inline">\(a_0=3\)</span> dan <span class="math inline">\(a_1=8\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary><p>Persamaan karakteristik bagian homogen adalah <span class="math inline">\((x-1)(x-2)=0\)</span>, sehingga <span class="math inline">\(a_n^{(h)}=A+B2^n\)</span>. Tebakan <span class="math inline">\(C2^n\)</span> sudah termasuk dalam solusi homogen dan menghasilkan ruas kiri nol. Karena 2 merupakan akar karakteristik dengan multiplisitas 1, kalikan tebakan dengan <span class="math inline">\(n\)</span>: <span class="math display">\[a_n^{(p)}=Cn2^n.\]</span></p><p>Substitusi pada Contoh <span class="ref" data-r="cth:eksponensial">8.2</span> menghasilkan <span class="math display">\[Cn2^n-3C(n-1)2^{n-1}+2C(n-2)2^{n-2}=C2^{n-1}=2^n.\]</span> Maka <span class="math inline">\(C=2\)</span>, sehingga <span class="math inline">\(a_n^{(p)}=n2^{n+1}\)</span> dan <span class="math inline">\(a_n=A+B2^n+n2^{n+1}\)</span>. Kondisi awal memberi <span class="math inline">\(A+B=3\)</span> dan <span class="math inline">\(A+2B+4=8\)</span>. Jadi, <span class="math inline">\(A=2\)</span> dan <span class="math inline">\(B=1\)</span>. Untuk <span class="math inline">\(n\geq0\)</span>, solusinya adalah <span class="math display">\[a_n=2+2^n+n2^{n+1}=2+(2n+1)2^n.\]</span></p></details></div>
-<h3>Panduan memilih solusi partikular</h3>
-<p>Cocokkan bentuk tebakan dengan ruas kanan <span class="math inline">\(f(n)\)</span> dan akar karakteristik bagian homogen. Jika terjadi kesamaan dengan akar karakteristik bermultiplisitas <span class="math inline">\(m\)</span>, kalikan tebakan dengan <span class="math inline">\(n^m\)</span>.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><span class="math inline">\(f(n)\)</span></th>
-<th style="text-align: left;">Syarat</th>
-<th style="text-align: left;">Tebakan <span class="math inline">\(a_n^{(p)}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(Ak^n\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(k\)</span> bukan akar karakteristik</td>
-<td style="text-align: left;"><span class="math inline">\(Bk^n\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(Ak^n\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(k\)</span> akar dengan multiplisitas <span class="math inline">\(m\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(Bn^mk^n\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(P_t(n)\)</span></td>
-<td style="text-align: left;">bukan akar karakteristik</td>
-<td style="text-align: left;"><span class="math inline">\(Q_t(n)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(P_t(n)\)</span></td>
-<td style="text-align: left;">akar dengan multiplisitas <span class="math inline">\(m\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(n^mQ_t(n)\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(\{a_n\}\)</span> dan <span class="math inline">\(\{p_n\}\)</span> sama-sama memenuhi relasi nonhomogen, kurangkan kedua persamaan:
+<span class="math display">\[c_0(a_n-p_n)+c_1(a_{n-1}-p_{n-1})+\cdots+c_r(a_{n-r}-p_{n-r})=f(n)-f(n)=0.\]</span>
+Jadi <span class="math inline">\(a_n-p_n\)</span> memenuhi relasi homogen terkait. Sebaliknya, jumlah suatu penyelesaian homogen dan <span class="math inline">\(p_n\)</span> jelas memenuhi relasi nonhomogen.</p>
 </div>
-<p><span class="math inline">\(P_t(n)=\sum_{i=0}^t p_i n^i\)</span> diketahui, sedangkan <span class="math inline">\(Q_t(n)=\sum_{i=0}^t q_i n^i\)</span> memiliki koefisien yang perlu dicari.</p>
-<h3>Fungsi gabungan dan prinsip penjumlahan</h3>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><span class="math inline">\(f(n)\)</span></th>
-<th style="text-align: left;">Syarat</th>
-<th style="text-align: left;">Tebakan <span class="math inline">\(a_n^{(p)}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(An^tk^n\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(k\)</span> bukan akar karakteristik</td>
-<td style="text-align: left;"><span class="math inline">\(Q_t(n)k^n\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(An^tk^n\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(k\)</span> akar dengan multiplisitas <span class="math inline">\(m\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(n^mQ_t(n)k^n\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<p>Dengan demikian, penyelesaian relasi nonhomogen dikerjakan dalam tiga langkah. Pertama, tentukan penyelesaian umum relasi homogen terkait dengan persamaan karakteristik seperti pada bab sebelumnya. Kedua, tentukan <i>satu</i> penyelesaian khusus <span class="math inline">\(p_n\)</span>. Ketiga, jumlahkan keduanya dan tentukan konstanta-konstanta dari kondisi awal. Perhatikan bahwa kondisi awal baru dipakai <i>setelah</i> kedua bagian dijumlahkan.</p>
+<p>Kasus paling sederhana adalah <span class="math inline">\(a_n=a_{n-1}+f(n)\)</span>. Di sini cukup menjumlahkan secara teleskopik: <span class="math inline">\(a_n=a_0+\sum_{k=1}^{n}f(k)\)</span>. Jadi menyelesaikan relasi berorde satu dengan koefisien <span class="math inline">\(1\)</span> sama dengan menghitung sebuah jumlah berhingga.</p>
+<h2>Ruas Kanan Berbentuk Polinomial</h2>
+<p class="lead">Jika ruas kanan berupa polinomial berderajat <span class="math inline">\(t\)</span>, penyelesaian khusus biasanya dapat dicari dalam bentuk polinomial berderajat <span class="math inline">\(t\)</span> juga.</p>
+<div class="box ex"><p class="lb">Contoh 8.1</p>
+<p>Selesaikan <span class="math inline">\(a_n-3a_{n-1}=2-2n^2\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Relasi homogen terkait <span class="math inline">\(a_n-3a_{n-1}=0\)</span> memiliki persamaan karakteristik <span class="math inline">\(x-3=0\)</span>, sehingga <span class="math inline">\(a_n^{(h)}=A\cdot3^n\)</span>. Ruas kanan berderajat dua, sehingga dicoba <span class="math inline">\(p_n=Bn^2+Cn+D\)</span>. Substitusi memberikan
+<span class="math display">\[\bigl(Bn^2+Cn+D\bigr)-3\bigl(B(n-1)^2+C(n-1)+D\bigr)=2-2n^2.\]</span>
+Menyamakan koefisien <span class="math inline">\(n^2\)</span>, <span class="math inline">\(n\)</span>, dan konstanta menghasilkan sistem
+<span class="math display">\[-2B=-2,\qquad 6B-2C=0,\qquad -3B+3C-2D=2,\]</span>
+sehingga <span class="math inline">\(B=1\)</span>, <span class="math inline">\(C=3\)</span>, dan <span class="math inline">\(D=2\)</span>. Penyelesaian umumnya <span class="math inline">\(a_n=A\cdot3^n+n^2+3n+2\)</span>. Dari <span class="math inline">\(a_0=3\)</span> diperoleh <span class="math inline">\(A+2=3\)</span>, yaitu <span class="math inline">\(A=1\)</span>. Jadi
+<span class="math display">\[a_n=3^n+n^2+3n+2,\qquad n\ge0.\]</span>
+Periksa: <span class="math inline">\(a_1=9\)</span> dan <span class="math inline">\(a_1-3a_0=0=2-2\cdot1^2\)</span>.</p>
+</details>
 </div>
-<p>Di sini <span class="math inline">\(Q_t(n)=q_0+q_1n+\cdots+q_tn^t\)</span>. Koefisien <span class="math inline">\(q_i\)</span> ditentukan dengan substitusi. Jika <span class="math inline">\(f(n)=f_1(n)+f_2(n)\)</span>, carilah solusi partikular untuk masing-masing ruas kanan. Karena relasi bersifat linear, jumlah kedua solusi partikular tersebut memenuhi relasi dengan ruas kanan <span class="math inline">\(f_1(n)+f_2(n)\)</span>. Aturan ini dapat dipakai, misalnya, untuk jumlah fungsi eksponensial dan polinomial.</p>
-<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
-<div class="box soal"><p class="lb">Soal 8.1</p><p>Tentukan solusi eksplisit dari setiap relasi rekurensi berikut dengan menggunakan kondisi awal yang diberikan.</p>
-<ol>
-<li><p><span class="math inline">\(a_n-3a_{n-1}=3\cdot2^n-4n\)</span>, dengan <span class="math inline">\(a_1=2\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n-a_{n-1}=4n-1\)</span>, dengan <span class="math inline">\(a_0=1\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n+3a_{n-1}=4n^2-2n+2^n\)</span>, dengan <span class="math inline">\(a_0=1\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n-4a_{n-1}+4a_{n-2}=2^n\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=3\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n-a_{n-1}-2a_{n-2}=4n\)</span>, dengan <span class="math inline">\(a_0=-4\)</span> dan <span class="math inline">\(a_1=-5\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n+a_{n-1}-2a_{n-2}=2^{n-2}\)</span>, dengan <span class="math inline">\(a_0=a_1=0\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n-3a_{n-1}+2a_{n-2}=2^n\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=5\)</span>.</p></li>
-<li><p><span class="math inline">\(a_n+5a_{n-1}+6a_{n-2}=3n^2\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=1\)</span>.</p></li>
-</ol>
+<p>Tebakan polinomial gagal jika <span class="math inline">\(1\)</span> merupakan akar persamaan karakteristik, karena bagian konstan tebakan akan lenyap ketika disubstitusikan. Pada relasi <span class="math inline">\(a_n=a_{n-1}+n^2\)</span>, misalnya, persamaan karakteristiknya <span class="math inline">\(x-1=0\)</span>, dan tebakan yang benar adalah <span class="math inline">\(p_n=n(Bn^2+Cn+D)\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 8.2</p>
+<p>Misalkan <span class="math inline">\(a_n=1^2+2^2+\cdots+n^2\)</span>. Tunjukkan bahwa <span class="math inline">\(a_n=a_{n-1}+n^2\)</span>, lalu peroleh rumus tertutup <span class="math inline">\(a_n\)</span> dengan metode penyelesaian khusus.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Relasinya jelas dari definisi, dengan <span class="math inline">\(a_0=0\)</span>. Akar karakteristik adalah <span class="math inline">\(1\)</span> dengan multiplisitas satu, sehingga dicoba <span class="math inline">\(p_n=Bn^3+Cn^2+Dn\)</span>. Substitusi <span class="math inline">\(p_n-p_{n-1}=n^2\)</span> memberikan
+<span class="math display">\[B\bigl(3n^2-3n+1\bigr)+C(2n-1)+D=n^2.\]</span>
+Jadi <span class="math inline">\(3B=1\)</span>, <span class="math inline">\(-3B+2C=0\)</span>, dan <span class="math inline">\(B-C+D=0\)</span>, sehingga <span class="math inline">\(B=\tfrac13\)</span>, <span class="math inline">\(C=\tfrac12\)</span>, dan <span class="math inline">\(D=\tfrac16\)</span>. Penyelesaian umumnya <span class="math inline">\(a_n=A+\tfrac13n^3+\tfrac12n^2+\tfrac16n\)</span>, dan dari <span class="math inline">\(a_0=0\)</span> diperoleh <span class="math inline">\(A=0\)</span>. Jadi
+<span class="math display">\[a_n=\frac{n(n+1)(2n+1)}{6}.\]</span></p>
+</details>
 </div>
-<div class="box soal"><p class="lb">Soal 8.2</p>
-<ol>
-<li><p>Misalkan <span class="math inline">\(a_n\)</span> adalah jumlah <span class="math inline">\(n\)</span> bilangan kuadrat sempurna pertama, yaitu <span class="math display">\[a_n=\sum_{k=1}^{n}k^2.\]</span> Tunjukkan bahwa <span class="math inline">\(a_n=a_{n-1}+n^2\)</span> untuk <span class="math inline">\(n\geq2\)</span>, dengan kondisi awal <span class="math inline">\(a_1=1\)</span>.</p></li>
-<li><p>Misalkan <span class="math inline">\(a_n\)</span> adalah jumlah <span class="math inline">\(n\)</span> bilangan segitiga pertama, yaitu <span class="math display">\[a_n=\sum_{k=1}^{n}t_k,
-        \qquad t_k=\frac{k(k+1)}{2}.\]</span> Tunjukkan bahwa <span class="math inline">\(a_n=a_{n-1}+\frac{n(n+1)}{2}\)</span> untuk <span class="math inline">\(n\geq2\)</span>, dengan kondisi awal <span class="math inline">\(a_1=1\)</span>.</p></li>
-</ol>
+<h2>Ruas Kanan Berbentuk Eksponensial</h2>
+<p class="lead">Untuk ruas kanan <span class="math inline">\(s^n\)</span>, tebakan alami adalah <span class="math inline">\(Cs^n\)</span>. Kesulitan muncul jika <span class="math inline">\(s\)</span> sendiri merupakan akar karakteristik.</p>
+<div class="box ex"><p class="lb">Contoh 8.3</p>
+<p>Selesaikan <span class="math inline">\(a_n-3a_{n-1}+2a_{n-2}=2^n\)</span> untuk <span class="math inline">\(n\ge2\)</span>, dengan <span class="math inline">\(a_0=3\)</span> dan <span class="math inline">\(a_1=8\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Persamaan karakteristik <span class="math inline">\(x^2-3x+2=(x-1)(x-2)=0\)</span> memberikan <span class="math inline">\(a_n^{(h)}=A+B\cdot2^n\)</span>. Tebakan <span class="math inline">\(C\cdot2^n\)</span> termuat dalam penyelesaian homogen, sehingga substitusinya menghasilkan ruas kiri nol. Karena <span class="math inline">\(2\)</span> adalah akar karakteristik dengan multiplisitas satu, tebakan dikalikan dengan <span class="math inline">\(n\)</span>: <span class="math inline">\(p_n=Cn2^n\)</span>. Substitusi memberikan
+<span class="math display">\[Cn2^n-3C(n-1)2^{n-1}+2C(n-2)2^{n-2}=C\cdot2^{n-1}=2^n,\]</span>
+sehingga <span class="math inline">\(C=2\)</span>. Jadi <span class="math inline">\(a_n=A+B\cdot2^n+n2^{n+1}\)</span>. Kondisi awal memberikan <span class="math inline">\(A+B=3\)</span> dan <span class="math inline">\(A+2B+4=8\)</span>, sehingga <span class="math inline">\(A=2\)</span> dan <span class="math inline">\(B=1\)</span>. Penyelesaiannya
+<span class="math display">\[a_n=2+(2n+1)2^n,\qquad n\ge0.\]</span></p>
+</details>
 </div>
-<div class="box soal"><p class="lb">Soal 8.3</p><p>Misalkan <span class="math inline">\(A_n=(a_{ij})\)</span> adalah matriks berukuran <span class="math inline">\(n\times n\)</span> yang didefinisikan oleh <span class="math display">\[a_{ij}=
-\begin{cases}
-    2, &amp; i=j,\\
-    1, &amp; |i-j|=1,\\
-    0, &amp; \text{selainnya}.
-\end{cases}\]</span> Dengan kata lain, elemen diagonal utamanya bernilai <span class="math inline">\(2\)</span>, elemen tepat di atas dan di bawah diagonal utama bernilai <span class="math inline">\(1\)</span>, dan elemen lainnya bernilai <span class="math inline">\(0\)</span>.</p>
-<ol>
-<li><p>Tentukan relasi rekurensi beserta kondisi awal untuk <span class="math inline">\(d_n=\det(A_n)\)</span>.</p></li>
-<li><p>Selesaikan relasi rekurensi tersebut untuk memperoleh rumus eksplisit <span class="math inline">\(d_n\)</span>.</p></li>
-</ol>
+<p>Teorema berikut merangkum bentuk tebakan untuk ruas kanan yang merupakan hasil kali polinomial dan eksponensial. Teorema ini mencakup kedua kasus di atas, yaitu <span class="math inline">\(s=1\)</span> untuk polinomial dan <span class="math inline">\(t=0\)</span> untuk eksponensial murni.</p>
+<div class="box thm"><p class="lb">Teorema 8.2 (Bentuk penyelesaian khusus)</p>
+<p>Misalkan ruas kanan berbentuk <span class="math inline">\(f(n)=\bigl(b_tn^t+\cdots+b_1n+b_0\bigr)s^n\)</span>. Jika <span class="math inline">\(s\)</span> bukan akar persamaan karakteristik relasi homogen terkait, maka ada penyelesaian khusus berbentuk
+<span class="math display">\[p_n=\bigl(q_tn^t+\cdots+q_1n+q_0\bigr)s^n.\]</span>
+Jika <span class="math inline">\(s\)</span> akar persamaan karakteristik dengan multiplisitas <span class="math inline">\(m\)</span>, maka ada penyelesaian khusus berbentuk
+<span class="math display">\[p_n=n^m\bigl(q_tn^t+\cdots+q_1n+q_0\bigr)s^n.\]</span></p>
 </div>
-<div class="box soal"><p class="lb">Soal 8.4</p><p>Suatu spesies kelinci hasil rekayasa genetika memiliki pola perkembangbiakan berikut. Setiap pasangan kelinci menghasilkan dua pasangan kelinci baru ketika berusia satu bulan, kemudian menghasilkan enam pasangan kelinci baru ketika berusia dua bulan dan pada setiap bulan berikutnya. Tidak ada kelinci yang mati atau meninggalkan pulau.</p>
-<p>Pada awal pengamatan, satu pasangan kelinci yang baru lahir ditempatkan di pulau tersebut.</p>
-<ol>
-<li><p>Tentukan relasi rekurensi beserta kondisi awal untuk banyak pasangan kelinci di pulau setelah <span class="math inline">\(n\)</span> bulan.</p></li>
-<li><p>Dengan menyelesaikan relasi rekurensi tersebut, tentukan rumus eksplisit banyak pasangan kelinci setelah <span class="math inline">\(n\)</span> bulan.</p></li>
-</ol>
+<div class="scroll"><table><thead><tr><th>Ruas kanan <span class="math inline">\(f(n)\)</span></th><th>Syarat</th><th>Bentuk <span class="math inline">\(p_n\)</span></th></tr></thead><tbody><tr><td><span class="math inline">\(c\,s^n\)</span></td><td><span class="math inline">\(s\)</span> bukan akar</td><td><span class="math inline">\(Cs^n\)</span></td></tr><tr><td><span class="math inline">\(c\,s^n\)</span></td><td><span class="math inline">\(s\)</span> akar bermultiplisitas <span class="math inline">\(m\)</span></td><td><span class="math inline">\(Cn^ms^n\)</span></td></tr><tr><td>polinomial berderajat <span class="math inline">\(t\)</span></td><td><span class="math inline">\(1\)</span> bukan akar</td><td>polinomial berderajat <span class="math inline">\(t\)</span></td></tr><tr><td>polinomial berderajat <span class="math inline">\(t\)</span></td><td><span class="math inline">\(1\)</span> akar bermultiplisitas <span class="math inline">\(m\)</span></td><td><span class="math inline">\(n^m\)</span> kali polinomial berderajat <span class="math inline">\(t\)</span></td></tr><tr><td>polinomial berderajat <span class="math inline">\(t\)</span> kali <span class="math inline">\(s^n\)</span></td><td><span class="math inline">\(s\)</span> akar bermultiplisitas <span class="math inline">\(m\ge0\)</span></td><td><span class="math inline">\(n^m\)</span> kali polinomial berderajat <span class="math inline">\(t\)</span> kali <span class="math inline">\(s^n\)</span></td></tr></tbody></table></div>
+<h2>Prinsip Superposisi</h2>
+<p class="lead">Karena relasinya linear, ruas kanan yang merupakan jumlah beberapa bentuk dapat ditangani satu per satu.</p>
+<p>Jika <span class="math inline">\(p_n\)</span> penyelesaian khusus untuk ruas kanan <span class="math inline">\(f_1(n)\)</span> dan <span class="math inline">\(q_n\)</span> penyelesaian khusus untuk ruas kanan <span class="math inline">\(f_2(n)\)</span>, maka <span class="math inline">\(p_n+q_n\)</span> penyelesaian khusus untuk ruas kanan <span class="math inline">\(f_1(n)+f_2(n)\)</span>. Hal ini langsung diperoleh dengan menjumlahkan kedua persamaan.</p>
+<div class="box ex"><p class="lb">Contoh 8.4</p>
+<p>Selesaikan <span class="math inline">\(a_n=2a_{n-1}+n+3^n\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Penyelesaian homogennya <span class="math inline">\(A\cdot2^n\)</span>. Untuk ruas kanan <span class="math inline">\(n\)</span>, coba <span class="math inline">\(Bn+C\)</span>: substitusi memberikan <span class="math inline">\(-Bn+2B-C=n\)</span>, sehingga <span class="math inline">\(B=-1\)</span> dan <span class="math inline">\(C=-2\)</span>. Untuk ruas kanan <span class="math inline">\(3^n\)</span>, coba <span class="math inline">\(D\cdot3^n\)</span>: substitusi memberikan <span class="math inline">\(D\bigl(1-\tfrac23\bigr)=1\)</span>, sehingga <span class="math inline">\(D=3\)</span>. Menurut prinsip superposisi,
+<span class="math display">\[a_n=A\cdot2^n-n-2+3^{n+1}.\]</span>
+Dari <span class="math inline">\(a_0=1\)</span> diperoleh <span class="math inline">\(A-2+3=1\)</span>, yaitu <span class="math inline">\(A=0\)</span>. Jadi <span class="math inline">\(a_n=3^{n+1}-n-2\)</span>. Periksa: <span class="math inline">\(a_1=6=2\cdot1+1+3\)</span> dan <span class="math inline">\(a_2=23=2\cdot6+2+9\)</span>.</p>
+</details>
 </div>
-<div class="box soal"><p class="lb">Soal 8.5</p><p>Berapa banyak cara menutupi papan persegi panjang berukuran <span class="math inline">\(2\times n\)</span> menggunakan keping berukuran <span class="math inline">\(1\times2\)</span> dan <span class="math inline">\(2\times2\)</span>?</p>
-<p>Keping boleh diputar, harus menutupi seluruh papan, dan tidak boleh saling bertumpang tindih. Susunlah relasi rekurensi beserta kondisi awalnya, kemudian tentukan rumus eksplisit banyak cara tersebut.</p>
+<h2>Penerapan</h2>
+<p class="lead">Relasi nonhomogen muncul secara alami ketika setiap langkah rekursif disertai "biaya tambahan".</p>
+<p><b>Menara Hanoi.</b> Pada bab sebelumnya diperoleh <span class="math inline">\(H_n=2H_{n-1}+1\)</span> dengan <span class="math inline">\(H_1=1\)</span>. Penyelesaian homogennya <span class="math inline">\(A\cdot2^n\)</span>, dan karena <span class="math inline">\(1\)</span> bukan akar karakteristik, penyelesaian khususnya konstanta <span class="math inline">\(C\)</span> yang memenuhi <span class="math inline">\(C=2C+1\)</span>, yaitu <span class="math inline">\(C=-1\)</span>. Dari <span class="math inline">\(H_1=1\)</span> diperoleh <span class="math inline">\(A=1\)</span>, sehingga <span class="math inline">\(H_n=2^n-1\)</span>.</p>
+<p><b>Relasi bagi-dan-kuasai.</b> Banyak algoritma memecah masalah berukuran <span class="math inline">\(n\)</span> menjadi <span class="math inline">\(a\)</span> submasalah berukuran <span class="math inline">\(n/b\)</span> dan memerlukan <span class="math inline">\(g(n)\)</span> operasi tambahan untuk memecah dan menggabungkan, sehingga banyak operasinya memenuhi
+<span class="math display">\[f(n)=a\,f(n/b)+g(n).\]</span>
+Untuk <span class="math inline">\(n=b^k\)</span>, substitusi <span class="math inline">\(c_k=f(b^k)\)</span> mengubahnya menjadi relasi nonhomogen biasa <span class="math inline">\(c_k=a\,c_{k-1}+g(b^k)\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 8.5</p>
+<p>Algoritma pengurutan gabung (<i>merge sort</i>) membagi daftar berukuran <span class="math inline">\(n\)</span> menjadi dua bagian, mengurutkan masing-masing secara rekursif, lalu menggabungkan keduanya dengan paling banyak <span class="math inline">\(n\)</span> perbandingan. Selesaikan <span class="math inline">\(T(n)=2T(n/2)+n\)</span> dengan <span class="math inline">\(T(1)=0\)</span> untuk <span class="math inline">\(n=2^k\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(c_k=T(2^k)\)</span>. Maka <span class="math inline">\(c_k=2c_{k-1}+2^k\)</span> dengan <span class="math inline">\(c_0=0\)</span>. Penyelesaian homogennya <span class="math inline">\(A\cdot2^k\)</span>, dan karena <span class="math inline">\(2\)</span> akar karakteristik, dicoba <span class="math inline">\(Ck2^k\)</span>. Substitusi memberikan <span class="math inline">\(Ck2^k-2C(k-1)2^{k-1}=C2^k=2^k\)</span>, sehingga <span class="math inline">\(C=1\)</span>. Dari <span class="math inline">\(c_0=0\)</span> diperoleh <span class="math inline">\(A=0\)</span>, sehingga <span class="math inline">\(c_k=k2^k\)</span>. Kembali ke <span class="math inline">\(n\)</span>:
+<span class="math display">\[T(n)=n\log_2n.\]</span>
+Inilah alasan pengurutan gabung jauh lebih cepat daripada metode yang memerlukan sekitar <span class="math inline">\(n^2/2\)</span> perbandingan.</p>
+</details>
 </div>
-<div class="box soal"><p class="lb">Soal 8.6</p><p>Suatu model banyak lobster yang ditangkap setiap tahun mengasumsikan bahwa banyak lobster yang ditangkap pada suatu tahun merupakan rata-rata banyak lobster yang ditangkap pada dua tahun sebelumnya.</p>
-<ol>
-<li><p>Tentukan relasi rekurensi untuk barisan <span class="math inline">\(\{L_n\}\)</span>, dengan <span class="math inline">\(L_n\)</span> menyatakan banyak lobster yang ditangkap pada tahun ke-<span class="math inline">\(n\)</span>.</p></li>
-<li><p>Tentukan rumus eksplisit <span class="math inline">\(L_n\)</span> jika pada tahun pertama ditangkap <span class="math inline">\(100\,000\)</span> lobster dan pada tahun kedua ditangkap <span class="math inline">\(300\,000\)</span> lobster.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 8.7</p><p>Pada awal suatu tahun, uang sebesar <span class="math inline">\(100\,000\)</span> dolar disetorkan ke sebuah dana investasi. Pada hari terakhir setiap tahun, diberikan dua dividen. Dividen pertama sebesar <span class="math inline">\(20\%\)</span> dari saldo rekening selama tahun tersebut, sedangkan dividen kedua sebesar <span class="math inline">\(45\%\)</span> dari saldo rekening selama tahun sebelumnya. Tidak ada uang yang ditarik dari rekening.</p>
-<ol>
-<li><p>Tentukan relasi rekurensi untuk barisan <span class="math inline">\(\{P_n\}\)</span>, dengan <span class="math inline">\(P_n\)</span> menyatakan saldo rekening pada akhir tahun ke-<span class="math inline">\(n\)</span>.</p></li>
-<li><p>Tentukan rumus eksplisit saldo rekening setelah <span class="math inline">\(n\)</span> tahun.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 8.8</p><p>Perhatikan papan berukuran <span class="math inline">\(1\times n\)</span>. Setiap petak diwarnai dengan satu warna, dengan syarat tidak ada dua petak merah yang bersebelahan.</p>
-<p>Untuk setiap pilihan warna berikut, misalkan <span class="math inline">\(h_n\)</span> menyatakan banyak pewarnaan yang memenuhi syarat.</p>
-<ol>
-<li><p>Warna yang tersedia adalah merah dan biru.</p></li>
-<li><p>Warna yang tersedia adalah merah, putih, dan biru.</p></li>
-</ol>
-<p>Untuk masing-masing kasus, tentukan dan buktikan relasi rekurensi yang dipenuhi oleh <span class="math inline">\(h_n\)</span>, beserta kondisi awalnya. Selanjutnya, tentukan rumus eksplisit <span class="math inline">\(h_n\)</span>.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 8.9</p><p>Misalkan <span class="math inline">\(h_n\)</span> menyatakan banyak daerah yang terbentuk ketika seluruh diagonal suatu poligon konveks bersisi <span class="math inline">\(n+2\)</span> digambar. Diasumsikan tidak ada tiga diagonal yang berpotongan pada satu titik di bagian dalam poligon. Didefinisikan <span class="math inline">\(h_0=0\)</span>.</p>
-<ol>
-<li><p>Tunjukkan bahwa <span class="math display">\[h_n=h_{n-1}+\binom{n+1}{3}+n,
-        \qquad n\geq1.\]</span></p></li>
-<li><p>Tentukan fungsi pembangkit untuk barisan <span class="math inline">\(\{h_n\}\)</span>.</p></li>
-<li><p>Gunakan fungsi pembangkit tersebut untuk memperoleh rumus eksplisit <span class="math inline">\(h_n\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 8.10</p><p>Misalkan <span class="math inline">\(h_n\)</span> menyatakan banyak cara menutupi papan berukuran <span class="math inline">\(1\times n\)</span> menggunakan keping monomino berukuran <span class="math inline">\(1\times1\)</span> dan domino berukuran <span class="math inline">\(1\times2\)</span>.</p>
-<p>Seluruh papan harus tertutup tanpa tumpang tindih, dengan syarat tidak ada dua keping domino yang berurutan. Dengan demikian, setiap dua domino harus dipisahkan oleh sedikitnya satu monomino.</p>
-<p>Tentukan relasi rekurensi beserta kondisi awal yang dipenuhi oleh <span class="math inline">\(h_n\)</span>. Tidak perlu menyelesaikan relasi rekurensi tersebut.</p>
-</div>
-<div class="box soal"><p class="lb">Soal 8.11</p><p>Misalkan <span class="math inline">\(a_n\)</span> menyatakan banyak string terner sepanjang <span class="math inline">\(n\)</span> yang tersusun dari simbol <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, dan <span class="math inline">\(2\)</span>, dengan syarat substring <code>00</code>, <code>01</code>, <code>10</code>, dan <code>11</code> tidak pernah muncul.</p>
-<ol>
-<li><p>Buktikan bahwa <span class="math display">\[a_n=a_{n-1}+2a_{n-2},
-        \qquad n\geq2,\]</span> dengan kondisi awal <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=3\)</span>.</p></li>
-<li><p>Tentukan rumus eksplisit <span class="math inline">\(a_n\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 8.12</p><p>Sebanyak <span class="math inline">\(2n\)</span> titik ditempatkan dengan jarak yang sama di sepanjang sebuah lingkaran.</p>
-<p>Titik-titik tersebut dipasangkan, kemudian setiap pasangan dihubungkan oleh sebuah ruas garis. Setiap titik harus digunakan tepat satu kali, dan ruas-ruas garis yang terbentuk tidak boleh saling berpotongan di bagian dalam lingkaran.</p>
-<p>Misalkan <span class="math inline">\(h_n\)</span> menyatakan banyak pemasangan yang memenuhi syarat tersebut. Tentukan relasi rekurensi beserta kondisi awal yang dipenuhi oleh <span class="math inline">\(h_n\)</span>.</p>
-</div>
+<p>Secara umum, jika <span class="math inline">\(f\)</span> naik dan <span class="math inline">\(f(n)=af(n/b)+cn^d\)</span>, maka <b>teorema master</b> menyatakan bahwa <span class="math inline">\(f(n)\)</span> berorde <span class="math inline">\(n^d\)</span> jika <span class="math inline">\(a&lt;b^d\)</span>, berorde <span class="math inline">\(n^d\log n\)</span> jika <span class="math inline">\(a=b^d\)</span>, dan berorde <span class="math inline">\(n^{\log_ba}\)</span> jika <span class="math inline">\(a&gt;b^d\)</span>. Ketiga kasus ini berpadanan dengan perbandingan antara akar karakteristik <span class="math inline">\(a\)</span> dan basis eksponensial <span class="math inline">\(b^d\)</span> pada relasi <span class="math inline">\(c_k=ac_{k-1}+c\,b^{dk}\)</span>.</p>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Ruas kanan polinomial dan eksponensial</p><ol start="1"><li><span class="math inline">\(a_n-3a_{n-1}=3\cdot2^n-4n\)</span>, dengan <span class="math inline">\(a_1=2\)</span>.</li><li><span class="math inline">\(a_n-a_{n-1}=4n-1\)</span>, dengan <span class="math inline">\(a_0=1\)</span>.</li><li><span class="math inline">\(a_n+3a_{n-1}=4n^2-2n+2^n\)</span>, dengan <span class="math inline">\(a_0=1\)</span>.</li><li><span class="math inline">\(a_n-4a_{n-1}+4a_{n-2}=2^n\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=3\)</span>.</li><li><span class="math inline">\(a_n-a_{n-1}-2a_{n-2}=4n\)</span>, dengan <span class="math inline">\(a_0=-4\)</span> dan <span class="math inline">\(a_1=-5\)</span>.</li><li><span class="math inline">\(a_n+a_{n-1}-2a_{n-2}=2^{n-2}\)</span>, dengan <span class="math inline">\(a_0=a_1=0\)</span>.</li><li><span class="math inline">\(a_n-3a_{n-1}+2a_{n-2}=2^n\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=5\)</span>.</li><li><span class="math inline">\(a_n+5a_{n-1}+6a_{n-2}=3n^2\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–10: Bentuk penyelesaian khusus</p><ol start="9"><li>Tuliskan bentuk penyelesaian khusus (tanpa menghitung koefisiennya) untuk <span class="math inline">\(a_n=6a_{n-1}-9a_{n-2}+f(n)\)</span> dengan <span class="math inline">\(f(n)\)</span> berturut-turut <span class="math inline">\(n^2\)</span>, <span class="math inline">\(2^n\)</span>, <span class="math inline">\(n3^n\)</span>, <span class="math inline">\(n^22^n\)</span>, dan <span class="math inline">\((n+1)3^n\)</span>.</li><li>Tunjukkan bahwa jumlah <span class="math inline">\(n\)</span> bilangan segitiga pertama <span class="math inline">\(a_n=\sum_{k=1}^{n}\frac{k(k+1)}{2}\)</span> memenuhi <span class="math inline">\(a_n=a_{n-1}+\frac{n(n+1)}{2}\)</span>, lalu peroleh rumus tertutupnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–18: Pemodelan</p><ol start="11"><li>Misalkan <span class="math inline">\(A_n\)</span> matriks <span class="math inline">\(n\times n\)</span> dengan entri diagonal <span class="math inline">\(2\)</span>, entri tepat di atas dan di bawah diagonal <span class="math inline">\(1\)</span>, dan entri lainnya <span class="math inline">\(0\)</span>. Tentukan relasi rekurensi dan kondisi awal untuk <span class="math inline">\(d_n=\det A_n\)</span>, lalu selesaikan.</li><li>Setiap pasangan kelinci menghasilkan dua pasangan baru pada usia satu bulan dan enam pasangan baru pada usia dua bulan serta setiap bulan sesudahnya, dan tidak ada kelinci yang mati. Mulai dari satu pasangan yang baru lahir, tentukan relasi rekurensi dan rumus eksplisit banyak pasangan setelah <span class="math inline">\(n\)</span> bulan.</li><li>Tentukan relasi rekurensi dan rumus eksplisit banyak cara menutup papan <span class="math inline">\(2\times n\)</span> dengan keping <span class="math inline">\(1\times2\)</span> (boleh diputar) dan keping <span class="math inline">\(2\times2\)</span>.</li><li>Hasil tangkapan lobster pada suatu tahun diasumsikan sama dengan rata-rata hasil tangkapan dua tahun sebelumnya. Jika tangkapan tahun pertama dan kedua berturut-turut <span class="math inline">\(100\,000\)</span> dan <span class="math inline">\(300\,000\)</span> ekor, tentukan rumus eksplisit tangkapan tahun ke-<span class="math inline">\(n\)</span>.</li><li>Pada awal tahun disetorkan <span class="math inline">\(100\,000\)</span> dolar ke sebuah dana. Pada akhir setiap tahun diberikan dividen sebesar <span class="math inline">\(20\%\)</span> dari saldo tahun itu dan <span class="math inline">\(45\%\)</span> dari saldo tahun sebelumnya, dan tidak ada penarikan. Tentukan relasi rekurensi dan rumus eksplisit saldo <span class="math inline">\(P_n\)</span>.</li><li>Setiap petak papan <span class="math inline">\(1\times n\)</span> diwarnai sehingga tidak ada dua petak merah yang bersebelahan. Tentukan relasi rekurensi dan rumus eksplisit banyak pewarnaan jika warna yang tersedia (a) merah dan biru; (b) merah, putih, dan biru.</li><li>Misalkan <span class="math inline">\(h_n\)</span> banyak daerah di dalam poligon konveks bersisi <span class="math inline">\(n+2\)</span> ketika semua diagonalnya digambar dan tidak ada tiga diagonal yang berpotongan di satu titik dalam. Tunjukkan bahwa <span class="math inline">\(h_n=h_{n-1}+\binom{n+1}{3}+n\)</span>, lalu tentukan rumus eksplisit <span class="math inline">\(h_n\)</span>.</li><li>Misalkan <span class="math inline">\(a_n\)</span> banyak untai terner dengan panjang <span class="math inline">\(n\)</span> yang tidak memuat <span class="math inline">\(00\)</span>, <span class="math inline">\(01\)</span>, <span class="math inline">\(10\)</span>, maupun <span class="math inline">\(11\)</span>. Buktikan <span class="math inline">\(a_n=a_{n-1}+2a_{n-2}\)</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=3\)</span>, lalu tentukan rumus eksplisitnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 19–20: Relasi bagi-dan-kuasai</p><ol start="19"><li>Selesaikan <span class="math inline">\(f(n)=3f(n/2)+n\)</span> dengan <span class="math inline">\(f(1)=1\)</span> untuk <span class="math inline">\(n=2^k\)</span>, lalu tentukan orde pertumbuhan <span class="math inline">\(f(n)\)</span>.</li><li>Pencarian biner memenuhi <span class="math inline">\(f(n)=f(n/2)+2\)</span> dengan <span class="math inline">\(f(1)=2\)</span>. Selesaikan untuk <span class="math inline">\(n=2^k\)</span>.</li></ol></div>
+<p class="note">Rujukan pada referensi utama: Rosen (2019), Subbab 8.2 dan 8.3; Chen dan Koh (1992), Subbab 6.4 dan 6.5.</p>
