@@ -1,0 +1,278 @@
+<p class="intro">Pengantar teori grup untuk olimpiade: definisi dan contoh grup, sifat-sifat dasar, orde unsur, serta grup permutasi dan notasi sikel.</p>
+<h2>Pengertian Grup</h2>
+<h3>Struktur Aljabar</h3>
+<div class="box def"><p class="lb">Definisi 4.1 (Operasi Biner)</p><p>Misalkan <span class="math inline">\(S\)</span> himpunan tak kosong.</p>
+<ul>
+<li><p><em>Operasi biner</em> pada <span class="math inline">\(S\)</span> merupakan suatu pemetaan <span class="math inline">\(\star : S\times S \to S\)</span> yang didefinisikan dengan <span class="math inline">\(\star(a,b)=a\star b\)</span>, untuk setiap <span class="math inline">\(a,b\in S\)</span>.</p></li>
+<li><p>Himpunan tak kosong <span class="math inline">\(S\)</span> yang dilengkapi dengan satu atau lebih operasi biner pada <span class="math inline">\(S\)</span> disebut <em>struktur aljabar/sistem matematika</em>.</p></li>
+</ul>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Periksalah, manakah diantara pemetaan berikut yang merupakan operasi biner.</p>
+<ol>
+<li><p><span class="math inline">\(a\star b=a+b-ab\)</span> untuk setiap <span class="math inline">\(a,b\in \mathbb{N}\)</span>.</p></li>
+<li><p><span class="math inline">\(a\star b=a+b-1\)</span> untuk setiap <span class="math inline">\(a,b\in \mathbb{Z}\)</span>.</p></li>
+<li><p><span class="math inline">\(a\star b=a^b\)</span> untuk setiap <span class="math inline">\(a,b\in \mathbb{Z}\)</span>.</p></li>
+</ol>
+</div>
+<h3>Definisi Grup</h3>
+<div class="box def"><p class="lb">Definisi 4.2 (Grup)</p><p>Suatu sistem <span class="math inline">\((G,\star)\)</span> yang terdiri atas himpunan tak kosong <span class="math inline">\(G\)</span> dan dilengkapi dengan operasi biner <span class="math inline">\(\star\)</span> disebut grup jika :</p>
+<ol>
+<li><p>Untuk setiap <span class="math inline">\(a,b\in G\)</span>, berlaku <span class="math inline">\(a\star b\in G\)</span>. (Tertutup)</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a,b,c \in G\)</span>, berlaku <span class="math inline">\((a\star b)\star c=a\star (b\star c)\)</span>. (Asosiatif)</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a\in G\)</span>, terdapat <span class="math inline">\(e \in G\)</span> sehingga berlaku <span class="math inline">\(a\star e=a=e\star a\)</span>,<br />
+selanjutnya <span class="math inline">\(e\)</span> disebut elemen identitas di <span class="math inline">\((G,\star)\)</span>.</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a\in G\)</span>, terdapat <span class="math inline">\(a^{-1}\in G\)</span> sehingga berlaku <span class="math inline">\(a\star a^{-1}=e=a^{-1}\star a\)</span>, selanjutnya <span class="math inline">\(a^{-1}\)</span> disebut sebagai invers dari <span class="math inline">\(a\)</span>.</p></li>
+</ol>
+<p>Grup <span class="math inline">\((G,\star)\)</span> disebut grup Abelian/komutatif jika berlaku sifat komutatif, yakni untuk setiap <span class="math inline">\(a,b\in G\)</span> berlaku <span class="math inline">\(a\star b=b\star a\)</span>.</p>
+</div>
+<h3>Contoh Grup</h3>
+<ol>
+<li><p>Himpunan bilangan bulat <span class="math inline">\(\mathbb{Z}\)</span> merupakan grup terhadap operasi <span class="math inline">\(&quot;+&quot;\)</span>.</p></li>
+<li><p>Himpunan bilangan rasional tak nol <span class="math inline">\(\mathbb{Q}^{\times}\)</span> merupakan grup terhadap operasi <span class="math inline">\(&quot;\times&quot;\)</span>.</p></li>
+<li><p>Himpunan polinomial dengan koefisien real, dinotasikan <span class="math inline">\(\mathbb{R}[x]\)</span>, merupakan grup terhadap operasi penjumlahan polinomial.</p></li>
+<li><p>Himpunan matriks real berukuran <span class="math inline">\(m\times n\)</span>, dinotasikan <span class="math inline">\(M_{mn}(\mathbb{R})\)</span>, merupakan grup terhadap operasi penjumlahan matriks.</p></li>
+<li><p>Himpunan vektor dengan panjang <span class="math inline">\(3\)</span> atas real, dinotasikan <span class="math inline">\(\mathbb{R}^3\)</span>, merupakan grup terhadap operasi penjumlahan vektor.</p></li>
+</ol>
+<h3>Problem</h3>
+<div class="problem">
+<p>Periksalah, manakah diantara sistem berikut yang merupakan grup.</p>
+<ol>
+<li><p><span class="math inline">\((\mathbb{Q},\star)\)</span> dengan <span class="math inline">\(a\star b= a+b-1\)</span>, untuk setiap <span class="math inline">\(a,b\in \mathbb{Q}\)</span>.</p></li>
+<li><p><span class="math inline">\((\mathbb{Z},\star)\)</span> dengan <span class="math inline">\(a\star b= a+b+ab\)</span>, untuk setiap <span class="math inline">\(a,b\in \mathbb{Z}\)</span>.</p></li>
+</ol>
+<p>Jika sistem tersebut merupakan grup, tentukan elemen identitas dan rumus umum untuk inversnya. Jika bukan grup, berikan alasan dan contoh penyangkal.</p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> suatu himpunan dengan operasi perkalian yang asosiatif. Misalkan terdapat <span class="math inline">\(e\in G\)</span> sehingga</p>
+<ol>
+<li><p><span class="math inline">\(xe=x\)</span> untuk setiap <span class="math inline">\(x\in G\)</span> dan</p></li>
+<li><p>Untuk setiap <span class="math inline">\(x\in G\)</span>, terdapat <span class="math inline">\(y\in G\)</span> sehingga <span class="math inline">\(xy=e\)</span>.</p></li>
+</ol>
+<p>Buktikan bahwa <span class="math inline">\(G\)</span> adalah grup.</p>
+</div>
+<h3>Sifat-Sifat Grup</h3>
+<div class="box thm"><p class="lb">Teorema 4.1</p><p>Misalkan <span class="math inline">\((G,\star)\)</span> merupakan grup dan <span class="math inline">\(a,b,c\in G\)</span>.</p>
+<ol>
+<li><p>Elemen identitas dari grup <span class="math inline">\(G\)</span> adalah tunggal.</p></li>
+<li><p>Invers dari setiap elemen di grup <span class="math inline">\(G\)</span> adalah tunggal.</p></li>
+<li><p><span class="math inline">\((a^{-1})^{-1}=a\)</span>.</p></li>
+<li><p><span class="math inline">\((a\star b)^{-1}=b^{-1}\star a^{-1}\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(a\star b=a\star c\)</span>, maka <span class="math inline">\(b=c\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(a\star b=c\star b\)</span>, maka <span class="math inline">\(a=c\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(x\in G\)</span> sedemikian hingga <span class="math inline">\(a\star x=b\)</span>, maka <span class="math inline">\(x\)</span> yang demikian adalah tunggal.</p></li>
+<li><p>Jika <span class="math inline">\(y\in G\)</span> sedemikian hingga <span class="math inline">\(y\star a=b\)</span>, maka <span class="math inline">\(y\)</span> yang demikian adalah tunggal.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> merupakan grup dan untuk setiap <span class="math inline">\(a\in G\)</span> berlaku <span class="math inline">\(a\star a =e\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> merupakan grup komutatif.</p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> suatu himpunan tak kosong dan <span class="math inline">\(*\)</span> suatu operasi biner pada <span class="math inline">\(G\)</span> yang bersifat asosiatif dan untuk setiap <span class="math inline">\(a,b\in G\)</span> berlaku <span class="math inline">\(a^2*b=b=b*a^2\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> adalah grup komutatif.</p>
+</div>
+<h3>Perpangkatan Elemen Pada Grup</h3>
+<div class="box def"><p class="lb">Definisi 4.3</p><p>Misalkan <span class="math inline">\((G,\star)\)</span> grup, dan <span class="math inline">\(a\in G\)</span>. Untuk setiap bilangan bulat <span class="math inline">\(n\)</span>, didefinisikan</p>
+<ol>
+<li><p><span class="math inline">\(a^n=a\star a\star \dots\star a\)</span>, jika <span class="math inline">\(n&gt;0\)</span>.</p></li>
+<li><p><span class="math inline">\(a^n=(a^{-1})^{|n|}=(a^{-1})\star (a^{-1})\star \dots\star (a^{-1})\)</span>, jika <span class="math inline">\(n&lt;0\)</span>.</p></li>
+<li><p><span class="math inline">\(a^0=e\)</span>.</p></li>
+</ol>
+</div>
+<p>Untuk setiap bilangan bulat <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> berlaku</p>
+<ol>
+<li><p><span class="math inline">\((a^m)^n=a^{mn}\)</span>.</p></li>
+<li><p><span class="math inline">\(a^m\star a^n=a^{m+n}\)</span>.</p></li>
+<li><p><span class="math inline">\(a^{-n}=(a^{-1})^n\)</span>.</p></li>
+</ol>
+<h3>Orde dan Orde Elemen</h3>
+<div class="box def"><p class="lb">Definisi 4.4 (Orde dan Orde Elemen)</p><p>Misalkan <span class="math inline">\((G,\star)\)</span> grup, <span class="math inline">\(a\in G\)</span>.</p>
+<ul>
+<li><p>Banyaknya elemen dari grup <span class="math inline">\(G\)</span> disebut sebagai orde dari grup <span class="math inline">\(G\)</span>, dinotasikan dengan <span class="math inline">\(|G|\)</span>. Selanjutnya, jika <span class="math inline">\(|G|\)</span> berhingga, maka <span class="math inline">\(G\)</span> disebut grup berhingga.</p></li>
+<li><p>Bilangan bulat positif terkecil <span class="math inline">\(n\)</span> yang memenuhi <span class="math inline">\(a^n=e\)</span> disebut orde elemen <span class="math inline">\(a\in G\)</span>, dinotasikan sebagai <span class="math inline">\(|a|\)</span>. Jika tidak ditemukan <span class="math inline">\(n\)</span> yang demikian, maka <span class="math inline">\(|a|=\infty\)</span>.</p></li>
+</ul>
+</div>
+<p>Selanjutnya, grup <span class="math inline">\((G,\star)\)</span> dinyatakan sebagai grup <span class="math inline">\(G\)</span> saja dan untuk setiap <span class="math inline">\(a,b\in G\)</span>, dituliskan <span class="math inline">\(ab\)</span> untuk menyederhanakan <span class="math inline">\(a\star b\)</span>.</p>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diberikan grup <span class="math inline">\(G=\{(a,b)|a,b,\in \mathbb{R}, a\neq 0\}\)</span> terhadap operasi biner <span class="math inline">\(*\)</span> yang didefinisikan sebagai <span class="math inline">\((a,b)*(c,d)=(ac,b+d)\)</span> untuk setiap <span class="math inline">\((a,b),(c,d)\in G\)</span>. Banyaknya unsur berorde <span class="math inline">\(2\)</span> di <span class="math inline">\(G\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> adalah suatu grup hingga yang tidak mengandung unsur berorde <span class="math inline">\(3\)</span>. Misalkan untuk setiap <span class="math inline">\(x,y\in G\)</span> berlaku <span class="math inline">\((xy)^3=x^3y^3\)</span>.</p>
+<ol>
+<li><p>Buktikan bahwa untuk setiap <span class="math inline">\(g\in G\)</span> terdapat <span class="math inline">\(z\in G\)</span> sehingga <span class="math inline">\(g=z^3\)</span>.</p></li>
+<li><p>Tunjukkan bahwa untuk setiap <span class="math inline">\(x,y\in G\)</span> berlaku <span class="math inline">\(xy^2=y^2x\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(G\)</span> komutatif.</p></li>
+</ol>
+</div>
+<h3>Grup <span class="math inline">\(\textcolor{#9C7A1C}{(\mathbb{Z}_n,+)}\)</span></h3>
+<p>Untuk setiap bilangan asli <span class="math inline">\(n\)</span>, misalkan <span class="math inline">\(\mathbb{Z}_n=\{\overline{0},\overline{1},\dots,\overline{n-1}\}\)</span>.<br />
+Operasi <span class="math inline">\(&quot;+&quot;\)</span> pada <span class="math inline">\(\mathbb{Z}_n\)</span> didefinisikan sebagai operasi penjumlahan modulo <span class="math inline">\(n\)</span>.<br />
+Sistem <span class="math inline">\((\mathbb{Z}_n,+)\)</span> merupakan grup komutatif.</p>
+<p><span class="math display">\[\begin{array}{|c|cccccc|}\hline
++      &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\ \hline
+\overline{0} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\
+\overline{1} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} \\
+\overline{2} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} \\
+\overline{3} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} \\
+\overline{4} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} \\
+\overline{5} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} \\ \hline
+\end{array}\]</span></p>
+<h3>Grup <span class="math inline">\(\textcolor{#9C7A1C}{(\mathbb{Z}_n^{\times},\times)}\)</span></h3>
+<p>Untuk setiap bilangan asli <span class="math inline">\(n\)</span>, misalkan <span class="math inline">\(\mathbb{Z}_n^{\times}=\{\overline{1},\dots,\overline{n-1}\}\)</span>.<br />
+Operasi <span class="math inline">\(&quot;\times&quot;\)</span> pada <span class="math inline">\(\mathbb{Z}_n\)</span> didefinisikan sebagai operasi perkalian modulo <span class="math inline">\(n\)</span>.<br />
+Sistem <span class="math inline">\((\mathbb{Z}_n^{\times},\times)\)</span> merupakan grup (komutatif) jika dan hanya jika <span class="math inline">\(n\)</span> prima.</p>
+<p><span class="math display">\[\begin{array}{|c|ccccc|}\hline
+\times &amp;  \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\ \hline
+\overline{1} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\
+\overline{2} &amp; \overline{2} &amp; \overline{4} &amp; \overline{0} &amp; \overline{2} &amp; \overline{4} \\
+\overline{3} &amp; \overline{3} &amp; \overline{0} &amp; \overline{3} &amp; \overline{0} &amp; \overline{3} \\
+\overline{4} &amp; \overline{4} &amp; \overline{2} &amp; \overline{0} &amp; \overline{4} &amp; \overline{2} \\
+\overline{5} &amp;\overline{5} &amp; \overline{4} &amp; \overline{3} &amp; \overline{2} &amp; \overline{1} \\ \hline
+\end{array}
+\qquad
+\begin{array}{|c|cccccc|}\hline
+\times &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{6} \\ \hline
+\overline{1} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{6} \\
+\overline{2} &amp; \overline{2} &amp; \overline{4} &amp; \overline{6} &amp; \overline{1} &amp; \overline{3} &amp; \overline{5} \\
+\overline{3} &amp; \overline{3} &amp; \overline{6} &amp; \overline{2} &amp; \overline{5} &amp; \overline{1} &amp; \overline{4} \\
+\overline{4} &amp; \overline{4} &amp; \overline{1} &amp; \overline{5} &amp; \overline{2} &amp; \overline{6} &amp; \overline{3} \\
+\overline{5} &amp; \overline{5} &amp; \overline{3} &amp; \overline{1} &amp; \overline{6} &amp; \overline{4} &amp; \overline{2} \\
+\overline{6} &amp; \overline{6} &amp; \overline{5} &amp; \overline{4} &amp; \overline{3} &amp; \overline{2} &amp; \overline{1} \\ \hline
+\end{array}\]</span></p>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(U(n)=\{k\in \mathbb{N}| k \leq n, \text{FPB}(n,k)=1\}\)</span>, yakni himpunan semua bilangan asli <span class="math inline">\(k\leq n\)</span> yang relatif prima dengan <span class="math inline">\(n\)</span>. Pada <span class="math inline">\(U(n)\)</span>, didefinisikan operasi biner <span class="math inline">\(\times_n\)</span>, yakni operasi perkalian modulo <span class="math inline">\(n\)</span>.</p>
+<ol>
+<li><p>Tunjukkan <span class="math inline">\(U(36)\)</span> merupakan grup.</p></li>
+<li><p>Tentukan orde elemen dari <span class="math inline">\(7,11,13\in U(36)\)</span>.</p></li>
+</ol>
+</div>
+<div class="problem">
+<p>Banyaknya unsur berorde <span class="math inline">\(6\)</span> pada grup <span class="math inline">\(\mathbb{Z}_{12}\times \mathbb{Z}_{6}\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Suatu grup hingga <span class="math inline">\((G,\star)\)</span> berorde <span class="math inline">\(n\)</span> dikatakan <em>rapi</em> jika terdapat <span class="math inline">\(n\)</span> unsur berbeda <span class="math inline">\(g_1,g_2,\dots,g_n\)</span> dari <span class="math inline">\(G\)</span> sehingga <span class="math inline">\(G=\{g_1\star g_2, g_2\star g_3,\dots,g_{n-1}\star g_n, g_n\star g_1\}.\)</span></p>
+<ol>
+<li><p>Tunjukkan bahwa <span class="math inline">\((\mathbb{Z}_7,+)\)</span> rapi.</p></li>
+<li><p>Buktikan bahwa untuk setiap <span class="math inline">\(n\)</span> genap, <span class="math inline">\((\mathbb{Z}_n,+)\)</span> <strong>tidak</strong> rapi.</p></li>
+</ol>
+</div>
+<h2>Grup Permutasi</h2>
+<h3>Permutasi</h3>
+<p>Misalkan <span class="math inline">\(A\)</span> merupakan himpunan <span class="math inline">\(n\)</span> objek.</p>
+<ul>
+<li><p>Permutasi pada himpunan <span class="math inline">\(A\)</span> merupakan fungsi bijektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(A=\{1,2,3,4\}\)</span>. Fungsi <span class="math inline">\(\alpha : A\to A\)</span> yang disajikan oleh <span class="math display">\[\textcolor{#800000}{\alpha(1)=2,\quad \alpha(2)=3,\quad \alpha(3)=1,\quad\alpha(4)=4,}\]</span> merupakan permutasi pada <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Fungsi <span class="math inline">\(\alpha\)</span> dapat disajikan sebagai <span class="math display">\[\textcolor{#800000}{\alpha= \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}.}\]</span></p></li>
+</ul>
+<h3>Komposisi Fungsi</h3>
+<p>Misalkan <span class="math inline">\(\alpha = \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}\)</span> dan <span class="math inline">\(\beta = \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 4 &amp; 2 &amp; 1 &amp; 3
+           \end{pmatrix}\)</span> merupakan permutasi pada <span class="math inline">\(A\)</span>.</p>
+<ul>
+<li><p>Komposisi dari <span class="math inline">\(\alpha\)</span> dan <span class="math inline">\(\beta\)</span>, dinotasikan <span class="math inline">\(\alpha\circ \beta\)</span>, dituliskan sebagai <span class="math display">\[\textcolor{#800000}{\alpha\circ\beta = \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}\begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 4 &amp; 2 &amp; 1 &amp; 3
+           \end{pmatrix}=\begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 4 &amp; 3 &amp; 2 &amp; 1
+           \end{pmatrix}}.\]</span></p></li>
+<li><p>Invers dari fungsi <span class="math inline">\(\alpha\)</span>, dinotasikan <span class="math inline">\(\alpha^{-1}\)</span>, dapat dituliskan sebagai <span class="math display">\[\textcolor{#800000}{\alpha^{-1}= \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}^{-1}=\begin{pmatrix}
+           2 &amp; 3 &amp; 1 &amp; 4 \\ 1 &amp; 2 &amp; 3 &amp; 4
+           \end{pmatrix}=\begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 3 &amp; 1 &amp; 2 &amp; 4
+           \end{pmatrix}}.\]</span></p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(\sigma =\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ 3 &amp; 4 &amp; 1 &amp; 5 &amp; 2\\
+        \end{pmatrix}\)</span> dan <span class="math inline">\(\tau =\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ 5 &amp; 2 &amp; 1 &amp; 3 &amp; 4\\
+        \end{pmatrix}\)</span>. Baris kedua dari <span class="math inline">\(\alpha =\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ \dots &amp; \dots &amp; \dots &amp; \dots &amp; \dots\\
+        \end{pmatrix}\)</span> agar <span class="math inline">\(\alpha=(\sigma \circ \tau)^{-1}\)</span> adalah …</p>
+</div>
+<h3>Grup Simetri</h3>
+<div class="box def"><p class="lb">Definisi 4.5 (Grup Permutasi dan Grup Simetri)</p><p>Misalkan <span class="math inline">\(A=\{1,2,3,\dots, n\}\)</span>.</p>
+<ul>
+<li><p>Grup permutasi pada himpunan <span class="math inline">\(A\)</span> merupakan koleksi permutasi pada <span class="math inline">\(A\)</span> yang membentuk grup terhadap operasi komposisi.</p></li>
+<li><p>Grup permutasi pada <span class="math inline">\(A\)</span> yang beranggotakan semua permutasi pada <span class="math inline">\(A\)</span> disebut grup simetri berderajat <span class="math inline">\(n\)</span>, dinotasikan <span class="math inline">\(S_n\)</span>.</p></li>
+</ul>
+</div>
+<p>Grup simetri berderajat <span class="math inline">\(n\)</span>, yakni <span class="math inline">\(S_n\)</span>, memiliki orde <span class="math inline">\(n!\)</span>.</p>
+<h3>Problem</h3>
+<div class="problem">
+<p>Grup dihedral berorde <span class="math inline">\(8\)</span>, dinotasikan <span class="math inline">\(D_8\)</span>, merupakan grup permutasi yang dibangun oleh dua elemen <span class="math inline">\(\sigma\)</span> dan <span class="math inline">\(\tau\)</span>, dengan ketentuan <span class="math inline">\(\sigma^2=1\)</span>, <span class="math inline">\(\tau^4=1\)</span> dan <span class="math inline">\(\sigma\tau\sigma^{-1}=\tau^{-1}\)</span>, atau dituliskan <span class="math display">\[D_8=\langle \sigma, \tau|\sigma^2=\tau^4=1, \sigma\tau\sigma^{-1}=\tau^{-1}\rangle.\]</span> Grup dihedral <span class="math inline">\(D_8\)</span> merupakan grup permutasi dari empat objek dengan <span class="math inline">\(\sigma =\begin{pmatrix}
+        1 &amp; 2
+    \end{pmatrix}\begin{pmatrix}
+        3 &amp; 4
+    \end{pmatrix}\)</span> dan <span class="math inline">\(\tau=\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4
+    \end{pmatrix}\)</span>.</p>
+<ol>
+<li><p>Tuliskan elemen-elemen dari grup dihedral <span class="math inline">\(D_8\)</span>, nyatakan dalam <span class="math inline">\(\sigma\)</span> dan <span class="math inline">\(\tau\)</span>.</p></li>
+<li><p>Buatlah tabel Cayley dari grup dihedral <span class="math inline">\(D_8\)</span>.</p></li>
+</ol>
+</div>
+<h3>Sikel</h3>
+<p>Misalkan <span class="math inline">\(k\)</span> bilangan asli.</p>
+<ul>
+<li><p>Suatu permutasi <span class="math inline">\(\sigma\in S_n\)</span> disebut sikel<span class="math inline">\(-k\)</span> jika terdapat <span class="math inline">\(k\)</span> elemen berbeda <span class="math inline">\(a_1,a_2,\dots,a_k\in A\)</span> sedemikian sehingga <span class="math inline">\(\sigma(a_i)=a_{i+1}\)</span> untuk setiap <span class="math inline">\(1\leq i &lt; k\)</span>, <span class="math inline">\(\sigma(a_k)=a_1\)</span>, dan <span class="math inline">\(\sigma(a)=a\)</span> jika <span class="math inline">\(a\notin\{a_1,a_2,\dots,a_k\}\)</span>.</p></li>
+<li><p>Digunakan notasi sikel <span class="math inline">\(\sigma=(a_1\;a_2\;\dots\;a_k)\)</span>.</p></li>
+<li><p>Sebagai contoh, <span class="math inline">\(\alpha=\begin{pmatrix}
+            1 &amp; 2 &amp; 3 &amp; 4\\2 &amp; 3 &amp; 1 &amp; 4
+        \end{pmatrix}=(1\; 2\; 3)\)</span>.</p></li>
+</ul>
+<h3>Sikel Disjoin</h3>
+<ul>
+<li><p>Sikel <span class="math inline">\(\sigma_1,\sigma_2,\dots,\sigma_r\in S_n\)</span> dikatakan disjoin jika <span class="math inline">\(\sigma_i(a)\neq a\)</span>, maka <span class="math inline">\(\sigma_j(a)=a\)</span> untuk setiap <span class="math inline">\(i\neq j\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\sigma\in S_n\)</span> dan <span class="math inline">\(\sigma=\sigma_1\sigma_2\dots\sigma_r\)</span> dengan <span class="math inline">\(\sigma_i\)</span> sikel-sikel disjoin, maka <span class="math inline">\(\sigma\)</span> dikatakan dekomposisi dari sikel-sikel disjoin.</p></li>
+<li><p>Sebagai contoh, <span class="math inline">\(\alpha =(1\; 2\; 3)(4), \beta =(1\;4\;3)(2)\)</span>, dan <span class="math inline">\(\alpha\circ \beta =(1\; 4)(2\; 3)\)</span>.</p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Tuliskan permutasi-permutasi berikut sebagai hasil perkalian dari sikel-sikel disjoin.</p>
+<ol>
+<li><p><span class="math inline">\(\begin{pmatrix}
+            1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp;6 &amp; 7\\
+            1 &amp; 4 &amp; 5 &amp; 7 &amp; 3 &amp; 2 &amp; 6
+        \end{pmatrix}\)</span>.</p></li>
+<li><p><span class="math inline">\(\begin{pmatrix}
+            2 &amp; 5 &amp;3 &amp; 4
+        \end{pmatrix}\begin{pmatrix}
+            1 &amp; 2 &amp; 6
+        \end{pmatrix}\begin{pmatrix}
+            3 &amp; 5 &amp; 4
+        \end{pmatrix}\begin{pmatrix}
+            1 &amp; 2 &amp; 7
+        \end{pmatrix}\)</span>.</p></li>
+</ol>
+</div>
+<div class="problem">
+<p>Penulisan permutasi <span class="math inline">\(\phi = \begin{pmatrix} 1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\8&amp;2&amp;6&amp;3&amp;7&amp;4&amp;5&amp;1\\ \end{pmatrix}\)</span> sebagai perkalian dari permutasi siklik yang saling disjoin adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h3>Sifat-Sifat Sikel</h3>
+<div class="box thm"><p class="lb">Teorema 4.2</p>
+<ol>
+<li><p>Setiap sikel<span class="math inline">\(-k\)</span> di <span class="math inline">\(S_n\)</span> memiliki orde <span class="math inline">\(k\)</span>.</p></li>
+<li><p>Setiap <span class="math inline">\(\sigma\in S_n\)</span> dapat dinyatakan sebagai dekomposisi dari sikel-sikel disjoin.</p></li>
+<li><p>Setiap sikel disjoin di <span class="math inline">\(S_n\)</span> adalah komutatif.</p></li>
+<li><p>Jika <span class="math inline">\(\sigma_1,\sigma_2,\dots,\sigma_r \in S_n\)</span> adalah sikel-sikel disjoin, maka orde dari <span class="math inline">\(\sigma=\sigma_1\sigma_2\dots\sigma_r\)</span> adalah KPK dari panjang setiap sikel disjoin.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan grup simetri <span class="math inline">\(S_{10}\)</span> dan <span class="math display">\[\sigma = \begin{pmatrix} 1 &amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10\\6&amp;9&amp;5&amp;7&amp;10&amp;1&amp;3&amp;2&amp;8&amp;4\\ \end{pmatrix}\in S_{10}.\]</span> Orde dari <span class="math inline">\(\sigma\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(S_5\)</span> adalah grup permutasi atas <span class="math inline">\(\{1,2,3,4,5\}\)</span>. Banyaknya unsur berorde <span class="math inline">\(2\)</span> di <span class="math inline">\(S_5\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>

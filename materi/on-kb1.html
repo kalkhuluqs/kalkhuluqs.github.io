@@ -1,0 +1,204 @@
+<p class="intro">Rangkuman kombinatorika untuk olimpiade: kaidah pencacahan, koefisien binomial, prinsip-prinsip dasar (inklusi–eksklusi, sarang merpati, paritas, invarian), relasi rekurensi, dan fungsi pembangkit.</p>
+<h2>Kaidah Pencacahan</h2>
+<div class="box thm"><p class="lb">Teorema 3.1 (Aturan Perkalian)</p><p>Misalkan suatu kejadian dapat dipecah menjadi urutan dua kejadian. Jika ada <span class="math inline">\(n_1\)</span> cara untuk melakukan kejadian pertama dan untuk setiap cara melakukan kejadian pertama ini, ada <span class="math inline">\(n_2\)</span> cara untuk melakukan kejadian kedua, maka ada <span class="math inline">\(n_1n_2\)</span> cara untuk melakukan kejadian.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.2 (Aturan Penjumlahan)</p><p>Jika suatu kejadian dapat diselesaikan dengan salah satu dari <span class="math inline">\(n_1\)</span> cara atau salah satu dari <span class="math inline">\(n_2\)</span> cara, di mana tidak ada satu pun dari himpunan <span class="math inline">\(n_1\)</span> cara yang sama dengan salah satu dari himpunan <span class="math inline">\(n_2\)</span> cara, maka ada <span class="math inline">\(n_1 + n_2\)</span> cara untuk melakukan kejadian tersebut .</p>
+</div>
+<h3>Permutasi</h3>
+<div class="box thm"><p class="lb">Teorema 3.3 (Permutasi)</p><p>Jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> bilangan asli dengan <span class="math inline">\(1\leq r \leq n\)</span>, maka terdapat <span class="math display">\[P(n,r)=n(n-1)\dots(n-r+1)=\frac{n!}{(n-r)!}\]</span> permutasi-<span class="math inline">\(r\)</span> dari himpunan dengan <span class="math inline">\(n\)</span> objek berbeda.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.4 (Permutasi Berulang)</p><p>Banyaknya permutasi-<span class="math inline">\(r\)</span> dari himpunan <span class="math inline">\(n\)</span> objek berbeda dengan pengulangan adalah <span class="math inline">\(n^r\)</span>.</p>
+</div>
+<h3>Kombinasi</h3>
+<div class="box thm"><p class="lb">Teorema 3.5 (Kombinasi)</p><p>Jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> bilangan bulat tak negatif dengan <span class="math inline">\(r \leq n\)</span>, maka banyak komninasi-<span class="math inline">\(r\)</span> dari himpunan dengan <span class="math inline">\(n\)</span> objek berbeda adalah <span class="math display">\[C(n,r)=\frac{n!}{(n-r)!r!}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.6 (Kombinasi Berulang)</p><p>Banyaknya kombinasi-<span class="math inline">\(r\)</span> dari himpunan <span class="math inline">\(n\)</span> objek berbeda dengan pengulangan adalah <span class="math inline">\(C(n+r-1,r)=C(n+r-1,n-1)\)</span>.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Kata sandi tanpa perulangan karakter dibentuk dengan menggunakan huruf kapital. Sebuah kata sandi dikatakan <em>sempurna</em> bila tidak memuat untaian karakter <span class="math inline">\(XYZ\)</span> maupun <span class="math inline">\(ZYX\)</span>. Besarnya peluang untuk membentuk kata sandi <em>sempurna</em> yang terdiri atas 8 huruf adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Tentukan banyaknya bilangan terurut <em>quintuples</em> <span class="math inline">\((a_1,a_2,a_3,a_4,a_5)\)</span> dari bilangan bulat ganjil positif yang memenuhi <span class="math inline">\(a_1+a_2+a_3+a_4+a_5=101.\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(n\)</span> adalah bilangan asli yang terletak di antara <span class="math inline">\(1\)</span> dan <span class="math inline">\(2022\)</span> yang memuat digit <span class="math inline">\(0\)</span>. Banyaknya bilangan <span class="math inline">\(n\)</span> yang demikian adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(n\)</span> adalah suatu bilangan 12-digit yang disusun dari <span class="math inline">\(3,4,5,6,\)</span> atau <span class="math inline">\(7\)</span>. Jika setiap digit dari <span class="math inline">\(n\)</span> muncul paling sedikit 2 kali dan paling banyak 4 kali, tentukan banyaknya susunan bilangan <span class="math inline">\(n\)</span> yang dapat dibentuk.</p>
+</div>
+<h2>Koefisien Binomial</h2>
+<div class="box thm"><p class="lb">Teorema 3.7 (Teorema Binomial)</p><p>Jika <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> variabel, dan <span class="math inline">\(n\)</span> bilangan bulat tak negatif, maka <span class="math display">\[(x+y)^n=\sum_{k=0}^n \binom{n}{k}x^{n-k}y^k.\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.8 (Identitas Pascal)</p><p>Jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(k\)</span> bilangan bulat tak negatif dengan <span class="math inline">\(k\leq n\)</span>, maka <span class="math display">\[\binom{n+1}{k}=\binom{n}{k-1}+\binom{n}{k}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.9 (Identitas Vandermonde)</p><p>Jika <span class="math inline">\(m,n,\)</span> dan <span class="math inline">\(r\)</span> bilangan bulat tak negatif dengan <span class="math inline">\(r\leq m,n\)</span>, maka <span class="math display">\[\binom{m+n}{r}=\sum_{k=0}^r \binom{m}{r-k}\binom{n}{r}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.10 (Identitas Chu Shih Chieh)</p><p>Jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> bilangan bulat tak negatif dengan <span class="math inline">\(r\leq n\)</span>, maka <span class="math display">\[\binom{n+1}{r+1}=\sum_{k=r}^n \binom{k}{r}.\]</span></p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Untuk bilangan bulat <span class="math inline">\(x,y\geq 1\)</span> tuliskan bukti kombinatorial dari <span class="math display">\[xy=\binom{x+y}{2}-\binom{x}{2}-\binom{y}{x}.\]</span></p>
+</div>
+<div class="problem">
+<p>Bila <span class="math inline">\(x, y\)</span> dan <span class="math inline">\(m\)</span> adalah bilangan bulat dengan <span class="math inline">\(x,y\geq 0\)</span> dan <span class="math inline">\(m\geq x+y\)</span>, buktikan bahwa <span class="math display">\[\binom{m+1}{x+y+1}=\sum_{i=0}^m \binom{i}{x}\binom{m-i}{y}.\]</span></p>
+</div>
+<div class="problem">
+<p>Diberikan bilangan bulat positif <span class="math inline">\(n\)</span> dan <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(2 \leq k \leq n\)</span>. Buktikan bahwa <span class="math display">\[\sum_{k=2}^{n}\binom{k}{2}\binom{n+2}{k}\binom{n-2}{k-2}=\binom{n+2}{2}\binom{2n-2}{n-2}.\]</span></p>
+</div>
+<h2>Prinsip Dasar</h2>
+<h3>Prinsip Inklusi Eksklusi</h3>
+<div class="box thm"><p class="lb">Teorema 3.11 (Prinsip Inklusi-Eksklusi)</p><p>Jika <span class="math inline">\(A_1,A_2,\dots,A_n\)</span> himpunan objek berhingga, maka <span class="math display">\[|A_1\cup \dots \cup A_n|=\sum_{1\leq i \leq n} |A_i|-\sum_{1\leq i&lt;j \leq n}|A_i\cap A_j|+\dots+(-1)^{n+1} |A_1\cap \dots\cap A_n|.\]</span></p>
+</div>
+<h3>Prinsip Sarang Merpati</h3>
+<div class="box thm"><p class="lb">Teorema 3.12 (Prinsip Sarang Merpati)</p><p>Misalkan <span class="math inline">\(k\)</span> bilangan bulat positif. Jika <span class="math inline">\(k+1\)</span> atau lebih objek ditempatkan ke dalam <span class="math inline">\(k\)</span> kotak, maka setidaknya ada satu kotak yang berisi dua atau lebih objek.</p>
+</div>
+<h3>Prinsip Paritas</h3>
+<div class="box def"><p class="lb">Definisi 3.1 (Paritas)</p><p>Prinsip paritas adalah prinsip pembuktian yang memanfaatkan sifat genap-ganjil suatu kuantitas diskret dalam persoalan kombinatorika.</p>
+</div>
+<h3>Prinsip Invarian</h3>
+<div class="box def"><p class="lb">Definisi 3.2</p><p>Prinsip invarian dalam kombinatorika adalah metode pembuktian yang menggunakan suatu kuantitas, sifat, atau besaran yang tetap tidak berubah di bawah setiap langkah yang diperbolehkan dalam suatu proses kombinatorial. Kuantitas tersebut disebut <em>invarian</em>. Dengan membandingkan nilai invarian pada keadaan awal dan keadaan akhir, dapat ditentukan apakah suatu konfigurasi dapat dicapai atau tidak.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diberikan himpunan <span class="math inline">\(A=\{a_1,a_2,\dots,a_n\}\)</span>. Bila Anda memilih <span class="math inline">\(2^{n-1}+1\)</span> himpunan bagian berbeda dari <span class="math inline">\(A\)</span>, buktikan bahwa di antara <span class="math inline">\(2^{n-1}+1\)</span> himpunan bagian terpilih terdapat dua himpunan sedemikian sehingga yang satu adalah himpunan bagian dari yang lain.</p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(N\)</span> adalah suatu bilangan bulat positif, dan <span class="math inline">\(j\)</span> adalah suatu bilangan irrasional. Buktikan bahwa terdapat bilangan rasional <span class="math inline">\(a/b\)</span> dengan <span class="math inline">\(1\leq b \leq N\)</span> memenuhi <span class="math display">\[\bigg|j-\frac{a}{b}\bigg|&lt;\frac{1}{b(N+1)}\]</span></p>
+</div>
+<div class="problem">
+<p>Buktikan bahwa tidak ada persegi panjang dengan luas 20 satuan yang dapat dibentuk dengan menggunakan 5 jenis tetromino pada gambar berikut masing-masing 1 kali.</p>
+<figure class="tzf"><img class="tz" src="fig/on03-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+</div>
+<div class="problem">
+<p>Dapatkah sebuah papan catur berukuran <span class="math inline">\(10\times 10\)</span> ditutupi dengan 25 L-tromino sedemikian sehingga tidak ada dua tromino yang saling tindih.</p>
+</div>
+<div class="problem">
+<p>Tunjukkan bahwa jika <span class="math inline">\(n+1\)</span> bilangan bulat berbeda diambil dari himpunan <span class="math inline">\(\{1,2,\dots,kn\},\)</span> maka selalu ada dua bilangan bulat yang selisihnya paling banyak <span class="math inline">\(k-1\)</span>.</p>
+</div>
+<div class="problem">
+<p>Diberikan sembarang pewarnaan merah-biru pada setiap ruas garis yang menghubungkan 10 titik. Buktikan bahwa terdapat tiga titik sedemikian sehingga ketiga ruas garis yang menghubungkan ketiga titik tersebut berwarna merah atau terdapat empat titik sedemikian sehingga keenam ruas ruas garis yang menghubungkan keempat titik tersebut berwarna biru.</p>
+</div>
+<h2>Relasi Rekurensi</h2>
+<div class="box def"><p class="lb">Definisi 3.3 (Relasi Rekurensi Linear)</p><p>Relasi rekurensi linear berderajat <span class="math inline">\(k\)</span> dengan koefisien konstan adalah relasi rekurensi yang berbentuk <span class="math display">\[\tag{1}
+        a_n=c_1a_{n-1}+c_2a_{n-2}+\dots+c_{n-k}a_{n-k}+F(n),\]</span> dengan <span class="math inline">\(c_1,c_2,\dots,c_k\)</span> bilangan real, <span class="math inline">\(c_k\neq 0\)</span>, dan <span class="math inline">\(F(n)\)</span> merupakan fungsi dengan variabel <span class="math inline">\(n\)</span>.</p>
+</div>
+<ul>
+<li><p>Dikatakan relasi rekurensi linear homogen jika <span class="math inline">\(F(n)=0\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(F(n)\neq 0\)</span>, maka disebut relasi rekurensi linear non homogen.</p></li>
+</ul>
+<h3>Solusi RRLH</h3>
+<div class="box thm"><p class="lb">Teorema 3.13</p><p>Misalkan <span class="math inline">\(c_1\)</span> dan <span class="math inline">\(c_2\)</span> bilangan real. Jika <span class="math inline">\(r^2-c_1r-c_2=0\)</span> memiliki dua akar berbeda <span class="math inline">\(r_1\)</span> dan <span class="math inline">\(r_0\)</span>, maka barisan <span class="math inline">\((a_n)\)</span> merupakan solusi relasi rekurensi <span class="math inline">\(a_n=c_1a_{n-1}+c_2a_{n-2}\)</span> jika dan hanya jika <span class="math inline">\(a_n=\alpha_1r_1^n+\alpha_2r_2^n\)</span>, dengan <span class="math inline">\(\alpha_1,\alpha_2\)</span> konstanta.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.14</p><p>Misalkan <span class="math inline">\(c_1\)</span> dan <span class="math inline">\(c_2\)</span> bilangan real. Jika <span class="math inline">\(r^2-c_1r-c_2=0\)</span> memiliki satu akar <span class="math inline">\(r_0\)</span>, maka barisan <span class="math inline">\((a_n)\)</span> merupakan solusi relasi rekurensi <span class="math inline">\(a_n=c_1a_{n-1}+c_2a_{n-2}\)</span> jika dan hanya jika <span class="math inline">\(a_n=\alpha_1r_0^n+\alpha_2nr_0^n\)</span>, dengan <span class="math inline">\(\alpha_1,\alpha_2\)</span> konstanta.</p>
+</div>
+<h3>Solusi Partikulir</h3>
+<div class="box thm"><p class="lb">Teorema 3.15</p><p>Jika <span class="math inline">\((a_n^{(p)})\)</span> merupakan solusi partikular RRLNH, maka solusi umum relasi rekurensi [rr2] berbentuk <span class="math inline">\((a_n^{(p)}+a_n^{(h)})\)</span>, dengan <span class="math inline">\((a_n^{(h)})\)</span> merupakan solusi homogen terkait RRLH.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.16</p><p>Misalkan <span class="math inline">\((a_n)\)</span> merupakan relasi rekurensi linear non homogen pada persamaan [rr2], dan <span class="math display">\[F(n)=(b_kn^k+\dots+b_2n^2+b_1n+b_0)s^n,\]</span> dengan <span class="math inline">\(b_k,\dots,b_0,s\)</span> bilangan real.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(s\)</span> bukan akar karakteristik dari solusi homogen terkait relasi rekurensi [rr2], maka solusi partikular <span class="math inline">\((a_n^{(p)})\)</span> berbentuk <span class="math display">\[a_n=(B_kn^k+\dots+B_2n^2+B_1n+B_0)s^n.\]</span></p></li>
+<li><p>Jika <span class="math inline">\(s\)</span> akar karakteristik dari solusi homogen terkait relasi rekurensi [rr2] dengan multiplisitas <span class="math inline">\(m\)</span>, maka solusi partikular <span class="math inline">\((a_n^{(p)})\)</span> berbentuk <span class="math display">\[a_n=n^m(B_kn^k+\dots+B_2n^2+B_1n+B_0)s^n.\]</span></p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Solusi dari relasi rekurensi <span class="math inline">\(a_n=2a_{n-1}+3a_{n-2}\)</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=2\)</span> adalah …</p>
+</div>
+<div class="problem">
+<p>Solusi dari relasi rekuren <span class="math inline">\(u_n=3u_{n-2}-2u_{n-3}, (n\geq 3)\)</span>, dengan sayarat awal <span class="math inline">\(u_0=1, u_1=0\)</span>, dan <span class="math inline">\(u_2=0\)</span> adalah …</p>
+</div>
+<div class="problem">
+<p>Solusi dari relasi rekuren <span class="math inline">\(x_n=4x_{n-1}-3x_{n-2}+2^n,(n\geq 3)\)</span> dengan syarat <span class="math inline">\(x_1=1, x_2=11\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Dua puluh lima rumah yang berjajar di sisi barat Jalan ONMIPA akan diwarnai merah atau putih. Setiap rumah diwarnai tepat satu warna. dengan aturan tidak ada dua rumah bersebelahan yang diwarnai putih dan tidak ada tiga rumah bersebelahan yang diwarnai merah. Tentukan banyaknya cara mewarnai 25 rumah tersebut. Uraikan jawaban Saudara!</p>
+</div>
+<h2>Fungsi Pembangkit</h2>
+<div class="box def"><p class="lb">Definisi 3.4 (Fungsi Pembangkit)</p><p>Fungsi pembangkit dari barisan bilangan real <span class="math inline">\((a_n)\)</span> merupakan deret tak hingga <span class="math display">\[G(x)=a_0+a_1x+a_2x^2+\dots =\sum_{n=0}^{\infty} a_nx^n.\]</span></p>
+</div>
+<div class="box def"><p class="lb">Definisi 3.5 (Fungsi Pembangkit Eksponen)</p><p>Fungsi pembangkit eksponen dari barisan bilangan real <span class="math inline">\((a_n)\)</span> merupakan deret tak hingga <span class="math display">\[G(x)=a_0+a_1\frac{x}{1!}+a_2\frac{x^2}{2!}+\dots =\sum_{n=0}^{\infty} a_n\frac{x^n}{n!}.\]</span></p>
+</div>
+<h3>Tabel FPB</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Barisan <span class="math inline">\((a_n)\)</span></th>
+<th style="text-align: center;">Fungsi Pembangkit <span class="math inline">\(G(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+x+x^2+\dots=\sum_{n=0}^{\infty} x^n=\frac{1}{1-x}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1,1,1,\dots,1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+x+x^2+\dots+x^n=\sum_{k=0}^{n} x^k=\frac{1-x^{n+1}}{1-x}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(C(n,k)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+\binom{n}{1}x+\dots+x^n=\sum_{k=0}^{n} \binom{n}{k}x^k=(1+x)^n}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(a^n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+ax+a^2x^2+\dots=\sum_{n=0}^{\infty} a^nx^n=\frac{1}{1-ax}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(C(n+k-1,k)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+\binom{n}{1}x+\binom{n+1}{2}x+\dots=\sum_{k=0}^{\infty} \binom{n+k-1}{k}x^k=\frac{1}{(1-x)^n}}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tabel FPE</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Barisan <span class="math inline">\((a_n)\)</span></th>
+<th style="text-align: center;">Fungsi Pembangkit Eksponen <span class="math inline">\(G(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+\frac{x}{1!}+\frac{x^2}{2!}+\dots =\sum_{n=0}^{\infty} \frac{x^n}{n!}}=e^x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(n!\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+x+x^2+\dots=\sum_{n=0}^{\infty} n!\frac{x^n}{n!}=\frac{1}{1-x}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P(n,k)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+P(n,1)\frac{x}{1!}+P(n,2)\frac{x^2}{2!}+\dots =\sum_{k=0}^{n} C(n,k)x^k=(1+x)^n}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(a^n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+ax+a^2x^2+\dots=\sum_{n=0}^{\infty} \frac{(ax)^n}{n!}=e^{nx}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1,0,1,0,\dots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{1+\frac{x^2}{2!}+\frac{x^4}{4!}+\dots =\sum_{n=0}^{\infty} \frac{x^{2n}}{(2n)!}}=\frac{e^x+e^{-x}}{2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(0,1,0,1,\dots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\displaystyle{x+\frac{x^3}{3!}+\frac{x^5}{5!}+\dots =\sum_{n=0}^{\infty} \frac{x^{2n+1}}{(2n+1)!}}=\frac{e^x-e^{-x}}{2}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Tentukan banyaknya cara untuk mewarnai bujur sangkar <span class="math inline">\(1\times 1\)</span> pada persegi panjang <span class="math inline">\(1\times n\)</span> dengan menggunakan warna merah, hijau, atau biru sedemikian sehingga terdapat sejumlah genap bujur sangkar berwarna merah.</p>
+</div>
+<div class="problem">
+<p>Pengubinan dengan panjang <span class="math inline">\(n\geq 1\)</span> adalah sebuah cara menutupi lantai berukuran <span class="math inline">\(1\times n\)</span> dengan menggunakan ubin <span class="math inline">\(1\times1\)</span> berwarna merah, putih, hijau, kuning, atau biru. Sebuah pengubinan dikatakan <em>ideal</em> bila pengubinan menggunakan genap ubin merah, genap ubin hijau, dan ganjil ubin biru. Tentukan banyaknya pengubinan <em>ideal</em> dengan panjang <span class="math inline">\(n\)</span>.</p>
+</div>
+<h2>Soal-Soal</h2>
+<h3>Soal-Soal Latihan</h3>
+<div class="box soal"><p class="lb">Soal 3.1</p><p>Tiga orang <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> memainkan sebuah permainan melemparkan bola basket dari satu orang ke orang lainnya. Tentukan banyaknya cara melemparkan bola, dimulai dari <span class="math inline">\(A\)</span> dan kembali ke <span class="math inline">\(A\)</span> pada lemparan ke-11. Sebagai contoh, salah satu urutan lemparan yang mungkin adalah: <span class="math inline">\(A \to B \to A \to B \to C \to A \to B \to C \to B \to C \to B \to A.\)</span></p>
+</div>
+<div class="box soal"><p class="lb">Soal 3.2</p><p>Bilangan 10-digit <span class="math inline">\(a_1a_2a_3\dots a_{10}\)</span> dikatakan <em>babigos</em> jika seluruh digitnya tidak nol dan setiap bilangan <span class="math inline">\(a_1a_2, a_2a_3, a_3a_4,\dots,a_9a_{10}\)</span> ̅dapat dibagi oleh salah satu dari 13, 17, 23, 37. Tentukan banyaknya bilangan babigos tersebut.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 3.3</p><p>100 orang dari 50 negara, dengan dua orang dari setiap negara, duduk dalam lingkaran. Buktikan bahwa mereka dapat dibagi ke dalam 2 kelompok sedemikian rupa sehingga tidak ada dua orang dari negara yang sama atau tiga orang berurutan dalam lingkaran yang berada dalam kelompok yang sama.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 3.4</p><p>Diberikan 52 bilangan bulat. Buktikan bahwa terdapat 2 diantaranya yang jumlah atau selisihnya habis dibagi 100.</p>
+</div>

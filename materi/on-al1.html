@@ -1,0 +1,288 @@
+<p class="intro">Materi pembinaan Aljabar Linear dimulai dari matriks, trace, sistem persamaan linear, dan determinan, dilengkapi soal-soal latihan bertipe olimpiade.</p>
+<h2>Matriks</h2>
+<div class="box def"><p class="lb">Definisi 1.1</p><p>Matriks berukuran <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span> merupakan susunan berbentuk persegi panjang dengan <span class="math inline">\(m\)</span> baris dan <span class="math inline">\(n\)</span> kolom yang beranggotakan elemen-elemen <span class="math inline">\(\mathbb{F}\)</span>: <span class="math display">\[A=\begin{pmatrix}
+            a_{11} &amp; a_{12} &amp; \dots &amp; a_{1n}\\
+            a_{21} &amp; a_{22} &amp; \dots &amp; a_{2n}\\
+            \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+            a_{m1} &amp; a_{m2} &amp; \dots &amp; a_{mn} \\
+        \end{pmatrix}.\]</span> Matriks <span class="math inline">\(A\)</span> demikian selanjutnya dapat dituliskan sebagai <span class="math inline">\(A=(a_{ij})\)</span>.</p>
+</div>
+<h3>Terminologi</h3>
+<ul>
+<li><p>Jika <span class="math inline">\(m=n\)</span>, maka matriks <span class="math inline">\(A\)</span> disebut sebagai matriks persegi berordo <span class="math inline">\(n\)</span>.</p></li>
+<li><p>Himpunan semua matriks berukuran <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span> dinotasikan sebagai <span class="math inline">\(M_{mn}(\mathbb{F})\)</span>. Khususnya, himpunan semua matriks persegi berordo <span class="math inline">\(n\)</span> dinotasikan sebagai <span class="math inline">\(M_n(\mathbb{F})\)</span>.</p></li>
+<li><p>Elemen <span class="math inline">\(\textbf{x}\in \mathbb{F}^n\)</span> merupakan matriks berukuran <span class="math inline">\(n\times 1\)</span>.</p></li>
+<li><p>Dua matriks <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> disebut sama jika memiliki ukuran yang sama dan <span class="math inline">\(a_{ij}=b_{ij}\)</span> untuk setiap <span class="math inline">\(i,j\)</span>.</p></li>
+</ul>
+<h3>Penjumlahan Matriks dan Perkalian Skalar</h3>
+<div class="box def"><p class="lb">Definisi 1.2 (Penjumlahan Matriks)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> keduanya merupakan matriks berukuran <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Jumlah dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>, dinotasikan <span class="math inline">\(A+B\)</span>, merupakan matriks yang didefinisikan sebagai <span class="math inline">\(A+B=(a_{ij})+(b_{ij})=(a_{ij}+b_{ij}).\)</span></p>
+</div>
+<div class="box def"><p class="lb">Definisi 1.3 (Perkalian Skalar)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> merupakan matriks berukuran <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(k\in \mathbb{F}\)</span>. Perkalian skalar <span class="math inline">\(k\)</span> dengan <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(kA\)</span>, merupakan matriks yang didefinisikan sebagai <span class="math inline">\(kA=k(a_{ij})=(ka_{ij}).\)</span></p>
+</div>
+<h3>Perkalian Matriks</h3>
+<div class="box def"><p class="lb">Definisi 1.4 (Perkalian Matriks)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> berturut-turut merupakan matriks berukuran <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(n\times p\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Perkalian dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>, dinotasikan <span class="math inline">\(AB\)</span>, merupakan matriks berukuran <span class="math inline">\(m\times p\)</span> yang didefinisikan sebagai <span class="math inline">\(AB=(c_{ij})\)</span>, dengan <span class="math display">\[c_{ij}=\sum_{k=1}^n a_{ik}b_{kj}.\]</span></p>
+</div>
+<ul>
+<li><p>Jika <span class="math inline">\(B=(\textbf{b}_1,\textbf{b}_2,\dots,\textbf{b}_p)\)</span>, dengan <span class="math inline">\(\textbf{b}_1,\textbf{b}_2,\dots,\textbf{b}_p\in \mathbb{F}^n\)</span> merupakan vektor-vektor kolom dari <span class="math inline">\(B\)</span>, maka perkalian matriks <span class="math inline">\(AB\)</span> dapat dituliskan menjadi <span class="math display">\[AB=(A\textbf{b}_1,A\textbf{b}_2,\dots, A\textbf{b}_p).\]</span></p></li>
+</ul>
+<h3>Sifat Aritmatika Matriks</h3>
+<div class="box thm"><p class="lb">Teorema 1.1 (Sifat Aritmatika Matriks)</p><p>Misalkan <span class="math inline">\(A,B,\)</span> dan <span class="math inline">\(C\)</span> matriks sedemikian sehingga operasi-operasi dibawah ini terdefinisi, dan <span class="math inline">\(a,b\in \mathbb{F}\)</span>. Sifat-sifat berikut berlaku.</p>
+<ol>
+<li><p><span class="math inline">\(A+B=B+A\)</span>.</p></li>
+<li><p><span class="math inline">\((A+B)+C=A+(B+C)\)</span>.</p></li>
+<li><p><span class="math inline">\((AB)C=A(BC)\)</span>.</p></li>
+<li><p><span class="math inline">\(A(B+C)=AB+AC\)</span>.</p></li>
+<li><p><span class="math inline">\((A+B)C=AC+BC\)</span>.</p></li>
+<li><p><span class="math inline">\(a(B+C)=aB+aC\)</span>.</p></li>
+<li><p><span class="math inline">\((a+b)C=aC+bC\)</span>.</p></li>
+<li><p><span class="math inline">\(a(bC)=(ab)C\)</span>.</p></li>
+<li><p><span class="math inline">\(a(BC)=(aB)C\)</span>.</p></li>
+</ol>
+</div>
+<h3>Transpose Matriks</h3>
+<div class="box def"><p class="lb">Definisi 1.5 (Transpose Matriks)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>. Transpose dari <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(A^T\)</span>, merupakan matriks berukuran <span class="math inline">\(n\times m\)</span> yang didefinisikan sebagai <span class="math inline">\(A^T=(a_{ji})\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 1.2 (Sifat-Sifat Transpose)</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sembarang matriks dengan ukuran sedemikian sehingga operasi dibawah ini terdefinisi, dan <span class="math inline">\(k\in \mathbb{F}\)</span>. Berlaku sifat-sifat berikut.</p>
+<ol>
+<li><p><span class="math inline">\((A^T)^T=A\)</span>.</p></li>
+<li><p><span class="math inline">\((A+B)^T=A^T+B^T\)</span>.</p></li>
+<li><p><span class="math inline">\((A-B)^T=A^T-B^T\)</span>.</p></li>
+<li><p><span class="math inline">\((AB)^T=B^TA^T\)</span>.</p></li>
+<li><p><span class="math inline">\((kA)^T=kA^T\)</span>.</p></li>
+</ol>
+</div>
+<h3>Konjugat Matriks</h3>
+<div class="box def"><p class="lb">Definisi 1.6 (Konjugat Matriks)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>. Konjugat dari <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(\overline{A}\)</span>, merupakan matriks berukuran <span class="math inline">\(m\times n\)</span> yang didefinisikan sebagai <span class="math inline">\(\overline{A}=(\overline{a_{ij}})\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 1.3 (Sifat-Sifat Konjugat)</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sembarang matriks dengan ukuran sedemikian sehingga operasi dibawah ini terdefinisi, dan <span class="math inline">\(k\in \mathbb{F}\)</span>. Berlaku sifat-sifat berikut.</p>
+<ol>
+<li><p><span class="math inline">\(\overline{A}^T=\overline{A^T}\)</span>.</p></li>
+<li><p><span class="math inline">\(\overline{\overline{A}}=A\)</span>.</p></li>
+<li><p><span class="math inline">\(\overline{A+B}=\overline{A}+\overline{B}\)</span>.</p></li>
+<li><p><span class="math inline">\(\overline{A-B}=\overline{A}-\overline{B}\)</span>.</p></li>
+<li><p><span class="math inline">\(\overline{AB}=\overline{A}\overline{B}\)</span>.</p></li>
+<li><p><span class="math inline">\(\overline{kA}=\overline{k}\overline{A}\)</span>.</p></li>
+</ol>
+</div>
+<h3>Transjugat Matriks</h3>
+<div class="box def"><p class="lb">Definisi 1.7 (Transjugat Matriks)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>. Transjugat dari <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(A^*\)</span>, merupakan matriks berukuran <span class="math inline">\(n\times m\)</span> yang didefinisikan sebagai <span class="math inline">\(A^*=\overline{A}^T=(\overline{a_{ji}})\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 1.4 (Sifat-Sifat Transjugat)</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sembarang matriks dengan ukuran sedemikian sehingga operasi dibawah ini terdefinisi, dan <span class="math inline">\(k\in \mathbb{F}\)</span>. Berlaku sifat-sifat berikut.</p>
+<ol>
+<li><p><span class="math inline">\((A^*)^*=A\)</span>.</p></li>
+<li><p><span class="math inline">\((A+B)^*=A^*+B^*\)</span>.</p></li>
+<li><p><span class="math inline">\((A-B)^*=A^*-B^*\)</span>.</p></li>
+<li><p><span class="math inline">\((AB)^*=B^*A^*\)</span>.</p></li>
+<li><p><span class="math inline">\((kA)^*=\overline{k}A^*\)</span>.</p></li>
+</ol>
+</div>
+<h3>Matriks Nol dan Matriks Identitas</h3>
+<ul>
+<li><p>Matriks nol merupakan matriks dengan seluruh entri nol, dinotasikan <span class="math inline">\(O_{m\times n}\)</span> atau <span class="math inline">\(O\)</span>.</p></li>
+<li><p>Matriks identitas merupakan matriks persegi berukuran <span class="math inline">\(n\times n\)</span> dengan entri diagonal utama adalah <span class="math inline">\(1\)</span>, dinotasikan <span class="math inline">\(I_n\)</span> atau <span class="math inline">\(I\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>, maka berlaku <span class="math inline">\(AI_n=A\)</span> dan <span class="math inline">\(I_mA=A\)</span>.</p></li>
+</ul>
+<div class="box thm"><p class="lb">Teorema 1.5 (Sifat Matriks Nol)</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(O\)</span> matriks dengan ukuran sedemikian sehingga operasi dibawah ini terdefinisi, dan <span class="math inline">\(c\)</span> sembarang skalar. Sifat-sifat berikut berlaku.</p>
+<ol>
+<li><p><span class="math inline">\(A+O=A=O+A\)</span></p></li>
+<li><p><span class="math inline">\(A-O=A\)</span></p></li>
+<li><p><span class="math inline">\(A-A=A+(-A)=O\)</span></p></li>
+<li><p>Jika <span class="math inline">\(cA=O\)</span>, maka <span class="math inline">\(c=0\)</span> atau <span class="math inline">\(A=O\)</span></p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dua unsur <span class="math inline">\(\mathbb{R}^{n\times n}\)</span> yang memenuhi <span class="math inline">\(B-A+BA=2I\)</span>. Buktikan bahwa <span class="math inline">\(AB=BA\)</span>.</p>
+</div>
+<h3>Jenis-Jenis Matriks</h3>
+<div class="box def"><p class="lb">Definisi 1.8</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> merupakan matriks <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>.</p>
+<ol>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks diagonal jika <span class="math inline">\(a_{ij}=0\)</span> untuk setiap <span class="math inline">\(i\neq j\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks segitiga atas jika <span class="math inline">\(a_{ij}=0\)</span> untuk <span class="math inline">\(i&gt;j\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks simetrik jika <span class="math inline">\(A=A^T\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks simetrik miring jika <span class="math inline">\(A=-A^T\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks Hermit jika <span class="math inline">\(A=A^*\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks Hermit jika <span class="math inline">\(A=-A^*\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks ortogonal jika <span class="math inline">\(AA^T=A^TA=I\)</span>.</p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> disebut matriks uniter jika <span class="math inline">\(AA^*=A^*A=I\)</span>.</p></li>
+</ol>
+</div>
+<h3>Matriks Blok</h3>
+<div class="box def"><p class="lb">Definisi 1.9 (Submatriks)</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Submatriks dari <span class="math inline">\(A\)</span> merupakan matriks <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(p\times q\)</span>, dengan <span class="math inline">\(p\leq m, q\leq n\)</span> yang diperoleh dari menghapus beberapa baris dan beberapa kolom dari <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="box def"><p class="lb">Definisi 1.10 (Matriks Blok)</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Matriks blok dari <span class="math inline">\(A\)</span> merupakan matriks <span class="math inline">\(A\)</span> yang dipartisi secara vertikal maupun horizontal menjadi beberapa submatriks dari <span class="math inline">\(A\)</span>.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks real berukuran berturut-turut <span class="math inline">\(4\times 2\)</span> dan <span class="math inline">\(2\times 4\)</span>. Jika <span class="math display">\[AB=\begin{pmatrix}
+        1 &amp; 0 &amp; -1 &amp; 0\\
+        0 &amp; 1 &amp; 0 &amp; -1 \\
+        -1 &amp; 0 &amp; 1 &amp; 0\\
+        0 &amp; -1 &amp; 0 &amp; 1 \\
+    \end{pmatrix},\]</span> maka <span class="math inline">\(BA=\dots\)</span></p>
+</div>
+<h3>Trace Matriks</h3>
+<div class="box def"><p class="lb">Definisi 1.11 (Trace)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> merupakan matriks berukuran <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Trace dari <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(\text{tr}(A)\)</span>, merupakan jumlah semua entri pada diagonal utama dari <span class="math inline">\(A\)</span>, dituliskan <span class="math inline">\(\text{tr}(A)=a_{11}+a_{22}+\dots+a_{nn}.\)</span></p>
+</div>
+<h3>Sifat-Sifat Trace</h3>
+<div class="box thm"><p class="lb">Proposisi 1.1</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> merupakan matriks berukuran <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(k\in \mathbb{F}\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(\text{tr}(A^*)=\overline{\text{tr}(A)}\)</span>.</p></li>
+<li><p><span class="math inline">\(\text{tr}(A+B)=\text{tr}(A)+\text{tr}(B)\)</span>.</p></li>
+<li><p><span class="math inline">\(\text{tr}(kA)=k\text{tr}(A)\)</span>.</p></li>
+<li><p><span class="math inline">\(\text{tr}(AB)=\text{tr}(BA)=\displaystyle{\sum_{i=1}^n\sum_{j=1}^n a_{ji}b_{ij}}\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misal <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> matriks berukuran <span class="math inline">\(n\times n\)</span> dengan entri bilangan real. Jika <span class="math display">\[\text{tr}(AB)=\frac{1}{2}\sum_{i=1}^n \sum_{j=1}^n (a_{ij}^2+b_{ji}^2),\]</span> buktikan bahwa <span class="math inline">\(A^T=B\)</span>.</p>
+</div>
+<h2>Sistem Persamaan Llinear</h2>
+<h3>Sistem Persamaan Linear</h3>
+<div class="box def"><p class="lb">Definisi 1.12</p><p>Sistem <span class="math inline">\(m\)</span> persamaan linear atas <span class="math inline">\(n\)</span> variabel <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> adalah kumpulan persamaan linear <span class="math display">\[\tag{1}
+            \begin{matrix}
+                a_{11}x_1&amp;+a_{12}x_2&amp;+\dots&amp;+a_{1n}x_n&amp;=b_1\\
+                a_{21}x_1&amp;+a_{22}x_2&amp;+\dots&amp;+a_{2n}x_n&amp;=b_2\\
+                  \vdots &amp; \vdots   &amp;      &amp;\vdots    &amp; \vdots\\
+                 a_{m1}x_1&amp;+a_{m2}x_2&amp;+\dots&amp;+a_{mn}x_n&amp;=b_m\\
+            \end{matrix}\]</span></p>
+</div>
+<ul>
+<li><p>SPL tersebut dapat dinyatakan dalam persamaan matriks <span class="math inline">\(A\textbf{x}=\textbf{b}\)</span>.</p></li>
+<li><p>SPL ([spl]) dikatakan homogen apabila <span class="math inline">\(b_1=b_2=\dots=b_m=0\)</span>. Jika sebaliknya, maka SPL tersebut dikatakan nonhomogen.</p></li>
+</ul>
+<h3>Solusi SPL</h3>
+<ul>
+<li><p><em>Solusi</em> sistem <span class="math inline">\(m\)</span> persamaan linear atas <span class="math inline">\(n\)</span> variabel <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> merupakan barisan <span class="math inline">\(n\)</span> bilangan <span class="math inline">\(s_1,s_2,\dots,s_n\)</span> sedemikian sehingga subtitusi <span class="math inline">\(x_i=s_i\)</span> ke sistem ([spl]) membuat masing-masing persamaan bernilai benar.</p></li>
+<li><p>Solusi SPL atas <span class="math inline">\(n\)</span> variabel dapat dituliskan sebagi <span class="math inline">\((s_1,s_2,\dots,s_n)\)</span>.</p></li>
+<li><p>Suatu SPL dikatakan <em>konsisten</em> jika mempunyai solusi. SPL dikatakan <em>inkonsisten</em> jika tidak mempunyai solusi.</p></li>
+</ul>
+<div class="box thm"><p class="lb">Teorema 1.6</p><p>Setiap sistem persamaan linear mempunyai tepat satu dari: tidak ada solusi, tepat satu solusi, atau tak hingga solusi.</p>
+</div>
+<h3>Matriks untuk SPL</h3>
+<ul>
+<li><p>SPL ([spl]) dapat dituliskan lebih singkat dalam bentuk matriks menjadi <span class="math display">\[\tag{2}
+            \begin{pmatrix}
+                a_{11}&amp;a_{12}&amp;\dots&amp;a_{1n}&amp;b_1\\
+                a_{21}&amp;a_{22}&amp;\dots&amp;a_{2n}&amp;b_2\\
+                  \vdots &amp; \vdots   &amp;  \ddots    &amp;\vdots    &amp; \vdots\\
+                 a_{m1}&amp;a_{m2}&amp;\dots&amp;a_{mn}&amp;b_m\\
+            \end{pmatrix}\]</span></p></li>
+<li><p>Matriks persamaan ([au]) disebut <em>matriks yang diperluas</em> untuk SPL ([spl]).</p></li>
+<li><p>Biasanya, operasi aljabar yang digunakan untuk menyelesaikan SPL ([spl]) adalah:</p>
+<ol>
+<li><p>Mengalikan suatu persamaan dengan konstanta tak nol.</p></li>
+<li><p>Menukar posisi/urutan dua persamaan.</p></li>
+<li><p>Menambahkan konstanta dikalikan satu persamaan ke persamaan lainnya.</p></li>
+</ol></li>
+</ul>
+<h3>Prosedur Menyelesaikan SPL</h3>
+<ul>
+<li><p>Karena baris dari matriks yang diperluas ([au]) bersesuaian dengan persamaan dalam SPL ([spl]), ketiga operasi aljabar untuk menyelesaikan SPL ([spl]) bersesuaian dengan operasi berikut pada baris matriks yang diperluas ([au]):</p>
+<ol>
+<li><p>Mengalikan suatu baris dengan konstanta tak nol.</p></li>
+<li><p>Menukar posisi/urutan dua baris.</p></li>
+<li><p>Menambahkan konstanta dikalikan satu baris ke baris lainnya.</p></li>
+</ol></li>
+<li><p>Operasi tersebut disebut sebagai <em>operasi baris elementer</em> pada matriks.</p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diberikan sistem persamaan linear <span class="math display">\[\begin{matrix}
+        x&amp;+&amp;y&amp;+&amp;z&amp;=&amp;1\\
+        x&amp;+&amp;ay&amp;+&amp;2z&amp;=&amp;-1\\
+        x&amp;+&amp;a^2y&amp;+&amp;4z&amp;=&amp;2\\ 
+    \end{matrix}\]</span> Nilai-nilai <span class="math inline">\(a\)</span> yang membuat sistem persamaan linear tersebut mempunyai solusi tunggal adalah …</p>
+</div>
+<h2>Invers Matriks</h2>
+<h3>Matriks Invertible</h3>
+<div class="box def"><p class="lb">Definisi 1.13 (Matriks Invertible)</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks berukuran <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Matriks <span class="math inline">\(A\)</span> dikatakan invertible jika terdapat matriks <span class="math inline">\(B\)</span> sedemikian sehingga <span class="math inline">\(AB=BA=I\)</span>.</p>
+</div>
+<ul>
+<li><p>Dapat ditunjukkan bahwa keberadaan matriks <span class="math inline">\(B\)</span> tersebut adalah tunggal, sehingga matriks <span class="math inline">\(B\)</span> selanjutnya disebut sebagai invers dari <span class="math inline">\(A\)</span>, dan dinotasikan sebagai <span class="math inline">\(A^{-1}\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> merupakan matriks invertible, maka SPL <span class="math inline">\(A\textbf{x}=\textbf{b}\)</span> memiliki tepat satu solusi, yakni <span class="math inline">\(\textbf{x}=A^{-1}\textbf{b}.\)</span></p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(A\in M_n(\mathbb{F})\)</span> memenuhi <span class="math inline">\(A^4=O\)</span>. Tunjukkan bahwa <span class="math inline">\(I+A\)</span> memiliki balikan dan berikan <span class="math inline">\((I+A)^{-1}\)</span>.</p>
+</div>
+<h3>Sifat-Sifat Invers</h3>
+<div class="box thm"><p class="lb">Proposisi 1.2</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks invertible berukuran <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\((A^{-1})^{-1}=A\)</span>.</p></li>
+<li><p><span class="math inline">\((A^{-1})^*=(A^*)^{-1}\)</span>.</p></li>
+<li><p><span class="math inline">\(AB\)</span> merupakan matriks invertible dan <span class="math inline">\((AB)^{-1}=B^{-1}A^{-1}\)</span>.</p></li>
+</ol>
+</div>
+<h3>Mendapatkan Invers Matriks dengan OBE</h3>
+<ul>
+<li><p>Misalkan <span class="math inline">\(B=(\textbf{x}_1\; \textbf{x}_2\; \dots \textbf{x}_n)\)</span> adalah invers dari <span class="math inline">\(A\)</span>, ini berarti <span class="math inline">\(AB=I_n\)</span>. Yakni, <span class="math display">\[A\textbf{x}_1=\textbf{e}_1, \quad A\textbf{x}_2=\textbf{e}_2,\quad, \dots A\textbf{x}_n=\textbf{e}_n,\]</span> dengan <span class="math inline">\(\textbf{e}_i\)</span> adalah matriks <span class="math inline">\(n\times 1\)</span> dengan entri 1 pada baris ke<span class="math inline">\(-i\)</span>, dan <span class="math inline">\(0\)</span> selainnya.</p></li>
+<li><p>Diperoleh <span class="math inline">\(n\)</span> SPL <span class="math inline">\(A\textbf{x}_1=\textbf{e}_1,A\textbf{x}_2=\textbf{e}_2,\dots, A\textbf{x}_n=\textbf{e}_n\)</span> yang dapat dituliskan dalam matriks yang diperluas menjadi <span class="math display">\[(A\; | \; \textbf{e}_1 \; \textbf{e}_2 \; \dots \; \textbf{e}_n)=(A\; | \; I_n).\]</span></p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A\)</span> dapat direduksi menjadi matriks identitas, sehingga menghasilkan matriks eselon baris tereduksi <span class="math display">\[(I_n\;|\; \textbf{b}_1\; \textbf{b}_2\; \dots \; \textbf{b}_n).\]</span></p></li>
+<li><p>Diperoleh <span class="math inline">\(\textbf{x}_1=\textbf{b}_1, \textbf{x}_2=\textbf{b}_2,\dots,\textbf{x}_n=\textbf{b}_n\)</span>. Sehingga <span class="math inline">\(A^{-1}=B=(\textbf{b}_1\; \textbf{b}_2\;\dots\; \textbf{b}_n)\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Akan tetapi, jika <span class="math inline">\(A\)</span> tidak memiliki invers, maka bentuk eselon baris tereduksi dari <span class="math inline">\(A\)</span> akan memiliki sedikitnya satu baris yang semua entrinya nol.</p></li>
+<li><p>Oleh karena itu, jika suatu saat dalam perhitungan, satu baris nol akan muncul dari mereduksi matriks <span class="math inline">\(A\)</span>, maka dapat disimpulkan bahwa matriks tersebut tidak memiliki invers dan perhitungan dapat dihentikan.</p></li>
+</ul>
+<h2>Determinan</h2>
+<div class="box def"><p class="lb">Definisi 1.14 (Determinan)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> merupakan matriks <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Determinan dari <span class="math inline">\(A\)</span>, dinotasikan sebagai <span class="math inline">\(\det(A)\)</span>, didefinisikan sebagai <span class="math display">\[\det(A)=\sum_{p\in S_n} \text{sgn}(p)a_{1p(1)}a_{1p(2)}\dots a_{np(n)},\]</span> dengan <span class="math inline">\(S_n\)</span> merupakan himpunan semua permutasi pada <span class="math inline">\(\{1,2,\dots,n\}\)</span>, <span class="math inline">\(\text{sgn}(p)=1\)</span> jika <span class="math inline">\(p\)</span> permutasi genap, dan <span class="math inline">\(\text{sgn}(p)=-1\)</span> jika <span class="math inline">\(p\)</span> permutasi ganjil.</p>
+</div>
+<p>Sederhananya, determinan adalah jumlah semua <span class="math inline">\(n!\)</span> perkalian yang mungkin di mana setiap perkalian melibatkan <span class="math inline">\(n\)</span> entri <span class="math inline">\(A\)</span> yang memiliki baris dan kolom yang berbeda.</p>
+<h3>Sifat-Sifat Determinan</h3>
+<div class="box thm"><p class="lb">Teorema 1.7</p><p>Misalkan <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(n\times n\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(A\)</span> memiliki baris atau kolom nol, maka <span class="math inline">\(\det(A)=0\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> adalah matriks segitiga (atas, bawah, diagonal), maka determinan <span class="math inline">\(A\)</span> merupakan hasil perkalian entri-entri pada diagonal utamanya, yakni <span class="math inline">\(\det(A)=a_{11}a_{22}\dots a_{nn}\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> memiliki dua atau lebih baris/kolom yang proporsional, maka <span class="math inline">\(\det(A)=0\)</span>.</p></li>
+<li><p><span class="math inline">\(\det(A)=\det(A^T)\)</span>.</p></li>
+</ol>
+</div>
+<p>Secara umum, <span class="math inline">\(\det(A+B)\neq \det(A)+\det(B)\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 1.8</p><p>Misalkan <span class="math inline">\(A,B,\)</span> dan <span class="math inline">\(C\)</span> matriks <span class="math inline">\(n\times n\)</span> yang berbeda tepat pada satu baris/kolom, katakanlah baris/kolom ke <span class="math inline">\(r\)</span>, dan baris/kolom ke <span class="math inline">\(r\)</span> dari <span class="math inline">\(C\)</span> tersebut diperoleh dari menjumlahkan baris/kolom ke <span class="math inline">\(r\)</span> dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>. Berlaku <span class="math inline">\(\det(C)=\det(A)+\det(B)\)</span>.</p>
+</div>
+<h3>OBE Pada Determinan</h3>
+<div class="box thm"><p class="lb">Teorema 1.9</p><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(B\)</span> adalah matriks yang diperoleh ketika satu baris/kolom dari <span class="math inline">\(A\)</span> dikalikan dengan skalar <span class="math inline">\(k\)</span>, maka <span class="math inline">\(\det(B)=k\det(A)\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(B\)</span> adalah matriks yang diperoleh ketika dua baris/kolom dari <span class="math inline">\(A\)</span> ditukar, maka <span class="math inline">\(\det(B)=-\det(A)\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(B\)</span> adalah matriks yang diperoleh ketika kelipatan satu baris/kolom dari <span class="math inline">\(A\)</span> ditambahkan dengan satu baris/kolom lainnya, maka <span class="math inline">\(\det(B)=\det(A)\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> matriks berukuran <span class="math inline">\(2011\times 2011\)</span> dengan <span class="math display">\[a_{ij}=\begin{cases}
+        (-1)^{i+j}, &amp; \text{untuk } i\neq j,\\
+        2, &amp; \text{untuk } i=j.
+    \end{cases}\]</span> Tentukan <span class="math inline">\(\det(A).\)</span></p>
+</div>
+<h3>Sifat-Sifat Determinan</h3>
+<div class="box thm"><p class="lb">Proposisi 1.3</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> merupakan matriks <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(k\in \mathbb{F}\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(\det(A^*)=\overline{\det(A)}\)</span>.</p></li>
+<li><p><span class="math inline">\(\det(kA)=k^n\det(A)\)</span>.</p></li>
+<li><p><span class="math inline">\(\det(AB)=\det(BA)=\det(A)\det(B)\)</span>.</p></li>
+</ol>
+</div>
+<h3>Determinan Matriks Blok</h3>
+<div class="box thm"><p class="lb">Teorema 1.10</p><p>Misalkan <span class="math inline">\(A,B,C,D\)</span> matriks-matriks berukuran <span class="math inline">\(n\times n\)</span>. Misalkan pula <span class="math inline">\(A\)</span> memiliki invers dan <span class="math inline">\(AC=CA\)</span>. Maka <span class="math display">\[\det \begin{pmatrix}
+        A &amp; B\\ C &amp; D\\
+    \end{pmatrix}=\det(AD-CB).\]</span></p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(I_n\)</span> adalah matriks identitas di <span class="math inline">\(\mathbb{R}^{n\times n}\)</span> dan <span class="math inline">\(a,b,c,d\)</span> adalah bilangan-bilangan real taknol. Jika <span class="math inline">\(A=\begin{pmatrix}
+        aI_n &amp; bI_n \\
+        cI_n &amp; bI_n 
+    \end{pmatrix}\in \mathbb{R}^{2n\times 2n}\)</span>, maka <span class="math inline">\(\det(A)=\dots\)</span></p>
+</div>
+<h3>Teorema Ekuivalensi</h3>
+<div class="box thm"><p class="lb">Teorema 1.11</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks berukuran <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Pernyataan berikut ekivalen</p>
+<ol>
+<li><p><span class="math inline">\(A\)</span> memiliki invers.</p></li>
+<li><p><span class="math inline">\(\det(A)\neq 0\)</span>.</p></li>
+<li><p>Persamaan <span class="math inline">\(A\textbf{x}=\textbf{0}\)</span> hanya memiliki solusi trivial.</p></li>
+<li><p>Persamaan <span class="math inline">\(A\textbf{x}=\textbf{b}\)</span> memiliki solusi tunggal untuk setiap <span class="math inline">\(\textbf{b}\in \mathbb{F}^n\)</span>.</p></li>
+<li><p>Persamaan <span class="math inline">\(A\textbf{x}=\textbf{b}\)</span> konsisten untuk setiap <span class="math inline">\(\textbf{b}\in \mathbb{F}^n\)</span>.</p></li>
+</ol>
+</div>

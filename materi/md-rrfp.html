@@ -1,0 +1,102 @@
+<p class="intro">Bab ini mempertemukan dua alat yang telah dipelajari: fungsi pembangkit dan relasi rekurensi. Idenya adalah mengalikan relasi rekurensi dengan $x^n$ dan menjumlahkannya, sehingga diperoleh persamaan aljabar untuk fungsi pembangkit $G(x)$. Setelah $G(x)$ diperoleh, koefisiennya memberikan rumus suku ke-$n$.</p>
+<h2>Fungsi Pembangkit untuk RRL</h2><p class="lead">Bagian ini menunjukkan langkah-langkah menyelesaikan relasi rekurensi linear dengan fungsi pembangkit: menuliskan fungsi pembangkit barisan, memanfaatkan relasi untuk memperoleh persamaan bagi $G(x)$, menyelesaikannya, lalu menguraikan hasilnya menjadi deret.</p>
+<h3>Fungsi pembangkit: contoh relasi orde satu</h3>
+<p class="lead">Contoh pertama menerapkan metode fungsi pembangkit pada relasi rekurensi orde satu.</p><div class="box ex" data-id="cth:gf1"><p class="lb">Contoh 9.1</p><p>Selesaikan <span class="math inline">\(a_n-2a_{n-1}=2^n\)</span> untuk <span class="math inline">\(n\geq1\)</span>, dengan <span class="math inline">\(a_0=1\)</span>, menggunakan fungsi pembangkit.</p>
+<details class="pb"><summary>Lihat pembahasan</summary><p>Misalkan <span class="math inline">\(A(x)\)</span> adalah fungsi pembangkit barisan <span class="math inline">\((a_n)\)</span>. Perhatikan pergeseran koefisien berikut: <span class="math display">\[\begin{aligned}
+      A(x)&amp;=a_0+a_1x+a_2x^2+a_3x^3+\cdots+a_nx^n+\cdots,\\
+      -2xA(x)&amp;=-2a_0x-2a_1x^2-2a_2x^3-\cdots-2a_{n-1}x^n-\cdots.
+    \end{aligned}\]</span> Penjumlahan kedua deret memberi <span class="math display">\[(1-2x)A(x)=a_0+\sum_{n=1}^{\infty}(a_n-2a_{n-1})x^n.\]</span></p></details></div>
+<h3>Fungsi pembangkit orde satu: mengambil koefisien</h3>
+<p>Karena <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_n-2a_{n-1}=2^n\)</span>, maka <span class="math display">\[(1-2x)A(x)=1+\sum_{n=1}^{\infty}2^nx^n
+             =1+2x+2^2x^2+\cdots=\frac1{1-2x}.\]</span> Dengan demikian, <span class="math display">\[A(x)=\frac1{(1-2x)^2}
+        =\sum_{r=0}^{\infty}(r+1)(2x)^r.\]</span> Koefisien <span class="math inline">\(x^n\)</span> dalam deret tersebut adalah <span class="math inline">\((n+1)2^n\)</span>. Jadi, <span class="math inline">\(a_n=(n+1)2^n\)</span> untuk <span class="math inline">\(n\geq0\)</span>.</p>
+<h3>Fungsi pembangkit: contoh relasi orde dua</h3>
+<p class="lead">Metode yang sama berlaku untuk relasi orde dua; langkah terakhirnya memerlukan dekomposisi pecahan parsial.</p><div class="box ex" data-id="cth:gf2"><p class="lb">Contoh 9.2</p><p>Dengan metode fungsi pembangkit, selesaikan <span class="math display">\[a_n-5a_{n-1}+6a_{n-2}=5^n,\qquad n\geq2,\]</span> dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary><p>Untuk <span class="math inline">\(A(x)=\sum_{n=0}^{\infty}a_nx^n\)</span>, tuliskan <span class="math display">\[\begin{aligned}
+      A(x)&amp;=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4+\cdots,\\
+      -5xA(x)&amp;=-5a_0x-5a_1x^2-5a_2x^3-5a_3x^4-\cdots,\\
+      6x^2A(x)&amp;=6a_0x^2+6a_1x^3+6a_2x^4+\cdots.
+    \end{aligned}\]</span></p></details></div>
+<h3>Orde dua: memasukkan relasi dan kondisi awal</h3>
+<p>Jumlahkan ketiga deret, lalu kelompokkan koefisien pangkat yang sama: <span class="math display">\[\begin{aligned}
+      (1-5x+6x^2)A(x)
+        &amp;=a_0+(a_1-5a_0)x\\
+        &amp;\quad+\sum_{n=2}^{\infty}(a_n-5a_{n-1}+6a_{n-2})x^n\\
+        &amp;=x+\sum_{n=2}^{\infty}5^nx^n\\
+        &amp;=x+\frac{(5x)^2}{1-5x}=\frac{x+20x^2}{1-5x}.
+    \end{aligned}\]</span> Karena <span class="math inline">\(1-5x+6x^2=(1-2x)(1-3x)\)</span>, diperoleh <span class="math display">\[A(x)=\frac{x+20x^2}{(1-5x)(1-2x)(1-3x)}.\]</span></p>
+<h3>Pecahan parsial: membentuk identitas koefisien</h3>
+<p>Untuk fungsi pembangkit pada Contoh <span class="ref" data-r="cth:gf2">9.2</span>, tuliskan <span class="math display">\[A(x)=\frac{20x^2+x}{(1-5x)(1-2x)(1-3x)}
+        =\frac{B}{1-5x}+\frac{C}{1-2x}+\frac{D}{1-3x}.\]</span> Kalikan dengan penyebut bersama untuk memperoleh identitas <span class="math display">\[\begin{aligned}
+      20x^2+x&amp;=B(1-2x)(1-3x)+C(1-5x)(1-3x)\\
+              &amp;\quad+D(1-5x)(1-2x).
+    \end{aligned}\]</span> Substitusi <span class="math inline">\(x=0\)</span> menghasilkan <span class="math inline">\(B+C+D=0\)</span>. Selanjutnya, pilih nilai <span class="math inline">\(x\)</span> yang membuat dua faktor di ruas kanan bernilai nol.</p>
+<h3>Pecahan parsial: menentukan <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>, dan <span class="math inline">\(D\)</span></h3>
+<p>Substitusi <span class="math inline">\(x=\frac12\)</span> pada identitas pembilang memberikan <span class="math display">\[5+\frac12=C\left(1-\frac52\right)\left(1-\frac32\right)
+             =\frac34C,
+    \qquad C=\frac{22}{3}.\]</span> Substitusi <span class="math inline">\(x=\frac13\)</span> memberikan <span class="math display">\[\frac{20}{9}+\frac13
+      =D\left(1-\frac53\right)\left(1-\frac23\right)
+      =-\frac29D,
+    \qquad D=-\frac{23}{2}.\]</span> Karena <span class="math inline">\(B+C+D=0\)</span>, diperoleh <span class="math display">\[B=-C-D=-\frac{22}{3}+\frac{23}{2}=\frac{25}{6}.\]</span></p>
+<h3>Pecahan parsial: mengambil koefisien <span class="math inline">\(x^n\)</span></h3>
+<p>Setelah konstanta disubstitusikan, diperoleh <span class="math display">\[\begin{aligned}
+      A(x)&amp;=\frac{25}{6}\frac1{1-5x}
+             +\frac{22}{3}\frac1{1-2x}-\frac{23}{2}\frac1{1-3x}\\
+          &amp;=\frac{25}{6}\sum_{r=0}^{\infty}(5x)^r
+             +\frac{22}{3}\sum_{r=0}^{\infty}(2x)^r
+             -\frac{23}{2}\sum_{r=0}^{\infty}(3x)^r.
+    \end{aligned}\]</span> Koefisien <span class="math inline">\(x^n\)</span> pada ketiga deret memberikan solusi barisan. Jadi, <span class="math display">\[a_n=\frac{25}{6}5^n+\frac{22}{3}2^n-\frac{23}{2}3^n,
+    \qquad n\geq0.\]</span></p>
+<h3>Menggunakan Pecahan Parsial</h3>
+<p>(1) Faktor linear berbeda: <span class="math display">\[\frac{P(s)}{(s-a)(s-b)}
+                =
+                \frac{A}{s-a}+\frac{B}{s-b},
+                \qquad a\neq b.\]</span> (2) Faktor linear berulang: <span class="math display">\[\frac{P(s)}{(s-a)^2}
+                =
+                \frac{A}{s-a}
+                +\frac{B}{(s-a)^2}.\]</span></p>
+<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
+<div class="box soal"><p class="lb">Soal 9.1</p><p>Selesaikan setiap relasi rekurensi berikut menggunakan metode fungsi pembangkit.</p>
+<ol>
+<li><p><span class="math inline">\(h_n=4h_{n-2}\)</span>, <span class="math inline">\(n\geq2\)</span>, dengan <span class="math inline">\(h_0=0\)</span>, <span class="math inline">\(h_1=1\)</span>.</p></li>
+<li><p><span class="math inline">\(h_n=h_{n-1}+h_{n-2}\)</span>, <span class="math inline">\(n\geq2\)</span>, dengan <span class="math inline">\(h_0=1\)</span>, <span class="math inline">\(h_1=3\)</span>.</p></li>
+<li><p><span class="math inline">\(h_n=h_{n-1}+9h_{n-2}-9h_{n-3}\)</span>, <span class="math inline">\(n\geq3\)</span>, dengan <span class="math inline">\(h_0=0\)</span>, <span class="math inline">\(h_1=1\)</span>, <span class="math inline">\(h_2=2\)</span>.</p></li>
+<li><p><span class="math inline">\(h_n=8h_{n-1}-16h_{n-2}\)</span>, <span class="math inline">\(n\geq2\)</span>, dengan <span class="math inline">\(h_0=-1\)</span>, <span class="math inline">\(h_1=0\)</span>.</p></li>
+<li><p><span class="math inline">\(h_n=3h_{n-2}-2h_{n-3}\)</span>, <span class="math inline">\(n\geq3\)</span>, dengan <span class="math inline">\(h_0=1\)</span>, <span class="math inline">\(h_1=0\)</span>, <span class="math inline">\(h_2=0\)</span>.</p></li>
+<li><p><span class="math inline">\(h_n=5h_{n-1}-6h_{n-2}-4h_{n-3}+8h_{n-4}\)</span>, <span class="math inline">\(n\geq4\)</span>, dengan <span class="math inline">\(h_0=0\)</span>, <span class="math inline">\(h_1=1\)</span>, <span class="math inline">\(h_2=1\)</span>, <span class="math inline">\(h_3=2\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9.2</p><p>Gunakan fungsi pembangkit untuk menyelesaikan setiap relasi rekurensi berikut.</p>
+<ol>
+<li><p><span class="math inline">\(a_k=5a_{k-1}-6a_{k-2}\)</span>, <span class="math inline">\(k\geq2\)</span>, dengan <span class="math inline">\(a_0=6\)</span> dan <span class="math inline">\(a_1=30\)</span>.</p></li>
+<li><p><span class="math inline">\(a_k=a_{k-1}+2a_{k-2}+2^k\)</span>, <span class="math inline">\(k\geq2\)</span>, dengan <span class="math inline">\(a_0=4\)</span> dan <span class="math inline">\(a_1=12\)</span>.</p></li>
+<li><p><span class="math inline">\(a_k=4a_{k-1}-4a_{k-2}+k^2\)</span>, <span class="math inline">\(k\geq2\)</span>, dengan <span class="math inline">\(a_0=2\)</span> dan <span class="math inline">\(a_1=5\)</span>.</p></li>
+<li><p><span class="math inline">\(a_k=2a_{k-1}+3a_{k-2}+4^k+6\)</span>, <span class="math inline">\(k\geq2\)</span>, dengan <span class="math inline">\(a_0=20\)</span> dan <span class="math inline">\(a_1=60\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9.3</p><p>Selesaikan setiap relasi rekurensi berikut.</p>
+<ol>
+<li><p>Relasi rekurensi <span class="math display">\[a_n=7a_{n-1}-16a_{n-2}+12a_{n-3}+n4^n,
+        \qquad n\geq3,\]</span> dengan <span class="math inline">\(a_0=-2\)</span>, <span class="math inline">\(a_1=0\)</span>, dan <span class="math inline">\(a_2=5\)</span>.</p></li>
+<li><p>Relasi rekurensi <span class="math display">\[a_n=4a_{n-1}-3a_{n-2}+2^n+n+3,
+        \qquad n\geq2,\]</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=4\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9.4</p><p>Diberikan relasi rekurensi <span class="math display">\[f(n)a_n=g(n)a_{n-1}+h(n),\qquad n\geq1,\qquad a_0=C,\]</span> dengan <span class="math inline">\(f(n)\neq0\)</span> dan <span class="math inline">\(g(n)\neq0\)</span> untuk setiap <span class="math inline">\(n\geq1\)</span>. Definisikan <span class="math display">\[Q(n)=\frac{f(1)f(2)\cdots f(n-1)}
+                 {g(1)g(2)\cdots g(n)},
+    \qquad n\geq1,\]</span> dengan hasil kali kosong bernilai <span class="math inline">\(1\)</span>. Dengan <span class="math inline">\(b_n=g(n+1)Q(n+1)a_n\)</span>, buktikan bahwa relasi semula dapat diubah menjadi <span class="math display">\[b_n=b_{n-1}+Q(n)h(n),\qquad n\geq1.\]</span></p>
+</div>
+<div class="box soal"><p class="lb">Soal 9.5</p><p>Gunakan notasi dan hasil transformasi pada soal sebelumnya.</p>
+<ol>
+<li><p>Buktikan bahwa solusi relasi rekurensi semula adalah <span class="math display">\[a_n=\frac{C+\displaystyle\sum_{i=1}^{n}Q(i)h(i)}
+                       {g(n+1)Q(n+1)},\qquad n\geq0.\]</span></p></li>
+<li><p>Terapkan hasil tersebut untuk menyelesaikan <span class="math display">\[(n+1)a_n=(n+3)a_{n-1}+n,\qquad n\geq1,\]</span> dengan kondisi awal <span class="math inline">\(a_0=1\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9.6</p><p>Misalkan <span class="math inline">\(C_n\)</span> menyatakan rata-rata banyak perbandingan dalam algoritma <em>quicksort</em> ketika mengurutkan <span class="math inline">\(n\)</span> elemen dengan urutan awal acak. Diketahui bahwa <span class="math display">\[C_n=n+1+\frac{2}{n}\sum_{k=0}^{n-1}C_k,
+    \qquad n\geq1,\]</span> dengan kondisi awal <span class="math inline">\(C_0=0\)</span>.</p>
+<ol>
+<li><p>Buktikan bahwa barisan <span class="math inline">\((C_n)\)</span> juga memenuhi <span class="math display">\[nC_n=(n+1)C_{n-1}+2n,\qquad n\geq1.\]</span></p></li>
+<li><p>Gunakan metode transformasi relasi rekurensi orde satu untuk menentukan rumus eksplisit <span class="math inline">\(C_n\)</span>.</p></li>
+</ol>
+</div>

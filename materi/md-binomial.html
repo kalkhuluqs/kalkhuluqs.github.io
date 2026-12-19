@@ -1,0 +1,104 @@
+<p class="intro">Bilangan kombinasi dari bab sebelumnya juga muncul sebagai koefisien pada ekspansi $(x+y)^n$, sehingga disebut koefisien binomial. Bab ini diawali dengan teknik bukti kombinatorial, lalu membahas teorema binomial, identitas Pascal dan Vandermonde, serta perumumannya menjadi koefisien multinomial.</p>
+<h2>Bukti Kombinatorial</h2><p class="lead">Sebelum mempelajari sifat-sifat koefisien binomial, kita memerlukan satu teknik pembuktian yang khas dalam kombinatorika. Bukti kombinatorial menunjukkan kebenaran suatu identitas dengan memperlihatkan bahwa kedua ruasnya menghitung himpunan objek yang sama.</p>
+<div class="box def"><p class="lb">Definisi 3.1</p><p>Sebuah <strong>bukti kombinatorial</strong> dari suatu identitas adalah bukti yang menggunakan argumen penghitungan untuk membuktikan bahwa kedua sisi identitas menghitung objek yang sama tetapi dengan cara yang berbeda, atau bukti yang didasarkan pada penunjukkan adanya bijeksi antara himpunan objek yang dihitung oleh kedua sisi identitas tersebut. Kedua jenis bukti ini masing-masing disebut sebagai <strong>bukti penghitungan ganda</strong> dan <strong>bukti bijektif</strong>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.1</p><p>Untuk setiap bilangan bulat <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> dengan <span class="math inline">\(0 \le r \le n\)</span>, berlaku: <span class="math display">\[C(n, r) = C(n, n - r)\]</span></p>
+</div>
+<p>Misalkan <span class="math inline">\(S\)</span> adalah sebuah himpunan dengan <span class="math inline">\(n\)</span> elemen dan <span class="math inline">\(A\)</span> adalah subset <span class="math inline">\(S\)</span> yang memiliki <span class="math inline">\(r\)</span> elemen. Berdasarkan definisi, banyaknya subset dari <span class="math inline">\(S\)</span> yang memiliki <span class="math inline">\(r\)</span> elemen sama dengan <span class="math inline">\(C(n, r)\)</span>. Namun, setiap subset <span class="math inline">\(A\)</span> dari <span class="math inline">\(S\)</span> juga ditentukan dengan cara menentukan elemen mana yang <em>tidak</em> berada di dalam <span class="math inline">\(A\)</span> (sehingga berada di dalam <span class="math inline">\(\overline{A}\)</span>). Karena komplemen dari suatu subset <span class="math inline">\(S\)</span> yang berukuran <span class="math inline">\(r\)</span> memiliki <span class="math inline">\(n - r\)</span> elemen, maka terdapat pula <span class="math inline">\(C(n, n - r)\)</span> subset dari <span class="math inline">\(S\)</span> yang berukuran <span class="math inline">\(r\)</span>. Dari sini disimpulkan bahwa: <span class="math display">\[C(n, r) = C(n, n - r).\]</span></p>
+<h2>Koefisien Binomial</h2><p class="lead">Bilangan $\binom{n}{k}$ disebut koefisien binomial karena muncul sebagai koefisien pada penjabaran $(x+y)^n$. Bagian ini menyajikan teorema binomial dan beberapa akibat langsungnya.</p>
+<h3>Pengantar Teorema Binomial</h3>
+<p>Teorema binomial memberikan koefisien dari ekspansi pangkat ekspresi binomial. Ekspresi binomial adalah jumlah dari dua suku, seperti <span class="math inline">\(x + y\)</span>.</p>
+<p class="lead">Penjabaran \((x+y)^3\) memperlihatkan bagaimana penalaran kombinatorial menghasilkan koefisien setiap suku.</p><div class="box ex"><p class="lb">Contoh 3.1</p><p>Ekspansi <span class="math inline">\((x+y)^3\)</span> dapat ditemukan menggunakan penalaran kombinatorial: <span class="math display">\[(x+y)^3 = x^3 + 3x^2y + 3xy^2 + y^3\]</span></p>
+</div>
+<h3>Teorema Binomial</h3><p class="lead">Hasil utama bagian ini adalah teorema binomial, yang memberikan penjabaran \((x+y)^n\) untuk setiap bilangan bulat nonnegatif \(n\).</p>
+<div class="box thm"><p class="lb">Teorema 3.2</p><p>Jika <span class="math inline">\(n\)</span> suatu bilangan bulat nonnegatif, maka <span class="math display">\[(x+y)^n=\sum_{k=0}^{n}\binom{n}{k}x^ky^{n-k}.\]</span></p>
+</div>
+<p><span class="math display">\[(x+y)^n=x^n+\binom{n}{1}x^{n-1}y+\binom{n}{2}x^{n-2}y^2+\cdots+y^n.\]</span></p>
+<p class="lead">Teorema binomial memungkinkan penjabaran dituliskan langsung tanpa mengalikan faktor satu per satu.</p><div class="box ex"><p class="lb">Contoh 3.2</p><p>Untuk menentukan ekspansi dari <span class="math inline">\((x+y)^4\)</span>, dari teorema binomial diperoleh: <span class="math display">\[(x+y)^4 = \sum_{j=0}^{4} \binom{4}{j} x^{4-j}y^j = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4\]</span></p>
+</div>
+<p class="lead">Teorema yang sama juga dipakai untuk menentukan koefisien satu suku tertentu tanpa menjabarkan seluruhnya.</p><div class="box ex"><p class="lb">Contoh 3.3</p><p>Koefisien dari <span class="math inline">\(x^{12}y^{13}\)</span> dalam ekspansi <span class="math inline">\((x+y)^{25}\)</span> adalah <span class="math display">\[\binom{25}{13} = 5.200.300\]</span></p>
+</div>
+<p class="lead">Jika suku-suku binomialnya memuat koefisien, koefisien tersebut ikut dipangkatkan, seperti pada contoh berikut.</p><div class="box ex"><p class="lb">Contoh 3.4</p><p>Berapa koefisien dari <span class="math inline">\(x^{12}y^{13}\)</span> dalam ekspansi <span class="math inline">\((2x - 3y)^{25}\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary><p>Pertama, perhatikan bahwa ekspresi ini sama dengan <span class="math inline">\((2x + (-3y))^{25}\)</span>. Berdasarkan teorema binomial, kita memiliki: <span class="math display">\[(2x + (-3y))^{25} = \sum_{j=0}^{25} \binom{25}{j} (2x)^{25-j}(-3y)^j\]</span></p><p>Akibatnya, koefisien dari <span class="math inline">\(x^{12}y^{13}\)</span> dalam ekspansi tersebut diperoleh ketika <span class="math inline">\(j = 13\)</span>, yaitu: <span class="math display">\[\binom{25}{13} 2^{12}(-3)^{13} = -\frac{25!}{13!12!} 2^{12} 3^{13}\]</span></p></details></div>
+<div class="box thm"><p class="lb">Akibat 3.1</p><p>Jika <span class="math inline">\(n\)</span> adalah bilangan bulat non-negatif, maka: <span class="math display">\[\sum_{k=0}^{n} \binom{n}{k} = 2^n\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Akibat 3.2</p><p>Jika <span class="math inline">\(n\)</span> adalah bilangan bulat positif, maka: <span class="math display">\[\sum_{k=0}^{n} (-1)^k \binom{n}{k} = 0\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Akibat 3.3</p><p>Jika <span class="math inline">\(n\)</span> adalah bilangan bulat non-negatif, maka: <span class="math display">\[\sum_{k=0}^{n} 2^k \binom{n}{k} = 3^n\]</span></p>
+</div>
+<h2>Identitas Pascal dan Vandermonde</h2><p class="lead">Koefisien binomial memenuhi banyak identitas. Dua yang paling sering dipakai adalah identitas Pascal, yang mendasari segitiga Pascal, dan identitas Vandermonde, yang menghitung pemilihan dari gabungan dua kelompok.</p>
+<h3>Identitas Pascal dan Segitiga Pascal</h3>
+<p>Koefisien binomial memenuhi berbagai identitas penting dalam kombinatorik.</p>
+<div class="box thm"><p class="lb">Teorema 3.3 (Identitas Pascal)</p><p>Misalkan <span class="math inline">\(n\)</span> dan <span class="math inline">\(k\)</span> adalah bilangan bulat positif dengan <span class="math inline">\(n \ge k\)</span>. Maka: <span class="math display">\[\binom{n+1}{k} = \binom{n}{k-1} + \binom{n}{k}\]</span></p>
+</div>
+<h3>Bukti</h3>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(T\)</span> adalah sebuah himpunan yang mengandung <span class="math inline">\(n+1\)</span> elemen. Misalkan <span class="math inline">\(a\)</span> adalah suatu elemen di dalam <span class="math inline">\(T\)</span>, dan misalkan <span class="math inline">\(S = T - \{a\}\)</span>. Perhatikan bahwa terdapat <span class="math inline">\(\binom{n+1}{k}\)</span> subset dari <span class="math inline">\(T\)</span> yang mengandung <span class="math inline">\(k\)</span> elemen. Namun, suatu subset dari <span class="math inline">\(T\)</span> dengan <span class="math inline">\(k\)</span> elemen entah mengandung <span class="math inline">\(a\)</span> beserta <span class="math inline">\(k-1\)</span> elemen dari <span class="math inline">\(S\)</span>, atau mengandung <span class="math inline">\(k\)</span> elemen dari <span class="math inline">\(S\)</span> dan tidak mengandung <span class="math inline">\(a\)</span>. Karena terdapat <span class="math inline">\(\binom{n}{k-1}\)</span> subset dengan <span class="math inline">\(k-1\)</span> elemen dari <span class="math inline">\(S\)</span>, maka terdapat <span class="math inline">\(\binom{n}{k-1}\)</span> subset dari <span class="math inline">\(T\)</span> dengan <span class="math inline">\(k\)</span> elemen yang mengandung <span class="math inline">\(a\)</span>. Dan terdapat <span class="math inline">\(\binom{n}{k}\)</span> subset dari <span class="math inline">\(T\)</span> dengan <span class="math inline">\(k\)</span> elemen yang tidak mengandung <span class="math inline">\(a\)</span>, karena terdapat <span class="math inline">\(\binom{n}{k}\)</span> subset dengan <span class="math inline">\(k\)</span> elemen dari <span class="math inline">\(S\)</span>. Akibatnya, <span class="math display">\[\binom{n+1}{k} = \binom{n}{k-1} + \binom{n}{k}.\]</span> </p>
+</div>
+<h3>Segitiga Pascal</h3>
+<p><span class="math display">\[\begin{array}{ccccccccc|cccccccccc}
+&amp;&amp;&amp;&amp;\binom{0}{0}&amp;&amp;&amp;&amp; &amp; &amp;&amp;&amp;&amp;1&amp;&amp;&amp;&amp;\\
+&amp;&amp;&amp;\binom{1}{0}&amp;&amp;\binom{1}{1}&amp;&amp;&amp; &amp; &amp;&amp;&amp;1&amp;&amp;1&amp;&amp;&amp;\\
+&amp;&amp;\binom{2}{0}&amp;&amp;\binom{2}{1}&amp;&amp;\binom{2}{2}&amp;&amp; &amp; &amp;&amp;1&amp;&amp;2&amp;&amp;1&amp;&amp;\\
+&amp;\binom{3}{0}&amp;&amp;\binom{3}{1}&amp;&amp;\binom{3}{2}&amp;&amp;\binom{3}{3}&amp;&amp;&amp;1&amp;&amp;3&amp;&amp;3&amp;&amp;1&amp;\\
+\binom{4}{0}&amp;&amp;\binom{4}{1}&amp;&amp;\binom{4}{2}&amp;&amp;\binom{4}{3}&amp;&amp;\binom{4}{4}&amp;1&amp;&amp;4&amp;&amp;6&amp;&amp;4&amp;&amp;1
+\end{array}\]</span></p>
+<h3>Identitas Vandermonde</h3><p class="lead">Identitas Vandermonde menghitung banyak cara memilih \(r\) objek dari gabungan dua kelompok dengan menjumlahkan semua kemungkinan pembagian pilihan di antara kedua kelompok.</p>
+<div class="box thm"><p class="lb">Teorema 3.4 (Identitas Vandermonde)</p><p>Misalkan <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, dan <span class="math inline">\(r\)</span> adalah bilangan bulat non-negatif dengan <span class="math inline">\(r\)</span> tidak melebihi <span class="math inline">\(m\)</span> atau <span class="math inline">\(n\)</span>. Maka: <span class="math display">\[\binom{m+n}{r} = \sum_{k=0}^{r} \binom{m}{r-k}\binom{n}{k}\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Akibat 3.4</p><p>Jika <span class="math inline">\(n\)</span> adalah bilangan bulat non-negatif, maka: <span class="math display">\[\binom{2n}{n} = \sum_{k=0}^{n} \binom{n}{k}^2\]</span></p>
+</div>
+<h2>Koefisien Multinomial</h2><p class="lead">Teorema binomial dapat diperluas untuk jumlah lebih dari dua suku. Koefisien pada penjabaran $(x_1+x_2+\cdots+x_k)^n$ disebut koefisien multinomial, dan nilainya sama dengan banyak permutasi objek yang tidak semuanya berbeda.</p>
+<div class="box thm"><p class="lb">Teorema 3.5 (Koefisien Multinomial)</p><p>Jika <span class="math inline">\(n\)</span> merupakan bilangan bulat nonnegatif, maka <span class="math display">\[(x_1+x_2+\cdots+x_k)^n
+=\sum_{n_1+\cdots+n_k=n}
+\binom{n}{n_1,n_2,\ldots,n_k}
+ x_1^{n_1}x_2^{n_2}\cdots x_k^{n_k}.\]</span></p>
+</div>
+<p>Jika <span class="math inline">\(n_1+n_2+\cdots+n_k=n\)</span>, maka <span class="math display">\[\binom{n}{n_1,n_2,\ldots,n_k}=\frac{n!}{n_1!n_2!\cdots n_k!}.\]</span></p>
+<p class="lead">Koefisien multinomial dapat dipakai untuk menjabarkan pangkat dari jumlah tiga suku.</p><div class="box ex"><p class="lb">Contoh 3.5</p><p>Tentukan ekspansi dari <span class="math inline">\((x + y + z)^4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary><p>Untuk ekspansi <span class="math inline">\((x + y + z)^4\)</span>, kita memiliki <span class="math inline">\(n = 4\)</span> dan tiga variabel (<span class="math inline">\(x, y, z\)</span>). Sehingga hasil ekspansi lengkapnya adalah: <span class="math display">\[(x + y + z)^4 = x^4 + y^4 + z^4 + 4x^3y + 4x^3z + 4xy^3 + 4xz^3 + 4y^3z + 4yz^3 + 6x^2y^2 + 6x^2z^2 + 6y^2z^2 + 12x^2yz + 12xy^2z + 12xyz^2\]</span></p></details></div>
+<p class="lead">Seperti pada binomial, koefisien satu suku dapat ditentukan langsung dengan rumus multinomial.</p><div class="box ex"><p class="lb">Contoh 3.6</p><p>Tentukan koefisien dari <span class="math inline">\(x^3y^2z^5\)</span> dalam ekspansi <span class="math inline">\((x + y + z)^{10}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary><p>Berdasarkan Teorema Multinomial, koefisien dari suku umum <span class="math inline">\(x^{n_1}y^{n_2}z^{n_3}\)</span> dalam ekspansi <span class="math inline">\((x + y + z)^n\)</span> (dengan <span class="math inline">\(n_1 + n_2 + n_3 = n\)</span>) diberikan oleh koefisien multinomial: <span class="math display">\[C(n; n_1, n_2, n_3) = \frac{n!}{n_1! n_2! n_3!}\]</span></p><p>Diketahui <span class="math inline">\(n = 10\)</span>, <span class="math inline">\(n_1 = 3\)</span>, <span class="math inline">\(n_2 = 2\)</span>, dan <span class="math inline">\(n_3 = 5\)</span>: <span class="math display">\[C(10; 3, 2, 5) = \frac{10!}{3! \cdot 2! \cdot 5!}\]</span> Jadi, koefisien dari <span class="math inline">\(x^3y^2z^5\)</span> adalah <strong>2.520</strong>.</p></details></div>
+<p class="lead">Banyak suku pada penjabaran multinomial dapat dihitung dengan kombinasi dengan pengulangan.</p><div class="box ex"><p class="lb">Contoh 3.7</p><p>Ada berapa banyak suku dalam ekspansi dari <span class="math inline">\((x + y + z)^{100}\)</span> setelah suku-suku sejenis digabungkan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary><p>Jumlah suku yang berbeda dalam ekspansi multinomial <span class="math inline">\((x_1 + x_2 + \cdots + x_m)^n\)</span> ekuivalen dengan banyaknya solusi bulat non-negatif dari persamaan: <span class="math display">\[n_1 + n_2 + \cdots + n_m = n.\]</span></p><p>Masalah ini dapat diselesaikan menggunakan rumus <strong>kombinasi dengan pengulangan</strong> <span class="math inline">\(C(m + n - 1, n)\)</span>, di mana jumlah variabel adalah <span class="math inline">\(m = 3\)</span> (<span class="math inline">\(x, y, z\)</span>) dan pangkatnya adalah <span class="math inline">\(n = 100\)</span>: <span class="math display">\[C(3 + 100 - 1, 100) = C(102, 100)= 5.151\]</span></p><p>Jadi, terdapat total <strong>5.151</strong> suku dalam ekspansi tersebut.</p></details></div>
+<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
+<div class="box soal"><p class="lb">Soal 3.1</p><p>Temukan ekspansi dari <span class="math inline">\((x + y)^4\)</span></p>
+<ol>
+<li><p>menggunakan penalaran kombinatorial.</p></li>
+<li><p>menggunakan teorema binomial.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3.2</p><p>Berapa koefisien dari <span class="math inline">\(x^{101}y^{99}\)</span> dalam ekspansi <span class="math inline">\((2x - 3y)^{200}\)</span>?</p>
+</div>
+<div class="box soal"><p class="lb">Soal 3.3</p><p>Gunakan teorema binomial untuk mencari koefisien dari <span class="math inline">\(x^ay^b\)</span> dalam ekspansi <span class="math inline">\((2x^3 - 4y^2)^7\)</span>, di mana:</p>
+<ol type="a">
+<li><p><span class="math inline">\(a = 9, b = 8\)</span>.</p></li>
+<li><p><span class="math inline">\(a = 8, b = 9\)</span>.</p></li>
+<li><p><span class="math inline">\(a = 0, b = 14\)</span>.</p></li>
+<li><p><span class="math inline">\(a = 12, b = 6\)</span>.</p></li>
+<li><p><span class="math inline">\(a = 18, b = 2\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3.4</p><p>Berikan rumus untuk koefisien dari <span class="math inline">\(x^k\)</span> dalam ekspansi <span class="math inline">\((x^2 - 1/x)^{100}\)</span>, di mana <span class="math inline">\(k\)</span> adalah bilangan bulat.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 3.5</p><p>Buktikan identitas <span class="math inline">\(\binom{n}{r}\binom{r}{k} = \binom{n}{k}\binom{n-k}{r-k}\)</span>, ketika <span class="math inline">\(n\)</span>, <span class="math inline">\(r\)</span>, dan <span class="math inline">\(k\)</span> adalah bilangan bulat non-negatif dengan <span class="math inline">\(r \le n\)</span> dan <span class="math inline">\(k \le r\)</span>:</p>
+<ol type="a">
+<li><p>menggunakan argumen kombinatorial.</p></li>
+<li><p>menggunakan argumen berdasarkan rumus untuk banyaknya <span class="math inline">\(r\)</span>-kombinasi dari suatu himpunan dengan <span class="math inline">\(n\)</span> elemen.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3.6</p><p>Buktikan identitas <em>hockeystick</em> (tongkat hoki): <span class="math display">\[\sum_{k=0}^{r} \binom{n+k}{k} = \binom{n+r+1}{r}\]</span> jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> adalah bilangan bulat positif, dengan cara:</p>
+<ol type="a">
+<li><p>menggunakan argumen kombinatorial.</p></li>
+<li><p>menggunakan identitas Pascal.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3.7</p><p>Tunjukkan bahwa jika <span class="math inline">\(n\)</span> adalah bilangan bulat positif, maka: <span class="math display">\[\binom{2n}{2} = 2\binom{n}{2} + n^2\]</span> dengan cara:</p>
+<ol type="a">
+<li><p>menggunakan argumen kombinatorial.</p></li>
+<li><p>menggunakan manipulasi aljabar.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3.8</p><p><span>Dalam latihan ini, kita akan menghitung banyaknya jalur di bidang-<span class="math inline">\(xy\)</span> antara titik asal <span class="math inline">\((0, 0)\)</span> dan titik <span class="math inline">\((m, n)\)</span>, di mana <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> adalah bilangan bulat non-negatif, sedemikian rupa sehingga setiap jalur terdiri dari serangkaian langkah, di mana setiap langkah adalah bergerak satu satuan ke kanan atau bergerak satu satuan ke atas. Dua jalur dari <span class="math inline">\((0, 0)\)</span> ke <span class="math inline">\((5, 3)\)</span> diilustrasikan dalam gambar.</span></p>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/md03-001.svg"/></figure>
+<p><span>Tunjukkan bahwa terdapat <span class="math inline">\(\binom{m+n}{n}\)</span> jalur dari jenis yang diinginkan.</span></p>
+</div>

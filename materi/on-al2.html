@@ -1,0 +1,252 @@
+<p class="intro">Ruang vektor, subruang, kebebasan linear, basis, dimensi, serta ruang baris, kolom, dan solusi: konsep yang menyatukan banyak soal aljabar linear tingkat olimpiade.</p>
+<h2>Ruang Vektor dan Subruang</h2>
+<h3>Ruang Vektor</h3>
+<div class="box def"><p class="lb">Definisi 2.1 (Ruang Vektor)</p><p>Suatu himpunan tak kosong <span class="math inline">\(V\neq \varnothing\)</span> yang dilengkapi operasi <span class="math inline">\(&quot;+&quot;\)</span> dan perkalian skalar <span class="math inline">\(&quot;\cdot&quot;\)</span> pada <span class="math inline">\(V\)</span> dengan <span class="math inline">\(\mathbb{F}\)</span> disebut ruang vektor atas <span class="math inline">\(\mathbb{F}\)</span> jika untuk setiap <span class="math inline">\(\textbf{v}, \textbf{w},\textbf{u}\in V\)</span> dan <span class="math inline">\(k,h\in \mathbb{F}\)</span> berlaku:</p>
+<ol>
+<li><p><span class="math inline">\((\textbf{v}+\textbf{w})+\textbf{u}=\textbf{v}+(\textbf{w}+\textbf{u})\)</span>.</p></li>
+<li><p>Terdapat <span class="math inline">\(\textbf{0}\in V\)</span> sehingga <span class="math inline">\(\textbf{v}+\textbf{0}=\textbf{v}=\textbf{0}+\textbf{v}\)</span>.</p></li>
+<li><p>Terdapat <span class="math inline">\(-\textbf{v}\in V\)</span> sehingga <span class="math inline">\(\textbf{v}+(-\textbf{v})=\textbf{0}=(-\textbf{v})+\textbf{v}\)</span>.</p></li>
+<li><p><span class="math inline">\(\textbf{v}+\textbf{w}=\textbf{w}+\textbf{v}\)</span>.</p></li>
+<li><p><span class="math inline">\(k(\textbf{v}+\textbf{w})=k\textbf{v}=k\textbf{w}\)</span>.</p></li>
+<li><p><span class="math inline">\(k(h\textbf{v})=(kh)\textbf{v}\)</span>.</p></li>
+<li><p><span class="math inline">\((k+h)\textbf{v}=k\textbf{v}+h\textbf{v}\)</span>.</p></li>
+<li><p>Terdapat <span class="math inline">\(1\in \mathbb{F}\)</span> sehingga <span class="math inline">\(1\textbf{v}=\textbf{v}\)</span>.</p></li>
+</ol>
+</div>
+<h3>Sifat-Sifat</h3>
+<div class="box thm"><p class="lb">Teorema 2.1</p><p>Jika <span class="math inline">\(V\)</span> merupakan ruang vektor dan <span class="math inline">\(k\in \mathbb{F}\)</span> merupakan skalar, maka</p>
+<ol>
+<li><p><span class="math inline">\(0\textbf{u}=\textbf{0}\)</span></p></li>
+<li><p><span class="math inline">\(k\textbf{0}=\textbf{0}\)</span></p></li>
+<li><p><span class="math inline">\((-1)\textbf{u}=-\textbf{u}\)</span></p></li>
+<li><p>Jika <span class="math inline">\(k\textbf{u}=\textbf{0}\)</span>, maka <span class="math inline">\(k=0\)</span> atau <span class="math inline">\(\textbf{u}=\textbf{0}\)</span></p></li>
+</ol>
+</div>
+<h3>Subruang</h3>
+<div class="box def"><p class="lb">Definisi 2.2 (Subruang)</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang vektor atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(W\)</span> merupakan himpunan bagian tak kosong dari <span class="math inline">\(V\)</span>. <span class="math inline">\(W\)</span> disebut subruang dari <span class="math inline">\(V\)</span> jika terhadap operasi yang sama dengan <span class="math inline">\(V\)</span> membentuk ruang vektor atas <span class="math inline">\(\mathbb{F}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 2.2</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang vektor atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(W\subseteq V\)</span>. <span class="math inline">\(W\)</span> merupakan subruang dari <span class="math inline">\(V\)</span> jika untuk setiap <span class="math inline">\(k \in \mathbb{F}, \textbf{v}, \textbf{w}\in W\)</span> berlaku</p>
+<ol>
+<li><p><span class="math inline">\(\textbf{v}+\textbf{w}\in W\)</span>, dan</p></li>
+<li><p><span class="math inline">\(k\textbf{v}\in W\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(W=\{f\in C[1,2]:\int_1^2 f(x)\; dx=a\}\)</span>. Agar <span class="math inline">\(W\)</span> merupakan subruang dari ruang vektor <span class="math inline">\(C[1,2]\)</span>, maka haruslah <span class="math inline">\(a=\dots\)</span></p>
+</div>
+<h3>Tambah Langsung</h3>
+<div class="box def"><p class="lb">Definisi 2.3 (Tambah, Tambah Langsung)</p><p>Misalkan <span class="math inline">\(W_1,W_2\)</span> subruang dari <span class="math inline">\(V\)</span>. Tambah dari <span class="math inline">\(W_1\)</span> dan <span class="math inline">\(W_2\)</span> merupakan subruang dari <span class="math inline">\(V\)</span> yang didefinisikan sebagai <span class="math display">\[W_1+W_2:=\{w_1+w_2|w_1\in W_1, w_2\in W_2\}.\]</span> Subruang <span class="math inline">\(W_1+W_2\)</span> disebut tambah langsung dari <span class="math inline">\(W_1\)</span> dan <span class="math inline">\(W_2\)</span>, dinotasikan dengan <span class="math inline">\(W_1\oplus W_2\)</span>, jika untuk setiap <span class="math inline">\(\textbf{w}\in W_1+W_2\)</span> dapat dinyatakan dengan tunggal sebagai <span class="math inline">\(\textbf{w}=\textbf{w}_1+\textbf{w}_2\)</span> untuk suatu <span class="math inline">\(\textbf{w}_1\in W_1,\textbf{w}_2\in W_2\)</span>.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(K=\{(x,y,z)|z-y+z=0\}\)</span> adalah subruang dari ruang Euklid <span class="math inline">\(\mathbb{R}^3\)</span>. Maka penulisan <span class="math inline">\((1,0,0)\)</span> sebagai unsur di <span class="math inline">\(K\oplus K^{\perp}\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h2>Kebebasan Linear</h2>
+<h3>Kombinasi Linear</h3>
+<div class="box def"><p class="lb">Definisi 2.4 (Kombinasi Linear)</p><p>Misalkan <span class="math inline">\(V\)</span> ruang vektor atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(\textbf{v}_1,\dots,\textbf{v}_n\in V\)</span>. Vektor <span class="math inline">\(\textbf{v}\in V\)</span> disebut kombinasi dari <span class="math inline">\(\textbf{v}_1,\dots,\textbf{v}_n\)</span> jika <span class="math inline">\(\textbf{v}\)</span> dapat dinyatakan sebagai <span class="math display">\[\textbf{v}=k_1\textbf{v}_1+k_2\textbf{v}_2+\dots+k_n\textbf{v}_n\]</span> untuk suatu skalar <span class="math inline">\(k_1,k_2,\dots,k_n\in \mathbb{F}\)</span>.</p>
+</div>
+<h3>Merentang/Membangun</h3>
+<div class="box def"><p class="lb">Definisi 2.5 (Merentang/Membangun)</p><p>Misalkan <span class="math inline">\(S=\{v_1,v_2,\dots,v_n\}\subset V\)</span>, dan <span class="math inline">\(W\)</span> subruang dari <span class="math inline">\(V\)</span>. Subruang <span class="math inline">\(W\)</span> yang memuat semua kombinasi linear dari <span class="math inline">\(S\)</span> disebut subruang <span class="math inline">\(V\)</span> yang dibangun/direntang oleh <span class="math inline">\(S\)</span> dan dinotasikan dengan <span class="math inline">\(W:=\text{span}(S)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 2.3</p><p>Jika <span class="math inline">\(S=\{\textbf{v}_1,\textbf{v}_2,\dots,\textbf{v}_r\}\)</span> dan <span class="math inline">\(S&#39;=\{\textbf{w}_1,\textbf{w}_2,\dots, \textbf{w}_s\}\)</span>, maka <span class="math inline">\(\text{span}(S)=\text{span}(S&#39;)\)</span> jika dan hanya jika setiap vektor di <span class="math inline">\(S\)</span> merupakan kombinasi linear dari <span class="math inline">\(S&#39;\)</span> dan setiap vektor di <span class="math inline">\(S&#39;\)</span> merupakan kombinasi linear dari <span class="math inline">\(S\)</span>.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diberikan vektor-vektor <span class="math inline">\(\begin{bmatrix}
+        -1 &amp; 2 \\ 1 &amp; -3
+    \end{bmatrix}, \begin{bmatrix}
+        3 &amp; -6 \\ -3 &amp; 9
+    \end{bmatrix},\begin{bmatrix}
+        1 &amp; 1\\-1 &amp; 2
+    \end{bmatrix}, \begin{bmatrix}
+        3 &amp; -3 \\-3 &amp; 8
+    \end{bmatrix}\)</span> di <span class="math inline">\(\mathbb{R}^{2\times 2}\)</span>. Salah satu basis subruang dari <span class="math inline">\(\mathbb{R}^{2\times 2}\)</span> yang dibangun oleh keempat vektor tersebut adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h3>Bebas Linear</h3>
+<div class="box def"><p class="lb">Definisi 2.6 (Bebas Linear)</p><p>Misalkan <span class="math inline">\(S=\{v_1,v_2,\dots,v_n\}\)</span> subhimpunan dari ruang vektor <span class="math inline">\(V\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Himpunan <span class="math inline">\(S\)</span> disebut bebas linear jika tidak ada vektor di <span class="math inline">\(S\)</span> yang dapat dinyatakan sebagai kombinasi linear vektor lain di <span class="math inline">\(S\)</span>. Jika <span class="math inline">\(S\)</span> tidak bebas linear, maka <span class="math inline">\(S\)</span> disebut bergantung linear.</p>
+</div>
+<h3>Uji Bebas Linear</h3>
+<div class="box thm"><p class="lb">Teorema 2.4</p><p>Misalkan <span class="math inline">\(S=\{v_1,v_2,\dots,v_n\}\)</span> subhimpunan dari ruang vektor <span class="math inline">\(V\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Himpunan <span class="math inline">\(S\)</span> disebut bebas linear jika dan hanya jika persamaan <span class="math display">\[\textbf{0}=k_1\textbf{v}_1+k_2\textbf{v}_2+\dots+k_n\textbf{v}_n\]</span> hanya dipenuhi oleh <span class="math inline">\(k_1=k_2=\dots=k_n=0\)</span>, untuk suatu <span class="math inline">\(k_1,k_2,\dots,k_n\in \mathbb{F}\)</span>.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(X=\{(1,a,a),(a,1,a),(a,a,1)\}\subseteq \mathbb{C}^3\)</span>. Syarat perlu dan cukup untuk <span class="math inline">\(a\)</span> agar <span class="math inline">\(X\)</span> bergantung linear adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h2>Basis dan Dimensi</h2>
+<div class="box def"><p class="lb">Definisi 2.7 (Basis dan Dimensi)</p><p>Misalkan <span class="math inline">\(S=\{v_1,v_2,\dots,v_n\}\)</span> subhimpunan dari ruang vektor <span class="math inline">\(V\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Himpunan <span class="math inline">\(S\)</span> disebut basis untuk <span class="math inline">\(V\)</span> jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> dan <span class="math inline">\(S\)</span> bebas linear. Dimensi dari ruang vektor <span class="math inline">\(V\)</span> adalah banyaknya vektor basis dari <span class="math inline">\(V\)</span>, dinotasikan dengan <span class="math inline">\(\dim(V)\)</span>.</p>
+</div>
+<h3>Uji Basis</h3>
+<div class="box thm"><p class="lb">Teorema 2.5</p><p>Jika <span class="math inline">\(S\)</span> merupakan basis untuk ruang vektor <span class="math inline">\(V\)</span>, maka setiap vektor di <span class="math inline">\(V\)</span> dapat dinyatakan dengan tunggal sebagai kombinasi linear <span class="math inline">\(S\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 2.6</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang vektor berdimensi berhingga atas <span class="math inline">\(\mathbb{F}\)</span> dan <span class="math inline">\(S=\{\textbf{v}_1,\textbf{v}_2,\dots,\textbf{v}_n\}\subset V\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(S\)</span> bebas linear pada <span class="math inline">\(V\)</span>, maka <span class="math inline">\(S\)</span> merupakan basis untuk <span class="math inline">\(V\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(V=\text{span}(S)\)</span>, maka <span class="math inline">\(S\)</span> merupakan basis untuk <span class="math inline">\(V\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diketahui bahwa <span class="math inline">\(V\)</span> adalah subruang dari <span class="math inline">\(P_3\)</span> yang dibangun oleh <span class="math inline">\(\{x^3+x^2,x^3+x,x+1,x^2+1\}\)</span>, maka dimensi <span class="math inline">\(V\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h3>Vektor Koordinat</h3>
+<div class="box def"><p class="lb">Definisi 2.8</p><p>Misalkan <span class="math inline">\(S=\{\textbf{v}_1,\textbf{v}_2,\dots,\textbf{v}_n\}\)</span> merupakan basis terurut untuk ruang vektor <span class="math inline">\(V\)</span> dan <span class="math display">\[\textbf{v}=c_1\textbf{v}_1+c_2\textbf{v}_2+\dots+c_n\textbf{v}_n\]</span> merupakan ekspresi dari <span class="math inline">\(\textbf{v}\)</span> dalam basis <span class="math inline">\(S\)</span>. Skalar <span class="math inline">\(c_1,c_2,\dots,c_n\)</span> disebut sebagai kordinat <span class="math inline">\(\textbf{v}\)</span> relatif terhadap basis <span class="math inline">\(S\)</span>. Vektor <span class="math inline">\((c_1,c_2,\dots,c_n)\)</span> di <span class="math inline">\(\mathbb{F}^n\)</span> disebut sebagai vektor koordinat <span class="math inline">\(\textbf{v}\)</span> relatif terhadap basis <span class="math inline">\(S\)</span>, dan dinotasikan <span class="math display">\[(\textbf{v})_S=(c_1,c_2,\dots,c_n).\]</span></p>
+</div>
+<h3>Dimensi Subruang</h3>
+<div class="box thm"><p class="lb">Teorema 2.7</p><p>Misalkan <span class="math inline">\(W\)</span> subruang dari ruang vektor berdimensi berhingga <span class="math inline">\(V\)</span>, maka</p>
+<ol>
+<li><p><span class="math inline">\(W\)</span> ruang vektor berdimensi berhingga.</p></li>
+<li><p><span class="math inline">\(\dim(W)\leq \dim(V)\)</span>.</p></li>
+<li><p><span class="math inline">\(\dim(V)=\dim(W)\)</span> jika dan hanya jika <span class="math inline">\(W=V\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Jika <span class="math inline">\(K\)</span> dan <span class="math inline">\(L\)</span> dua subruang dari <span class="math inline">\(\mathbb{R}^{10}\)</span> dan <span class="math inline">\(\dim(K)+\dim(L)=12\)</span>, maka nilai terkecil yang mungkin untuk <span class="math inline">\(\dim(K\cap L)\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(K\)</span> dan <span class="math inline">\(L\)</span> dua subruang berbeda dari ruang vektor real <span class="math inline">\(V\)</span>. Jika <span class="math inline">\(\dim(K)=\dim(L)=4\)</span>, maka dimensi minimal yang mungkin untuk <span class="math inline">\(V\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h2>Ruang Baris, Ruang Kolom, dan Ruang Solusis</h2>
+<h3>Ruang Baris, Ruang Kolom, Ruang Solusi</h3>
+<div class="box def"><p class="lb">Definisi 2.9 (Ruang Baris, Ruang Kolom, dan Ruang Solusi)</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks berukuran <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>.</p>
+<ol>
+<li><p>Subruang dari <span class="math inline">\(\mathbb{F}^n\)</span> yang direntang oleh vektor-vektor kolom dari matriks <span class="math inline">\(A\)</span> disebut sebagai ruang kolom dari <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Subruang dari <span class="math inline">\(\mathbb{F}^m\)</span> yang direntang oleh vektor-vektor baris dari matriks <span class="math inline">\(A\)</span> disebut sebagai ruang baris dari <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Subruang dari <span class="math inline">\(\mathbb{F}^n\)</span> yang memuat vektor-vektor <span class="math inline">\(\textbf{x}\)</span> yang memenuhi sistem persamaan <span class="math inline">\(A\textbf{x}=\textbf{0}\)</span> disebut sebagai ruang solusi dari <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+</div>
+<h3>Rank dan Nolitas</h3>
+<div class="box def"><p class="lb">Definisi 2.10 (Rank dan Nolitas Matriks)</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks berukuran <span class="math inline">\(m\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>.</p>
+<ol>
+<li><p>Dimensi ruang baris/kolom dari <span class="math inline">\(A\)</span> disebut sebagai rank dari <span class="math inline">\(A\)</span> dan dinotasikan dengan <span class="math inline">\(\text{rank}(A)\)</span>.</p></li>
+<li><p>Dimensi ruang solusi dari <span class="math inline">\(A\)</span> disebut sebagai nolitas dari <span class="math inline">\(A\)</span> dan dinotasikan dengan <span class="math inline">\(\text{null}(A)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box thm"><p class="lb">Teorema 2.8</p><p>Jika <span class="math inline">\(A\)</span> merupakan matriks berukuran <span class="math inline">\(m\times n\)</span>, maka <span class="math inline">\(\text{rank}(A)+\text{null}(A)=n\)</span>.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> matriks berukuran <span class="math inline">\(2011\times 2011\)</span>. Jika <span class="math inline">\(a_{ij}=i+j\)</span> untuk setiap <span class="math inline">\(i,j,\)</span> maka <span class="math inline">\(\text{rank}(A)=\dots\)</span></p>
+</div>
+<h3>Teorema Korespondensi</h3>
+<div class="box thm"><p class="lb">Teorema 2.9</p><p>Misalkan <span class="math inline">\(A\)</span> merupakan matriks berukuran <span class="math inline">\(n\times n\)</span> atas <span class="math inline">\(\mathbb{F}\)</span>. Pernyataan berikut ekivalen</p>
+<ol>
+<li><p><span class="math inline">\(A\)</span> memiliki invers.</p></li>
+<li><p><span class="math inline">\(\det(A)\neq 0\)</span>.</p></li>
+<li><p>Persamaan <span class="math inline">\(A\textbf{x}=\textbf{0}\)</span> hanya memiliki solusi trivial.</p></li>
+<li><p>Persamaan <span class="math inline">\(A\textbf{x}=\textbf{b}\)</span> memiliki solusi tunggal untuk setiap <span class="math inline">\(\textbf{b}\in \mathbb{F}^n\)</span>.</p></li>
+<li><p>Vektor-vektor kolom(baris) dari <span class="math inline">\(A\)</span> bebas linear.</p></li>
+<li><p>Vektor-vektor kolom(baris) dari <span class="math inline">\(A\)</span> merentang <span class="math inline">\(\mathbb{F}^n\)</span>.</p></li>
+<li><p>Vektor-vektor kolom(baris) dari <span class="math inline">\(A\)</span> membentuk basis untuk <span class="math inline">\(\mathbb{F}^n\)</span>.</p></li>
+<li><p><span class="math inline">\(\text{rank}(A)=n\)</span> dan <span class="math inline">\(\text{null}(A)=0\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diketahui bahwa matriks <span class="math display">\[\begin{aligned}
+        A=
+            \begin{pmatrix}
+                 1&amp;0&amp;2\\
+                 -1&amp;a&amp;10\\
+                 0&amp;1&amp;b\\
+            \end{pmatrix}
+        
+\end{aligned}\]</span> memiliki rank sama dengan <span class="math inline">\(2\)</span>. Nilai dari <span class="math inline">\(ab\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan himpunan vektor <span class="math inline">\(\{\textbf{u}_1,\textbf{u}_2,\textbf{u}_3,\textbf{u}_4\}\)</span> di <span class="math inline">\(\mathbb{C}^n\)</span> bebas linear. Agar himpunan <span class="math inline">\(\{\textbf{u}_1+\alpha\textbf{u}_2,\textbf{u}_2+\alpha\textbf{u}_3,\textbf{u}_3+\alpha\textbf{u}_4,\textbf{u}_4+\alpha\textbf{u}_1\}\)</span> juga bebas linear, skalar <span class="math inline">\(\alpha\)</span> haruslah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h2>Ruang Hasil Kali Dalam</h2>
+<div class="box def"><p class="lb">Definisi 2.11</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang vektor atas <span class="math inline">\(\mathbb{F}\)</span> (<span class="math inline">\(\mathbb{F}=\mathbb{C}\)</span> atau <span class="math inline">\(\mathbb{F}=\mathbb{R}\)</span>). Hasil kali dalam pada <span class="math inline">\(V\)</span> merupakan fungsi <span class="math inline">\(\langle \;\;,\; \;\rangle : V\times V\to \mathbb{F}\)</span> sedemikian sehingga untuk setiap <span class="math inline">\(\textbf{u}, \textbf{v}, \textbf{w}\in V\)</span> dan <span class="math inline">\(k\in \mathbb{F}\)</span> berlaku:</p>
+<ol>
+<li><p><span class="math inline">\(\langle \textbf{u}, \textbf{u}\rangle \geq 0\)</span>, dan <span class="math inline">\(\langle \textbf{u}, \textbf{u}\rangle =0\)</span> jika dan hanya jika <span class="math inline">\(\textbf{u}=\textbf{0}\)</span>.</p></li>
+<li><p><span class="math inline">\(\langle \textbf{u}, \textbf{v}+\textbf{w}\rangle=\langle\textbf{u},\textbf{v}\rangle+\langle\textbf{u},\textbf{w}\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(\langle k\textbf{u},\textbf{v}\rangle =k\langle \textbf{u}, \textbf{v}\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(\langle \textbf{u}, \textbf{v}\rangle = \overline{\langle \textbf{v}, \textbf{u}\rangle}.\)</span></p></li>
+</ol>
+<p>Ruang vektor <span class="math inline">\(V\)</span> yang dilengkapi dengan hasil kali dalam selanjutnya disebut sebagai ruang hasil kali dalam.</p>
+</div>
+<h3>Sifat-Sifat Hasilkali Dalam</h3>
+<div class="box thm"><p class="lb">Teorema 2.10 (Sifat Hasil Kali Dalam)</p><p>Jika <span class="math inline">\(\mathbf u,\mathbf v,\mathbf w\)</span> adalah vektor pada suatu ruang hasil kali dalam riil dan <span class="math inline">\(k\)</span> skalar, maka:</p>
+<ol>
+<li><p><span class="math inline">\(\left\langle \mathbf 0,\mathbf v\right\rangle=\left\langle \mathbf v,\mathbf 0\right\rangle=0\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\langle \mathbf u,\mathbf v+\mathbf w\right\rangle=\left\langle \mathbf u,\mathbf v\right\rangle+\left\langle \mathbf u,\mathbf w\right\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\langle \mathbf u,k\mathbf v\right\rangle=k\left\langle \mathbf u,\mathbf v\right\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\langle \mathbf u-\mathbf v,\mathbf w\right\rangle=\left\langle \mathbf u,\mathbf w\right\rangle-\left\langle \mathbf v,\mathbf w\right\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\langle \mathbf u,\mathbf v-\mathbf w\right\rangle=\left\langle \mathbf u,\mathbf v\right\rangle-\left\langle \mathbf u,\mathbf w\right\rangle\)</span>.</p></li>
+</ol>
+</div>
+<h3>Ruang Hasil Kali Dalam Euclid</h3>
+<ul>
+<li><p>Ruang vektor <span class="math inline">\(\mathbb{C}^n\)</span> atas <span class="math inline">\(\mathbb{C}\)</span> merupakan ruang hasil kali dalam dengan fungsi <span class="math display">\[\langle \textbf{u}, \textbf{v}\rangle = \textbf{u}^*\textbf{v}=\overline{u_1}y_1+\dots +\overline{u_n}y_n.\]</span></p></li>
+<li><p>Khususnya, pada ruang vektor <span class="math inline">\(\mathbb{R}^n\)</span> atas <span class="math inline">\(\mathbb{R}\)</span>, perkalian titik (<em>dot product</em>) <span class="math display">\[\langle \textbf{u}, \textbf{v}\rangle =\textbf{u}\cdot \textbf{v}= \textbf{u}^T\textbf{v}=u_1v_1+\dots +u_nv_n,\]</span> merupakan hasil kali dalam pada <span class="math inline">\(\mathbb{R}\)</span>, yang umumnya disebut sebagai hasil kali dalam Euclid.</p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(f:\mathbb{R}^3\times \mathbb{R}^3\to \mathbb{R}\)</span> didefinisikan sebagai <span class="math inline">\(f(\textbf{x}, \textbf{y})=x_1y_1-x_2y_2+3x_3y_3\)</span>, untuk setiap <span class="math inline">\(\textbf{x}=(x_1,x_2,x_3), \textbf{y}=(y_1,y_2,y_3)\in \mathbb{R}^3\)</span>. Maka <span class="math inline">\(f\)</span> bukan hasil kali dalam di <span class="math inline">\(\mathbb{R}^3\)</span> karena tidak memenuhi sifat <span class="math inline">\(\dots\)</span></p>
+</div>
+<h3>Ketaksamaan Cauchy-Schwarz</h3>
+<div class="box thm"><p class="lb">Teorema 2.11 (Pertidaksamaan Cauchy-Schwarz)</p><p>Jika <span class="math inline">\(V\)</span> merupakan ruang hasil kali dalam, maka untuk setiap <span class="math inline">\(\textbf{u},\textbf{v}\in V\)</span> berlaku <span class="math display">\[|\langle \textbf{u}, \textbf{v}\rangle |^2\leq \langle \textbf{u}, \textbf{u}\rangle \langle \textbf{v}, \textbf{v}\rangle.\]</span> Persamaan terjadi jika dan hanya jika <span class="math inline">\(\textbf{u}=k\textbf{v}\)</span>, untuk suatu <span class="math inline">\(k\in \mathbb{F}\)</span>.</p>
+</div>
+<h3>Norma Vektor dan Jarak Dua Vektor</h3>
+<div class="box def"><p class="lb">Definisi 2.12 (Norma dan Jarak)</p><p>Misalkan <span class="math inline">\(V\)</span> adalah ruang hasil kali dalam. Norma dari vektor <span class="math inline">\(\mathbf u\in V\)</span> didefinisikan oleh <span class="math display">\[\left\lVert \mathbf u\right\rVert=\left\langle \mathbf u,\mathbf u\right\rangle^{1/2}.\]</span> Jarak antara dua vektor <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> didefinisikan oleh <span class="math display">\[d(\mathbf u,\mathbf v)=\left\lVert \mathbf u-\mathbf v\right\rVert.\]</span> Vektor dengan norma <span class="math inline">\(1\)</span> disebut vektor unit.</p>
+</div>
+<h3>Sifat-Sifat Norma</h3>
+<div class="box thm"><p class="lb">Teorema 2.12 (Sifat Norma)</p><p>Jika <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> adalah vektor pada ruang hasil kali dalam <span class="math inline">\(V\)</span> dan <span class="math inline">\(k\)</span> skalar, maka:</p>
+<ol>
+<li><p><span class="math inline">\(\left\lVert \mathbf u\right\rVert\geq 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\lVert \mathbf u\right\rVert=0\)</span> jika dan hanya jika <span class="math inline">\(\mathbf u=\mathbf 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\lVert k\mathbf u\right\rVert=|k|\left\lVert \mathbf u\right\rVert\)</span>.</p></li>
+<li><p><span class="math inline">\(\left\lVert \mathbf u+\mathbf v\right\rVert\leq \left\lVert \mathbf u\right\rVert+\left\lVert \mathbf v\right\rVert\)</span>.</p></li>
+</ol>
+</div>
+<h3>Sifat-Sifat Jarak</h3>
+<div class="box thm"><p class="lb">Teorema 2.13 (Sifat Jarak)</p><p>Jika <span class="math inline">\(\mathbf u,\mathbf v,\mathbf w\)</span> adalah vektor pada ruang hasil kali dalam <span class="math inline">\(V\)</span>, maka:</p>
+<ol>
+<li><p><span class="math inline">\(d(\mathbf u,\mathbf v)\geq 0\)</span>.</p></li>
+<li><p><span class="math inline">\(d(\mathbf u,\mathbf v)=0\)</span> jika dan hanya jika <span class="math inline">\(\mathbf u=\mathbf v\)</span>.</p></li>
+<li><p><span class="math inline">\(d(\mathbf u,\mathbf v)=d(\mathbf v,\mathbf u)\)</span>.</p></li>
+<li><p><span class="math inline">\(d(\mathbf u,\mathbf v)\leq d(\mathbf u,\mathbf w)+d(\mathbf w,\mathbf v)\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Untuk polinom-polinom <span class="math inline">\(p=p(x)\)</span> dan <span class="math inline">\(q=q(x)\)</span> di <span class="math inline">\(P_2\)</span>, didefinisikan <span class="math inline">\(\langle p, q\rangle =p(0)q(a)+p(\frac{1}{2})q(b)+p(1)q(c)\)</span>. Untuk <span class="math inline">\(a,b,c\)</span> tertentu, <span class="math inline">\(\langle \; , \; \rangle\)</span> merupakan sebuah hasil kali dalam pada <span class="math inline">\(P_2\)</span>. Dengan norma yang berasal dari hasil kali dalam tersebut, <span class="math inline">\(||4x-1||=\dots\)</span></p>
+</div>
+<h2>Keortogonalan</h2>
+<h3>Vektor Ortogonal</h3>
+<div class="box def"><p class="lb">Definisi 2.13 (Vektor Tegak Lurus)</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang hasil kali dalam. Dua vektor <span class="math inline">\(\textbf{u}, \textbf{v}\in V\)</span> disebut tegak lurus/ortogonal jika <span class="math inline">\(\langle \textbf{u}, \textbf{v}\rangle =0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 2.14 (Teorema Pythagoras)</p><p>Jika <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> ortogonal pada suatu ruang hasil kali dalam <span class="math inline">\(V\)</span>, maka <span class="math display">\[\left\lVert \mathbf u+\mathbf v\right\rVert^2
+=\left\lVert \mathbf u\right\rVert^2+\left\lVert \mathbf v\right\rVert^2.\]</span></p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diberikan ruang vektor <span class="math inline">\(P_1(\mathbb{R})=\{ax+b:a,b\in\mathbb{R}\}\)</span> dengan hasil kali dalam <span class="math display">\[\langle f(x),g(x)\rangle=\int_{-1}^{1} f(x)g(x)\,dx.\]</span> Unsur di <span class="math inline">\(P_1(\mathbb{R})\)</span> dengan panjang/norm <span class="math inline">\(2\sqrt{2}\)</span> dan tegak lurus dengan <span class="math inline">\(1-x\)</span> adalah <span class="math inline">\(\ldots\)</span> dan <span class="math inline">\(\ldots\)</span></p>
+</div>
+<h3>Himpunan Ortogonal</h3>
+<div class="box def"><p class="lb">Definisi 2.14 (Himpunan Ortogonal dan Ortonormal)</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang hasil kali dalam. Himpunan bagian tak kosong <span class="math inline">\(S\subset V\)</span> disebut himpunan ortogonal jika setiap dua elemen di <span class="math inline">\(S\)</span> ortogonal. Himpunan ortogonal <span class="math inline">\(S\)</span> disebut himpunan ortonormal jika setiap elemen di <span class="math inline">\(S\)</span> merupakan vektor unit.</p>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(n\times n\)</span> dengan komponen real sedemikian sehingga vektor <span class="math inline">\(A\textbf{u}\)</span> dan <span class="math inline">\(\textbf{u}\)</span> ortogonal untuk setiap vektor <span class="math inline">\(\textbf{u}\in \mathbb{R}^n\)</span>. Buktikan bahwa <span class="math inline">\(A^T=-A\)</span>.</p>
+</div>
+<h3>Komplemen Ortogonal</h3>
+<div class="box def"><p class="lb">Definisi 2.15 (Komplemen Ortogonal)</p><p>Misalkan <span class="math inline">\(V\)</span> merupakan ruang hasil kali dalam dan <span class="math inline">\(S\)</span> subruang dari <span class="math inline">\(V\)</span>. Komplemen ortogonal dari <span class="math inline">\(S\)</span>, dinotasikan sebagai <span class="math inline">\(S^{\perp}\)</span>, merupakan himpunan vektor di <span class="math inline">\(V\)</span> yang ortogonal dengan semua vektor di <span class="math inline">\(S\)</span>, yakni <span class="math display">\[S^{\perp}=\{\textbf{v}\in V| \langle \textbf{v}, \textbf{u}\rangle =0, \textbf{u}\in S\}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Teorema 2.15 (Sifat Komplemen Ortogonal)</p><p>Jika <span class="math inline">\(W\)</span> adalah subruang dari ruang hasil kali dalam berdimensi hingga <span class="math inline">\(V\)</span>, maka:</p>
+<ol>
+<li><p><span class="math inline">\(W^\perp\)</span> adalah subruang dari <span class="math inline">\(V\)</span>.</p></li>
+<li><p><span class="math inline">\(W\cap W^\perp=\{\mathbf 0\}\)</span>.</p></li>
+<li><p><span class="math inline">\((W^\perp)^\perp=W\)</span>.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(K\)</span> adalah ruang solusi matriks <span class="math inline">\(\begin{bmatrix}
+        0 &amp; 1 &amp; 1\\
+        1 &amp; 2 &amp; 2\\
+        0 &amp; -1 &amp; -1\\
+    \end{bmatrix}\)</span>. Maka <span class="math inline">\(K^{\perp}=\dots\)</span></p>
+</div>

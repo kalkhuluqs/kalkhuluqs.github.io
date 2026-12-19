@@ -1,0 +1,226 @@
+<p class="intro">Bab sebelumnya menunjukkan bahwa setiap sisi pada pohon adalah jembatan. Bab ini mengukur seberapa kuat sebuah graf terhubung melalui titik artikulasi, blok, konektivitas titik dan konektivitas sisi, hingga Teorema Menger yang menghubungkan himpunan pemisah dengan banyaknya lintasan yang saling lepas.</p>
+<h2>Titik Artikulasi</h2><p class="lead">Bab sebelumnya membahas jembatan, yaitu sisi yang penghapusannya memutus graf. Padanannya untuk titik disebut titik artikulasi, yang menjadi pokok bahasan bagian ini.</p>
+<h3>Titik Artikulasi (Cut-Vertices)</h3><p class="lead">Titik artikulasi didefinisikan sebagai berikut.</p>
+<div class="box def"><p class="lb">Definisi 4.1 (Titik Artikulasi)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf terhubung. Sebuah titik <span class="math inline">\(v\)</span> di <span class="math inline">\(G\)</span> disebut <strong>titik artikulasi</strong> (<em>cut-vertex</em>) jika penghapusan <span class="math inline">\(v\)</span> menyebabkan graf menjadi tidak terhubung.</p>
+</div>
+<p>Konsep ini serupa dengan jembatan (<em>bridge</em>) pada sisi. Secara lebih umum, titik <span class="math inline">\(v\)</span> adalah titik artikulasi dari graf tak terhubung <span class="math inline">\(G\)</span> jika <span class="math inline">\(v\)</span> adalah titik artikulasi dari salah satu komponen di <span class="math inline">\(G\)</span>.</p>
+<p class="lead">Pada graf berikut, hanya dua titik yang penghapusannya memutus graf.</p><div class="box ex"><p class="lb">Contoh 4.1</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-001.svg"/><figcaption>Titik <span class="math inline">\(v\)</span> dan <span class="math inline">\(x\)</span> adalah satu-satunya titik artikulasi pada graf <span class="math inline">\(G\)</span></figcaption></figure></div>
+<h3>Kaitan dengan Jembatan</h3><p class="lead">Titik artikulasi berkaitan erat dengan jembatan yang dibahas pada bab sebelumnya.</p>
+<div class="box thm"><p class="lb">Teorema 4.1</p><p>Misalkan <span class="math inline">\(v\)</span> adalah titik yang bersisian dengan suatu jembatan pada graf terhubung <span class="math inline">\(G\)</span>. Maka <span class="math inline">\(v\)</span> adalah titik artikulasi dari <span class="math inline">\(G\)</span> jika dan hanya jika <span class="math inline">\(\deg v \geq 2\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Akibat 4.1</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf terhubung berorde 3 atau lebih. Jika <span class="math inline">\(G\)</span> memuat sebuah jembatan, maka <span class="math inline">\(G\)</span> memuat sebuah titik artikulasi.</p>
+</div>
+<p>Jika <span class="math inline">\(v\)</span> bukan titik ujung (daun) pada pohon tak trivial <span class="math inline">\(T\)</span>, maka <span class="math inline">\(v\)</span> pasti merupakan titik artikulasi dari <span class="math inline">\(T\)</span>.</p>
+<h3>Titik Artikulasi dan Lintasan</h3><p class="lead">Titik artikulasi juga dapat dikenali dari lintasan-lintasan yang melaluinya.</p>
+<div class="box thm"><p class="lb">Teorema 4.2</p><p>Misalkan <span class="math inline">\(v\)</span> adalah titik artikulasi pada graf terhubung <span class="math inline">\(G\)</span>, serta <span class="math inline">\(u\)</span> dan <span class="math inline">\(w\)</span> adalah titik-titik pada komponen yang berbeda dari <span class="math inline">\(G - v\)</span>. Maka <span class="math inline">\(v\)</span> terletak pada setiap lintasan <span class="math inline">\(u - w\)</span> di <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Akibat 4.2</p><p>Sebuah titik <span class="math inline">\(v\)</span> dari graf terhubung <span class="math inline">\(G\)</span> adalah titik artikulasi dari <span class="math inline">\(G\)</span> jika dan hanya jika terdapat titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(w\)</span> yang berbeda dari <span class="math inline">\(v\)</span> sedemikian sehingga <span class="math inline">\(v\)</span> terletak pada <strong>setiap</strong> lintasan <span class="math inline">\(u - w\)</span> di <span class="math inline">\(G\)</span>.</p>
+</div>
+<h3>Eksistensi Titik Bukan Artikulasi</h3><p class="lead">Sebaliknya, setiap graf terhubung tak trivial memiliki titik yang bukan titik artikulasi.</p>
+<div class="box thm"><p class="lb">Teorema 4.3</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf terhubung tak trivial dan <span class="math inline">\(u \in V(G)\)</span>. Jika <span class="math inline">\(v\)</span> adalah titik yang paling jauh dari <span class="math inline">\(u\)</span> di <span class="math inline">\(G\)</span>, maka <span class="math inline">\(v\)</span> <strong>bukan</strong> titik artikulasi dari <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Akibat 4.3</p><p>Setiap graf terhubung tak trivial memuat setidaknya <strong>dua titik</strong> yang bukan merupakan titik artikulasi.</p>
+</div>
+<p>Berbeda dengan jembatan, di mana setiap sisi pada pohon adalah jembatan, <strong>tidak ada</strong> graf terhubung tak trivial di mana semua titiknya adalah titik artikulasi.</p>
+<h2>Blok</h2><p class="lead">Graf yang tidak memiliki titik artikulasi disebut graf tak terpisahkan. Bagian ini membahas graf tersebut dan blok, yaitu subgraf tak terpisahkan yang maksimal dari suatu graf.</p>
+<h3>Graf Tak Terpisahkan (Nonseparable Graph)</h3><p class="lead">Graf tanpa titik artikulasi memiliki keterhubungan yang lebih kuat.</p>
+<div class="box def"><p class="lb">Definisi 4.2 (Graf Tak Terpisahkan)</p><p>Graf terhubung tak trivial yang <strong>tidak memuat titik artikulasi</strong> disebut graf tak terpisahkan (<em>nonseparable graph</em>).</p>
+</div>
+<p>Graf lengkap <span class="math inline">\(K_2\)</span> adalah satu-satunya graf tak terpisahkan berorde 2. Karena graf tak terpisahkan berorde <span class="math inline">\(\geq 3\)</span> tidak memuat titik artikulasi, graf tersebut juga tidak memuat jembatan (sehingga setiap sisinya terletak pada suatu siklus).</p>
+<p class="lead">Gambar berikut memuat beberapa graf; sebagian merupakan graf tak terpisahkan dan sebagian lagi tidak.</p><div class="box ex"><p class="lb">Contoh 4.2</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-002.svg"/><figcaption>Graf yang termasuk graf tak terpisahkan (non-separable) adalah <span class="math inline">\(G_4, G_5, G_6,\)</span> dan <span class="math inline">\(G_7\)</span>.</figcaption></figure></div>
+<h3>Teorema Graf Tak Terpisahkan</h3><p class="lead">Graf tak terpisahkan dapat dikarakterisasi melalui sikel.</p>
+<div class="box thm"><p class="lb">Teorema 4.4</p><p>Sebuah graf berorde minimal 3 adalah tak terpisahkan jika dan hanya jika <strong>setiap dua titik terletak pada suatu siklus yang sama</strong>.</p>
+</div>
+<h3>Ilustrasi Siklus</h3>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-003.svg"/><figcaption>Siklus <span class="math inline">\(C\)</span> dan lintasan <span class="math inline">\(P', Q'\)</span> pada graf tak terpisahkan</figcaption></figure>
+<h3>Definisi Blok</h3><p class="lead">Graf yang memiliki titik artikulasi dapat diuraikan menjadi bagian-bagian tak terpisahkan yang maksimal.</p>
+<div class="box def"><p class="lb">Definisi 4.3 (Blok)</p><p>Sebuah subgraf tak terpisahkan yang maksimal dari graf <span class="math inline">\(G\)</span> disebut <strong>blok</strong> dari <span class="math inline">\(G\)</span>.</p>
+</div>
+<p>Blok dari <span class="math inline">\(G\)</span> adalah subgraf tak terpisahkan yang bukan merupakan subgraf sejati (<em>proper subgraph</em>) dari subgraf tak terpisahkan lainnya di <span class="math inline">\(G\)</span>. Jika <span class="math inline">\(G\)</span> tak terpisahkan, maka <span class="math inline">\(G\)</span> hanya memiliki satu blok (yaitu <span class="math inline">\(G\)</span> itu sendiri). Jika <span class="math inline">\(G\)</span> terhubung dan memiliki titik artikulasi, maka <span class="math inline">\(G\)</span> memiliki dua blok atau lebih.</p>
+<h3>Ilustrasi Graf dan Blok-Bloknya</h3>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-004.svg"/><figcaption>Graf terhubung <span class="math inline">\(G\)</span> dan keempat bloknya (<span class="math inline">\(B_1, B_2, B_3, B_4\)</span>)</figcaption></figure>
+<h3>Relasi Ekuivalensi Blok</h3><p class="lead">Blok-blok suatu graf berpadanan dengan kelas-kelas ekuivalensi dari suatu relasi pada himpunan sisi.</p>
+<div class="box thm"><p class="lb">Teorema 4.5</p><p>Misalkan <span class="math inline">\(R\)</span> adalah relasi pada himpunan sisi graf terhubung <span class="math inline">\(G\)</span>. Didefinisikan <span class="math inline">\(e R f\)</span> jika <span class="math inline">\(e = f\)</span> atau <span class="math inline">\(e\)</span> dan <span class="math inline">\(f\)</span> <strong>terletak pada siklus yang sama</strong>. Maka <span class="math inline">\(R\)</span> adalah relasi ekuivalensi.</p>
+</div>
+<p>Relasi ini mempartisi himpunan sisi menjadi kelas-kelas ekuivalensi. Setiap subgraf yang diinduksi oleh himpunan sisi dalam satu kelas ekuivalensi membentuk tepat satu blok dari <span class="math inline">\(G\)</span>.</p>
+<h3>Sifat Interseksi Antar Blok</h3><p class="lead">Akibatnya, blok-blok yang berbeda hanya dapat bertemu pada titik artikulasi.</p>
+<div class="box thm"><p class="lb">Akibat 4.4</p><p>Setiap dua blok yang berbeda <span class="math inline">\(B_1\)</span> dan <span class="math inline">\(B_2\)</span> dalam sebuah graf terhubung tak trivial <span class="math inline">\(G\)</span> memiliki sifat-sifat berikut:</p>
+<ol>
+<li><p>Blok <span class="math inline">\(B_1\)</span> dan <span class="math inline">\(B_2\)</span> <strong>saling lepas sisi</strong> (<em>edge-disjoint</em>).</p></li>
+<li><p>Blok <span class="math inline">\(B_1\)</span> dan <span class="math inline">\(B_2\)</span> memiliki <strong>paling banyak satu titik persekutuan</strong>.</p></li>
+<li><p>Jika <span class="math inline">\(B_1\)</span> dan <span class="math inline">\(B_2\)</span> beririsan di sebuah titik <span class="math inline">\(v\)</span>, maka <span class="math inline">\(v\)</span> adalah <strong>titik artikulasi</strong> dari <span class="math inline">\(G\)</span>.</p></li>
+</ol>
+</div>
+<h2>Konektivitas</h2><p class="lead">Untuk mengukur kekuatan keterhubungan secara kuantitatif, digunakan konektivitas titik dan konektivitas sisi, yaitu banyak minimum titik atau sisi yang harus dihapus agar graf terputus.</p>
+<h3>Himpunan Titik Pemutus (Vertex-Cut)</h3><p class="lead">Untuk mengukur kekuatan keterhubungan, kita perlu mengetahui himpunan titik yang penghapusannya memutus graf.</p>
+<div class="box def"><p class="lb">Definisi 4.4 (Himpunan Titik Pemutus)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf terhubung. Sebuah himpunan titik <span class="math inline">\(U \subseteq V(G)\)</span> disebut <strong>himpunan titik pemutus</strong> (<em>vertex-cut</em>) jika graf <span class="math inline">\(G - U\)</span> menjadi tidak terhubung.</p>
+</div>
+<p>Himpunan titik pemutus dengan kardinalitas terkecil disebut <strong>himpunan titik pemutus minimum</strong>. Himpunan titik pemutus <span class="math inline">\(U\)</span> disebut <strong>minimal</strong> jika tidak ada subset sejati dari <span class="math inline">\(U\)</span> yang juga merupakan himpunan titik pemutus. Jika <span class="math inline">\(G\)</span> bukan graf lengkap, maka <span class="math inline">\(G\)</span> pasti memiliki himpunan titik pemutus. Graf lengkap <span class="math inline">\(K_n\)</span> tidak memiliki himpunan titik pemutus karena penghapusan subset sejati mana pun tetap menghasilkan graf lengkap.</p>
+<h3>Visualisasi Himpunan Titik Pemutus</h3>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-005.svg"/><figcaption>Graf <span class="math inline">\(H\)</span> dengan himpunan titik pemutus</figcaption></figure>
+<p><span class="math inline">\(U_1 = \{v_2, v_5\}\)</span>, <span class="math inline">\(U_2 = \{v_2, v_4\}\)</span>, dan <span class="math inline">\(U_3 = \{v_2, v_3, v_5\}\)</span> adalah himpunan titik pemutus. <span class="math inline">\(U_1\)</span> dan <span class="math inline">\(U_2\)</span> adalah minimal, <span class="math inline">\(U_3\)</span> bukan minimal. <span class="math inline">\(U_1\)</span> (dan juga <span class="math inline">\(U_2\)</span>) adalah himpunan titik pemutus minimum karena kardinalitasnya terkecil (yaitu 2).</p>
+<h3>Konektivitas Titik</h3><p class="lead">Ukuran himpunan titik pemutus terkecil menjadi ukuran kekuatan keterhubungan graf.</p>
+<div class="box def"><p class="lb">Definisi 4.5 (Konektivitas Titik)</p><p>Konektivitas titik (<em>vertex-connectivity</em>) atau <strong>konektivitas</strong> <span class="math inline">\(\kappa(G)\)</span> dari sebuah graf <span class="math inline">\(G\)</span> adalah kardinalitas dari himpunan titik pemutus minimumnya.</p>
+</div>
+<p>Jika <span class="math inline">\(G = K_n\)</span>, didefinisikan <span class="math inline">\(\kappa(G) = n - 1\)</span>. Secara umum, untuk graf berorde <span class="math inline">\(n\)</span>: <span class="math inline">\(0 \le \kappa(G) \le n - 1\)</span>. Graf <span class="math inline">\(G\)</span> disebut <strong><span class="math inline">\(k\)</span>-terhubung</strong> (<span class="math inline">\(k\)</span>-<em>connected</em>) jika <span class="math inline">\(\kappa(G) \ge k\)</span>. Graf 1-terhubung sama dengan graf terhubung tak trivial. Graf 2-terhubung sama dengan graf tak terpisahkan berorde <span class="math inline">\(\ge 3\)</span>.</p>
+<p>Jika <span class="math inline">\(G\)</span> tak terhubung, maka <span class="math inline">\(\kappa(G)=0\)</span>.</p>
+<h3>Himpunan Sisi Pemutus (Edge-Cut)</h3><p class="lead">Gagasan yang sama dapat diterapkan pada sisi.</p>
+<div class="box def"><p class="lb">Definisi 4.6 (Himpunan Sisi Pemutus)</p><p>Sebuah <strong>himpunan sisi pemutus</strong> (<em>edge-cut</em>) pada graf terhubung tak trivial <span class="math inline">\(G\)</span> adalah himpunan sisi <span class="math inline">\(X \subseteq E(G)\)</span> sedemikian sehingga graf <span class="math inline">\(G - X\)</span> menjadi tidak terhubung.</p>
+</div>
+<p>Himpunan sisi pemutus <span class="math inline">\(X\)</span> disebut <strong>minimal</strong> jika tidak ada subset sejati dari <span class="math inline">\(X\)</span> yang juga merupakan himpunan sisi pemutus. Himpunan sisi pemutus dengan kardinalitas terkecil disebut <strong>himpunan sisi pemutus minimum</strong>.</p>
+<h3>Visualisasi Himpunan Sisi Pemutus</h3>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-006.svg"/><figcaption>Graf <span class="math inline">\(H\)</span> dengan himpunan sisi pemutus</figcaption></figure>
+<p><span class="math inline">\(X_1 = \{e_3, e_4, e_5\}\)</span>, <span class="math inline">\(X_2 = \{e_1, e_2, e_6\}\)</span>, <span class="math inline">\(X_3 = \{e_1, e_6\}\)</span> adalah himpunan sisi pemutus. <span class="math inline">\(X_1\)</span> dan <span class="math inline">\(X_3\)</span> adalah minimal, <span class="math inline">\(X_2\)</span> bukan minimal. <span class="math inline">\(X_3\)</span> adalah himpunan sisi pemutus minimum.</p>
+<h3>Konektivitas Sisi</h3><p class="lead">Ukuran himpunan sisi pemutus terkecil didefinisikan sebagai berikut.</p>
+<div class="box def"><p class="lb">Definisi 4.7 (Konektivitas Sisi)</p><p>Konektivitas sisi (<em>edge-connectivity</em>) <span class="math inline">\(\lambda(G)\)</span> dari graf <span class="math inline">\(G\)</span> adalah kardinalitas dari himpunan sisi pemutus minimum <span class="math inline">\(G\)</span>.</p>
+</div>
+<p>Untuk setiap graf <span class="math inline">\(G\)</span> berorde <span class="math inline">\(n\)</span>: <span class="math inline">\(0 \le \lambda(G) \le n - 1\)</span>. Graf <span class="math inline">\(G\)</span> disebut <strong><span class="math inline">\(k\)</span>-terhubung-sisi</strong> (<span class="math inline">\(k\)</span>-<em>edge-connected</em>) jika <span class="math inline">\(\lambda(G) \ge k\)</span>.</p>
+<h3>Teorema Konektivitas dan Ketaksamaan Whitney</h3><p class="lead">Konektivitas titik, konektivitas sisi, dan derajat minimum saling berkaitan, seperti dinyatakan dalam hasil-hasil berikut.</p>
+<div class="box thm"><p class="lb">Teorema 4.6</p><p>Untuk setiap bilangan bulat positif <span class="math inline">\(n\)</span>, <span class="math inline">\(\lambda(K_n) = n - 1\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 4.7 (Ketaksamaan Whitney)</p><p>Untuk setiap graf <span class="math inline">\(G\)</span>, berlaku: <span class="math display">\[\kappa(G) \le \lambda(G) \le \delta(G)\]</span> Di mana <span class="math inline">\(\delta(G)\)</span> adalah derajat minimum graf <span class="math inline">\(G\)</span>.</p>
+</div>
+<p class="lead">Contoh berikut menunjukkan bahwa kedua ketaksamaan Whitney dapat berlaku tegas.</p><div class="box ex"><p class="lb">Contoh 4.3</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-007.svg"/><figcaption>Graf <span class="math inline">\(G\)</span> dengan <span class="math inline">\(\lambda(G) = 2, \kappa(G) = 1\)</span> dan <span class="math inline">\(\delta(G) = 3\)</span></figcaption></figure></div>
+<h3>Batas Atas Konektivitas</h3><p class="lead">Banyak sisi suatu graf juga membatasi seberapa kuat graf tersebut terhubung.</p>
+<div class="box thm"><p class="lb">Teorema 4.8</p><p>Jika <span class="math inline">\(G\)</span> adalah graf berorde <span class="math inline">\(n\)</span> dan ukuran <span class="math inline">\(m \ge n - 1\)</span>, maka: <span class="math display">\[\kappa(G) \le \left\lfloor \frac{2m}{n} \right\rfloor\]</span></p>
+</div>
+<h2>Teorema Menger</h2><p class="lead">Teorema Menger menghubungkan banyak minimum titik pemisah dengan banyak maksimum lintasan yang saling lepas. Bagian ini membahas teorema tersebut beserta akibat-akibatnya, termasuk karakterisasi graf $k$-terhubung.</p>
+<h3>Himpunan Pemisah dan Lintasan Saling Lepas</h3><p class="lead">Teorema Menger memerlukan pengertian himpunan yang memisahkan dua titik.</p>
+<div class="box def"><p class="lb">Definisi 4.8 (Himpunan Pemisah)</p><p>Sebuah himpunan titik <span class="math inline">\(S\)</span> dalam graf <span class="math inline">\(G\)</span> <strong>memisahkan</strong> (<em>separate</em>) dua titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> jika graf <span class="math inline">\(G - S\)</span> tidak terhubung, dan <span class="math inline">\(u\)</span> serta <span class="math inline">\(v\)</span> berada di komponen yang berbeda dalam <span class="math inline">\(G - S\)</span>.</p>
+</div>
+<p>Himpunan <span class="math inline">\(S\)</span> semacam itu disebut <strong>himpunan pemisah <span class="math inline">\(u-v\)</span></strong>. Kardinalitas minimum dari himpunan pemisah <span class="math inline">\(u-v\)</span> disebut <strong>himpunan pemisah <span class="math inline">\(u-v\)</span> minimum</strong>. Sebuah koleksi lintasan <span class="math inline">\(u-v\)</span> disebut <strong>saling lepas secara internal</strong> (<em>internally disjoint</em>) jika setiap dua lintasan dalam koleksi tersebut tidak memiliki titik persekutuan selain titik <span class="math inline">\(u\)</span> dan titik <span class="math inline">\(v\)</span>.</p>
+<h3>Teorema Menger (Konektivitas Titik)</h3><p class="lead">Hasil utama bagian ini adalah teorema Menger.</p>
+<div class="box thm"><p class="lb">Teorema 4.9 (Menger)</p><p>Misalkan <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> adalah titik-titik yang tidak bertetangga pada graf <span class="math inline">\(G\)</span>. Banyak <strong>minimum</strong> titik dalam himpunan pemisah <span class="math inline">\(u-v\)</span> sama dengan banyak <strong>maksimum</strong> lintasan <span class="math inline">\(u-v\)</span> yang saling lepas secara internal di <span class="math inline">\(G\)</span>.</p>
+</div>
+<h3>Visualisasi Teorema Menger</h3>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-008.svg"/><figcaption>Ilustrasi Teorema Menger. <span class="math inline">\(U=\{w_1, w_2, w_3\}\)</span> adalah himpunan pemisah <span class="math inline">\(u-v\)</span> minimum. Terdapat tepat 3 lintasan <span class="math inline">\(u-v\)</span> yang saling lepas secara internal (dicetak tebal).</figcaption></figure>
+<h3>Karakterisasi Graf <span class="math inline">\(k\)</span>-terhubung</h3><p class="lead">Teorema Menger menghasilkan karakterisasi graf \(k\)-terhubung melalui lintasan-lintasan yang saling lepas.</p>
+<div class="box thm"><p class="lb">Teorema 4.10 (Whitney)</p><p>Sebuah graf tak trivial <span class="math inline">\(G\)</span> adalah <span class="math inline">\(k\)</span>-terhubung untuk suatu bilangan bulat <span class="math inline">\(k \ge 2\)</span> jika dan hanya jika untuk setiap pasang titik yang berbeda <span class="math inline">\(u, v\)</span> di <span class="math inline">\(G\)</span>, terdapat <strong>minimal <span class="math inline">\(k\)</span> lintasan <span class="math inline">\(u-v\)</span> yang saling lepas secara internal</strong> di <span class="math inline">\(G\)</span>.</p>
+</div>
+<p>Teorema Whitney memberikan cara alternatif menentukan konektivitas <span class="math inline">\(\kappa(G)\)</span>. <span class="math inline">\(\kappa(G)\)</span> adalah bilangan bulat positif maksimum <span class="math inline">\(k\)</span> sedemikian sehingga setiap dua titik di <span class="math inline">\(G\)</span> dihubungkan oleh sedikitnya <span class="math inline">\(k\)</span> lintasan yang saling lepas secara internal.</p>
+<h3>Perluasan untuk Graf <span class="math inline">\(k\)</span>-terhubung (Teorema Dirac)</h3><p class="lead">Keterhubungan yang tinggi juga menjamin keberadaan sikel yang melalui titik-titik tertentu.</p>
+<div class="box thm"><p class="lb">Teorema 4.11 (Dirac)</p><p>Jika <span class="math inline">\(G\)</span> adalah graf <span class="math inline">\(k\)</span>-terhubung, dengan <span class="math inline">\(k \ge 2\)</span>, maka <strong>setiap himpunan berisi <span class="math inline">\(k\)</span> titik</strong> di <span class="math inline">\(G\)</span> terletak pada sebuah <strong>siklus yang sama</strong> di <span class="math inline">\(G\)</span>.</p>
+</div>
+<h3>Analogi Menger untuk Konektivitas Sisi</h3><p class="lead">Teorema Menger memiliki padanan untuk sisi.</p>
+<div class="box thm"><p class="lb">Teorema 4.12 (Analogi Sisi Teorema Menger)</p><p>Untuk titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> yang berbeda dalam graf <span class="math inline">\(G\)</span>, banyak minimum sisi yang memisahkan <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> sama dengan <strong>banyak maksimum lintasan <span class="math inline">\(u-v\)</span> yang saling lepas secara sisi</strong> di <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 4.13</p><p>Sebuah graf tak trivial <span class="math inline">\(G\)</span> adalah <strong><span class="math inline">\(k\)</span>-terhubung-sisi</strong> jika dan hanya jika <span class="math inline">\(G\)</span> memuat sedikitnya <span class="math inline">\(k\)</span> lintasan <span class="math inline">\(u-v\)</span> yang <strong>saling lepas secara sisi</strong> untuk setiap pasang titik <span class="math inline">\(u, v\)</span> yang berbeda di <span class="math inline">\(G\)</span>.</p>
+</div>
+<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
+<div class="box soal"><p class="lb">Soal 4.1</p><p>Berikan sebuah contoh graf yang:</p>
+<ol>
+<li><p>memuat lebih banyak jembatan daripada titik artikulasi.</p></li>
+<li><p>memuat lebih banyak titik artikulasi daripada jembatan.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.2</p>
+<ol>
+<li><p>Untuk setiap bilangan bulat <span class="math inline">\(k \geq 2\)</span>, berikan contoh sebuah graf terhubung <span class="math inline">\(G\)</span> yang memuat sebuah titik <span class="math inline">\(v\)</span> sedemikian sehingga <span class="math inline">\(G - v\)</span> memiliki <span class="math inline">\(k\)</span> komponen.</p></li>
+<li><p>Berikan contoh graf terhubung <span class="math inline">\(G\)</span> berorde 3 atau lebih yang memuat titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> sedemikian sehingga <span class="math inline">\(G - u - v\)</span> memiliki lebih sedikit komponen daripada <span class="math inline">\(G - u\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.3</p><p>Buktikan atau sangkal pernyataan berikut:</p>
+<ol>
+<li><p>Jika titik <span class="math inline">\(v\)</span> dari graf <span class="math inline">\(G\)</span> terletak pada suatu siklus di <span class="math inline">\(G\)</span>, maka <span class="math inline">\(v\)</span> bukan titik artikulasi.</p></li>
+<li><p>Jika titik <span class="math inline">\(v\)</span> dari graf <span class="math inline">\(G\)</span> tidak terletak pada siklus manapun di <span class="math inline">\(G\)</span>, maka <span class="math inline">\(v\)</span> adalah titik artikulasi.</p></li>
+<li><p>Sebuah pohon berorde 3 atau lebih memiliki lebih banyak titik artikulasi daripada titik ujung (daun).</p></li>
+<li><p>Sebuah pohon berorde 3 atau lebih memiliki lebih banyak titik artikulasi daripada jembatan.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.4</p><p>Buktikan bahwa jika <span class="math inline">\(v\)</span> adalah titik artikulasi pada graf <span class="math inline">\(G\)</span>, maka <span class="math inline">\(v\)</span> bukanlah titik artikulasi pada graf komplemennya <span class="math inline">\(\overline{G}\)</span>.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 4.5</p><p>Temukan contoh penyangkal (<em>counterexample</em>) untuk setiap pernyataan berikut.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf terhubung berorde 13 dan <span class="math inline">\(v\)</span> adalah titik artikulasi di <span class="math inline">\(G\)</span>, maka terdapat komponen di <span class="math inline">\(G - v\)</span> yang memuat setidaknya 7 titik.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf terhubung yang hanya memuat titik-titik berderajat genap, maka <span class="math inline">\(G\)</span> tidak memuat titik artikulasi.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf terhubung dengan titik artikulasi, maka <span class="math inline">\(G\)</span> memuat sebuah jembatan.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf terhubung dengan jembatan, maka <span class="math inline">\(G\)</span> memuat titik artikulasi.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.6</p><p>Untuk graf <span class="math inline">\(G\)</span> pada gambar, tentukan titik-titik artikulasi, jembatan, dan blok dari <span class="math inline">\(G\)</span>.</p>
+<figure>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-009.svg"/></figure>
+</figure>
+</div>
+<div class="box soal"><p class="lb">Soal 4.7</p><p>Buktikan bahwa graf terhubung <span class="math inline">\(G\)</span> berukuran minimal 2 adalah tak terpisahkan jika dan hanya jika setiap dua sisi yang bertetangga di <span class="math inline">\(G\)</span> terletak pada sebuah siklus yang sama di <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 4.8</p><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf berorde <span class="math inline">\(n \geq 3\)</span> sedemikian sehingga <span class="math inline">\(\deg v \geq n/2\)</span> untuk setiap titik <span class="math inline">\(v\)</span> di <span class="math inline">\(G\)</span>, maka <span class="math inline">\(G\)</span> tak terpisahkan.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 4.9</p><p>Jika sebuah graf terhubung <span class="math inline">\(G\)</span> memuat tiga blok dan <span class="math inline">\(k\)</span> titik artikulasi, berapakah nilai yang mungkin untuk <span class="math inline">\(k\)</span>? Jelaskan jawaban Anda.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 4.10</p><p>Misalkan <span class="math inline">\(PG\)</span> adalah Graf Petersen. Berikan sebuah contoh:</p>
+<ol>
+<li><p>sebuah himpunan titik pemutus minimum (<em>minimum vertex-cut</em>) di <span class="math inline">\(PG\)</span>.</p></li>
+<li><p>sebuah himpunan titik pemutus <span class="math inline">\(U\)</span> di <span class="math inline">\(PG\)</span> sedemikian sehingga <span class="math inline">\(U\)</span> bukan himpunan titik pemutus minimum di <span class="math inline">\(PG\)</span> dan tidak ada subhimpunan sejati (<em>proper subset</em>) dari <span class="math inline">\(U\)</span> yang merupakan himpunan titik pemutus dari <span class="math inline">\(PG\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.11</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf terhubung berorde <span class="math inline">\(n = 4\)</span> dan misalkan <span class="math inline">\(k\)</span> adalah bilangan bulat dengan <span class="math inline">\(2 \leq k \leq n - 2\)</span>.</p>
+<ol>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> tidak <span class="math inline">\(k\)</span>-terhubung, maka <span class="math inline">\(G\)</span> memuat sebuah himpunan titik pemutus <span class="math inline">\(U\)</span> dengan <span class="math inline">\(|U| = k - 1\)</span>.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> tidak <span class="math inline">\(k\)</span>-terhubung-sisi, maka <span class="math inline">\(G\)</span> memuat sebuah himpunan sisi pemutus <span class="math inline">\(X\)</span> dengan <span class="math inline">\(|X| = k - 1\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.12</p><p>Berikan contoh graf dengan sifat-sifat berikut, atau jelaskan mengapa contoh tersebut tidak ada.</p>
+<ol>
+<li><p>graf 2-terhubung yang bukan 3-terhubung.</p></li>
+<li><p>graf 3-terhubung yang bukan 2-terhubung.</p></li>
+<li><p>graf 2-terhubung-sisi yang bukan 3-terhubung-sisi.</p></li>
+<li><p>graf 3-terhubung-sisi yang bukan 2-terhubung-sisi.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.13</p>
+<ol>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf <span class="math inline">\(k\)</span>-terhubung dan <span class="math inline">\(e\)</span> adalah sebuah sisi di <span class="math inline">\(G\)</span>, maka <span class="math inline">\(G - e\)</span> adalah <span class="math inline">\((k - 1)\)</span>-terhubung.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf <span class="math inline">\(k\)</span>-terhubung-sisi dan <span class="math inline">\(e\)</span> adalah sebuah sisi di <span class="math inline">\(G\)</span>, maka <span class="math inline">\(G - e\)</span> adalah <span class="math inline">\((k - 1)\)</span>-terhubung-sisi.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.14</p>
+<ol>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf <span class="math inline">\(k\)</span>-terhubung, maka <span class="math inline">\(G + K_1\)</span> adalah <span class="math inline">\((k + 1)\)</span>-terhubung.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf <span class="math inline">\(k\)</span>-terhubung-sisi, maka <span class="math inline">\(G + K_1\)</span> adalah <span class="math inline">\((k + 1)\)</span>-terhubung-sisi.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.15</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf berorde <span class="math inline">\(n\)</span> dan let <span class="math inline">\(k\)</span> bilangan bulat dengan <span class="math inline">\(1 \leq k \leq n - 1\)</span>. Buktikan bahwa jika <span class="math inline">\(\delta(G) \geq (n + k - 2)/2\)</span>, maka <span class="math inline">\(G\)</span> adalah <span class="math inline">\(k\)</span>-terhubung.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 4.16</p><p>Berikan sebuah contoh graf <span class="math inline">\(G\)</span> dengan sifat-sifat berikut, atau jelaskan mengapa contoh tersebut tidak ada.</p>
+<ol>
+<li><p><span class="math inline">\(\kappa(G) = 2\)</span>, <span class="math inline">\(\lambda(G) = 3\)</span> dan <span class="math inline">\(\delta(G) = 4\)</span></p></li>
+<li><p><span class="math inline">\(\kappa(G) = 3\)</span>, <span class="math inline">\(\lambda(G) = 2\)</span> dan <span class="math inline">\(\delta(G) = 4\)</span></p></li>
+<li><p><span class="math inline">\(\kappa(G) = 3\)</span>, <span class="math inline">\(\lambda(G) = 3\)</span> dan <span class="math inline">\(\delta(G) = 2\)</span></p></li>
+<li><p><span class="math inline">\(\kappa(G) = 2\)</span>, <span class="math inline">\(\lambda(G) = 2\)</span> dan <span class="math inline">\(\delta(G) = 3\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.17</p><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf berorde <span class="math inline">\(n\)</span> sedemikian sehingga <span class="math inline">\(\delta(G) \geq (n - 1)/2\)</span>, maka <span class="math inline">\(\lambda(G) = \delta(G)\)</span>.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 4.18</p><p>Buktikan atau sangkal:</p>
+<ol>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf dengan <span class="math inline">\(\kappa(G) = k \geq 1\)</span>, maka <span class="math inline">\(G - U\)</span> terputus untuk setiap himpunan <span class="math inline">\(U\)</span> yang berisi <span class="math inline">\(k\)</span> titik di <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf dengan <span class="math inline">\(\lambda(G) = k \geq 1\)</span>, maka <span class="math inline">\(G - X\)</span> terputus untuk setiap himpunan <span class="math inline">\(X\)</span> yang berisi <span class="math inline">\(k\)</span> sisi di <span class="math inline">\(G\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.19</p>
+<ol>
+<li><p>Tunjukkan bahwa jika <span class="math inline">\(G\)</span> adalah graf 0-regular, maka <span class="math inline">\(\kappa(G) = \lambda(G)\)</span>.</p></li>
+<li><p>Tunjukkan bahwa jika <span class="math inline">\(G\)</span> adalah graf 1-regular, maka <span class="math inline">\(\kappa(G) = \lambda(G)\)</span>.</p></li>
+<li><p>Tunjukkan bahwa jika <span class="math inline">\(G\)</span> adalah graf 2-regular, maka <span class="math inline">\(\kappa(G) = \lambda(G)\)</span>.</p></li>
+<li><p>Berdasarkan (a) - (c) dan fakta bahwa \(\kappa(G)=\lambda(G)\) untuk setiap graf 3-reguler, jika <span class="math inline">\(G\)</span> adalah graf <span class="math inline">\(r\)</span>-regular dengan <span class="math inline">\(0 \leq r \leq 3\)</span>, maka <span class="math inline">\(\kappa(G) = \lambda(G)\)</span>. Temukan bilangan bulat positif terkecil <span class="math inline">\(r\)</span> sedemikian sehingga terdapat graf <span class="math inline">\(r\)</span>-regular <span class="math inline">\(G\)</span> dengan <span class="math inline">\(\kappa(G) \neq \lambda(G)\)</span>. Verifikasi jawaban Anda.</p></li>
+<li><p>Temukan bilangan bulat positif terkecil <span class="math inline">\(r\)</span> sedemikian sehingga terdapat graf <span class="math inline">\(r\)</span>-regular <span class="math inline">\(G\)</span> dengan <span class="math inline">\(\lambda(G) \geq \kappa(G) + 2\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.20</p><p>Berikan sebuah contoh:</p>
+<ol>
+<li><p>sebuah graf terhubung <span class="math inline">\(G\)</span> sedemikian sehingga setiap titik di <span class="math inline">\(G\)</span> termuat dalam suatu himpunan titik pemutus minimum, tetapi terdapat sisi di <span class="math inline">\(G\)</span> yang tidak termuat dalam himpunan sisi pemutus minimum manapun.</p></li>
+<li><p>sebuah graf terhubung <span class="math inline">\(H\)</span> sedemikian sehingga setiap sisi di <span class="math inline">\(H\)</span> termuat dalam suatu himpunan sisi pemutus minimum, tetapi terdapat titik di <span class="math inline">\(H\)</span> yang tidak termuat dalam himpunan titik pemutus minimum manapun.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4.21</p><p>Dalam graf <span class="math inline">\(G\)</span> pada gambar, titik-titik merepresentasikan persimpangan jalan dan sisi-sisi merepresentasikan jalan raya.</p>
+<figure>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg04-010.svg"/></figure>
+</figure>
+</div>
+<div class="box blk">
+<ol>
+<li><p>Berapakah nilai maksimum <span class="math inline">\(k\)</span> sedemikian rupa sehingga jika perbaikan jalan dilakukan secara bersamaan pada sebarang <span class="math inline">\(k\)</span> jalan (sehingga jalan tersebut tidak dapat dilewati), perjalanan antar setiap pasang persimpangan masih dapat dilakukan?</p></li>
+<li><p>Berapakah nilai maksimum <span class="math inline">\(k\)</span> sedemikian rupa sehingga jika perbaikan persimpangan dilakukan secara bersamaan pada sebarang <span class="math inline">\(k\)</span> persimpangan (membuat persimpangan tersebut tidak dapat digunakan), perjalanan antar setiap pasang persimpangan yang tidak sedang diperbaiki masih dapat dilakukan?</p></li>
+</ol>
+</div>

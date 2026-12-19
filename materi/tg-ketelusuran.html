@@ -1,0 +1,86 @@
+<p class="intro">Bab ini kembali ke masalah jembatan Königsberg dari Bab 1, kini dengan bekal derajat dan keterhubungan. Graf Euler memuat sirkuit yang melalui setiap sisi tepat sekali dan memiliki karakterisasi sederhana melalui derajat titik. Graf Hamilton memuat sikel yang mengunjungi setiap titik tepat sekali dan hanya memiliki syarat cukup.</p>
+<h2>Graf Euler</h2><p class="lead">Masalah jembatan Königsberg menanyakan apakah setiap sisi dapat dilalui tepat satu kali. Bagian ini mendefinisikan sirkuit Euler dan jejak Euler, lalu menyajikan syarat perlu dan cukup keberadaannya.</p>
+<h3>Motivasi</h3>
+<p>Permasalahan jalan-jalan di sebuah kompleks perumahan dapat direpresentasikan secara natural menggunakan graf. Titik (vertex) merepresentasikan persimpangan jalan, dan sisi (edge) merepresentasikan jalan itu sendiri. Pertanyaan utama bagi pengantar surat: Apakah ada rute berupa sirkuit yang melewati setiap jalan tepat satu kali? Rute pengantar surat ini memotivasi konsep yang akan kita pelajari, di mana kita mencari sirkuit yang memuat seluruh sisi dari graf <span class="math inline">\(G\)</span>.</p>
+<h3>Sirkuit Euler dan Graf Euler</h3><p class="lead">Pertanyaan pada masalah jembatan Königsberg dapat dirumuskan dalam bahasa graf sebagai berikut.</p>
+<div class="box def"><p class="lb">Definisi 5.1 (Sirkuit Euler)</p><p>Sebuah sirkuit <span class="math inline">\(C\)</span> dalam graf <span class="math inline">\(G\)</span> disebut <strong>Sirkuit Euler</strong> jika <span class="math inline">\(C\)</span> memuat setiap sisi dari <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box def"><p class="lb">Definisi 5.2 (Graf Euler)</p><p>Sebuah graf terhubung yang memuat Sirkuit Euler disebut <strong>Graf Euler</strong>.</p>
+</div>
+<p>Karena tidak ada sisi yang diulang dalam sebuah sirkuit, maka setiap sisi muncul tepat satu kali dalam Sirkuit Euler. Penelusuran hanya dilakukan pada graf yang terhubung (berupa satu komponen tak-trivial).</p>
+<h3>Algoritma Fleury</h3>
+<p>(1) Pilih sembarang titik <span class="math inline">\(u\)</span> di <span class="math inline">\(V(G)\)</span> sebagai titik awal. Masukkan titik <span class="math inline">\(u\)</span> ke dalam barisan lintasan <span class="math inline">\(C\)</span>. (2) Pilih sebuah sisi <span class="math inline">\(e = uv\)</span> yang bersisian dengan titik <span class="math inline">\(u\)</span> saat ini, sedemikian sehingga sisi <span class="math inline">\(e\)</span> <strong>bukan jembatan</strong> pada sisa graf <span class="math inline">\(G\)</span>, kecuali tidak ada alternatif sisi lain yang dapat dipilih. Tulis <span class="math inline">\(C=C\cup \{e,v\}\)</span>. (3) Jadikan <span class="math inline">\(v\)</span> sebagai titik <span class="math inline">\(u\)</span> yang baru (titik awal langkah berikutnya). Jika <span class="math inline">\(G\)</span> masih memiliki sisi, kembali ke <strong>Langkah 2</strong>. Jika seluruh sisi telah terhapus, algoritma berhenti dan <span class="math inline">\(C\)</span> adalah Sirkuit Euler yang dicari.</p>
+<p class="lead">Graf berikut memuat sirkuit Euler, yang dapat ditemukan, misalnya, dengan algoritma Fleury.</p><div class="box ex"><p class="lb">Contoh 5.1</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-001.svg"/></figure><details class="pb"><summary>Lihat pembahasan</summary><p>Graf di atas memuat sirkuit: <span class="math inline">\(C = (v_1, v_2, v_3, v_4, v_5, v_6, v_7, v_2, v_4, v_7, v_8, v_6, v_9, v_8, v_{11}, v_9, v_{10}, v_{11}, v_1)\)</span>.</p></details></div>
+<h3>Jejak Euler dan Graf Semi-Euler</h3><p class="lead">Jika titik awal dan titik akhir tidak harus sama, diperoleh pengertian jejak Euler.</p>
+<div class="box def"><p class="lb">Definisi 5.3 (Jejak Euler)</p><p>Untuk sebuah graf terhubung <span class="math inline">\(G\)</span>, sebuah jejak terbuka (open trail) yang memuat setiap sisi dari <span class="math inline">\(G\)</span> disebut sebagai <strong>Jejak Euler</strong>.</p>
+</div>
+<div class="box def"><p class="lb">Definisi 5.4 (Graf Semi-Euler)</p><p>Graf yang memiliki Jejak Euler namun tidak memiliki Sirkuit Euler sering dikenal dengan sebutan <strong>Graf Semi-Euler</strong>.</p>
+</div>
+<p class="lead">Gambar berikut memperlihatkan jejak Euler pada sebuah graf semi-Euler.</p><div class="box ex"><p class="lb">Contoh 5.2</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-002.svg"/></figure><details class="pb"><summary>Lihat pembahasan</summary><p>Graf <span class="math inline">\(G\)</span> di atas memuat Jejak Euler. Jejak tersebut adalah: <span class="math inline">\(T = (u, s, t, u, v, w, y, u, w, x, z, w)\)</span>. Perhatikan bahwa jejak dimulai pada titik <span class="math inline">\(u\)</span> dan berakhir pada titik <span class="math inline">\(w\)</span>.</p></details></div>
+<h3>Karakterisasi Graf Euler</h3><p class="lead">Keberadaan sirkuit Euler ternyata sepenuhnya ditentukan oleh derajat titik.</p>
+<div class="box thm"><p class="lb">Teorema 5.1</p><p>Sebuah graf terhubung tak-trivial <span class="math inline">\(G\)</span> adalah Graf Euler jika dan hanya jika setiap titik dari <span class="math inline">\(G\)</span> memiliki derajat genap.</p>
+</div>
+<h3>Karakterisasi Graf Semi Euler</h3><p class="lead">Karakterisasi serupa berlaku untuk jejak Euler.</p>
+<div class="box thm"><p class="lb">Akibat 5.1</p><p>Sebuah graf terhubung <span class="math inline">\(G\)</span> memuat Jejak Euler jika dan hanya jika <strong>tepat ada dua titik</strong> pada <span class="math inline">\(G\)</span> yang memiliki derajat ganjil. Lebih lanjut, setiap Jejak Euler pada <span class="math inline">\(G\)</span> pasti berawal dari salah satu titik berderajat ganjil tersebut dan berakhir pada titik berderajat ganjil yang lainnya.</p>
+</div>
+<h2>Graf Hamilton</h2><p class="lead">Masalah serupa untuk titik menanyakan apakah setiap titik dapat dikunjungi tepat satu kali. Bagian ini membahas sikel dan lintasan Hamilton, syarat perlu, serta syarat cukup dari Ore dan Dirac.</p>
+<h3>Sikel Hamilton dan Graf Hamilton</h3><p class="lead">Masalah serupa untuk titik menanyakan apakah ada sikel yang mengunjungi setiap titik tepat satu kali.</p>
+<div class="box def"><p class="lb">Definisi 5.5 (Sikel Hamilton)</p><p>Sebuah sikel dalam graf <span class="math inline">\(G\)</span> yang memuat setiap titik dari <span class="math inline">\(G\)</span> disebut sebagai <strong>Sikel Hamilton</strong> dari <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box def"><p class="lb">Definisi 5.6 (Graf Hamilton)</p><p>Sebuah graf yang memuat Sikel Hamilton disebut <strong>Graf Hamilton</strong>.</p>
+</div>
+<p>Dengan kata lain, Sikel Hamilton dari <span class="math inline">\(G\)</span> adalah sikel merentang (spanning cycle) dari graf <span class="math inline">\(G\)</span>. Graf lengkap <span class="math inline">\(K_n\)</span> untuk <span class="math inline">\(n \ge 3\)</span> adalah contoh dari Graf Hamilton.</p>
+<p class="lead">Gambar berikut memperlihatkan graf yang memuat sikel Hamilton.</p><div class="box ex"><p class="lb">Contoh 5.3</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-003.svg"/></figure><details class="pb"><summary>Lihat pembahasan</summary><p>Salah satu sikel yang terbentuk adalah: <span class="math inline">\(C = (\text{R4}, \text{R2}, \text{R1}, \text{R6}, \text{R7}, \text{R3}, \text{R8}, \text{R12}, \text{R11}, \text{R15}, \text{R14}, \text{R10}, \text{R13}, \text{R9}, \text{R5}, \text{R4})\)</span>.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-004.svg"/></figure><p>Graf bipartit lengkap <span class="math inline">\(K_{3,3}\)</span> di atas adalah Graf Hamilton. Sikel Hamilton yang terbentuk (garis biru) adalah: <span class="math inline">\(C = (u, x, v, y, w, z, u)\)</span>. Menggambar ulang graf (sebelah kanan) memudahkan kita melihat sikel merentangnya berbentuk heksagonal (segi enam).</p></details></div>
+<p class="lead">Tidak semua graf memiliki sikel Hamilton. Contoh berikut menunjukkan cara membuktikan bahwa sebuah graf bukan graf Hamilton.</p><div class="box ex"><p class="lb">Contoh 5.4</p><p>Perhatikan gambar berikut.</p><figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-005.svg"/></figure><details class="pb"><summary>Lihat pembahasan</summary><p>Andaikan graf di atas memuat Sikel Hamilton <span class="math inline">\(C\)</span>. Karena titik <span class="math inline">\(t\)</span> berderajat 2, maka kedua sisi <span class="math inline">\(tu\)</span> dan <span class="math inline">\(tz\)</span> <strong>harus</strong> masuk ke dalam sikel <span class="math inline">\(C\)</span>. Dengan alasan yang sama, sisi <span class="math inline">\(xy\)</span> dan <span class="math inline">\(xz\)</span> juga <strong>harus</strong> berada di <span class="math inline">\(C\)</span>. Begitu pula sisi <span class="math inline">\(vw\)</span> dan <span class="math inline">\(vz\)</span>. Akibatnya, titik <span class="math inline">\(z\)</span> akan dilewati oleh <strong>tiga</strong> sisi yang berada dalam sikel <span class="math inline">\(C\)</span> (<span class="math inline">\(tz, xz, vz\)</span>), yang mana hal ini <strong>mustahil</strong> (setiap titik dalam sikel harus berderajat tepat 2).</p></details></div>
+<h3>Lintasan Hamilton dan Graf Semi-Hamilton</h3><p class="lead">Jika penelusurannya tidak harus kembali ke titik awal, diperoleh lintasan Hamilton.</p>
+<div class="box def"><p class="lb">Definisi 5.7 (Lintasan Hamilton)</p><p>Sebuah lintasan (path) dalam graf <span class="math inline">\(G\)</span> yang memuat setiap titik dari <span class="math inline">\(G\)</span> disebut <strong>Lintasan Hamilton</strong> dalam <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box def"><p class="lb">Definisi 5.8 (Graf Semi-Hamilton)</p><p>Sebuah graf yang memuat Lintasan Hamilton disebut <strong>Graf Semi-Hamilton</strong>.</p>
+</div>
+<p>Jika sebuah graf memuat Sikel Hamilton, maka graf tersebut pasti memuat Lintasan Hamilton. Namun, graf yang memiliki Lintasan Hamilton belum tentu memiliki Sikel Hamilton. Contohnya adalah graf lintasan <span class="math inline">\(P_n\)</span> yang jelas memuat Lintasan Hamilton tetapi tidak memuat sikel sama sekali.</p>
+<h3>Syarat Perlu untuk Graf Hamilton</h3><p class="lead">Berbeda dengan graf Euler, belum diketahui karakterisasi graf Hamilton yang mudah diperiksa. Yang tersedia adalah syarat perlu dan syarat cukup.</p>
+<div class="box thm"><p class="lb">Teorema 5.2</p><p>Jika <span class="math inline">\(G\)</span> adalah Graf Hamilton, maka untuk setiap himpunan sejati tak kosong <span class="math inline">\(S\)</span> dari titik-titik di <span class="math inline">\(G\)</span>, berlaku: <span class="math display">\[k(G - S) \le |S|\]</span></p>
+</div>
+<div class="box thm"><p class="lb">Akibat 5.2</p><p>Jika sebuah graf <span class="math inline">\(G\)</span> memuat titik pemutus (cut-vertex), maka <span class="math inline">\(G\)</span> tidak mungkin merupakan Graf Hamilton.</p>
+</div>
+<h3>Syarat Cukup Graf Hamilton</h3><p class="lead">Syarat cukup yang paling dikenal didasarkan pada derajat titik.</p>
+<div class="box thm"><p class="lb">Teorema 5.3 (Ore)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf dengan orde <span class="math inline">\(n \ge 3\)</span>. Jika <span class="math display">\[\deg u + \deg v \ge n\]</span> untuk setiap pasang titik <span class="math inline">\(u, v\)</span> yang <strong>tidak bertetangga</strong> pada <span class="math inline">\(G\)</span>, maka <span class="math inline">\(G\)</span> adalah Graf Hamilton.</p>
+</div>
+<div class="box thm"><p class="lb">Akibat 5.3 (Dirac)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf dengan orde <span class="math inline">\(n \ge 3\)</span>. Jika <span class="math display">\[\deg v \ge n/2\]</span> untuk setiap titik <span class="math inline">\(v\)</span> pada <span class="math inline">\(G\)</span>, maka <span class="math inline">\(G\)</span> adalah Graf Hamilton.</p>
+</div>
+<h2>Latihan</h2><p>Soal-soal berikut melatih konsep pada bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
+<div class="box soal"><p class="lb">Soal 5.1</p><p>Apakah graph berikut graph Euler? Semi-Euler? Mengapa?</p>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-006.svg"/></figure>
+</div>
+<div class="box soal"><p class="lb">Soal 5.2</p><p>a) Apakah graph komplit <span class="math inline">\(K_n\)</span> graph Euler? Jelaskan!<br/>
+b) Apakah syaratnya agar graph bipartisi komplit <span class="math inline">\(K_{m,n}\)</span> Euler?<br/>
+c) Mungkinkah graph bipartisi komplit <span class="math inline">\(K_{m,n}\)</span> semi-Euler? Jelaskan!</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.3</p><p>a) Jika graph <span class="math inline">\(G\)</span> memuat titik-pemutus, mungkinkah <span class="math inline">\(G\)</span> Euler? SemiEuler?<br/>
+b) Jika graph <span class="math inline">\(G\)</span> memuat sisi-pemutus, mungkinkah <span class="math inline">\(G\)</span> Euler? Semi Euler?</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.4</p><p>Jika <span class="math inline">\(G\)</span> graph terhubung dan memiliki tepat <span class="math inline">\(2k\)</span> titik berderajat ganjil dengan <span class="math inline">\(k \ge 1\)</span>, tunjukkan bahwa terdapat <span class="math inline">\(k\)</span> jejak-buka di <span class="math inline">\(G\)</span> sedemikian hingga setiap sisi <span class="math inline">\(G\)</span> terletak di tepat satu jejak-jejak tersebut.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.5</p><p>Gambar berikut menunjukkan daerah lantai sebuah rumah. Tanda <span class="math inline">\(-||-\)</span> berarti “pintu”.</p>
+<figure>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-007.svg"/></figure>
+</figure>
+<p>Seorang anak ingin memasuki rumah lewat pintu ’<span class="math inline">\(O\)</span>’ (<span class="math inline">\(O\)</span> adalah salah satu pintu luar), kemudian ia ingin menelusuri semua pintu sedemikian hingga setiap pintu ditelusuri tepat satu kali. Bisakah hal itu dia lakukan? Jika bisa bagaimana strateginya?</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.6</p><p>Apakah graph berikut graph Hamilton? Semi-Hamilton?</p>
+<figure class="tzf"><img alt="Ilustrasi" class="tz" loading="lazy" src="fig/tg05-008.svg"/></figure>
+</div>
+<div class="box soal"><p class="lb">Soal 5.7</p><p>Jika graph G Hamilton, tunjukkan bahwa G tidak memuat titik-pemutus.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.8</p><p>Misalkan graph G bipartisi dengan bipartisi (A,B). Jika G semi-Hamilton dan lintasan Hamilton di G berawal dan berakhir di partisi yang sama, tunjukkan bahwa <span class="math inline">\(\vert{}A\vert{} = \vert{}B\vert{} \pm 1\)</span>.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.9</p><p>(a) Misalkan G graph sederhana dengan n titik. Jika G mempunyai paling sedikit <span class="math inline">\(\binom{n-1}{2} + 2\)</span> sisi, buktikan graph G Hamilton.<br/>
+(b) Tunjukkan bahwa pernyataan (a) salah jika syarat <span class="math inline">\(\binom{n-1}{2} + 2\)</span> diganti dengan <span class="math inline">\(\binom{n-1}{2} + 1\)</span>.<br/>
+</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.10</p><p>Carilah “Tour sebuah bidak kuda” pada papan catur. Dengan kata lain carilah strategi perjalanan sebuah bidak kuda pada papan catur, agar semua ‘kotak’ dilewati tepat satu kali.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.11</p><p>Tunjukkan bahwa jika graph <span class="math inline">\(G\)</span> sederhana dengan n titik sedemikian hingga <span class="math inline">\(\deg(u) + \deg(v) \ge n-1\)</span> untuk setiap dua titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> yang tidak berhubungan langsung maka graph G memuat lintasan Hamilton.</p>
+</div>
+<div class="box soal"><p class="lb">Soal 5.12</p><p>Jika graph <span class="math inline">\(G\)</span> sederhana dan Hamilton, tunjukkan bahwa untuk setiap <span class="math inline">\(S\)</span> himpunan bagian sejati <span class="math inline">\(V(G)\)</span>, banyaknya komponen <span class="math inline">\(G - S\)</span> tidak pernah melebihi <span class="math inline">\(|S|\)</span>.</p>
+</div>
