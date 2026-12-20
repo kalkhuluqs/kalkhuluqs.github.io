@@ -1,0 +1,89 @@
+<p class="intro">Barisan dan deret tak hingga merupakan alat untuk menyatakan bilangan dan fungsi sebagai limit dari proses penjumlahan tanpa akhir. Bab ini membahas barisan bilangan real beserta kekonvergenannya, kemudian deret tak hingga sebagai limit barisan jumlah parsial. Deret geometri dan deret teleskopik menjadi contoh utama, sedangkan uji suku ke-<span class="math inline">\(n\)</span> menjadi alat pertama untuk mengenali deret yang divergen.</p>
+<h2>Barisan</h2>
+<p class="lead">Barisan adalah fungsi yang daerah asalnya bilangan asli.</p>
+<div class="box def"><p class="lb">Definisi 16.1 (Barisan)</p>
+<p><b>Barisan</b> bilangan real adalah fungsi <span class="math inline">\(a\colon\mathbb N\to\mathbb R\)</span>. Nilai <span class="math inline">\(a(n)\)</span> ditulis <span class="math inline">\(a_n\)</span> dan disebut <b>suku ke-<span class="math inline">\(n\)</span></b>; barisannya ditulis <span class="math inline">\(\{a_n\}\)</span> atau <span class="math inline">\(\{a_n\}_{n=1}^{\infty}\)</span>.</p>
+</div>
+<p>Barisan dapat diberikan oleh rumus suku umum, misalnya <span class="math inline">\(a_n=\dfrac{(-1)^{n+1}}{n}\)</span>, atau secara <b>rekursif</b>, misalnya barisan Fibonacci <span class="math inline">\(a_1=a_2=1\)</span>, <span class="math inline">\(a_{n+1}=a_n+a_{n-1}\)</span>.</p>
+<div class="box def"><p class="lb">Definisi 16.2 (Kekonvergenan barisan)</p>
+<p>Barisan <span class="math inline">\(\{a_n\}\)</span> <b>konvergen</b> ke <span class="math inline">\(L\)</span> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> terdapat bilangan asli <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(|a_n-L|&lt;\varepsilon\)</span> untuk semua <span class="math inline">\(n&gt;N\)</span>. Ditulis <span class="math inline">\(\lim_{n\to\infty}a_n=L\)</span>. Barisan yang tidak konvergen disebut <b>divergen</b>. Barisan <b>divergen ke tak hingga</b> jika untuk setiap <span class="math inline">\(M\)</span> terdapat <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(a_n&gt;M\)</span> untuk semua <span class="math inline">\(n&gt;N\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kd16-1.svg" alt="Suku-suku barisan (-1) pangkat n+1 per n yang berosilasi dan masuk ke pita sekitar 0"><figcaption>Suku-suku <span class="math inline">\(a_n=\dfrac{(-1)^{n+1}}{n}\)</span> akhirnya berada di dalam pita <span class="math inline">\(0\pm\varepsilon\)</span>.</figcaption></figure>
+<div class="box thm"><p class="lb">Teorema 16.1 (Hukum limit barisan)</p>
+<p>Jika <span class="math inline">\(\lim a_n=A\)</span> dan <span class="math inline">\(\lim b_n=B\)</span>, maka <span class="math inline">\(\lim(a_n\pm b_n)=A\pm B\)</span>, <span class="math inline">\(\lim ka_n=kA\)</span>, <span class="math inline">\(\lim a_nb_n=AB\)</span>, dan <span class="math inline">\(\lim\dfrac{a_n}{b_n}=\dfrac AB\)</span> jika <span class="math inline">\(B\neq0\)</span>. Berlaku pula teorema apit untuk barisan, dan jika <span class="math inline">\(f\)</span> kontinu di <span class="math inline">\(A\)</span>, maka <span class="math inline">\(\lim f(a_n)=f(A)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 16.2 (Barisan dari fungsi)</p>
+<p>Jika <span class="math inline">\(f\)</span> terdefinisi untuk <span class="math inline">\(x\ge n_0\)</span>, <span class="math inline">\(a_n=f(n)\)</span> untuk <span class="math inline">\(n\ge n_0\)</span>, dan <span class="math inline">\(\lim_{x\to\infty}f(x)=L\)</span>, maka <span class="math inline">\(\lim_{n\to\infty}a_n=L\)</span>.</p>
+</div>
+<p>Teorema ini memungkinkan penggunaan aturan L’Hôpital untuk limit barisan. Limit-limit berikut sering muncul (<span class="math inline">\(x\)</span> tetap):
+<span class="math display">\[\lim\frac{\ln n}{n}=0,\quad\lim\sqrt[n]n=1,\quad\lim x^{1/n}=1\ (x&gt;0),\quad\lim x^n=0\ (|x|&lt;1),\quad\lim\left(1+\frac xn\right)^n=e^x,\quad\lim\frac{x^n}{n!}=0.\]</span></p>
+<div class="box ex"><p class="lb">Contoh 16.1</p>
+<p>Tentukan kekonvergenan barisan (a) <span class="math inline">\(a_n=\dfrac{3n^2-n}{5n^2+2}\)</span>, (b) <span class="math inline">\(a_n=\dfrac{\cos n}{n}\)</span>, (c) <span class="math inline">\(a_n=\dfrac{2^n}{n!}\)</span>, (d) <span class="math inline">\(a_n=(-1)^n\)</span>, dan (e) <span class="math inline">\(a_n=\left(\dfrac{n+1}{n}\right)^{n}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Bagi dengan <span class="math inline">\(n^2\)</span>: <span class="math inline">\(a_n=\dfrac{3-1/n}{5+2/n^2}\to\dfrac35\)</span>.</p>
+<p>(b) <span class="math inline">\(-\dfrac1n\le\dfrac{\cos n}{n}\le\dfrac1n\)</span>, sehingga menurut teorema apit <span class="math inline">\(a_n\to0\)</span>.</p>
+<p>(c) Limit baku dengan <span class="math inline">\(x=2\)</span> memberikan <span class="math inline">\(a_n\to0\)</span>.</p>
+<p>(d) Suku-sukunya bergantian <span class="math inline">\(-1\)</span> dan <span class="math inline">\(1\)</span>, sehingga barisan divergen.</p>
+<p>(e) <span class="math inline">\(a_n=\left(1+\tfrac1n\right)^n\to e\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb">Teorema 16.3 (Teorema barisan monoton)</p>
+<p>Barisan yang monoton dan terbatas pasti konvergen. Secara khusus, barisan naik yang terbatas di atas konvergen ke supremumnya.</p>
+</div>
+<p>Teorema ini merupakan konsekuensi sifat kelengkapan bilangan real, dan sering dipakai untuk barisan rekursif.</p>
+<div class="box ex"><p class="lb">Contoh 16.2</p>
+<p>Barisan didefinisikan oleh <span class="math inline">\(a_1=1\)</span> dan <span class="math inline">\(a_{n+1}=\sqrt{2+a_n}\)</span>. Tunjukkan bahwa barisan ini konvergen dan tentukan limitnya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan induksi, <span class="math inline">\(a_n&lt;2\)</span>: benar untuk <span class="math inline">\(n=1\)</span>, dan jika <span class="math inline">\(a_n&lt;2\)</span> maka <span class="math inline">\(a_{n+1}&lt;\sqrt4=2\)</span>. Barisan juga naik: <span class="math inline">\(a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)&gt;0\)</span>. Menurut teorema barisan monoton, <span class="math inline">\(a_n\to L\)</span> untuk suatu <span class="math inline">\(L\)</span>. Mengambil limit pada kedua ruas relasi rekursif memberikan <span class="math inline">\(L=\sqrt{2+L}\)</span>, yaitu <span class="math inline">\(L^2-L-2=0\)</span>, sehingga <span class="math inline">\(L=2\)</span> (akar <span class="math inline">\(-1\)</span> ditolak karena semua suku positif).</p>
+</details>
+</div>
+<h2>Deret Tak Hingga</h2>
+<p class="lead">Jumlah tak hingga didefinisikan sebagai limit barisan jumlah parsial.</p>
+<div class="box def"><p class="lb">Definisi 16.3 (Deret tak hingga)</p>
+<p>Diberikan barisan <span class="math inline">\(\{a_n\}\)</span>, <b>deret tak hingga</b> <span class="math inline">\(\sum_{n=1}^\infty a_n\)</span> adalah ungkapan <span class="math inline">\(a_1+a_2+a_3+\cdots\)</span>. <b>Jumlah parsial</b> ke-<span class="math inline">\(n\)</span> adalah <span class="math inline">\(s_n=a_1+a_2+\dots+a_n\)</span>. Jika barisan <span class="math inline">\(\{s_n\}\)</span> konvergen ke <span class="math inline">\(S\)</span>, deret dikatakan <b>konvergen</b> dengan <b>jumlah</b> <span class="math inline">\(S\)</span>, ditulis <span class="math inline">\(\sum_{n=1}^\infty a_n=S\)</span>. Jika <span class="math inline">\(\{s_n\}\)</span> divergen, deret dikatakan <b>divergen</b>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 16.4 (Deret geometri)</p>
+<p>Deret geometri <span class="math inline">\(\displaystyle\sum_{n=1}^\infty ar^{n-1}=a+ar+ar^2+\cdots\)</span> dengan <span class="math inline">\(a\neq0\)</span> konvergen jika dan hanya jika <span class="math inline">\(|r|&lt;1\)</span>, dan jumlahnya
+<span class="math display">\[\sum_{n=1}^\infty ar^{n-1}=\frac{a}{1-r}.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(r\neq1\)</span>, <span class="math inline">\(s_n-rs_n=a-ar^n\)</span>, sehingga <span class="math inline">\(s_n=\dfrac{a(1-r^n)}{1-r}\)</span>. Jika <span class="math inline">\(|r|&lt;1\)</span>, <span class="math inline">\(r^n\to0\)</span> dan <span class="math inline">\(s_n\to\dfrac{a}{1-r}\)</span>. Jika <span class="math inline">\(|r|&gt;1\)</span> atau <span class="math inline">\(r=-1\)</span>, barisan <span class="math inline">\(r^n\)</span> divergen sehingga <span class="math inline">\(s_n\)</span> divergen. Jika <span class="math inline">\(r=1\)</span>, <span class="math inline">\(s_n=na\)</span> divergen.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 16.3</p>
+<p>Tentukan jumlah (a) <span class="math inline">\(\displaystyle\sum_{n=0}^\infty\frac{(-1)^n5}{4^n}\)</span> dan nyatakan (b) <span class="math inline">\(0{,}\overline{36}=0{,}363636\ldots\)</span> sebagai pecahan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Deret geometri dengan <span class="math inline">\(a=5\)</span> dan <span class="math inline">\(r=-\tfrac14\)</span>, sehingga jumlahnya <span class="math inline">\(\dfrac{5}{1+1/4}=4\)</span>.</p>
+<p>(b) <span class="math inline">\(0{,}\overline{36}=\dfrac{36}{100}+\dfrac{36}{100^2}+\cdots=\dfrac{36/100}{1-1/100}=\dfrac{36}{99}=\dfrac4{11}\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb">Contoh 16.4</p>
+<p>Tentukan jumlah deret teleskopik <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{1}{n(n+1)}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan pecahan parsial, <span class="math inline">\(\dfrac{1}{n(n+1)}=\dfrac1n-\dfrac1{n+1}\)</span>. Jumlah parsialnya
+<span class="math display">\[s_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots+\left(\frac1n-\frac1{n+1}\right)=1-\frac{1}{n+1},\]</span>
+karena suku-suku di tengah saling menghapus. Jadi deretnya konvergen dengan jumlah 1.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb">Teorema 16.5 (Uji suku ke-<span class="math inline">\(n\)</span> untuk kedivergenan)</p>
+<p>Jika <span class="math inline">\(\sum a_n\)</span> konvergen, maka <span class="math inline">\(a_n\to0\)</span>. Akibatnya, jika <span class="math inline">\(\lim a_n\)</span> tidak ada atau tidak sama dengan nol, maka <span class="math inline">\(\sum a_n\)</span> divergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(s_n\to S\)</span>, maka <span class="math inline">\(s_{n-1}\to S\)</span> juga, sehingga <span class="math inline">\(a_n=s_n-s_{n-1}\to S-S=0\)</span>.</p>
+</div>
+<p>Kebalikannya tidak berlaku. <b>Deret harmonik</b> <span class="math inline">\(\sum\dfrac1n\)</span> memiliki <span class="math inline">\(a_n\to0\)</span> tetapi divergen; hal ini dibuktikan pada bab berikutnya.</p>
+<div class="box ex"><p class="lb">Contoh 16.5</p>
+<p>Tentukan apakah deret berikut divergen menurut uji suku ke-<span class="math inline">\(n\)</span>: (a) <span class="math inline">\(\sum\dfrac{n}{2n+1}\)</span>, (b) <span class="math inline">\(\sum(-1)^{n+1}\)</span>, (c) <span class="math inline">\(\sum\dfrac{1}{n^2}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(\dfrac{n}{2n+1}\to\dfrac12\neq0\)</span>, sehingga divergen. (b) Suku-sukunya tidak menuju nol, sehingga divergen. (c) <span class="math inline">\(\dfrac1{n^2}\to0\)</span>, sehingga uji ini tidak memberi kesimpulan; deret ini ternyata konvergen, sebagaimana akan ditunjukkan pada bab berikutnya.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb">Teorema 16.6 (Sifat deret konvergen)</p>
+<p>Jika <span class="math inline">\(\sum a_n=A\)</span> dan <span class="math inline">\(\sum b_n=B\)</span>, maka <span class="math inline">\(\sum(a_n\pm b_n)=A\pm B\)</span> dan <span class="math inline">\(\sum ka_n=kA\)</span>. Jika <span class="math inline">\(\sum a_n\)</span> konvergen dan <span class="math inline">\(\sum b_n\)</span> divergen, maka <span class="math inline">\(\sum(a_n+b_n)\)</span> divergen. Menambah atau menghapus berhingga banyak suku tidak mengubah kekonvergenan deret (walaupun dapat mengubah jumlahnya).</p>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–3: Suku dan rumus barisan</p><ol start="1"><li>Tuliskan empat suku pertama barisan <span class="math inline">\(a_n=\dfrac{(-1)^nn}{n+2}\)</span>.</li><li>Tentukan rumus suku umum barisan <span class="math inline">\(1,\,-\tfrac14,\,\tfrac19,\,-\tfrac1{16},\ldots\)</span> dan barisan <span class="math inline">\(2,\,5,\,10,\,17,\,26,\ldots\)</span>.</li><li>Tuliskan lima suku pertama barisan rekursif <span class="math inline">\(a_1=1\)</span>, <span class="math inline">\(a_{n+1}=\dfrac{a_n}{n+1}\)</span>, lalu tebak rumus eksplisitnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 4–12: Kekonvergenan barisan</p><ol start="4"><li><span class="math inline">\(a_n=\dfrac{2n^2+1}{3n^2-n}\)</span></li><li><span class="math inline">\(a_n=\dfrac{n}{\sqrt{n^2+4}}\)</span></li><li><span class="math inline">\(a_n=\dfrac{\sin^2n}{2^n}\)</span></li><li><span class="math inline">\(a_n=\sqrt{n+1}-\sqrt n\)</span></li><li><span class="math inline">\(a_n=\dfrac{\ln n}{\sqrt n}\)</span></li><li><span class="math inline">\(a_n=\left(1-\dfrac3n\right)^n\)</span></li><li><span class="math inline">\(a_n=\dfrac{n!}{n^n}\)</span></li><li><span class="math inline">\(a_n=(-1)^n\dfrac{n}{n+1}\)</span></li><li>Tunjukkan bahwa barisan <span class="math inline">\(a_1=2\)</span>, <span class="math inline">\(a_{n+1}=\tfrac12\left(a_n+\dfrac{3}{a_n}\right)\)</span> terbatas di bawah oleh <span class="math inline">\(\sqrt3\)</span>, turun, dan tentukan limitnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–17: Deret geometri dan teleskopik</p><ol start="13"><li>Tentukan jumlah <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{3}{5^n}\)</span> dan <span class="math inline">\(\displaystyle\sum_{n=0}^\infty\frac{2^n-1}{4^n}\)</span>.</li><li>Nyatakan <span class="math inline">\(2{,}\overline{142}\)</span> sebagai pecahan.</li><li>Tentukan semua <span class="math inline">\(x\)</span> agar <span class="math inline">\(\displaystyle\sum_{n=0}^\infty(x-1)^n\)</span> konvergen, beserta jumlahnya.</li><li>Tentukan jumlah <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{2}{(2n-1)(2n+1)}\)</span>.</li><li>Tentukan jumlah <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\ln\frac{n}{n+1}\)</span> atau tunjukkan bahwa deret itu divergen.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 18–20: Uji suku ke-n</p><ol start="18"><li>Tunjukkan bahwa <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{n^2}{n^2+3}\)</span> dan <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\cos\frac1n\)</span> divergen.</li><li>Bola dijatuhkan dari ketinggian 4 m, dan setiap kali memantul ia naik sampai <span class="math inline">\(\tfrac34\)</span> ketinggian sebelumnya. Tentukan total jarak tempuh bola.</li><li>Berikan contoh dua deret divergen <span class="math inline">\(\sum a_n\)</span> dan <span class="math inline">\(\sum b_n\)</span> sehingga <span class="math inline">\(\sum(a_n+b_n)\)</span> konvergen.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 10.1 dan 10.2.</p>

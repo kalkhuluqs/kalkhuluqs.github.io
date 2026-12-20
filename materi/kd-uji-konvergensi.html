@@ -1,0 +1,108 @@
+<p class="intro">Jumlah sebuah deret tak hingga jarang dapat dihitung secara eksplisit. Untungnya, sering kali cukup diketahui apakah deret itu konvergen; jika ya, jumlahnya dapat dihampiri dengan jumlah parsial. Bab ini membahas uji-uji kekonvergenan yang utama: uji integral, uji perbandingan, uji rasio dan uji akar, serta uji deret berganti tanda beserta konsep kekonvergenan mutlak dan bersyarat.</p>
+<h2>Uji Integral</h2>
+<p class="lead">Deret dengan suku positif dapat dibandingkan dengan integral tak wajar fungsi yang bersesuaian.</p>
+<p>Untuk deret dengan suku-suku tak negatif, barisan jumlah parsial <span class="math inline">\(\{s_n\}\)</span> naik. Menurut teorema barisan monoton, deret seperti ini konvergen jika dan hanya jika jumlah parsialnya terbatas di atas. Gagasan ini mendasari semua uji pada dua subbab pertama.</p>
+<div class="box thm"><p class="lb">Teorema 17.1 (Uji integral)</p>
+<p>Misalkan <span class="math inline">\(a_n=f(n)\)</span>, dengan <span class="math inline">\(f\)</span> fungsi kontinu, positif, dan turun untuk <span class="math inline">\(x\ge N\)</span>. Maka deret <span class="math inline">\(\sum_{n=N}^\infty a_n\)</span> dan integral <span class="math inline">\(\int_N^\infty f(x)\,dx\)</span> sama-sama konvergen atau sama-sama divergen.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kd17-1.svg" alt="Persegi panjang dengan tinggi a_n di bawah dan di atas kurva y=f(x)"><figcaption>Jumlah luas persegi panjang dibandingkan dengan luas di bawah kurva <span class="math inline">\(y=f(x)\)</span>.</figcaption></figure>
+<div class="box pf-b">
+<p><i>Bukti.</i> Karena <span class="math inline">\(f\)</span> turun, pada setiap interval <span class="math inline">\([k,k+1]\)</span> berlaku <span class="math inline">\(a_{k+1}\le f(x)\le a_k\)</span>. Integrasi memberikan <span class="math inline">\(a_{k+1}\le\int_k^{k+1}f(x)\,dx\le a_k\)</span>. Menjumlahkan untuk <span class="math inline">\(k=N,\dots,n-1\)</span> menghasilkan
+<span class="math display">\[a_{N+1}+\dots+a_n\le\int_N^nf(x)\,dx\le a_N+\dots+a_{n-1}.\]</span>
+Ketaksamaan kiri menunjukkan jumlah parsial terbatas jika integral konvergen; ketaksamaan kanan menunjukkan jumlah parsial tak terbatas jika integral divergen.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 17.2 (Deret-<span class="math inline">\(p\)</span>)</p>
+<p>Deret <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{1}{n^p}\)</span> konvergen jika <span class="math inline">\(p&gt;1\)</span> dan divergen jika <span class="math inline">\(p\le1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(p\le0\)</span>, suku-sukunya tidak menuju nol. Untuk <span class="math inline">\(p&gt;0\)</span>, fungsi <span class="math inline">\(f(x)=x^{-p}\)</span> positif, kontinu, dan turun. Untuk <span class="math inline">\(p\neq1\)</span>, <span class="math inline">\(\int_1^bx^{-p}\,dx=\dfrac{b^{1-p}-1}{1-p}\)</span>, yang konvergen ke <span class="math inline">\(\dfrac{1}{p-1}\)</span> jika <span class="math inline">\(p&gt;1\)</span> dan menuju <span class="math inline">\(\infty\)</span> jika <span class="math inline">\(p&lt;1\)</span>. Untuk <span class="math inline">\(p=1\)</span>, <span class="math inline">\(\int_1^b\dfrac{dx}{x}=\ln b\to\infty\)</span>.</p>
+</div>
+<p>Kasus <span class="math inline">\(p=1\)</span> memberikan bukti bahwa deret harmonik <span class="math inline">\(\sum\frac1n\)</span> divergen, walaupun sukunya menuju nol.</p>
+<p>Uji integral juga memberikan <b>taksiran sisa</b>. Jika <span class="math inline">\(S=\sum a_n\)</span> konvergen menurut uji integral dan <span class="math inline">\(R_n=S-s_n\)</span>, maka
+<span class="math display">\[\int_{n+1}^\infty f(x)\,dx\le R_n\le\int_n^\infty f(x)\,dx.\]</span></p>
+<div class="box ex"><p class="lb">Contoh 17.1</p>
+<p>Taksirlah <span class="math inline">\(\sum_{n=1}^\infty\dfrac{1}{n^3}\)</span> dengan jumlah sepuluh suku pertama, beserta batas kesalahannya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(s_{10}\approx1{,}19753\)</span>. Dengan <span class="math inline">\(\int_n^\infty x^{-3}\,dx=\dfrac{1}{2n^2}\)</span>, diperoleh <span class="math inline">\(\dfrac{1}{2\cdot121}\le R_{10}\le\dfrac{1}{200}\)</span>, yaitu <span class="math inline">\(0{,}00413\le R_{10}\le0{,}005\)</span>. Jadi <span class="math inline">\(1{,}20166\le S\le1{,}20253\)</span>. (Nilai sebenarnya <span class="math inline">\(1{,}20206\ldots\)</span>)</p>
+</details>
+</div>
+<h2>Uji Perbandingan</h2>
+<p class="lead">Deret positif yang lebih kecil daripada deret konvergen pasti konvergen.</p>
+<div class="box thm"><p class="lb">Teorema 17.3 (Uji perbandingan langsung)</p>
+<p>Misalkan <span class="math inline">\(0\le a_n\le b_n\)</span> untuk semua <span class="math inline">\(n\ge N\)</span>.</p><ol><li>Jika <span class="math inline">\(\sum b_n\)</span> konvergen, maka <span class="math inline">\(\sum a_n\)</span> konvergen.</li><li>Jika <span class="math inline">\(\sum a_n\)</span> divergen, maka <span class="math inline">\(\sum b_n\)</span> divergen.</li></ol>
+</div>
+<div class="box thm"><p class="lb">Teorema 17.4 (Uji perbandingan limit)</p>
+<p>Misalkan <span class="math inline">\(a_n&gt;0\)</span> dan <span class="math inline">\(b_n&gt;0\)</span> untuk <span class="math inline">\(n\ge N\)</span>.</p><ol><li>Jika <span class="math inline">\(\lim\dfrac{a_n}{b_n}=c\)</span> dengan <span class="math inline">\(0&lt;c&lt;\infty\)</span>, maka <span class="math inline">\(\sum a_n\)</span> dan <span class="math inline">\(\sum b_n\)</span> sama-sama konvergen atau sama-sama divergen.</li><li>Jika <span class="math inline">\(\lim\dfrac{a_n}{b_n}=0\)</span> dan <span class="math inline">\(\sum b_n\)</span> konvergen, maka <span class="math inline">\(\sum a_n\)</span> konvergen.</li><li>Jika <span class="math inline">\(\lim\dfrac{a_n}{b_n}=\infty\)</span> dan <span class="math inline">\(\sum b_n\)</span> divergen, maka <span class="math inline">\(\sum a_n\)</span> divergen.</li></ol>
+</div>
+<p>Deret pembanding yang paling sering dipakai adalah deret geometri dan deret-<span class="math inline">\(p\)</span>. Untuk deret dengan suku rasional, pembanding yang tepat diperoleh dengan mempertahankan pangkat tertinggi pembilang dan penyebut.</p>
+<div class="box ex"><p class="lb">Contoh 17.2</p>
+<p>Tentukan kekonvergenan (a) <span class="math inline">\(\sum\dfrac{1}{3^n+n}\)</span>, (b) <span class="math inline">\(\sum\dfrac{\ln n}{n}\)</span>, (c) <span class="math inline">\(\sum\dfrac{2n^2+3n}{\sqrt{5+n^7}}\)</span>, dan (d) <span class="math inline">\(\sum\dfrac{\ln n}{n^2}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(0&lt;\dfrac1{3^n+n}&lt;\dfrac1{3^n}\)</span>, dan deret geometri <span class="math inline">\(\sum3^{-n}\)</span> konvergen. Jadi deretnya konvergen.</p>
+<p>(b) Untuk <span class="math inline">\(n\ge3\)</span>, <span class="math inline">\(\dfrac{\ln n}{n}&gt;\dfrac1n\)</span>, dan deret harmonik divergen. Jadi deretnya divergen.</p>
+<p>(c) Pangkat tertinggi memberikan pembanding <span class="math inline">\(\dfrac{2n^2}{n^{7/2}}=\dfrac{2}{n^{3/2}}\)</span>. Dengan <span class="math inline">\(b_n=n^{-3/2}\)</span>, <span class="math inline">\(\dfrac{a_n}{b_n}=\dfrac{2n^{7/2}+3n^{5/2}}{\sqrt{5+n^7}}\to2\)</span>. Karena <span class="math inline">\(\sum n^{-3/2}\)</span> konvergen (<span class="math inline">\(p=\tfrac32\)</span>), deretnya konvergen.</p>
+<p>(d) Bandingkan dengan <span class="math inline">\(b_n=n^{-3/2}\)</span>: <span class="math inline">\(\dfrac{a_n}{b_n}=\dfrac{\ln n}{n^{1/2}}\to0\)</span>, dan <span class="math inline">\(\sum b_n\)</span> konvergen. Jadi deretnya konvergen.</p>
+</details>
+</div>
+<h2>Uji Rasio dan Uji Akar</h2>
+<p class="lead">Kedua uji ini membandingkan deret dengan deret geometri secara otomatis.</p>
+<div class="box thm"><p class="lb">Teorema 17.5 (Uji rasio)</p>
+<p>Misalkan <span class="math inline">\(\sum a_n\)</span> deret dengan suku positif dan <span class="math inline">\(\displaystyle\rho=\lim_{n\to\infty}\frac{a_{n+1}}{a_n}\)</span>. Deret konvergen jika <span class="math inline">\(\rho&lt;1\)</span>, divergen jika <span class="math inline">\(\rho&gt;1\)</span> atau <span class="math inline">\(\rho=\infty\)</span>, dan uji tidak memberi kesimpulan jika <span class="math inline">\(\rho=1\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 17.6 (Uji akar)</p>
+<p>Misalkan <span class="math inline">\(a_n\ge0\)</span> untuk <span class="math inline">\(n\ge N\)</span> dan <span class="math inline">\(\displaystyle\rho=\lim_{n\to\infty}\sqrt[n]{a_n}\)</span>. Deret konvergen jika <span class="math inline">\(\rho&lt;1\)</span>, divergen jika <span class="math inline">\(\rho&gt;1\)</span> atau <span class="math inline">\(\rho=\infty\)</span>, dan uji tidak memberi kesimpulan jika <span class="math inline">\(\rho=1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk uji rasio dengan <span class="math inline">\(\rho&lt;1\)</span>, pilih <span class="math inline">\(r\)</span> dengan <span class="math inline">\(\rho&lt;r&lt;1\)</span>. Untuk <span class="math inline">\(n\ge N\)</span> yang cukup besar, <span class="math inline">\(a_{n+1}&lt;ra_n\)</span>, sehingga <span class="math inline">\(a_{N+k}&lt;a_Nr^k\)</span>. Deret dibandingkan dengan deret geometri berasio <span class="math inline">\(r\)</span> yang konvergen. Jika <span class="math inline">\(\rho&gt;1\)</span>, suku-sukunya akhirnya naik sehingga tidak menuju nol. Uji akar dibuktikan dengan cara serupa.</p>
+</div>
+<p>Uji rasio paling cocok untuk suku yang memuat faktorial dan pangkat konstan, sedangkan uji akar paling cocok untuk suku berbentuk <span class="math inline">\((\ldots)^n\)</span>. Untuk deret-<span class="math inline">\(p\)</span>, kedua uji memberikan <span class="math inline">\(\rho=1\)</span>; itulah sebabnya uji ini tidak dapat membedakan <span class="math inline">\(\sum\frac1n\)</span> dari <span class="math inline">\(\sum\frac1{n^2}\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 17.3</p>
+<p>Tentukan kekonvergenan (a) <span class="math inline">\(\sum\dfrac{2^n+5}{3^n}\)</span>, (b) <span class="math inline">\(\sum\dfrac{(2n)!}{n!\,n!}\)</span>, (c) <span class="math inline">\(\sum\dfrac{n^2}{2^n}\)</span>, dan (d) <span class="math inline">\(\sum\left(\dfrac{n}{2n+1}\right)^n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Ini jumlah dua deret geometri konvergen, <span class="math inline">\(\sum(2/3)^n\)</span> dan <span class="math inline">\(\sum5(1/3)^n\)</span>, sehingga konvergen. (Uji rasio juga memberikan <span class="math inline">\(\rho=\tfrac23\)</span>.)</p>
+<p>(b) <span class="math inline">\(\dfrac{a_{n+1}}{a_n}=\dfrac{(2n+2)(2n+1)}{(n+1)^2}=\dfrac{2(2n+1)}{n+1}\to4&gt;1\)</span>, sehingga divergen.</p>
+<p>(c) <span class="math inline">\(\sqrt[n]{a_n}=\dfrac{(\sqrt[n]n)^2}{2}\to\dfrac12&lt;1\)</span>, sehingga konvergen.</p>
+<p>(d) <span class="math inline">\(\sqrt[n]{a_n}=\dfrac{n}{2n+1}\to\dfrac12&lt;1\)</span>, sehingga konvergen.</p>
+</details>
+</div>
+<h2>Deret Berganti Tanda</h2>
+<p class="lead">Deret yang tandanya berganti-ganti dapat konvergen walaupun deret nilai mutlaknya divergen.</p>
+<div class="box thm"><p class="lb">Teorema 17.7 (Uji deret berganti tanda)</p>
+<p>Deret <span class="math inline">\(\displaystyle\sum_{n=1}^\infty(-1)^{n+1}u_n=u_1-u_2+u_3-\cdots\)</span> konvergen jika</p><ol><li><span class="math inline">\(u_n&gt;0\)</span> untuk semua <span class="math inline">\(n\)</span>;</li><li><span class="math inline">\(u_{n+1}\le u_n\)</span> untuk semua <span class="math inline">\(n\ge N\)</span>; dan</li><li><span class="math inline">\(u_n\to0\)</span>.</li></ol>
+<p>Selain itu, sisanya memenuhi <span class="math inline">\(|S-s_n|\le u_{n+1}\)</span>, dan <span class="math inline">\(S-s_n\)</span> bertanda sama dengan suku pertama yang tidak dijumlahkan.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jumlah parsial genap <span class="math inline">\(s_{2n}=(u_1-u_2)+(u_3-u_4)+\dots+(u_{2n-1}-u_{2n})\)</span> naik, dan juga <span class="math inline">\(s_{2n}=u_1-(u_2-u_3)-\dots-u_{2n}\le u_1\)</span>. Jadi <span class="math inline">\(s_{2n}\to L\)</span>. Karena <span class="math inline">\(s_{2n+1}=s_{2n}+u_{2n+1}\)</span> dan <span class="math inline">\(u_{2n+1}\to0\)</span>, jumlah parsial ganjil juga menuju <span class="math inline">\(L\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 17.4</p>
+<p>Tunjukkan bahwa deret harmonik berganti tanda <span class="math inline">\(\sum\dfrac{(-1)^{n+1}}{n}\)</span> konvergen, lalu taksirlah jumlahnya dengan kesalahan kurang dari <span class="math inline">\(0{,}1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(u_n=\tfrac1n\)</span> positif, turun, dan menuju nol, sehingga deretnya konvergen. Agar <span class="math inline">\(u_{n+1}&lt;0{,}1\)</span>, cukup <span class="math inline">\(n+1&gt;10\)</span>, misalnya <span class="math inline">\(n=10\)</span>: <span class="math inline">\(s_{10}=1-\tfrac12+\dots-\tfrac1{10}\approx0{,}6456\)</span>, dengan kesalahan kurang dari <span class="math inline">\(\tfrac1{11}\approx0{,}091\)</span>. (Jumlah sebenarnya <span class="math inline">\(\ln2\approx0{,}6931\)</span>.)</p>
+</details>
+</div>
+<div class="box def"><p class="lb">Definisi 17.1 (Kekonvergenan mutlak dan bersyarat)</p>
+<p>Deret <span class="math inline">\(\sum a_n\)</span> <b>konvergen mutlak</b> jika <span class="math inline">\(\sum|a_n|\)</span> konvergen. Deret yang konvergen tetapi tidak konvergen mutlak disebut <b>konvergen bersyarat</b>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 17.8 (Uji kekonvergenan mutlak)</p>
+<p>Jika <span class="math inline">\(\sum|a_n|\)</span> konvergen, maka <span class="math inline">\(\sum a_n\)</span> konvergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(0\le a_n+|a_n|\le2|a_n|\)</span>, sehingga <span class="math inline">\(\sum(a_n+|a_n|)\)</span> konvergen menurut uji perbandingan. Maka <span class="math inline">\(\sum a_n=\sum(a_n+|a_n|)-\sum|a_n|\)</span> konvergen sebagai selisih dua deret konvergen.</p>
+</div>
+<p>Deret harmonik berganti tanda konvergen bersyarat. Perbedaan kedua jenis kekonvergenan ini penting: suku-suku deret konvergen mutlak dapat disusun ulang tanpa mengubah jumlahnya, sedangkan suku-suku deret konvergen bersyarat dapat disusun ulang sehingga jumlahnya menjadi bilangan apa pun yang dikehendaki (Teorema Penyusunan Ulang Riemann).</p>
+<div class="box ex"><p class="lb">Contoh 17.5</p>
+<p>Tentukan apakah deret berikut konvergen mutlak, konvergen bersyarat, atau divergen: (a) <span class="math inline">\(\sum\dfrac{\sin n}{n^2}\)</span>, (b) <span class="math inline">\(\sum\dfrac{(-1)^n}{\sqrt n}\)</span>, dan (c) <span class="math inline">\(\sum\dfrac{(-1)^nn}{n+1}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(\left|\dfrac{\sin n}{n^2}\right|\le\dfrac1{n^2}\)</span>, sehingga deret nilai mutlaknya konvergen; deretnya konvergen mutlak.</p>
+<p>(b) <span class="math inline">\(\sum\dfrac1{\sqrt n}\)</span> divergen (<span class="math inline">\(p=\tfrac12\)</span>), tetapi <span class="math inline">\(\dfrac1{\sqrt n}\)</span> turun dan menuju nol, sehingga deretnya konvergen bersyarat.</p>
+<p>(c) <span class="math inline">\(\dfrac{n}{n+1}\to1\)</span>, sehingga suku-sukunya tidak menuju nol; deretnya divergen.</p>
+</details>
+</div>
+<p>Sebagai rangkuman, langkah-langkah menguji sebuah deret dapat disusun sebagai berikut: periksa apakah suku-sukunya menuju nol; kenali bentuk khusus (geometri, deret-<span class="math inline">\(p\)</span>, teleskopik, berganti tanda); untuk suku positif gunakan uji integral, perbandingan, rasio, atau akar sesuai bentuk sukunya; untuk suku bertanda campuran, periksa kekonvergenan mutlak terlebih dahulu.</p>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Uji integral</p><ol start="1"><li><span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{1}{n^{1{,}01}}\)</span> dan <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{1}{\sqrt[3]{n}}\)</span></li><li><span class="math inline">\(\displaystyle\sum_{n=2}^\infty\frac{1}{n\ln n}\)</span> dan <span class="math inline">\(\displaystyle\sum_{n=2}^\infty\frac{1}{n(\ln n)^2}\)</span></li><li><span class="math inline">\(\displaystyle\sum_{n=1}^\infty ne^{-n^2}\)</span></li><li>Tentukan berapa suku <span class="math inline">\(\sum\frac{1}{n^4}\)</span> yang perlu dijumlahkan agar sisanya kurang dari <span class="math inline">\(10^{-4}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–9: Uji perbandingan langsung dan limit</p><ol start="5"><li><span class="math inline">\(\displaystyle\sum\frac{1}{n^2+5}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{1}{\sqrt n-1}\)</span>, <span class="math inline">\(n\ge2\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{3n+1}{n^3-n+2}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{\sqrt n}{n^2+1}\)</span></li><li><span class="math inline">\(\displaystyle\sum\sin\frac1n\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–14: Uji rasio dan uji akar</p><ol start="10"><li><span class="math inline">\(\displaystyle\sum\frac{n!}{10^n}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{n^3}{3^n}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{(n!)^2}{(2n)!}\)</span></li><li><span class="math inline">\(\displaystyle\sum\left(\frac{2n+3}{3n-1}\right)^n\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{2^n}{n^n}\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Deret berganti tanda dan kekonvergenan mutlak</p><ol start="15"><li><span class="math inline">\(\displaystyle\sum\frac{(-1)^{n+1}}{n^2}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{(-1)^n\ln n}{n}\)</span></li><li><span class="math inline">\(\displaystyle\sum(-1)^n\frac{n^2}{n^2+1}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{\cos n\pi}{n\sqrt n}\)</span></li><li><span class="math inline">\(\displaystyle\sum\frac{(-2)^n}{n!}\)</span></li><li>Taksirlah <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^3}\)</span> dengan kesalahan kurang dari <span class="math inline">\(0{,}001\)</span>.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 10.3–10.6.</p>
