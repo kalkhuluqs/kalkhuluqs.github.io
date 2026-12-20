@@ -1,0 +1,91 @@
+<p class="intro">Sistem persamaan linear muncul di hampir setiap cabang ilmu: rangkaian listrik, keseimbangan reaksi kimia, aliran lalu lintas, hingga model ekonomi. Bab ini memperkenalkan sistem persamaan linear dan cara menuliskannya sebagai matriks yang diperbesar, kemudian membahas eliminasi Gauss dan eliminasi Gauss–Jordan, yaitu metode sistematis untuk menentukan semua penyelesaiannya.</p>
+<h2>Pengantar Sistem Persamaan Linear</h2>
+<p class="lead">Sistem persamaan linear dapat memiliki tepat satu penyelesaian, tak hingga banyak penyelesaian, atau tidak memiliki penyelesaian.</p>
+<div class="box def"><p class="lb">Definisi 1.1 (Persamaan dan sistem persamaan linear)</p>
+<p><b>Persamaan linear</b> dalam peubah <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> adalah persamaan berbentuk
+<span class="math display">\[a_1x_1+a_2x_2+\dots+a_nx_n=b,\]</span>
+dengan <span class="math inline">\(a_1,\dots,a_n\)</span> dan <span class="math inline">\(b\)</span> konstanta, dan <span class="math inline">\(a_i\)</span> tidak semuanya nol. Himpunan berhingga persamaan linear disebut <b>sistem persamaan linear</b> (SPL). Barisan bilangan <span class="math inline">\(s_1,\dots,s_n\)</span> disebut <b>penyelesaian</b> sistem jika substitusi <span class="math inline">\(x_i=s_i\)</span> memenuhi setiap persamaannya.</p>
+</div>
+<p>Persamaan linear tidak memuat hasil kali atau akar peubah, dan peubahnya tidak muncul sebagai argumen fungsi trigonometri, logaritma, atau eksponensial. Jadi <span class="math inline">\(3x-2y+z=7\)</span> linear, sedangkan <span class="math inline">\(xy=1\)</span>, <span class="math inline">\(\sqrt x+y=2\)</span>, dan <span class="math inline">\(\sin x+y=0\)</span> tidak. Jika <span class="math inline">\(b=0\)</span>, persamaannya disebut <b>homogen</b>.</p>
+<p>Untuk dua persamaan dalam dua peubah, setiap persamaan menyatakan sebuah garis di bidang, dan penyelesaian sistem adalah titik potong kedua garis. Ada tepat tiga kemungkinan: kedua garis berpotongan di satu titik, sejajar dan tidak berpotongan, atau berimpit.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/al01-1.svg" alt="Tiga panel: dua garis berpotongan di satu titik, dua garis sejajar, dan dua garis berimpit"><figcaption>Tiga kemungkinan banyaknya penyelesaian sistem dua persamaan linear dua peubah.</figcaption></figure>
+<div class="box thm"><p class="lb">Teorema 1.1 (Banyaknya penyelesaian)</p>
+<p>Setiap sistem persamaan linear memiliki tepat satu penyelesaian, tak hingga banyak penyelesaian, atau tidak memiliki penyelesaian.</p>
+</div>
+<p>Sistem yang memiliki paling sedikit satu penyelesaian disebut <b>konsisten</b>, dan sistem yang tidak memiliki penyelesaian disebut <b>tak konsisten</b>. Teorema ini dibuktikan pada bab Invers Matriks.</p>
+<p>Sistem <span class="math inline">\(m\)</span> persamaan dalam <span class="math inline">\(n\)</span> peubah dapat diringkas dengan <b>matriks yang diperbesar</b>, yaitu tabel koefisien dan konstanta. Sistem
+<span class="math display">\[\begin{aligned}x_1+2x_2-x_3&amp;=2\\2x_1+5x_2+x_3&amp;=15\\-x_1+x_2+4x_3&amp;=13\end{aligned}\qquad\text{ditulis}\qquad\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;2\\2&amp;5&amp;1&amp;15\\-1&amp;1&amp;4&amp;13\end{array}\right].\]</span></p>
+<p>Ada tiga <b>operasi baris elementer</b> yang tidak mengubah himpunan penyelesaian sistem:</p><ol><li>mengalikan sebuah baris dengan konstanta tak nol;</li><li>menukar dua baris;</li><li>menambahkan kelipatan sebuah baris ke baris lain.</li></ol>
+<p>Ketiga operasi ini bersesuaian dengan operasi pada persamaan yang dipelajari di sekolah, dan masing-masing dapat dibalik dengan operasi sejenis.</p>
+<div class="box ex"><p class="lb">Contoh 1.1</p>
+<p>Selesaikan sistem pada matriks yang diperbesar di atas dengan operasi baris elementer.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kurangkan 2 kali baris 1 dari baris 2, dan tambahkan baris 1 ke baris 3:
+<span class="math display">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;2\\0&amp;1&amp;3&amp;11\\0&amp;3&amp;3&amp;15\end{array}\right].\]</span>
+Kurangkan 3 kali baris 2 dari baris 3:
+<span class="math display">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;2\\0&amp;1&amp;3&amp;11\\0&amp;0&amp;-6&amp;-18\end{array}\right].\]</span>
+Baris 3 memberikan <span class="math inline">\(x_3=3\)</span>. Substitusi mundur: <span class="math inline">\(x_2=11-3\cdot3=2\)</span>, dan <span class="math inline">\(x_1=2-2\cdot2+3=1\)</span>. Penyelesaiannya <span class="math inline">\((x_1,x_2,x_3)=(1,2,3)\)</span>.</p>
+</details>
+</div>
+<h2>Eliminasi Gauss dan Gauss–Jordan</h2>
+<p class="lead">Setiap matriks dapat direduksi menjadi bentuk eselon baris, dan dari bentuk itu penyelesaian sistem langsung terbaca.</p>
+<div class="box def"><p class="lb">Definisi 1.2 (Bentuk eselon baris)</p>
+<p>Matriks berada dalam <b>bentuk eselon baris</b> jika</p><ol><li>baris yang seluruhnya nol (jika ada) terletak di bagian bawah;</li><li>pada setiap baris tak nol, entri tak nol pertama adalah 1, yang disebut <b>satu utama</b>;</li><li>satu utama pada baris yang lebih bawah terletak lebih ke kanan daripada satu utama pada baris di atasnya.</li></ol>
+<p>Jika selain itu setiap kolom yang memuat satu utama bernilai nol di semua entri lainnya, matriks itu berada dalam <b>bentuk eselon baris tereduksi</b>.</p>
+</div>
+<p>Peubah yang bersesuaian dengan kolom satu utama disebut <b>peubah utama</b>, dan peubah lainnya disebut <b>peubah bebas</b>. Jika sistem konsisten, peubah bebas dapat diberi nilai sebarang (parameter), dan peubah utama dinyatakan dengan parameter tersebut.</p>
+<div class="box ex"><p class="lb">Contoh 1.2</p>
+<p>Tentukan penyelesaian umum sistem yang matriks diperbesarnya, setelah direduksi, adalah
+<span class="math display">\[\left[\begin{array}{cccc|c}1&amp;0&amp;3&amp;-1&amp;2\\0&amp;1&amp;-2&amp;4&amp;5\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right].\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Peubah utama <span class="math inline">\(x_1,x_2\)</span>, peubah bebas <span class="math inline">\(x_3,x_4\)</span>. Misalkan <span class="math inline">\(x_3=s\)</span> dan <span class="math inline">\(x_4=t\)</span>. Maka
+<span class="math display">\[x_1=2-3s+t,\qquad x_2=5+2s-4t,\qquad x_3=s,\qquad x_4=t,\]</span>
+untuk sebarang bilangan real <span class="math inline">\(s\)</span> dan <span class="math inline">\(t\)</span>. Sistem memiliki tak hingga banyak penyelesaian.</p>
+</details>
+</div>
+<p><b>Eliminasi Gauss</b> mereduksi matriks yang diperbesar menjadi bentuk eselon baris, lalu menyelesaikan sistem dengan substitusi mundur. <b>Eliminasi Gauss–Jordan</b> melanjutkan reduksi sampai bentuk eselon baris tereduksi, sehingga penyelesaian dapat dibaca langsung. Langkah-langkahnya:</p><ol><li>tentukan kolom tak nol paling kiri;</li><li>jika perlu, tukar baris agar entri teratas kolom itu tak nol, lalu jadikan entri itu 1;</li><li>nolkan semua entri di bawahnya dengan menambahkan kelipatan baris teratas;</li><li>tutup baris teratas dan ulangi untuk submatriks yang tersisa sampai diperoleh bentuk eselon baris;</li><li>(Gauss–Jordan) mulai dari baris tak nol terbawah, nolkan entri di atas setiap satu utama.</li></ol>
+<p>Bentuk eselon baris sebuah matriks tidak tunggal, tetapi <b>bentuk eselon baris tereduksinya tunggal</b>.</p>
+<div class="box ex"><p class="lb">Contoh 1.3</p>
+<p>Selesaikan dengan eliminasi Gauss–Jordan:
+<span class="math display">\[\begin{aligned}x+2y-z+w&amp;=3\\2x+4y+z-w&amp;=0\\x+2y+2z-2w&amp;=-3.\end{aligned}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\left[\begin{array}{cccc|c}1&amp;2&amp;-1&amp;1&amp;3\\2&amp;4&amp;1&amp;-1&amp;0\\1&amp;2&amp;2&amp;-2&amp;-3\end{array}\right]\to\left[\begin{array}{cccc|c}1&amp;2&amp;-1&amp;1&amp;3\\0&amp;0&amp;3&amp;-3&amp;-6\\0&amp;0&amp;3&amp;-3&amp;-6\end{array}\right]\to\left[\begin{array}{cccc|c}1&amp;2&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;-1&amp;-2\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right].\]</span>
+Peubah utama <span class="math inline">\(x\)</span> dan <span class="math inline">\(z\)</span>; peubah bebas <span class="math inline">\(y=s\)</span> dan <span class="math inline">\(w=t\)</span>. Penyelesaiannya <span class="math inline">\(x=1-2s\)</span>, <span class="math inline">\(y=s\)</span>, <span class="math inline">\(z=-2+t\)</span>, <span class="math inline">\(w=t\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb">Contoh 1.4</p>
+<p>Tentukan nilai <span class="math inline">\(a\)</span> agar sistem berikut tak konsisten, memiliki tepat satu penyelesaian, atau tak hingga banyak penyelesaian:
+<span class="math display">\[\begin{aligned}x+y+z&amp;=2\\x+2y-z&amp;=1\\2x+3y+(a^2-5)z&amp;=a+1.\end{aligned}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;2\\1&amp;2&amp;-1&amp;1\\2&amp;3&amp;a^2-5&amp;a+1\end{array}\right]\to\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;2\\0&amp;1&amp;-2&amp;-1\\0&amp;1&amp;a^2-7&amp;a-3\end{array}\right]\to\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;2\\0&amp;1&amp;-2&amp;-1\\0&amp;0&amp;a^2-5&amp;a-2\end{array}\right].\]</span>
+Baris terakhir menyatakan <span class="math inline">\((a^2-5)z=a-2\)</span>. Jika <span class="math inline">\(a^2\neq5\)</span>, tepat satu penyelesaian. Jika <span class="math inline">\(a=\pm\sqrt5\)</span>, ruas kanan <span class="math inline">\(\pm\sqrt5-2\neq0\)</span>, sehingga sistem tak konsisten. Tidak ada nilai <span class="math inline">\(a\)</span> yang memberikan tak hingga banyak penyelesaian.</p>
+</details>
+</div>
+<h2>Sistem Homogen</h2>
+<p class="lead">Sistem homogen selalu konsisten, dan memiliki penyelesaian tak trivial jika peubahnya lebih banyak daripada persamaannya.</p>
+<p>Sistem homogen selalu memiliki <b>penyelesaian trivial</b> <span class="math inline">\(x_1=\dots=x_n=0\)</span>. Penyelesaian lain disebut <b>tak trivial</b>.</p>
+<div class="box thm"><p class="lb">Teorema 1.2 (Teorema peubah bebas sistem homogen)</p>
+<p>Jika sistem homogen dengan <span class="math inline">\(n\)</span> peubah memiliki bentuk eselon baris tereduksi dengan <span class="math inline">\(r\)</span> baris tak nol, maka sistem itu memiliki <span class="math inline">\(n-r\)</span> peubah bebas.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 1.3 (Sistem homogen dengan lebih banyak peubah)</p>
+<p>Sistem homogen yang banyak peubahnya lebih besar daripada banyak persamaannya memiliki tak hingga banyak penyelesaian.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bentuk eselon baris tereduksinya memiliki paling banyak <span class="math inline">\(m\)</span> baris tak nol, dengan <span class="math inline">\(m&lt;n\)</span> banyak persamaan. Menurut teorema sebelumnya, ada paling sedikit <span class="math inline">\(n-m\ge1\)</span> peubah bebas, sehingga ada penyelesaian tak trivial, bahkan tak hingga banyak.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 1.5</p>
+<p>Tentukan penyelesaian umum sistem homogen
+<span class="math display">\[\begin{aligned}x_1+2x_2+x_3+2x_4&amp;=0\\2x_1+4x_2+6x_4+x_5&amp;=0\\x_3-x_4-x_5&amp;=0\\x_1+2x_2+x_3+2x_4+x_5&amp;=0.\end{aligned}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Reduksi baris menghasilkan bentuk eselon baris tereduksi
+<span class="math display">\[\left[\begin{array}{ccccc}1&amp;2&amp;0&amp;3&amp;0\\0&amp;0&amp;1&amp;-1&amp;0\\0&amp;0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right].\]</span>
+Peubah utama <span class="math inline">\(x_1,x_3,x_5\)</span>, peubah bebas <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_4=t\)</span>. Penyelesaiannya <span class="math inline">\(x_1=-2s-3t\)</span>, <span class="math inline">\(x_2=s\)</span>, <span class="math inline">\(x_3=t\)</span>, <span class="math inline">\(x_4=t\)</span>, <span class="math inline">\(x_5=0\)</span>. Ada <span class="math inline">\(5-3=2\)</span> peubah bebas, sesuai teorema peubah bebas.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Persamaan linear dan matriks yang diperbesar</p><ol start="1"><li>Tentukan apakah persamaan berikut linear dalam <span class="math inline">\(x,y,z\)</span>: (a) <span class="math inline">\(3x-\sqrt2\,y+z=7\)</span>; (b) <span class="math inline">\(x+yz=1\)</span>; (c) <span class="math inline">\(x^{-1}+y=2\)</span>; (d) <span class="math inline">\(\pi x-z=e\)</span>.</li><li>Tuliskan matriks yang diperbesar dari sistem <span class="math inline">\(2x_1-x_3=4\)</span>, <span class="math inline">\(x_1+x_2+5x_3=0\)</span>, <span class="math inline">\(3x_2-x_3=-2\)</span>.</li><li>Tuliskan sistem persamaan linear yang matriks diperbesarnya <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;0&amp;-2&amp;3&amp;1\\0&amp;2&amp;1&amp;0&amp;-1\\4&amp;-1&amp;0&amp;1&amp;5\end{array}\right]\)</span>.</li><li>Tentukan semua nilai <span class="math inline">\(k\)</span> sehingga sistem <span class="math inline">\(x+ky=2\)</span>, <span class="math inline">\(3x+6y=5\)</span> memiliki tepat satu penyelesaian, tidak memiliki penyelesaian, atau tak hingga banyak penyelesaian, lalu tafsirkan secara geometris.</li><li>Tentukan parabola <span class="math inline">\(y=ax^2+bx+c\)</span> yang melalui titik <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,7)\)</span>, dan <span class="math inline">\((-1,4)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–8: Bentuk eselon</p><ol start="6"><li>Tentukan apakah matriks berikut berbentuk eselon baris, eselon baris tereduksi, atau bukan keduanya: <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;3\\0&amp;1&amp;2\\0&amp;0&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;4&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}0&amp;1&amp;5&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;3\\0&amp;0&amp;2\end{pmatrix}\)</span>.</li><li>Sistem dengan matriks diperbesar <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;-3&amp;0&amp;2&amp;4\\0&amp;0&amp;1&amp;-1&amp;3\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\)</span> sudah tereduksi. Tuliskan penyelesaian umumnya dalam parameter.</li><li>Tuliskan semua kemungkinan bentuk eselon baris tereduksi matriks <span class="math inline">\(2\times2\)</span> (dengan <span class="math inline">\(\ast\)</span> menyatakan sebarang bilangan).</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–14: Eliminasi Gauss dan Gauss–Jordan</p><ol start="9"><li>Selesaikan dengan eliminasi Gauss–Jordan: <span class="math inline">\(x_1-x_2+2x_3=5\)</span>, <span class="math inline">\(2x_1+x_2-x_3=1\)</span>, <span class="math inline">\(x_1+2x_2+x_3=8\)</span>.</li><li>Selesaikan dengan eliminasi Gauss dan substitusi mundur: <span class="math inline">\(2x+4y-2z=6\)</span>, <span class="math inline">\(x+3y+z=7\)</span>, <span class="math inline">\(3x+5y-7z=5\)</span>.</li><li>Selesaikan: <span class="math inline">\(x_1+2x_2-x_3+x_4=3\)</span>, <span class="math inline">\(2x_1+4x_2-x_3+3x_4=7\)</span>, <span class="math inline">\(-x_1-2x_2+2x_3=-2\)</span>.</li><li>Tunjukkan bahwa sistem <span class="math inline">\(x+y-z=2\)</span>, <span class="math inline">\(2x-y+z=1\)</span>, <span class="math inline">\(4x+y-z=6\)</span> tidak konsisten.</li><li>Tentukan nilai <span class="math inline">\(a\)</span> sehingga sistem <span class="math inline">\(x+y+z=1\)</span>, <span class="math inline">\(x+2y+az=3\)</span>, <span class="math inline">\(x+ay+4z=a+1\)</span> tidak memiliki penyelesaian, memiliki tepat satu penyelesaian, atau tak hingga banyak penyelesaian.</li><li>Selesaikan sistem nonlinear <span class="math inline">\(\dfrac2x+\dfrac3y=1\)</span>, <span class="math inline">\(\dfrac4x-\dfrac1y=9\)</span> dengan substitusi <span class="math inline">\(u=1/x\)</span>, <span class="math inline">\(v=1/y\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Sistem homogen</p><ol start="15"><li>Tanpa menghitung, jelaskan mengapa sistem homogen 3 persamaan dengan 5 peubah pasti memiliki penyelesaian tak trivial.</li><li>Selesaikan sistem homogen <span class="math inline">\(x_1+x_2-2x_3=0\)</span>, <span class="math inline">\(2x_1-x_2+x_3=0\)</span>, <span class="math inline">\(x_1-2x_2+3x_3=0\)</span>.</li><li>Tentukan nilai <span class="math inline">\(\lambda\)</span> sehingga sistem <span class="math inline">\((\lambda-3)x+y=0\)</span>, <span class="math inline">\(x+(\lambda-3)y=0\)</span> memiliki penyelesaian tak trivial.</li><li>Buktikan bahwa jika <span class="math inline">\(\mathbf x_1\)</span> dan <span class="math inline">\(\mathbf x_2\)</span> penyelesaian sistem homogen, maka <span class="math inline">\(\mathbf x_1+\mathbf x_2\)</span> dan <span class="math inline">\(k\mathbf x_1\)</span> juga penyelesaian.</li><li>Seimbangkan reaksi kimia <span class="math inline">\(\mathrm{C_3H_8}+\mathrm{O_2}\to\mathrm{CO_2}+\mathrm{H_2O}\)</span> dengan menyusun sistem homogen untuk koefisien-koefisiennya.</li><li>Sebuah jaringan jalan satu arah memiliki tiga simpang dengan aliran masuk dan keluar; jika aliran pada simpang A memenuhi <span class="math inline">\(x_1+x_3=500\)</span>, simpang B <span class="math inline">\(x_1-x_2=100\)</span>, dan simpang C <span class="math inline">\(x_2+x_3=400\)</span>, tentukan semua kemungkinan aliran nonnegatif.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.1 dan 1.2.</p>
