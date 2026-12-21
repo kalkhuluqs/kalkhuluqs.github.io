@@ -1,0 +1,159 @@
+<p class="intro">Analisis Real I memperkenalkan deret dan uji pembanding. Bab ini melanjutkan dengan membedakan kekonvergenan mutlak dan bersyarat, termasuk akibatnya pada penyusunan ulang suku, kemudian membahas uji-uji kekonvergenan mutlak yang lebih tajam (akar, rasio, integral, dan Raabe) serta uji untuk deret yang tidak konvergen mutlak (deret berganti tanda, uji Dirichlet, dan uji Abel). Bab ditutup dengan deret fungsi, khususnya deret pangkat dan deret Taylor.</p>
+<h2>Kekonvergenan Mutlak</h2>
+<p class="lead">Deret yang konvergen mutlak dapat disusun ulang dengan bebas; deret yang konvergen bersyarat tidak.</p>
+<div class="box def"><p class="lb">Definisi 3.1 (Kekonvergenan mutlak dan bersyarat)</p>
+<p>Deret <span class="math inline">\(\sum x_n\)</span> <b>konvergen mutlak</b> jika <span class="math inline">\(\sum|x_n|\)</span> konvergen, dan <b>konvergen bersyarat</b> jika <span class="math inline">\(\sum x_n\)</span> konvergen tetapi <span class="math inline">\(\sum|x_n|\)</span> divergen.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.1 (Kekonvergenan mutlak berakibat kekonvergenan)</p>
+<p>Setiap deret yang konvergen mutlak adalah deret yang konvergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(|x_{n+1}+\dots+x_m|\le|x_{n+1}|+\dots+|x_m|\)</span>, dan ruas kanan dapat dibuat kecil menurut kriteria Cauchy untuk <span class="math inline">\(\sum|x_n|\)</span>.</p>
+</div>
+<p>Deret <span class="math inline">\(\sum\frac{(-1)^{n+1}}n\)</span> konvergen bersyarat; deret <span class="math inline">\(\sum\frac{(-1)^{n+1}}{n^2}\)</span> konvergen mutlak. <b>Pengelompokan</b> suku deret yang konvergen (menyisipkan tanda kurung tanpa mengubah urutan) menghasilkan deret dengan jumlah yang sama, karena jumlah parsial deret baru adalah subbarisan jumlah parsial deret semula. Kebalikannya tidak berlaku: <span class="math inline">\((1-1)+(1-1)+\cdots\)</span> konvergen, sedangkan <span class="math inline">\(\sum(-1)^{n+1}\)</span> divergen.</p>
+<p>Deret <span class="math inline">\(\sum y_k\)</span> disebut <b>penyusunan ulang</b> <span class="math inline">\(\sum x_n\)</span> jika ada bijeksi <span class="math inline">\(f\colon\mathbb N\to\mathbb N\)</span> dengan <span class="math inline">\(y_k=x_{f(k)}\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 3.2 (Teorema penyusunan ulang)</p>
+<p>Jika <span class="math inline">\(\sum x_n\)</span> konvergen mutlak ke <span class="math inline">\(x\)</span>, maka setiap penyusunan ulangnya konvergen mutlak ke <span class="math inline">\(x\)</span> juga.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, pilih <span class="math inline">\(N\)</span> dengan <span class="math inline">\(\sum_{n&gt;N}|x_n|&lt;\varepsilon\)</span>; maka <span class="math inline">\(\left|x-\sum_{n\le N}x_n\right|&lt;\varepsilon\)</span>. Pilih <span class="math inline">\(M\)</span> sehingga <span class="math inline">\(y_1,\dots,y_M\)</span> memuat semua <span class="math inline">\(x_1,\dots,x_N\)</span>. Untuk <span class="math inline">\(m\ge M\)</span>, jumlah parsial <span class="math inline">\(t_m=y_1+\dots+y_m\)</span> dikurangi <span class="math inline">\(x_1+\dots+x_N\)</span> hanya memuat suku <span class="math inline">\(x_n\)</span> dengan <span class="math inline">\(n&gt;N\)</span>, sehingga <span class="math inline">\(\left|t_m-\sum_{n\le N}x_n\right|&lt;\varepsilon\)</span>. Jadi <span class="math inline">\(|t_m-x|&lt;2\varepsilon\)</span>.</p>
+</div>
+<p>Untuk deret yang konvergen bersyarat, <b>teorema penyusunan ulang Riemann</b> menyatakan bahwa sukunya dapat disusun ulang sehingga konvergen ke bilangan real sebarang, atau divergen. Misalnya, jika <span class="math inline">\(s=1-\frac12+\frac13-\frac14+\cdots\)</span>, penyusunan ulang dengan pola dua suku positif lalu satu suku negatif,
+<span class="math display">\[1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots,\]</span>
+konvergen ke <span class="math inline">\(\frac32s\)</span>, bukan ke <span class="math inline">\(s\)</span>.</p>
+<h2>Uji Kekonvergenan Mutlak</h2>
+<p class="lead">Uji akar, uji rasio, uji integral, dan uji Raabe membandingkan deret dengan deret geometri atau deret-<span class="math inline">\(p\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 3.3 (Uji akar)</p>
+<p>Misalkan <span class="math inline">\(r=\lim|x_n|^{1/n}\)</span> ada (atau lebih umum <span class="math inline">\(r=\limsup|x_n|^{1/n}\)</span>). Jika <span class="math inline">\(r&lt;1\)</span>, deret <span class="math inline">\(\sum x_n\)</span> konvergen mutlak; jika <span class="math inline">\(r&gt;1\)</span>, deret divergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(r&lt;1\)</span>, pilih <span class="math inline">\(r&lt;q&lt;1\)</span>; untuk <span class="math inline">\(n\)</span> besar, <span class="math inline">\(|x_n|^{1/n}&lt;q\)</span>, yaitu <span class="math inline">\(|x_n|&lt;q^n\)</span>, dan gunakan uji pembanding dengan deret geometri. Jika <span class="math inline">\(r&gt;1\)</span>, <span class="math inline">\(|x_n|&gt;1\)</span> untuk tak hingga banyak <span class="math inline">\(n\)</span>, sehingga suku tidak menuju 0.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.4 (Uji rasio)</p>
+<p>Misalkan <span class="math inline">\(x_n\neq0\)</span> dan <span class="math inline">\(r=\lim\left|\frac{x_{n+1}}{x_n}\right|\)</span> ada. Jika <span class="math inline">\(r&lt;1\)</span>, deret <span class="math inline">\(\sum x_n\)</span> konvergen mutlak; jika <span class="math inline">\(r&gt;1\)</span>, deret divergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(r&lt;1\)</span>, pilih <span class="math inline">\(r&lt;q&lt;1\)</span> dan <span class="math inline">\(K\)</span> dengan <span class="math inline">\(|x_{n+1}|\le q|x_n|\)</span> untuk <span class="math inline">\(n\ge K\)</span>; maka <span class="math inline">\(|x_n|\le|x_K|q^{n-K}\)</span>. Jika <span class="math inline">\(r&gt;1\)</span>, <span class="math inline">\(|x_n|\)</span> naik untuk <span class="math inline">\(n\)</span> besar, sehingga tidak menuju 0.</p>
+</div>
+<p>Untuk <span class="math inline">\(r=1\)</span> kedua uji tidak memberikan kesimpulan: deret-<span class="math inline">\(p\)</span> memiliki <span class="math inline">\(r=1\)</span> untuk semua <span class="math inline">\(p\)</span>, tetapi konvergen tepat ketika <span class="math inline">\(p&gt;1\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 3.1</p>
+<p>Selidiki (a) <span class="math inline">\(\sum\frac{n^2}{2^n}\)</span>; (b) <span class="math inline">\(\sum\left(\frac n{2n+1}\right)^n\)</span>; (c) <span class="math inline">\(\sum\frac{n!}{n^n}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(\frac{x_{n+1}}{x_n}=\frac12\left(1+\frac1n\right)^2\to\frac12\)</span>, sehingga konvergen.
+(b) <span class="math inline">\(x_n^{1/n}=\frac n{2n+1}\to\frac12\)</span>, sehingga konvergen.
+(c) <span class="math inline">\(\frac{x_{n+1}}{x_n}=\frac{(n+1)\,n^n}{(n+1)^{n+1}}=\left(\frac n{n+1}\right)^n=\frac1{(1+1/n)^n}\to\frac1e&lt;1\)</span>, sehingga konvergen.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.5 (Uji integral)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> positif dan turun pada <span class="math inline">\([1,\infty)\)</span>. Deret <span class="math inline">\(\sum f(k)\)</span> konvergen jika dan hanya jika <span class="math inline">\(\lim_{b\to\infty}\int_1^bf(t)\,dt\)</span> ada. Dalam hal ini, jumlah parsial <span class="math inline">\(s_n\)</span> dan jumlah <span class="math inline">\(s\)</span> memenuhi
+<span class="math display">\[\int_{n+1}^\infty f(t)\,dt\le s-s_n\le\int_n^\infty f(t)\,dt.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Karena <span class="math inline">\(f\)</span> turun, <span class="math inline">\(f(k)\le\int_{k-1}^kf\le f(k-1)\)</span> untuk <span class="math inline">\(k\ge2\)</span>. Menjumlahkan dari <span class="math inline">\(k=2\)</span> sampai <span class="math inline">\(n\)</span>: <span class="math inline">\(s_n-f(1)\le\int_1^nf\le s_{n-1}\)</span>. Jadi jumlah parsial terbatas jika dan hanya jika integralnya terbatas. Taksiran galat diperoleh dengan menjumlahkan ketaksamaan yang sama dari <span class="math inline">\(k=n+1\)</span> sampai <span class="math inline">\(\infty\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 3.2</p>
+<p>Selidiki <span class="math inline">\(\sum_{n\ge2}\frac1{n\ln n}\)</span> dan <span class="math inline">\(\sum_{n\ge2}\frac1{n(\ln n)^2}\)</span>, lalu taksir galat <span class="math inline">\(\sum_{n=1}^{10}\frac1{n^2}\)</span> sebagai hampiran <span class="math inline">\(\sum\frac1{n^2}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\int_2^b\frac{dt}{t\ln t}=\ln\ln b-\ln\ln2\to\infty\)</span>, sehingga deret pertama divergen. <span class="math inline">\(\int_2^b\frac{dt}{t(\ln t)^2}=\frac1{\ln2}-\frac1{\ln b}\to\frac1{\ln2}\)</span>, sehingga deret kedua konvergen. Untuk <span class="math inline">\(\sum\frac1{n^2}\)</span>, <span class="math inline">\(\int_{11}^\infty\frac{dt}{t^2}=\frac1{11}\)</span> dan <span class="math inline">\(\int_{10}^\infty\frac{dt}{t^2}=\frac1{10}\)</span>, sehingga <span class="math inline">\(0{,}09&lt;s-s_{10}&lt;0{,}1\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.6 (Uji Raabe)</p>
+<p>Misalkan <span class="math inline">\(x_n&gt;0\)</span> dan <span class="math inline">\(a=\lim n\left(1-\frac{x_{n+1}}{x_n}\right)\)</span> ada. Jika <span class="math inline">\(a&gt;1\)</span>, deret <span class="math inline">\(\sum x_n\)</span> konvergen; jika <span class="math inline">\(a&lt;1\)</span>, deret divergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(a&gt;1\)</span>, pilih <span class="math inline">\(1&lt;b&lt;a\)</span>. Untuk <span class="math inline">\(n\ge K\)</span>, <span class="math inline">\(n\left(1-\frac{x_{n+1}}{x_n}\right)&gt;b\)</span>, yaitu <span class="math inline">\(nx_n-nx_{n+1}&gt;bx_{n+1}\)</span>, atau
+<span class="math display">\[(b-1)x_{n+1}&lt;nx_n-(n+1)x_{n+1}.\]</span>
+Menjumlahkan dari <span class="math inline">\(n=K\)</span> sampai <span class="math inline">\(m\)</span> secara teleskopik: <span class="math inline">\((b-1)(x_{K+1}+\dots+x_{m+1})&lt;Kx_K-(m+1)x_{m+1}&lt;Kx_K\)</span>, sehingga jumlah parsial terbatas dan deret konvergen. Jika <span class="math inline">\(a&lt;1\)</span>, untuk <span class="math inline">\(n\)</span> besar <span class="math inline">\(nx_n-nx_{n+1}&lt;x_n\)</span>, yaitu <span class="math inline">\(nx_{n+1}&gt;(n-1)x_n\)</span>. Jadi <span class="math inline">\((n-1)x_n\)</span> naik, sehingga <span class="math inline">\(x_n\ge\frac c{n-1}\)</span> untuk suatu <span class="math inline">\(c&gt;0\)</span>; bandingkan dengan deret harmonik.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 3.3</p>
+<p>Untuk <span class="math inline">\(a&gt;0\)</span>, selidiki deret <span class="math inline">\(\sum x_n\)</span> dengan <span class="math inline">\(x_n=\dfrac{n!}{(a+1)(a+2)\cdots(a+n)}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\frac{x_{n+1}}{x_n}=\frac{n+1}{a+n+1}\to1\)</span>, sehingga uji rasio tidak memberikan kesimpulan. Uji Raabe: <span class="math inline">\(n\left(1-\frac{n+1}{a+n+1}\right)=\frac{na}{a+n+1}\to a\)</span>. Jadi deret konvergen jika <span class="math inline">\(a&gt;1\)</span> dan divergen jika <span class="math inline">\(a&lt;1\)</span>. Untuk <span class="math inline">\(a=1\)</span>, <span class="math inline">\(x_n=\frac1{n+1}\)</span>, sehingga deret divergen.</p>
+</details>
+</div>
+<h2>Uji Kekonvergenan Tak Mutlak</h2>
+<p class="lead">Deret yang sukunya berganti tanda atau berosilasi teratur dapat konvergen walaupun tidak konvergen mutlak.</p>
+<div class="box thm"><p class="lb">Teorema 3.7 (Uji deret berganti tanda)</p>
+<p>Misalkan <span class="math inline">\((z_n)\)</span> barisan bilangan positif yang turun dan <span class="math inline">\(z_n\to0\)</span>. Maka <span class="math inline">\(\sum(-1)^{n+1}z_n\)</span> konvergen, dan jika <span class="math inline">\(s\)</span> jumlahnya serta <span class="math inline">\(s_n\)</span> jumlah parsialnya, maka <span class="math inline">\(|s-s_n|\le z_{n+1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jumlah parsial genap <span class="math inline">\(s_{2n}=(z_1-z_2)+\dots+(z_{2n-1}-z_{2n})\)</span> naik, dan <span class="math inline">\(s_{2n}=z_1-(z_2-z_3)-\dots-z_{2n}\le z_1\)</span>, sehingga konvergen ke suatu <span class="math inline">\(s\)</span>. Karena <span class="math inline">\(s_{2n+1}=s_{2n}+z_{2n+1}\)</span> dan <span class="math inline">\(z_{2n+1}\to0\)</span>, jumlah parsial ganjil juga konvergen ke <span class="math inline">\(s\)</span>. Jumlah parsial berselang-seling di sekitar <span class="math inline">\(s\)</span>, sehingga <span class="math inline">\(|s-s_n|\le|s_{n+1}-s_n|=z_{n+1}\)</span>.</p>
+</div>
+<p>Misalnya, <span class="math inline">\(\sum\frac{(-1)^{n+1}}{\sqrt n}\)</span> konvergen, dan jumlah <span class="math inline">\(\sum\frac{(-1)^{n+1}}n\)</span> dihampiri oleh <span class="math inline">\(s_{99}\)</span> dengan galat kurang dari <span class="math inline">\(0{,}01\)</span>.</p>
+<div class="box thm"><p class="lb">Lemma 3.1 (Penjumlahan parsial Abel)</p>
+<p>Misalkan <span class="math inline">\(s_n=y_1+\dots+y_n\)</span> dan <span class="math inline">\(s_0=0\)</span>. Untuk <span class="math inline">\(m&gt;n\)</span>,
+<span class="math display">\[\sum_{k=n+1}^mx_ky_k=\bigl(x_ms_m-x_{n+1}s_n\bigr)+\sum_{k=n+1}^{m-1}(x_k-x_{k+1})s_k.\]</span></p>
+</div>
+<p>Rumus ini, yang merupakan analog integral parsial untuk deret, diperiksa dengan menulis <span class="math inline">\(y_k=s_k-s_{k-1}\)</span> dan menyusun ulang suku-suku.</p>
+<div class="box thm"><p class="lb">Teorema 3.8 (Uji Dirichlet)</p>
+<p>Jika <span class="math inline">\((x_n)\)</span> turun dengan <span class="math inline">\(x_n\to0\)</span>, dan jumlah parsial <span class="math inline">\(s_n\)</span> dari <span class="math inline">\(\sum y_n\)</span> terbatas, maka <span class="math inline">\(\sum x_ny_n\)</span> konvergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(|s_n|\le B\)</span>. Menurut lemma Abel, karena <span class="math inline">\(x_k-x_{k+1}\ge0\)</span>,
+<span class="math display">\[\left|\sum_{k=n+1}^mx_ky_k\right|\le x_mB+x_{n+1}B+B\sum_{k=n+1}^{m-1}(x_k-x_{k+1})=2x_{n+1}B\to0,\]</span>
+sehingga kriteria Cauchy terpenuhi.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.9 (Uji Abel)</p>
+<p>Jika <span class="math inline">\((x_n)\)</span> monoton dan konvergen, dan <span class="math inline">\(\sum y_n\)</span> konvergen, maka <span class="math inline">\(\sum x_ny_n\)</span> konvergen.</p>
+</div>
+<p>Uji Abel diperoleh dari uji Dirichlet dengan menulis <span class="math inline">\(x_n=x+(x_n-x)\)</span>, dengan <span class="math inline">\(x=\lim x_n\)</span>. Uji deret berganti tanda adalah kasus khusus uji Dirichlet dengan <span class="math inline">\(y_n=(-1)^{n+1}\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 3.4</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}\frac{\sin nx}n\)</span> konvergen untuk setiap <span class="math inline">\(x\in\mathbb R\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika <span class="math inline">\(x=2k\pi\)</span>, semua suku nol. Jika tidak, <span class="math inline">\(\sin\frac x2\neq0\)</span>, dan identitas <span class="math inline">\(2\sin\frac x2\sin kx=\cos\left(k-\frac12\right)x-\cos\left(k+\frac12\right)x\)</span> memberikan jumlah teleskopik
+<span class="math display">\[\sum_{k=1}^n\sin kx=\frac{\cos\frac x2-\cos\left(n+\frac12\right)x}{2\sin\frac x2},\]</span>
+sehingga <span class="math inline">\(\left|\sum_{k=1}^n\sin kx\right|\le\frac1{|\sin(x/2)|}\)</span>. Karena <span class="math inline">\(\frac1n\)</span> turun ke 0, uji Dirichlet memberikan kekonvergenan. Deret ini tidak konvergen mutlak untuk <span class="math inline">\(x=\frac\pi2\)</span>, misalnya, karena <span class="math inline">\(\left|\sin\frac{n\pi}2\right|\)</span> bernilai 1 untuk semua <span class="math inline">\(n\)</span> ganjil.</p>
+</details>
+</div>
+<h2>Deret Fungsi</h2>
+<p class="lead">Deret fungsi yang konvergen seragam dapat diintegralkan dan, dengan syarat tambahan, diturunkan suku demi suku; deret pangkat selalu memenuhi syarat itu di dalam selang kekonvergenannya.</p>
+<div class="box thm"><p class="lb">Teorema 3.10 (Deret fungsi yang konvergen seragam)</p>
+<p>Misalkan <span class="math inline">\(\sum f_n\)</span> konvergen seragam ke <span class="math inline">\(f\)</span> pada <span class="math inline">\(D\)</span>.</p><ol><li>Jika setiap <span class="math inline">\(f_n\)</span> kontinu, maka <span class="math inline">\(f\)</span> kontinu.</li><li>Jika <span class="math inline">\(D=[a,b]\)</span> dan setiap <span class="math inline">\(f_n\in\mathcal R[a,b]\)</span>, maka <span class="math inline">\(\int_a^bf=\sum\int_a^bf_n\)</span>.</li><li>Jika <span class="math inline">\(D=[a,b]\)</span>, setiap <span class="math inline">\(f_n\)</span> terdiferensialkan, <span class="math inline">\(\sum f_n(x_0)\)</span> konvergen untuk suatu <span class="math inline">\(x_0\)</span>, dan <span class="math inline">\(\sum f_n'\)</span> konvergen seragam, maka <span class="math inline">\(f'=\sum f_n'\)</span>.</li></ol>
+</div>
+<p>Teorema ini adalah teorema-teorema pertukaran limit untuk barisan jumlah parsial.</p>
+<div class="box thm"><p class="lb">Teorema 3.11 (Uji-<span class="math inline">\(M\)</span> Weierstrass)</p>
+<p>Jika <span class="math inline">\(|f_n(x)|\le M_n\)</span> untuk setiap <span class="math inline">\(x\in D\)</span> dan <span class="math inline">\(\sum M_n\)</span> konvergen, maka <span class="math inline">\(\sum f_n\)</span> konvergen mutlak dan seragam pada <span class="math inline">\(D\)</span>.</p>
+</div>
+<p>Misalnya, <span class="math inline">\(\sum\frac{\cos nx}{n^2}\)</span> konvergen seragam pada <span class="math inline">\(\mathbb R\)</span> ke fungsi kontinu, karena <span class="math inline">\(\left|\frac{\cos nx}{n^2}\right|\le\frac1{n^2}\)</span>.</p>
+<div class="box def"><p class="lb">Definisi 3.2 (Deret pangkat dan jari-jari kekonvergenan)</p>
+<p><b>Deret pangkat</b> di sekitar <span class="math inline">\(c\)</span> adalah deret <span class="math inline">\(\sum_{n\ge0}a_n(x-c)^n\)</span>. Misalkan <span class="math inline">\(\rho=\limsup|a_n|^{1/n}\)</span>. <b>Jari-jari kekonvergenan</b> deret itu adalah <span class="math inline">\(R=\frac1\rho\)</span>, dengan <span class="math inline">\(R=\infty\)</span> jika <span class="math inline">\(\rho=0\)</span> dan <span class="math inline">\(R=0\)</span> jika <span class="math inline">\(\rho=\infty\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 3.12 (Teorema Cauchy–Hadamard)</p>
+<p>Deret pangkat <span class="math inline">\(\sum a_n(x-c)^n\)</span> konvergen mutlak untuk <span class="math inline">\(|x-c|&lt;R\)</span> dan divergen untuk <span class="math inline">\(|x-c|&gt;R\)</span>. Selain itu, deret itu konvergen seragam pada setiap selang <span class="math inline">\([c-r,c+r]\)</span> dengan <span class="math inline">\(0&lt;r&lt;R\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(x\)</span> tetap, <span class="math inline">\(\limsup|a_n(x-c)^n|^{1/n}=\rho|x-c|\)</span>, yang kurang dari 1 jika <span class="math inline">\(|x-c|&lt;R\)</span> dan lebih dari 1 jika <span class="math inline">\(|x-c|&gt;R\)</span>; gunakan uji akar. Untuk kekonvergenan seragam, pada <span class="math inline">\(|x-c|\le r\)</span>, <span class="math inline">\(|a_n(x-c)^n|\le|a_n|r^n\)</span>, dan <span class="math inline">\(\sum|a_n|r^n\)</span> konvergen menurut bagian pertama; gunakan uji-<span class="math inline">\(M\)</span>.</p>
+</div>
+<p>Jika <span class="math inline">\(\lim\left|\frac{a_n}{a_{n+1}}\right|\)</span> ada, limit itu sama dengan <span class="math inline">\(R\)</span>. Di titik ujung <span class="math inline">\(c\pm R\)</span>, deret dapat konvergen atau divergen, dan harus diperiksa terpisah.</p>
+<div class="box thm"><p class="lb">Teorema 3.13 (Turunan dan integral deret pangkat)</p>
+<p>Jika <span class="math inline">\(f(x)=\sum a_n(x-c)^n\)</span> untuk <span class="math inline">\(|x-c|&lt;R\)</span>, maka <span class="math inline">\(f\)</span> terdiferensialkan tak hingga kali pada selang itu dengan
+<span class="math display">\[f'(x)=\sum_{n\ge1}na_n(x-c)^{n-1},\qquad\int_c^xf=\sum_{n\ge0}\frac{a_n}{n+1}(x-c)^{n+1},\]</span>
+dan kedua deret berjari-jari kekonvergenan <span class="math inline">\(R\)</span>. Khususnya <span class="math inline">\(a_n=\frac{f^{(n)}(c)}{n!}\)</span>, sehingga koefisien deret pangkat yang menyatakan <span class="math inline">\(f\)</span> tunggal.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Karena <span class="math inline">\(n^{1/n}\to1\)</span>, <span class="math inline">\(\limsup|na_n|^{1/n}=\rho\)</span>, sehingga deret turunan berjari-jari <span class="math inline">\(R\)</span> dan konvergen seragam pada <span class="math inline">\([c-r,c+r]\)</span>. Butir 3 teorema deret fungsi memberikan rumus turunan; diulang, diperoleh turunan semua orde, dan evaluasi di <span class="math inline">\(c\)</span> memberikan <span class="math inline">\(f^{(n)}(c)=n!\,a_n\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 3.5</p>
+<p>Tentukan selang kekonvergenan (a) <span class="math inline">\(\sum\frac{x^n}{n^2}\)</span>; (b) <span class="math inline">\(\sum\frac{(x-2)^n}{n\,3^n}\)</span>; (c) <span class="math inline">\(\sum n!\,x^n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(R=1\)</span>. Di <span class="math inline">\(x=\pm1\)</span>, deret konvergen mutlak karena <span class="math inline">\(\sum\frac1{n^2}\)</span> konvergen. Selangnya <span class="math inline">\([-1,1]\)</span>, dan menurut uji-<span class="math inline">\(M\)</span> kekonvergenannya seragam pada seluruh <span class="math inline">\([-1,1]\)</span>.
+(b) <span class="math inline">\(\left|\frac{a_n}{a_{n+1}}\right|=\frac{3(n+1)}n\to3\)</span>, sehingga <span class="math inline">\(R=3\)</span>. Di <span class="math inline">\(x=5\)</span> deret menjadi <span class="math inline">\(\sum\frac1n\)</span>, divergen; di <span class="math inline">\(x=-1\)</span> menjadi <span class="math inline">\(\sum\frac{(-1)^n}n\)</span>, konvergen. Selangnya <span class="math inline">\([-1,5)\)</span>.
+(c) <span class="math inline">\(\left|\frac{a_n}{a_{n+1}}\right|=\frac1{n+1}\to0\)</span>, sehingga <span class="math inline">\(R=0\)</span>: deret hanya konvergen di <span class="math inline">\(x=0\)</span>.</p>
+</details>
+</div>
+<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan tak hingga kali di <span class="math inline">\(c\)</span>, <b>deret Taylor</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(c\)</span> adalah <span class="math inline">\(\sum\frac{f^{(n)}(c)}{n!}(x-c)^n\)</span>. Deret ini menyatakan <span class="math inline">\(f\)</span> tepat ketika sisa Taylor <span class="math inline">\(R_n(x)\to0\)</span>. Misalnya, untuk <span class="math inline">\(\sin x\)</span> dan <span class="math inline">\(\cos x\)</span>, <span class="math inline">\(|R_n(x)|\le\frac{|x|^{n+1}}{(n+1)!}\to0\)</span>, sehingga
+<span class="math display">\[\sin x=\sum_{k\ge0}(-1)^k\frac{x^{2k+1}}{(2k+1)!},\qquad\cos x=\sum_{k\ge0}(-1)^k\frac{x^{2k}}{(2k)!}\]</span>
+untuk setiap <span class="math inline">\(x\)</span>, sesuai dengan konstruksi pada bab sebelumnya. Namun fungsi yang terdiferensialkan tak hingga kali tidak selalu sama dengan deret Taylornya: <span class="math inline">\(g(x)=e^{-1/x^2}\)</span> untuk <span class="math inline">\(x\neq0\)</span>, <span class="math inline">\(g(0)=0\)</span>, memiliki <span class="math inline">\(g^{(n)}(0)=0\)</span> untuk semua <span class="math inline">\(n\)</span>, sehingga deret Taylornya di 0 adalah deret nol, padahal <span class="math inline">\(g(x)&gt;0\)</span> untuk <span class="math inline">\(x\neq0\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 3.6</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n\)</span> untuk <span class="math inline">\(|x|&lt;1\)</span>, dan <span class="math inline">\(\arctan x=\sum_{n\ge0}\frac{(-1)^n}{2n+1}x^{2n+1}\)</span> untuk <span class="math inline">\(|x|&lt;1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(|t|&lt;1\)</span>, <span class="math inline">\(\frac1{1+t}=\sum(-1)^nt^n\)</span>, deret geometri dengan jari-jari 1. Mengintegralkan suku demi suku dari 0 ke <span class="math inline">\(x\)</span> memberikan rumus <span class="math inline">\(\ln(1+x)\)</span>. Serupa, <span class="math inline">\(\frac1{1+t^2}=\sum(-1)^nt^{2n}\)</span>, dan pengintegralan memberikan <span class="math inline">\(\arctan x\)</span>. Kedua deret juga konvergen di <span class="math inline">\(x=1\)</span> menurut uji deret berganti tanda; <b>teorema Abel</b> (jika deret pangkat konvergen di titik ujung, jumlahnya kontinu dari dalam sampai titik itu) memberikan <span class="math inline">\(\ln2=1-\frac12+\frac13-\cdots\)</span> dan <span class="math inline">\(\frac\pi4=1-\frac13+\frac15-\cdots\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut mengikuti subbab-subbab bab ini, sejalan dengan jenis latihan pada Bab 9 <i>Introduction to Real Analysis</i> karya Bartle dan Sherbert.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Kekonvergenan mutlak</p><ol start="1"><li>Tentukan apakah deret berikut konvergen mutlak, konvergen bersyarat, atau divergen: (a) <span class="math inline">\(\sum\frac{(-1)^n}{n^2+1}\)</span>; (b) <span class="math inline">\(\sum\frac{(-1)^nn}{n^2+1}\)</span>; (c) <span class="math inline">\(\sum\frac{(-1)^n}{\ln(n+1)}\)</span>; (d) <span class="math inline">\(\sum\frac{(-1)^nn}{n+1}\)</span>.</li><li>Tunjukkan bahwa jika <span class="math inline">\(\sum a_n\)</span> konvergen mutlak dan <span class="math inline">\((b_n)\)</span> terbatas, maka <span class="math inline">\(\sum a_nb_n\)</span> konvergen mutlak.</li><li>Tunjukkan bahwa jika <span class="math inline">\(\sum a_n^2\)</span> dan <span class="math inline">\(\sum b_n^2\)</span> konvergen, maka <span class="math inline">\(\sum a_nb_n\)</span> konvergen mutlak; simpulkan bahwa <span class="math inline">\(\sum\frac{a_n}n\)</span> konvergen jika <span class="math inline">\(\sum a_n^2\)</span> konvergen.</li><li>Misalkan <span class="math inline">\(s=1-\frac12+\frac13-\frac14+\cdots\)</span>. Tunjukkan bahwa penyusunan ulang <span class="math inline">\(1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\cdots\)</span> konvergen ke <span class="math inline">\(\frac s2\)</span>.</li><li>Beri contoh deret divergen yang menjadi konvergen setelah suku-sukunya dikelompokkan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Uji kekonvergenan mutlak</p><ol start="6"><li>Selidiki dengan uji rasio atau uji akar: (a) <span class="math inline">\(\sum\frac{n^3}{3^n}\)</span>; (b) <span class="math inline">\(\sum\frac{(2n)!}{(n!)^2\,5^n}\)</span>; (c) <span class="math inline">\(\sum\left(1-\frac1n\right)^{n^2}\)</span>; (d) <span class="math inline">\(\sum\frac{n^n}{n!}\)</span>.</li><li>Selidiki dengan uji integral: (a) <span class="math inline">\(\sum\frac1{n\sqrt n}\)</span>; (b) <span class="math inline">\(\sum\frac{\ln n}n\)</span>; (c) <span class="math inline">\(\sum ne^{-n^2}\)</span>.</li><li>Gunakan uji Raabe untuk menunjukkan bahwa <span class="math inline">\(\sum\frac{1\cdot3\cdot5\cdots(2n-1)}{2\cdot4\cdot6\cdots(2n)}\)</span> divergen.</li><li>Gunakan taksiran galat uji integral untuk menentukan <span class="math inline">\(n\)</span> sehingga <span class="math inline">\(\sum_{k=1}^n\frac1{k^3}\)</span> menghampiri <span class="math inline">\(\sum\frac1{k^3}\)</span> dengan galat kurang dari <span class="math inline">\(0{,}001\)</span>.</li><li>Misalkan <span class="math inline">\(x_n=2^{(-1)^n-n}\)</span>. Tunjukkan bahwa uji rasio tidak dapat dipakai, tetapi uji akar menunjukkan bahwa <span class="math inline">\(\sum x_n\)</span> konvergen.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Uji kekonvergenan tak mutlak</p><ol start="11"><li>Tunjukkan bahwa <span class="math inline">\(\sum\frac{(-1)^{n+1}}{\sqrt n}\)</span> konvergen, dan taksir galat <span class="math inline">\(s_{100}\)</span> sebagai hampiran jumlahnya.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}\frac{\cos nx}n\)</span> konvergen untuk setiap <span class="math inline">\(x\)</span> yang bukan kelipatan <span class="math inline">\(2\pi\)</span>.</li><li>Gunakan uji Abel untuk menunjukkan bahwa <span class="math inline">\(\sum\frac{(-1)^n}n\left(1+\frac1n\right)^n\)</span> konvergen.</li><li>Misalkan <span class="math inline">\(z_{2k-1}=\frac1k\)</span> dan <span class="math inline">\(z_{2k}=\frac1{k^2}\)</span>. Tunjukkan bahwa <span class="math inline">\(z_n\to0\)</span> tetapi <span class="math inline">\(\sum(-1)^{n+1}z_n\)</span> divergen; syarat apa pada uji deret berganti tanda yang dilanggar?</li><li>Buktikan rumus penjumlahan parsial Abel.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Deret fungsi dan deret pangkat</p><ol start="16"><li>Tunjukkan bahwa (a) <span class="math inline">\(\sum\frac{x^n}{n^2+1}\)</span> konvergen seragam pada <span class="math inline">\([-1,1]\)</span>; (b) <span class="math inline">\(\sum\frac{\sin nx}{n^2}\)</span> kontinu pada <span class="math inline">\(\mathbb R\)</span>; (c) <span class="math inline">\(\sum\frac1{n^2+x^2}\)</span> kontinu pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Tentukan selang kekonvergenan (a) <span class="math inline">\(\sum nx^n\)</span>; (b) <span class="math inline">\(\sum\frac{x^n}{n\,2^n}\)</span>; (c) <span class="math inline">\(\sum\frac{(x+1)^n}{\sqrt n}\)</span>; (d) <span class="math inline">\(\sum\frac{x^n}{n^n}\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}nx^n=\frac x{(1-x)^2}\)</span> untuk <span class="math inline">\(|x|&lt;1\)</span>, lalu hitung <span class="math inline">\(\sum_{n\ge1}\frac n{2^n}\)</span>.</li><li>Misalkan <span class="math inline">\(f(x)=\sum_{n\ge1}\frac{x^n}{n^2}\)</span>. Tunjukkan bahwa <span class="math inline">\(f'(x)=-\frac{\ln(1-x)}x\)</span> untuk <span class="math inline">\(0&lt;|x|&lt;1\)</span>.</li><li>Misalkan <span class="math inline">\(g(x)=e^{-1/x^2}\)</span> untuk <span class="math inline">\(x\neq0\)</span> dan <span class="math inline">\(g(0)=0\)</span>. Buktikan bahwa <span class="math inline">\(g^{(n)}(0)=0\)</span> untuk setiap <span class="math inline">\(n\)</span>, dan simpulkan bahwa <span class="math inline">\(g\)</span> tidak sama dengan deret Taylornya di sekitar 0.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Subbab 9.1–9.4.</p>
