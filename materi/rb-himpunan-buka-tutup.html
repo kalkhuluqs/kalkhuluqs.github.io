@@ -1,18 +1,18 @@
 <p class="intro">Banyak hasil analisis, seperti teorema maksimum–minimum dan teorema kekontinuan seragam, tidak bergantung pada bentuk selang tertutup, tetapi pada sifat topologisnya. Bab ini memperkenalkan himpunan buka dan himpunan tutup di <span class="math inline">\(\mathbb R\)</span>, operasi pada keduanya, karakterisasi himpunan tutup dengan barisan dan titik kumpul, interior dan klosur, struktur himpunan buka, dan himpunan Cantor.</p>
 <h2>Himpunan Buka dan Himpunan Tutup</h2>
 <p class="lead">Himpunan buka memuat persekitaran setiap titiknya; himpunan tutup memuat limit setiap barisannya yang konvergen.</p>
-<div class="box def"><p class="lb" id="definisi-17-1">Definisi 17.1 (Himpunan buka dan tutup)</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Himpunan buka dan tutup)</p>
 <p>Himpunan <span class="math inline">\(G\subseteq\mathbb R\)</span> disebut <b>buka</b> jika untuk setiap <span class="math inline">\(x\in G\)</span> ada <span class="math inline">\(\varepsilon&gt;0\)</span> dengan <span class="math inline">\(V_\varepsilon(x)=(x-\varepsilon,x+\varepsilon)\subseteq G\)</span>. Himpunan <span class="math inline">\(F\subseteq\mathbb R\)</span> disebut <b>tutup</b> jika komplemennya <span class="math inline">\(\mathbb R\setminus F\)</span> buka.</p>
 </div>
 <p>Selang buka <span class="math inline">\((a,b)\)</span> buka: untuk <span class="math inline">\(x\in(a,b)\)</span>, ambil <span class="math inline">\(\varepsilon=\min\{x-a,b-x\}\)</span>. Selang tutup <span class="math inline">\([a,b]\)</span> tutup, karena komplemennya <span class="math inline">\((-\infty,a)\cup(b,\infty)\)</span> buka. Selang <span class="math inline">\([a,b)\)</span> tidak buka (tidak ada persekitaran <span class="math inline">\(a\)</span> di dalamnya) dan tidak tutup (komplemennya tidak memuat persekitaran <span class="math inline">\(b\)</span>). Himpunan <span class="math inline">\(\varnothing\)</span> dan <span class="math inline">\(\mathbb R\)</span> buka sekaligus tutup.</p>
-<div class="box thm"><p class="lb" id="teorema-17-1">Teorema 17.1 (Operasi pada himpunan buka dan tutup)</p>
+<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1 (Operasi pada himpunan buka dan tutup)</p>
 <ol><li>Gabungan sebarang koleksi himpunan buka adalah himpunan buka, dan irisan berhingga banyak himpunan buka adalah himpunan buka.</li><li>Irisan sebarang koleksi himpunan tutup adalah himpunan tutup, dan gabungan berhingga banyak himpunan tutup adalah himpunan tutup.</li></ol>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(x\)</span> di gabungan <span class="math inline">\(\bigcup G_\lambda\)</span>, maka <span class="math inline">\(x\in G_\mu\)</span> untuk suatu <span class="math inline">\(\mu\)</span>, dan persekitaran <span class="math inline">\(x\)</span> di dalam <span class="math inline">\(G_\mu\)</span> termuat di gabungan. Jika <span class="math inline">\(x\in G_1\cap\dots\cap G_n\)</span>, ambil <span class="math inline">\(\varepsilon_i\)</span> untuk setiap <span class="math inline">\(G_i\)</span> dan <span class="math inline">\(\varepsilon=\min\varepsilon_i\)</span>. Butir 2 diperoleh dari butir 1 dengan hukum De Morgan.</p>
 </div>
 <p>Irisan tak hingga banyak himpunan buka tidak harus buka: <span class="math inline">\(\bigcap_n\left(-\frac1n,\frac1n\right)=\{0\}\)</span>. Gabungan tak hingga banyak himpunan tutup tidak harus tutup: <span class="math inline">\(\bigcup_n\left[\frac1n,1\right]=(0,1]\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-17-1">Contoh 17.1</p>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
 <p>Tentukan apakah himpunan berikut buka, tutup, keduanya, atau bukan keduanya: (a) <span class="math inline">\(\mathbb N\)</span>; (b) <span class="math inline">\(\mathbb Q\)</span>; (c) <span class="math inline">\(\{x:x^2&lt;2\}\)</span>; (d) <span class="math inline">\(\left\{\frac1n:n\in\mathbb N\right\}\cup\{0\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Tutup: komplemennya <span class="math inline">\((-\infty,1)\cup\bigcup_n(n,n+1)\)</span> gabungan selang buka. Tidak buka, karena persekitaran <span class="math inline">\(1\)</span> memuat bilangan bukan asli.
@@ -23,22 +23,22 @@
 </div>
 <h2>Karakterisasi Himpunan Tutup</h2>
 <p class="lead">Himpunan tutup tepat himpunan yang memuat semua titik kumpulnya.</p>
-<div class="box thm"><p class="lb" id="teorema-17-2">Teorema 17.2 (Karakterisasi himpunan tutup)</p>
+<div class="box thm"><p class="lb" id="teorema-10-2">Teorema 10.2 (Karakterisasi himpunan tutup)</p>
 <p>Untuk <span class="math inline">\(F\subseteq\mathbb R\)</span>, pernyataan berikut setara: (a) <span class="math inline">\(F\)</span> tutup; (b) jika <span class="math inline">\(x_n\in F\)</span> dan <span class="math inline">\(x_n\to x\)</span>, maka <span class="math inline">\(x\in F\)</span>; (c) <span class="math inline">\(F\)</span> memuat semua titik kumpulnya.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> (a) <span class="math inline">\(\Rightarrow\)</span> (b): jika <span class="math inline">\(x\notin F\)</span>, ada persekitaran <span class="math inline">\(x\)</span> yang tidak memotong <span class="math inline">\(F\)</span>, sehingga tidak ada barisan di <span class="math inline">\(F\)</span> yang menuju <span class="math inline">\(x\)</span>. (b) <span class="math inline">\(\Rightarrow\)</span> (c): setiap titik kumpul adalah limit barisan di <span class="math inline">\(F\)</span>. (c) <span class="math inline">\(\Rightarrow\)</span> (a): jika <span class="math inline">\(x\notin F\)</span>, <span class="math inline">\(x\)</span> bukan titik kumpul, sehingga ada persekitaran <span class="math inline">\(x\)</span> yang tidak memuat titik <span class="math inline">\(F\)</span>; jadi komplemen <span class="math inline">\(F\)</span> buka.</p>
 </div>
-<div class="box def"><p class="lb" id="definisi-17-2">Definisi 17.2 (Interior, klosur, dan batas)</p>
+<div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2 (Interior, klosur, dan batas)</p>
 <p><b>Interior</b> <span class="math inline">\(A^\circ\)</span> adalah himpunan titik <span class="math inline">\(x\)</span> yang memiliki persekitaran di dalam <span class="math inline">\(A\)</span>. <b>Klosur</b> <span class="math inline">\(\overline A\)</span> adalah gabungan <span class="math inline">\(A\)</span> dengan himpunan titik kumpulnya. <b>Batas</b> <span class="math inline">\(\partial A=\overline A\setminus A^\circ\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-17-3">Teorema 17.3 (Sifat interior dan klosur)</p>
+<div class="box thm"><p class="lb" id="teorema-10-3">Teorema 10.3 (Sifat interior dan klosur)</p>
 <p><span class="math inline">\(A^\circ\)</span> adalah himpunan buka terbesar yang termuat di <span class="math inline">\(A\)</span>, dan <span class="math inline">\(\overline A\)</span> adalah himpunan tutup terkecil yang memuat <span class="math inline">\(A\)</span>. Selain itu, <span class="math inline">\(x\in\overline A\)</span> jika dan hanya jika ada barisan di <span class="math inline">\(A\)</span> yang konvergen ke <span class="math inline">\(x\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(x\in A^\circ\)</span> dengan <span class="math inline">\(V_\varepsilon(x)\subseteq A\)</span>, maka setiap <span class="math inline">\(y\in V_\varepsilon(x)\)</span> memiliki persekitaran <span class="math inline">\(V_\eta(y)\subseteq V_\varepsilon(x)\)</span> dengan <span class="math inline">\(\eta=\varepsilon-|y-x|\)</span>, sehingga <span class="math inline">\(y\in A^\circ\)</span>; jadi <span class="math inline">\(A^\circ\)</span> buka, dan setiap himpunan buka di dalam <span class="math inline">\(A\)</span> termuat di <span class="math inline">\(A^\circ\)</span> menurut definisi. Untuk klosur, <span class="math inline">\(x\in\overline A\)</span> jika dan hanya jika setiap persekitaran <span class="math inline">\(x\)</span> memotong <span class="math inline">\(A\)</span>, yang setara dengan keberadaan barisan di <span class="math inline">\(A\)</span> yang menuju <span class="math inline">\(x\)</span>. Komplemen <span class="math inline">\(\overline A\)</span> adalah himpunan titik yang memiliki persekitaran yang tidak memotong <span class="math inline">\(A\)</span>, yang buka dengan argumen yang sama. Jika <span class="math inline">\(F\supseteq A\)</span> tutup, <span class="math inline">\(F\)</span> memuat limit barisan di <span class="math inline">\(A\)</span>, sehingga <span class="math inline">\(\overline A\subseteq F\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-17-2">Contoh 17.2</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
 <p>Tentukan interior, klosur, dan batas dari (a) <span class="math inline">\([0,1)\)</span>; (b) <span class="math inline">\(\mathbb Q\)</span>; (c) <span class="math inline">\(\left\{\frac1n:n\in\mathbb N\right\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Interior <span class="math inline">\((0,1)\)</span>, klosur <span class="math inline">\([0,1]\)</span>, batas <span class="math inline">\(\{0,1\}\)</span>.
@@ -48,7 +48,7 @@
 </div>
 <h2>Struktur Himpunan Buka dan Himpunan Cantor</h2>
 <p class="lead">Setiap himpunan buka di <span class="math inline">\(\mathbb R\)</span> sederhana, sedangkan himpunan tutup dapat sangat rumit.</p>
-<div class="box thm"><p class="lb" id="teorema-17-4">Teorema 17.4 (Struktur himpunan buka)</p>
+<div class="box thm"><p class="lb" id="teorema-10-4">Teorema 10.4 (Struktur himpunan buka)</p>
 <p>Setiap himpunan buka di <span class="math inline">\(\mathbb R\)</span> adalah gabungan terhitung selang buka yang saling lepas.</p>
 </div>
 <div class="box pf-b">
@@ -56,13 +56,13 @@
 </div>
 <p>Sebaliknya, himpunan tutup dapat jauh lebih rumit. <b>Himpunan Cantor</b> <span class="math inline">\(\mathbb F\)</span> dibentuk dari <span class="math inline">\(F_1=[0,1]\)</span> dengan membuang sepertiga tengah <span class="math inline">\(\left(\frac13,\frac23\right)\)</span> untuk memperoleh <span class="math inline">\(F_2=\left[0,\frac13\right]\cup\left[\frac23,1\right]\)</span>, lalu membuang sepertiga tengah setiap selang tersisa, dan seterusnya. Setelah <span class="math inline">\(n\)</span> langkah tersisa <span class="math inline">\(2^n\)</span> selang tutup dengan panjang <span class="math inline">\(3^{-n}\)</span>, dan <span class="math inline">\(\mathbb F=\bigcap_nF_n\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/rb05-1.svg" alt="Lima tahap pembentukan himpunan Cantor dengan membuang sepertiga tengah setiap selang"><figcaption>Pembentukan himpunan Cantor: pada setiap tahap, sepertiga tengah setiap selang yang tersisa dibuang.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-17-3">Contoh 17.3</p>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
 <p>Tunjukkan bahwa himpunan Cantor (a) tutup; (b) panjang total bagian yang dibuang adalah 1; (c) tidak memuat selang; (d) tidak terhitung.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(\mathbb F\)</span> irisan himpunan tutup <span class="math inline">\(F_n\)</span>. (b) Panjang yang dibuang adalah <span class="math inline">\(\frac13+\frac29+\frac4{27}+\cdots=\frac13\sum_{k\ge0}\left(\frac23\right)^k=1\)</span>. (c) Jika <span class="math inline">\(\mathbb F\)</span> memuat selang dengan panjang <span class="math inline">\(\ell&gt;0\)</span>, selang itu termuat di salah satu selang <span class="math inline">\(F_n\)</span>, yang panjangnya <span class="math inline">\(3^{-n}&lt;\ell\)</span> untuk <span class="math inline">\(n\)</span> besar. (d) Setiap <span class="math inline">\(x\in\mathbb F\)</span> memiliki representasi basis 3 yang hanya memakai digit 0 dan 2; dengan mengganti setiap digit 2 oleh 1, diperoleh representasi basis 2 sebarang bilangan di <span class="math inline">\([0,1]\)</span>. Jadi ada pemetaan dari <span class="math inline">\(\mathbb F\)</span> ke <span class="math inline">\([0,1]\)</span> yang pada, dan <span class="math inline">\([0,1]\)</span> tidak terhitung. Jadi himpunan Cantor tidak terhitung tetapi merupakan himpunan nol.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-17-4">Contoh 17.4</p>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
 <p>Tunjukkan bahwa <span class="math inline">\(x\in[0,1]\)</span> anggota himpunan Cantor jika dan hanya jika <span class="math inline">\(x\)</span> memiliki representasi basis 3 yang hanya memakai digit 0 dan 2, lalu periksa untuk <span class="math inline">\(\frac14\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pada tahap pertama, bagian yang dibuang <span class="math inline">\(\left(\frac13,\frac23\right)\)</span> tepat bilangan yang digit basis-3 pertamanya harus 1 (bilangan <span class="math inline">\(\frac13=0{,}1_3=0{,}0222\ldots_3\)</span> dan <span class="math inline">\(\frac23=0{,}2_3\)</span> dapat ditulis tanpa digit 1). Secara induktif, tahap ke-<span class="math inline">\(n\)</span> membuang bilangan yang digit ke-<span class="math inline">\(n\)</span>-nya harus 1. Untuk <span class="math inline">\(\frac14\)</span>: <span class="math inline">\(3\cdot\frac14=\frac34\)</span> (digit 0), <span class="math inline">\(3\cdot\frac34=\frac94=2+\frac14\)</span> (digit 2), lalu berulang. Jadi <span class="math inline">\(\frac14=0{,}0202\ldots_3\)</span>, sehingga <span class="math inline">\(\frac14\)</span> anggota himpunan Cantor walaupun bukan titik ujung selang mana pun.</p>
