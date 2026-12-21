@@ -1,0 +1,74 @@
+<p class="intro">Deret yang tidak konvergen mutlak dapat tetap konvergen karena suku-sukunya saling menghapus. Bab ini membuktikan uji deret berganti tanda beserta taksiran galatnya, rumus penjumlahan parsial Abel yang merupakan analog integral parsial untuk deret, lalu uji Dirichlet dan uji Abel yang mencakup deret trigonometri seperti <span class="math inline">\(\sum\frac{\sin nx}n\)</span>.</p>
+<h2>Deret Berganti Tanda</h2>
+<p class="lead">Deret yang sukunya berganti tanda dan besarnya turun ke nol selalu konvergen, dengan galat yang tidak melebihi suku pertama yang dibuang.</p>
+<div class="box thm"><p class="lb">Teorema 12.1 (Uji deret berganti tanda)</p>
+<p>Misalkan <span class="math inline">\((z_n)\)</span> barisan bilangan positif yang turun dan <span class="math inline">\(z_n\to0\)</span>. Maka <span class="math inline">\(\sum(-1)^{n+1}z_n\)</span> konvergen, dan jika <span class="math inline">\(s\)</span> jumlahnya serta <span class="math inline">\(s_n\)</span> jumlah parsialnya, maka <span class="math inline">\(|s-s_n|\le z_{n+1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jumlah parsial genap <span class="math inline">\(s_{2n}=(z_1-z_2)+\dots+(z_{2n-1}-z_{2n})\)</span> naik, dan <span class="math inline">\(s_{2n}=z_1-(z_2-z_3)-\dots-z_{2n}\le z_1\)</span>, sehingga konvergen ke suatu <span class="math inline">\(s\)</span>. Karena <span class="math inline">\(s_{2n+1}=s_{2n}+z_{2n+1}\)</span> dan <span class="math inline">\(z_{2n+1}\to0\)</span>, jumlah parsial ganjil juga konvergen ke <span class="math inline">\(s\)</span>. Jumlah parsial berselang-seling di sekitar <span class="math inline">\(s\)</span>, sehingga <span class="math inline">\(|s-s_n|\le|s_{n+1}-s_n|=z_{n+1}\)</span>.</p>
+</div>
+<p>Misalnya, <span class="math inline">\(\sum\frac{(-1)^{n+1}}{\sqrt n}\)</span> konvergen, dan jumlah <span class="math inline">\(\sum\frac{(-1)^{n+1}}n\)</span> dihampiri oleh <span class="math inline">\(s_{99}\)</span> dengan galat kurang dari <span class="math inline">\(0{,}01\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 12.1</p>
+<p>Tentukan berapa suku <span class="math inline">\(\sum_{n\ge1}\frac{(-1)^{n+1}}{n^3}\)</span> yang diperlukan agar galatnya kurang dari <span class="math inline">\(10^{-4}\)</span>, lalu tentukan tanda galat itu.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Menurut taksiran galat, <span class="math inline">\(|s-s_n|\le\frac1{(n+1)^3}\)</span>. Syarat <span class="math inline">\((n+1)^3&gt;10^4\)</span> dipenuhi untuk <span class="math inline">\(n+1\ge22\)</span>, sehingga cukup <span class="math inline">\(n=21\)</span>. Karena suku pertama yang dibuang, <span class="math inline">\(\frac{(-1)^{n+2}}{(n+1)^3}\)</span>, positif untuk <span class="math inline">\(n\)</span> genap, <span class="math inline">\(s_n&lt;s\)</span> untuk <span class="math inline">\(n\)</span> genap dan <span class="math inline">\(s_n&gt;s\)</span> untuk <span class="math inline">\(n\)</span> ganjil: jumlah parsial berselang-seling mengapit <span class="math inline">\(s\)</span>.</p>
+</details>
+</div>
+<p>Syarat kemonotonan tidak dapat dihapus. Untuk <span class="math inline">\(z_{2k-1}=\frac1k\)</span> dan <span class="math inline">\(z_{2k}=\frac1{k^2}\)</span>, <span class="math inline">\(z_n\to0\)</span>, tetapi jumlah parsial genap <span class="math inline">\(\sum_{k\le m}\left(\frac1k-\frac1{k^2}\right)\)</span> tidak terbatas, karena <span class="math inline">\(\sum\frac1k\)</span> divergen dan <span class="math inline">\(\sum\frac1{k^2}\)</span> konvergen. Jadi <span class="math inline">\(\sum(-1)^{n+1}z_n\)</span> divergen.</p>
+<h2>Penjumlahan Parsial Abel</h2>
+<p class="lead">Rumus Abel memindahkan "selisih" dari satu barisan ke barisan lain, seperti integral parsial.</p>
+<div class="box thm"><p class="lb">Lemma 12.1 (Penjumlahan parsial Abel)</p>
+<p>Misalkan <span class="math inline">\(s_n=y_1+\dots+y_n\)</span> dan <span class="math inline">\(s_0=0\)</span>. Untuk <span class="math inline">\(m&gt;n\)</span>,
+<span class="math display">\[\sum_{k=n+1}^mx_ky_k=\bigl(x_ms_m-x_{n+1}s_n\bigr)+\sum_{k=n+1}^{m-1}(x_k-x_{k+1})s_k.\]</span></p>
+</div>
+<p>Rumus ini, yang merupakan analog integral parsial untuk deret, diperiksa dengan menulis <span class="math inline">\(y_k=s_k-s_{k-1}\)</span> dan menyusun ulang suku-suku.</p>
+<div class="box ex"><p class="lb">Contoh 12.2</p>
+<p>Gunakan penjumlahan parsial dengan <span class="math inline">\(x_k=k\)</span> dan <span class="math inline">\(y_k=q^k\)</span> untuk menghitung <span class="math inline">\(\sum_{k=1}^nkq^k\)</span> dengan <span class="math inline">\(q\neq1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(s_k=q+q^2+\dots+q^k=\frac{q(1-q^k)}{1-q}\)</span>. Dengan rumus Abel dari <span class="math inline">\(k=1\)</span> (yaitu <span class="math inline">\(n=0\)</span> dan <span class="math inline">\(s_0=0\)</span>),
+<span class="math display">\[\sum_{k=1}^nkq^k=ns_n-\sum_{k=1}^{n-1}s_k=ns_n-\frac{q}{1-q}\left((n-1)-\frac{q(1-q^{n-1})}{1-q}\right).\]</span>
+Untuk <span class="math inline">\(|q|&lt;1\)</span> dan <span class="math inline">\(n\to\infty\)</span>, <span class="math inline">\(ns_n-\frac{q(n-1)}{1-q}\to\frac q{1-q}\)</span>, sehingga <span class="math inline">\(\sum_{k\ge1}kq^k=\frac q{1-q}+\frac{q^2}{(1-q)^2}=\frac q{(1-q)^2}\)</span>, sesuai dengan hasil kali Cauchy pada bab sebelumnya.</p>
+</details>
+</div>
+<h2>Uji Dirichlet dan Uji Abel</h2>
+<p class="lead">Barisan yang turun ke nol dikalikan dengan suku yang jumlah parsialnya terbatas menghasilkan deret yang konvergen.</p>
+<div class="box thm"><p class="lb">Teorema 12.2 (Uji Dirichlet)</p>
+<p>Jika <span class="math inline">\((x_n)\)</span> turun dengan <span class="math inline">\(x_n\to0\)</span>, dan jumlah parsial <span class="math inline">\(s_n\)</span> dari <span class="math inline">\(\sum y_n\)</span> terbatas, maka <span class="math inline">\(\sum x_ny_n\)</span> konvergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(|s_n|\le B\)</span>. Menurut lemma Abel, karena <span class="math inline">\(x_k-x_{k+1}\ge0\)</span>,
+<span class="math display">\[\left|\sum_{k=n+1}^mx_ky_k\right|\le x_mB+x_{n+1}B+B\sum_{k=n+1}^{m-1}(x_k-x_{k+1})=2x_{n+1}B\to0,\]</span>
+sehingga kriteria Cauchy terpenuhi.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 12.3 (Uji Abel)</p>
+<p>Jika <span class="math inline">\((x_n)\)</span> monoton dan konvergen, dan <span class="math inline">\(\sum y_n\)</span> konvergen, maka <span class="math inline">\(\sum x_ny_n\)</span> konvergen.</p>
+</div>
+<p>Uji Abel diperoleh dari uji Dirichlet dengan menulis <span class="math inline">\(x_n=x+(x_n-x)\)</span>, dengan <span class="math inline">\(x=\lim x_n\)</span>. Uji deret berganti tanda adalah kasus khusus uji Dirichlet dengan <span class="math inline">\(y_n=(-1)^{n+1}\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 12.3</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}\frac{\sin nx}n\)</span> konvergen untuk setiap <span class="math inline">\(x\in\mathbb R\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika <span class="math inline">\(x=2k\pi\)</span>, semua suku nol. Jika tidak, <span class="math inline">\(\sin\frac x2\neq0\)</span>, dan identitas <span class="math inline">\(2\sin\frac x2\sin kx=\cos\left(k-\frac12\right)x-\cos\left(k+\frac12\right)x\)</span> memberikan jumlah teleskopik
+<span class="math display">\[\sum_{k=1}^n\sin kx=\frac{\cos\frac x2-\cos\left(n+\frac12\right)x}{2\sin\frac x2},\]</span>
+sehingga <span class="math inline">\(\left|\sum_{k=1}^n\sin kx\right|\le\frac1{|\sin(x/2)|}\)</span>. Karena <span class="math inline">\(\frac1n\)</span> turun ke 0, uji Dirichlet memberikan kekonvergenan. Deret ini tidak konvergen mutlak untuk <span class="math inline">\(x=\frac\pi2\)</span>, misalnya, karena <span class="math inline">\(\left|\sin\frac{n\pi}2\right|\)</span> bernilai 1 untuk semua <span class="math inline">\(n\)</span> ganjil.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb">Contoh 12.4</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}\frac{\cos nx}{\sqrt n}\)</span> konvergen untuk setiap <span class="math inline">\(x\)</span> yang bukan kelipatan <span class="math inline">\(2\pi\)</span>, dan divergen untuk <span class="math inline">\(x=2k\pi\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(x\)</span> bukan kelipatan <span class="math inline">\(2\pi\)</span>, identitas <span class="math inline">\(2\sin\frac x2\cos kx=\sin\left(k+\frac12\right)x-\sin\left(k-\frac12\right)x\)</span> memberikan
+<span class="math display">\[\sum_{k=1}^n\cos kx=\frac{\sin\left(n+\frac12\right)x-\sin\frac x2}{2\sin\frac x2},\]</span>
+yang nilai mutlaknya paling banyak <span class="math inline">\(\frac1{|\sin(x/2)|}\)</span>. Karena <span class="math inline">\(\frac1{\sqrt n}\)</span> turun ke 0, uji Dirichlet memberikan kekonvergenan. Untuk <span class="math inline">\(x=2k\pi\)</span>, deretnya <span class="math inline">\(\sum\frac1{\sqrt n}\)</span>, divergen.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb">Contoh 12.5</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}\frac{(-1)^n}{n}\cdot\frac{n+1}{n+2}\)</span> dan <span class="math inline">\(\sum_{n\ge2}\frac{(-1)^n}{\ln n}\left(1+\frac1n\right)^n\)</span> konvergen.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk deret pertama, <span class="math inline">\(\sum\frac{(-1)^n}n\)</span> konvergen dan <span class="math inline">\(\frac{n+1}{n+2}\)</span> naik dan konvergen ke 1; uji Abel memberikan kekonvergenan. Untuk deret kedua, <span class="math inline">\(\sum\frac{(-1)^n}{\ln n}\)</span> konvergen menurut uji deret berganti tanda, dan <span class="math inline">\(\left(1+\frac1n\right)^n\)</span> naik dan konvergen ke <span class="math inline">\(e\)</span>; uji Abel kembali memberikan kekonvergenan.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut mengikuti subbab-subbab bab ini, sejalan dengan jenis latihan pada Subbab 9.3 <i>Introduction to Real Analysis</i> karya Bartle dan Sherbert.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Deret berganti tanda</p><ol start="1"><li>Tunjukkan bahwa <span class="math inline">\(\sum\frac{(-1)^{n+1}}{\sqrt n}\)</span> konvergen, dan taksir galat <span class="math inline">\(s_{100}\)</span> sebagai hampiran jumlahnya.</li><li>Hitung <span class="math inline">\(s_4\)</span> untuk <span class="math inline">\(\sum\frac{(-1)^{n+1}}{n^2}\)</span> dan tentukan selang yang pasti memuat jumlahnya.</li><li>Tentukan banyaknya suku <span class="math inline">\(\sum\frac{(-1)^{n+1}}n\)</span> yang menjamin galat kurang dari <span class="math inline">\(10^{-3}\)</span>, dan jelaskan mengapa deret ini tidak efisien untuk menghitung jumlahnya.</li><li>Selidiki (a) <span class="math inline">\(\sum\frac{(-1)^n\ln n}{n}\)</span>; (b) <span class="math inline">\(\sum\frac{(-1)^n}{n-\ln n}\)</span>; (c) <span class="math inline">\(\sum(-1)^n\left(\sqrt{n+1}-\sqrt n\right)\)</span>.</li><li>Tentukan banyaknya suku <span class="math inline">\(\sum_{n\ge0}\frac{(-1)^n}{(2n+1)!}\)</span> yang diperlukan agar galatnya kurang dari <span class="math inline">\(10^{-8}\)</span>.</li><li>Misalkan <span class="math inline">\(z_n\)</span> turun ke 0. Tunjukkan bahwa jumlah <span class="math inline">\(s\)</span> dari <span class="math inline">\(\sum(-1)^{n+1}z_n\)</span> memenuhi <span class="math inline">\(z_1-z_2\le s\le z_1\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}(-1)^{n+1}\frac1{n^p}\)</span> konvergen bersyarat untuk <span class="math inline">\(0&lt;p\le1\)</span> dan konvergen mutlak untuk <span class="math inline">\(p&gt;1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–12: Penjumlahan parsial Abel</p><ol start="8"><li>Buktikan rumus penjumlahan parsial Abel.</li><li>Gunakan penjumlahan parsial untuk menghitung <span class="math inline">\(\sum_{k=1}^nk\cdot2^k\)</span>.</li><li>Tunjukkan dengan penjumlahan parsial bahwa jika <span class="math inline">\(\sum y_k\)</span> konvergen dan <span class="math inline">\((x_k)\)</span> monoton dan terbatas, maka <span class="math inline">\(\sum x_ky_k\)</span> konvergen (uji Abel).</li><li>Misalkan <span class="math inline">\(x_1\ge x_2\ge\dots\ge x_n\ge0\)</span> dan setiap jumlah parsial <span class="math inline">\(s_k\)</span> dari <span class="math inline">\(y_1,\dots,y_n\)</span> terletak di <span class="math inline">\([m,M]\)</span>. Tunjukkan bahwa <span class="math inline">\(x_1m\le\sum_{k=1}^nx_ky_k\le x_1M\)</span> (ketaksamaan Abel).</li><li>Gunakan rumus Abel untuk menunjukkan <span class="math inline">\(\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6\)</span> dari <span class="math inline">\(\sum_{k=1}^nk=\frac{n(n+1)}2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–20: Uji Dirichlet dan uji Abel</p><ol start="13"><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n\ge1}\frac{\cos nx}n\)</span> konvergen untuk setiap <span class="math inline">\(x\)</span> yang bukan kelipatan <span class="math inline">\(2\pi\)</span>.</li><li>Gunakan uji Abel untuk menunjukkan bahwa <span class="math inline">\(\sum\frac{(-1)^n}n\left(1+\frac1n\right)^n\)</span> konvergen.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum\frac{\sin nx}{n^p}\)</span> konvergen untuk setiap <span class="math inline">\(x\)</span> dan <span class="math inline">\(p&gt;0\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum\frac{\sin n\sin n^2}{n}\)</span> konvergen, dengan memakai <span class="math inline">\(2\sin n\sin n^2=\cos(n^2-n)-\cos(n^2+n)\)</span> dan sifat teleskopik.</li><li>Selidiki <span class="math inline">\(\sum\frac{(-1)^n}{n}\cos\frac1n\)</span> dan <span class="math inline">\(\sum\frac{(-1)^{\lfloor n/2\rfloor}}{n}\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum\frac{|\sin n|}{n}\)</span> divergen, dengan memakai <span class="math inline">\(|\sin n|\ge\sin^2n=\frac{1-\cos2n}2\)</span>.</li><li>Tunjukkan bahwa uji deret berganti tanda adalah kasus khusus uji Dirichlet.</li><li>Misalkan <span class="math inline">\(\sum a_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(\sum\frac{a_n}{n}\)</span> dan <span class="math inline">\(\sum a_n\frac{n}{n+1}\)</span> konvergen.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Subbab 9.3.</p>

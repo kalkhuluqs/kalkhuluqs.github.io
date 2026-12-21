@@ -1,0 +1,102 @@
+<p class="intro">Membuktikan setiap limit langsung dari definisi <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(K\)</span> melelahkan. Bab ini membuktikan teorema-teorema yang memungkinkan limit dihitung dari limit barisan yang lebih sederhana: barisan konvergen terbatas, limit menghormati operasi aljabar dan urutan, teorema apit, dan uji rasio. Bab ditutup dengan beberapa limit penting dan teorema rata-rata Cesàro.</p>
+<h2>Keterbatasan dan Aljabar Limit</h2>
+<p class="lead">Barisan konvergen terbatas, dan limit jumlah, selisih, hasil kali, serta hasil bagi adalah jumlah, selisih, hasil kali, serta hasil bagi limitnya.</p>
+<p>Barisan <span class="math inline">\((x_n)\)</span> <b>terbatas</b> jika ada <span class="math inline">\(M&gt;0\)</span> dengan <span class="math inline">\(|x_n|\le M\)</span> untuk setiap <span class="math inline">\(n\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 6.1 (Barisan konvergen terbatas)</p>
+<p>Setiap barisan yang konvergen terbatas.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(x_n\to x\)</span>, ambil <span class="math inline">\(\varepsilon=1\)</span>: ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(|x_n-x|&lt;1\)</span>, sehingga <span class="math inline">\(|x_n|&lt;|x|+1\)</span>, untuk <span class="math inline">\(n\ge K\)</span>. Ambil <span class="math inline">\(M=\max\{|x_1|,\dots,|x_{K-1}|,|x|+1\}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 6.2 (Aljabar limit)</p>
+<p>Jika <span class="math inline">\(x_n\to x\)</span> dan <span class="math inline">\(y_n\to y\)</span>, maka <span class="math inline">\(x_n\pm y_n\to x\pm y\)</span>, <span class="math inline">\(cx_n\to cx\)</span>, <span class="math inline">\(x_ny_n\to xy\)</span>, dan jika <span class="math inline">\(y_n\neq0\)</span> serta <span class="math inline">\(y\neq0\)</span>, maka <span class="math inline">\(\frac{x_n}{y_n}\to\frac xy\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk hasil kali, <span class="math inline">\(|x_ny_n-xy|\le|x_n||y_n-y|+|y||x_n-x|\le M|y_n-y|+|y||x_n-x|\)</span>, dengan <span class="math inline">\(M\)</span> batas <span class="math inline">\((x_n)\)</span>; kedua suku dapat dibuat kecil. Untuk hasil bagi cukup ditunjukkan <span class="math inline">\(\frac1{y_n}\to\frac1y\)</span>. Karena <span class="math inline">\(|y_n|\to|y|\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(|y_n|\ge\frac{|y|}2\)</span> untuk <span class="math inline">\(n\ge K\)</span>, sehingga <span class="math inline">\(\left|\frac1{y_n}-\frac1y\right|=\frac{|y-y_n|}{|y_n||y|}\le\frac2{|y|^2}|y_n-y|\)</span>, lalu gunakan uji pembanding.</p>
+</div>
+<p>Dengan induksi, aljabar limit berlaku untuk jumlah dan hasil kali berhingga banyak barisan. Khususnya, jika <span class="math inline">\(x_n\to x\)</span>, maka <span class="math inline">\(x_n^k\to x^k\)</span> untuk setiap bilangan asli <span class="math inline">\(k\)</span>, dan untuk polinomial <span class="math inline">\(p\)</span>, <span class="math inline">\(p(x_n)\to p(x)\)</span>.</p>
+<div class="box ex"><p class="lb">Contoh 6.1</p>
+<p>Hitung (a) <span class="math inline">\(\lim\frac{2n^3+n}{n^3-4n^2+1}\)</span>; (b) <span class="math inline">\(\lim\left(\frac{n+1}n\right)^3\)</span>; (c) <span class="math inline">\(\lim\frac{3^n+(-2)^n}{3^{n+1}}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Bagi pembilang dan penyebut dengan <span class="math inline">\(n^3\)</span>: <span class="math inline">\(\frac{2+1/n^2}{1-4/n+1/n^3}\)</span>. Pembilang menuju 2 dan penyebut menuju 1 (tak nol, dan penyebut asli tak nol untuk <span class="math inline">\(n\ge5\)</span>), sehingga limitnya 2.
+(b) <span class="math inline">\(\frac{n+1}n=1+\frac1n\to1\)</span>, sehingga pangkat tiganya menuju 1.
+(c) <span class="math inline">\(\frac{3^n+(-2)^n}{3^{n+1}}=\frac13+\frac13\left(-\frac23\right)^n\)</span>, dan <span class="math inline">\(\left(-\frac23\right)^n\to0\)</span> karena <span class="math inline">\(\left|\left(-\frac23\right)^n\right|=\left(\frac23\right)^n\to0\)</span>. Jadi limitnya <span class="math inline">\(\frac13\)</span>.</p>
+</details>
+</div>
+<p>Aljabar limit hanya berlaku jika barisan-barisannya konvergen. Barisan <span class="math inline">\(x_n=(-1)^n\)</span> dan <span class="math inline">\(y_n=(-1)^{n+1}\)</span> divergen, tetapi <span class="math inline">\(x_n+y_n=0\)</span> dan <span class="math inline">\(x_ny_n=-1\)</span> konvergen. Juga perlu diperhatikan syarat <span class="math inline">\(y\neq0\)</span> pada hasil bagi: <span class="math inline">\(\frac{1/n}{1/n^2}=n\)</span> tidak konvergen walaupun pembilang dan penyebut konvergen.</p>
+<h2>Limit dan Urutan</h2>
+<p class="lead">Ketaksamaan tak tegas dipertahankan oleh limit, dan barisan yang terapit oleh dua barisan berlimit sama ikut konvergen.</p>
+<div class="box thm"><p class="lb">Teorema 6.3 (Limit dan urutan)</p>
+<p>Misalkan <span class="math inline">\(x_n\to x\)</span> dan <span class="math inline">\(y_n\to y\)</span>.</p><ol><li>Jika <span class="math inline">\(x_n\ge0\)</span> untuk setiap <span class="math inline">\(n\)</span>, maka <span class="math inline">\(x\ge0\)</span>.</li><li>Jika <span class="math inline">\(x_n\le y_n\)</span> untuk setiap <span class="math inline">\(n\)</span>, maka <span class="math inline">\(x\le y\)</span>.</li><li>Jika <span class="math inline">\(a\le x_n\le b\)</span> untuk setiap <span class="math inline">\(n\)</span>, maka <span class="math inline">\(a\le x\le b\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk butir 1, andaikan <span class="math inline">\(x&lt;0\)</span>; dengan <span class="math inline">\(\varepsilon=-x\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(x-\varepsilon&lt;x_K&lt;x+\varepsilon=0\)</span>, bertentangan dengan <span class="math inline">\(x_K\ge0\)</span>. Butir 2 adalah butir 1 untuk <span class="math inline">\(y_n-x_n\)</span>, dan butir 3 mengikuti dari butir 2 dengan barisan konstan. Ketaksamaan tegas tidak dipertahankan: <span class="math inline">\(\frac1n&gt;0\)</span>, tetapi limitnya 0.</p>
+</div>
+<div class="box thm"><p class="lb">Teorema 6.4 (Teorema apit)</p>
+<p>Jika <span class="math inline">\(x_n\le y_n\le z_n\)</span> untuk setiap <span class="math inline">\(n\)</span> dan <span class="math inline">\(\lim x_n=\lim z_n=w\)</span>, maka <span class="math inline">\(\lim y_n=w\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(|x_n-w|&lt;\varepsilon\)</span> dan <span class="math inline">\(|z_n-w|&lt;\varepsilon\)</span> untuk <span class="math inline">\(n\ge K\)</span>. Maka <span class="math inline">\(-\varepsilon&lt;x_n-w\le y_n-w\le z_n-w&lt;\varepsilon\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 6.2</p>
+<p>Hitung <span class="math inline">\(\lim\left(\frac n{n^2+1}+\frac n{n^2+2}+\dots+\frac n{n^2+n}\right)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jumlah ini memiliki <span class="math inline">\(n\)</span> suku, dan setiap suku terletak di antara <span class="math inline">\(\frac n{n^2+n}\)</span> dan <span class="math inline">\(\frac n{n^2+1}\)</span>. Jadi
+<span class="math display">\[\frac{n^2}{n^2+n}\le s_n\le\frac{n^2}{n^2+1}.\]</span>
+Kedua pengapit menuju 1, sehingga menurut teorema apit <span class="math inline">\(\lim s_n=1\)</span>. Perhatikan bahwa aljabar limit tidak dapat dipakai langsung, karena banyaknya suku bertambah bersama <span class="math inline">\(n\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb">Contoh 6.3</p>
+<p>Hitung (a) <span class="math inline">\(\lim\frac{2n^2+3n}{n^2-5}\)</span>; (b) <span class="math inline">\(\lim\frac{\sin n}n\)</span>; (c) <span class="math inline">\(\lim\left(\sqrt{n+1}-\sqrt n\right)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Untuk <span class="math inline">\(n\ge3\)</span>, bagi pembilang dan penyebut dengan <span class="math inline">\(n^2\)</span>: <span class="math inline">\(\frac{2+3/n}{1-5/n^2}\to\frac{2+0}{1-0}=2\)</span> menurut aljabar limit.
+(b) <span class="math inline">\(-\frac1n\le\frac{\sin n}n\le\frac1n\)</span>, dan kedua pengapit menuju 0, sehingga limitnya 0.
+(c) <span class="math inline">\(\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}&lt;\frac1{\sqrt n}\to0\)</span>.</p>
+</details>
+</div>
+<p>Selain itu, jika <span class="math inline">\(x_n\to x\)</span>, maka <span class="math inline">\(|x_n|\to|x|\)</span> (karena <span class="math inline">\(\bigl||x_n|-|x|\bigr|\le|x_n-x|\)</span>), dan jika <span class="math inline">\(x_n\ge0\)</span>, maka <span class="math inline">\(\sqrt{x_n}\to\sqrt x\)</span> (karena untuk <span class="math inline">\(x&gt;0\)</span>, <span class="math inline">\(|\sqrt{x_n}-\sqrt x|=\frac{|x_n-x|}{\sqrt{x_n}+\sqrt x}\le\frac{|x_n-x|}{\sqrt x}\)</span>).</p>
+<div class="box ex"><p class="lb">Contoh 6.4</p>
+<p>Hitung <span class="math inline">\(\lim\left(\sqrt{n^2+3n}-n\right)\)</span> dan <span class="math inline">\(\lim\sqrt{\frac{4n+1}{n+2}}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kalikan dengan bentuk sekawan: <span class="math inline">\(\sqrt{n^2+3n}-n=\frac{3n}{\sqrt{n^2+3n}+n}=\frac3{\sqrt{1+3/n}+1}\)</span>. Karena <span class="math inline">\(1+\frac3n\to1\)</span> dan akar kuadrat mempertahankan limit, penyebut menuju 2, sehingga limitnya <span class="math inline">\(\frac32\)</span>. Untuk barisan kedua, <span class="math inline">\(\frac{4n+1}{n+2}\to4\)</span>, sehingga akarnya menuju 2.</p>
+</details>
+</div>
+<h2>Uji Rasio dan Limit-limit Penting</h2>
+<p class="lead">Hasil bagi suku berurutan yang limitnya kurang dari 1 memaksa barisan menuju nol.</p>
+<div class="box thm"><p class="lb">Teorema 6.5 (Uji rasio untuk barisan)</p>
+<p>Misalkan <span class="math inline">\(x_n&gt;0\)</span> dan <span class="math inline">\(\lim\frac{x_{n+1}}{x_n}=L\)</span>. Jika <span class="math inline">\(L&lt;1\)</span>, maka <span class="math inline">\(x_n\to0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih <span class="math inline">\(r\)</span> dengan <span class="math inline">\(L&lt;r&lt;1\)</span>. Ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(\frac{x_{n+1}}{x_n}&lt;r\)</span> untuk <span class="math inline">\(n\ge K\)</span>, sehingga <span class="math inline">\(0&lt;x_{n}&lt;x_Kr^{n-K}\)</span> untuk <span class="math inline">\(n&gt;K\)</span>. Karena <span class="math inline">\(r^n\to0\)</span>, uji pembanding memberikan <span class="math inline">\(x_n\to0\)</span>.</p>
+</div>
+<p>Misalnya, untuk <span class="math inline">\(x_n=\frac{n^3}{3^n}\)</span>, <span class="math inline">\(\frac{x_{n+1}}{x_n}=\frac13\left(1+\frac1n\right)^3\to\frac13&lt;1\)</span>, sehingga <span class="math inline">\(\frac{n^3}{3^n}\to0\)</span>. Jika <span class="math inline">\(L&gt;1\)</span>, barisan tidak terbatas; jika <span class="math inline">\(L=1\)</span>, uji ini tidak memberikan kesimpulan, seperti terlihat dari <span class="math inline">\(\frac1n\)</span> dan <span class="math inline">\(n\)</span>.</p>
+<div class="box thm"><p class="lb">Teorema 6.6 (Rasio lebih dari satu)</p>
+<p>Misalkan <span class="math inline">\(x_n&gt;0\)</span> dan <span class="math inline">\(\lim\frac{x_{n+1}}{x_n}=L&gt;1\)</span>. Maka <span class="math inline">\((x_n)\)</span> tidak terbatas, sehingga divergen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih <span class="math inline">\(r\)</span> dengan <span class="math inline">\(1&lt;r&lt;L\)</span>. Ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(\frac{x_{n+1}}{x_n}&gt;r\)</span> untuk <span class="math inline">\(n\ge K\)</span>, sehingga <span class="math inline">\(x_n&gt;x_Kr^{n-K}\)</span> untuk <span class="math inline">\(n&gt;K\)</span>. Karena <span class="math inline">\(r^n\)</span> tidak terbatas (ketaksamaan Bernoulli dengan <span class="math inline">\(r=1+h\)</span>), <span class="math inline">\((x_n)\)</span> juga tidak terbatas.</p>
+</div>
+<div class="box ex"><p class="lb">Contoh 6.5</p>
+<p>Tunjukkan bahwa untuk setiap <span class="math inline">\(b\in\mathbb R\)</span>, <span class="math inline">\(\lim\frac{b^n}{n!}=0\)</span>, dan bahwa <span class="math inline">\(\lim\frac{n!}{n^n}=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(b=0\)</span> jelas. Untuk <span class="math inline">\(b\neq0\)</span>, terapkan uji rasio pada <span class="math inline">\(x_n=\frac{|b|^n}{n!}\)</span>: <span class="math inline">\(\frac{x_{n+1}}{x_n}=\frac{|b|}{n+1}\to0&lt;1\)</span>. Jadi <span class="math inline">\(\left|\frac{b^n}{n!}\right|\to0\)</span>. Untuk barisan kedua, <span class="math inline">\(\frac{x_{n+1}}{x_n}=\frac{(n+1)!\,n^n}{(n+1)^{n+1}\,n!}=\left(\frac n{n+1}\right)^n=\frac1{(1+1/n)^n}\le\frac12\)</span>, karena <span class="math inline">\(\left(1+\frac1n\right)^n\ge2\)</span> menurut ketaksamaan Bernoulli. Jadi <span class="math inline">\(0&lt;x_n\le\frac1{2^{n-1}}\)</span>, dan limitnya 0.</p>
+</details>
+</div>
+<p>Contoh-contoh ini menyusun urutan pertumbuhan yang penting: untuk <span class="math inline">\(k\in\mathbb N\)</span> dan <span class="math inline">\(b&gt;1\)</span>,
+<span class="math display">\[n^k\ll b^n\ll n!\ll n^n,\]</span>
+dalam arti bahwa hasil bagi setiap barisan dengan barisan di kanannya menuju 0.</p>
+<div class="box thm"><p class="lb">Teorema 6.7 (Rata-rata Cesàro)</p>
+<p>Jika <span class="math inline">\(x_n\to x\)</span>, maka barisan rata-rata <span class="math inline">\(\sigma_n=\frac{x_1+x_2+\dots+x_n}n\)</span> juga konvergen ke <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, pilih <span class="math inline">\(K\)</span> dengan <span class="math inline">\(|x_k-x|&lt;\frac\varepsilon2\)</span> untuk <span class="math inline">\(k&gt;K\)</span>, dan misalkan <span class="math inline">\(A=|x_1-x|+\dots+|x_K-x|\)</span>. Untuk <span class="math inline">\(n&gt;K\)</span>,
+<span class="math display">\[|\sigma_n-x|\le\frac1n\sum_{k=1}^n|x_k-x|\le\frac An+\frac{n-K}n\cdot\frac\varepsilon2&lt;\frac An+\frac\varepsilon2.\]</span>
+Pilih <span class="math inline">\(n\)</span> cukup besar sehingga <span class="math inline">\(\frac An&lt;\frac\varepsilon2\)</span>.</p>
+</div>
+<p>Kebalikannya tidak berlaku: untuk <span class="math inline">\(x_n=(-1)^n\)</span>, <span class="math inline">\(|\sigma_n|\le\frac1n\to0\)</span>, padahal <span class="math inline">\((x_n)\)</span> divergen.</p>
+<h2>Latihan</h2>
+<p class="lead">Dua puluh soal berikut mengikuti subbab-subbab bab ini, sejalan dengan jenis latihan pada Subbab 3.2 <i>Introduction to Real Analysis</i> karya Bartle dan Sherbert.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Keterbatasan dan aljabar limit</p><ol start="1"><li>Hitung (a) <span class="math inline">\(\lim\frac{3n^2-2n}{5n^2+7}\)</span>; (b) <span class="math inline">\(\lim\left(\sqrt{n^2+2n}-n\right)\)</span>; (c) <span class="math inline">\(\lim\left(2^n+3^n\right)^{1/n}\)</span>.</li><li>Beri contoh barisan divergen <span class="math inline">\((x_n)\)</span> dan <span class="math inline">\((y_n)\)</span> sehingga (a) <span class="math inline">\((x_n+y_n)\)</span> konvergen; (b) <span class="math inline">\((x_ny_n)\)</span> konvergen.</li><li>Hitung (a) <span class="math inline">\(\lim\frac{n^2+3}{2n^2-n}\)</span>; (b) <span class="math inline">\(\lim\frac{(2n+1)^2}{n^2+n}\)</span>; (c) <span class="math inline">\(\lim\left(1+2^{-n}\right)^5\)</span>.</li><li>Hitung <span class="math inline">\(\lim\sqrt n\left(\sqrt{n+1}-\sqrt n\right)\)</span>.</li><li>Misalkan <span class="math inline">\(x_n\to x\neq0\)</span>, <span class="math inline">\(x_n\neq0\)</span>, dan <span class="math inline">\(x_ny_n\to L\)</span>. Tunjukkan bahwa <span class="math inline">\(y_n\to\frac Lx\)</span>.</li><li>Beri contoh barisan konvergen <span class="math inline">\((x_n)\)</span> dan barisan divergen <span class="math inline">\((y_n)\)</span> sehingga <span class="math inline">\((x_ny_n)\)</span> konvergen.</li><li>Buktikan bahwa jika <span class="math inline">\(x_n\to x\)</span>, maka <span class="math inline">\(|x_n|\to|x|\)</span>, dan beri contoh yang menunjukkan bahwa kebalikannya tidak berlaku.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Limit dan urutan</p><ol start="8"><li>Misalkan <span class="math inline">\(x_n\to x&gt;0\)</span>. Tunjukkan bahwa ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(x_n&gt;\frac x2\)</span> untuk setiap <span class="math inline">\(n\ge K\)</span>.</li><li>Misalkan <span class="math inline">\(a\le x_n\le b\)</span> untuk setiap <span class="math inline">\(n\ge100\)</span> dan <span class="math inline">\(x_n\to x\)</span>. Tunjukkan bahwa <span class="math inline">\(a\le x\le b\)</span>.</li><li>Gunakan teorema apit untuk menghitung <span class="math inline">\(\lim\frac{n+\sin n^2}{n+\cos n}\)</span>.</li><li>Hitung <span class="math inline">\(\lim\left(\frac1{n^2+1}+\frac2{n^2+2}+\dots+\frac n{n^2+n}\right)\)</span>.</li><li>Beri contoh barisan <span class="math inline">\(x_n&lt;y_n\)</span> untuk semua <span class="math inline">\(n\)</span> tetapi <span class="math inline">\(\lim x_n=\lim y_n\)</span>.</li><li>Misalkan <span class="math inline">\(a,b&gt;0\)</span>. Tunjukkan bahwa <span class="math inline">\(\lim\left(a^n+b^n\right)^{1/n}=\max\{a,b\}\)</span>.</li><li>Gunakan <span class="math inline">\(\lim n^{1/n}=1\)</span> dan teorema apit untuk menghitung <span class="math inline">\(\lim\left(n^2+1\right)^{1/n}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Uji rasio dan limit penting</p><ol start="15"><li>Gunakan uji rasio untuk barisan untuk menunjukkan <span class="math inline">\(\lim\frac{n^5}{2^n}=0\)</span> dan <span class="math inline">\(\lim\frac{2^n}{n!}=0\)</span>.</li><li>Tentukan limit atau kedivergenan (a) <span class="math inline">\(\frac{n^4}{4^n}\)</span>; (b) <span class="math inline">\(\frac{5^n}{n!}\)</span>; (c) <span class="math inline">\(\frac{(2n)!}{(n!)^2\,5^n}\)</span>; (d) <span class="math inline">\(\frac{n!}{2^nn^2}\)</span>.</li><li>Gunakan uji rasio untuk membuktikan <span class="math inline">\(\lim\frac{n^k}{b^n}=0\)</span> untuk setiap <span class="math inline">\(k\in\mathbb N\)</span> dan <span class="math inline">\(b&gt;1\)</span>.</li><li>Gunakan teorema rata-rata Cesàro untuk menghitung <span class="math inline">\(\lim\frac1n\left(1+\frac12+\dots+\frac1n\right)\)</span>.</li><li>Beri contoh barisan divergen <span class="math inline">\((x_n)\)</span> yang rata-rata Cesàronya konvergen ke <span class="math inline">\(\frac12\)</span>.</li><li>Tentukan semua <span class="math inline">\(b\in\mathbb R\)</span> sehingga barisan <span class="math inline">\(\left(n^2b^n\right)\)</span> konvergen, dan tentukan limitnya.</li></ol></div>
+<p class="note">Soal tambahan dapat ditemukan pada buku R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Subbab 3.2.</p>
