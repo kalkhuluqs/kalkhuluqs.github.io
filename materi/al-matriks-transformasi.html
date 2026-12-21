@@ -2,7 +2,7 @@
 <h2>Matriks Relatif terhadap Basis</h2>
 <p class="lead">Matriks transformasi memetakan vektor koordinat masukan ke vektor koordinat keluaran.</p>
 <p>Misalkan <span class="math inline">\(T:V\to W\)</span> linear, <span class="math inline">\(B=\{\mathbf u_1,\dots,\mathbf u_n\}\)</span> basis <span class="math inline">\(V\)</span>, dan <span class="math inline">\(B'\)</span> basis <span class="math inline">\(W\)</span> dengan <span class="math inline">\(\dim W=m\)</span>. Kita mencari matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> sehingga <span class="math inline">\(A[\mathbf x]_B=[T(\mathbf x)]_{B'}\)</span> untuk setiap <span class="math inline">\(\mathbf x\in V\)</span>. Mengambil <span class="math inline">\(\mathbf x=\mathbf u_j\)</span>, sehingga <span class="math inline">\([\mathbf u_j]_B=\mathbf e_j\)</span>, memperlihatkan bahwa kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(A\)</span> harus <span class="math inline">\([T(\mathbf u_j)]_{B'}\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 19.1 (Matriks transformasi)</p>
+<div class="box def"><p class="lb" id="definisi-19-1">Definisi 19.1 (Matriks transformasi)</p>
 <p>Matriks <span class="math inline">\(T:V\to W\)</span> relatif terhadap basis <span class="math inline">\(B\)</span> dan <span class="math inline">\(B'\)</span> adalah
 <span class="math display">\[[T]_{B',B}=\bigl[\,[T(\mathbf u_1)]_{B'}\mid[T(\mathbf u_2)]_{B'}\mid\cdots\mid[T(\mathbf u_n)]_{B'}\,\bigr].\]</span>
 Matriks ini memenuhi
@@ -10,7 +10,7 @@ Matriks ini memenuhi
 Jika <span class="math inline">\(T:V\to V\)</span> operator dan <span class="math inline">\(B'=B\)</span>, matriksnya ditulis <span class="math inline">\([T]_B\)</span> dan disebut matriks <span class="math inline">\(T\)</span> relatif terhadap <span class="math inline">\(B\)</span>.</p>
 </div>
 <p>Untuk <span class="math inline">\(T:\mathbb R^n\to\mathbb R^m\)</span> dengan basis baku di kedua ruang, <span class="math inline">\([T]_{B',B}\)</span> adalah matriks baku <span class="math inline">\([T]\)</span>. Langkah-langkah menghitung <span class="math inline">\([T]_{B',B}\)</span>: hitung <span class="math inline">\(T(\mathbf u_j)\)</span> untuk setiap vektor basis <span class="math inline">\(B\)</span>, nyatakan hasilnya dalam basis <span class="math inline">\(B'\)</span>, lalu jadikan vektor-vektor koordinat itu kolom-kolom matriks.</p>
-<div class="box ex"><p class="lb">Contoh 19.1</p>
+<div class="box ex"><p class="lb" id="contoh-19-1">Contoh 19.1</p>
 <p>Tentukan matriks operator turunan <span class="math inline">\(D:P_3\to P_2\)</span> relatif terhadap basis baku <span class="math inline">\(B=\{1,x,x^2,x^3\}\)</span> dan <span class="math inline">\(B'=\{1,x,x^2\}\)</span>, lalu gunakan untuk menghitung turunan <span class="math inline">\(p=4-x+5x^2-2x^3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(D(1)=0\)</span>, <span class="math inline">\(D(x)=1\)</span>, <span class="math inline">\(D(x^2)=2x\)</span>, dan <span class="math inline">\(D(x^3)=3x^2\)</span>, sehingga
@@ -18,21 +18,21 @@ Jika <span class="math inline">\(T:V\to V\)</span> operator dan <span class="mat
 Jadi <span class="math inline">\(p'=-1+10x-6x^2\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 19.2</p>
+<div class="box ex"><p class="lb" id="contoh-19-2">Contoh 19.2</p>
 <p>Misalkan <span class="math inline">\(T:\mathbb R^2\to\mathbb R^3\)</span> dengan <span class="math inline">\(T(x,y)=(x+y,\;2x,\;x-y)\)</span>, <span class="math inline">\(B=\{(1,1),(1,-1)\}\)</span>, dan <span class="math inline">\(B'=\{(1,0,0),(1,1,0),(1,1,1)\}\)</span>. Tentukan <span class="math inline">\([T]_{B',B}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(T(1,1)=(2,2,0)\)</span> dan <span class="math inline">\(T(1,-1)=(0,2,2)\)</span>. Vektor <span class="math inline">\((a,b,c)\)</span> dalam basis <span class="math inline">\(B'\)</span> memiliki koordinat <span class="math inline">\((a-b,\;b-c,\;c)\)</span>, karena <span class="math inline">\((a-b)(1,0,0)+(b-c)(1,1,0)+c(1,1,1)=(a,b,c)\)</span>. Jadi <span class="math inline">\([T(1,1)]_{B'}=(0,2,0)\)</span> dan <span class="math inline">\([T(1,-1)]_{B'}=(-2,0,2)\)</span>, sehingga
 <span class="math display">\[[T]_{B',B}=\begin{pmatrix}0&amp;-2\\2&amp;0\\0&amp;2\end{pmatrix}.\]</span></p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 19.1 (Matriks komposisi dan invers)</p>
+<div class="box thm"><p class="lb" id="teorema-19-1">Teorema 19.1 (Matriks komposisi dan invers)</p>
 <p>Jika <span class="math inline">\(T_1:U\to V\)</span> dan <span class="math inline">\(T_2:V\to W\)</span> linear dengan basis <span class="math inline">\(B\)</span>, <span class="math inline">\(B''\)</span>, dan <span class="math inline">\(B'\)</span> berturut-turut untuk <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span>, dan <span class="math inline">\(W\)</span>, maka
 <span class="math display">\[[T_2\circ T_1]_{B',B}=[T_2]_{B',B''}[T_1]_{B'',B}.\]</span>
 Jika <span class="math inline">\(T:V\to V\)</span> operator yang dapat dibalik dan <span class="math inline">\(B\)</span> basis <span class="math inline">\(V\)</span>, maka <span class="math inline">\([T^{-1}]_B=[T]_B^{-1}\)</span>.</p>
 </div>
 <h2>Keserupaan dan Perubahan Basis</h2>
 <p class="lead">Matriks-matriks suatu operator relatif terhadap basis-basis yang berbeda saling serupa.</p>
-<div class="box thm"><p class="lb">Teorema 19.2 (Matriks operator dan perubahan basis)</p>
+<div class="box thm"><p class="lb" id="teorema-19-2">Teorema 19.2 (Matriks operator dan perubahan basis)</p>
 <p>Misalkan <span class="math inline">\(T:V\to V\)</span> operator linear pada ruang berdimensi hingga, <span class="math inline">\(B\)</span> dan <span class="math inline">\(B'\)</span> dua basis <span class="math inline">\(V\)</span>, dan <span class="math inline">\(P=P_{B'\to B}\)</span>. Maka
 <span class="math display">\[[T]_{B'}=P^{-1}[T]_BP.\]</span></p>
 </div>
@@ -40,7 +40,7 @@ Jika <span class="math inline">\(T:V\to V\)</span> operator yang dapat dibalik d
 <p><i>Bukti.</i> Untuk setiap <span class="math inline">\(\mathbf x\)</span>, <span class="math inline">\([T]_BP[\mathbf x]_{B'}=[T]_B[\mathbf x]_B=[T(\mathbf x)]_B\)</span>, dan <span class="math inline">\(P^{-1}[T(\mathbf x)]_B=[T(\mathbf x)]_{B'}\)</span>. Jadi <span class="math inline">\(P^{-1}[T]_BP\)</span> memetakan <span class="math inline">\([\mathbf x]_{B'}\)</span> ke <span class="math inline">\([T(\mathbf x)]_{B'}\)</span>, sehingga sama dengan <span class="math inline">\([T]_{B'}\)</span>.</p>
 </div>
 <p>Teorema ini menjelaskan arti diagonalisasi: jika <span class="math inline">\(A\)</span> matriks baku operator <span class="math inline">\(T\)</span> pada <span class="math inline">\(\mathbb R^n\)</span> dan <span class="math inline">\(B'\)</span> basis yang terdiri atas vektor-vektor eigen <span class="math inline">\(A\)</span>, maka <span class="math inline">\([T]_{B'}=P^{-1}AP\)</span> diagonal, dengan <span class="math inline">\(P\)</span> matriks yang kolomnya vektor-vektor eigen itu. Diagonalisasi adalah pencarian basis yang membuat matriks operator menjadi diagonal.</p>
-<div class="box ex"><p class="lb">Contoh 19.3</p>
+<div class="box ex"><p class="lb" id="contoh-19-3">Contoh 19.3</p>
 <p>Misalkan <span class="math inline">\(T:\mathbb R^2\to\mathbb R^2\)</span> dengan <span class="math inline">\(T(x,y)=(4x-2y,\;x+y)\)</span>. Tentukan <span class="math inline">\([T]_{B'}\)</span> untuk <span class="math inline">\(B'=\{(1,1),(2,1)\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Matriks bakunya <span class="math inline">\(A=\begin{pmatrix}4&amp;-2\\1&amp;1\end{pmatrix}\)</span>. Dengan <span class="math inline">\(P=P_{B'\to S}=\begin{pmatrix}1&amp;2\\1&amp;1\end{pmatrix}\)</span>,
@@ -49,7 +49,7 @@ Hasil ini dapat dibaca langsung: <span class="math inline">\(T(1,1)=(2,2)=2(1,1)
 </details>
 </div>
 <p>Karena semua matriks suatu operator saling serupa, besaran yang merupakan invarian keserupaan dapat didefinisikan untuk operator itu sendiri, tanpa bergantung pada basis: <b>determinan</b> <span class="math inline">\(\det(T)=\det([T]_B)\)</span>, <b>trace</b>, <b>rank</b>, dan <b>nilai eigen</b> <span class="math inline">\(T\)</span>. Misalnya, operator <span class="math inline">\(T\)</span> di atas memiliki determinan 6, trace 5, dan nilai eigen 2 dan 3, apa pun basis yang dipakai.</p>
-<div class="box ex"><p class="lb">Contoh 19.4</p>
+<div class="box ex"><p class="lb" id="contoh-19-4">Contoh 19.4</p>
 <p>Misalkan <span class="math inline">\(T:P_2\to P_2\)</span> dengan <span class="math inline">\(T(p(x))=p(2x+1)\)</span>. Tentukan <span class="math inline">\([T]_B\)</span> relatif terhadap <span class="math inline">\(B=\{1,x,x^2\}\)</span>, lalu tentukan nilai eigen dan determinan <span class="math inline">\(T\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(T(1)=1\)</span>, <span class="math inline">\(T(x)=1+2x\)</span>, dan <span class="math inline">\(T(x^2)=(2x+1)^2=1+4x+4x^2\)</span>. Maka
@@ -57,7 +57,7 @@ Hasil ini dapat dibaca langsung: <span class="math inline">\(T(1,1)=(2,2)=2(1,1)
 Matriks ini segitiga atas, sehingga nilai eigen <span class="math inline">\(T\)</span> adalah <span class="math inline">\(1,2,4\)</span> dan <span class="math inline">\(\det(T)=8\)</span>. Vektor eigen untuk <span class="math inline">\(\lambda=2\)</span> diperoleh dari <span class="math inline">\(([T]_B-2I)\mathbf c=\mathbf0\)</span>, yaitu <span class="math inline">\(\mathbf c=(1,1,0)\)</span>, sehingga <span class="math inline">\(p(x)=1+x\)</span>; memang <span class="math inline">\(T(1+x)=2+2x\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 19.5</p>
+<div class="box ex"><p class="lb" id="contoh-19-5">Contoh 19.5</p>
 <p>Misalkan <span class="math inline">\(T:\mathbb R^3\to\mathbb R^3\)</span> proyeksi ortogonal pada bidang <span class="math inline">\(x+y+z=0\)</span>. Tentukan matriks <span class="math inline">\(T\)</span> relatif terhadap basis yang cocok, lalu tentukan matriks bakunya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pilih <span class="math inline">\(B'=\{(1,-1,0),(1,0,-1),(1,1,1)\}\)</span>: dua vektor pertama terletak di bidang sehingga tidak berubah, dan vektor ketiga normal bidang sehingga dipetakan ke <span class="math inline">\(\mathbf0\)</span>. Jadi <span class="math inline">\([T]_{B'}=\operatorname{diag}(1,1,0)\)</span>. Dengan <span class="math inline">\(P=P_{B'\to S}\)</span> berkolom ketiga vektor itu, matriks bakunya

@@ -1,8 +1,8 @@
-<p class="intro">Kebanyakan fungsi yang dijumpai dalam praktik merupakan komposisi fungsi-fungsi yang lebih sederhana, misalnya <span class="math inline">\(\sin(x^2)\)</span> atau <span class="math inline">\(\sqrt{1+\cos x}\)</span>. Aturan rantai menjelaskan cara menurunkan komposisi tersebut dan merupakan aturan diferensiasi yang paling sering dipakai. Bab ini membahas aturan rantai beserta penerapannya, kemudian diferensiasi implisit untuk kurva yang tidak dinyatakan sebagai <span class="math inline">\(y=f(x)\)</span>.</p>
+<p class="intro">Kebanyakan fungsi yang dijumpai dalam praktik merupakan komposisi fungsi-fungsi yang lebih sederhana, misalnya <span class="math inline">\(\sin(x^2)\)</span> atau <span class="math inline">\(\sqrt{1+\cos x}\)</span>. <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">Aturan rantai</a> menjelaskan cara menurunkan komposisi tersebut dan merupakan aturan diferensiasi yang paling sering dipakai. Bab ini membahas aturan rantai beserta penerapannya, kemudian diferensiasi implisit untuk kurva yang tidak dinyatakan sebagai <span class="math inline">\(y=f(x)\)</span>.</p>
 <h2>Aturan Rantai</h2>
 <p class="lead">Laju perubahan sebuah komposisi adalah hasil kali laju perubahan setiap komponennya.</p>
-<p>Jika <span class="math inline">\(y\)</span> berubah tiga kali lebih cepat daripada <span class="math inline">\(u\)</span>, dan <span class="math inline">\(u\)</span> berubah dua kali lebih cepat daripada <span class="math inline">\(x\)</span>, maka <span class="math inline">\(y\)</span> berubah enam kali lebih cepat daripada <span class="math inline">\(x\)</span>. Gagasan sederhana ini adalah inti aturan rantai.</p>
-<div class="box thm"><p class="lb">Teorema 8.1 (Aturan rantai)</p>
+<p>Jika <span class="math inline">\(y\)</span> berubah tiga kali lebih cepat daripada <span class="math inline">\(u\)</span>, dan <span class="math inline">\(u\)</span> berubah dua kali lebih cepat daripada <span class="math inline">\(x\)</span>, maka <span class="math inline">\(y\)</span> berubah enam kali lebih cepat daripada <span class="math inline">\(x\)</span>. Gagasan sederhana ini adalah inti <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">aturan rantai</a>.</p>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Aturan rantai)</p>
 <p>Jika <span class="math inline">\(g\)</span> terdiferensialkan di <span class="math inline">\(x\)</span> dan <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(g(x)\)</span>, maka <span class="math inline">\(f\circ g\)</span> terdiferensialkan di <span class="math inline">\(x\)</span> dan
 <span class="math display">\[(f\circ g)'(x)=f'(g(x))\cdot g'(x).\]</span>
 Dalam notasi Leibniz, jika <span class="math inline">\(y=f(u)\)</span> dan <span class="math inline">\(u=g(x)\)</span>, maka
@@ -15,7 +15,7 @@ Ketika <span class="math inline">\(\Delta x\to0\)</span>, <span class="math inli
 </div>
 <p>Cara praktis mengingat aturan rantai adalah "turunkan fungsi luar, biarkan fungsi dalam tetap, lalu kalikan dengan turunan fungsi dalam". Kasus khusus yang sangat sering dipakai adalah <b>aturan rantai pangkat</b>:
 <span class="math display">\[\frac{d}{dx}u^n=nu^{n-1}\frac{du}{dx}.\]</span></p>
-<div class="box ex"><p class="lb">Contoh 8.1</p>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
 <p>Tentukan turunan (a) <span class="math inline">\(y=(3x^2-x+1)^{7}\)</span>, (b) <span class="math inline">\(y=\sin(x^2+5)\)</span>, (c) <span class="math inline">\(y=\sqrt{1+\cos2x}\)</span>, dan (d) <span class="math inline">\(y=e^{\tan x}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(y'=7(3x^2-x+1)^6(6x-1)\)</span>.</p>
@@ -24,31 +24,31 @@ Ketika <span class="math inline">\(\Delta x\to0\)</span>, <span class="math inli
 <p>(d) <span class="math inline">\(y'=e^{\tan x}\sec^2x\)</span>.</p>
 </details>
 </div>
-<p>Aturan rantai dapat diterapkan berulang kali untuk komposisi tiga fungsi atau lebih: setiap lapisan menyumbang satu faktor.</p>
-<div class="box ex"><p class="lb">Contoh 8.2</p>
+<p><a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">Aturan rantai</a> dapat diterapkan berulang kali untuk komposisi tiga fungsi atau lebih: setiap lapisan menyumbang satu faktor.</p>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
 <p>Tentukan <span class="math inline">\(\dfrac{d}{dx}\tan^3\bigl(5-\sin2x\bigr)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ada tiga lapisan: pangkat tiga, tangen, dan <span class="math inline">\(5-\sin2x\)</span> (di dalamnya masih ada <span class="math inline">\(2x\)</span>). Maka
 <span class="math display">\[\frac{d}{dx}\tan^3(5-\sin2x)=3\tan^2(5-\sin2x)\cdot\sec^2(5-\sin2x)\cdot(-2\cos2x).\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 8.3</p>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
 <p>Diketahui <span class="math inline">\(f(2)=3\)</span>, <span class="math inline">\(f'(2)=-1\)</span>, <span class="math inline">\(g(3)=5\)</span>, dan <span class="math inline">\(g'(3)=4\)</span>. Hitung <span class="math inline">\((g\circ f)'(2)\)</span> dan turunan <span class="math inline">\(\bigl(f(x)\bigr)^2\)</span> di <span class="math inline">\(x=2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\((g\circ f)'(2)=g'(f(2))\,f'(2)=g'(3)\cdot(-1)=-4\)</span>. Turunan <span class="math inline">\(f^2\)</span> adalah <span class="math inline">\(2f(x)f'(x)\)</span>, yang bernilai <span class="math inline">\(2\cdot3\cdot(-1)=-6\)</span> di <span class="math inline">\(x=2\)</span>.</p>
 </details>
 </div>
-<p>Aturan rantai juga menjelaskan mengapa sudut harus diukur dalam radian. Jika <span class="math inline">\(x^\circ\)</span> menyatakan sudut dalam derajat, maka <span class="math inline">\(\sin(x^\circ)=\sin\left(\tfrac{\pi x}{180}\right)\)</span>, dan turunannya <span class="math inline">\(\tfrac{\pi}{180}\cos(x^\circ)\)</span>. Faktor <span class="math inline">\(\tfrac\pi{180}\)</span> yang mengganggu ini hanya hilang jika satuan radian dipakai.</p>
+<p><a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">Aturan rantai</a> juga menjelaskan mengapa sudut harus diukur dalam radian. Jika <span class="math inline">\(x^\circ\)</span> menyatakan sudut dalam derajat, maka <span class="math inline">\(\sin(x^\circ)=\sin\left(\tfrac{\pi x}{180}\right)\)</span>, dan turunannya <span class="math inline">\(\tfrac{\pi}{180}\cos(x^\circ)\)</span>. Faktor <span class="math inline">\(\tfrac\pi{180}\)</span> yang mengganggu ini hanya hilang jika satuan radian dipakai.</p>
 <h2>Diferensiasi Implisit</h2>
 <p class="lead">Jika kurva diberikan oleh persamaan yang memuat <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>, turunan <span class="math inline">\(dy/dx\)</span> dapat dihitung tanpa menyelesaikan persamaan itu untuk <span class="math inline">\(y\)</span>.</p>
-<p>Persamaan seperti <span class="math inline">\(x^2+y^2=25\)</span> atau <span class="math inline">\(x^3+y^3=9xy\)</span> mendefinisikan <span class="math inline">\(y\)</span> secara <b>implisit</b> sebagai satu atau beberapa fungsi <span class="math inline">\(x\)</span>. Untuk menghitung <span class="math inline">\(dy/dx\)</span>:</p><ol><li>turunkan kedua ruas terhadap <span class="math inline">\(x\)</span>, dengan memandang <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span> sehingga setiap suku yang memuat <span class="math inline">\(y\)</span> diturunkan dengan aturan rantai;</li><li>kumpulkan suku-suku yang memuat <span class="math inline">\(dy/dx\)</span> di satu ruas;</li><li>selesaikan untuk <span class="math inline">\(dy/dx\)</span>.</li></ol>
-<div class="box ex"><p class="lb">Contoh 8.4</p>
+<p>Persamaan seperti <span class="math inline">\(x^2+y^2=25\)</span> atau <span class="math inline">\(x^3+y^3=9xy\)</span> mendefinisikan <span class="math inline">\(y\)</span> secara <b>implisit</b> sebagai satu atau beberapa fungsi <span class="math inline">\(x\)</span>. Untuk menghitung <span class="math inline">\(dy/dx\)</span>:</p><ol><li>turunkan kedua ruas terhadap <span class="math inline">\(x\)</span>, dengan memandang <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span> sehingga setiap suku yang memuat <span class="math inline">\(y\)</span> diturunkan dengan <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">aturan rantai</a>;</li><li>kumpulkan suku-suku yang memuat <span class="math inline">\(dy/dx\)</span> di satu ruas;</li><li>selesaikan untuk <span class="math inline">\(dy/dx\)</span>.</li></ol>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
 <p>Tentukan <span class="math inline">\(dy/dx\)</span> untuk <span class="math inline">\(x^2+y^2=25\)</span>, lalu tentukan garis singgung lingkaran tersebut di titik <span class="math inline">\((3,-4)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Turunkan kedua ruas: <span class="math inline">\(2x+2y\dfrac{dy}{dx}=0\)</span>, sehingga <span class="math inline">\(\dfrac{dy}{dx}=-\dfrac xy\)</span>. Di <span class="math inline">\((3,-4)\)</span> kemiringannya <span class="math inline">\(\tfrac34\)</span>, dan garis singgungnya <span class="math inline">\(y+4=\tfrac34(x-3)\)</span>, yaitu <span class="math inline">\(y=\tfrac34x-\tfrac{25}4\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 8.5</p>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
 <p>Tentukan garis singgung kurva <span class="math inline">\(x^3+y^3=9xy\)</span> (daun Descartes) di titik <span class="math inline">\((2,4)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Turunkan secara implisit:
@@ -57,7 +57,7 @@ Di <span class="math inline">\((2,4)\)</span>, <span class="math inline">\(y'=\d
 </details>
 </div>
 <p><b>Garis normal</b> di sebuah titik adalah garis yang tegak lurus garis singgung di titik itu. Jika kemiringan garis singgung <span class="math inline">\(m\neq0\)</span>, kemiringan garis normal adalah <span class="math inline">\(-1/m\)</span>. Diferensiasi implisit juga dapat dipakai untuk turunan kedua.</p>
-<div class="box ex"><p class="lb">Contoh 8.6</p>
+<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p>
 <p>Tentukan <span class="math inline">\(\dfrac{d^2y}{dx^2}\)</span> jika <span class="math inline">\(2x^3-3y^2=8\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Turunan pertama: <span class="math inline">\(6x^2-6yy'=0\)</span>, sehingga <span class="math inline">\(y'=\dfrac{x^2}{y}\)</span>. Turunkan sekali lagi dengan aturan hasil bagi:

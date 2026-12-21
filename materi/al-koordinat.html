@@ -1,39 +1,39 @@
 <p class="intro">Karena setiap vektor dapat dinyatakan secara tunggal sebagai kombinasi linear vektor-vektor basis, koefisien kombinasi itu dapat dipakai sebagai "alamat" vektor tersebut. Alamat ini disebut vektor koordinat, dan ia mengubah soal di ruang vektor abstrak menjadi soal di <span class="math inline">\(\mathbb R^n\)</span>. Karena alamat bergantung pada basis yang dipilih, perlu pula cara mengubah koordinat dari satu basis ke basis lain. Bab ini membahas vektor koordinat, matriks transisi, dan cara menghitungnya.</p>
 <h2>Vektor Koordinat</h2>
 <p class="lead">Koordinat vektor relatif terhadap basis terurut adalah koefisien kombinasi linear yang tunggal.</p>
-<div class="box def"><p class="lb">Definisi 9.1 (Vektor koordinat)</p>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Vektor koordinat)</p>
 <p>Misalkan <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis <b>terurut</b> ruang vektor <span class="math inline">\(V\)</span>, dan <span class="math inline">\(\mathbf v=c_1\mathbf v_1+\dots+c_n\mathbf v_n\)</span>. Skalar <span class="math inline">\(c_1,\dots,c_n\)</span> disebut <b>koordinat</b> <span class="math inline">\(\mathbf v\)</span> relatif terhadap <span class="math inline">\(S\)</span>, dan vektor
 <span class="math display">\[(\mathbf v)_S=(c_1,c_2,\dots,c_n)\in\mathbb R^n\]</span>
 disebut <b>vektor koordinat</b> <span class="math inline">\(\mathbf v\)</span> relatif terhadap <span class="math inline">\(S\)</span>. Dalam bentuk kolom ditulis <span class="math inline">\([\mathbf v]_S\)</span>.</p>
 </div>
 <p>Urutan vektor basis penting: menukar urutan basis menukar urutan koordinat. Relatif terhadap basis baku <span class="math inline">\(\mathbb R^n\)</span>, vektor koordinat <span class="math inline">\(\mathbf v\)</span> adalah <span class="math inline">\(\mathbf v\)</span> sendiri.</p>
-<div class="box ex"><p class="lb">Contoh 9.1</p>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
 <p>Untuk basis <span class="math inline">\(S=\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\)</span> dengan <span class="math inline">\(\mathbf v_1=(1,0,1)\)</span>, <span class="math inline">\(\mathbf v_2=(2,1,0)\)</span>, <span class="math inline">\(\mathbf v_3=(0,1,3)\)</span>: (a) tentukan <span class="math inline">\((\mathbf v)_S\)</span> untuk <span class="math inline">\(\mathbf v=(3,4,10)\)</span>; (b) tentukan <span class="math inline">\(\mathbf w\)</span> jika <span class="math inline">\((\mathbf w)_S=(2,-1,1)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Persamaan <span class="math inline">\(c_1\mathbf v_1+c_2\mathbf v_2+c_3\mathbf v_3=\mathbf v\)</span> memberikan sistem <span class="math inline">\(c_1+2c_2=3\)</span>, <span class="math inline">\(c_2+c_3=4\)</span>, <span class="math inline">\(c_1+3c_3=10\)</span>. Dari persamaan pertama <span class="math inline">\(c_1=3-2c_2\)</span>, dari kedua <span class="math inline">\(c_3=4-c_2\)</span>; substitusi ke ketiga: <span class="math inline">\(3-2c_2+12-3c_2=10\)</span>, sehingga <span class="math inline">\(c_2=1\)</span>, <span class="math inline">\(c_1=1\)</span>, <span class="math inline">\(c_3=3\)</span>. Jadi <span class="math inline">\((\mathbf v)_S=(1,1,3)\)</span>.
 (b) <span class="math inline">\(\mathbf w=2(1,0,1)-(2,1,0)+(0,1,3)=(0,0,5)\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.2</p>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
 <p>Tentukan vektor koordinat <span class="math inline">\(p(x)=3+x-2x^2\)</span> relatif terhadap basis <span class="math inline">\(S=\{1+x,\;x+x^2,\;1+x^2\}\)</span> dari <span class="math inline">\(P_2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\(a(1+x)+b(x+x^2)+c(1+x^2)=3+x-2x^2\)</span> memberikan <span class="math inline">\(a+c=3\)</span>, <span class="math inline">\(a+b=1\)</span>, <span class="math inline">\(b+c=-2\)</span>. Jumlah ketiganya <span class="math inline">\(2(a+b+c)=2\)</span>, sehingga <span class="math inline">\(a+b+c=1\)</span>. Maka <span class="math inline">\(b=1-3=-2\)</span>, <span class="math inline">\(c=1-1=0\)</span>, dan <span class="math inline">\(a=3\)</span>. Jadi <span class="math inline">\((p)_S=(3,-2,0)\)</span>. Pemeriksaan: <span class="math inline">\(3+3x-2x-2x^2=3+x-2x^2\)</span>.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 9.1 (Sifat pemetaan koordinat)</p>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1 (Sifat pemetaan koordinat)</p>
 <p>Misalkan <span class="math inline">\(S\)</span> basis ruang vektor <span class="math inline">\(V\)</span> berdimensi <span class="math inline">\(n\)</span>. Untuk <span class="math inline">\(\mathbf u,\mathbf v\in V\)</span> dan skalar <span class="math inline">\(k\)</span>:</p><ol><li><span class="math inline">\((\mathbf u+\mathbf v)_S=(\mathbf u)_S+(\mathbf v)_S\)</span> dan <span class="math inline">\((k\mathbf u)_S=k(\mathbf u)_S\)</span>;</li><li><span class="math inline">\(\mathbf u=\mathbf v\)</span> jika dan hanya jika <span class="math inline">\((\mathbf u)_S=(\mathbf v)_S\)</span>;</li><li>himpunan <span class="math inline">\(\{\mathbf w_1,\dots,\mathbf w_r\}\)</span> bebas linear di <span class="math inline">\(V\)</span> jika dan hanya jika <span class="math inline">\(\{(\mathbf w_1)_S,\dots,(\mathbf w_r)_S\}\)</span> bebas linear di <span class="math inline">\(\mathbb R^n\)</span>, dan pernyataan serupa berlaku untuk merentang.</li></ol>
 </div>
 <p>Teorema ini berarti setiap soal kebebasan linear atau rentang di ruang berdimensi <span class="math inline">\(n\)</span> dapat diterjemahkan menjadi soal yang setara di <span class="math inline">\(\mathbb R^n\)</span>. Misalnya, kebebasan linear polinomial <span class="math inline">\(1-x\)</span>, <span class="math inline">\(2+x^2\)</span>, <span class="math inline">\(x+x^2\)</span> di <span class="math inline">\(P_2\)</span> setara dengan kebebasan linear <span class="math inline">\((1,-1,0)\)</span>, <span class="math inline">\((2,0,1)\)</span>, <span class="math inline">\((0,1,1)\)</span> di <span class="math inline">\(\mathbb R^3\)</span>.</p>
 <h2>Matriks Transisi</h2>
 <p class="lead">Matriks transisi mengubah koordinat relatif terhadap satu basis menjadi koordinat relatif terhadap basis lain.</p>
-<p>Misalkan <span class="math inline">\(B=\{\mathbf u_1,\dots,\mathbf u_n\}\)</span> dan <span class="math inline">\(B'=\{\mathbf u_1',\dots,\mathbf u_n'\}\)</span> dua basis <span class="math inline">\(V\)</span>. Jika <span class="math inline">\([\mathbf v]_B\)</span> diketahui, bagaimana menghitung <span class="math inline">\([\mathbf v]_{B'}\)</span>? Tulis <span class="math inline">\(\mathbf v=c_1\mathbf u_1+\dots+c_n\mathbf u_n\)</span>. Menurut sifat pemetaan koordinat,
+<p>Misalkan <span class="math inline">\(B=\{\mathbf u_1,\dots,\mathbf u_n\}\)</span> dan <span class="math inline">\(B'=\{\mathbf u_1',\dots,\mathbf u_n'\}\)</span> dua basis <span class="math inline">\(V\)</span>. Jika <span class="math inline">\([\mathbf v]_B\)</span> diketahui, bagaimana menghitung <span class="math inline">\([\mathbf v]_{B'}\)</span>? Tulis <span class="math inline">\(\mathbf v=c_1\mathbf u_1+\dots+c_n\mathbf u_n\)</span>. Menurut <a class="xr" href="#al-koordinat/teorema-9-1" title="Teorema 9.1, Aljabar Linear Elementer, Bab 9: Vektor Koordinat dan Perubahan Basis">sifat pemetaan koordinat</a>,
 <span class="math display">\[[\mathbf v]_{B'}=c_1[\mathbf u_1]_{B'}+\dots+c_n[\mathbf u_n]_{B'}=\Bigl[\,[\mathbf u_1]_{B'}\;\Big|\;\cdots\;\Big|\;[\mathbf u_n]_{B'}\,\Bigr][\mathbf v]_B.\]</span></p>
-<div class="box def"><p class="lb">Definisi 9.2 (Matriks transisi)</p>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Matriks transisi)</p>
 <p>Matriks transisi dari <span class="math inline">\(B\)</span> ke <span class="math inline">\(B'\)</span> adalah matriks <span class="math inline">\(n\times n\)</span>
 <span class="math display">\[P_{B\to B'}=\Bigl[\,[\mathbf u_1]_{B'}\;\Big|\;[\mathbf u_2]_{B'}\;\Big|\;\cdots\;\Big|\;[\mathbf u_n]_{B'}\,\Bigr],\]</span>
 yang kolom-kolomnya adalah vektor koordinat vektor-vektor basis <b>lama</b> relatif terhadap basis <b>baru</b>. Untuk setiap <span class="math inline">\(\mathbf v\in V\)</span> berlaku <span class="math inline">\([\mathbf v]_{B'}=P_{B\to B'}[\mathbf v]_B\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 9.2 (Invers matriks transisi)</p>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Invers matriks transisi)</p>
 <p>Jika <span class="math inline">\(B\)</span> dan <span class="math inline">\(B'\)</span> basis ruang vektor berdimensi hingga, maka <span class="math inline">\(P_{B\to B'}\)</span> dapat dibalik dan
 <span class="math display">\[(P_{B\to B'})^{-1}=P_{B'\to B}.\]</span></p>
 </div>
@@ -42,13 +42,13 @@ yang kolom-kolomnya adalah vektor koordinat vektor-vektor basis <b>lama</b> rela
 </div>
 <h2>Menghitung Matriks Transisi di <span class="math inline">\(\mathbb R^n\)</span></h2>
 <p class="lead">Matriks transisi dapat diperoleh dengan satu kali reduksi baris.</p>
-<div class="box thm"><p class="lb">Teorema 9.3 (Prosedur reduksi baris)</p>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Prosedur reduksi baris)</p>
 <p>Misalkan <span class="math inline">\(B\)</span> dan <span class="math inline">\(B'\)</span> basis <span class="math inline">\(\mathbb R^n\)</span>. Bentuk matriks <span class="math inline">\([B'\mid B]\)</span> yang kolom-kolomnya vektor basis baru diikuti vektor basis lama. Reduksi baris matriks ini menghasilkan <span class="math inline">\([I\mid P_{B\to B'}]\)</span>.</p>
 </div>
 <p>Prosedur ini benar karena mencari <span class="math inline">\([\mathbf u_j]_{B'}\)</span> berarti menyelesaikan sistem yang matriks koefisiennya berkolom <span class="math inline">\(\mathbf u_1',\dots,\mathbf u_n'\)</span> dengan ruas kanan <span class="math inline">\(\mathbf u_j\)</span>; semua sistem ini dikerjakan sekaligus. Kasus khusus yang penting: jika <span class="math inline">\(S\)</span> basis baku <span class="math inline">\(\mathbb R^n\)</span>, maka
 <span class="math display">\[P_{B\to S}=[\mathbf u_1\mid\mathbf u_2\mid\cdots\mid\mathbf u_n],\]</span>
 yaitu matriks yang kolomnya vektor-vektor basis <span class="math inline">\(B\)</span> sendiri.</p>
-<div class="box ex"><p class="lb">Contoh 9.3</p>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
 <p>Misalkan <span class="math inline">\(B=\{\mathbf u_1,\mathbf u_2\}\)</span> dengan <span class="math inline">\(\mathbf u_1=(1,1)\)</span>, <span class="math inline">\(\mathbf u_2=(1,2)\)</span>, dan <span class="math inline">\(B'=\{\mathbf u_1',\mathbf u_2'\}\)</span> dengan <span class="math inline">\(\mathbf u_1'=(2,1)\)</span>, <span class="math inline">\(\mathbf u_2'=(1,1)\)</span>. Tentukan <span class="math inline">\(P_{B\to B'}\)</span>, <span class="math inline">\(P_{B'\to B}\)</span>, dan <span class="math inline">\([\mathbf v]_{B'}\)</span> jika <span class="math inline">\([\mathbf v]_B=\begin{pmatrix}3\\-1\end{pmatrix}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[[B'\mid B]=\left[\begin{array}{cc|cc}2&amp;1&amp;1&amp;1\\1&amp;1&amp;1&amp;2\end{array}\right]\to\left[\begin{array}{cc|cc}1&amp;0&amp;0&amp;-1\\0&amp;1&amp;1&amp;3\end{array}\right].\]</span>
@@ -57,7 +57,7 @@ Jadi <span class="math inline">\(P_{B\to B'}=\begin{pmatrix}0&amp;-1\\1&amp;3\en
 Memang <span class="math inline">\(\mathbf v=3(1,1)-(1,2)=(2,1)=\mathbf u_1'\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.4</p>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
 <p>Sumbu koordinat <span class="math inline">\(xy\)</span> diputar sejauh <span class="math inline">\(\theta\)</span> berlawanan arah jarum jam sehingga menjadi sumbu <span class="math inline">\(x'y'\)</span>. Nyatakan koordinat <span class="math inline">\((x',y')\)</span> suatu titik dalam <span class="math inline">\((x,y)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Basis lama <span class="math inline">\(B=\{\mathbf e_1,\mathbf e_2\}\)</span> dan basis baru <span class="math inline">\(B'=\{\mathbf u_1',\mathbf u_2'\}\)</span> dengan <span class="math inline">\(\mathbf u_1'=(\cos\theta,\sin\theta)\)</span> dan <span class="math inline">\(\mathbf u_2'=(-\sin\theta,\cos\theta)\)</span>. Matriks <span class="math inline">\(P_{B'\to B}\)</span> berkolom <span class="math inline">\(\mathbf u_1',\mathbf u_2'\)</span>, dan inversnya adalah transposnya karena kolom-kolomnya ortonormal. Jadi
@@ -65,7 +65,7 @@ Memang <span class="math inline">\(\mathbf v=3(1,1)-(1,2)=(2,1)=\mathbf u_1'\)</
 Misalnya untuk <span class="math inline">\(\theta=\pi/4\)</span>, titik <span class="math inline">\((2,0)\)</span> memiliki koordinat baru <span class="math inline">\((\sqrt2,-\sqrt2)\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.5</p>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
 <p>Tentukan matriks transisi dari basis <span class="math inline">\(B=\{1,x,x^2\}\)</span> ke basis <span class="math inline">\(B'=\{1,\;1+x,\;(1+x)^2\}\)</span> di <span class="math inline">\(P_2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Nyatakan vektor basis lama dalam basis baru: <span class="math inline">\(1=1\)</span>, <span class="math inline">\(x=(1+x)-1\)</span>, dan <span class="math inline">\(x^2=(1+x)^2-2(1+x)+1\)</span>. Vektor koordinatnya <span class="math inline">\((1,0,0)\)</span>, <span class="math inline">\((-1,1,0)\)</span>, dan <span class="math inline">\((1,-2,1)\)</span>, sehingga

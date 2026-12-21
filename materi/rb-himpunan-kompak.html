@@ -1,11 +1,11 @@
-<p class="intro">Kekompakan adalah sifat yang membuat selang tertutup terbatas begitu istimewa: setiap selimut buka memiliki subselimut berhingga. Bab ini mendefinisikan himpunan kompak, membuktikan Teorema Heine–Borel dan karakterisasi barisannya, lalu menunjukkan bagaimana fungsi kontinu berperilaku terhadap himpunan buka dan himpunan kompak, sehingga teorema maksimum–minimum dan teorema kekontinuan seragam berlaku pada setiap himpunan kompak.</p>
+<p class="intro">Kekompakan adalah sifat yang membuat selang tertutup terbatas begitu istimewa: setiap selimut buka memiliki subselimut berhingga. Bab ini mendefinisikan himpunan kompak, membuktikan <a class="xr" href="#rb-himpunan-kompak/teorema-18-1" title="Teorema 18.1, Analisis Real II, Bab 18: Himpunan Kompak dan Fungsi Kontinu">Teorema Heine–Borel</a> dan karakterisasi barisannya, lalu menunjukkan bagaimana fungsi kontinu berperilaku terhadap himpunan buka dan himpunan kompak, sehingga teorema maksimum–minimum dan teorema kekontinuan seragam berlaku pada setiap himpunan kompak.</p>
 <h2>Selimut Buka dan Kekompakan</h2>
 <p class="lead">Himpunan kompak adalah himpunan yang setiap selimut bukanya memiliki subselimut berhingga; di <span class="math inline">\(\mathbb R\)</span>, kompak berarti tutup dan terbatas.</p>
-<div class="box def"><p class="lb">Definisi 18.1 (Selimut buka dan himpunan kompak)</p>
+<div class="box def"><p class="lb" id="definisi-18-1">Definisi 18.1 (Selimut buka dan himpunan kompak)</p>
 <p><b>Selimut buka</b> himpunan <span class="math inline">\(A\)</span> adalah koleksi <span class="math inline">\(\mathcal G=\{G_\alpha\}\)</span> himpunan buka dengan <span class="math inline">\(A\subseteq\bigcup G_\alpha\)</span>. Subkoleksi yang juga menyelimuti <span class="math inline">\(A\)</span> disebut <b>subselimut</b>. Himpunan <span class="math inline">\(K\)</span> disebut <b>kompak</b> jika setiap selimut buka <span class="math inline">\(K\)</span> memiliki subselimut berhingga.</p>
 </div>
 <p>Setiap himpunan berhingga kompak. Selang <span class="math inline">\((0,1)\)</span> tidak kompak: selimut buka <span class="math inline">\(\left\{\left(\frac1n,1\right):n\ge2\right\}\)</span> tidak memiliki subselimut berhingga, karena gabungan berhingga banyak anggotanya adalah <span class="math inline">\(\left(\frac1N,1\right)\)</span> yang tidak memuat <span class="math inline">\(\frac1{2N}\)</span>. Selang <span class="math inline">\([0,\infty)\)</span> juga tidak kompak: selimut <span class="math inline">\(\{(-1,n):n\in\mathbb N\}\)</span> tidak memiliki subselimut berhingga.</p>
-<div class="box ex"><p class="lb">Contoh 18.1</p>
+<div class="box ex"><p class="lb" id="contoh-18-1">Contoh 18.1</p>
 <p>Tunjukkan langsung dari definisi bahwa <span class="math inline">\(K=\{0\}\cup\left\{\frac1n:n\in\mathbb N\right\}\)</span> kompak, tetapi <span class="math inline">\(\left\{\frac1n:n\in\mathbb N\right\}\)</span> tidak.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(\mathcal G\)</span> selimut buka <span class="math inline">\(K\)</span>. Ada <span class="math inline">\(G_0\in\mathcal G\)</span> yang memuat 0, dan karena <span class="math inline">\(G_0\)</span> buka, <span class="math inline">\(G_0\supseteq(-\varepsilon,\varepsilon)\)</span> untuk suatu <span class="math inline">\(\varepsilon&gt;0\)</span>. Maka <span class="math inline">\(G_0\)</span> memuat semua <span class="math inline">\(\frac1n\)</span> dengan <span class="math inline">\(n&gt;\frac1\varepsilon\)</span>. Sisa titiknya berhingga banyak, masing-masing termuat dalam satu anggota <span class="math inline">\(\mathcal G\)</span>. Jadi berhingga banyak anggota sudah menyelimuti <span class="math inline">\(K\)</span>. Untuk himpunan kedua, selimut <span class="math inline">\(G_n=\left(\frac1n-\frac1{4n^2},\frac1n+\frac1{4n^2}\right)\)</span> memuat tepat satu anggota himpunan dalam setiap <span class="math inline">\(G_n\)</span>, sehingga tidak ada subselimut berhingga.</p>
@@ -13,20 +13,20 @@
 </div>
 <h2>Teorema Heine–Borel</h2>
 <p class="lead">Di <span class="math inline">\(\mathbb R\)</span>, himpunan kompak tepat himpunan yang tutup dan terbatas, dan tepat himpunan yang setiap barisannya memiliki subbarisan yang konvergen di dalamnya.</p>
-<div class="box thm"><p class="lb">Teorema 18.1 (Teorema Heine–Borel)</p>
+<div class="box thm"><p class="lb" id="teorema-18-1">Teorema 18.1 (Teorema Heine–Borel)</p>
 <p>Himpunan <span class="math inline">\(K\subseteq\mathbb R\)</span> kompak jika dan hanya jika <span class="math inline">\(K\)</span> tutup dan terbatas.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Misalkan <span class="math inline">\(K\)</span> kompak. Selimut <span class="math inline">\(\{(-n,n)\}\)</span> memiliki subselimut berhingga, sehingga <span class="math inline">\(K\)</span> terbatas. Jika <span class="math inline">\(x\notin K\)</span>, selimut <span class="math inline">\(\left\{\left(-\infty,x-\frac1n\right)\cup\left(x+\frac1n,\infty\right)\right\}\)</span> menyelimuti <span class="math inline">\(K\)</span> dan memiliki subselimut berhingga, sehingga ada <span class="math inline">\(n\)</span> dengan <span class="math inline">\(V_{1/n}(x)\cap K=\varnothing\)</span>; jadi komplemen <span class="math inline">\(K\)</span> buka.
 Sebaliknya, cukup dibuktikan bahwa <span class="math inline">\([a,b]\)</span> kompak, karena himpunan tutup di dalam himpunan kompak kompak (tambahkan <span class="math inline">\(\mathbb R\setminus K\)</span> ke selimut). Andaikan <span class="math inline">\(\mathcal G\)</span> selimut buka <span class="math inline">\([a,b]\)</span> tanpa subselimut berhingga. Bagi dua; paling sedikit satu paruh tidak dapat diselimuti oleh berhingga banyak anggota <span class="math inline">\(\mathcal G\)</span>. Dengan mengulanginya diperoleh selang bersarang <span class="math inline">\(I_n\)</span> dengan panjang menuju 0. Titik persekutuannya <span class="math inline">\(\xi\)</span> termuat di suatu <span class="math inline">\(G\in\mathcal G\)</span>, dan <span class="math inline">\(G\)</span> memuat persekitaran <span class="math inline">\(\xi\)</span>, sehingga memuat <span class="math inline">\(I_n\)</span> untuk <span class="math inline">\(n\)</span> besar; jadi <span class="math inline">\(I_n\)</span> diselimuti satu anggota <span class="math inline">\(\mathcal G\)</span>, kontradiksi.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.2 (Karakterisasi barisan)</p>
+<div class="box thm"><p class="lb" id="teorema-18-2">Teorema 18.2 (Karakterisasi barisan)</p>
 <p>Himpunan <span class="math inline">\(K\subseteq\mathbb R\)</span> kompak jika dan hanya jika setiap barisan di <span class="math inline">\(K\)</span> memiliki subbarisan yang konvergen ke suatu titik di <span class="math inline">\(K\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(K\)</span> kompak, <span class="math inline">\(K\)</span> terbatas, sehingga setiap barisan di <span class="math inline">\(K\)</span> memiliki subbarisan konvergen menurut Bolzano–Weierstrass, dan limitnya di <span class="math inline">\(K\)</span> karena <span class="math inline">\(K\)</span> tutup. Sebaliknya, jika <span class="math inline">\(K\)</span> tidak terbatas, ada barisan dengan <span class="math inline">\(|x_n|&gt;n\)</span> yang tidak memiliki subbarisan konvergen; jika <span class="math inline">\(K\)</span> tidak tutup, ada barisan di <span class="math inline">\(K\)</span> yang konvergen ke titik di luar <span class="math inline">\(K\)</span>, dan semua subbarisannya juga. Jadi <span class="math inline">\(K\)</span> tutup dan terbatas.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.3 (Irisan bersarang himpunan kompak)</p>
+<div class="box thm"><p class="lb" id="teorema-18-3">Teorema 18.3 (Irisan bersarang himpunan kompak)</p>
 <p>Jika <span class="math inline">\(K_1\supseteq K_2\supseteq\cdots\)</span> himpunan kompak tak kosong, maka <span class="math inline">\(\bigcap_nK_n\)</span> tak kosong.</p>
 </div>
 <div class="box pf-b">
@@ -35,40 +35,40 @@ Sebaliknya, cukup dibuktikan bahwa <span class="math inline">\([a,b]\)</span> ko
 <p>Teorema ini memperumum sifat selang bersarang. Syarat kekompakan diperlukan: <span class="math inline">\(\bigcap_n[n,\infty)=\varnothing\)</span> dan <span class="math inline">\(\bigcap_n\left(0,\frac1n\right)=\varnothing\)</span>.</p>
 <h2>Kekontinuan dan Himpunan Buka</h2>
 <p class="lead">Kekontinuan dapat dinyatakan tanpa <span class="math inline">\(\varepsilon\)</span> dan <span class="math inline">\(\delta\)</span>: prapeta setiap himpunan buka adalah himpunan buka.</p>
-<div class="box thm"><p class="lb">Teorema 18.4 (Teorema kekontinuan global)</p>
+<div class="box thm"><p class="lb" id="teorema-18-4">Teorema 18.4 (Teorema kekontinuan global)</p>
 <p>Misalkan <span class="math inline">\(f\colon A\to\mathbb R\)</span>. Maka <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(A\)</span> jika dan hanya jika untuk setiap himpunan buka <span class="math inline">\(G\)</span> ada himpunan buka <span class="math inline">\(H\)</span> dengan <span class="math inline">\(H\cap A=f^{-1}(G)\)</span>. Khususnya, <span class="math inline">\(f\colon\mathbb R\to\mathbb R\)</span> kontinu jika dan hanya jika <span class="math inline">\(f^{-1}(G)\)</span> buka untuk setiap himpunan buka <span class="math inline">\(G\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Misalkan <span class="math inline">\(f\)</span> kontinu dan <span class="math inline">\(G\)</span> buka. Untuk <span class="math inline">\(a\in f^{-1}(G)\)</span>, ada <span class="math inline">\(\varepsilon\)</span> dengan <span class="math inline">\(V_\varepsilon(f(a))\subseteq G\)</span>, dan ada <span class="math inline">\(\delta_a\)</span> dengan <span class="math inline">\(f(V_{\delta_a}(a)\cap A)\subseteq V_\varepsilon(f(a))\)</span>. Ambil <span class="math inline">\(H\)</span> gabungan semua <span class="math inline">\(V_{\delta_a}(a)\)</span>. Sebaliknya, untuk <span class="math inline">\(a\in A\)</span> dan <span class="math inline">\(\varepsilon&gt;0\)</span>, terapkan syarat pada <span class="math inline">\(G=V_\varepsilon(f(a))\)</span>; <span class="math inline">\(H\)</span> buka dan memuat <span class="math inline">\(a\)</span>, sehingga memuat suatu <span class="math inline">\(V_\delta(a)\)</span>, dan <span class="math inline">\(\delta\)</span> ini memenuhi definisi kekontinuan.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.2</p>
+<div class="box ex"><p class="lb" id="contoh-18-2">Contoh 18.2</p>
 <p>Untuk <span class="math inline">\(f(x)=x^2\)</span>, tentukan <span class="math inline">\(f^{-1}((1,4))\)</span> dan <span class="math inline">\(f((-1,1))\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f^{-1}((1,4))=\{x:1&lt;x^2&lt;4\}=(-2,-1)\cup(1,2)\)</span>, himpunan buka sesuai teorema. Namun <span class="math inline">\(f((-1,1))=[0,1)\)</span>, yang tidak buka: fungsi kontinu tidak harus memetakan himpunan buka ke himpunan buka, dan juga tidak harus memetakan himpunan tutup ke himpunan tutup (misalnya <span class="math inline">\(\frac1{1+x^2}\)</span> memetakan <span class="math inline">\(\mathbb R\)</span> ke <span class="math inline">\((0,1]\)</span>).</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.3</p>
-<p>Gunakan teorema kekontinuan global untuk menunjukkan bahwa <span class="math inline">\(\{x:\sin x&gt;\frac12\}\)</span> buka dan <span class="math inline">\(\{x:x^3-x\le0\}\)</span> tutup.</p>
+<div class="box ex"><p class="lb" id="contoh-18-3">Contoh 18.3</p>
+<p>Gunakan <a class="xr" href="#rb-himpunan-kompak/teorema-18-4" title="Teorema 18.4, Analisis Real II, Bab 18: Himpunan Kompak dan Fungsi Kontinu">teorema kekontinuan global</a> untuk menunjukkan bahwa <span class="math inline">\(\{x:\sin x&gt;\frac12\}\)</span> buka dan <span class="math inline">\(\{x:x^3-x\le0\}\)</span> tutup.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\sin\)</span> kontinu dan <span class="math inline">\(\left(\frac12,\infty\right)\)</span> buka, sehingga prapetanya buka; secara eksplisit himpunan itu gabungan selang <span class="math inline">\(\left(\frac\pi6+2k\pi,\frac{5\pi}6+2k\pi\right)\)</span>. Untuk himpunan kedua, prapeta himpunan tutup <span class="math inline">\((-\infty,0]\)</span> oleh fungsi kontinu adalah komplemen prapeta himpunan buka <span class="math inline">\((0,\infty)\)</span>, sehingga tutup; secara eksplisit himpunan itu <span class="math inline">\((-\infty,-1]\cup[0,1]\)</span>.</p>
 </details>
 </div>
 <h2>Kekontinuan dan Kekompakan</h2>
 <p class="lead">Bayangan himpunan kompak oleh fungsi kontinu adalah himpunan kompak.</p>
-<div class="box thm"><p class="lb">Teorema 18.5 (Kekontinuan mempertahankan kekompakan)</p>
+<div class="box thm"><p class="lb" id="teorema-18-5">Teorema 18.5 (Kekontinuan mempertahankan kekompakan)</p>
 <p>Jika <span class="math inline">\(K\)</span> kompak dan <span class="math inline">\(f\colon K\to\mathbb R\)</span> kontinu, maka <span class="math inline">\(f(K)\)</span> kompak.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(\mathcal G\)</span> selimut buka <span class="math inline">\(f(K)\)</span>. Menurut teorema kekontinuan global, untuk setiap <span class="math inline">\(G\in\mathcal G\)</span> ada himpunan buka <span class="math inline">\(H_G\)</span> dengan <span class="math inline">\(H_G\cap K=f^{-1}(G)\)</span>. Koleksi <span class="math inline">\(\{H_G\}\)</span> menyelimuti <span class="math inline">\(K\)</span> dan memiliki subselimut berhingga <span class="math inline">\(H_{G_1},\dots,H_{G_n}\)</span>; maka <span class="math inline">\(G_1,\dots,G_n\)</span> menyelimuti <span class="math inline">\(f(K)\)</span>.</p>
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(\mathcal G\)</span> selimut buka <span class="math inline">\(f(K)\)</span>. Menurut <a class="xr" href="#rb-himpunan-kompak/teorema-18-4" title="Teorema 18.4, Analisis Real II, Bab 18: Himpunan Kompak dan Fungsi Kontinu">teorema kekontinuan global</a>, untuk setiap <span class="math inline">\(G\in\mathcal G\)</span> ada himpunan buka <span class="math inline">\(H_G\)</span> dengan <span class="math inline">\(H_G\cap K=f^{-1}(G)\)</span>. Koleksi <span class="math inline">\(\{H_G\}\)</span> menyelimuti <span class="math inline">\(K\)</span> dan memiliki subselimut berhingga <span class="math inline">\(H_{G_1},\dots,H_{G_n}\)</span>; maka <span class="math inline">\(G_1,\dots,G_n\)</span> menyelimuti <span class="math inline">\(f(K)\)</span>.</p>
 </div>
 <p>Akibatnya, fungsi kontinu pada himpunan kompak terbatas dan mencapai nilai maksimum dan minimum (karena <span class="math inline">\(f(K)\)</span> tutup dan terbatas, sehingga memuat supremum dan infimumnya), dan juga kontinu seragam. Inilah perumuman teorema maksimum–minimum dan teorema kekontinuan seragam dari selang <span class="math inline">\([a,b]\)</span> ke himpunan kompak sebarang.</p>
-<div class="box thm"><p class="lb">Teorema 18.6 (Kekontinuan seragam pada himpunan kompak)</p>
+<div class="box thm"><p class="lb" id="teorema-18-6">Teorema 18.6 (Kekontinuan seragam pada himpunan kompak)</p>
 <p>Jika <span class="math inline">\(K\)</span> kompak dan <span class="math inline">\(f\colon K\to\mathbb R\)</span> kontinu, maka <span class="math inline">\(f\)</span> kontinu seragam pada <span class="math inline">\(K\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Andaikan tidak. Ada <span class="math inline">\(\varepsilon_0&gt;0\)</span> dan barisan <span class="math inline">\(x_n,u_n\in K\)</span> dengan <span class="math inline">\(|x_n-u_n|&lt;\frac1n\)</span> dan <span class="math inline">\(|f(x_n)-f(u_n)|\ge\varepsilon_0\)</span>. Menurut karakterisasi barisan, ada subbarisan <span class="math inline">\(x_{n_k}\to z\in K\)</span>, dan <span class="math inline">\(u_{n_k}\to z\)</span> juga. Kekontinuan di <span class="math inline">\(z\)</span> memberikan <span class="math inline">\(f(x_{n_k})-f(u_{n_k})\to0\)</span>, kontradiksi.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.4</p>
+<div class="box ex"><p class="lb" id="contoh-18-4">Contoh 18.4</p>
 <p>Misalkan <span class="math inline">\(K\)</span> kompak, tak kosong, dan <span class="math inline">\(x\in\mathbb R\)</span>. Tunjukkan bahwa ada titik <span class="math inline">\(k_0\in K\)</span> yang terdekat ke <span class="math inline">\(x\)</span>, yaitu <span class="math inline">\(|x-k_0|=\inf\{|x-k|:k\in K\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Fungsi <span class="math inline">\(f(k)=|x-k|\)</span> kontinu pada <span class="math inline">\(K\)</span>, sehingga menurut akibat teorema kekontinuan mempertahankan kekompakan, <span class="math inline">\(f\)</span> mencapai nilai minimum di suatu <span class="math inline">\(k_0\in K\)</span>. Untuk <span class="math inline">\(K=(0,1)\)</span>, yang tidak kompak, dan <span class="math inline">\(x=2\)</span>, infimum jaraknya 1 tetapi tidak dicapai.</p>

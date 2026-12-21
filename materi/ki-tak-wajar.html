@@ -1,13 +1,13 @@
 <p class="intro">Definisi integral tertentu mensyaratkan interval yang terbatas dan integran yang terbatas. Dalam banyak penerapan, misalnya peluang, fisika, dan deret tak hingga, kita perlu mengintegralkan pada interval yang tak terbatas atau mengintegralkan fungsi yang menuju tak hingga di dalam interval. Integral semacam ini disebut integral tak wajar dan didefinisikan sebagai limit integral biasa. Bab terakhir ini membahas kedua jenisnya, beserta uji perbandingan untuk menentukan kekonvergenan tanpa menghitung integralnya.</p>
 <h2>Integral pada Interval Tak Terbatas</h2>
 <p class="lead">Integral tak wajar jenis pertama memiliki batas integrasi tak hingga. Integral tersebut didefinisikan dengan memotong interval pada batas yang berhingga, lalu mengambil limit.</p>
-<div class="box def"><p class="lb">Definisi 19.1 (Integral tak wajar jenis pertama)</p>
+<div class="box def"><p class="lb" id="definisi-19-1">Definisi 19.1 (Integral tak wajar jenis pertama)</p>
 <ol><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,\infty)\)</span>, maka <span class="math inline">\(\displaystyle\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((-\infty,b]\)</span>, maka <span class="math inline">\(\displaystyle\int_{-\infty}^bf(x)\,dx=\lim_{a\to-\infty}\int_a^bf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((-\infty,\infty)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-\infty}^\infty f(x)\,dx=\int_{-\infty}^cf(x)\,dx+\int_c^\infty f(x)\,dx\)</span> untuk sembarang bilangan real <span class="math inline">\(c\)</span>.</li></ol>
 <p>Integral tak wajar disebut <b>konvergen</b> jika limitnya ada dan berhingga, dan <b>divergen</b> jika tidak. Pada butir 3, integral di ruas kiri konvergen hanya jika kedua integral di ruas kanan konvergen.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/ki19-1.svg" alt="Daerah di bawah y = 1/x² untuk x ≥ 1 yang memanjang tanpa batas ke kanan tetapi luasnya berhingga, dibandingkan dengan grafik y = 1/x"><figcaption>Daerah di bawah <span class="math inline">\(y=1/x^2\)</span> untuk <span class="math inline">\(x\ge1\)</span> memanjang tanpa batas, tetapi luasnya berhingga, yaitu 1. Daerah di bawah <span class="math inline">\(y=1/x\)</span> luasnya tak hingga.</figcaption></figure>
 <p class="lead">Dua contoh pertama memperlihatkan bahwa grafik yang tampak mirip dapat menghasilkan perilaku yang sangat berbeda.</p>
-<div class="box ex"><p class="lb">Contoh 19.1</p>
+<div class="box ex"><p class="lb" id="contoh-19-1">Contoh 19.1</p>
 <p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^2}\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk integral pertama,
@@ -18,11 +18,11 @@ sehingga integralnya divergen. Meskipun kedua fungsi menuju nol, <span class="ma
 </details>
 </div>
 <p>Perhitungan yang sama untuk sembarang pangkat <span class="math inline">\(p\)</span> menghasilkan teorema berikut, yang sering dipakai sebagai pembanding.</p>
-<div class="box thm"><p class="lb">Teorema 19.1 (Integral-p jenis pertama)</p>
+<div class="box thm"><p class="lb" id="teorema-19-1">Teorema 19.1 (Integral-p jenis pertama)</p>
 <p><span class="math display">\[\int_1^\infty\frac{dx}{x^p}\quad\text{konvergen ke }\frac{1}{p-1}\text{ jika }p&gt;1,\quad\text{dan divergen jika }p\le1.\]</span></p>
 </div>
 <p class="lead">Contoh berikut memakai fungsi eksponen dan fungsi arctan, yang limitnya di tak hingga sudah dikenal.</p>
-<div class="box ex"><p class="lb">Contoh 19.2</p>
+<div class="box ex"><p class="lb" id="contoh-19-2">Contoh 19.2</p>
 <p>Hitung
 <span class="math display">\[\text{(a)}\ \int_0^\infty e^{-2x}\,dx,\qquad\text{(b)}\ \int_{-\infty}^{\infty}\frac{dx}{1+x^2}.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -33,7 +33,7 @@ dan dengan alasan simetri, <span class="math inline">\(\int_{-\infty}^0\frac{dx}
 </details>
 </div>
 <p class="lead">Teknik integrasi pada bab-bab sebelumnya tetap dapat dipakai sebelum mengambil limit.</p>
-<div class="box ex"><p class="lb">Contoh 19.3</p>
+<div class="box ex"><p class="lb" id="contoh-19-3">Contoh 19.3</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int_0^\infty x\,e^{-x}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan integral parsial, <span class="math inline">\(\int x\,e^{-x}\,dx=-x\,e^{-x}-e^{-x}+C\)</span>. Maka
@@ -43,11 +43,11 @@ Karena fungsi eksponen tumbuh jauh lebih cepat daripada polinomial, <span class=
 </div>
 <h2>Integran yang Tak Terbatas</h2>
 <p class="lead">Integral tak wajar jenis kedua memiliki integran yang menuju tak hingga di suatu titik pada interval integrasi. Titik tersebut dihindari dengan limit.</p>
-<div class="box def"><p class="lb">Definisi 19.2 (Integral tak wajar jenis kedua)</p>
+<div class="box def"><p class="lb" id="definisi-19-2">Definisi 19.2 (Integral tak wajar jenis kedua)</p>
 <ol><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((a,b]\)</span> dan tak terbatas di dekat <span class="math inline">\(a\)</span>, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\lim_{c\to a^+}\int_c^bf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b)\)</span> dan tak terbatas di dekat <span class="math inline">\(b\)</span>, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\lim_{c\to b^-}\int_a^cf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> tak terbatas di dekat titik <span class="math inline">\(c\in(a,b)\)</span> dan kontinu di titik lainnya, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx\)</span>, dan integral ini konvergen hanya jika kedua integral di ruas kanan konvergen.</li></ol>
 </div>
 <p class="lead">Seperti pada jenis pertama, perilaku integral jenis kedua bergantung pada seberapa cepat integran menuju tak hingga.</p>
-<div class="box ex"><p class="lb">Contoh 19.4</p>
+<div class="box ex"><p class="lb" id="contoh-19-4">Contoh 19.4</p>
 <p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{\sqrt x}\)</span> dan <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{x}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk integral pertama,
@@ -55,11 +55,11 @@ Karena fungsi eksponen tumbuh jauh lebih cepat daripada polinomial, <span class=
 sehingga integralnya konvergen ke 2. Untuk integral kedua, <span class="math inline">\(\int_c^1\frac{dx}{x}=-\ln c\to\infty\)</span>, sehingga integralnya divergen.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 19.2 (Integral-p jenis kedua)</p>
+<div class="box thm"><p class="lb" id="teorema-19-2">Teorema 19.2 (Integral-p jenis kedua)</p>
 <p><span class="math display">\[\int_0^1\frac{dx}{x^p}\quad\text{konvergen ke }\frac{1}{1-p}\text{ jika }p\lt1,\quad\text{dan divergen jika }p\ge1.\]</span></p>
 </div>
 <p class="lead">Jika titik tak terbatasnya berada di dalam interval, integral harus dipecah di titik tersebut. Mengabaikan titik ini dapat menghasilkan jawaban yang salah.</p>
-<div class="box ex"><p class="lb">Contoh 19.5</p>
+<div class="box ex"><p class="lb" id="contoh-19-5">Contoh 19.5</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int_{-1}^{2}\frac{dx}{x^{2/3}}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Integran tak terbatas di <span class="math inline">\(x=0\)</span>. Antiturunannya <span class="math inline">\(3x^{1/3}\)</span>, sehingga
@@ -72,24 +72,24 @@ Kedua bagian konvergen, sehingga integralnya bernilai <span class="math inline">
 </div>
 <h2>Uji Perbandingan</h2>
 <p class="lead">Sering kali kita hanya perlu mengetahui apakah sebuah integral tak wajar konvergen, tanpa menghitung nilainya. Hal ini dapat diputuskan dengan membandingkan integran dengan fungsi yang perilakunya sudah diketahui.</p>
-<div class="box thm"><p class="lb">Teorema 19.3 (Uji perbandingan langsung)</p>
+<div class="box thm"><p class="lb" id="teorema-19-3">Teorema 19.3 (Uji perbandingan langsung)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu pada <span class="math inline">\([a,\infty)\)</span> dengan <span class="math inline">\(0\le f(x)\le g(x)\)</span> untuk setiap <span class="math inline">\(x\ge a\)</span>.</p><ol><li>Jika <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> konvergen, maka <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> juga konvergen.</li><li>Jika <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> divergen, maka <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> juga divergen.</li></ol>
 </div>
 <p class="lead">Contoh berikut memakai uji ini untuk integral yang antiturunannya tidak dapat dinyatakan dengan fungsi elementer.</p>
-<div class="box ex"><p class="lb">Contoh 19.6</p>
+<div class="box ex"><p class="lb" id="contoh-19-6">Contoh 19.6</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\displaystyle\int_1^\infty e^{-x^2}\,dx\)</span> konvergen dan <span class="math inline">\(\displaystyle\int_1^\infty\frac{2+\cos x}{x}\,dx\)</span> divergen.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(x\ge1\)</span> berlaku <span class="math inline">\(x^2\ge x\)</span>, sehingga <span class="math inline">\(0\lt e^{-x^2}\le e^{-x}\)</span>. Karena <span class="math inline">\(\int_1^\infty e^{-x}\,dx=e^{-1}\)</span> konvergen, integral pertama juga konvergen, meskipun nilainya tidak dapat dihitung dengan antiturunan elementer.</p>
 <p>Untuk integral kedua, <span class="math inline">\(2+\cos x\ge1\)</span>, sehingga <span class="math inline">\(\dfrac{2+\cos x}{x}\ge\dfrac1x\)</span>. Karena <span class="math inline">\(\int_1^\infty\frac{dx}{x}\)</span> divergen, integral kedua juga divergen.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 19.4 (Uji perbandingan limit)</p>
+<div class="box thm"><p class="lb" id="teorema-19-4">Teorema 19.4 (Uji perbandingan limit)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> positif dan kontinu pada <span class="math inline">\([a,\infty)\)</span>, dan
 <span class="math display">\[\lim_{x\to\infty}\frac{f(x)}{g(x)}=L\quad\text{dengan}\quad0\lt L\lt\infty.\]</span>
 Maka <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> dan <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> keduanya konvergen atau keduanya divergen.</p>
 </div>
 <p class="lead">Uji perbandingan limit memungkinkan kita mengabaikan suku-suku yang tidak dominan.</p>
-<div class="box ex"><p class="lb">Contoh 19.7</p>
+<div class="box ex"><p class="lb" id="contoh-19-7">Contoh 19.7</p>
 <p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^2+3x+1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(x\)</span> besar, suku <span class="math inline">\(x^2\)</span> mendominasi penyebut, sehingga integran berperilaku seperti <span class="math inline">\(1/x^2\)</span>. Dengan <span class="math inline">\(g(x)=1/x^2\)</span>,

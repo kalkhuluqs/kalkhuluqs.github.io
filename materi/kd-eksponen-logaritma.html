@@ -1,17 +1,17 @@
 <p class="intro">Fungsi eksponensial dan logaritma muncul di mana-mana: pertumbuhan populasi, peluruhan radioaktif, bunga majemuk, dan banyak lagi. Bab ini dimulai dengan fungsi invers dan aturan turunannya, kemudian mendefinisikan logaritma natural, fungsi eksponensial natural, fungsi eksponensial dan logaritma berbasis umum, beserta turunannya. Bab ini ditutup dengan fungsi trigonometri invers.</p>
 <h2>Fungsi Invers dan Turunannya</h2>
 <p class="lead">Fungsi yang memetakan masukan berbeda ke keluaran berbeda dapat dibalik.</p>
-<div class="box def"><p class="lb">Definisi 13.1 (Fungsi satu-satu dan fungsi invers)</p>
+<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Fungsi satu-satu dan fungsi invers)</p>
 <p>Fungsi <span class="math inline">\(f\)</span> dengan daerah asal <span class="math inline">\(D\)</span> disebut <b>satu-satu</b> jika <span class="math inline">\(f(x_1)\neq f(x_2)\)</span> setiap kali <span class="math inline">\(x_1\neq x_2\)</span> di <span class="math inline">\(D\)</span>. Jika <span class="math inline">\(f\)</span> satu-satu dengan daerah hasil <span class="math inline">\(R\)</span>, <b>fungsi invers</b> <span class="math inline">\(f^{-1}\colon R\to D\)</span> didefinisikan oleh
 <span class="math display">\[f^{-1}(b)=a\iff f(a)=b.\]</span></p>
 </div>
 <p>Secara grafis, fungsi bersifat satu-satu jika setiap garis mendatar memotong grafiknya paling banyak sekali (<b>uji garis mendatar</b>). Grafik <span class="math inline">\(f^{-1}\)</span> adalah pencerminan grafik <span class="math inline">\(f\)</span> terhadap garis <span class="math inline">\(y=x\)</span>. Untuk menentukan rumus invers, selesaikan <span class="math inline">\(y=f(x)\)</span> untuk <span class="math inline">\(x\)</span>, lalu tukar nama <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>. Berlaku <span class="math inline">\(f^{-1}(f(x))=x\)</span> untuk <span class="math inline">\(x\in D\)</span> dan <span class="math inline">\(f(f^{-1}(y))=y\)</span> untuk <span class="math inline">\(y\in R\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 13.1 (Turunan fungsi invers)</p>
+<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Turunan fungsi invers)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> terdiferensialkan dan satu-satu pada sebuah interval, dan <span class="math inline">\(f'(x)\neq0\)</span> di sana. Maka <span class="math inline">\(f^{-1}\)</span> terdiferensialkan pada daerah hasil <span class="math inline">\(f\)</span>, dan untuk <span class="math inline">\(b=f(a)\)</span>,
 <span class="math display">\[(f^{-1})'(b)=\frac{1}{f'(a)}=\frac{1}{f'\bigl(f^{-1}(b)\bigr)}.\]</span></p>
 </div>
-<p>Rumus ini mudah diingat: kemiringan garis singgung grafik invers adalah kebalikan kemiringan garis singgung grafik asal di titik yang bersesuaian, karena pencerminan terhadap <span class="math inline">\(y=x\)</span> menukar peran naik dan maju. Dengan menurunkan <span class="math inline">\(f(f^{-1}(x))=x\)</span> memakai aturan rantai, diperoleh <span class="math inline">\(f'(f^{-1}(x))\cdot(f^{-1})'(x)=1\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 13.1</p>
+<p>Rumus ini mudah diingat: kemiringan garis singgung grafik invers adalah kebalikan kemiringan garis singgung grafik asal di titik yang bersesuaian, karena pencerminan terhadap <span class="math inline">\(y=x\)</span> menukar peran naik dan maju. Dengan menurunkan <span class="math inline">\(f(f^{-1}(x))=x\)</span> memakai <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">aturan rantai</a>, diperoleh <span class="math inline">\(f'(f^{-1}(x))\cdot(f^{-1})'(x)=1\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p>
 <p>Misalkan <span class="math inline">\(f(x)=x^3+x-2\)</span>. Tentukan <span class="math inline">\((f^{-1})'(0)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f'(x)=3x^2+1&gt;0\)</span>, sehingga <span class="math inline">\(f\)</span> satu-satu. Nilai <span class="math inline">\(a\)</span> dengan <span class="math inline">\(f(a)=0\)</span> adalah <span class="math inline">\(a=1\)</span>. Jadi <span class="math inline">\((f^{-1})'(0)=\dfrac{1}{f'(1)}=\dfrac14\)</span>, walaupun rumus eksplisit <span class="math inline">\(f^{-1}\)</span> tidak kita ketahui.</p>
@@ -19,27 +19,27 @@
 </div>
 <h2>Logaritma Natural</h2>
 <p class="lead">Logaritma natural didefinisikan sebagai integral, sehingga turunannya langsung diketahui.</p>
-<div class="box def"><p class="lb">Definisi 13.2 (Logaritma natural)</p>
+<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Logaritma natural)</p>
 <p>Untuk <span class="math inline">\(x&gt;0\)</span>, <b>logaritma natural</b> <span class="math inline">\(x\)</span> adalah
 <span class="math display">\[\ln x=\int_1^x\frac1t\,dt.\]</span></p>
 </div>
 <p>Untuk <span class="math inline">\(x&gt;1\)</span>, <span class="math inline">\(\ln x\)</span> adalah luas daerah di bawah kurva <span class="math inline">\(y=1/t\)</span> dari 1 sampai <span class="math inline">\(x\)</span>; untuk <span class="math inline">\(0&lt;x&lt;1\)</span>, nilainya negatif dari luas dari <span class="math inline">\(x\)</span> sampai 1. Menurut Teorema Dasar Kalkulus,
 <span class="math display">\[\frac{d}{dx}\ln x=\frac1x,\qquad\text{dan secara umum}\qquad\frac{d}{dx}\ln|u|=\frac{1}{u}\frac{du}{dx}\quad(u\neq0).\]</span></p>
-<div class="box thm"><p class="lb">Teorema 13.2 (Sifat aljabar logaritma natural)</p>
+<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Sifat aljabar logaritma natural)</p>
 <p>Untuk bilangan positif <span class="math inline">\(b\)</span> dan <span class="math inline">\(x\)</span>, serta bilangan rasional <span class="math inline">\(r\)</span>:</p><ol><li><span class="math inline">\(\ln bx=\ln b+\ln x\)</span>;</li><li><span class="math inline">\(\ln\dfrac bx=\ln b-\ln x\)</span> dan <span class="math inline">\(\ln\dfrac1x=-\ln x\)</span>;</li><li><span class="math inline">\(\ln x^r=r\ln x\)</span>.</li></ol>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Kedua fungsi <span class="math inline">\(\ln bx\)</span> dan <span class="math inline">\(\ln x\)</span> memiliki turunan yang sama, yaitu <span class="math inline">\(\dfrac{b}{bx}=\dfrac1x\)</span>. Menurut akibat Teorema Nilai Rata-Rata, <span class="math inline">\(\ln bx=\ln x+C\)</span>. Substitusi <span class="math inline">\(x=1\)</span> memberikan <span class="math inline">\(C=\ln b\)</span>. Sifat lainnya dibuktikan dengan cara serupa.</p>
+<p><i>Bukti.</i> Kedua fungsi <span class="math inline">\(\ln bx\)</span> dan <span class="math inline">\(\ln x\)</span> memiliki turunan yang sama, yaitu <span class="math inline">\(\dfrac{b}{bx}=\dfrac1x\)</span>. Menurut akibat <a class="xr" href="#kd-nilai-ekstrem/teorema-10-4" title="Teorema 10.4, Kalkulus Diferensial, Bab 10: Nilai Ekstrem">Teorema Nilai Rata-Rata</a>, <span class="math inline">\(\ln bx=\ln x+C\)</span>. Substitusi <span class="math inline">\(x=1\)</span> memberikan <span class="math inline">\(C=\ln b\)</span>. Sifat lainnya dibuktikan dengan cara serupa.</p>
 </div>
 <p>Karena <span class="math inline">\(\dfrac{d}{dx}\ln x=\dfrac1x&gt;0\)</span>, fungsi <span class="math inline">\(\ln\)</span> naik, dan karena <span class="math inline">\(\dfrac{d^2}{dx^2}\ln x=-\dfrac1{x^2}&lt;0\)</span>, grafiknya cekung ke bawah. Selain itu <span class="math inline">\(\ln x\to\infty\)</span> ketika <span class="math inline">\(x\to\infty\)</span> dan <span class="math inline">\(\ln x\to-\infty\)</span> ketika <span class="math inline">\(x\to0^+\)</span>; jadi daerah hasilnya seluruh <span class="math inline">\(\mathbb R\)</span>. Bilangan <span class="math inline">\(e\)</span> didefinisikan sebagai bilangan yang memenuhi <span class="math inline">\(\ln e=1\)</span>; nilainya <span class="math inline">\(e\approx2{,}718281828\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 13.2</p>
+<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
 <p>Tentukan turunan (a) <span class="math inline">\(y=\ln(x^2+3)\)</span>, (b) <span class="math inline">\(y=\ln|\cos x|\)</span>, dan (c) <span class="math inline">\(y=x\ln x-x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(y'=\dfrac{2x}{x^2+3}\)</span>. (b) <span class="math inline">\(y'=\dfrac{-\sin x}{\cos x}=-\tan x\)</span>. (c) <span class="math inline">\(y'=\ln x+x\cdot\dfrac1x-1=\ln x\)</span>.</p>
 </details>
 </div>
 <p><b>Diferensiasi logaritmik</b> memudahkan penurunan hasil kali, hasil bagi, dan pangkat yang rumit: ambil logaritma natural kedua ruas, sederhanakan dengan sifat logaritma, lalu turunkan secara implisit.</p>
-<div class="box ex"><p class="lb">Contoh 13.3</p>
+<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p>
 <p>Tentukan <span class="math inline">\(dy/dx\)</span> untuk <span class="math inline">\(y=\dfrac{(x^2+1)^3\sqrt{x+3}}{x-1}\)</span>, <span class="math inline">\(x&gt;1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\ln y=3\ln(x^2+1)+\tfrac12\ln(x+3)-\ln(x-1)\)</span>. Turunkan:
@@ -51,19 +51,19 @@ sehingga
 <h2>Fungsi Eksponensial</h2>
 <p class="lead">Fungsi eksponensial natural adalah invers logaritma natural, dan turunannya adalah dirinya sendiri.</p>
 <p>Karena <span class="math inline">\(\ln\)</span> naik dan daerah hasilnya <span class="math inline">\(\mathbb R\)</span>, fungsi ini memiliki invers yang didefinisikan pada seluruh <span class="math inline">\(\mathbb R\)</span>. Untuk bilangan rasional <span class="math inline">\(r\)</span>, <span class="math inline">\(\ln e^r=r\ln e=r\)</span>; jadi invers <span class="math inline">\(\ln\)</span> cocok dengan pangkat rasional <span class="math inline">\(e^r\)</span>. Hal ini memotivasi definisi berikut.</p>
-<div class="box def"><p class="lb">Definisi 13.3 (Fungsi eksponensial natural)</p>
+<div class="box def"><p class="lb" id="definisi-13-3">Definisi 13.3 (Fungsi eksponensial natural)</p>
 <p>Untuk setiap bilangan real <span class="math inline">\(x\)</span>, didefinisikan <span class="math inline">\(e^x=\exp x\)</span> sebagai bilangan tunggal <span class="math inline">\(y&gt;0\)</span> yang memenuhi <span class="math inline">\(\ln y=x\)</span>. Jadi <span class="math inline">\(e^{\ln x}=x\)</span> untuk <span class="math inline">\(x&gt;0\)</span> dan <span class="math inline">\(\ln(e^x)=x\)</span> untuk setiap <span class="math inline">\(x\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kd13-1.svg" alt="Grafik y sama dengan e pangkat x dan y sama dengan ln x yang saling mencerminkan terhadap garis y=x"><figcaption>Grafik <span class="math inline">\(y=e^x\)</span> dan <span class="math inline">\(y=\ln x\)</span> saling mencerminkan terhadap garis <span class="math inline">\(y=x\)</span>.</figcaption></figure>
 <p>Dengan aturan turunan invers, jika <span class="math inline">\(y=e^x\)</span> maka <span class="math inline">\(x=\ln y\)</span> dan <span class="math inline">\(\dfrac{dx}{dy}=\dfrac1y\)</span>, sehingga
 <span class="math display">\[\frac{d}{dx}e^x=e^x,\qquad\frac{d}{dx}e^u=e^u\frac{du}{dx}.\]</span>
 Fungsi eksponensial memenuhi hukum eksponen yang biasa: <span class="math inline">\(e^{x_1}e^{x_2}=e^{x_1+x_2}\)</span>, <span class="math inline">\(e^{-x}=1/e^x\)</span>, <span class="math inline">\(e^{x_1}/e^{x_2}=e^{x_1-x_2}\)</span>, dan <span class="math inline">\((e^{x_1})^{r}=e^{rx_1}\)</span>.</p>
-<p>Untuk basis positif <span class="math inline">\(a\)</span> dan bilangan real <span class="math inline">\(x\)</span>, didefinisikan <span class="math inline">\(a^x=e^{x\ln a}\)</span>. Dengan aturan rantai,
+<p>Untuk basis positif <span class="math inline">\(a\)</span> dan bilangan real <span class="math inline">\(x\)</span>, didefinisikan <span class="math inline">\(a^x=e^{x\ln a}\)</span>. Dengan <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">aturan rantai</a>,
 <span class="math display">\[\frac{d}{dx}a^x=a^x\ln a.\]</span>
 Untuk <span class="math inline">\(a\neq1\)</span>, fungsi <span class="math inline">\(a^x\)</span> satu-satu; inversnya <span class="math inline">\(\log_ax\)</span> memenuhi
 <span class="math display">\[\log_ax=\frac{\ln x}{\ln a},\qquad\frac{d}{dx}\log_ax=\frac{1}{x\ln a}.\]</span>
 Definisi <span class="math inline">\(x^n=e^{n\ln x}\)</span> juga melengkapi aturan pangkat untuk eksponen real sembarang: <span class="math inline">\(\dfrac{d}{dx}x^n=e^{n\ln x}\cdot\dfrac nx=nx^{n-1}\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 13.4</p>
+<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p>
 <p>Tentukan turunan (a) <span class="math inline">\(y=e^{-x^2}\)</span>, (b) <span class="math inline">\(y=3^{\sin x}\)</span>, (c) <span class="math inline">\(y=\log_{10}(2x+1)\)</span>, dan (d) <span class="math inline">\(y=x^x\)</span> untuk <span class="math inline">\(x&gt;0\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(y'=-2xe^{-x^2}\)</span>. (b) <span class="math inline">\(y'=3^{\sin x}\ln3\cdot\cos x\)</span>. (c) <span class="math inline">\(y'=\dfrac{2}{(2x+1)\ln10}\)</span>.</p>
@@ -75,24 +75,24 @@ Definisi <span class="math inline">\(x^n=e^{n\ln x}\)</span> juga melengkapi atu
 sehingga dengan kekontinuan fungsi eksponensial, <span class="math inline">\(e=\lim_{h\to0}(1+h)^{1/h}=\lim_{n\to\infty}\left(1+\tfrac1n\right)^n\)</span>.</p>
 <h2>Fungsi Trigonometri Invers</h2>
 <p class="lead">Fungsi trigonometri tidak satu-satu, tetapi menjadi satu-satu setelah daerah asalnya dibatasi.</p>
-<div class="box def"><p class="lb">Definisi 13.4 (Fungsi trigonometri invers)</p>
+<div class="box def"><p class="lb" id="definisi-13-4">Definisi 13.4 (Fungsi trigonometri invers)</p>
 <ol><li><span class="math inline">\(y=\sin^{-1}x\)</span> (atau <span class="math inline">\(\arcsin x\)</span>) adalah bilangan di <span class="math inline">\(\left[-\tfrac\pi2,\tfrac\pi2\right]\)</span> yang memenuhi <span class="math inline">\(\sin y=x\)</span>, untuk <span class="math inline">\(-1\le x\le1\)</span>.</li><li><span class="math inline">\(y=\cos^{-1}x\)</span> adalah bilangan di <span class="math inline">\([0,\pi]\)</span> yang memenuhi <span class="math inline">\(\cos y=x\)</span>, untuk <span class="math inline">\(-1\le x\le1\)</span>.</li><li><span class="math inline">\(y=\tan^{-1}x\)</span> adalah bilangan di <span class="math inline">\(\left(-\tfrac\pi2,\tfrac\pi2\right)\)</span> yang memenuhi <span class="math inline">\(\tan y=x\)</span>, untuk setiap <span class="math inline">\(x\)</span> real.</li><li><span class="math inline">\(y=\sec^{-1}x\)</span> adalah bilangan di <span class="math inline">\([0,\pi]\)</span>, <span class="math inline">\(y\neq\tfrac\pi2\)</span>, yang memenuhi <span class="math inline">\(\sec y=x\)</span>, untuk <span class="math inline">\(|x|\ge1\)</span>.</li></ol>
 </div>
 <p>Notasi <span class="math inline">\(\sin^{-1}x\)</span> berarti invers, bukan <span class="math inline">\(1/\sin x\)</span>. Fungsi <span class="math inline">\(\cot^{-1}\)</span> dan <span class="math inline">\(\csc^{-1}\)</span> didefinisikan dengan cara serupa, dan berlaku identitas <span class="math inline">\(\cos^{-1}x=\tfrac\pi2-\sin^{-1}x\)</span>, <span class="math inline">\(\cot^{-1}x=\tfrac\pi2-\tan^{-1}x\)</span>, serta <span class="math inline">\(\csc^{-1}x=\tfrac\pi2-\sec^{-1}x\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 13.5</p>
+<div class="box ex"><p class="lb" id="contoh-13-5">Contoh 13.5</p>
 <p>Hitung <span class="math inline">\(\sin^{-1}\left(-\tfrac{\sqrt3}{2}\right)\)</span>, <span class="math inline">\(\cos^{-1}\left(-\tfrac12\right)\)</span>, <span class="math inline">\(\tan^{-1}1\)</span>, dan <span class="math inline">\(\cos\bigl(\tan^{-1}\tfrac34\bigr)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\sin^{-1}\left(-\tfrac{\sqrt3}2\right)=-\tfrac\pi3\)</span>, <span class="math inline">\(\cos^{-1}\left(-\tfrac12\right)=\tfrac{2\pi}3\)</span>, dan <span class="math inline">\(\tan^{-1}1=\tfrac\pi4\)</span>. Untuk yang terakhir, misalkan <span class="math inline">\(\theta=\tan^{-1}\tfrac34\)</span>; segitiga siku-siku dengan sisi depan 3 dan sisi samping 4 memiliki sisi miring 5, sehingga <span class="math inline">\(\cos\theta=\tfrac45\)</span>.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 13.3 (Turunan fungsi trigonometri invers)</p>
+<div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3 (Turunan fungsi trigonometri invers)</p>
 <p><span class="math display">\[\frac{d}{dx}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}}\ (|x|&lt;1),\qquad\frac{d}{dx}\cos^{-1}x=-\frac{1}{\sqrt{1-x^2}}\ (|x|&lt;1),\]</span>
 <span class="math display">\[\frac{d}{dx}\tan^{-1}x=\frac{1}{1+x^2},\qquad\frac{d}{dx}\sec^{-1}x=\frac{1}{|x|\sqrt{x^2-1}}\ (|x|&gt;1).\]</span></p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(y=\sin^{-1}x\)</span>, maka <span class="math inline">\(\sin y=x\)</span> dengan <span class="math inline">\(-\tfrac\pi2&lt;y&lt;\tfrac\pi2\)</span>. Turunkan secara implisit: <span class="math inline">\(\cos y\cdot y'=1\)</span>. Pada selang tersebut <span class="math inline">\(\cos y&gt;0\)</span>, sehingga <span class="math inline">\(\cos y=\sqrt{1-\sin^2y}=\sqrt{1-x^2}\)</span> dan <span class="math inline">\(y'=\dfrac{1}{\sqrt{1-x^2}}\)</span>. Untuk <span class="math inline">\(y=\tan^{-1}x\)</span>, <span class="math inline">\(\sec^2y\cdot y'=1\)</span> dan <span class="math inline">\(\sec^2y=1+\tan^2y=1+x^2\)</span>. Rumus lainnya diperoleh dengan cara serupa.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 13.6</p>
+<div class="box ex"><p class="lb" id="contoh-13-6">Contoh 13.6</p>
 <p>Tentukan turunan (a) <span class="math inline">\(y=\sin^{-1}(x^2)\)</span>, (b) <span class="math inline">\(y=\tan^{-1}\sqrt x\)</span>, dan (c) <span class="math inline">\(y=x\tan^{-1}x-\tfrac12\ln(1+x^2)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(y'=\dfrac{2x}{\sqrt{1-x^4}}\)</span>. (b) <span class="math inline">\(y'=\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt x}\)</span>.</p>

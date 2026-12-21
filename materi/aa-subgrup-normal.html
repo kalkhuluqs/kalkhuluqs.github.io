@@ -1,18 +1,18 @@
 <p class="intro">Koset kiri dan koset kanan sebuah subgrup tidak selalu sama. Subgrup yang koset kiri dan kanannya selalu sama disebut subgrup normal, dan hanya untuk subgrup seperti inilah himpunan koset dapat diberi operasi grup secara alami. Bab ini membahas subgrup normal, grup faktor, dan penerapan grup faktor untuk memperoleh informasi tentang grup asal.</p>
 <h2>Subgrup Normal</h2>
 <p class="lead">Subgrup normal adalah subgrup yang tidak berubah oleh konjugasi.</p>
-<div class="box def"><p class="lb">Definisi 6.1 (Subgrup normal)</p>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Subgrup normal)</p>
 <p>Subgrup <span class="math inline">\(H\)</span> dari grup <span class="math inline">\(G\)</span> disebut <b>subgrup normal</b> <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(H\trianglelefteq G\)</span>, jika <span class="math inline">\(aH=Ha\)</span> untuk semua <span class="math inline">\(a\in G\)</span>.</p>
 </div>
 <p>Syarat <span class="math inline">\(aH=Ha\)</span> tidak berarti <span class="math inline">\(ah=ha\)</span> untuk setiap <span class="math inline">\(h\)</span>: yang disyaratkan hanyalah bahwa untuk setiap <span class="math inline">\(h\in H\)</span> ada <span class="math inline">\(h'\in H\)</span> dengan <span class="math inline">\(ah=h'a\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 6.1 (Uji subgrup normal)</p>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Uji subgrup normal)</p>
 <p>Subgrup <span class="math inline">\(H\)</span> dari <span class="math inline">\(G\)</span> normal jika dan hanya jika <span class="math inline">\(xHx^{-1}\subseteq H\)</span> untuk semua <span class="math inline">\(x\in G\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(H\trianglelefteq G\)</span>, maka untuk <span class="math inline">\(x\in G\)</span> dan <span class="math inline">\(h\in H\)</span> ada <span class="math inline">\(h'\in H\)</span> dengan <span class="math inline">\(xh=h'x\)</span>, sehingga <span class="math inline">\(xhx^{-1}=h'\in H\)</span>. Sebaliknya, misalkan <span class="math inline">\(xHx^{-1}\subseteq H\)</span> untuk semua <span class="math inline">\(x\)</span>. Untuk <span class="math inline">\(x=a\)</span>, <span class="math inline">\(aha^{-1}\in H\)</span>, sehingga <span class="math inline">\(ah=(aha^{-1})a\in Ha\)</span> dan <span class="math inline">\(aH\subseteq Ha\)</span>. Untuk <span class="math inline">\(x=a^{-1}\)</span>, <span class="math inline">\(a^{-1}ha\in H\)</span>, sehingga <span class="math inline">\(ha=a(a^{-1}ha)\in aH\)</span> dan <span class="math inline">\(Ha\subseteq aH\)</span>.</p>
 </div>
 <p>Beberapa contoh penting:</p><ol><li>setiap subgrup grup abelian normal;</li><li>pusat <span class="math inline">\(Z(G)\)</span> selalu normal;</li><li><span class="math inline">\(A_n\trianglelefteq S_n\)</span>, karena konjugat permutasi genap tetap genap;</li><li><span class="math inline">\(SL(2,\mathbb R)\trianglelefteq GL(2,\mathbb R)\)</span>, karena <span class="math inline">\(\det(xhx^{-1})=\det h=1\)</span>;</li><li>setiap subgrup berindeks 2 normal, karena koset kiri dan kanan selain <span class="math inline">\(H\)</span> sama-sama merupakan komplemen <span class="math inline">\(H\)</span>.</li></ol>
-<div class="box ex"><p class="lb">Contoh 6.1</p>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
 <p>Tunjukkan bahwa subgrup rotasi di <span class="math inline">\(D_n\)</span> normal, tetapi <span class="math inline">\(K=\{R_0,F\}\)</span> dengan <span class="math inline">\(F\)</span> pencerminan tidak normal di <span class="math inline">\(D_n\)</span> untuk <span class="math inline">\(n\ge3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Subgrup rotasi berorde <span class="math inline">\(n\)</span> dan berindeks <span class="math inline">\(2n/n=2\)</span>, sehingga normal.</p>
@@ -21,14 +21,14 @@
 </div>
 <h2>Grup Faktor</h2>
 <p class="lead">Koset-koset subgrup normal dapat dikalikan, dan hasilnya membentuk grup.</p>
-<div class="box thm"><p class="lb">Teorema 6.2 (Grup faktor)</p>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Grup faktor)</p>
 <p>Misalkan <span class="math inline">\(H\trianglelefteq G\)</span>. Himpunan <span class="math inline">\(G/H=\{aH:a\in G\}\)</span> dengan operasi <span class="math inline">\((aH)(bH)=abH\)</span> adalah grup, yang disebut <b>grup faktor</b> <span class="math inline">\(G\)</span> oleh <span class="math inline">\(H\)</span>. Jika <span class="math inline">\(G\)</span> hingga, <span class="math inline">\(|G/H|=|G|/|H|\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Hal yang perlu diperiksa adalah bahwa operasinya terdefinisi dengan baik, yaitu tidak bergantung pada pilihan wakil koset. Misalkan <span class="math inline">\(aH=a'H\)</span> dan <span class="math inline">\(bH=b'H\)</span>, sehingga <span class="math inline">\(a'=ah_1\)</span> dan <span class="math inline">\(b'=bh_2\)</span>. Karena <span class="math inline">\(H\)</span> normal, <span class="math inline">\(h_1b=bh_3\)</span> untuk suatu <span class="math inline">\(h_3\in H\)</span>. Maka <span class="math inline">\(a'b'=ah_1bh_2=abh_3h_2\in abH\)</span>, sehingga <span class="math inline">\(a'b'H=abH\)</span>. Sifat grup lainnya diwarisi dari <span class="math inline">\(G\)</span>: identitasnya <span class="math inline">\(eH=H\)</span>, dan invers <span class="math inline">\(aH\)</span> adalah <span class="math inline">\(a^{-1}H\)</span>.</p>
 </div>
 <p>Kenormalan benar-benar diperlukan: jika <span class="math inline">\(H\)</span> tidak normal, perkalian koset bergantung pada wakil yang dipilih. Grup faktor dapat dibayangkan sebagai hasil "meruntuhkan" setiap koset menjadi satu titik, sehingga yang tersisa adalah struktur <span class="math inline">\(G\)</span> "modulo" <span class="math inline">\(H\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 6.2</p>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
 <p>Tentukan grup faktor <span class="math inline">\(\mathbb Z/4\mathbb Z\)</span>, <span class="math inline">\(\mathbb Z_{18}/\langle6\rangle\)</span>, dan <span class="math inline">\(D_4/Z(D_4)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\mathbb Z/4\mathbb Z=\{0+4\mathbb Z,1+4\mathbb Z,2+4\mathbb Z,3+4\mathbb Z\}\)</span>, dengan penjumlahan koset yang persis meniru penjumlahan modulo 4. Grup ini siklik berorde 4 dan dibangun oleh <span class="math inline">\(1+4\mathbb Z\)</span>.</p>
@@ -38,14 +38,14 @@
 </div>
 <h2>Penerapan Grup Faktor</h2>
 <p class="lead">Informasi tentang grup faktor yang lebih kecil dapat diangkat kembali menjadi informasi tentang grup asal.</p>
-<div class="box thm"><p class="lb">Teorema 6.3 (Teorema <span class="math inline">\(G/Z\)</span>)</p>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Teorema <span class="math inline">\(G/Z\)</span>)</p>
 <p>Jika <span class="math inline">\(G/Z(G)\)</span> siklik, maka <span class="math inline">\(G\)</span> abelian.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Misalkan <span class="math inline">\(G/Z(G)=\langle gZ(G)\rangle\)</span>. Setiap unsur <span class="math inline">\(G\)</span> berbentuk <span class="math inline">\(g^iz\)</span> dengan <span class="math inline">\(z\in Z(G)\)</span>. Untuk <span class="math inline">\(a=g^iz_1\)</span> dan <span class="math inline">\(b=g^jz_2\)</span>, karena <span class="math inline">\(z_1,z_2\)</span> komutatif dengan semua unsur, <span class="math inline">\(ab=g^{i+j}z_1z_2=ba\)</span>.</p>
 </div>
 <p>Bentuk kontrapositifnya sering lebih berguna: jika <span class="math inline">\(G\)</span> nonabelian, maka <span class="math inline">\(G/Z(G)\)</span> tidak siklik. Akibatnya, untuk grup nonabelian berorde <span class="math inline">\(pq\)</span> (<span class="math inline">\(p,q\)</span> prima), pusatnya harus trivial, karena jika tidak <span class="math inline">\(G/Z(G)\)</span> berorde prima dan siklik. Akibat lain: setiap grup berorde <span class="math inline">\(p^2\)</span> abelian.</p>
-<div class="box thm"><p class="lb">Teorema 6.4 (Teorema Cauchy untuk grup abelian)</p>
+<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Teorema Cauchy untuk grup abelian)</p>
 <p>Jika <span class="math inline">\(G\)</span> grup abelian hingga dan <span class="math inline">\(p\)</span> bilangan prima yang membagi <span class="math inline">\(|G|\)</span>, maka <span class="math inline">\(G\)</span> memiliki unsur berorde <span class="math inline">\(p\)</span>.</p>
 </div>
 <div class="box pf-b">

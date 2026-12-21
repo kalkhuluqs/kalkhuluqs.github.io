@@ -1,74 +1,74 @@
 <p class="intro">Fungsi analitik memiliki sifat yang tidak dimiliki fungsi real yang terdiferensialkan: setiap fungsi analitik dapat dinyatakan sebagai deret pangkat yang konvergen, yaitu deret Taylor, dan sebaliknya setiap deret pangkat yang konvergen mendefinisikan fungsi analitik. Di sekitar titik tempat fungsi tidak analitik, deret Taylor diganti oleh deret Laurent, yang memuat pangkat negatif. Bab ini membahas barisan dan deret bilangan kompleks, barisan dan deret fungsi beserta kekonvergenan seragam, deret pangkat, deret Taylor, dan deret Laurent.</p>
 <h2>Barisan Bilangan Kompleks</h2>
 <p class="lead">Barisan kompleks konvergen tepat ketika barisan bagian real dan bagian imajinernya konvergen.</p>
-<div class="box def"><p class="lb">Definisi 7.1 (Barisan dan kekonvergenan)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Barisan dan kekonvergenan)</p>
 <p><b>Barisan</b> bilangan kompleks adalah fungsi <span class="math inline">\(n\mapsto z_n\)</span> dari bilangan asli ke <span class="math inline">\(\mathbb C\)</span>, ditulis <span class="math inline">\((z_n)\)</span>. Barisan <span class="math inline">\((z_n)\)</span> <b>konvergen</b> ke <span class="math inline">\(z\)</span>, ditulis <span class="math inline">\(\lim_{n\to\infty}z_n=z\)</span>, jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada bilangan asli <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(|z_n-z|&lt;\varepsilon\)</span> untuk setiap <span class="math inline">\(n\ge N\)</span>. Barisan yang tidak konvergen disebut <b>divergen</b>.</p>
 </div>
 <p>Secara geometris, untuk setiap cakram di sekitar <span class="math inline">\(z\)</span>, semua suku barisan kecuali berhingga banyak berada di dalam cakram itu. Kadang indeks dimulai dari bilangan bulat lain, misalnya <span class="math inline">\((z_n)_{n=0}^\infty\)</span>. Limit barisan, jika ada, tunggal.</p>
-<div class="box thm"><p class="lb">Teorema 7.1 (Kekonvergenan melalui komponen)</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Kekonvergenan melalui komponen)</p>
 <p>Misalkan <span class="math inline">\(z_n=x_n+iy_n\)</span> dan <span class="math inline">\(z=x+iy\)</span>. Maka <span class="math inline">\(z_n\to z\)</span> jika dan hanya jika <span class="math inline">\(x_n\to x\)</span> dan <span class="math inline">\(y_n\to y\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(z_n\to z\)</span>, maka <span class="math inline">\(|x_n-x|\le|z_n-z|\)</span> dan <span class="math inline">\(|y_n-y|\le|z_n-z|\)</span>, sehingga <span class="math inline">\(x_n\to x\)</span> dan <span class="math inline">\(y_n\to y\)</span>. Sebaliknya, untuk <span class="math inline">\(\varepsilon&gt;0\)</span> pilih <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(|x_n-x|&lt;\varepsilon/\sqrt2\)</span> dan <span class="math inline">\(|y_n-y|&lt;\varepsilon/\sqrt2\)</span> untuk <span class="math inline">\(n\ge N\)</span>; maka <span class="math inline">\(|z_n-z|=\sqrt{(x_n-x)^2+(y_n-y)^2}&lt;\varepsilon\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Selidiki kekonvergenan <span class="math inline">\(z_n=\dfrac{i^n}n\)</span>, <span class="math inline">\(w_n=\dfrac{n+2in^2}{n^2+1}\)</span>, dan <span class="math inline">\(v_n=i^n\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(|z_n-0|=\frac1n\)</span>, untuk <span class="math inline">\(\varepsilon&gt;0\)</span> pilih <span class="math inline">\(N&gt;1/\varepsilon\)</span>; maka <span class="math inline">\(|z_n|&lt;\varepsilon\)</span> untuk <span class="math inline">\(n\ge N\)</span>, sehingga <span class="math inline">\(z_n\to0\)</span>. Untuk <span class="math inline">\(w_n\)</span>, bagian real <span class="math inline">\(\frac n{n^2+1}\to0\)</span> dan bagian imajiner <span class="math inline">\(\frac{2n^2}{n^2+1}\to2\)</span>, sehingga <span class="math inline">\(w_n\to2i\)</span>. Barisan <span class="math inline">\(v_n\)</span> berulang <span class="math inline">\(i,-1,-i,1,\dots\)</span>; jaraknya <span class="math inline">\(|v_{n+1}-v_n|=|i^n||i-1|=\sqrt2\)</span> tidak menuju nol, sehingga <span class="math inline">\(v_n\)</span> divergen.</p>
 </details>
 </div>
 <p>Barisan <span class="math inline">\((z_n)\)</span> <b>terbatas</b> jika ada <span class="math inline">\(M\)</span> dengan <span class="math inline">\(|z_n|\le M\)</span> untuk setiap <span class="math inline">\(n\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 7.2 (Barisan konvergen terbatas)</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Barisan konvergen terbatas)</p>
 <p>Setiap barisan yang konvergen terbatas.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(z_n\to z\)</span>, pilih <span class="math inline">\(N\)</span> dengan <span class="math inline">\(|z_n-z|&lt;1\)</span> untuk <span class="math inline">\(n\ge N\)</span>. Maka untuk <span class="math inline">\(n\ge N\)</span>, <span class="math inline">\(|z_n|\le|z_n-z|+|z|&lt;1+|z|\)</span>. Ambil <span class="math inline">\(M=\max\{1+|z|,|z_1|,\dots,|z_{N-1}|\}\)</span>.</p>
 </div>
-<div class="box def"><p class="lb">Definisi 7.2 (Barisan Cauchy)</p>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Barisan Cauchy)</p>
 <p>Barisan <span class="math inline">\((z_n)\)</span> disebut <b>barisan Cauchy</b> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(|z_m-z_n|&lt;\varepsilon\)</span> untuk setiap <span class="math inline">\(m,n\ge N\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.3 (Kelengkapan <span class="math inline">\(\mathbb C\)</span>)</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3 (Kelengkapan <span class="math inline">\(\mathbb C\)</span>)</p>
 <p>Barisan bilangan kompleks konvergen jika dan hanya jika merupakan barisan Cauchy.</p>
 </div>
 <p>Teorema ini mengikuti dari sifat yang sama untuk bilangan real, karena <span class="math inline">\(|x_m-x_n|,|y_m-y_n|\le|z_m-z_n|\le|x_m-x_n|+|y_m-y_n|\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 7.4 (Sifat-sifat limit barisan)</p>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Sifat-sifat limit barisan)</p>
 <p>Jika <span class="math inline">\(z_n\to z\)</span> dan <span class="math inline">\(w_n\to w\)</span>, maka</p><ol><li><span class="math inline">\(z_n\pm w_n\to z\pm w\)</span>, <span class="math inline">\(\alpha z_n\to\alpha z\)</span> untuk <span class="math inline">\(\alpha\in\mathbb C\)</span>, dan <span class="math inline">\(z_nw_n\to zw\)</span>;</li><li><span class="math inline">\(z_n/w_n\to z/w\)</span> jika <span class="math inline">\(w\neq0\)</span>;</li><li><span class="math inline">\(\overline{z_n}\to\bar z\)</span> dan <span class="math inline">\(|z_n|\to|z|\)</span>;</li><li>jika <span class="math inline">\(z_n\to0\)</span> dan <span class="math inline">\(|w_n|\le|z_n|\)</span> untuk setiap <span class="math inline">\(n\)</span>, maka <span class="math inline">\(w_n\to0\)</span>;</li><li>jika <span class="math inline">\(z_n\to0\)</span> dan <span class="math inline">\((w_n)\)</span> terbatas, maka <span class="math inline">\(z_nw_n\to0\)</span>.</li></ol>
 </div>
 <h2>Deret Bilangan Kompleks</h2>
 <p class="lead">Deret kompleks dianalisis melalui jumlah parsialnya, dan kekonvergenan mutlak dapat diuji dengan uji-uji deret real.</p>
-<div class="box def"><p class="lb">Definisi 7.3 (Deret)</p>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Deret)</p>
 <p>Untuk barisan <span class="math inline">\((z_k)\)</span>, <b>deret</b> <span class="math inline">\(\sum_{k=1}^\infty z_k\)</span> adalah barisan jumlah parsial <span class="math inline">\(s_n=\sum_{k=1}^nz_k\)</span>. Jika <span class="math inline">\(s_n\to s\)</span>, deret dikatakan <b>konvergen</b> ke <span class="math inline">\(s\)</span> dan ditulis <span class="math inline">\(\sum_{k=1}^\infty z_k=s\)</span>; jika tidak, deret <b>divergen</b>.</p>
 </div>
 <p>Menurut kekonvergenan melalui komponen, <span class="math inline">\(\sum z_k\)</span> dengan <span class="math inline">\(z_k=x_k+iy_k\)</span> konvergen jika dan hanya jika <span class="math inline">\(\sum x_k\)</span> dan <span class="math inline">\(\sum y_k\)</span> konvergen. Deret konvergen dapat dijumlahkan dan dikalikan dengan konstanta suku demi suku.</p>
-<div class="box thm"><p class="lb">Teorema 7.5 (Uji suku ke-<span class="math inline">\(n\)</span>)</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Uji suku ke-<span class="math inline">\(n\)</span>)</p>
 <p>Jika <span class="math inline">\(\sum z_k\)</span> konvergen, maka <span class="math inline">\(\lim_{k\to\infty}z_k=0\)</span>. Akibatnya, jika <span class="math inline">\(z_k\)</span> tidak menuju nol, deretnya divergen.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> <span class="math inline">\(z_k=s_k-s_{k-1}\to s-s=0\)</span>.</p>
 </div>
 <p>Kebalikannya tidak berlaku: <span class="math inline">\(\frac1k\to0\)</span>, tetapi <span class="math inline">\(\sum\frac1k\)</span> divergen.</p>
-<div class="box ex"><p class="lb">Contoh 7.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
 <p>Tunjukkan bahwa deret geometri <span class="math inline">\(\sum_{k=0}^\infty z^k\)</span> konvergen ke <span class="math inline">\(\frac1{1-z}\)</span> untuk <span class="math inline">\(|z|&lt;1\)</span> dan divergen untuk <span class="math inline">\(|z|\ge1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(z\neq1\)</span>, <span class="math inline">\(s_n=1+z+\dots+z^n=\dfrac{1-z^{n+1}}{1-z}\)</span>. Jika <span class="math inline">\(|z|&lt;1\)</span>, <span class="math inline">\(|z^{n+1}|=|z|^{n+1}\to0\)</span>, sehingga <span class="math inline">\(s_n\to\frac1{1-z}\)</span>. Jika <span class="math inline">\(|z|\ge1\)</span>, <span class="math inline">\(|z^k|\ge1\)</span>, sehingga suku-sukunya tidak menuju nol dan deretnya divergen.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.6 (Kriteria Cauchy untuk deret)</p>
+<div class="box thm"><p class="lb" id="teorema-7-6">Teorema 7.6 (Kriteria Cauchy untuk deret)</p>
 <p>Deret <span class="math inline">\(\sum z_k\)</span> konvergen jika dan hanya jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N\)</span> sehingga
 <span class="math display">\[|s_m-s_{n-1}|=|z_n+z_{n+1}+\dots+z_m|&lt;\varepsilon\qquad\text{untuk setiap }m\ge n\ge N.\]</span></p>
 </div>
 <p>Deret <span class="math inline">\(\sum z_k\)</span> disebut <b>konvergen mutlak</b> jika <span class="math inline">\(\sum|z_k|\)</span> konvergen, dan <b>konvergen bersyarat</b> jika konvergen tetapi tidak konvergen mutlak.</p>
-<div class="box thm"><p class="lb">Teorema 7.7 (Kekonvergenan mutlak)</p>
+<div class="box thm"><p class="lb" id="teorema-7-7">Teorema 7.7 (Kekonvergenan mutlak)</p>
 <p>Jika <span class="math inline">\(\sum z_k\)</span> konvergen mutlak, maka <span class="math inline">\(\sum z_k\)</span> konvergen.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, kriteria Cauchy untuk <span class="math inline">\(\sum|z_k|\)</span> memberikan <span class="math inline">\(N\)</span> dengan <span class="math inline">\(|z_n|+\dots+|z_m|&lt;\varepsilon\)</span> untuk <span class="math inline">\(m\ge n\ge N\)</span>. Menurut ketaksamaan segitiga, <span class="math inline">\(|z_n+\dots+z_m|\le|z_n|+\dots+|z_m|&lt;\varepsilon\)</span>, sehingga <span class="math inline">\(\sum z_k\)</span> memenuhi kriteria Cauchy.</p>
+<p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, kriteria Cauchy untuk <span class="math inline">\(\sum|z_k|\)</span> memberikan <span class="math inline">\(N\)</span> dengan <span class="math inline">\(|z_n|+\dots+|z_m|&lt;\varepsilon\)</span> untuk <span class="math inline">\(m\ge n\ge N\)</span>. Menurut <a class="xr" href="#ak-bilangan-kompleks/teorema-1-4" title="Teorema 1.4, Analisis Kompleks, Bab 1: Sistem Bilangan Kompleks">ketaksamaan segitiga</a>, <span class="math inline">\(|z_n+\dots+z_m|\le|z_n|+\dots+|z_m|&lt;\varepsilon\)</span>, sehingga <span class="math inline">\(\sum z_k\)</span> memenuhi kriteria Cauchy.</p>
 </div>
 <p>Deret yang konvergen mutlak dapat disusun ulang tanpa mengubah jumlahnya, dan dua deret konvergen mutlak dapat dikalikan dengan hasil kali Cauchy. Karena <span class="math inline">\(\sum|z_k|\)</span> adalah deret real tak negatif, uji-uji berikut dari kalkulus dapat dipakai.</p>
-<div class="box thm"><p class="lb">Teorema 7.8 (Uji banding, uji rasio, dan uji akar)</p>
+<div class="box thm"><p class="lb" id="teorema-7-8">Teorema 7.8 (Uji banding, uji rasio, dan uji akar)</p>
 <ol><li><b>Uji banding.</b> Jika <span class="math inline">\(|z_k|\le a_k\)</span> untuk setiap <span class="math inline">\(k\)</span> dan <span class="math inline">\(\sum a_k\)</span> konvergen, maka <span class="math inline">\(\sum z_k\)</span> konvergen mutlak.</li><li><b>Uji rasio.</b> Jika <span class="math inline">\(\lim_{k\to\infty}\left|\frac{z_{k+1}}{z_k}\right|=L\)</span>, maka <span class="math inline">\(\sum z_k\)</span> konvergen mutlak jika <span class="math inline">\(L&lt;1\)</span> dan divergen jika <span class="math inline">\(L&gt;1\)</span>.</li><li><b>Uji akar.</b> Jika <span class="math inline">\(\lim_{k\to\infty}\sqrt[k]{|z_k|}=L\)</span>, maka <span class="math inline">\(\sum z_k\)</span> konvergen mutlak jika <span class="math inline">\(L&lt;1\)</span> dan divergen jika <span class="math inline">\(L&gt;1\)</span>.</li></ol><p>Untuk <span class="math inline">\(L=1\)</span>, uji rasio dan uji akar tidak memberikan kesimpulan.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.3</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Selidiki kekonvergenan <span class="math inline">\(\sum_{k=1}^\infty\dfrac{i^k}{k^2}\)</span>, <span class="math inline">\(\sum_{k=1}^\infty\dfrac{i^k}k\)</span>, dan <span class="math inline">\(\sum_{k=0}^\infty\dfrac{(1+i)^k}{k!}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Deret pertama konvergen mutlak menurut uji banding, karena <span class="math inline">\(\left|\frac{i^k}{k^2}\right|=\frac1{k^2}\)</span> dan <span class="math inline">\(\sum\frac1{k^2}\)</span> konvergen. Deret kedua tidak konvergen mutlak, karena <span class="math inline">\(\sum\frac1k\)</span> divergen; tetapi bagian realnya <span class="math inline">\(\sum_m\frac{(-1)^m}{2m}\)</span> dan bagian imajinernya <span class="math inline">\(\sum_m\frac{(-1)^m}{2m+1}\)</span> adalah deret berganti tanda yang konvergen, sehingga deret kedua konvergen bersyarat. Untuk deret ketiga, <span class="math inline">\(\left|\frac{z_{k+1}}{z_k}\right|=\frac{|1+i|}{k+1}=\frac{\sqrt2}{k+1}\to0&lt;1\)</span>, sehingga konvergen mutlak menurut uji rasio; jumlahnya <span class="math inline">\(e^{1+i}\)</span>, seperti terlihat pada bagian deret Taylor.</p>
@@ -77,50 +77,50 @@
 <h2>Barisan dan Deret Fungsi</h2>
 <p class="lead">Kekonvergenan seragam menjamin bahwa limit fungsi kontinu tetap kontinu dan limit fungsi analitik tetap analitik.</p>
 <p>Misalkan <span class="math inline">\(f_n\colon S\to\mathbb C\)</span>, <span class="math inline">\(n=0,1,2,\dots\)</span>, barisan fungsi. Untuk setiap <span class="math inline">\(z\in S\)</span>, <span class="math inline">\((f_n(z))\)</span> adalah barisan bilangan, yang dapat konvergen di sebagian titik dan divergen di titik lain.</p>
-<div class="box def"><p class="lb">Definisi 7.4 (Kekonvergenan titik demi titik dan seragam)</p>
+<div class="box def"><p class="lb" id="definisi-7-4">Definisi 7.4 (Kekonvergenan titik demi titik dan seragam)</p>
 <p>Barisan <span class="math inline">\((f_n)\)</span> <b>konvergen titik demi titik</b> ke <span class="math inline">\(f\)</span> pada <span class="math inline">\(S\)</span> jika <span class="math inline">\(f_n(z)\to f(z)\)</span> untuk setiap <span class="math inline">\(z\in S\)</span>; yaitu untuk setiap <span class="math inline">\(z\in S\)</span> dan <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N=N(\varepsilon,z)\)</span> dengan <span class="math inline">\(|f_n(z)-f(z)|&lt;\varepsilon\)</span> untuk <span class="math inline">\(n\ge N\)</span>. Barisan <span class="math inline">\((f_n)\)</span> <b>konvergen seragam</b> ke <span class="math inline">\(f\)</span> pada <span class="math inline">\(S\)</span> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N=N(\varepsilon)\)</span>, yang <b>tidak bergantung pada</b> <span class="math inline">\(z\)</span>, dengan
 <span class="math display">\[|f_n(z)-f(z)|&lt;\varepsilon\qquad\text{untuk setiap }n\ge N\text{ dan setiap }z\in S.\]</span>
 Deret fungsi <span class="math inline">\(\sum f_k\)</span> konvergen titik demi titik atau seragam jika barisan jumlah parsialnya demikian.</p>
 </div>
 <p>Setara dengan itu, <span class="math inline">\((f_n)\)</span> konvergen seragam ke <span class="math inline">\(f\)</span> jika dan hanya jika <span class="math inline">\(M_n=\sup_{z\in S}|f_n(z)-f(z)|\to0\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 7.4</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Selidiki kekonvergenan <span class="math inline">\(f_n(z)=z^n\)</span> pada cakram tertutup <span class="math inline">\(|z|\le r\)</span> dengan <span class="math inline">\(0&lt;r&lt;1\)</span>, dan pada cakram buka <span class="math inline">\(|z|&lt;1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk setiap <span class="math inline">\(|z|&lt;1\)</span>, <span class="math inline">\(|z^n|=|z|^n\to0\)</span>, sehingga <span class="math inline">\(f_n\to0\)</span> titik demi titik pada <span class="math inline">\(|z|&lt;1\)</span>. Pada <span class="math inline">\(|z|\le r\)</span>, <span class="math inline">\(\sup|z^n-0|=r^n\to0\)</span>, sehingga konvergensinya seragam. Pada <span class="math inline">\(|z|&lt;1\)</span>, <span class="math inline">\(\sup|z^n|=1\)</span> untuk setiap <span class="math inline">\(n\)</span> (ambil <span class="math inline">\(z\)</span> real yang dekat ke 1), sehingga konvergensinya tidak seragam.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.9 (Kriteria Cauchy untuk kekonvergenan seragam)</p>
+<div class="box thm"><p class="lb" id="teorema-7-9">Teorema 7.9 (Kriteria Cauchy untuk kekonvergenan seragam)</p>
 <p>Barisan <span class="math inline">\((f_n)\)</span> konvergen seragam pada <span class="math inline">\(S\)</span> jika dan hanya jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(|f_m(z)-f_n(z)|&lt;\varepsilon\)</span> untuk setiap <span class="math inline">\(m,n\ge N\)</span> dan setiap <span class="math inline">\(z\in S\)</span>. Khususnya, deret <span class="math inline">\(\sum f_k\)</span> konvergen seragam pada <span class="math inline">\(S\)</span> jika dan hanya jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(|f_n(z)+\dots+f_m(z)|&lt;\varepsilon\)</span> untuk setiap <span class="math inline">\(m\ge n\ge N\)</span> dan <span class="math inline">\(z\in S\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(f_n\to f\)</span> seragam, pilih <span class="math inline">\(N\)</span> dengan <span class="math inline">\(|f_n-f|&lt;\varepsilon/2\)</span> di <span class="math inline">\(S\)</span> untuk <span class="math inline">\(n\ge N\)</span>; maka <span class="math inline">\(|f_m-f_n|\le|f_m-f|+|f-f_n|&lt;\varepsilon\)</span>. Sebaliknya, untuk setiap <span class="math inline">\(z\)</span>, <span class="math inline">\((f_n(z))\)</span> barisan Cauchy sehingga konvergen ke suatu <span class="math inline">\(f(z)\)</span>. Dengan <span class="math inline">\(m\to\infty\)</span> pada <span class="math inline">\(|f_m(z)-f_n(z)|&lt;\varepsilon\)</span> diperoleh <span class="math inline">\(|f(z)-f_n(z)|\le\varepsilon\)</span> untuk setiap <span class="math inline">\(n\ge N\)</span> dan <span class="math inline">\(z\in S\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.10 (Uji-<span class="math inline">\(M\)</span> Weierstrass)</p>
+<div class="box thm"><p class="lb" id="teorema-7-10">Teorema 7.10 (Uji-<span class="math inline">\(M\)</span> Weierstrass)</p>
 <p>Jika <span class="math inline">\(|f_k(z)|\le M_k\)</span> untuk setiap <span class="math inline">\(z\in S\)</span> dan <span class="math inline">\(\sum M_k\)</span> deret real konvergen, maka <span class="math inline">\(\sum f_k\)</span> konvergen mutlak dan seragam pada <span class="math inline">\(S\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> <span class="math inline">\(|f_n(z)+\dots+f_m(z)|\le M_n+\dots+M_m\)</span>, dan ruas kanan dapat dibuat kurang dari <span class="math inline">\(\varepsilon\)</span> untuk <span class="math inline">\(m\ge n\ge N\)</span>, dengan <span class="math inline">\(N\)</span> yang tidak bergantung pada <span class="math inline">\(z\)</span>.</p>
 </div>
 <p>Misalnya, deret geometri <span class="math inline">\(\sum z^k\)</span> konvergen seragam pada <span class="math inline">\(|z|\le r&lt;1\)</span> dengan <span class="math inline">\(M_k=r^k\)</span>. Pada <span class="math inline">\(|z|&lt;1\)</span> konvergensinya tidak seragam, karena <span class="math inline">\(\left|\frac1{1-z}-s_n(z)\right|=\frac{|z|^{n+1}}{|1-z|}\)</span> tidak terbatas ketika <span class="math inline">\(z\to1\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 7.11 (Limit seragam: kekontinuan, integral, dan keanalitikan)</p>
+<div class="box thm"><p class="lb" id="teorema-7-11">Teorema 7.11 (Limit seragam: kekontinuan, integral, dan keanalitikan)</p>
 <p>Misalkan <span class="math inline">\(f_n\to f\)</span> seragam pada domain <span class="math inline">\(S\)</span>.</p><ol><li>Jika setiap <span class="math inline">\(f_n\)</span> kontinu pada <span class="math inline">\(S\)</span>, maka <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(S\)</span>.</li><li>Jika setiap <span class="math inline">\(f_n\)</span> kontinu dan <span class="math inline">\(\gamma\)</span> kontur di <span class="math inline">\(S\)</span>, maka <span class="math inline">\(\displaystyle\lim_{n\to\infty}\int_\gamma f_n(z)\,dz=\int_\gamma f(z)\,dz\)</span>.</li><li>Jika setiap <span class="math inline">\(f_n\)</span> analitik pada <span class="math inline">\(S\)</span>, maka <span class="math inline">\(f\)</span> analitik pada <span class="math inline">\(S\)</span>.</li></ol><p>Hal yang sama berlaku untuk deret yang konvergen seragam; khususnya deret seperti itu boleh diintegralkan suku demi suku.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> (1) Untuk <span class="math inline">\(z_0\in S\)</span> dan <span class="math inline">\(\varepsilon&gt;0\)</span>, pilih <span class="math inline">\(n\)</span> dengan <span class="math inline">\(|f_n-f|&lt;\varepsilon/3\)</span> di seluruh <span class="math inline">\(S\)</span>, lalu <span class="math inline">\(\delta&gt;0\)</span> dengan <span class="math inline">\(|f_n(z)-f_n(z_0)|&lt;\varepsilon/3\)</span> bila <span class="math inline">\(|z-z_0|&lt;\delta\)</span>. Maka
 <span class="math display">\[|f(z)-f(z_0)|\le|f(z)-f_n(z)|+|f_n(z)-f_n(z_0)|+|f_n(z_0)-f(z_0)|&lt;\varepsilon.\]</span>
 (2) Jika <span class="math inline">\(|f_n-f|&lt;\varepsilon/L\)</span> pada <span class="math inline">\(\gamma\)</span>, dengan <span class="math inline">\(L=L(\gamma)\)</span>, ketaksamaan <span class="math inline">\(ML\)</span> memberikan <span class="math inline">\(\left|\int_\gamma f_n\,dz-\int_\gamma f\,dz\right|\le\varepsilon\)</span>.
-(3) Ambil cakram <span class="math inline">\(B\subseteq S\)</span>. Untuk setiap kontur tertutup <span class="math inline">\(\gamma\)</span> di <span class="math inline">\(B\)</span>, <span class="math inline">\(\int_\gamma f_n\,dz=0\)</span> menurut Teorema Cauchy–Goursat, sehingga menurut butir 2 <span class="math inline">\(\int_\gamma f\,dz=0\)</span>. Karena <span class="math inline">\(f\)</span> kontinu menurut butir 1, Teorema Morera memberikan <span class="math inline">\(f\)</span> analitik pada <span class="math inline">\(B\)</span>. Karena <span class="math inline">\(B\)</span> sebarang, <span class="math inline">\(f\)</span> analitik pada <span class="math inline">\(S\)</span>.</p>
+(3) Ambil cakram <span class="math inline">\(B\subseteq S\)</span>. Untuk setiap kontur tertutup <span class="math inline">\(\gamma\)</span> di <span class="math inline">\(B\)</span>, <span class="math inline">\(\int_\gamma f_n\,dz=0\)</span> menurut <a class="xr" href="#ak-integral-kompleks/teorema-5-9" title="Teorema 5.9, Analisis Kompleks, Bab 5: Integral Fungsi Kompleks">Teorema Cauchy–Goursat</a>, sehingga menurut butir 2 <span class="math inline">\(\int_\gamma f\,dz=0\)</span>. Karena <span class="math inline">\(f\)</span> kontinu menurut butir 1, <a class="xr" href="#ak-teorema-integral/teorema-6-7" title="Teorema 6.7, Analisis Kompleks, Bab 6: Teorema Integral Fungsi Kompleks">Teorema Morera</a> memberikan <span class="math inline">\(f\)</span> analitik pada <span class="math inline">\(B\)</span>. Karena <span class="math inline">\(B\)</span> sebarang, <span class="math inline">\(f\)</span> analitik pada <span class="math inline">\(S\)</span>.</p>
 </div>
-<p>Untuk butir 3 cukup bahwa kekonvergenannya seragam pada setiap himpunan kompak di <span class="math inline">\(S\)</span>; dengan rumus integral Cauchy dapat pula ditunjukkan bahwa <span class="math inline">\(f_n'\to f'\)</span>.</p>
+<p>Untuk butir 3 cukup bahwa kekonvergenannya seragam pada setiap himpunan kompak di <span class="math inline">\(S\)</span>; dengan <a class="xr" href="#ak-teorema-integral/teorema-6-3" title="Teorema 6.3, Analisis Kompleks, Bab 6: Teorema Integral Fungsi Kompleks">rumus integral Cauchy</a> dapat pula ditunjukkan bahwa <span class="math inline">\(f_n'\to f'\)</span>.</p>
 <h2>Deret Pangkat</h2>
 <p class="lead">Deret pangkat konvergen pada suatu cakram dan menyatakan fungsi analitik di dalamnya.</p>
-<div class="box def"><p class="lb">Definisi 7.5 (Deret pangkat)</p>
+<div class="box def"><p class="lb" id="definisi-7-5">Definisi 7.5 (Deret pangkat)</p>
 <p><b>Deret pangkat</b> berpusat di <span class="math inline">\(z_0\)</span> adalah deret
 <span class="math display">\[\sum_{n=0}^\infty a_n(z-z_0)^n=a_0+a_1(z-z_0)+a_2(z-z_0)^2+\cdots,\]</span>
 dengan <span class="math inline">\(a_n\)</span> konstanta kompleks yang disebut <b>koefisien</b>.</p>
 </div>
 <p>Deret pangkat selalu konvergen di <span class="math inline">\(z=z_0\)</span>. Teorema berikut menunjukkan bahwa himpunan kekonvergenannya pada dasarnya berupa cakram.</p>
-<div class="box thm"><p class="lb">Teorema 7.12 (Lemma Abel)</p>
+<div class="box thm"><p class="lb" id="teorema-7-12">Teorema 7.12 (Lemma Abel)</p>
 <p>Jika <span class="math inline">\(\sum a_n(z-z_0)^n\)</span> konvergen di <span class="math inline">\(z_1\neq z_0\)</span>, maka deret itu konvergen mutlak dan seragam pada setiap cakram tertutup <span class="math inline">\(|z-z_0|\le r\)</span> dengan <span class="math inline">\(r&lt;|z_1-z_0|\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -131,19 +131,19 @@ dan <span class="math inline">\(\sum M\rho^n\)</span> deret geometri konvergen. 
 <p>Akibatnya, jika deret divergen di <span class="math inline">\(z_1\)</span>, deret itu divergen di setiap <span class="math inline">\(z\)</span> dengan <span class="math inline">\(|z-z_0|&gt;|z_1-z_0|\)</span>. Jadi ada <span class="math inline">\(R\in[0,\infty]\)</span>, disebut <b>jari-jari kekonvergenan</b>, sehingga deret konvergen untuk <span class="math inline">\(|z-z_0|&lt;R\)</span> dan divergen untuk <span class="math inline">\(|z-z_0|&gt;R\)</span>. Lingkaran <span class="math inline">\(|z-z_0|=R\)</span> disebut <b>lingkaran kekonvergenan</b>; di titik-titik pada lingkaran itu deret dapat konvergen atau divergen. Menurut uji rasio dan uji akar, <span class="math inline">\(R\)</span> dapat dihitung dengan
 <span class="math display">\[R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|\qquad\text{atau}\qquad\frac1R=\lim_{n\to\infty}\sqrt[n]{|a_n|},\]</span>
 jika limit ini ada (dengan <span class="math inline">\(1/0=\infty\)</span> dan <span class="math inline">\(1/\infty=0\)</span>). Secara umum berlaku <b>rumus Cauchy–Hadamard</b> <span class="math inline">\(\frac1R=\limsup_{n\to\infty}\sqrt[n]{|a_n|}\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 7.5</p>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
 <p>Tentukan jari-jari kekonvergenan <span class="math inline">\(\sum\dfrac{z^n}{n!}\)</span>, <span class="math inline">\(\sum n!\,z^n\)</span>, <span class="math inline">\(\sum\dfrac{(z-i)^n}{n\,2^n}\)</span>, dan <span class="math inline">\(\sum\left(\dfrac{n+1}{3n+2}\right)^n(z+1)^n\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk deret pertama, <span class="math inline">\(\left|\frac{a_n}{a_{n+1}}\right|=n+1\to\infty\)</span>, sehingga <span class="math inline">\(R=\infty\)</span>. Untuk deret kedua, <span class="math inline">\(\left|\frac{a_n}{a_{n+1}}\right|=\frac1{n+1}\to0\)</span>, sehingga <span class="math inline">\(R=0\)</span>: deret hanya konvergen di <span class="math inline">\(z=0\)</span>. Untuk deret ketiga, <span class="math inline">\(\left|\frac{a_n}{a_{n+1}}\right|=\frac{2(n+1)}n\to2\)</span>, sehingga <span class="math inline">\(R=2\)</span>; deret konvergen pada cakram <span class="math inline">\(|z-i|&lt;2\)</span>. Untuk deret keempat, <span class="math inline">\(\sqrt[n]{|a_n|}=\frac{n+1}{3n+2}\to\frac13\)</span>, sehingga <span class="math inline">\(R=3\)</span>.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.13 (Deret pangkat analitik)</p>
+<div class="box thm"><p class="lb" id="teorema-7-13">Teorema 7.13 (Deret pangkat analitik)</p>
 <p>Misalkan <span class="math inline">\(\sum a_n(z-z_0)^n\)</span> memiliki jari-jari kekonvergenan <span class="math inline">\(R&gt;0\)</span> dan <span class="math inline">\(s(z)\)</span> jumlahnya pada <span class="math inline">\(B(z_0,R)\)</span>.</p><ol><li><span class="math inline">\(s\)</span> analitik pada <span class="math inline">\(B(z_0,R)\)</span>.</li><li><span class="math inline">\(s\)</span> dapat diturunkan suku demi suku: <span class="math inline">\(s'(z)=\sum_{n=1}^\infty na_n(z-z_0)^{n-1}\)</span>, dan deret ini juga berjari-jari kekonvergenan <span class="math inline">\(R\)</span>.</li><li>Untuk setiap kontur <span class="math inline">\(\gamma\)</span> di <span class="math inline">\(B(z_0,R)\)</span> dan fungsi <span class="math inline">\(g\)</span> kontinu pada <span class="math inline">\(\gamma\)</span>, <span class="math inline">\(\displaystyle\int_\gamma g(z)s(z)\,dz=\sum_{n=0}^\infty a_n\int_\gamma g(z)(z-z_0)^n\,dz\)</span>.</li></ol>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Menurut Lemma Abel, deret konvergen seragam pada setiap cakram tertutup <span class="math inline">\(|z-z_0|\le r&lt;R\)</span>. Setiap jumlah parsial adalah polinomial, sehingga analitik, dan menurut teorema limit seragam <span class="math inline">\(s\)</span> analitik; butir 3 juga mengikuti dari teorema itu, karena <span class="math inline">\(g\)</span> terbatas pada <span class="math inline">\(\gamma\)</span>. Untuk butir 2, karena <span class="math inline">\(\sqrt[n]n\to1\)</span>, deret <span class="math inline">\(\sum na_n(z-z_0)^{n-1}\)</span> memiliki jari-jari kekonvergenan yang sama. Turunan suku demi suku dibenarkan dengan rumus integral Cauchy: untuk lingkaran <span class="math inline">\(\gamma_r\)</span> di dalam cakram kekonvergenan, <span class="math inline">\(s'(z)=\frac1{2\pi i}\int_{\gamma_r}\frac{s(\xi)}{(\xi-z)^2}\,d\xi\)</span>, dan deret <span class="math inline">\(s(\xi)\)</span> dapat diintegralkan suku demi suku menurut butir 3.</p>
+<p><i>Bukti.</i> Menurut <a class="xr" href="#ak-barisan-deret/teorema-7-12" title="Teorema 7.12, Analisis Kompleks, Bab 7: Barisan dan Deret Kompleks">Lemma Abel</a>, deret konvergen seragam pada setiap cakram tertutup <span class="math inline">\(|z-z_0|\le r&lt;R\)</span>. Setiap jumlah parsial adalah polinomial, sehingga analitik, dan menurut teorema limit seragam <span class="math inline">\(s\)</span> analitik; butir 3 juga mengikuti dari teorema itu, karena <span class="math inline">\(g\)</span> terbatas pada <span class="math inline">\(\gamma\)</span>. Untuk butir 2, karena <span class="math inline">\(\sqrt[n]n\to1\)</span>, deret <span class="math inline">\(\sum na_n(z-z_0)^{n-1}\)</span> memiliki jari-jari kekonvergenan yang sama. Turunan suku demi suku dibenarkan dengan <a class="xr" href="#ak-teorema-integral/teorema-6-3" title="Teorema 6.3, Analisis Kompleks, Bab 6: Teorema Integral Fungsi Kompleks">rumus integral Cauchy</a>: untuk lingkaran <span class="math inline">\(\gamma_r\)</span> di dalam cakram kekonvergenan, <span class="math inline">\(s'(z)=\frac1{2\pi i}\int_{\gamma_r}\frac{s(\xi)}{(\xi-z)^2}\,d\xi\)</span>, dan deret <span class="math inline">\(s(\xi)\)</span> dapat diintegralkan suku demi suku menurut butir 3.</p>
 </div>
-<div class="box thm"><p class="lb">Akibat 7.1 (Koefisien deret pangkat)</p>
+<div class="box thm"><p class="lb" id="akibat-7-1">Akibat 7.1 (Koefisien deret pangkat)</p>
 <p>Jumlah <span class="math inline">\(s\)</span> deret pangkat terdiferensialkan tak hingga kali pada <span class="math inline">\(B(z_0,R)\)</span>, dengan
 <span class="math display">\[s^{(k)}(z)=\sum_{n=k}^\infty n(n-1)\cdots(n-k+1)a_n(z-z_0)^{n-k}.\]</span>
 Khususnya, <span class="math inline">\(a_n=\dfrac{s^{(n)}(z_0)}{n!}\)</span> untuk setiap <span class="math inline">\(n\ge0\)</span>.</p>
@@ -151,7 +151,7 @@ Khususnya, <span class="math inline">\(a_n=\dfrac{s^{(n)}(z_0)}{n!}\)</span> unt
 <p>Jika <span class="math inline">\(\sum a_n(z-z_0)^n\)</span> dan <span class="math inline">\(\sum b_n(z-z_0)^n\)</span> memiliki jari-jari kekonvergenan <span class="math inline">\(R_1\)</span> dan <span class="math inline">\(R_2\)</span>, maka jumlahnya <span class="math inline">\(\sum(a_n+b_n)(z-z_0)^n\)</span> dan hasil kali Cauchy <span class="math inline">\(\sum c_n(z-z_0)^n\)</span>, dengan <span class="math inline">\(c_n=\sum_{k=0}^na_kb_{n-k}\)</span>, konvergen paling sedikit pada <span class="math inline">\(|z-z_0|&lt;\min\{R_1,R_2\}\)</span>.</p>
 <h2>Deret Taylor</h2>
 <p class="lead">Setiap fungsi analitik sama dengan deret Taylornya pada cakram terbesar tempat fungsi itu analitik.</p>
-<div class="box thm"><p class="lb">Teorema 7.14 (Teorema Taylor)</p>
+<div class="box thm"><p class="lb" id="teorema-7-14">Teorema 7.14 (Teorema Taylor)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> analitik pada domain <span class="math inline">\(S\)</span>, <span class="math inline">\(z_0\in S\)</span>, dan <span class="math inline">\(B(z_0,R)\subseteq S\)</span>. Maka untuk setiap <span class="math inline">\(z\in B(z_0,R)\)</span>,
 <span class="math display">\[f(z)=\sum_{k=0}^\infty\frac{f^{(k)}(z_0)}{k!}(z-z_0)^k=f(z_0)+f'(z_0)(z-z_0)+\frac{f''(z_0)}{2!}(z-z_0)^2+\cdots,\]</span>
 dan deret ini konvergen seragam pada setiap cakram tertutup <span class="math inline">\(|z-z_0|\le r&lt;R\)</span>. Deret ini disebut <b>deret Taylor</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(z_0\)</span>; untuk <span class="math inline">\(z_0=0\)</span> disebut <b>deret Maclaurin</b>.</p>
@@ -159,15 +159,15 @@ dan deret ini konvergen seragam pada setiap cakram tertutup <span class="math in
 <div class="box pf-b">
 <p><i>Bukti.</i> Tetapkan <span class="math inline">\(z\)</span> dengan <span class="math inline">\(|z-z_0|=\mu&lt;R\)</span>, pilih <span class="math inline">\(\nu\)</span> dengan <span class="math inline">\(\mu&lt;\nu&lt;R\)</span>, dan misalkan <span class="math inline">\(\gamma\)</span> lingkaran <span class="math inline">\(|\zeta-z_0|=\nu\)</span> berorientasi positif. Untuk <span class="math inline">\(\zeta\)</span> pada <span class="math inline">\(\gamma\)</span>, <span class="math inline">\(\left|\frac{z-z_0}{\zeta-z_0}\right|=\frac\mu\nu&lt;1\)</span>, sehingga
 <span class="math display">\[\frac1{\zeta-z}=\frac1{(\zeta-z_0)-(z-z_0)}=\frac1{\zeta-z_0}\cdot\frac1{1-\frac{z-z_0}{\zeta-z_0}}=\sum_{k=0}^\infty\frac{(z-z_0)^k}{(\zeta-z_0)^{k+1}},\]</span>
-dan menurut uji-<span class="math inline">\(M\)</span> (dengan <span class="math inline">\(M_k=\frac{(\mu/\nu)^k}\nu\)</span>) konvergensinya seragam dalam <span class="math inline">\(\zeta\)</span> pada <span class="math inline">\(\gamma\)</span>. Kalikan dengan <span class="math inline">\(\frac{f(\zeta)}{2\pi i}\)</span>, integralkan suku demi suku, dan gunakan rumus integral Cauchy:
+dan menurut uji-<span class="math inline">\(M\)</span> (dengan <span class="math inline">\(M_k=\frac{(\mu/\nu)^k}\nu\)</span>) konvergensinya seragam dalam <span class="math inline">\(\zeta\)</span> pada <span class="math inline">\(\gamma\)</span>. Kalikan dengan <span class="math inline">\(\frac{f(\zeta)}{2\pi i}\)</span>, integralkan suku demi suku, dan gunakan <a class="xr" href="#ak-teorema-integral/teorema-6-3" title="Teorema 6.3, Analisis Kompleks, Bab 6: Teorema Integral Fungsi Kompleks">rumus integral Cauchy</a>:
 <span class="math display">\[f(z)=\frac1{2\pi i}\int_\gamma\frac{f(\zeta)}{\zeta-z}\,d\zeta=\sum_{k=0}^\infty\left[\frac1{2\pi i}\int_\gamma\frac{f(\zeta)}{(\zeta-z_0)^{k+1}}\,d\zeta\right](z-z_0)^k=\sum_{k=0}^\infty\frac{f^{(k)}(z_0)}{k!}(z-z_0)^k.\]</span>
-Karena deret ini konvergen pada <span class="math inline">\(B(z_0,R)\)</span>, jari-jari kekonvergenannya paling sedikit <span class="math inline">\(R\)</span>, dan menurut Lemma Abel konvergensinya seragam pada <span class="math inline">\(|z-z_0|\le r&lt;R\)</span>.</p>
+Karena deret ini konvergen pada <span class="math inline">\(B(z_0,R)\)</span>, jari-jari kekonvergenannya paling sedikit <span class="math inline">\(R\)</span>, dan menurut <a class="xr" href="#ak-barisan-deret/teorema-7-12" title="Teorema 7.12, Analisis Kompleks, Bab 7: Barisan dan Deret Kompleks">Lemma Abel</a> konvergensinya seragam pada <span class="math inline">\(|z-z_0|\le r&lt;R\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.15 (Ketunggalan deret Taylor)</p>
+<div class="box thm"><p class="lb" id="teorema-7-15">Teorema 7.15 (Ketunggalan deret Taylor)</p>
 <p>Jika <span class="math inline">\(f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k\)</span> untuk setiap <span class="math inline">\(z\)</span> pada suatu cakram <span class="math inline">\(B(z_0,R)\)</span>, maka <span class="math inline">\(a_k=\dfrac{f^{(k)}(z_0)}{k!}\)</span>; jadi deret itu adalah deret Taylor <span class="math inline">\(f\)</span> di <span class="math inline">\(z_0\)</span>.</p>
 </div>
 <p>Ini mengikuti langsung dari akibat tentang koefisien deret pangkat. Kesimpulannya: <span class="math inline">\(f\)</span> analitik di <span class="math inline">\(z_0\)</span> jika dan hanya jika <span class="math inline">\(f\)</span> dapat dinyatakan sebagai deret pangkat yang konvergen pada suatu persekitaran <span class="math inline">\(z_0\)</span>. Ketunggalan ini juga berarti deret Taylor boleh diperoleh dengan cara apa pun, misalnya substitusi, perkalian, penurunan, atau pengintegralan deret yang sudah dikenal, tanpa menghitung turunan.</p>
-<div class="box ex"><p class="lb">Contoh 7.6</p>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
 <p>Tuliskan deret Maclaurin fungsi-fungsi elementer.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(\frac{d^k}{dz^k}e^z=e^z\)</span> bernilai 1 di <span class="math inline">\(z=0\)</span>, dan <span class="math inline">\(e^z\)</span> entire, untuk setiap <span class="math inline">\(z\in\mathbb C\)</span>
@@ -176,7 +176,7 @@ Karena deret ini konvergen pada <span class="math inline">\(B(z_0,R)\)</span>, j
 Untuk <span class="math inline">\(f(z)=\frac1{1-z}\)</span>, <span class="math inline">\(f^{(k)}(z)=\frac{k!}{(1-z)^{k+1}}\)</span>, sehingga <span class="math inline">\(\frac1{1-z}=\sum_{k=0}^\infty z^k\)</span> untuk <span class="math inline">\(|z|&lt;1\)</span>, sesuai dengan deret geometri.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.7</p>
+<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p>
 <p>Tentukan deret Taylor (a) <span class="math inline">\(\dfrac1{1+z^2}\)</span> di 0; (b) <span class="math inline">\(\operatorname{Log}(1+z)\)</span> di 0; (c) <span class="math inline">\(\dfrac1z\)</span> di 1.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Substitusi <span class="math inline">\(-z^2\)</span> ke deret geometri: <span class="math inline">\(\dfrac1{1+z^2}=\sum_{k=0}^\infty(-1)^kz^{2k}\)</span> untuk <span class="math inline">\(|z|&lt;1\)</span>. Jari-jari kekonvergenan 1 dijelaskan oleh titik singular <span class="math inline">\(\pm i\)</span> yang berjarak 1 dari pusat. Hal ini menerangkan mengapa deret Maclaurin fungsi real <span class="math inline">\(\frac1{1+x^2}\)</span>, yang mulus di seluruh <span class="math inline">\(\mathbb R\)</span>, hanya konvergen untuk <span class="math inline">\(|x|&lt;1\)</span>.
@@ -188,7 +188,7 @@ Untuk <span class="math inline">\(f(z)=\frac1{1-z}\)</span>, <span class="math i
 <h2>Deret Laurent</h2>
 <p class="lead">Pada cincin tempat fungsi analitik, fungsi dapat dinyatakan sebagai deret dengan pangkat positif dan negatif.</p>
 <p>Fungsi seperti <span class="math inline">\(\frac1{z(z-1)}\)</span> tidak analitik di 0, sehingga tidak memiliki deret Taylor di 0. Namun fungsi itu analitik pada cincin <span class="math inline">\(0&lt;|z|&lt;1\)</span>, dan pada cincin seperti itu dapat dinyatakan sebagai deret yang memuat pangkat negatif <span class="math inline">\(z\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 7.16 (Teorema Laurent)</p>
+<div class="box thm"><p class="lb" id="teorema-7-16">Teorema 7.16 (Teorema Laurent)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> analitik pada cincin <span class="math inline">\(A=\{z:R_1&lt;|z-z_0|&lt;R_2\}\)</span>, dengan <span class="math inline">\(0\le R_1&lt;R_2\le\infty\)</span>. Maka untuk setiap <span class="math inline">\(z\in A\)</span>,
 <span class="math display">\[f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k+\sum_{k=1}^\infty\frac{b_k}{(z-z_0)^k},\]</span>
 dengan
@@ -196,9 +196,9 @@ dengan
 dan <span class="math inline">\(\gamma\)</span> sebarang kontur tertutup sederhana berorientasi positif di <span class="math inline">\(A\)</span> yang mengelilingi <span class="math inline">\(z_0\)</span>. Deret ini disebut <b>deret Laurent</b> <span class="math inline">\(f\)</span> pada <span class="math inline">\(A\)</span>, dan <span class="math inline">\(\sum_{k\ge1}b_k(z-z_0)^{-k}\)</span> disebut <b>bagian utama</b>nya.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Tetapkan <span class="math inline">\(z\in A\)</span> dan pilih lingkaran <span class="math inline">\(\gamma_1\colon|\xi-z_0|=r_1\)</span> dan <span class="math inline">\(\gamma_2\colon|\xi-z_0|=r_2\)</span>, keduanya berorientasi positif, dengan <span class="math inline">\(R_1&lt;r_1&lt;|z-z_0|&lt;r_2&lt;R_2\)</span>. Terapkan rumus integral Cauchy pada daerah di antara kedua lingkaran, yang batas positifnya <span class="math inline">\(\gamma_2+(-\gamma_1)\)</span> (dengan memotong daerah itu seperti pada bukti teorema deformasi):
+<p><i>Bukti.</i> Tetapkan <span class="math inline">\(z\in A\)</span> dan pilih lingkaran <span class="math inline">\(\gamma_1\colon|\xi-z_0|=r_1\)</span> dan <span class="math inline">\(\gamma_2\colon|\xi-z_0|=r_2\)</span>, keduanya berorientasi positif, dengan <span class="math inline">\(R_1&lt;r_1&lt;|z-z_0|&lt;r_2&lt;R_2\)</span>. Terapkan <a class="xr" href="#ak-teorema-integral/teorema-6-3" title="Teorema 6.3, Analisis Kompleks, Bab 6: Teorema Integral Fungsi Kompleks">rumus integral Cauchy</a> pada daerah di antara kedua lingkaran, yang batas positifnya <span class="math inline">\(\gamma_2+(-\gamma_1)\)</span> (dengan memotong daerah itu seperti pada bukti <a class="xr" href="#ak-teorema-integral/teorema-6-1" title="Teorema 6.1, Analisis Kompleks, Bab 6: Teorema Integral Fungsi Kompleks">teorema deformasi</a>):
 <span class="math display">\[f(z)=\frac1{2\pi i}\int_{\gamma_2}\frac{f(\xi)}{\xi-z}\,d\xi-\frac1{2\pi i}\int_{\gamma_1}\frac{f(\xi)}{\xi-z}\,d\xi.\]</span>
-Pada <span class="math inline">\(\gamma_2\)</span>, <span class="math inline">\(\left|\frac{z-z_0}{\xi-z_0}\right|&lt;1\)</span>, dan seperti pada bukti Teorema Taylor, integral pertama sama dengan <span class="math inline">\(\sum_{k\ge0}a_k(z-z_0)^k\)</span>. Pada <span class="math inline">\(\gamma_1\)</span>, <span class="math inline">\(\left|\frac{\xi-z_0}{z-z_0}\right|&lt;1\)</span>, sehingga
+Pada <span class="math inline">\(\gamma_2\)</span>, <span class="math inline">\(\left|\frac{z-z_0}{\xi-z_0}\right|&lt;1\)</span>, dan seperti pada bukti <a class="xr" href="#ak-barisan-deret/teorema-7-14" title="Teorema 7.14, Analisis Kompleks, Bab 7: Barisan dan Deret Kompleks">Teorema Taylor</a>, integral pertama sama dengan <span class="math inline">\(\sum_{k\ge0}a_k(z-z_0)^k\)</span>. Pada <span class="math inline">\(\gamma_1\)</span>, <span class="math inline">\(\left|\frac{\xi-z_0}{z-z_0}\right|&lt;1\)</span>, sehingga
 <span class="math display">\[-\frac1{\xi-z}=\frac1{(z-z_0)-(\xi-z_0)}=\sum_{k=0}^\infty\frac{(\xi-z_0)^k}{(z-z_0)^{k+1}}=\sum_{k=1}^\infty\frac{(\xi-z_0)^{k-1}}{(z-z_0)^k},\]</span>
 secara seragam pada <span class="math inline">\(\gamma_1\)</span>. Mengintegralkan suku demi suku memberikan <span class="math inline">\(-\frac1{2\pi i}\int_{\gamma_1}\frac{f(\xi)}{\xi-z}\,d\xi=\sum_{k\ge1}b_k(z-z_0)^{-k}\)</span>. Menurut teorema deformasi, <span class="math inline">\(\gamma_1\)</span> dan <span class="math inline">\(\gamma_2\)</span> dalam rumus koefisien dapat diganti dengan sebarang <span class="math inline">\(\gamma\)</span> seperti pada pernyataan teorema.</p>
 </div>
@@ -206,7 +206,7 @@ secara seragam pada <span class="math inline">\(\gamma_1\)</span>. Mengintegralk
 <p>Dengan <span class="math inline">\(b_k=a_{-k}\)</span>, deret Laurent dapat ditulis ringkas
 <span class="math display">\[f(z)=\sum_{k=-\infty}^\infty a_k(z-z_0)^k,\qquad a_k=\frac1{2\pi i}\int_\gamma\frac{f(\xi)}{(\xi-z_0)^{k+1}}\,d\xi,\quad k\in\mathbb Z.\]</span>
 Jika <span class="math inline">\(f\)</span> analitik pada seluruh cakram <span class="math inline">\(|z-z_0|&lt;R_2\)</span>, integran <span class="math inline">\(f(\xi)(\xi-z_0)^{k-1}\)</span> analitik di dalam <span class="math inline">\(\gamma\)</span>, sehingga <span class="math inline">\(b_k=0\)</span> dan deret Laurent menjadi deret Taylor. Deret Laurent pada suatu cincin <b>tunggal</b>: jika <span class="math inline">\(\sum_{k=-\infty}^\infty c_k(z-z_0)^k\)</span> konvergen ke <span class="math inline">\(f\)</span> pada cincin itu, maka <span class="math inline">\(c_k=a_k\)</span> (kalikan dengan <span class="math inline">\((z-z_0)^{-m-1}\)</span> dan integralkan suku demi suku sepanjang <span class="math inline">\(\gamma\)</span>). Karena itu, seperti pada deret Taylor, deret Laurent biasanya dicari dengan memanipulasi deret yang sudah dikenal, bukan dengan menghitung integral koefisien. Sebaliknya, <span class="math inline">\(\operatorname{Log}z\)</span> tidak memiliki deret Laurent di sekitar 0, karena tidak analitik (bahkan tidak kontinu) pada cincin mana pun di sekitar 0.</p>
-<div class="box ex"><p class="lb">Contoh 7.8</p>
+<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p>
 <p>Tentukan deret Laurent (a) <span class="math inline">\(e^{1/z}\)</span> pada <span class="math inline">\(0&lt;|z|&lt;\infty\)</span>; (b) <span class="math inline">\(\dfrac1{1-z}\)</span> dan <span class="math inline">\(\dfrac1{(1-z)^2}\)</span> pada <span class="math inline">\(|z|&gt;1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Substitusi <span class="math inline">\(\xi=1/z\)</span> ke <span class="math inline">\(e^\xi=\sum\frac{\xi^k}{k!}\)</span>, yang berlaku untuk semua <span class="math inline">\(\xi\)</span>:
@@ -217,7 +217,7 @@ Menurunkan suku demi suku, karena <span class="math inline">\(\frac d{dz}\frac1{
 <span class="math display">\[\frac1{(1-z)^2}=\frac1{z^2}+\frac2{z^3}+\frac3{z^4}+\cdots,\qquad|z|&gt;1.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.9</p>
+<div class="box ex"><p class="lb" id="contoh-7-9">Contoh 7.9</p>
 <p>Tentukan deret Laurent <span class="math inline">\(\dfrac{z^2-2z+7}{z-2}\)</span> pada <span class="math inline">\(|z-1|&gt;1\)</span>, dan <span class="math inline">\(\dfrac{e^{2z}}{(z-1)^3}\)</span> pada <span class="math inline">\(0&lt;|z-1|&lt;\infty\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Tulis dalam <span class="math inline">\(w=z-1\)</span>: <span class="math inline">\(z^2-2z+7=w^2+6\)</span> dan <span class="math inline">\(z-2=w-1\)</span>. Untuk <span class="math inline">\(|w|&gt;1\)</span>,
@@ -228,7 +228,7 @@ Untuk fungsi kedua, <span class="math inline">\(e^{2z}=e^2e^{2w}=e^2\sum\frac{(2
 <span class="math display">\[\frac{e^{2z}}{(z-1)^3}=\frac{e^2}{(z-1)^3}+\frac{2e^2}{(z-1)^2}+\frac{2e^2}{z-1}+\frac{4e^2}3+\frac{2e^2}3(z-1)+\cdots.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.10</p>
+<div class="box ex"><p class="lb" id="contoh-7-10">Contoh 7.10</p>
 <p>Tentukan deret Laurent <span class="math inline">\(f(z)=\dfrac1{(z-1)(z-2)}\)</span> pada (a) <span class="math inline">\(|z|&lt;1\)</span>; (b) <span class="math inline">\(1&lt;|z|&lt;2\)</span>; (c) <span class="math inline">\(|z|&gt;2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan pecahan parsial, <span class="math inline">\(f(z)=\dfrac1{z-2}-\dfrac1{z-1}\)</span>. Untuk <span class="math inline">\(|z|&lt;2\)</span>, <span class="math inline">\(\dfrac1{z-2}=-\dfrac12\cdot\dfrac1{1-z/2}=-\sum_{k=0}^\infty\dfrac{z^k}{2^{k+1}}\)</span>; untuk <span class="math inline">\(|z|&gt;2\)</span>, <span class="math inline">\(\dfrac1{z-2}=\dfrac1z\cdot\dfrac1{1-2/z}=\sum_{k=1}^\infty\dfrac{2^{k-1}}{z^k}\)</span>. Serupa, <span class="math inline">\(-\dfrac1{z-1}=\sum_{k=0}^\infty z^k\)</span> untuk <span class="math inline">\(|z|&lt;1\)</span> dan <span class="math inline">\(-\dfrac1{z-1}=-\sum_{k=1}^\infty\dfrac1{z^k}\)</span> untuk <span class="math inline">\(|z|&gt;1\)</span>. Jadi

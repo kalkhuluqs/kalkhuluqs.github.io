@@ -1,33 +1,33 @@
 <p class="intro">Setiap transformasi linear memiliki dua subruang penting: kernel, yaitu vektor-vektor yang dipetakan ke nol, dan image (jangkauan), yaitu semua hasil pemetaannya. Kedua subruang ini memperumum ruang nol dan ruang kolom matriks, dan dimensinya terikat oleh teorema dimensi. Bab ini juga membahas kapan transformasi linear satu-satu atau pada, komposisi dan invers transformasi linear, serta isomorfisme.</p>
 <h2>Kernel dan Image</h2>
 <p class="lead">Kernel mengukur apa yang "hilang" oleh transformasi, dan image mengukur apa yang dapat dicapai.</p>
-<div class="box def"><p class="lb">Definisi 18.1 (Kernel dan image)</p>
+<div class="box def"><p class="lb" id="definisi-18-1">Definisi 18.1 (Kernel dan image)</p>
 <p>Misalkan <span class="math inline">\(T:V\to W\)</span> transformasi linear. <b>Kernel</b> <span class="math inline">\(T\)</span>, ditulis <span class="math inline">\(\ker(T)\)</span>, adalah himpunan semua <span class="math inline">\(\mathbf v\in V\)</span> dengan <span class="math inline">\(T(\mathbf v)=\mathbf0\)</span>. <b>Image</b> atau jangkauan <span class="math inline">\(T\)</span>, ditulis <span class="math inline">\(\operatorname{im}(T)\)</span> atau <span class="math inline">\(R(T)\)</span>, adalah himpunan semua <span class="math inline">\(\mathbf w\in W\)</span> yang berbentuk <span class="math inline">\(T(\mathbf v)\)</span> untuk suatu <span class="math inline">\(\mathbf v\in V\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.1 (Kernel dan image adalah subruang)</p>
+<div class="box thm"><p class="lb" id="teorema-18-1">Teorema 18.1 (Kernel dan image adalah subruang)</p>
 <p>Jika <span class="math inline">\(T:V\to W\)</span> linear, maka <span class="math inline">\(\ker(T)\)</span> subruang <span class="math inline">\(V\)</span> dan <span class="math inline">\(\operatorname{im}(T)\)</span> subruang <span class="math inline">\(W\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> <span class="math inline">\(T(\mathbf0)=\mathbf0\)</span>, sehingga keduanya tak kosong. Jika <span class="math inline">\(T(\mathbf u)=T(\mathbf v)=\mathbf0\)</span>, maka <span class="math inline">\(T(\mathbf u+\mathbf v)=\mathbf0\)</span> dan <span class="math inline">\(T(k\mathbf u)=\mathbf0\)</span>. Jika <span class="math inline">\(\mathbf w_1=T(\mathbf v_1)\)</span> dan <span class="math inline">\(\mathbf w_2=T(\mathbf v_2)\)</span>, maka <span class="math inline">\(\mathbf w_1+\mathbf w_2=T(\mathbf v_1+\mathbf v_2)\)</span> dan <span class="math inline">\(k\mathbf w_1=T(k\mathbf v_1)\)</span>.</p>
 </div>
 <p>Untuk transformasi matriks <span class="math inline">\(T_A:\mathbb R^n\to\mathbb R^m\)</span>, <span class="math inline">\(\ker(T_A)=\operatorname{null}(A)\)</span> dan <span class="math inline">\(\operatorname{im}(T_A)=\operatorname{col}(A)\)</span>. Contoh lain: kernel operator turunan <span class="math inline">\(D\)</span> adalah himpunan fungsi konstan, image proyeksi ortogonal pada subruang <span class="math inline">\(W\)</span> adalah <span class="math inline">\(W\)</span> sendiri, dan kernelnya <span class="math inline">\(W^\perp\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 18.2 (Rank dan nolitas transformasi)</p>
+<div class="box def"><p class="lb" id="definisi-18-2">Definisi 18.2 (Rank dan nolitas transformasi)</p>
 <p>Jika <span class="math inline">\(T:V\to W\)</span> linear, dimensi image disebut <b>rank</b> <span class="math inline">\(T\)</span> dan dimensi kernel disebut <b>nolitas</b> <span class="math inline">\(T\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.2 (Teorema dimensi untuk transformasi linear)</p>
+<div class="box thm"><p class="lb" id="teorema-18-2">Teorema 18.2 (Teorema dimensi untuk transformasi linear)</p>
 <p>Jika <span class="math inline">\(T:V\to W\)</span> transformasi linear dan <span class="math inline">\(V\)</span> berdimensi <span class="math inline">\(n\)</span>, maka
 <span class="math display">\[\operatorname{rank}(T)+\operatorname{nullity}(T)=n.\]</span></p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Misalkan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> basis <span class="math inline">\(\ker(T)\)</span>, dan perluas menjadi basis <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> dari <span class="math inline">\(V\)</span>. Cukup ditunjukkan bahwa <span class="math inline">\(\{T(\mathbf v_{r+1}),\dots,T(\mathbf v_n)\}\)</span> basis <span class="math inline">\(\operatorname{im}(T)\)</span>. Himpunan itu merentang <span class="math inline">\(\operatorname{im}(T)\)</span>, karena <span class="math inline">\(T(\sum c_i\mathbf v_i)=\sum_{i&gt;r}c_iT(\mathbf v_i)\)</span>. Himpunan itu bebas linear: jika <span class="math inline">\(\sum_{i&gt;r}k_iT(\mathbf v_i)=\mathbf0\)</span>, maka <span class="math inline">\(\sum_{i&gt;r}k_i\mathbf v_i\in\ker(T)\)</span>, sehingga sama dengan kombinasi <span class="math inline">\(\mathbf v_1,\dots,\mathbf v_r\)</span>; kebebasan linear basis <span class="math inline">\(V\)</span> memaksa semua <span class="math inline">\(k_i=0\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.1</p>
+<div class="box ex"><p class="lb" id="contoh-18-1">Contoh 18.1</p>
 <p>Tentukan kernel, image, rank, dan nolitas <span class="math inline">\(T:P_3\to P_2\)</span> dengan <span class="math inline">\(T(p)=p'\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(T(a_0+a_1x+a_2x^2+a_3x^3)=a_1+2a_2x+3a_3x^2\)</span>. Kernelnya polinomial konstan, sehingga <span class="math inline">\(\operatorname{nullity}(T)=1\)</span>. Setiap <span class="math inline">\(b_0+b_1x+b_2x^2\)</span> adalah turunan <span class="math inline">\(b_0x+\tfrac12b_1x^2+\tfrac13b_2x^3\)</span>, sehingga <span class="math inline">\(\operatorname{im}(T)=P_2\)</span> dan <span class="math inline">\(\operatorname{rank}(T)=3\)</span>. Memang <span class="math inline">\(3+1=4=\dim P_3\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.2</p>
+<div class="box ex"><p class="lb" id="contoh-18-2">Contoh 18.2</p>
 <p>Tentukan basis kernel dan image <span class="math inline">\(T:M_{22}\to M_{22}\)</span> dengan <span class="math inline">\(T(A)=A-A^T\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(T\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=\begin{pmatrix}0&amp;b-c\\c-b&amp;0\end{pmatrix}\)</span>. Kernelnya matriks simetrik, berdimensi 3, dengan basis <span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\)</span>. Image-nya direntang <span class="math inline">\(\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\)</span>, berdimensi 1. Jadi <span class="math inline">\(3+1=4=\dim M_{22}\)</span>.</p>
@@ -35,48 +35,48 @@
 </div>
 <h2>Satu-Satu, Pada, dan Isomorfisme</h2>
 <p class="lead">Transformasi linear satu-satu tepat ketika kernelnya hanya memuat vektor nol.</p>
-<div class="box def"><p class="lb">Definisi 18.3 (Satu-satu dan pada)</p>
+<div class="box def"><p class="lb" id="definisi-18-3">Definisi 18.3 (Satu-satu dan pada)</p>
 <p>Transformasi <span class="math inline">\(T:V\to W\)</span> disebut <b>satu-satu</b> (injektif) jika <span class="math inline">\(T(\mathbf u)=T(\mathbf v)\)</span> berakibat <span class="math inline">\(\mathbf u=\mathbf v\)</span>, dan <b>pada</b> (surjektif) jika <span class="math inline">\(\operatorname{im}(T)=W\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.3 (Uji satu-satu)</p>
+<div class="box thm"><p class="lb" id="teorema-18-3">Teorema 18.3 (Uji satu-satu)</p>
 <p>Transformasi linear <span class="math inline">\(T:V\to W\)</span> satu-satu jika dan hanya jika <span class="math inline">\(\ker(T)=\{\mathbf0\}\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(T\)</span> satu-satu dan <span class="math inline">\(T(\mathbf v)=\mathbf0=T(\mathbf0)\)</span>, maka <span class="math inline">\(\mathbf v=\mathbf0\)</span>. Sebaliknya, jika <span class="math inline">\(\ker(T)=\{\mathbf0\}\)</span> dan <span class="math inline">\(T(\mathbf u)=T(\mathbf v)\)</span>, maka <span class="math inline">\(T(\mathbf u-\mathbf v)=\mathbf0\)</span>, sehingga <span class="math inline">\(\mathbf u=\mathbf v\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.4 (Ruang berdimensi sama)</p>
+<div class="box thm"><p class="lb" id="teorema-18-4">Teorema 18.4 (Ruang berdimensi sama)</p>
 <p>Jika <span class="math inline">\(V\)</span> dan <span class="math inline">\(W\)</span> berdimensi hingga dengan <span class="math inline">\(\dim V=\dim W\)</span>, maka transformasi linear <span class="math inline">\(T:V\to W\)</span> satu-satu jika dan hanya jika pada. Khususnya, operator linear pada ruang berdimensi hingga satu-satu jika dan hanya jika pada.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Menurut teorema dimensi, <span class="math inline">\(\operatorname{nullity}(T)=0\)</span> jika dan hanya jika <span class="math inline">\(\operatorname{rank}(T)=\dim V=\dim W\)</span>, yaitu jika dan hanya jika <span class="math inline">\(\operatorname{im}(T)=W\)</span>.</p>
 </div>
-<div class="box def"><p class="lb">Definisi 18.4 (Isomorfisme)</p>
+<div class="box def"><p class="lb" id="definisi-18-4">Definisi 18.4 (Isomorfisme)</p>
 <p>Transformasi linear yang satu-satu dan pada disebut <b>isomorfisme</b>. Jika ada isomorfisme dari <span class="math inline">\(V\)</span> ke <span class="math inline">\(W\)</span>, dikatakan <span class="math inline">\(V\)</span> dan <span class="math inline">\(W\)</span> <b>isomorfik</b>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.5 (Setiap ruang berdimensi <span class="math inline">\(n\)</span> isomorfik dengan <span class="math inline">\(\mathbb R^n\)</span>)</p>
+<div class="box thm"><p class="lb" id="teorema-18-5">Teorema 18.5 (Setiap ruang berdimensi <span class="math inline">\(n\)</span> isomorfik dengan <span class="math inline">\(\mathbb R^n\)</span>)</p>
 <p>Jika <span class="math inline">\(V\)</span> ruang vektor real berdimensi <span class="math inline">\(n\)</span>, maka <span class="math inline">\(V\)</span> isomorfik dengan <span class="math inline">\(\mathbb R^n\)</span>. Isomorfismenya adalah pemetaan koordinat <span class="math inline">\(\mathbf v\mapsto(\mathbf v)_S\)</span> relatif terhadap sebarang basis <span class="math inline">\(S\)</span>.</p>
 </div>
 <p>Jadi <span class="math inline">\(P_3\)</span> dan <span class="math inline">\(M_{22}\)</span> keduanya isomorfik dengan <span class="math inline">\(\mathbb R^4\)</span>, dan dengan demikian isomorfik satu sama lain. Secara aljabar, ruang-ruang berdimensi sama "berperilaku sama"; perbedaannya hanya pada nama unsur-unsurnya.</p>
 <h2>Komposisi dan Invers</h2>
 <p class="lead">Komposisi transformasi linear berpadanan dengan perkalian matriks, dan invers berpadanan dengan invers matriks.</p>
-<div class="box def"><p class="lb">Definisi 18.5 (Komposisi)</p>
+<div class="box def"><p class="lb" id="definisi-18-5">Definisi 18.5 (Komposisi)</p>
 <p>Jika <span class="math inline">\(T_1:U\to V\)</span> dan <span class="math inline">\(T_2:V\to W\)</span>, <b>komposisi</b> <span class="math inline">\(T_2\circ T_1:U\to W\)</span> didefinisikan <span class="math inline">\((T_2\circ T_1)(\mathbf u)=T_2(T_1(\mathbf u))\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 18.6 (Komposisi transformasi linear)</p>
+<div class="box thm"><p class="lb" id="teorema-18-6">Teorema 18.6 (Komposisi transformasi linear)</p>
 <p>Komposisi dua transformasi linear adalah transformasi linear. Untuk transformasi matriks, <span class="math inline">\([T_2\circ T_1]=[T_2][T_1]\)</span>.</p>
 </div>
 <p>Urutan penting: <span class="math inline">\([T_2\circ T_1]=[T_2][T_1]\)</span>, dengan transformasi yang dikerjakan lebih dulu ditulis di kanan. Secara umum <span class="math inline">\(T_2\circ T_1\neq T_1\circ T_2\)</span>; misalnya rotasi <span class="math inline">\(90^\circ\)</span> lalu pencerminan terhadap sumbu-<span class="math inline">\(x\)</span> berbeda hasilnya dengan urutan sebaliknya.</p>
-<div class="box thm"><p class="lb">Teorema 18.7 (Invers transformasi linear)</p>
+<div class="box thm"><p class="lb" id="teorema-18-7">Teorema 18.7 (Invers transformasi linear)</p>
 <p>Jika <span class="math inline">\(T:V\to W\)</span> linear dan satu-satu, maka ada fungsi <span class="math inline">\(T^{-1}:\operatorname{im}(T)\to V\)</span> dengan <span class="math inline">\(T^{-1}(T(\mathbf v))=\mathbf v\)</span>, dan <span class="math inline">\(T^{-1}\)</span> linear. Untuk operator matriks <span class="math inline">\(T_A\)</span> pada <span class="math inline">\(\mathbb R^n\)</span>, <span class="math inline">\(T_A\)</span> satu-satu jika dan hanya jika <span class="math inline">\(A\)</span> dapat dibalik, dan dalam hal itu <span class="math inline">\([T_A^{-1}]=A^{-1}\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.3</p>
+<div class="box ex"><p class="lb" id="contoh-18-3">Contoh 18.3</p>
 <p>Tunjukkan bahwa operator <span class="math inline">\(T(x_1,x_2,x_3)=(x_1+2x_2,\;2x_1+5x_2+x_3,\;x_2+2x_3)\)</span> pada <span class="math inline">\(\mathbb R^3\)</span> satu-satu, lalu tentukan <span class="math inline">\(T^{-1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Matriks bakunya <span class="math inline">\(A=\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}\)</span>, yang inversnya telah dihitung pada bab invers matriks. Karena <span class="math inline">\(A\)</span> dapat dibalik, <span class="math inline">\(T\)</span> satu-satu dan
 <span class="math display">\[T^{-1}(w_1,w_2,w_3)=(9w_1-4w_2+2w_3,\;-4w_1+2w_2-w_3,\;2w_1-w_2+w_3).\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.4</p>
+<div class="box ex"><p class="lb" id="contoh-18-4">Contoh 18.4</p>
 <p>Misalkan <span class="math inline">\(T_1:P_1\to P_2\)</span> dengan <span class="math inline">\(T_1(p)=xp(x)\)</span> dan <span class="math inline">\(T_2:P_2\to P_2\)</span> dengan <span class="math inline">\(T_2(p)=p(2x+1)\)</span>. Hitung <span class="math inline">\((T_2\circ T_1)(a+bx)\)</span>, lalu tentukan apakah <span class="math inline">\(T_1\)</span> satu-satu dan pada.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(T_1(a+bx)=ax+bx^2\)</span>, sehingga <span class="math inline">\((T_2\circ T_1)(a+bx)=a(2x+1)+b(2x+1)^2=(a+b)+(2a+4b)x+4bx^2\)</span>. Kernel <span class="math inline">\(T_1\)</span> hanya polinomial nol, sehingga <span class="math inline">\(T_1\)</span> satu-satu. Namun <span class="math inline">\(T_1\)</span> tidak pada, karena image-nya hanya polinomial tanpa suku konstan; memang <span class="math inline">\(\dim P_1=2&lt;3=\dim P_2\)</span>.</p>

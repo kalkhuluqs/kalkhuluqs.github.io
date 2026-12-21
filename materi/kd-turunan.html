@@ -1,14 +1,14 @@
 <p class="intro">Turunan mengukur laju perubahan sesaat sebuah fungsi. Secara geometris, turunan adalah kemiringan garis singgung; secara fisis, turunan adalah kecepatan. Bab ini mendefinisikan turunan sebagai limit, membahas kapan sebuah fungsi terdiferensialkan, menurunkan aturan-aturan diferensiasi, menafsirkan turunan sebagai laju perubahan, dan menentukan turunan fungsi trigonometri.</p>
 <h2>Turunan di Sebuah Titik</h2>
 <p class="lead">Kemiringan garis singgung diperoleh sebagai limit kemiringan garis potong.</p>
-<div class="box def"><p class="lb">Definisi 7.1 (Turunan di sebuah titik)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Turunan di sebuah titik)</p>
 <p>Turunan fungsi <span class="math inline">\(f\)</span> di titik <span class="math inline">\(x_0\)</span> adalah
 <span class="math display">\[f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h},\]</span>
 asalkan limit ini ada. Jika ada, garis <span class="math inline">\(y=f(x_0)+f'(x_0)(x-x_0)\)</span> disebut <b>garis singgung</b> grafik <span class="math inline">\(f\)</span> di titik <span class="math inline">\((x_0,f(x_0))\)</span>.</p>
 </div>
 <p>Hasil bagi <span class="math inline">\(\dfrac{f(x_0+h)-f(x_0)}{h}\)</span> disebut <b>hasil bagi selisih</b>; nilainya adalah kemiringan garis potong yang melalui <span class="math inline">\((x_0,f(x_0))\)</span> dan <span class="math inline">\((x_0+h,f(x_0+h))\)</span>. Bentuk yang setara adalah <span class="math inline">\(f'(x_0)=\lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kd07-1.svg" alt="Beberapa garis potong melalui titik P yang mendekati garis singgung di P"><figcaption>Ketika <span class="math inline">\(h\to0\)</span>, garis potong melalui <span class="math inline">\(P\)</span> dan <span class="math inline">\(Q\)</span> mendekati garis singgung di <span class="math inline">\(P\)</span>.</figcaption></figure>
-<div class="box ex"><p class="lb">Contoh 7.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Tentukan kemiringan dan persamaan garis singgung grafik <span class="math inline">\(y=1/x\)</span> di titik <span class="math inline">\(x=a\neq0\)</span>, lalu tuliskan garis singgungnya di <span class="math inline">\(x=2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\frac{\frac{1}{a+h}-\frac1a}{h}=\frac{a-(a+h)}{h\,a(a+h)}=\frac{-1}{a(a+h)}\to-\frac{1}{a^2}.\]</span>
@@ -19,7 +19,7 @@ Di <span class="math inline">\(x=2\)</span> kemiringannya <span class="math inli
 <p class="lead">Jika turunan dihitung di setiap titik, diperoleh fungsi baru.</p>
 <p>Fungsi <span class="math inline">\(f'\)</span> dengan nilai <span class="math inline">\(f'(x)=\lim_{h\to0}\dfrac{f(x+h)-f(x)}{h}\)</span> disebut <b>turunan</b> <span class="math inline">\(f\)</span>. Fungsi <span class="math inline">\(f\)</span> disebut <b>terdiferensialkan</b> di <span class="math inline">\(x\)</span> jika limit tersebut ada, dan terdiferensialkan pada interval terbuka jika terdiferensialkan di setiap titiknya. Pada titik ujung interval tertutup digunakan turunan sepihak. Notasi yang lazim untuk turunan <span class="math inline">\(y=f(x)\)</span> adalah
 <span class="math display">\[f'(x),\quad y',\quad\frac{dy}{dx},\quad\frac{df}{dx},\quad\frac{d}{dx}f(x),\quad D_xf(x).\]</span></p>
-<div class="box ex"><p class="lb">Contoh 7.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
 <p>Tentukan <span class="math inline">\(f'(x)\)</span> untuk <span class="math inline">\(f(x)=\sqrt x\)</span> dan tentukan daerah asal <span class="math inline">\(f'\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\frac{\sqrt{x+h}-\sqrt x}{h}=\frac{(x+h)-x}{h\bigl(\sqrt{x+h}+\sqrt x\bigr)}=\frac{1}{\sqrt{x+h}+\sqrt x}\to\frac{1}{2\sqrt x}.\]</span>
@@ -27,7 +27,7 @@ Rumus ini hanya berlaku untuk <span class="math inline">\(x&gt;0\)</span>. Di <s
 </details>
 </div>
 <p>Sebuah fungsi gagal terdiferensialkan di titik tempat grafiknya memiliki <b>pojok</b> (turunan sepihak berbeda, seperti <span class="math inline">\(|x|\)</span> di 0), <b>taji</b> (kemiringan menuju <span class="math inline">\(+\infty\)</span> dari satu sisi dan <span class="math inline">\(-\infty\)</span> dari sisi lain, seperti <span class="math inline">\(x^{2/3}\)</span> di 0), <b>garis singgung tegak</b>, atau <b>ketakkontinuan</b>.</p>
-<div class="box thm"><p class="lb">Teorema 7.1 (Keterdiferensialan mengakibatkan kekontinuan)</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Keterdiferensialan mengakibatkan kekontinuan)</p>
 <p>Jika <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(c\)</span>, maka <span class="math inline">\(f\)</span> kontinu di <span class="math inline">\(c\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -38,17 +38,17 @@ Ketika <span class="math inline">\(h\to0\)</span>, ruas kanan menuju <span class
 <p>Kebalikannya tidak berlaku: <span class="math inline">\(|x|\)</span> kontinu di 0 tetapi tidak terdiferensialkan di sana.</p>
 <h2>Aturan Diferensiasi</h2>
 <p class="lead">Aturan-aturan berikut memungkinkan kita menghitung turunan tanpa menghitung limit setiap kali.</p>
-<div class="box thm"><p class="lb">Teorema 7.2 (Aturan dasar diferensiasi)</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Aturan dasar diferensiasi)</p>
 <p>Jika <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> terdiferensialkan dan <span class="math inline">\(c\)</span> konstanta, maka</p><ol><li><span class="math inline">\(\dfrac{d}{dx}c=0\)</span>;</li><li><span class="math inline">\(\dfrac{d}{dx}x^n=nx^{n-1}\)</span> untuk setiap bilangan real <span class="math inline">\(n\)</span> (pada titik-titik tempat <span class="math inline">\(x^n\)</span> dan <span class="math inline">\(x^{n-1}\)</span> terdefinisi);</li><li><span class="math inline">\(\dfrac{d}{dx}(cu)=c\dfrac{du}{dx}\)</span> dan <span class="math inline">\(\dfrac{d}{dx}(u\pm v)=\dfrac{du}{dx}\pm\dfrac{dv}{dx}\)</span>;</li><li><span class="math inline">\(\dfrac{d}{dx}(uv)=u\dfrac{dv}{dx}+v\dfrac{du}{dx}\)</span> (aturan hasil kali);</li><li><span class="math inline">\(\dfrac{d}{dx}\left(\dfrac uv\right)=\dfrac{v\dfrac{du}{dx}-u\dfrac{dv}{dx}}{v^2}\)</span> untuk <span class="math inline">\(v\neq0\)</span> (aturan hasil bagi).</li></ol>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk pangkat bilangan asli <span class="math inline">\(n\)</span>, gunakan identitas <span class="math inline">\(x^n-a^n=(x-a)(x^{n-1}+x^{n-2}a+\dots+a^{n-1})\)</span>; hasil bagi selisih menjadi jumlah <span class="math inline">\(n\)</span> suku yang masing-masing menuju <span class="math inline">\(a^{n-1}\)</span>. Untuk aturan hasil kali, tambahkan dan kurangkan <span class="math inline">\(u(x+h)v(x)\)</span> pada pembilang:
 <span class="math display">\[\frac{u(x+h)v(x+h)-u(x)v(x)}{h}=u(x+h)\frac{v(x+h)-v(x)}{h}+v(x)\frac{u(x+h)-u(x)}{h}.\]</span>
-Karena <span class="math inline">\(u\)</span> terdiferensialkan, <span class="math inline">\(u\)</span> kontinu sehingga <span class="math inline">\(u(x+h)\to u(x)\)</span>, dan limitnya <span class="math inline">\(uv'+vu'\)</span>. Aturan hasil bagi dibuktikan dengan cara serupa. Kasus pangkat real umum dibuktikan pada bab Eksponen dan Logaritma.</p>
+Karena <span class="math inline">\(u\)</span> terdiferensialkan, <span class="math inline">\(u\)</span> kontinu sehingga <span class="math inline">\(u(x+h)\to u(x)\)</span>, dan limitnya <span class="math inline">\(uv'+vu'\)</span>. Aturan hasil bagi dibuktikan dengan cara serupa. Kasus pangkat real umum dibuktikan pada <a class="xr" href="#kd-eksponen-logaritma" title="Kalkulus Diferensial, Bab 13: Eksponen dan Logaritma">bab Eksponen dan Logaritma</a>.</p>
 </div>
 <p>Turunan dari turunan disebut <b>turunan kedua</b>, ditulis <span class="math inline">\(f''\)</span>, <span class="math inline">\(y''\)</span>, atau <span class="math inline">\(\dfrac{d^2y}{dx^2}\)</span>. Dengan cara yang sama diperoleh turunan ketiga <span class="math inline">\(y'''\)</span> dan turunan ke-<span class="math inline">\(n\)</span> <span class="math inline">\(y^{(n)}\)</span>.</p>
-<p>Satu fungsi lagi perlu dicatat sejak awal. Di antara semua fungsi eksponensial <span class="math inline">\(a^x\)</span>, terdapat tepat satu basis, yaitu bilangan <span class="math inline">\(e\approx2{,}71828\)</span>, yang grafiknya memiliki kemiringan 1 di titik <span class="math inline">\((0,1)\)</span>. Akibatnya <span class="math inline">\(\dfrac{d}{dx}e^x=e^x\)</span>. Fungsi ini dibahas lebih lengkap pada bab Eksponen dan Logaritma.</p>
-<div class="box ex"><p class="lb">Contoh 7.3</p>
+<p>Satu fungsi lagi perlu dicatat sejak awal. Di antara semua fungsi eksponensial <span class="math inline">\(a^x\)</span>, terdapat tepat satu basis, yaitu bilangan <span class="math inline">\(e\approx2{,}71828\)</span>, yang grafiknya memiliki kemiringan 1 di titik <span class="math inline">\((0,1)\)</span>. Akibatnya <span class="math inline">\(\dfrac{d}{dx}e^x=e^x\)</span>. Fungsi ini dibahas lebih lengkap pada <a class="xr" href="#kd-eksponen-logaritma" title="Kalkulus Diferensial, Bab 13: Eksponen dan Logaritma">bab Eksponen dan Logaritma</a>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Tentukan turunan fungsi berikut: (a) <span class="math inline">\(y=4x^5-\dfrac{3}{x^2}+2\sqrt[3]{x}\)</span>, (b) <span class="math inline">\(y=(x^2+1)(x^3+3)\)</span>, (c) <span class="math inline">\(y=\dfrac{t^2-1}{t^3+1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Tulis <span class="math inline">\(y=4x^5-3x^{-2}+2x^{1/3}\)</span>. Maka <span class="math inline">\(y'=20x^4+6x^{-3}+\tfrac23x^{-2/3}\)</span>.</p>
@@ -57,7 +57,7 @@ Karena <span class="math inline">\(u\)</span> terdiferensialkan, <span class="ma
 <span class="math display">\[y'=\frac{(t^3+1)(2t)-(t^2-1)(3t^2)}{(t^3+1)^2}=\frac{-t^4+3t^2+2t}{(t^3+1)^2}.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.4</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Tentukan titik-titik pada kurva <span class="math inline">\(y=x^4-2x^2+2\)</span> yang garis singgungnya mendatar.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(y'=4x^3-4x=4x(x-1)(x+1)=0\)</span> untuk <span class="math inline">\(x=0,\pm1\)</span>. Titik-titiknya <span class="math inline">\((0,2)\)</span>, <span class="math inline">\((1,1)\)</span>, dan <span class="math inline">\((-1,1)\)</span>.</p>
@@ -67,7 +67,7 @@ Karena <span class="math inline">\(u\)</span> terdiferensialkan, <span class="ma
 <p class="lead">Turunan menyatakan laju perubahan sesaat satu besaran terhadap besaran lain.</p>
 <p>Jika <span class="math inline">\(s=f(t)\)</span> menyatakan posisi benda yang bergerak sepanjang garis, maka <b>kecepatan</b> benda adalah <span class="math inline">\(v(t)=s'(t)\)</span>, <b>kelajuan</b> adalah <span class="math inline">\(|v(t)|\)</span>, dan <b>percepatan</b> adalah <span class="math inline">\(a(t)=v'(t)=s''(t)\)</span>. Benda bergerak ke arah positif ketika <span class="math inline">\(v&gt;0\)</span>, ke arah negatif ketika <span class="math inline">\(v&lt;0\)</span>, dan berbalik arah ketika <span class="math inline">\(v\)</span> berganti tanda.</p>
 <p>Dalam ekonomi, jika <span class="math inline">\(c(x)\)</span> biaya memproduksi <span class="math inline">\(x\)</span> unit barang, turunan <span class="math inline">\(c'(x)\)</span> disebut <b>biaya marginal</b>; nilainya menghampiri biaya tambahan untuk memproduksi satu unit lagi.</p>
-<div class="box ex"><p class="lb">Contoh 7.5</p>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
 <p>Posisi sebuah partikel adalah <span class="math inline">\(s(t)=t^3-6t^2+9t\)</span> meter, <span class="math inline">\(t\ge0\)</span> detik. Kapan partikel berhenti, kapan bergerak ke arah negatif, dan berapa percepatannya ketika <span class="math inline">\(t=2\)</span>?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(v(t)=3t^2-12t+9=3(t-1)(t-3)\)</span>, sehingga partikel berhenti pada <span class="math inline">\(t=1\)</span> dan <span class="math inline">\(t=3\)</span>. Kecepatan negatif pada <span class="math inline">\(1&lt;t&lt;3\)</span>, jadi partikel bergerak ke arah negatif pada selang itu. Percepatannya <span class="math inline">\(a(t)=6t-12\)</span>, sehingga <span class="math inline">\(a(2)=0\)</span>.</p>
@@ -75,7 +75,7 @@ Karena <span class="math inline">\(u\)</span> terdiferensialkan, <span class="ma
 </div>
 <h2>Turunan Fungsi Trigonometri</h2>
 <p class="lead">Dua limit trigonometri dasar menghasilkan turunan sinus dan kosinus.</p>
-<div class="box thm"><p class="lb">Teorema 7.3 (Turunan fungsi trigonometri)</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3 (Turunan fungsi trigonometri)</p>
 <p><span class="math display">\[\frac{d}{dx}\sin x=\cos x,\qquad\frac{d}{dx}\cos x=-\sin x,\qquad\frac{d}{dx}\tan x=\sec^2x,\]</span>
 <span class="math display">\[\frac{d}{dx}\cot x=-\csc^2x,\qquad\frac{d}{dx}\sec x=\sec x\tan x,\qquad\frac{d}{dx}\csc x=-\csc x\cot x.\]</span></p>
 </div>
@@ -85,7 +85,7 @@ Karena <span class="math inline">\(u\)</span> terdiferensialkan, <span class="ma
 Turunan kosinus diperoleh dengan cara serupa. Empat rumus lainnya diperoleh dengan aturan hasil bagi; misalnya
 <span class="math display">\[\frac{d}{dx}\tan x=\frac{\cos x\cos x-\sin x(-\sin x)}{\cos^2x}=\frac{1}{\cos^2x}=\sec^2x.\]</span></p>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.6</p>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
 <p>Tentukan turunan (a) <span class="math inline">\(y=x^2\sin x\)</span>, (b) <span class="math inline">\(y=\dfrac{\cos x}{1-\sin x}\)</span>, dan (c) turunan kedua <span class="math inline">\(y=\sec x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(y'=2x\sin x+x^2\cos x\)</span>.</p>

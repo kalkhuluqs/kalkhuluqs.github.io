@@ -1,7 +1,7 @@
 <p class="intro">Tabel rumus integral dasar hanya memuat fungsi-fungsi sederhana. Integran seperti <span class="math inline">\(2x(x^2+3)^5\)</span> atau <span class="math inline">\(x^2\sqrt{x^3+1}\)</span> tidak terdapat di tabel, tetapi dapat diubah menjadi bentuk dasar dengan mengganti variabel. Teknik ini disebut metode substitusi dan merupakan kebalikan dari aturan rantai. Bab ini membahas substitusi untuk integral tak tentu dan integral tertentu, lalu memakainya untuk menyederhanakan integral fungsi genap dan fungsi ganjil.</p>
 <h2>Substitusi pada Integral Tak Tentu</h2>
 <p class="lead">Aturan rantai menyatakan bahwa <span class="math inline">\(\frac{d}{dx}F(g(x))=F'(g(x))\,g'(x)\)</span>. Jika dibaca terbalik, setiap integran yang berbentuk "fungsi dari <span class="math inline">\(g(x)\)</span> dikali <span class="math inline">\(g'(x)\)</span>" dapat diintegralkan dengan mudah.</p>
-<div class="box thm"><p class="lb">Teorema 6.1 (Aturan substitusi)</p>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Aturan substitusi)</p>
 <p>Jika <span class="math inline">\(u=g(x)\)</span> fungsi yang terdiferensialkan dengan daerah hasil pada interval <span class="math inline">\(I\)</span>, dan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(I\)</span>, maka
 <span class="math display">\[\int f\bigl(g(x)\bigr)\,g'(x)\,dx=\int f(u)\,du.\]</span></p>
 </div>
@@ -10,7 +10,7 @@
 </div>
 <p>Dalam praktik, aturan ini dijalankan dengan langkah-langkah berikut:</p><ol><li>pilih <span class="math inline">\(u=g(x)\)</span>, biasanya bagian integran yang turunannya juga muncul (mungkin dengan kelipatan konstanta);</li><li>hitung <span class="math inline">\(du=g'(x)\,dx\)</span>;</li><li>tuliskan seluruh integran dalam <span class="math inline">\(u\)</span> dan <span class="math inline">\(du\)</span>, tanpa sisa <span class="math inline">\(x\)</span>;</li><li>integralkan terhadap <span class="math inline">\(u\)</span>;</li><li>kembalikan hasilnya ke variabel <span class="math inline">\(x\)</span>.</li></ol>
 <p class="lead">Contoh pertama memperlihatkan situasi yang paling ideal: turunan fungsi di dalam pangkat muncul tepat sebagai faktor.</p>
-<div class="box ex"><p class="lb">Contoh 6.1</p>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int 2x\,(x^2+3)^5\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pilih <span class="math inline">\(u=x^2+3\)</span>, sehingga <span class="math inline">\(du=2x\,dx\)</span>. Integralnya menjadi
@@ -18,7 +18,7 @@
 </details>
 </div>
 <p class="lead">Faktor konstanta yang kurang dapat disesuaikan dengan membagi atau mengalikan <span class="math inline">\(du\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 6.2</p>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int x^2\sqrt{x^3+1}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pilih <span class="math inline">\(u=x^3+1\)</span>, maka <span class="math inline">\(du=3x^2\,dx\)</span> atau <span class="math inline">\(x^2\,dx=\tfrac13\,du\)</span>. Akibatnya
@@ -26,7 +26,7 @@
 </details>
 </div>
 <p class="lead">Substitusi juga bekerja untuk fungsi trigonometri dan fungsi yang menghasilkan logaritma.</p>
-<div class="box ex"><p class="lb">Contoh 6.3</p>
+<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
 <p>Hitung
 <span class="math display">\[\text{(a)}\ \int\cos(5x+2)\,dx,\qquad\text{(b)}\ \int\sin^3x\cos x\,dx,\qquad\text{(c)}\ \int\frac{x}{x^2+4}\,dx.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -38,7 +38,7 @@ Nilai mutlak tidak diperlukan karena <span class="math inline">\(x^2+4\)</span> 
 </details>
 </div>
 <p class="lead">Kadang variabel <span class="math inline">\(x\)</span> yang tersisa harus dinyatakan dalam <span class="math inline">\(u\)</span> dengan memakai persamaan substitusinya.</p>
-<div class="box ex"><p class="lb">Contoh 6.4</p>
+<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int x\sqrt{x-1}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pilih <span class="math inline">\(u=x-1\)</span>. Maka <span class="math inline">\(du=dx\)</span> dan <span class="math inline">\(x=u+1\)</span>. Integralnya menjadi
@@ -52,13 +52,13 @@ Jadi
 </div>
 <h2>Substitusi pada Integral Tertentu</h2>
 <p class="lead">Untuk integral tertentu, batas integral dapat ikut diubah sehingga kita tidak perlu kembali ke variabel semula.</p>
-<div class="box thm"><p class="lb">Teorema 6.2 (Substitusi pada integral tertentu)</p>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Substitusi pada integral tertentu)</p>
 <p>Jika <span class="math inline">\(g'\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(f\)</span> kontinu pada daerah hasil <span class="math inline">\(g\)</span>, maka
 <span class="math display">\[\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.\]</span></p>
 </div>
 <p>Batas baru diperoleh dengan memasukkan batas lama ke dalam persamaan substitusi <span class="math inline">\(u=g(x)\)</span>. Batas bawah baru boleh lebih besar daripada batas atas baru; kesepakatan pembalikan batas tetap berlaku.</p>
 <p class="lead">Contoh berikut memperlihatkan batas yang berbalik urutan setelah substitusi.</p>
-<div class="box ex"><p class="lb">Contoh 6.5</p>
+<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int_0^1 x\,(1-x^2)^4\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pilih <span class="math inline">\(u=1-x^2\)</span>, sehingga <span class="math inline">\(du=-2x\,dx\)</span>. Untuk <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(u=1\)</span>, dan untuk <span class="math inline">\(x=1\)</span> diperoleh <span class="math inline">\(u=0\)</span>. Maka
@@ -66,7 +66,7 @@ Jadi
 </details>
 </div>
 <p class="lead">Contoh-contoh berikut memakai substitusi trigonometri dan logaritma sederhana.</p>
-<div class="box ex"><p class="lb">Contoh 6.6</p>
+<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
 <p>Hitung
 <span class="math display">\[\text{(a)}\ \int_0^{\pi/4}\tan x\sec^2x\,dx,\qquad\text{(b)}\ \int_1^{e}\frac{(\ln x)^2}{x}\,dx.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -78,7 +78,7 @@ Jadi
 </div>
 <h2>Fungsi Genap dan Fungsi Ganjil</h2>
 <p class="lead">Simetri grafik dapat menghemat perhitungan integral pada interval yang simetris terhadap titik asal.</p>
-<div class="box thm"><p class="lb">Teorema 6.3 (Integral fungsi genap dan ganjil)</p>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Integral fungsi genap dan ganjil)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([-a,a]\)</span>.</p><ol><li>Jika <span class="math inline">\(f\)</span> genap, yaitu <span class="math inline">\(f(-x)=f(x)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-a}^{a}f(x)\,dx=2\int_0^af(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> ganjil, yaitu <span class="math inline">\(f(-x)=-f(x)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-a}^{a}f(x)\,dx=0\)</span>.</li></ol>
 </div>
 <div class="box pf-b">
@@ -87,7 +87,7 @@ Jadi
 Jika <span class="math inline">\(f\)</span> genap, bagian ini sama dengan <span class="math inline">\(\int_0^af\)</span>, sehingga totalnya dua kali lipat. Jika <span class="math inline">\(f\)</span> ganjil, bagian ini sama dengan <span class="math inline">\(-\int_0^af\)</span>, sehingga totalnya nol.</p>
 </div>
 <p class="lead">Dengan teorema ini, suku yang ganjil dapat langsung diabaikan.</p>
-<div class="box ex"><p class="lb">Contoh 6.7</p>
+<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p>
 <p>Hitung <span class="math inline">\(\displaystyle\int_{-1}^{1}\left(x^3\cos x+3x^2\right)dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Fungsi <span class="math inline">\(x^3\cos x\)</span> ganjil karena <span class="math inline">\((-x)^3\cos(-x)=-x^3\cos x\)</span>, sehingga integralnya pada <span class="math inline">\([-1,1]\)</span> bernilai nol. Fungsi <span class="math inline">\(3x^2\)</span> genap, sehingga

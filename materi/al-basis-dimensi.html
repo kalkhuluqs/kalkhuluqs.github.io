@@ -1,17 +1,17 @@
 <p class="intro">Himpunan yang merentang suatu ruang vektor menjamin bahwa setiap vektor dapat dibentuk, sedangkan himpunan bebas linear menjamin tidak ada vektor yang berlebihan. Himpunan yang memenuhi keduanya disebut basis, dan banyaknya vektor dalam basis ternyata selalu sama. Bilangan ini, yaitu dimensi, adalah ukuran paling mendasar dari sebuah ruang vektor. Bab ini membahas basis, dimensi, dan teorema-teorema yang menghubungkan keduanya.</p>
 <h2>Basis</h2>
 <p class="lead">Basis adalah himpunan bebas linear yang merentang ruang vektor.</p>
-<div class="box def"><p class="lb">Definisi 8.1 (Basis)</p>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Basis)</p>
 <p>Himpunan <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <b>basis</b> <span class="math inline">\(V\)</span> jika</p><ol><li><span class="math inline">\(S\)</span> bebas linear, dan</li><li><span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>.</li></ol>
 </div>
 <p>Basis-basis baku:</p><ol><li><span class="math inline">\(\{\mathbf e_1,\dots,\mathbf e_n\}\)</span> adalah <b>basis baku</b> <span class="math inline">\(\mathbb R^n\)</span>;</li><li><span class="math inline">\(\{1,x,x^2,\dots,x^n\}\)</span> adalah basis baku <span class="math inline">\(P_n\)</span>;</li><li>matriks <span class="math inline">\(E_{ij}\)</span> (entri <span class="math inline">\((i,j)\)</span> bernilai 1, entri lain 0), untuk <span class="math inline">\(1\le i\le m\)</span> dan <span class="math inline">\(1\le j\le n\)</span>, membentuk basis baku <span class="math inline">\(M_{mn}\)</span>.</li></ol>
-<div class="box thm"><p class="lb">Teorema 8.1 (Ketunggalan representasi)</p>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Ketunggalan representasi)</p>
 <p>Jika <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis ruang vektor <span class="math inline">\(V\)</span>, maka setiap <span class="math inline">\(\mathbf v\in V\)</span> dapat dinyatakan sebagai <span class="math inline">\(\mathbf v=c_1\mathbf v_1+\dots+c_n\mathbf v_n\)</span> dengan <b>tepat satu</b> cara.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Keberadaannya dijamin karena <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>. Jika <span class="math inline">\(\mathbf v=\sum c_i\mathbf v_i=\sum k_i\mathbf v_i\)</span>, maka <span class="math inline">\(\sum(c_i-k_i)\mathbf v_i=\mathbf0\)</span>, sehingga <span class="math inline">\(c_i=k_i\)</span> karena <span class="math inline">\(S\)</span> bebas linear.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 8.1</p>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\mathbf v_1=(1,0,1)\)</span>, <span class="math inline">\(\mathbf v_2=(2,1,0)\)</span>, dan <span class="math inline">\(\mathbf v_3=(0,1,3)\)</span> membentuk basis <span class="math inline">\(\mathbb R^3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(A\)</span> matriks yang kolomnya <span class="math inline">\(\mathbf v_1,\mathbf v_2,\mathbf v_3\)</span>. Kebebasan linear berarti <span class="math inline">\(A\mathbf k=\mathbf0\)</span> hanya memiliki penyelesaian trivial, dan merentang berarti <span class="math inline">\(A\mathbf k=\mathbf b\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf b\)</span>. Keduanya setara dengan <span class="math inline">\(\det(A)\neq0\)</span>:
@@ -19,7 +19,7 @@
 Jadi <span class="math inline">\(\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\)</span> basis <span class="math inline">\(\mathbb R^3\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 8.2</p>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\{1+x,\;x+x^2,\;1+x^2\}\)</span> basis <span class="math inline">\(P_2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\(a(1+x)+b(x+x^2)+c(1+x^2)=d_0+d_1x+d_2x^2\)</span> memberikan sistem <span class="math inline">\(a+c=d_0\)</span>, <span class="math inline">\(a+b=d_1\)</span>, <span class="math inline">\(b+c=d_2\)</span>. Determinan matriks koefisiennya
@@ -30,17 +30,17 @@ sehingga sistem selalu memiliki penyelesaian tunggal. Untuk <span class="math in
 <p>Ruang vektor disebut <b>berdimensi hingga</b> jika memiliki basis yang terdiri atas berhingga banyak vektor, atau jika ruang itu ruang nol. Ruang <span class="math inline">\(\mathbb R^n\)</span>, <span class="math inline">\(P_n\)</span>, dan <span class="math inline">\(M_{mn}\)</span> berdimensi hingga, sedangkan <span class="math inline">\(P\)</span>, <span class="math inline">\(C(-\infty,\infty)\)</span>, <span class="math inline">\(F(-\infty,\infty)\)</span>, dan <span class="math inline">\(\mathbb R^\infty\)</span> berdimensi tak hingga: misalnya, <span class="math inline">\(P\)</span> memuat himpunan bebas linear <span class="math inline">\(\{1,x,\dots,x^m\}\)</span> untuk setiap <span class="math inline">\(m\)</span>.</p>
 <h2>Dimensi</h2>
 <p class="lead">Semua basis dari ruang vektor berdimensi hingga memuat banyak vektor yang sama.</p>
-<div class="box thm"><p class="lb">Teorema 8.2 (Banyak vektor dalam basis)</p>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Banyak vektor dalam basis)</p>
 <p>Misalkan <span class="math inline">\(V\)</span> ruang vektor berdimensi hingga dan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> sebarang basis <span class="math inline">\(V\)</span>.</p><ol><li>Setiap himpunan di <span class="math inline">\(V\)</span> yang memuat lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</li><li>Setiap himpunan di <span class="math inline">\(V\)</span> yang memuat kurang dari <span class="math inline">\(n\)</span> vektor tidak merentang <span class="math inline">\(V\)</span>.</li></ol><p>Akibatnya, semua basis <span class="math inline">\(V\)</span> memuat tepat <span class="math inline">\(n\)</span> vektor.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk butir 1, misalkan <span class="math inline">\(\mathbf w_1,\dots,\mathbf w_m\)</span> dengan <span class="math inline">\(m&gt;n\)</span>. Tulis <span class="math inline">\(\mathbf w_j=\sum_ia_{ij}\mathbf v_i\)</span>. Persamaan <span class="math inline">\(\sum_jk_j\mathbf w_j=\mathbf0\)</span> menjadi <span class="math inline">\(\sum_i\bigl(\sum_ja_{ij}k_j\bigr)\mathbf v_i=\mathbf0\)</span>, yang dipenuhi jika <span class="math inline">\(\sum_ja_{ij}k_j=0\)</span> untuk setiap <span class="math inline">\(i\)</span>. Ini sistem homogen <span class="math inline">\(n\)</span> persamaan dengan <span class="math inline">\(m&gt;n\)</span> peubah, sehingga memiliki penyelesaian tak trivial. Butir 2 dibuktikan serupa: jika <span class="math inline">\(m&lt;n\)</span> vektor merentang <span class="math inline">\(V\)</span>, maka menurut argumen yang sama himpunan basis berisi <span class="math inline">\(n\)</span> vektor akan bergantung linear, kontradiksi.</p>
 </div>
-<div class="box def"><p class="lb">Definisi 8.2 (Dimensi)</p>
+<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (Dimensi)</p>
 <p><b>Dimensi</b> ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>, ditulis <span class="math inline">\(\dim(V)\)</span>, adalah banyaknya vektor dalam sebarang basis <span class="math inline">\(V\)</span>. Ruang nol didefinisikan berdimensi nol.</p>
 </div>
 <p>Jadi <span class="math inline">\(\dim(\mathbb R^n)=n\)</span>, <span class="math inline">\(\dim(P_n)=n+1\)</span>, dan <span class="math inline">\(\dim(M_{mn})=mn\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 8.3</p>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
 <p>Tentukan basis dan dimensi ruang penyelesaian sistem homogen
 <span class="math display">\[x_1+2x_2-x_3+x_4=0,\qquad2x_1+4x_2-x_3+3x_4=0.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -52,22 +52,22 @@ Kedua vektor ini merentang ruang penyelesaian dan bebas linear (masing-masing me
 <p>Secara umum, vektor-vektor yang diperoleh dari parameter peubah bebas selalu bebas linear, sehingga dimensi ruang penyelesaian <span class="math inline">\(A\mathbf x=\mathbf0\)</span> sama dengan banyaknya peubah bebas.</p>
 <h2>Teorema-Teorema Dimensi</h2>
 <p class="lead">Dalam ruang berdimensi <span class="math inline">\(n\)</span>, himpunan <span class="math inline">\(n\)</span> vektor cukup diperiksa salah satu syarat basisnya.</p>
-<div class="box thm"><p class="lb">Teorema 8.3 (Teorema tambah-kurang)</p>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3 (Teorema tambah-kurang)</p>
 <p>Misalkan <span class="math inline">\(S\)</span> himpunan tak kosong di ruang vektor <span class="math inline">\(V\)</span>.</p><ol><li>Jika <span class="math inline">\(S\)</span> bebas linear dan <span class="math inline">\(\mathbf v\in V\)</span> tidak termuat di <span class="math inline">\(\operatorname{span}(S)\)</span>, maka <span class="math inline">\(S\cup\{\mathbf v\}\)</span> tetap bebas linear.</li><li>Jika <span class="math inline">\(\mathbf v\in S\)</span> kombinasi linear vektor-vektor lain di <span class="math inline">\(S\)</span>, maka <span class="math inline">\(S\setminus\{\mathbf v\}\)</span> merentang ruang yang sama dengan <span class="math inline">\(S\)</span>.</li></ol>
 </div>
-<div class="box thm"><p class="lb">Teorema 8.4 (Cukup satu syarat)</p>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4 (Cukup satu syarat)</p>
 <p>Misalkan <span class="math inline">\(\dim(V)=n\)</span> dan <span class="math inline">\(S\)</span> himpunan di <span class="math inline">\(V\)</span> yang memuat tepat <span class="math inline">\(n\)</span> vektor. Maka <span class="math inline">\(S\)</span> basis <span class="math inline">\(V\)</span> jika <span class="math inline">\(S\)</span> bebas linear, atau jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Jika <span class="math inline">\(S\)</span> bebas linear tetapi tidak merentang <span class="math inline">\(V\)</span>, maka menurut teorema tambah-kurang ada <span class="math inline">\(\mathbf v\)</span> sehingga <span class="math inline">\(S\cup\{\mathbf v\}\)</span> bebas linear dengan <span class="math inline">\(n+1\)</span> vektor, bertentangan dengan teorema banyak vektor dalam basis. Jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> tetapi bergantung linear, hapus vektor yang berlebihan; diperoleh himpunan <span class="math inline">\(n-1\)</span> vektor yang merentang <span class="math inline">\(V\)</span>, juga kontradiksi.</p>
+<p><i>Bukti.</i> Jika <span class="math inline">\(S\)</span> bebas linear tetapi tidak merentang <span class="math inline">\(V\)</span>, maka menurut <a class="xr" href="#al-basis-dimensi/teorema-8-3" title="Teorema 8.3, Aljabar Linear Elementer, Bab 8: Basis dan Dimensi">teorema tambah-kurang</a> ada <span class="math inline">\(\mathbf v\)</span> sehingga <span class="math inline">\(S\cup\{\mathbf v\}\)</span> bebas linear dengan <span class="math inline">\(n+1\)</span> vektor, bertentangan dengan teorema banyak vektor dalam basis. Jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> tetapi bergantung linear, hapus vektor yang berlebihan; diperoleh himpunan <span class="math inline">\(n-1\)</span> vektor yang merentang <span class="math inline">\(V\)</span>, juga kontradiksi.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 8.5 (Memperluas dan memangkas)</p>
+<div class="box thm"><p class="lb" id="teorema-8-5">Teorema 8.5 (Memperluas dan memangkas)</p>
 <p>Misalkan <span class="math inline">\(V\)</span> berdimensi hingga.</p><ol><li>Jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> tetapi bukan basis, maka <span class="math inline">\(S\)</span> dapat dipangkas menjadi basis dengan membuang vektor-vektor yang sesuai.</li><li>Jika <span class="math inline">\(S\)</span> bebas linear tetapi bukan basis, maka <span class="math inline">\(S\)</span> dapat diperluas menjadi basis dengan menambahkan vektor-vektor yang sesuai.</li></ol>
 </div>
-<div class="box thm"><p class="lb">Teorema 8.6 (Dimensi subruang)</p>
+<div class="box thm"><p class="lb" id="teorema-8-6">Teorema 8.6 (Dimensi subruang)</p>
 <p>Jika <span class="math inline">\(W\)</span> subruang ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>, maka <span class="math inline">\(W\)</span> berdimensi hingga, <span class="math inline">\(\dim(W)\le\dim(V)\)</span>, dan <span class="math inline">\(\dim(W)=\dim(V)\)</span> jika dan hanya jika <span class="math inline">\(W=V\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 8.4</p>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
 <p>Perluas himpunan <span class="math inline">\(S=\{(1,1,0,0),(0,1,1,0)\}\)</span> menjadi basis <span class="math inline">\(\mathbb R^4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Tambahkan vektor baku satu per satu dan pertahankan yang tidak termuat di rentang sebelumnya. Vektor <span class="math inline">\(\mathbf e_1=(1,0,0,0)\)</span> tidak termuat di <span class="math inline">\(\operatorname{span}(S)\)</span>, karena setiap kombinasi <span class="math inline">\(a(1,1,0,0)+b(0,1,1,0)\)</span> dengan komponen ketiga nol harus memiliki <span class="math inline">\(b=0\)</span>, lalu komponen kedua sama dengan komponen pertama. Vektor <span class="math inline">\(\mathbf e_4=(0,0,0,1)\)</span> tidak termuat di rentang tiga vektor pertama karena semuanya berkomponen keempat nol. Jadi
@@ -75,7 +75,7 @@ Kedua vektor ini merentang ruang penyelesaian dan bebas linear (masing-masing me
 bebas linear dengan 4 vektor, sehingga merupakan basis <span class="math inline">\(\mathbb R^4\)</span>. Pemeriksaan dengan determinan matriks berkolom keempat vektor itu memberikan nilai <span class="math inline">\(1\neq0\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 8.5</p>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
 <p>Tentukan dimensi subruang <span class="math inline">\(W=\{A\in M_{22}:A^T=A\}\)</span> dan subruang <span class="math inline">\(U=\{p\in P_3:p(1)=0\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Matriks simetrik <span class="math inline">\(2\times2\)</span> berbentuk <span class="math inline">\(\begin{pmatrix}a&amp;b\\b&amp;c\end{pmatrix}=a\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}+b\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}+c\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\)</span>; ketiga matriks ini bebas linear, jadi <span class="math inline">\(\dim(W)=3\)</span>. Untuk <span class="math inline">\(U\)</span>, polinomial <span class="math inline">\(x-1\)</span>, <span class="math inline">\(x^2-1\)</span>, <span class="math inline">\(x^3-1\)</span> termuat di <span class="math inline">\(U\)</span> dan bebas linear (derajatnya berbeda). Karena <span class="math inline">\(U\neq P_3\)</span> (misalnya <span class="math inline">\(1\notin U\)</span>), <span class="math inline">\(\dim(U)&lt;4\)</span>, sehingga <span class="math inline">\(\dim(U)=3\)</span>.</p>

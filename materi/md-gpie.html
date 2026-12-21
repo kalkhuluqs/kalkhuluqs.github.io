@@ -1,4 +1,4 @@
-<p class="intro">Prinsip inklusi dan eksklusi pada bab sebelumnya menghitung objek yang memiliki sedikitnya satu sifat atau tidak memiliki sifat mana pun. Sering kali pertanyaannya lebih halus: berapa banyak objek yang memiliki tepat <span class="math inline">\(m\)</span> sifat, atau sedikitnya <span class="math inline">\(m\)</span> sifat? Bab ini memperumum prinsip inklusi dan eksklusi untuk menjawab pertanyaan tersebut, lalu menerapkannya pada permutasi dengan banyak titik tetap tertentu, lintasan terpendek pada kisi dengan ruas terlarang, dan permutasi dengan posisi terlarang melalui polinomial benteng.</p>
+<p class="intro"><a class="xr" href="#md-pie/teorema-11-2" title="Teorema 11.2, Matematika Diskret, Bab 11: Prinsip Inklusi dan Eksklusi">Prinsip inklusi dan eksklusi</a> pada <a class="xr" href="#md-pie" title="Matematika Diskret, Bab 11: Prinsip Inklusi dan Eksklusi">bab sebelumnya</a> menghitung objek yang memiliki sedikitnya satu sifat atau tidak memiliki sifat mana pun. Sering kali pertanyaannya lebih halus: berapa banyak objek yang memiliki tepat <span class="math inline">\(m\)</span> sifat, atau sedikitnya <span class="math inline">\(m\)</span> sifat? Bab ini memperumum prinsip inklusi dan eksklusi untuk menjawab pertanyaan tersebut, lalu menerapkannya pada permutasi dengan banyak titik tetap tertentu, lintasan terpendek pada kisi dengan ruas terlarang, dan permutasi dengan posisi terlarang melalui polinomial benteng.</p>
 <h2>Banyak Objek dengan Tepat <span class="math inline">\(m\)</span> Sifat</h2>
 <p class="lead">Kuncinya adalah membedakan dua cara menghitung: menurut objek dan menurut himpunan sifat.</p>
 <p>Misalkan <span class="math inline">\(S\)</span> himpunan berhingga objek dan <span class="math inline">\(P_1,\ldots,P_n\)</span> sejumlah sifat yang mungkin dimiliki objek-objek tersebut. Untuk himpunan indeks <span class="math inline">\(\{i_1,\ldots,i_k\}\)</span>, tuliskan <span class="math inline">\(\omega(P_{i_1}P_{i_2}\cdots P_{i_k})\)</span> untuk banyak objek yang memiliki <i>sedikitnya</i> sifat-sifat <span class="math inline">\(P_{i_1},\ldots,P_{i_k}\)</span>, dan definisikan
@@ -6,8 +6,8 @@
 Misalkan pula <span class="math inline">\(E(m)\)</span> banyak objek yang memiliki <i>tepat</i> <span class="math inline">\(m\)</span> sifat dan <span class="math inline">\(L(m)\)</span> banyak objek yang memiliki <i>sedikitnya</i> <span class="math inline">\(m\)</span> sifat.</p>
 <p>Bilangan <span class="math inline">\(\omega(k)\)</span> bukan banyak objek, melainkan hasil penghitungan berganda: objek yang memiliki tepat <span class="math inline">\(r\)</span> sifat dihitung <span class="math inline">\(\binom rk\)</span> kali dalam <span class="math inline">\(\omega(k)\)</span>, karena ada <span class="math inline">\(\binom rk\)</span> cara memilih <span class="math inline">\(k\)</span> di antara sifat-sifatnya. Jadi
 <span class="math display">\[\omega(k)=\sum_{r=k}^{n}\binom rk E(r).\]</span>
-Prinsip inklusi dan eksklusi yang diperumum membalik hubungan ini.</p>
-<div class="box thm"><p class="lb">Teorema 12.1 (Prinsip inklusi dan eksklusi yang diperumum)</p>
+<a class="xr" href="#md-gpie/teorema-12-1" title="Teorema 12.1, Matematika Diskret, Bab 12: Generalisasi Prinsip Inklusi dan Eksklusi">Prinsip inklusi dan eksklusi yang diperumum</a> membalik hubungan ini.</p>
+<div class="box thm"><p class="lb" id="teorema-12-1">Teorema 12.1 (Prinsip inklusi dan eksklusi yang diperumum)</p>
 <p>Untuk <span class="math inline">\(m=0,1,\ldots,n\)</span>,
 <span class="math display">\[E(m)=\sum_{k=m}^{n}(-1)^{k-m}\binom km\,\omega(k)=\omega(m)-\binom{m+1}{m}\omega(m+1)+\binom{m+2}{m}\omega(m+2)-\cdots.\]</span></p>
 </div>
@@ -16,14 +16,14 @@ Prinsip inklusi dan eksklusi yang diperumum membalik hubungan ini.</p>
 <span class="math display">\[\sum_{k=m}^{r}(-1)^{k-m}\binom km\binom rk=\binom rm\sum_{k=m}^{r}(-1)^{k-m}\binom{r-m}{k-m}=\binom rm(1-1)^{r-m},\]</span>
 yang bernilai <span class="math inline">\(1\)</span> jika <span class="math inline">\(r=m\)</span> dan <span class="math inline">\(0\)</span> jika <span class="math inline">\(r&gt;m\)</span>. Di sini dipakai identitas <span class="math inline">\(\binom km\binom rk=\binom rm\binom{r-m}{k-m}\)</span>.</p>
 </div>
-<p>Untuk <span class="math inline">\(m=0\)</span>, teorema ini kembali menjadi bentuk komplemen prinsip inklusi dan eksklusi biasa: <span class="math inline">\(E(0)=\omega(0)-\omega(1)+\omega(2)-\cdots\)</span>. Dengan cara serupa dapat dibuktikan rumus untuk banyak objek yang memiliki sedikitnya <span class="math inline">\(m\)</span> sifat:
+<p>Untuk <span class="math inline">\(m=0\)</span>, teorema ini kembali menjadi bentuk komplemen <a class="xr" href="#md-pie/teorema-11-2" title="Teorema 11.2, Matematika Diskret, Bab 11: Prinsip Inklusi dan Eksklusi">prinsip inklusi dan eksklusi</a> biasa: <span class="math inline">\(E(0)=\omega(0)-\omega(1)+\omega(2)-\cdots\)</span>. Dengan cara serupa dapat dibuktikan rumus untuk banyak objek yang memiliki sedikitnya <span class="math inline">\(m\)</span> sifat:
 <span class="math display">\[L(m)=\sum_{k=m}^{n}(-1)^{k-m}\binom{k-1}{m-1}\omega(k),\qquad m\ge1.\]</span>
 Untuk <span class="math inline">\(m=1\)</span>, rumus ini adalah prinsip inklusi dan eksklusi untuk gabungan.</p>
-<div class="box ex"><p class="lb">Contoh 12.1</p>
+<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p>
 <p>Untuk <span class="math inline">\(S=\{1,\ldots,500\}\)</span>, tentukan banyak bilangan yang habis dibagi tepat nol, tepat satu, tepat dua, dan ketiga bilangan <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-001.svg" alt="Diagram Venn tiga himpunan kelipatan"><figcaption>Tiga sifat keterbagian pada <span class="math inline">\(\{1,\ldots,500\}\)</span>. Daerah bertanda (1), (2), (3), dan (4) berturut-turut memuat bilangan yang memiliki tepat nol, satu, dua, dan tiga sifat.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dari contoh pada bab sebelumnya,
+<p>Dari contoh pada <a class="xr" href="#md-pie" title="Matematika Diskret, Bab 11: Prinsip Inklusi dan Eksklusi">bab sebelumnya</a>,
 <span class="math display">\[\omega(0)=500,\quad\omega(1)=250+166+100=516,\quad\omega(2)=83+50+33=166,\quad\omega(3)=16.\]</span>
 Prinsip yang diperumum memberikan
 <span class="math display">\[E(0)=500-516+166-16=134,\qquad E(1)=516-2\cdot166+3\cdot16=232,\]</span>
@@ -35,7 +35,7 @@ Periksa: <span class="math inline">\(134+232+118+16=500\)</span>, dan <span clas
 <h2>Permutasi dengan Tepat <span class="math inline">\(m\)</span> Titik Tetap</h2>
 <p class="lead">Susunan acak adalah permutasi tanpa titik tetap. Prinsip yang diperumum menghitung permutasi dengan banyak titik tetap berapa pun.</p>
 <p>Misalkan <span class="math inline">\(P_i\)</span> sifat "<span class="math inline">\(\sigma(i)=i\)</span>" pada himpunan permutasi <span class="math inline">\(\{1,\ldots,n\}\)</span>. Setiap irisan <span class="math inline">\(k\)</span> sifat berukuran <span class="math inline">\((n-k)!\)</span>, sehingga <span class="math inline">\(\omega(k)=\binom nk(n-k)!=\frac{n!}{k!}\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 12.2</p>
+<div class="box thm"><p class="lb" id="teorema-12-2">Teorema 12.2</p>
 <p>Banyak permutasi <span class="math inline">\(\{1,\ldots,n\}\)</span> dengan tepat <span class="math inline">\(m\)</span> titik tetap adalah
 <span class="math display">\[D(n,m)=\binom nm D_{n-m}=\frac{n!}{m!}\sum_{j=0}^{n-m}\frac{(-1)^j}{j!}.\]</span></p>
 </div>
@@ -45,7 +45,7 @@ Periksa: <span class="math inline">\(134+232+118+16=500\)</span>, dan <span clas
 <p>Sebagai contoh, banyak permutasi <span class="math inline">\(\{1,\ldots,5\}\)</span> dengan tepat dua titik tetap adalah <span class="math inline">\(\binom52D_3=10\cdot2=20\)</span>.</p>
 <h2>Lintasan Terpendek dengan Ruas Terlarang</h2>
 <p class="lead">Lintasan terpendek pada kisi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((a,b)\)</span> berjumlah <span class="math inline">\(\binom{a+b}{a}\)</span>. Jika beberapa ruas harus dihindari atau dilewati, setiap ruas menjadi sebuah sifat.</p>
-<div class="box ex"><p class="lb">Contoh 12.2</p>
+<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p>
 <p>Pada kisi berikut, <span class="math inline">\(O=(0,0)\)</span>, <span class="math inline">\(P=(10,5)\)</span>, dan ruas khusus <span class="math inline">\(AB\)</span>, <span class="math inline">\(CD\)</span>, <span class="math inline">\(EF\)</span>, <span class="math inline">\(GH\)</span> dengan <span class="math inline">\(A=(2,2)\)</span>, <span class="math inline">\(B=(3,2)\)</span>, <span class="math inline">\(C=(4,2)\)</span>, <span class="math inline">\(D=(5,2)\)</span>, <span class="math inline">\(E=(6,2)\)</span>, <span class="math inline">\(F=(6,3)\)</span>, <span class="math inline">\(G=(7,2)\)</span>, <span class="math inline">\(H=(7,3)\)</span>. Tentukan banyak lintasan terpendek dari <span class="math inline">\(O\)</span> ke <span class="math inline">\(P\)</span> yang tidak melewati satu pun ruas khusus, dan yang melewati tepat dua ruas khusus.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-003.svg" alt="Kisi dari O ke P dengan empat ruas khusus"><figcaption>Kisi dengan empat ruas khusus.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -63,18 +63,18 @@ Sebagai pemeriksaan, <span class="math inline">\(E(1)=2340-2\cdot861+3\cdot150=1
 <h2>Permutasi dengan Posisi Terlarang</h2>
 <p class="lead">Banyak persoalan penugasan melarang unsur tertentu menempati posisi tertentu. Larangan seperti itu dapat digambarkan sebagai petak terlarang pada papan catur.</p>
 <p>Misalkan untuk setiap posisi <span class="math inline">\(j\in\{1,\ldots,n\}\)</span> diberikan himpunan <span class="math inline">\(X_j\)</span> unsur yang tidak boleh ditempatkan pada posisi tersebut. Pada papan <span class="math inline">\(n\times n\)</span>, baris <span class="math inline">\(j\)</span> menyatakan posisi ke-<span class="math inline">\(j\)</span>, kolom <span class="math inline">\(i\)</span> menyatakan unsur <span class="math inline">\(i\)</span>, dan petak <span class="math inline">\((j,i)\)</span> dengan <span class="math inline">\(i\in X_j\)</span> diberi tanda terlarang. Sebuah permutasi berpadanan dengan penempatan <span class="math inline">\(n\)</span> benteng yang tidak saling menyerang, yaitu satu benteng di setiap baris dan setiap kolom.</p>
-<div class="box def"><p class="lb">Definisi 12.1 (Bilangan benteng dan polinomial benteng)</p>
+<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Bilangan benteng dan polinomial benteng)</p>
 <p>Misalkan <span class="math inline">\(F\)</span> himpunan petak terlarang. <b>Bilangan benteng</b> <span class="math inline">\(r_k(F)\)</span> adalah banyak cara menempatkan <span class="math inline">\(k\)</span> benteng yang tidak saling menyerang pada petak-petak <span class="math inline">\(F\)</span>, dengan <span class="math inline">\(r_0(F)=1\)</span>. <b>Polinomial benteng</b> <span class="math inline">\(F\)</span> adalah <span class="math inline">\(R_F(t)=\sum_{k\ge0}r_k(F)t^k\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 12.3</p>
+<div class="box thm"><p class="lb" id="teorema-12-3">Teorema 12.3</p>
 <p>Banyak permutasi yang tidak menempatkan satu pun unsur pada posisi terlarangnya adalah
 <span class="math display">\[p=\sum_{k=0}^{n}(-1)^kr_k(F)(n-k)!.\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_j\)</span> himpunan permutasi yang benteng pada baris <span class="math inline">\(j\)</span>-nya terletak pada petak terlarang. Jumlah ukuran semua irisan <span class="math inline">\(k\)</span> himpunan <span class="math inline">\(A_j\)</span> sama dengan banyak cara memilih <span class="math inline">\(k\)</span> petak terlarang yang tidak saling menyerang, yaitu <span class="math inline">\(r_k(F)\)</span>, dikalikan banyak cara melengkapi penempatan pada <span class="math inline">\(n-k\)</span> baris dan kolom sisanya, yaitu <span class="math inline">\((n-k)!\)</span>. Rumusnya diperoleh dari bentuk komplemen prinsip inklusi dan eksklusi.</p>
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_j\)</span> himpunan permutasi yang benteng pada baris <span class="math inline">\(j\)</span>-nya terletak pada petak terlarang. Jumlah ukuran semua irisan <span class="math inline">\(k\)</span> himpunan <span class="math inline">\(A_j\)</span> sama dengan banyak cara memilih <span class="math inline">\(k\)</span> petak terlarang yang tidak saling menyerang, yaitu <span class="math inline">\(r_k(F)\)</span>, dikalikan banyak cara melengkapi penempatan pada <span class="math inline">\(n-k\)</span> baris dan kolom sisanya, yaitu <span class="math inline">\((n-k)!\)</span>. Rumusnya diperoleh dari bentuk komplemen <a class="xr" href="#md-pie/teorema-11-2" title="Teorema 11.2, Matematika Diskret, Bab 11: Prinsip Inklusi dan Eksklusi">prinsip inklusi dan eksklusi</a>.</p>
 </div>
 <p>Untuk susunan acak, petak terlarang adalah diagonal utama, dan setiap <span class="math inline">\(k\)</span> petak diagonal tidak saling menyerang, sehingga <span class="math inline">\(r_k=\binom nk\)</span> dan rumus di atas kembali menjadi rumus <span class="math inline">\(D_n\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 12.3</p>
+<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p>
 <p>Untuk <span class="math inline">\(n=4\)</span>, posisi <span class="math inline">\(1,2,3,4\)</span> berturut-turut tidak boleh ditempati unsur <span class="math inline">\(\{1,2\}\)</span>, <span class="math inline">\(\{2,3\}\)</span>, <span class="math inline">\(\{3,4\}\)</span>, dan <span class="math inline">\(\{1,4\}\)</span>. Tentukan banyak permutasi yang memenuhi semua larangan.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-005.svg" alt="Papan 4 kali 4 dengan delapan petak terlarang dan penempatan benteng untuk permutasi 3412"><figcaption>Petak terlarang dan penempatan benteng untuk permutasi <span class="math inline">\(3412\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -84,13 +84,13 @@ Kedua permutasi tersebut adalah <span class="math inline">\(3412\)</span> dan <s
 </details>
 </div>
 <p>Perhitungan bilangan benteng menjadi lebih mudah jika petak terlarang dapat dipecah menjadi bagian-bagian yang tidak berbagi baris maupun kolom.</p>
-<div class="box thm"><p class="lb">Teorema 12.4</p>
+<div class="box thm"><p class="lb" id="teorema-12-4">Teorema 12.4</p>
 <p>Jika <span class="math inline">\(F=F_1\cup F_2\)</span> dan petak-petak <span class="math inline">\(F_1\)</span> tidak sebaris maupun sekolom dengan petak-petak <span class="math inline">\(F_2\)</span>, maka <span class="math inline">\(R_F(t)=R_{F_1}(t)\,R_{F_2}(t)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Benteng pada <span class="math inline">\(F_1\)</span> tidak pernah menyerang benteng pada <span class="math inline">\(F_2\)</span>, sehingga <span class="math inline">\(r_k(F)=\sum_{i=0}^{k}r_i(F_1)r_{k-i}(F_2)\)</span>, yaitu koefisien <span class="math inline">\(t^k\)</span> pada hasil kali kedua polinomial.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 12.4</p>
+<div class="box ex"><p class="lb" id="contoh-12-4">Contoh 12.4</p>
 <p>Tentukan banyak cara menempatkan enam benteng yang tidak saling menyerang pada papan <span class="math inline">\(6\times6\)</span> berikut sehingga tidak ada benteng pada petak bertanda <span class="math inline">\(\times\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md12-006.svg" alt="Papan 6 kali 6 dengan dua kelompok petak terlarang"><figcaption>Papan <span class="math inline">\(6\times6\)</span> dengan petak terlarang.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>

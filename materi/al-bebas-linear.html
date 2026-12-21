@@ -1,29 +1,29 @@
 <p class="intro">Dari beberapa vektor dapat dibentuk vektor baru dengan menjumlahkan kelipatan-kelipatannya. Himpunan semua vektor yang terbentuk dengan cara ini selalu merupakan subruang, yang disebut rentang. Pertanyaan alami berikutnya adalah apakah ada vektor yang berlebihan, yaitu yang sudah dapat dibentuk dari vektor lainnya. Bab ini membahas kombinasi linear, rentang, dan kebebasan linear.</p>
 <h2>Kombinasi Linear dan Rentang</h2>
 <p class="lead">Rentang sekumpulan vektor adalah subruang terkecil yang memuat semua vektor tersebut.</p>
-<div class="box def"><p class="lb">Definisi 7.1 (Kombinasi linear)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Kombinasi linear)</p>
 <p>Vektor <span class="math inline">\(\mathbf w\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <b>kombinasi linear</b> dari <span class="math inline">\(\mathbf w_1,\mathbf w_2,\dots,\mathbf w_r\)</span> jika ada skalar <span class="math inline">\(k_1,\dots,k_r\)</span> dengan
 <span class="math display">\[\mathbf w=k_1\mathbf w_1+k_2\mathbf w_2+\dots+k_r\mathbf w_r.\]</span>
 Skalar-skalar ini disebut <b>koefisien</b> kombinasi linear.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.1 (Rentang adalah subruang)</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Rentang adalah subruang)</p>
 <p>Jika <span class="math inline">\(S=\{\mathbf w_1,\dots,\mathbf w_r\}\)</span> himpunan tak kosong di ruang vektor <span class="math inline">\(V\)</span>, maka himpunan <span class="math inline">\(W\)</span> semua kombinasi linear vektor-vektor <span class="math inline">\(S\)</span> adalah subruang <span class="math inline">\(V\)</span>. Lebih lanjut, <span class="math inline">\(W\)</span> adalah subruang terkecil yang memuat <span class="math inline">\(S\)</span>: setiap subruang yang memuat <span class="math inline">\(S\)</span> juga memuat <span class="math inline">\(W\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(\mathbf u=\sum c_i\mathbf w_i\)</span> dan <span class="math inline">\(\mathbf v=\sum d_i\mathbf w_i\)</span>, maka <span class="math inline">\(\mathbf u+\mathbf v=\sum(c_i+d_i)\mathbf w_i\)</span> dan <span class="math inline">\(k\mathbf u=\sum(kc_i)\mathbf w_i\)</span> juga kombinasi linear. Subruang yang memuat semua <span class="math inline">\(\mathbf w_i\)</span> tertutup terhadap penjumlahan dan perkalian skalar, sehingga memuat semua kombinasi linearnya.</p>
 </div>
-<div class="box def"><p class="lb">Definisi 7.2 (Rentang)</p>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Rentang)</p>
 <p>Subruang <span class="math inline">\(W\)</span> pada teorema di atas disebut <b>rentang</b> <span class="math inline">\(S\)</span> dan ditulis <span class="math inline">\(\operatorname{span}(S)\)</span> atau <span class="math inline">\(\operatorname{span}\{\mathbf w_1,\dots,\mathbf w_r\}\)</span>. Jika <span class="math inline">\(\operatorname{span}(S)=V\)</span>, dikatakan <span class="math inline">\(S\)</span> <b>merentang</b> <span class="math inline">\(V\)</span>.</p>
 </div>
 <p>Contoh-contoh baku: <span class="math inline">\(\mathbf e_1,\dots,\mathbf e_n\)</span> merentang <span class="math inline">\(\mathbb R^n\)</span>; <span class="math inline">\(1,x,x^2,\dots,x^n\)</span> merentang <span class="math inline">\(P_n\)</span>; dan di <span class="math inline">\(\mathbb R^3\)</span>, rentang satu vektor tak nol adalah garis melalui titik asal, sedangkan rentang dua vektor tak sejajar adalah bidang melalui titik asal.</p>
-<div class="box ex"><p class="lb">Contoh 7.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Tentukan apakah <span class="math inline">\(\mathbf w=(1,8,3)\)</span> dan <span class="math inline">\(\mathbf w'=(1,0,0)\)</span> merupakan kombinasi linear dari <span class="math inline">\(\mathbf u=(1,2,1)\)</span> dan <span class="math inline">\(\mathbf v=(-1,1,0)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\(k_1\mathbf u+k_2\mathbf v=\mathbf w\)</span> memberikan sistem <span class="math inline">\(k_1-k_2=1\)</span>, <span class="math inline">\(2k_1+k_2=8\)</span>, <span class="math inline">\(k_1=3\)</span>. Dari persamaan ketiga <span class="math inline">\(k_1=3\)</span>, dari persamaan pertama <span class="math inline">\(k_2=2\)</span>, dan persamaan kedua terpenuhi karena <span class="math inline">\(6+2=8\)</span>. Jadi <span class="math inline">\(\mathbf w=3\mathbf u+2\mathbf v\)</span>.
 Untuk <span class="math inline">\(\mathbf w'\)</span>, sistemnya <span class="math inline">\(k_1-k_2=1\)</span>, <span class="math inline">\(2k_1+k_2=0\)</span>, <span class="math inline">\(k_1=0\)</span>. Dua persamaan terakhir memberi <span class="math inline">\(k_1=0\)</span> dan <span class="math inline">\(k_2=0\)</span>, yang tidak memenuhi persamaan pertama. Sistem tidak konsisten, jadi <span class="math inline">\(\mathbf w'\)</span> bukan kombinasi linear <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
 <p>Tentukan apakah <span class="math inline">\(\mathbf v_1=(1,1,2)\)</span>, <span class="math inline">\(\mathbf v_2=(1,0,1)\)</span>, dan <span class="math inline">\(\mathbf v_3=(2,1,3)\)</span> merentang <span class="math inline">\(\mathbb R^3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ketiga vektor merentang <span class="math inline">\(\mathbb R^3\)</span> jika dan hanya jika sistem <span class="math inline">\(k_1\mathbf v_1+k_2\mathbf v_2+k_3\mathbf v_3=\mathbf b\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf b\)</span>, yaitu jika matriks koefisien yang kolomnya <span class="math inline">\(\mathbf v_1,\mathbf v_2,\mathbf v_3\)</span> dapat dibalik. Determinannya
@@ -31,17 +31,17 @@ Untuk <span class="math inline">\(\mathbf w'\)</span>, sistemnya <span class="ma
 sehingga ketiga vektor tidak merentang <span class="math inline">\(\mathbb R^3\)</span>. Pada bab invers telah dihitung bahwa sistem ini konsisten tepat ketika <span class="math inline">\(b_3=b_1+b_2\)</span>; jadi rentangnya adalah bidang <span class="math inline">\(z=x+y\)</span>.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.2 (Kesamaan rentang)</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Kesamaan rentang)</p>
 <p>Jika <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> dan <span class="math inline">\(S'=\{\mathbf w_1,\dots,\mathbf w_k\}\)</span> himpunan vektor di <span class="math inline">\(V\)</span>, maka <span class="math inline">\(\operatorname{span}(S)=\operatorname{span}(S')\)</span> jika dan hanya jika setiap vektor di <span class="math inline">\(S\)</span> kombinasi linear vektor-vektor <span class="math inline">\(S'\)</span> dan setiap vektor di <span class="math inline">\(S'\)</span> kombinasi linear vektor-vektor <span class="math inline">\(S\)</span>.</p>
 </div>
 <h2>Kebebasan Linear</h2>
 <p class="lead">Himpunan vektor bebas linear jika tidak ada vektor di dalamnya yang berlebihan.</p>
-<div class="box def"><p class="lb">Definisi 7.3 (Bebas linear)</p>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Bebas linear)</p>
 <p>Himpunan tak kosong <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <b>bebas linear</b> jika persamaan
 <span class="math display">\[k_1\mathbf v_1+k_2\mathbf v_2+\dots+k_r\mathbf v_r=\mathbf0\]</span>
 hanya dipenuhi oleh <span class="math inline">\(k_1=k_2=\dots=k_r=0\)</span>. Jika ada penyelesaian lain, <span class="math inline">\(S\)</span> disebut <b>bergantung linear</b>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.3 (Arti kebergantungan)</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3 (Arti kebergantungan)</p>
 <p>Himpunan <span class="math inline">\(S\)</span> yang memuat dua vektor atau lebih bergantung linear jika dan hanya jika paling sedikit satu vektor di <span class="math inline">\(S\)</span> dapat dinyatakan sebagai kombinasi linear vektor-vektor lainnya.</p>
 </div>
 <div class="box pf-b">
@@ -49,7 +49,7 @@ hanya dipenuhi oleh <span class="math inline">\(k_1=k_2=\dots=k_r=0\)</span>. Ji
 </div>
 <p>Fakta sederhana yang sering dipakai:</p><ol><li>himpunan berhingga yang memuat <span class="math inline">\(\mathbf0\)</span> bergantung linear;</li><li>satu vektor <span class="math inline">\(\mathbf v\)</span> bebas linear jika dan hanya jika <span class="math inline">\(\mathbf v\neq\mathbf0\)</span>;</li><li>dua vektor bebas linear jika dan hanya jika tidak ada yang merupakan kelipatan skalar yang lain.</li></ol>
 <p>Secara geometris di <span class="math inline">\(\mathbb R^3\)</span>, dua vektor bebas linear jika tidak terletak pada satu garis melalui titik asal, dan tiga vektor bebas linear jika tidak terletak pada satu bidang melalui titik asal.</p>
-<div class="box ex"><p class="lb">Contoh 7.3</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Tentukan apakah <span class="math inline">\(\mathbf v_1=(1,2,0,1)\)</span>, <span class="math inline">\(\mathbf v_2=(0,1,1,1)\)</span>, dan <span class="math inline">\(\mathbf v_3=(2,1,-3,-1)\)</span> di <span class="math inline">\(\mathbb R^4\)</span> bebas linear.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\(k_1\mathbf v_1+k_2\mathbf v_2+k_3\mathbf v_3=\mathbf0\)</span> memberikan sistem homogen yang matriks koefisiennya berkolom <span class="math inline">\(\mathbf v_1,\mathbf v_2,\mathbf v_3\)</span>:
@@ -57,7 +57,7 @@ hanya dipenuhi oleh <span class="math inline">\(k_1=k_2=\dots=k_r=0\)</span>. Ji
 Ada satu peubah bebas, sehingga ada penyelesaian tak trivial <span class="math inline">\(k_3=1\)</span>, <span class="math inline">\(k_2=3\)</span>, <span class="math inline">\(k_1=-2\)</span>. Jadi himpunannya bergantung linear, dengan <span class="math inline">\(\mathbf v_3=2\mathbf v_1-3\mathbf v_2\)</span>.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.4 (Terlalu banyak vektor)</p>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Terlalu banyak vektor)</p>
 <p>Himpunan di <span class="math inline">\(\mathbb R^n\)</span> yang memuat lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</p>
 </div>
 <div class="box pf-b">
@@ -66,24 +66,24 @@ Ada satu peubah bebas, sehingga ada penyelesaian tak trivial <span class="math i
 <p>Untuk <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(\mathbb R^n\)</span>, kebebasan linear dapat diperiksa dengan determinan: vektor-vektor itu bebas linear jika dan hanya jika matriks yang kolomnya vektor-vektor tersebut memiliki determinan tak nol.</p>
 <h2>Kebebasan Linear Fungsi</h2>
 <p class="lead">Untuk fungsi yang cukup mulus, kebebasan linear dapat diuji dengan determinan Wronski.</p>
-<div class="box ex"><p class="lb">Contoh 7.4</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Tunjukkan bahwa <span class="math inline">\(1\)</span>, <span class="math inline">\(\sin^2x\)</span>, dan <span class="math inline">\(\cos^2x\)</span> bergantung linear di <span class="math inline">\(F(-\infty,\infty)\)</span>, sedangkan <span class="math inline">\(1\)</span>, <span class="math inline">\(x\)</span>, <span class="math inline">\(x^2\)</span> bebas linear.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Identitas <span class="math inline">\(\sin^2x+\cos^2x=1\)</span> memberi <span class="math inline">\(1\cdot1-\sin^2x-\cos^2x=0\)</span> untuk semua <span class="math inline">\(x\)</span>, kombinasi linear tak trivial yang bernilai fungsi nol. Untuk <span class="math inline">\(1,x,x^2\)</span>: jika <span class="math inline">\(a+bx+cx^2=0\)</span> untuk <b>semua</b> <span class="math inline">\(x\)</span>, maka polinomial berderajat paling tinggi 2 ini memiliki tak hingga banyak akar, sehingga <span class="math inline">\(a=b=c=0\)</span>.</p>
 </details>
 </div>
-<div class="box def"><p class="lb">Definisi 7.4 (Wronskian)</p>
+<div class="box def"><p class="lb" id="definisi-7-4">Definisi 7.4 (Wronskian)</p>
 <p>Jika <span class="math inline">\(f_1,\dots,f_n\)</span> fungsi yang dapat diturunkan <span class="math inline">\(n-1\)</span> kali pada suatu selang, <b>Wronskian</b>-nya adalah
 <span class="math display">\[W(x)=\det\begin{pmatrix}f_1(x)&amp;f_2(x)&amp;\cdots&amp;f_n(x)\\f_1'(x)&amp;f_2'(x)&amp;\cdots&amp;f_n'(x)\\\vdots&amp;\vdots&amp;&amp;\vdots\\f_1^{(n-1)}(x)&amp;f_2^{(n-1)}(x)&amp;\cdots&amp;f_n^{(n-1)}(x)\end{pmatrix}.\]</span></p>
 </div>
-<div class="box thm"><p class="lb">Teorema 7.5 (Uji Wronski)</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Uji Wronski)</p>
 <p>Jika <span class="math inline">\(f_1,\dots,f_n\)</span> memiliki turunan kontinu sampai orde <span class="math inline">\(n-1\)</span> pada <span class="math inline">\((-\infty,\infty)\)</span> dan Wronskiannya tidak nol identik, maka fungsi-fungsi tersebut bebas linear di <span class="math inline">\(C^{n-1}(-\infty,\infty)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(k_1f_1+\dots+k_nf_n=0\)</span>, turunkan <span class="math inline">\(n-1\)</span> kali untuk memperoleh sistem homogen dalam <span class="math inline">\(k_1,\dots,k_n\)</span> yang matriks koefisiennya adalah matriks Wronski. Pada titik <span class="math inline">\(x_0\)</span> dengan <span class="math inline">\(W(x_0)\neq0\)</span>, sistem itu hanya memiliki penyelesaian trivial.</p>
 </div>
 <p>Kebalikannya tidak berlaku: Wronskian yang nol identik tidak menjamin kebergantungan linear.</p>
-<div class="box ex"><p class="lb">Contoh 7.5</p>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
 <p>Tunjukkan bahwa <span class="math inline">\(f_1=e^x\)</span>, <span class="math inline">\(f_2=xe^x\)</span>, dan <span class="math inline">\(f_3=e^{-x}\)</span> bebas linear.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[W(x)=\det\begin{pmatrix}e^x&amp;xe^x&amp;e^{-x}\\e^x&amp;(x+1)e^x&amp;-e^{-x}\\e^x&amp;(x+2)e^x&amp;e^{-x}\end{pmatrix}=e^{x}\det\begin{pmatrix}1&amp;x&amp;1\\1&amp;x+1&amp;-1\\1&amp;x+2&amp;1\end{pmatrix}.\]</span>

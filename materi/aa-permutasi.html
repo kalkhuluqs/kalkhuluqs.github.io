@@ -1,13 +1,13 @@
 <p class="intro">Permutasi adalah cara menyusun ulang unsur-unsur sebuah himpunan. Himpunan semua permutasi dengan operasi komposisi membentuk grup yang sangat penting, karena menurut Teorema Cayley (Bab 7) setiap grup dapat dipandang sebagai grup permutasi. Bab ini membahas definisi dan notasi grup permutasi, notasi siklus, cara menghitung orde permutasi, serta permutasi genap dan ganjil yang membentuk grup alternating.</p>
 <h2>Definisi dan Notasi</h2>
 <p class="lead">Permutasi sebuah himpunan adalah fungsi bijektif dari himpunan itu ke dirinya sendiri.</p>
-<div class="box def"><p class="lb">Definisi 4.1 (Permutasi dan grup permutasi)</p>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Permutasi dan grup permutasi)</p>
 <p><b>Permutasi</b> himpunan <span class="math inline">\(A\)</span> adalah fungsi bijektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(A\)</span>. <b>Grup permutasi</b> pada <span class="math inline">\(A\)</span> adalah himpunan permutasi <span class="math inline">\(A\)</span> yang membentuk grup terhadap komposisi fungsi.</p>
 </div>
 <p>Untuk <span class="math inline">\(A=\{1,2,\dots,n\}\)</span>, himpunan semua permutasi <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(S_n\)</span> dan disebut <b>grup simetrik</b> berderajat <span class="math inline">\(n\)</span>. Grup ini berorde <span class="math inline">\(n!\)</span>. Sebuah permutasi dapat ditulis dalam notasi dua baris, misalnya
 <span class="math display">\[\alpha=\begin{pmatrix}1&amp;2&amp;3&amp;4\\3&amp;1&amp;4&amp;2\end{pmatrix},\]</span>
 yang berarti <span class="math inline">\(\alpha(1)=3\)</span>, <span class="math inline">\(\alpha(2)=1\)</span>, <span class="math inline">\(\alpha(3)=4\)</span>, dan <span class="math inline">\(\alpha(4)=2\)</span>. Komposisi <span class="math inline">\(\alpha\beta\)</span> berarti lakukan <span class="math inline">\(\beta\)</span> terlebih dahulu, kemudian <span class="math inline">\(\alpha\)</span>, sebagaimana komposisi fungsi.</p>
-<div class="box ex"><p class="lb">Contoh 4.1</p>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
 <p>Untuk <span class="math inline">\(\alpha\)</span> di atas dan <span class="math inline">\(\beta=\begin{pmatrix}1&amp;2&amp;3&amp;4\\2&amp;1&amp;4&amp;3\end{pmatrix}\)</span>, hitung <span class="math inline">\(\alpha\beta\)</span> dan <span class="math inline">\(\beta\alpha\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\alpha\beta(1)=\alpha(2)=1\)</span>, <span class="math inline">\(\alpha\beta(2)=\alpha(1)=3\)</span>, <span class="math inline">\(\alpha\beta(3)=\alpha(4)=2\)</span>, dan <span class="math inline">\(\alpha\beta(4)=\alpha(3)=4\)</span>. Jadi <span class="math inline">\(\alpha\beta=\begin{pmatrix}1&amp;2&amp;3&amp;4\\1&amp;3&amp;2&amp;4\end{pmatrix}\)</span>.</p>
@@ -19,16 +19,16 @@ yang berarti <span class="math inline">\(\alpha(1)=3\)</span>, <span class="math
 <p class="lead">Notasi siklus menuliskan permutasi secara ringkas dengan mengikuti ke mana setiap unsur berpindah.</p>
 <p>Notasi <span class="math inline">\((a_1\,a_2\,\dots\,a_m)\)</span> menyatakan permutasi yang memetakan <span class="math inline">\(a_1\mapsto a_2\mapsto\dots\mapsto a_m\mapsto a_1\)</span> dan membiarkan unsur lainnya tetap. Permutasi ini disebut <b>siklus</b> dengan panjang <span class="math inline">\(m\)</span>, atau <b>siklus-<span class="math inline">\(m\)</span></b>. Untuk menulis permutasi dalam notasi siklus, mulailah dari unsur terkecil yang belum ditulis, ikuti petanya sampai kembali ke unsur awal, lalu ulangi. Permutasi <span class="math inline">\(\alpha\)</span> di atas ditulis <span class="math inline">\((1\,3\,4\,2)\)</span>, sedangkan <span class="math inline">\(\beta=(1\,2)(3\,4)\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/aa04-1.svg" alt="Diagram panah sebuah permutasi di S_8 yang terdiri atas tiga siklus saling lepas"><figcaption>Permutasi <span class="math inline">\((1\,4\,6)(2\,7)(3\,8\,5)\)</span> di <span class="math inline">\(S_8\)</span> sebagai tiga siklus saling lepas.</figcaption></figure>
-<div class="box thm"><p class="lb">Teorema 4.1 (Siklus saling lepas)</p>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Siklus saling lepas)</p>
 <p>Setiap permutasi himpunan hingga dapat ditulis sebagai satu siklus atau hasil kali siklus-siklus yang saling lepas (tidak memiliki unsur bersama). Siklus-siklus yang saling lepas saling komutatif.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 4.2 (Orde permutasi)</p>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2 (Orde permutasi)</p>
 <p>Orde sebuah permutasi yang ditulis sebagai hasil kali siklus saling lepas adalah kelipatan persekutuan terkecil (KPK) dari panjang siklus-siklusnya.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Sebuah siklus dengan panjang <span class="math inline">\(m\)</span> berorde <span class="math inline">\(m\)</span>. Misalkan <span class="math inline">\(\alpha=\gamma_1\gamma_2\cdots\gamma_r\)</span> dengan siklus saling lepas berpanjang <span class="math inline">\(m_1,\dots,m_r\)</span>. Karena siklus-siklusnya komutatif, <span class="math inline">\(\alpha^k=\gamma_1^k\cdots\gamma_r^k\)</span>. Siklus-siklus ini bekerja pada unsur yang berbeda, sehingga <span class="math inline">\(\alpha^k\)</span> identitas jika dan hanya jika setiap <span class="math inline">\(\gamma_i^k\)</span> identitas, yaitu jika dan hanya jika setiap <span class="math inline">\(m_i\)</span> membagi <span class="math inline">\(k\)</span>. Bilangan positif terkecil seperti itu adalah KPK dari <span class="math inline">\(m_1,\dots,m_r\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 4.2</p>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
 <p>Tentukan orde <span class="math inline">\(\alpha=(1\,4\,6)(2\,7)(3\,8\,5)\)</span> dan <span class="math inline">\(\beta=(1\,2\,3)(2\,4\,5)\)</span> di <span class="math inline">\(S_8\)</span>. Tentukan pula orde unsur-unsur yang mungkin di <span class="math inline">\(S_6\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\alpha\)</span> sudah ditulis sebagai siklus saling lepas dengan panjang 3, 2, 3, sehingga <span class="math inline">\(|\alpha|=\operatorname{KPK}(3,2,3)=6\)</span>.</p>
@@ -41,26 +41,26 @@ yang berarti <span class="math inline">\(\alpha(1)=3\)</span>, <span class="math
 <p>Siklus dengan panjang 2 disebut <b>transposisi</b>. Setiap permutasi di <span class="math inline">\(S_n\)</span>, <span class="math inline">\(n&gt;1\)</span>, dapat ditulis sebagai hasil kali transposisi, karena
 <span class="math display">\[(a_1\,a_2\,\dots\,a_m)=(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2).\]</span>
 Penulisan ini tidak tunggal, tetapi paritasnya tetap.</p>
-<div class="box thm"><p class="lb">Lemma 4.1 (Identitas sebagai hasil kali transposisi)</p>
+<div class="box thm"><p class="lb" id="lemma-4-1">Lemma 4.1 (Identitas sebagai hasil kali transposisi)</p>
 <p>Jika identitas ditulis sebagai hasil kali <span class="math inline">\(r\)</span> transposisi, maka <span class="math inline">\(r\)</span> genap.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Gunakan induksi kuat pada <span class="math inline">\(r\)</span>. Jelas <span class="math inline">\(r\neq1\)</span>, dan untuk <span class="math inline">\(r=2\)</span> pernyataannya benar. Misalkan <span class="math inline">\(\varepsilon=(a\,b)\beta_2\cdots\beta_r\)</span> dengan <span class="math inline">\(r&gt;2\)</span>. Dengan identitas seperti <span class="math inline">\((a\,b)(a\,b)=\varepsilon\)</span>, <span class="math inline">\((a\,b)(b\,c)=(a\,c)(a\,b)\)</span>, <span class="math inline">\((a\,b)(c\,d)=(c\,d)(a\,b)\)</span>, dan <span class="math inline">\((a\,b)(a\,c)=(b\,c)(a\,b)\)</span>, transposisi yang memuat <span class="math inline">\(a\)</span> dapat digeser ke kanan. Setiap langkah menghapus dua transposisi sekaligus (sehingga induksi berlaku) atau memindahkan kemunculan terakhir <span class="math inline">\(a\)</span> satu posisi ke kanan. Proses kedua tidak dapat berlangsung terus, karena jika <span class="math inline">\(a\)</span> hanya muncul di transposisi terakhir, hasil kalinya tidak mungkin memetakan <span class="math inline">\(a\)</span> ke dirinya sendiri, padahal hasil kalinya identitas. Jadi pada suatu langkah dua transposisi terhapus, dan menurut hipotesis induksi <span class="math inline">\(r-2\)</span> genap.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 4.3 (Paritas permutasi)</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3 (Paritas permutasi)</p>
 <p>Jika sebuah permutasi <span class="math inline">\(\alpha\)</span> dapat ditulis sebagai hasil kali sejumlah genap transposisi, maka setiap penulisan <span class="math inline">\(\alpha\)</span> sebagai hasil kali transposisi memuat sejumlah genap transposisi.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Misalkan <span class="math inline">\(\alpha=\beta_1\cdots\beta_r=\gamma_1\cdots\gamma_s\)</span> dengan semua <span class="math inline">\(\beta_i,\gamma_j\)</span> transposisi. Karena setiap transposisi merupakan invers dirinya sendiri, identitas sama dengan <span class="math inline">\(\gamma_1\cdots\gamma_s\beta_r\cdots\beta_1\)</span>, hasil kali <span class="math inline">\(r+s\)</span> transposisi. Menurut lemma, <span class="math inline">\(r+s\)</span> genap, sehingga <span class="math inline">\(r\)</span> dan <span class="math inline">\(s\)</span> berparitas sama.</p>
 </div>
 <p>Permutasi yang dapat ditulis sebagai hasil kali sejumlah genap transposisi disebut <b>genap</b>, dan yang lain disebut <b>ganjil</b>. Dari rumus di atas, siklus dengan panjang <span class="math inline">\(m\)</span> genap jika <span class="math inline">\(m\)</span> ganjil, dan ganjil jika <span class="math inline">\(m\)</span> genap.</p>
-<div class="box thm"><p class="lb">Teorema 4.4 (Grup alternating)</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4 (Grup alternating)</p>
 <p>Himpunan permutasi genap di <span class="math inline">\(S_n\)</span> membentuk subgrup <span class="math inline">\(S_n\)</span>, yang disebut <b>grup alternating</b> <span class="math inline">\(A_n\)</span>. Untuk <span class="math inline">\(n&gt;1\)</span>, <span class="math inline">\(|A_n|=n!/2\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Identitas genap, dan hasil kali dua permutasi genap juga genap. Karena <span class="math inline">\(A_n\)</span> hingga, uji subgrup hingga menunjukkan <span class="math inline">\(A_n\le S_n\)</span>. Untuk menghitung ordenya, fungsi <span class="math inline">\(\alpha\mapsto(1\,2)\alpha\)</span> memetakan permutasi genap ke permutasi ganjil secara bijektif (inversnya adalah fungsi yang sama). Jadi banyaknya permutasi genap sama dengan banyaknya permutasi ganjil, yaitu <span class="math inline">\(n!/2\)</span>.</p>
+<p><i>Bukti.</i> Identitas genap, dan hasil kali dua permutasi genap juga genap. Karena <span class="math inline">\(A_n\)</span> hingga, <a class="xr" href="#aa-subgrup/teorema-2-3" title="Teorema 2.3, Aljabar Abstrak I, Bab 2: Grup Hingga dan Subgrup">uji subgrup hingga</a> menunjukkan <span class="math inline">\(A_n\le S_n\)</span>. Untuk menghitung ordenya, fungsi <span class="math inline">\(\alpha\mapsto(1\,2)\alpha\)</span> memetakan permutasi genap ke permutasi ganjil secara bijektif (inversnya adalah fungsi yang sama). Jadi banyaknya permutasi genap sama dengan banyaknya permutasi ganjil, yaitu <span class="math inline">\(n!/2\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 4.3</p>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
 <p>Tentukan apakah <span class="math inline">\(\alpha=(1\,2\,3\,4\,5)(6\,7)\)</span> dan <span class="math inline">\(\beta=(1\,4\,2)(3\,5\,6)(7\,8)(1\,2)\)</span> genap atau ganjil, lalu tentukan banyaknya unsur berorde 2 di <span class="math inline">\(A_5\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\alpha\)</span>: siklus-5 genap dan transposisi ganjil, sehingga <span class="math inline">\(\alpha\)</span> ganjil. <span class="math inline">\(\beta\)</span>: dua siklus-3 genap dan dua transposisi, sehingga <span class="math inline">\(\beta\)</span> genap (paritas dijumlahkan, tanpa perlu menulis ulang sebagai siklus saling lepas).</p>

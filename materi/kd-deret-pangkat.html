@@ -1,20 +1,20 @@
-<p class="intro">Deret pangkat adalah deret yang suku-sukunya merupakan pangkat sebuah variabel, sehingga dapat dipandang sebagai "polinomial berderajat tak hingga". Bab ini membahas interval dan jari-jari kekonvergenan deret pangkat, serta operasi aljabar dan kalkulus yang dapat dilakukan terhadapnya: perkalian, substitusi, diferensiasi, dan integrasi suku demi suku. Hasil-hasil ini menjadi dasar deret Taylor pada bab berikutnya.</p>
+<p class="intro">Deret pangkat adalah deret yang suku-sukunya merupakan pangkat sebuah variabel, sehingga dapat dipandang sebagai "polinomial berderajat tak hingga". Bab ini membahas interval dan jari-jari kekonvergenan deret pangkat, serta operasi aljabar dan kalkulus yang dapat dilakukan terhadapnya: perkalian, substitusi, diferensiasi, dan integrasi suku demi suku. Hasil-hasil ini menjadi dasar deret Taylor pada <a class="xr" href="#kd-deret-taylor" title="Kalkulus Diferensial, Bab 19: Deret Taylor">bab berikutnya</a>.</p>
 <h2>Deret Pangkat dan Kekonvergenannya</h2>
 <p class="lead">Deret pangkat konvergen pada sebuah interval yang berpusat di titik pusat deret.</p>
-<div class="box def"><p class="lb">Definisi 18.1 (Deret pangkat)</p>
+<div class="box def"><p class="lb" id="definisi-18-1">Definisi 18.1 (Deret pangkat)</p>
 <p><b>Deret pangkat</b> berpusat di <span class="math inline">\(a\)</span> adalah deret berbentuk
 <span class="math display">\[\sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots,\]</span>
 dengan <span class="math inline">\(c_n\)</span> konstanta yang disebut <b>koefisien</b>. Untuk <span class="math inline">\(a=0\)</span>, deretnya <span class="math inline">\(\sum c_nx^n\)</span>.</p>
 </div>
 <p>Contoh terpenting adalah deret geometri <span class="math inline">\(\sum_{n=0}^\infty x^n=1+x+x^2+\cdots\)</span>, yang konvergen ke <span class="math inline">\(\dfrac1{1-x}\)</span> untuk <span class="math inline">\(|x|&lt;1\)</span> dan divergen untuk <span class="math inline">\(|x|\ge1\)</span>. Jumlah parsialnya, <span class="math inline">\(P_n(x)=1+x+\dots+x^n\)</span>, adalah polinomial yang menghampiri <span class="math inline">\(\frac1{1-x}\)</span> semakin baik ketika <span class="math inline">\(n\)</span> bertambah, tetapi hanya pada interval <span class="math inline">\((-1,1)\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 18.1 (Kekonvergenan deret pangkat)</p>
+<div class="box thm"><p class="lb" id="teorema-18-1">Teorema 18.1 (Kekonvergenan deret pangkat)</p>
 <p>Untuk setiap deret pangkat <span class="math inline">\(\sum c_n(x-a)^n\)</span> berlaku tepat satu dari tiga kemungkinan:</p><ol><li>deret hanya konvergen di <span class="math inline">\(x=a\)</span>;</li><li>deret konvergen mutlak untuk setiap <span class="math inline">\(x\)</span>;</li><li>terdapat bilangan <span class="math inline">\(R&gt;0\)</span> sehingga deret konvergen mutlak untuk <span class="math inline">\(|x-a|&lt;R\)</span> dan divergen untuk <span class="math inline">\(|x-a|&gt;R\)</span>.</li></ol>
 <p>Bilangan <span class="math inline">\(R\)</span> disebut <b>jari-jari kekonvergenan</b> (<span class="math inline">\(R=0\)</span> pada kasus pertama dan <span class="math inline">\(R=\infty\)</span> pada kasus kedua). Himpunan semua <span class="math inline">\(x\)</span> tempat deret konvergen disebut <b>interval kekonvergenan</b>.</p>
 </div>
 <p>Pada kasus ketiga, kekonvergenan di titik ujung <span class="math inline">\(x=a\pm R\)</span> harus diperiksa tersendiri, sehingga interval kekonvergenan dapat berupa <span class="math inline">\((a-R,a+R)\)</span>, <span class="math inline">\([a-R,a+R)\)</span>, <span class="math inline">\((a-R,a+R]\)</span>, atau <span class="math inline">\([a-R,a+R]\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kd18-1.svg" alt="Garis bilangan dengan interval kekonvergenan berpusat di a berjari-jari R; konvergen mutlak di dalam, divergen di luar, titik ujung perlu diperiksa"><figcaption>Deret pangkat konvergen mutlak di dalam interval <span class="math inline">\((a-R,a+R)\)</span> dan divergen di luarnya; titik ujung diperiksa tersendiri.</figcaption></figure>
-<p>Dalam praktik, jari-jari ditentukan dengan uji rasio atau uji akar pada deret nilai mutlak <span class="math inline">\(\sum|c_n(x-a)^n|\)</span>, lalu titik ujung diperiksa dengan uji lain.</p>
-<div class="box ex"><p class="lb">Contoh 18.1</p>
+<p>Dalam praktik, jari-jari ditentukan dengan <a class="xr" href="#kd-uji-konvergensi/teorema-17-5" title="Teorema 17.5, Kalkulus Diferensial, Bab 17: Uji Kekonvergenan">uji rasio</a> atau <a class="xr" href="#kd-uji-konvergensi/teorema-17-6" title="Teorema 17.6, Kalkulus Diferensial, Bab 17: Uji Kekonvergenan">uji akar</a> pada deret nilai mutlak <span class="math inline">\(\sum|c_n(x-a)^n|\)</span>, lalu titik ujung diperiksa dengan uji lain.</p>
+<div class="box ex"><p class="lb" id="contoh-18-1">Contoh 18.1</p>
 <p>Tentukan interval kekonvergenan (a) <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n}\)</span>, (b) <span class="math inline">\(\displaystyle\sum_{n=0}^\infty\frac{x^n}{n!}\)</span>, (c) <span class="math inline">\(\displaystyle\sum_{n=0}^\infty n!\,x^n\)</span>, dan (d) <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{(x-3)^n}{n^2\,2^n}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(\left|\dfrac{u_{n+1}}{u_n}\right|=\dfrac{n}{n+1}|x|\to|x|\)</span>, sehingga <span class="math inline">\(R=1\)</span>. Di <span class="math inline">\(x=1\)</span> deretnya deret harmonik berganti tanda yang konvergen; di <span class="math inline">\(x=-1\)</span> deretnya <span class="math inline">\(-\sum\frac1n\)</span> yang divergen. Intervalnya <span class="math inline">\((-1,1]\)</span>.</p>
@@ -28,7 +28,7 @@ dengan <span class="math inline">\(c_n\)</span> konstanta yang disebut <b>koefis
 <p>Dua deret pangkat yang konvergen mutlak pada interval yang sama dapat dijumlahkan suku demi suku. Keduanya juga dapat dikalikan seperti polinomial (<b>hasil kali Cauchy</b>): jika <span class="math inline">\(A(x)=\sum a_nx^n\)</span> dan <span class="math inline">\(B(x)=\sum b_nx^n\)</span> konvergen mutlak untuk <span class="math inline">\(|x|&lt;R\)</span>, maka
 <span class="math display">\[A(x)B(x)=\sum_{n=0}^\infty c_nx^n,\qquad c_n=a_0b_n+a_1b_{n-1}+\dots+a_nb_0,\]</span>
 juga untuk <span class="math inline">\(|x|&lt;R\)</span>. Selain itu, jika <span class="math inline">\(\sum c_nx^n\)</span> konvergen mutlak untuk <span class="math inline">\(|x|&lt;R\)</span> dan <span class="math inline">\(f\)</span> kontinu, maka <span class="math inline">\(\sum c_n\bigl(f(x)\bigr)^n\)</span> konvergen mutlak untuk setiap <span class="math inline">\(x\)</span> dengan <span class="math inline">\(|f(x)|&lt;R\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 18.2</p>
+<div class="box ex"><p class="lb" id="contoh-18-2">Contoh 18.2</p>
 <p>Nyatakan <span class="math inline">\(\dfrac{1}{1+4x^2}\)</span> dan <span class="math inline">\(\dfrac{x}{2-x}\)</span> sebagai deret pangkat dan tentukan interval kekonvergenannya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Substitusi <span class="math inline">\(-4x^2\)</span> untuk <span class="math inline">\(x\)</span> dalam deret geometri:
@@ -39,13 +39,13 @@ berlaku untuk <span class="math inline">\(4x^2&lt;1\)</span>, yaitu <span class=
 </div>
 <h2>Diferensiasi dan Integrasi Suku demi Suku</h2>
 <p class="lead">Di dalam interval kekonvergenan, turunan dan integral deret pangkat diperoleh dengan menurunkan dan mengintegralkan setiap sukunya.</p>
-<div class="box thm"><p class="lb">Teorema 18.2 (Diferensiasi dan integrasi suku demi suku)</p>
+<div class="box thm"><p class="lb" id="teorema-18-2">Teorema 18.2 (Diferensiasi dan integrasi suku demi suku)</p>
 <p>Jika <span class="math inline">\(f(x)=\sum_{n=0}^\infty c_n(x-a)^n\)</span> konvergen untuk <span class="math inline">\(|x-a|&lt;R\)</span> dengan <span class="math inline">\(R&gt;0\)</span>, maka <span class="math inline">\(f\)</span> terdiferensialkan pada interval tersebut dan
 <span class="math display">\[f'(x)=\sum_{n=1}^\infty nc_n(x-a)^{n-1},\qquad\int f(x)\,dx=\sum_{n=0}^\infty c_n\frac{(x-a)^{n+1}}{n+1}+C.\]</span>
 Kedua deret ini memiliki jari-jari kekonvergenan yang sama, yaitu <span class="math inline">\(R\)</span>.</p>
 </div>
 <p>Jari-jarinya tidak berubah, tetapi kekonvergenan di titik ujung dapat berubah. Karena <span class="math inline">\(f'\)</span> juga deret pangkat, teorema ini dapat diterapkan berulang: fungsi yang dinyatakan oleh deret pangkat memiliki turunan semua orde di dalam interval kekonvergenannya.</p>
-<div class="box ex"><p class="lb">Contoh 18.3</p>
+<div class="box ex"><p class="lb" id="contoh-18-3">Contoh 18.3</p>
 <p>Mulai dari <span class="math inline">\(\dfrac1{1-x}=\sum_{n=0}^\infty x^n\)</span>, tentukan deret pangkat untuk (a) <span class="math inline">\(\dfrac{1}{(1-x)^2}\)</span>, (b) <span class="math inline">\(\ln(1+x)\)</span>, dan (c) <span class="math inline">\(\tan^{-1}x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Turunkan kedua ruas: <span class="math inline">\(\dfrac{1}{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}=1+2x+3x^2+\cdots\)</span> untuk <span class="math inline">\(|x|&lt;1\)</span>.</p>
@@ -57,14 +57,14 @@ Deret ini ternyata juga konvergen di <span class="math inline">\(x=1\)</span>, d
 Di <span class="math inline">\(x=1\)</span> diperoleh <b>deret Leibniz</b> <span class="math inline">\(\dfrac\pi4=1-\dfrac13+\dfrac15-\dfrac17+\cdots\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.4</p>
+<div class="box ex"><p class="lb" id="contoh-18-4">Contoh 18.4</p>
 <p>Tentukan jumlah deret <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{n}{3^n}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari contoh sebelumnya, <span class="math inline">\(\sum_{n=1}^\infty nx^{n-1}=\dfrac1{(1-x)^2}\)</span>, sehingga <span class="math inline">\(\sum_{n=1}^\infty nx^n=\dfrac{x}{(1-x)^2}\)</span> untuk <span class="math inline">\(|x|&lt;1\)</span>. Dengan <span class="math inline">\(x=\tfrac13\)</span>:
 <span class="math display">\[\sum_{n=1}^\infty\frac{n}{3^n}=\frac{1/3}{(2/3)^2}=\frac34.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 18.5</p>
+<div class="box ex"><p class="lb" id="contoh-18-5">Contoh 18.5</p>
 <p>Tunjukkan bahwa <span class="math inline">\(f(x)=\sum_{n=0}^\infty\dfrac{x^n}{n!}\)</span> memenuhi <span class="math inline">\(f'=f\)</span> dan <span class="math inline">\(f(0)=1\)</span>, lalu simpulkan rumus <span class="math inline">\(f\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Deret ini konvergen untuk setiap <span class="math inline">\(x\)</span>. Turunkan suku demi suku:

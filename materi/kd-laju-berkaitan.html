@@ -1,17 +1,17 @@
-<p class="intro">Dalam banyak situasi, beberapa besaran yang saling terkait berubah terhadap waktu secara bersamaan. Jika hubungan antarbesaran diketahui, aturan rantai memungkinkan kita menghitung laju perubahan satu besaran dari laju perubahan besaran lainnya. Bab ini membahas masalah laju berkaitan, kemudian linearisasi dan diferensial, yaitu penggunaan garis singgung untuk menghampiri nilai fungsi dan menaksir kesalahan.</p>
+<p class="intro">Dalam banyak situasi, beberapa besaran yang saling terkait berubah terhadap waktu secara bersamaan. Jika hubungan antarbesaran diketahui, <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">aturan rantai</a> memungkinkan kita menghitung laju perubahan satu besaran dari laju perubahan besaran lainnya. Bab ini membahas masalah laju berkaitan, kemudian linearisasi dan diferensial, yaitu penggunaan garis singgung untuk menghampiri nilai fungsi dan menaksir kesalahan.</p>
 <h2>Laju Berkaitan</h2>
 <p class="lead">Persamaan yang menghubungkan beberapa besaran dapat diturunkan terhadap waktu untuk memperoleh persamaan yang menghubungkan laju-lajunya.</p>
 <p>Misalkan air dipompa ke dalam tangki berbentuk kerucut. Volume <span class="math inline">\(V\)</span>, tinggi permukaan <span class="math inline">\(h\)</span>, dan jari-jari permukaan <span class="math inline">\(r\)</span> berubah terhadap waktu, dan ketiganya terkait oleh rumus volume kerucut. Menurunkan rumus tersebut terhadap <span class="math inline">\(t\)</span> menghasilkan hubungan antara <span class="math inline">\(dV/dt\)</span>, <span class="math inline">\(dh/dt\)</span>, dan <span class="math inline">\(dr/dt\)</span>. Langkah-langkah umumnya adalah sebagai berikut.</p>
-<ol><li>Gambarlah situasinya dan beri nama setiap besaran yang berubah sebagai fungsi waktu.</li><li>Tuliskan besaran yang diketahui dan laju yang ditanyakan dalam notasi turunan.</li><li>Tuliskan persamaan yang menghubungkan besaran-besaran tersebut; kurangi banyaknya variabel jika ada hubungan tambahan.</li><li>Turunkan persamaan itu terhadap <span class="math inline">\(t\)</span> dengan aturan rantai.</li><li>Substitusikan nilai-nilai yang diketahui <b>setelah</b> penurunan, lalu selesaikan untuk laju yang ditanyakan.</li></ol>
+<ol><li>Gambarlah situasinya dan beri nama setiap besaran yang berubah sebagai fungsi waktu.</li><li>Tuliskan besaran yang diketahui dan laju yang ditanyakan dalam notasi turunan.</li><li>Tuliskan persamaan yang menghubungkan besaran-besaran tersebut; kurangi banyaknya variabel jika ada hubungan tambahan.</li><li>Turunkan persamaan itu terhadap <span class="math inline">\(t\)</span> dengan <a class="xr" href="#kd-aturan-rantai/teorema-8-1" title="Teorema 8.1, Kalkulus Diferensial, Bab 8: Aturan Rantai">aturan rantai</a>.</li><li>Substitusikan nilai-nilai yang diketahui <b>setelah</b> penurunan, lalu selesaikan untuk laju yang ditanyakan.</li></ol>
 <p>Kesalahan yang paling umum adalah memasukkan nilai sesaat sebuah besaran sebelum menurunkan, sehingga besaran yang seharusnya berubah diperlakukan sebagai konstanta.</p>
-<div class="box ex"><p class="lb">Contoh 9.1</p>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
 <p>Sebuah balon bulat dipompa sehingga volumenya bertambah <span class="math inline">\(100\ \text{cm}^3/\text{s}\)</span>. Seberapa cepat jari-jarinya bertambah ketika diameternya 50 cm?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Volume bola <span class="math inline">\(V=\tfrac43\pi r^3\)</span>. Turunkan terhadap <span class="math inline">\(t\)</span>: <span class="math inline">\(\dfrac{dV}{dt}=4\pi r^2\dfrac{dr}{dt}\)</span>. Saat <span class="math inline">\(r=25\)</span>,
 <span class="math display">\[\frac{dr}{dt}=\frac{100}{4\pi\cdot625}=\frac{1}{25\pi}\approx0{,}0127\ \text{cm/s}.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.2</p>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
 <p>Tangki berbentuk kerucut terbalik bertinggi 10 m dengan jari-jari alas 4 m. Air dialirkan masuk dengan laju <span class="math inline">\(2\ \text{m}^3/\text{menit}\)</span>. Seberapa cepat permukaan air naik ketika kedalamannya 5 m?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(h\)</span> kedalaman air dan <span class="math inline">\(r\)</span> jari-jari permukaannya. Dari kesebangunan segitiga, <span class="math inline">\(r/h=4/10\)</span>, sehingga <span class="math inline">\(r=\tfrac25h\)</span> dan
@@ -20,7 +20,7 @@ Turunkan terhadap <span class="math inline">\(t\)</span>: <span class="math inli
 <span class="math display">\[\frac{dh}{dt}=\frac{2\cdot25}{4\pi\cdot25}=\frac{1}{2\pi}\approx0{,}159\ \text{m/menit}.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.3</p>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
 <p>Tangga sepanjang 5 m bersandar pada dinding tegak. Ujung bawahnya ditarik menjauhi dinding dengan laju <span class="math inline">\(0{,}5\)</span> m/s. Seberapa cepat ujung atas tangga turun ketika ujung bawahnya berjarak 3 m dari dinding?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(x\)</span> jarak ujung bawah ke dinding dan <span class="math inline">\(y\)</span> tinggi ujung atas. Maka <span class="math inline">\(x^2+y^2=25\)</span>, sehingga <span class="math inline">\(2x\dfrac{dx}{dt}+2y\dfrac{dy}{dt}=0\)</span>. Saat <span class="math inline">\(x=3\)</span>, <span class="math inline">\(y=4\)</span>, dan
@@ -28,7 +28,7 @@ Turunkan terhadap <span class="math inline">\(t\)</span>: <span class="math inli
 Ujung atas turun dengan laju <span class="math inline">\(0{,}375\)</span> m/s.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.4</p>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
 <p>Mobil A bergerak ke barat dengan kecepatan 50 km/jam dan mobil B bergerak ke utara dengan kecepatan 60 km/jam, keduanya menuju sebuah perempatan. Seberapa cepat jarak kedua mobil berubah ketika A berjarak 0,3 km dan B berjarak 0,4 km dari perempatan?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> jarak A dan B ke perempatan, dan <span class="math inline">\(s\)</span> jarak antarmobil. Maka <span class="math inline">\(s^2=x^2+y^2\)</span>, <span class="math inline">\(dx/dt=-50\)</span>, dan <span class="math inline">\(dy/dt=-60\)</span> (jarak ke perempatan berkurang). Turunkan: <span class="math inline">\(s\,\dfrac{ds}{dt}=x\dfrac{dx}{dt}+y\dfrac{dy}{dt}\)</span>. Saat <span class="math inline">\(x=0{,}3\)</span> dan <span class="math inline">\(y=0{,}4\)</span>, diperoleh <span class="math inline">\(s=0{,}5\)</span> dan
@@ -38,12 +38,12 @@ Jarak kedua mobil berkurang dengan laju 78 km/jam.</p>
 </div>
 <h2>Linearisasi</h2>
 <p class="lead">Di dekat titik singgung, garis singgung merupakan hampiran yang baik bagi grafik fungsi.</p>
-<div class="box def"><p class="lb">Definisi 9.1 (Linearisasi)</p>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Linearisasi)</p>
 <p>Jika <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(a\)</span>, fungsi
 <span class="math display">\[L(x)=f(a)+f'(a)(x-a)\]</span>
 disebut <b>linearisasi</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(a\)</span>. Hampiran <span class="math inline">\(f(x)\approx L(x)\)</span> disebut <b>hampiran linear baku</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(a\)</span>, dan titik <span class="math inline">\(a\)</span> disebut pusat hampiran.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.5</p>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
 <p>Tentukan linearisasi <span class="math inline">\(f(x)=\sqrt{1+x}\)</span> di <span class="math inline">\(x=0\)</span>, lalu gunakan untuk menaksir <span class="math inline">\(\sqrt{1{,}2}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f(0)=1\)</span> dan <span class="math inline">\(f'(x)=\dfrac{1}{2\sqrt{1+x}}\)</span>, sehingga <span class="math inline">\(f'(0)=\tfrac12\)</span> dan <span class="math inline">\(L(x)=1+\tfrac x2\)</span>. Maka <span class="math inline">\(\sqrt{1{,}2}\approx1+0{,}1=1{,}1\)</span>. Nilai sebenarnya <span class="math inline">\(1{,}0954\ldots\)</span>, sehingga kesalahannya kurang dari <span class="math inline">\(0{,}005\)</span>.</p>
@@ -54,18 +54,18 @@ disebut <b>linearisasi</b> <span class="math inline">\(f\)</span> di <span class
 Hampiran terakhir berlaku untuk setiap bilangan real <span class="math inline">\(k\)</span>; misalnya <span class="math inline">\(\dfrac{1}{\sqrt{1-x^2}}=(1-x^2)^{-1/2}\approx1+\tfrac12x^2\)</span> untuk <span class="math inline">\(x\)</span> dekat nol.</p>
 <h2>Diferensial dan Taksiran Perubahan</h2>
 <p class="lead">Diferensial memberikan cara singkat untuk menaksir perubahan nilai fungsi akibat perubahan kecil pada masukan.</p>
-<div class="box def"><p class="lb">Definisi 9.2 (Diferensial)</p>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Diferensial)</p>
 <p>Misalkan <span class="math inline">\(y=f(x)\)</span> terdiferensialkan. <b>Diferensial</b> <span class="math inline">\(dx\)</span> adalah variabel bebas, dan <b>diferensial</b> <span class="math inline">\(dy\)</span> didefinisikan sebagai <span class="math inline">\(dy=f'(x)\,dx\)</span>.</p>
 </div>
 <p>Jika <span class="math inline">\(x\)</span> berubah dari <span class="math inline">\(a\)</span> menjadi <span class="math inline">\(a+dx\)</span>, perubahan sebenarnya <span class="math inline">\(\Delta y=f(a+dx)-f(a)\)</span> dihampiri oleh <span class="math inline">\(dy=f'(a)\,dx\)</span>. Secara geometris, <span class="math inline">\(\Delta y\)</span> adalah perubahan sepanjang kurva dan <span class="math inline">\(dy\)</span> adalah perubahan sepanjang garis singgung. Selisihnya kecil dibandingkan <span class="math inline">\(dx\)</span>: dapat ditunjukkan bahwa <span class="math inline">\(\Delta y=f'(a)dx+\varepsilon\,dx\)</span> dengan <span class="math inline">\(\varepsilon\to0\)</span> ketika <span class="math inline">\(dx\to0\)</span>.</p>
 <p>Jika <span class="math inline">\(dx\)</span> menyatakan kesalahan pengukuran, maka <span class="math inline">\(dy\)</span> menaksir kesalahan perhitungan yang ditimbulkannya. Perbandingan <span class="math inline">\(dy/y\)</span> disebut <b>kesalahan relatif</b>, dan <span class="math inline">\(100\,dy/y\)</span> disebut <b>kesalahan persentase</b>.</p>
-<div class="box ex"><p class="lb">Contoh 9.6</p>
+<div class="box ex"><p class="lb" id="contoh-9-6">Contoh 9.6</p>
 <p>Jari-jari sebuah lingkaran diukur 10 cm dengan kesalahan paling besar <span class="math inline">\(0{,}1\)</span> cm. Taksirlah kesalahan maksimum dalam menghitung luasnya, beserta kesalahan persentasenya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(A=\pi r^2\)</span>, sehingga <span class="math inline">\(dA=2\pi r\,dr=2\pi\cdot10\cdot0{,}1=2\pi\approx6{,}28\ \text{cm}^2\)</span>. Kesalahan relatifnya <span class="math inline">\(\dfrac{dA}{A}=\dfrac{2\pi}{100\pi}=0{,}02\)</span>, yaitu 2%. Perhatikan bahwa kesalahan relatif luas dua kali kesalahan relatif jari-jari (1%), karena <span class="math inline">\(\dfrac{dA}{A}=2\dfrac{dr}{r}\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.7</p>
+<div class="box ex"><p class="lb" id="contoh-9-7">Contoh 9.7</p>
 <p>Taksirlah <span class="math inline">\(\sin31^\circ\)</span> dengan diferensial.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Gunakan <span class="math inline">\(f(x)=\sin x\)</span>, <span class="math inline">\(a=\pi/6\)</span>, dan <span class="math inline">\(dx=\pi/180\)</span> (satu derajat dalam radian). Maka

@@ -1,37 +1,37 @@
 <p class="intro">Fungsi kontinu adalah fungsi yang nilainya berubah sedikit jika peubahnya berubah sedikit. Bab ini memberikan definisi kekontinuan dan kriteria barisannya, mengelompokkan jenis-jenis diskontinuitas, membahas contoh yang tidak biasa seperti fungsi Thomae, lalu menunjukkan bahwa kekontinuan dipertahankan oleh operasi aljabar dan komposisi.</p>
 <h2>Fungsi Kontinu</h2>
 <p class="lead">Fungsi kontinu di <span class="math inline">\(c\)</span> jika nilai <span class="math inline">\(f(x)\)</span> dapat dibuat sedekat apa pun dengan <span class="math inline">\(f(c)\)</span> dengan mengambil <span class="math inline">\(x\)</span> cukup dekat dengan <span class="math inline">\(c\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 13.1 (Kekontinuan)</p>
+<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Kekontinuan)</p>
 <p>Misalkan <span class="math inline">\(f\colon A\to\mathbb R\)</span> dan <span class="math inline">\(c\in A\)</span>. Fungsi <span class="math inline">\(f\)</span> <b>kontinu di</b> <span class="math inline">\(c\)</span> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\delta&gt;0\)</span> sehingga
 <span class="math display">\[x\in A\ \text{dan}\ |x-c|&lt;\delta\implies|f(x)-f(c)|&lt;\varepsilon.\]</span>
 Fungsi <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(B\subseteq A\)</span> jika kontinu di setiap titik <span class="math inline">\(B\)</span>.</p>
 </div>
 <p>Jika <span class="math inline">\(c\in A\)</span> juga titik kumpul <span class="math inline">\(A\)</span>, definisi ini setara dengan <span class="math inline">\(\lim_{x\to c}f(x)=f(c)\)</span>. Jika <span class="math inline">\(c\in A\)</span> bukan titik kumpul, <span class="math inline">\(f\)</span> otomatis kontinu di <span class="math inline">\(c\)</span>; misalnya setiap fungsi pada <span class="math inline">\(\mathbb N\)</span> kontinu.</p>
-<div class="box thm"><p class="lb">Teorema 13.1 (Kriteria barisan untuk kekontinuan)</p>
+<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Kriteria barisan untuk kekontinuan)</p>
 <p>Fungsi <span class="math inline">\(f\colon A\to\mathbb R\)</span> kontinu di <span class="math inline">\(c\in A\)</span> jika dan hanya jika untuk setiap barisan <span class="math inline">\((x_n)\)</span> di <span class="math inline">\(A\)</span> dengan <span class="math inline">\(x_n\to c\)</span>, barisan <span class="math inline">\(f(x_n)\to f(c)\)</span>. Akibatnya, <span class="math inline">\(f\)</span> tidak kontinu di <span class="math inline">\(c\)</span> jika ada barisan <span class="math inline">\(x_n\to c\)</span> di <span class="math inline">\(A\)</span> sehingga <span class="math inline">\((f(x_n))\)</span> tidak konvergen ke <span class="math inline">\(f(c)\)</span>.</p>
 </div>
-<p>Buktinya sama dengan kriteria barisan untuk limit, dengan menghapus syarat <span class="math inline">\(x_n\neq c\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 13.1</p>
+<p>Buktinya sama dengan <a class="xr" href="#ra-limit-fungsi/teorema-11-2" title="Teorema 11.2, Analisis Real I, Bab 11: Limit Fungsi">kriteria barisan untuk limit</a>, dengan menghapus syarat <span class="math inline">\(x_n\neq c\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p>
 <p>Selidiki kekontinuan (a) fungsi Dirichlet <span class="math inline">\(D(x)=1\)</span> jika <span class="math inline">\(x\)</span> rasional dan <span class="math inline">\(D(x)=0\)</span> jika <span class="math inline">\(x\)</span> irasional; (b) <span class="math inline">\(h(x)=xD(x)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) Ambil <span class="math inline">\(c\)</span> rasional. Menurut teorema kepadatan, ada barisan irasional <span class="math inline">\(x_n\to c\)</span>, sehingga <span class="math inline">\(D(x_n)=0\not\to1=D(c)\)</span>. Jika <span class="math inline">\(c\)</span> irasional, ada barisan rasional <span class="math inline">\(y_n\to c\)</span> dengan <span class="math inline">\(D(y_n)=1\not\to0\)</span>. Jadi <span class="math inline">\(D\)</span> tidak kontinu di mana pun.
+<p>(a) Ambil <span class="math inline">\(c\)</span> rasional. Menurut <a class="xr" href="#ra-sifat-kelengkapan/teorema-3-7" title="Teorema 3.7, Analisis Real I, Bab 3: Sifat Kelengkapan dan Penerapannya">teorema kepadatan</a>, ada barisan irasional <span class="math inline">\(x_n\to c\)</span>, sehingga <span class="math inline">\(D(x_n)=0\not\to1=D(c)\)</span>. Jika <span class="math inline">\(c\)</span> irasional, ada barisan rasional <span class="math inline">\(y_n\to c\)</span> dengan <span class="math inline">\(D(y_n)=1\not\to0\)</span>. Jadi <span class="math inline">\(D\)</span> tidak kontinu di mana pun.
 (b) <span class="math inline">\(|h(x)-h(0)|=|x|D(x)\le|x|\)</span>, sehingga <span class="math inline">\(h\)</span> kontinu di 0 (pilih <span class="math inline">\(\delta=\varepsilon\)</span>). Untuk <span class="math inline">\(c\neq0\)</span>, barisan rasional dan irasional yang menuju <span class="math inline">\(c\)</span> memberikan nilai yang menuju <span class="math inline">\(c\)</span> dan <span class="math inline">\(0\)</span>, sehingga <span class="math inline">\(h\)</span> tidak kontinu di <span class="math inline">\(c\)</span>. Jadi <span class="math inline">\(h\)</span> kontinu tepat di satu titik.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 13.2</p>
+<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
 <p>Tunjukkan bahwa fungsi Thomae <span class="math inline">\(T\)</span> kontinu di setiap titik irasional <span class="math inline">\((0,1)\)</span> dan tidak kontinu di setiap titik rasional <span class="math inline">\((0,1)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada bab Limit Fungsi telah ditunjukkan bahwa <span class="math inline">\(\lim_{x\to c}T(x)=0\)</span> untuk setiap <span class="math inline">\(c\in(0,1)\)</span>. Jika <span class="math inline">\(c\)</span> irasional, <span class="math inline">\(T(c)=0\)</span>, sehingga limitnya sama dengan nilai fungsi dan <span class="math inline">\(T\)</span> kontinu di <span class="math inline">\(c\)</span>. Jika <span class="math inline">\(c=\frac mn\)</span> rasional, <span class="math inline">\(T(c)=\frac1n\neq0\)</span>, sehingga <span class="math inline">\(T\)</span> tidak kontinu di <span class="math inline">\(c\)</span>. Jadi himpunan titik kekontinuan <span class="math inline">\(T\)</span> adalah himpunan bilangan irasional di <span class="math inline">\((0,1)\)</span>, yang padat, dan himpunan titik diskontinuitasnya juga padat.</p>
+<p>Pada <a class="xr" href="#ra-limit-fungsi" title="Analisis Real I, Bab 11: Limit Fungsi">bab Limit Fungsi</a> telah ditunjukkan bahwa <span class="math inline">\(\lim_{x\to c}T(x)=0\)</span> untuk setiap <span class="math inline">\(c\in(0,1)\)</span>. Jika <span class="math inline">\(c\)</span> irasional, <span class="math inline">\(T(c)=0\)</span>, sehingga limitnya sama dengan nilai fungsi dan <span class="math inline">\(T\)</span> kontinu di <span class="math inline">\(c\)</span>. Jika <span class="math inline">\(c=\frac mn\)</span> rasional, <span class="math inline">\(T(c)=\frac1n\neq0\)</span>, sehingga <span class="math inline">\(T\)</span> tidak kontinu di <span class="math inline">\(c\)</span>. Jadi himpunan titik kekontinuan <span class="math inline">\(T\)</span> adalah himpunan bilangan irasional di <span class="math inline">\((0,1)\)</span>, yang padat, dan himpunan titik diskontinuitasnya juga padat.</p>
 </details>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/ra04-1.svg" alt="Titik-titik grafik fungsi Thomae yang tingginya satu per penyebut pada bilangan rasional di selang nol sampai satu"><figcaption>Fungsi Thomae: pada <span class="math inline">\(x=\frac mn\)</span> nilainya <span class="math inline">\(\frac1n\)</span>, dan pada bilangan irasional nilainya 0.</figcaption></figure>
 <p>Jika <span class="math inline">\(f\colon A\to\mathbb R\)</span> tidak terdefinisi di titik kumpul <span class="math inline">\(c\notin A\)</span> tetapi <span class="math inline">\(\lim_{x\to c}f(x)=L\)</span> ada, maka <span class="math inline">\(f\)</span> dapat <b>diperluas secara kontinu</b> ke <span class="math inline">\(c\)</span> dengan mendefinisikan <span class="math inline">\(f(c)=L\)</span>. Misalnya <span class="math inline">\(\frac{\sin x}x\)</span> dengan nilai 1 di 0 kontinu di 0. Sebaliknya <span class="math inline">\(\operatorname{sgn}x\)</span> dan <span class="math inline">\(\sin\frac1x\)</span> tidak dapat diperluas secara kontinu ke 0.</p>
 <h2>Jenis Diskontinuitas</h2>
 <p class="lead">Diskontinuitas dikelompokkan menurut ada tidaknya limit sepihak di titik itu.</p>
-<div class="box def"><p class="lb">Definisi 13.2 (Jenis diskontinuitas)</p>
+<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Jenis diskontinuitas)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> terdefinisi pada suatu selang yang memuat <span class="math inline">\(c\)</span> di bagian dalamnya, dan <span class="math inline">\(f\)</span> tidak kontinu di <span class="math inline">\(c\)</span>.</p><ol><li>Jika <span class="math inline">\(\lim_{x\to c}f(x)\)</span> ada tetapi tidak sama dengan <span class="math inline">\(f(c)\)</span>, <span class="math inline">\(c\)</span> disebut <b>diskontinuitas yang dapat dihapuskan</b>.</li><li>Jika kedua limit sepihak ada tetapi berbeda, <span class="math inline">\(c\)</span> disebut <b>diskontinuitas lompatan</b>.</li><li>Jika paling sedikit satu limit sepihak tidak ada (termasuk bernilai <span class="math inline">\(\pm\infty\)</span>), <span class="math inline">\(c\)</span> disebut <b>diskontinuitas esensial</b>.</li></ol>
 </div>
-<div class="box ex"><p class="lb">Contoh 13.3</p>
+<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p>
 <p>Tentukan jenis diskontinuitas di 0 dari (a) <span class="math inline">\(f(x)=\frac{\sin x}x\)</span> untuk <span class="math inline">\(x\neq0\)</span>, <span class="math inline">\(f(0)=0\)</span>; (b) <span class="math inline">\(\operatorname{sgn}x\)</span> dengan <span class="math inline">\(\operatorname{sgn}0=0\)</span>; (c) <span class="math inline">\(\sin\frac1x\)</span> dengan nilai 0 di 0; (d) <span class="math inline">\(\frac1x\)</span> dengan nilai 0 di 0.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Limitnya 1, tidak sama dengan <span class="math inline">\(f(0)=0\)</span>: dapat dihapuskan, dengan mendefinisikan ulang <span class="math inline">\(f(0)=1\)</span>.
@@ -40,14 +40,14 @@ Fungsi <span class="math inline">\(f\)</span> kontinu pada <span class="math inl
 (d) Limit kanan <span class="math inline">\(+\infty\)</span> dan limit kiri <span class="math inline">\(-\infty\)</span>: diskontinuitas esensial.</p>
 </details>
 </div>
-<p>Pada bab Fungsi Monoton dan Fungsi Invers ditunjukkan bahwa fungsi monoton hanya dapat memiliki diskontinuitas lompatan.</p>
+<p>Pada <a class="xr" href="#ra-fungsi-monoton" title="Analisis Real I, Bab 16: Fungsi Monoton dan Fungsi Invers">bab Fungsi Monoton dan Fungsi Invers</a> ditunjukkan bahwa fungsi monoton hanya dapat memiliki diskontinuitas lompatan.</p>
 <h2>Kombinasi Fungsi Kontinu</h2>
 <p class="lead">Jumlah, hasil kali, hasil bagi, dan komposisi fungsi kontinu tetap kontinu.</p>
-<div class="box thm"><p class="lb">Teorema 13.2 (Operasi aljabar)</p>
+<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Operasi aljabar)</p>
 <p>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu di <span class="math inline">\(c\)</span>, maka <span class="math inline">\(f\pm g\)</span>, <span class="math inline">\(fg\)</span>, dan <span class="math inline">\(bf\)</span> kontinu di <span class="math inline">\(c\)</span>; jika <span class="math inline">\(g(x)\neq0\)</span> pada <span class="math inline">\(A\)</span>, maka <span class="math inline">\(\frac fg\)</span> kontinu di <span class="math inline">\(c\)</span>. Juga <span class="math inline">\(|f|\)</span> kontinu di <span class="math inline">\(c\)</span>, dan jika <span class="math inline">\(f\ge0\)</span>, maka <span class="math inline">\(\sqrt f\)</span> kontinu di <span class="math inline">\(c\)</span>.</p>
 </div>
 <p>Teorema ini mengikuti dari aljabar limit barisan dan kriteria barisan. Akibatnya, polinomial kontinu pada <span class="math inline">\(\mathbb R\)</span>, dan fungsi rasional kontinu di setiap titik yang penyebutnya tidak nol.</p>
-<div class="box ex"><p class="lb">Contoh 13.4</p>
+<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\sin\)</span> dan <span class="math inline">\(\cos\)</span> kontinu pada <span class="math inline">\(\mathbb R\)</span>, dengan memakai <span class="math inline">\(|\sin z|\le|z|\)</span> dan <span class="math inline">\(|\cos z|\le1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari identitas <span class="math inline">\(\sin x-\sin c=2\sin\frac{x-c}2\cos\frac{x+c}2\)</span> diperoleh
@@ -55,27 +55,27 @@ Fungsi <span class="math inline">\(f\)</span> kontinu pada <span class="math inl
 sehingga <span class="math inline">\(\delta=\varepsilon\)</span> memenuhi definisi kekontinuan. Untuk kosinus, <span class="math inline">\(\cos x-\cos c=-2\sin\frac{x+c}2\sin\frac{x-c}2\)</span>, dan taksiran yang sama memberikan <span class="math inline">\(|\cos x-\cos c|\le|x-c|\)</span>. Akibatnya <span class="math inline">\(\tan\)</span>, <span class="math inline">\(\cot\)</span>, <span class="math inline">\(\sec\)</span>, dan <span class="math inline">\(\csc\)</span> kontinu pada domainnya.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 13.3 (Tanda fungsi kontinu)</p>
+<div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3 (Tanda fungsi kontinu)</p>
 <p>Jika <span class="math inline">\(f\colon A\to\mathbb R\)</span> kontinu di <span class="math inline">\(c\)</span> dan <span class="math inline">\(f(c)&gt;0\)</span>, maka ada <span class="math inline">\(\delta&gt;0\)</span> sehingga <span class="math inline">\(f(x)&gt;\frac12f(c)&gt;0\)</span> untuk setiap <span class="math inline">\(x\in A\)</span> dengan <span class="math inline">\(|x-c|&lt;\delta\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Gunakan definisi kekontinuan dengan <span class="math inline">\(\varepsilon=\frac12f(c)\)</span>: untuk <span class="math inline">\(|x-c|&lt;\delta\)</span>, <span class="math inline">\(f(x)&gt;f(c)-\frac12f(c)\)</span>.</p>
 </div>
 <p>Akibatnya, jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(\mathbb R\)</span>, himpunan <span class="math inline">\(\{x:f(x)&gt;0\}\)</span> memuat suatu persekitaran di sekitar setiap anggotanya; himpunan seperti ini disebut <b>himpunan buka</b>, dan dibahas pada Analisis Real II.</p>
-<div class="box thm"><p class="lb">Teorema 13.4 (Komposisi)</p>
+<div class="box thm"><p class="lb" id="teorema-13-4">Teorema 13.4 (Komposisi)</p>
 <p>Misalkan <span class="math inline">\(f\colon A\to\mathbb R\)</span>, <span class="math inline">\(g\colon B\to\mathbb R\)</span>, dan <span class="math inline">\(f(A)\subseteq B\)</span>. Jika <span class="math inline">\(f\)</span> kontinu di <span class="math inline">\(c\in A\)</span> dan <span class="math inline">\(g\)</span> kontinu di <span class="math inline">\(b=f(c)\)</span>, maka <span class="math inline">\(g\circ f\)</span> kontinu di <span class="math inline">\(c\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, ada <span class="math inline">\(\eta&gt;0\)</span> dengan <span class="math inline">\(|g(y)-g(b)|&lt;\varepsilon\)</span> bila <span class="math inline">\(y\in B\)</span> dan <span class="math inline">\(|y-b|&lt;\eta\)</span>. Untuk <span class="math inline">\(\eta\)</span> ini, ada <span class="math inline">\(\delta&gt;0\)</span> dengan <span class="math inline">\(|f(x)-b|&lt;\eta\)</span> bila <span class="math inline">\(x\in A\)</span> dan <span class="math inline">\(|x-c|&lt;\delta\)</span>. Maka untuk <span class="math inline">\(|x-c|&lt;\delta\)</span>, <span class="math inline">\(|g(f(x))-g(f(c))|&lt;\varepsilon\)</span>.</p>
 </div>
 <p>Misalnya <span class="math inline">\(|\sin x|\)</span>, <span class="math inline">\(\sin\frac1x\)</span> (pada <span class="math inline">\(x\neq0\)</span>), dan <span class="math inline">\(\sqrt{x^2+1}\)</span> kontinu sebagai komposisi fungsi kontinu. Syarat kekontinuan <span class="math inline">\(g\)</span> di <span class="math inline">\(f(c)\)</span> tidak dapat dihapus: jika <span class="math inline">\(g=\operatorname{sgn}\)</span> dan <span class="math inline">\(f(x)=x^2\)</span>, maka <span class="math inline">\(g\circ f\)</span> bernilai 1 untuk <span class="math inline">\(x\neq0\)</span> dan 0 di <span class="math inline">\(x=0\)</span>, sehingga tidak kontinu di 0.</p>
-<div class="box thm"><p class="lb">Teorema 13.5 (Limit di dalam fungsi kontinu)</p>
+<div class="box thm"><p class="lb" id="teorema-13-5">Teorema 13.5 (Limit di dalam fungsi kontinu)</p>
 <p>Misalkan <span class="math inline">\(\lim_{x\to c}f(x)=L\)</span> dan <span class="math inline">\(g\)</span> kontinu di <span class="math inline">\(L\)</span>. Maka <span class="math inline">\(\lim_{x\to c}g(f(x))=g(L)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\eta&gt;0\)</span> dengan <span class="math inline">\(|g(y)-g(L)|&lt;\varepsilon\)</span> untuk <span class="math inline">\(|y-L|&lt;\eta\)</span>, lalu ada <span class="math inline">\(\delta&gt;0\)</span> dengan <span class="math inline">\(|f(x)-L|&lt;\eta\)</span> untuk <span class="math inline">\(0&lt;|x-c|&lt;\delta\)</span>. Berbeda dengan teorema komposisi, di sini <span class="math inline">\(f\)</span> tidak perlu terdefinisi atau kontinu di <span class="math inline">\(c\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 13.5</p>
+<div class="box ex"><p class="lb" id="contoh-13-5">Contoh 13.5</p>
 <p>Tentukan <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> sehingga fungsi
 <span class="math display">\[f(x)=\begin{cases}ax+3,&amp;x&lt;1,\\ x^2+b,&amp;1\le x\le2,\\ \frac{8}{x},&amp;x&gt;2\end{cases}\]</span>
 kontinu pada <span class="math inline">\(\mathbb R\)</span>, lalu hitung <span class="math inline">\(\lim_{x\to0}\sqrt{\frac{\sin x}{x}+3}\)</span>.</p>

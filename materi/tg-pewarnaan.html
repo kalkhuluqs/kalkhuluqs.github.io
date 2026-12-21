@@ -1,11 +1,11 @@
 <p class="intro">Misalkan sejumlah mata kuliah akan dijadwalkan ujiannya, dan dua mata kuliah yang diambil oleh mahasiswa yang sama tidak boleh diujikan pada waktu yang sama. Jika setiap mata kuliah diwakili titik dan setiap pasangan yang bentrok dihubungkan sisi, maka slot waktu ujian adalah "warna" yang diberikan pada titik, dan dua titik bertetangga harus berbeda warna. Banyak slot paling sedikit adalah bilangan kromatik graf tersebut. Bab ini membahas pewarnaan titik beserta batas-batasnya, pewarnaan peta dan graf planar, polinomial kromatik, dan pewarnaan sisi.</p>
 <h2>Pewarnaan Titik dan Bilangan Kromatik</h2>
 <p class="lead">Pewarnaan titik adalah cara mempartisi titik-titik graf ke dalam kelompok-kelompok yang di dalamnya tidak ada dua titik bertetangga.</p>
-<div class="box def"><p class="lb">Definisi 7.1 (Pewarnaan dan bilangan kromatik)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Pewarnaan dan bilangan kromatik)</p>
 <p><b>Pewarnaan-<span class="math inline">\(k\)</span></b> graf <span class="math inline">\(G\)</span> adalah fungsi <span class="math inline">\(c:V(G)\to\{1,2,\ldots,k\}\)</span> sehingga <span class="math inline">\(c(u)\ne c(v)\)</span> untuk setiap sisi <span class="math inline">\(uv\)</span>. Graf yang memiliki pewarnaan-<span class="math inline">\(k\)</span> disebut <b>terwarnai-<span class="math inline">\(k\)</span></b>. <b>Bilangan kromatik</b> <span class="math inline">\(\chi(G)\)</span> adalah bilangan bulat terkecil <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(G\)</span> terwarnai-<span class="math inline">\(k\)</span>.</p>
 </div>
 <p>Setiap kelas warna <span class="math inline">\(c^{-1}(i)\)</span> adalah <b>himpunan bebas</b>, yaitu himpunan titik yang tidak saling bertetangga. Jadi pewarnaan-<span class="math inline">\(k\)</span> sama dengan partisi <span class="math inline">\(V(G)\)</span> menjadi <span class="math inline">\(k\)</span> himpunan bebas. Graf yang memiliki gelung tidak dapat diwarnai, dan sisi rangkap tidak memengaruhi pewarnaan, sehingga cukup ditinjau graf sederhana. Untuk menunjukkan <span class="math inline">\(\chi(G)=k\)</span>, kita perlu dua hal: sebuah pewarnaan-<span class="math inline">\(k\)</span>, yang memberikan <span class="math inline">\(\chi(G)\le k\)</span>, dan alasan mengapa <span class="math inline">\(k-1\)</span> warna tidak cukup.</p>
-<div class="box ex"><p class="lb">Contoh 7.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Gambar berikut memperlihatkan tiga pewarnaan graf roda <span class="math inline">\(W_4=C_4+K_1\)</span>. Tentukan <span class="math inline">\(\chi(W_4)\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg07-001.svg" alt="Pewarnaan-3, pewarnaan-4, dan pewarnaan-5 pada graf roda W4"><img class="tz" loading="lazy" src="fig/tg07-002.svg" alt="Pewarnaan-3, pewarnaan-4, dan pewarnaan-5 pada graf roda W4"><img class="tz" loading="lazy" src="fig/tg07-003.svg" alt="Pewarnaan-3, pewarnaan-4, dan pewarnaan-5 pada graf roda W4"><figcaption>Pewarnaan-<span class="math inline">\(3\)</span>, pewarnaan-<span class="math inline">\(4\)</span>, dan pewarnaan-<span class="math inline">\(5\)</span> pada <span class="math inline">\(W_4\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -21,18 +21,18 @@
 <span class="math display">\[\chi(G)\ge\omega(G)\qquad\text{dan}\qquad\chi(G)\ge\frac{n}{\alpha(G)},\]</span>
 dengan <span class="math inline">\(\omega(G)\)</span>, <b>bilangan klik</b>, menyatakan orde subgraf lengkap terbesar, dan <span class="math inline">\(\alpha(G)\)</span>, <b>bilangan kebebasan</b>, menyatakan ukuran himpunan bebas terbesar. Batas kedua berlaku karena setiap kelas warna berukuran paling banyak <span class="math inline">\(\alpha(G)\)</span>.</p>
 <p>Untuk batas atas, warnai titik satu per satu menurut suatu urutan, dan beri setiap titik warna terkecil yang belum dipakai oleh tetangganya yang sudah berwarna. Cara ini disebut <b>pewarnaan rakus</b>.</p>
-<div class="box thm"><p class="lb">Teorema 7.1</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p>
 <p>Untuk setiap graf <span class="math inline">\(G\)</span> berlaku <span class="math inline">\(\chi(G)\le\Delta(G)+1\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Pada pewarnaan rakus, ketika sebuah titik <span class="math inline">\(v\)</span> diwarnai, tetangganya yang sudah berwarna paling banyak <span class="math inline">\(\deg v\le\Delta(G)\)</span>, sehingga paling banyak <span class="math inline">\(\Delta(G)\)</span> warna terlarang. Jadi salah satu warna di <span class="math inline">\(\{1,\ldots,\Delta(G)+1\}\)</span> selalu tersedia untuk <span class="math inline">\(v\)</span>.</p>
 </div>
 <p>Batas ini tercapai oleh graf lengkap dan sikel ganjil. Brooks membuktikan bahwa keduanya adalah satu-satunya pengecualian.</p>
-<div class="box thm"><p class="lb">Teorema 7.2 (Brooks, 1941)</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Brooks, 1941)</p>
 <p>Jika <span class="math inline">\(G\)</span> graf terhubung yang bukan graf lengkap dan bukan sikel ganjil, maka <span class="math inline">\(\chi(G)\le\Delta(G)\)</span>.</p>
 </div>
 <p>Mutu pewarnaan rakus sangat bergantung pada urutan titik. <b>Algoritma Welsh–Powell</b> memakai urutan yang masuk akal: titik berderajat besar, yang paling sulit diwarnai, didahulukan. Urutkan titik menurut derajatnya dari besar ke kecil. Beri warna <span class="math inline">\(1\)</span> pada titik pertama, lalu telusuri daftar dan beri warna <span class="math inline">\(1\)</span> pada setiap titik yang tidak bertetangga dengan titik yang sudah berwarna <span class="math inline">\(1\)</span>. Ulangi dengan warna <span class="math inline">\(2\)</span> mulai dari titik pertama yang belum berwarna, dan seterusnya sampai semua titik berwarna.</p>
-<div class="box ex"><p class="lb">Contoh 7.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
 <p>Warnai graf berikut dengan algoritma Welsh–Powell, lalu tentukan bilangan kromatiknya.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg07-009.svg" alt="Graf dengan titik v1 sampai v7 yang diwarnai empat warna"><figcaption>Graf <span class="math inline">\(G\)</span> dan hasil algoritma Welsh–Powell.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -45,7 +45,7 @@ dengan <span class="math inline">\(\omega(G)\)</span>, <b>bilangan klik</b>, men
 <p>Sebuah peta dapat diubah menjadi graf dengan menjadikan setiap negara sebuah titik dan menghubungkan dua titik jika kedua negara memiliki perbatasan bersama yang berupa garis, bukan hanya satu titik. Graf yang diperoleh adalah graf dual dari peta tersebut dan selalu planar. Jadi mewarnai peta sama dengan mewarnai titik graf planar.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="img/tg-pewarnaan-1.png" alt="Peta yang diubah menjadi graf dengan negara sebagai titik"><figcaption>Dari peta ke graf planar.</figcaption></figure>
 <p>Fakta bahwa setiap graf planar memiliki titik berderajat paling banyak <span class="math inline">\(5\)</span> langsung memberikan enam warna: hapus titik tersebut, warnai sisanya secara induktif, lalu kembalikan titik itu dengan warna yang belum dipakai oleh paling banyak lima tetangganya. Dengan argumen yang lebih cermat, satu warna dapat dihemat.</p>
-<div class="box thm"><p class="lb">Teorema 7.3</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p>
 <p>Setiap graf planar terwarnai-<span class="math inline">\(5\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -53,7 +53,7 @@ dengan <span class="math inline">\(\omega(G)\)</span>, <b>bilangan klik</b>, men
 <p>Tinjau subgraf yang diinduksi oleh titik-titik berwarna <span class="math inline">\(1\)</span> dan <span class="math inline">\(3\)</span>. Jika <span class="math inline">\(v_1\)</span> dan <span class="math inline">\(v_3\)</span> berada pada komponen berbeda dari subgraf ini, tukar warna <span class="math inline">\(1\)</span> dan <span class="math inline">\(3\)</span> pada komponen yang memuat <span class="math inline">\(v_1\)</span>; pewarnaan tetap sah, <span class="math inline">\(v_1\)</span> menjadi berwarna <span class="math inline">\(3\)</span>, dan warna <span class="math inline">\(1\)</span> tersedia untuk <span class="math inline">\(v\)</span>. Jika <span class="math inline">\(v_1\)</span> dan <span class="math inline">\(v_3\)</span> berada pada komponen yang sama, ada lintasan berwarna <span class="math inline">\(1\)</span> dan <span class="math inline">\(3\)</span> dari <span class="math inline">\(v_1\)</span> ke <span class="math inline">\(v_3\)</span>. Bersama <span class="math inline">\(v\)</span>, lintasan ini membentuk sikel yang memisahkan <span class="math inline">\(v_2\)</span> dari <span class="math inline">\(v_4\)</span> menurut Teorema Kurva Jordan. Akibatnya <span class="math inline">\(v_2\)</span> dan <span class="math inline">\(v_4\)</span> berada pada komponen berbeda dari subgraf berwarna <span class="math inline">\(2\)</span> dan <span class="math inline">\(4\)</span>, karena lintasan di antara keduanya harus memotong sikel tersebut pada titik berwarna <span class="math inline">\(1\)</span> atau <span class="math inline">\(3\)</span>. Tukar warna <span class="math inline">\(2\)</span> dan <span class="math inline">\(4\)</span> pada komponen yang memuat <span class="math inline">\(v_2\)</span>, sehingga warna <span class="math inline">\(2\)</span> tersedia untuk <span class="math inline">\(v\)</span>.</p>
 </div>
 <p>Teknik menukar warna sepanjang komponen dua warna diperkenalkan oleh Kempe pada tahun 1879 dalam usahanya membuktikan bahwa empat warna sudah cukup. Bukti Kempe ternyata keliru, tetapi gagasannya hidup terus. Dugaan empat warna akhirnya dibuktikan oleh Appel dan Haken pada tahun 1976 dengan bantuan komputer untuk memeriksa ratusan konfigurasi.</p>
-<div class="box thm"><p class="lb">Teorema 7.4</p>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4</p>
 <p>Setiap graf planar terwarnai-<span class="math inline">\(4\)</span>. Dengan kata lain, setiap peta pada bidang dapat diwarnai dengan paling banyak empat warna sehingga negara yang berbatasan berbeda warna.</p>
 </div>
 <h2>Polinomial Kromatik</h2>
@@ -64,7 +64,7 @@ Pada pohon berorde <span class="math inline">\(n\)</span>, warnai akar dengan <s
 <p>Untuk graf umum, gunakan sebuah sisi <span class="math inline">\(e=uv\)</span>. Graf <span class="math inline">\(G/e\)</span>, hasil <b>kontraksi</b> <span class="math inline">\(e\)</span>, diperoleh dengan menyatukan <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> menjadi satu titik yang bertetangga dengan semua tetangga <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>, lalu membuang sisi rangkap. Pewarnaan <span class="math inline">\(G-e\)</span> terbagi dua: yang memberi <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> warna berbeda, yaitu pewarnaan <span class="math inline">\(G\)</span>, dan yang memberi warna sama, yang berkorespondensi dengan pewarnaan <span class="math inline">\(G/e\)</span>. Jadi diperoleh rumus rekursi
 <span class="math display">\[P(G,k)=P(G-e,k)-P(G/e,k).\]</span>
 Dengan rekursi ini dan induksi pada ukuran, dapat dibuktikan bahwa <span class="math inline">\(P(G,k)\)</span> selalu berupa polinomial dalam <span class="math inline">\(k\)</span>, yang disebut <b>polinomial kromatik</b> <span class="math inline">\(G\)</span>. Polinomial ini berderajat <span class="math inline">\(n\)</span>, memiliki koefisien utama <span class="math inline">\(1\)</span>, koefisien <span class="math inline">\(k^{n-1}\)</span>-nya sama dengan <span class="math inline">\(-m\)</span>, dan tanda koefisiennya berselang-seling.</p>
-<div class="box ex"><p class="lb">Contoh 7.3</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Tentukan polinomial kromatik sikel <span class="math inline">\(C_4\)</span>, lalu hitung banyak pewarnaan-<span class="math inline">\(3\)</span>-nya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil sebuah sisi <span class="math inline">\(e\)</span> dari <span class="math inline">\(C_4\)</span>. Graf <span class="math inline">\(C_4-e\)</span> adalah lintasan <span class="math inline">\(P_4\)</span>, sebuah pohon, sehingga <span class="math inline">\(P(P_4,k)=k(k-1)^3\)</span>. Graf <span class="math inline">\(C_4/e\)</span> adalah segitiga <span class="math inline">\(K_3\)</span>, sehingga <span class="math inline">\(P(K_3,k)=k(k-1)(k-2)\)</span>. Maka
@@ -74,11 +74,11 @@ Untuk <span class="math inline">\(k=3\)</span> diperoleh <span class="math inlin
 </div>
 <h2>Pewarnaan Sisi</h2>
 <p class="lead">Dalam sebuah turnamen, setiap tim hanya dapat bermain sekali dalam sehari. Jika setiap pertandingan dimodelkan sebagai sisi, hari-hari pertandingan adalah warna sisi.</p>
-<div class="box def"><p class="lb">Definisi 7.2 (Pewarnaan sisi dan indeks kromatik)</p>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Pewarnaan sisi dan indeks kromatik)</p>
 <p><b>Pewarnaan-sisi-<span class="math inline">\(k\)</span></b> graf <span class="math inline">\(G\)</span> adalah fungsi <span class="math inline">\(c:E(G)\to\{1,\ldots,k\}\)</span> sehingga dua sisi yang bertetangga, yaitu memiliki titik ujung bersama, berbeda warna. <b>Indeks kromatik</b> <span class="math inline">\(\chi'(G)\)</span> adalah bilangan bulat terkecil <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(G\)</span> memiliki pewarnaan-sisi-<span class="math inline">\(k\)</span>.</p>
 </div>
-<p>Setiap kelas warna pada pewarnaan sisi adalah himpunan sisi yang tidak saling bertetangga, yang pada bab berikutnya disebut penjodohan. Semua sisi yang terkait dengan satu titik harus berbeda warna, sehingga <span class="math inline">\(\chi'(G)\ge\Delta(G)\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 7.4</p>
+<p>Setiap kelas warna pada pewarnaan sisi adalah himpunan sisi yang tidak saling bertetangga, yang pada <a class="xr" href="#tg-penjodohan" title="Teori Graf, Bab 8: Penjodohan">bab berikutnya</a> disebut penjodohan. Semua sisi yang terkait dengan satu titik harus berbeda warna, sehingga <span class="math inline">\(\chi'(G)\ge\Delta(G)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Gambar berikut memperlihatkan dua pewarnaan sisi graf <span class="math inline">\(K_4\)</span>. Tentukan <span class="math inline">\(\chi'(K_4)\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg07-010.svg" alt="Pewarnaan-sisi-4 dan pewarnaan-sisi-3 pada K4"><figcaption>(a) Pewarnaan-sisi-<span class="math inline">\(4\)</span> dan (b) pewarnaan-sisi-<span class="math inline">\(3\)</span> pada <span class="math inline">\(K_4\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -87,7 +87,7 @@ Untuk <span class="math inline">\(k=3\)</span> diperoleh <span class="math inlin
 </div>
 <p>Untuk lintasan, <span class="math inline">\(\chi'(P_n)=2\)</span> jika <span class="math inline">\(n\ge3\)</span> (dan <span class="math inline">\(1\)</span> jika <span class="math inline">\(n=2\)</span>), karena warna sisi dapat berselang-seling. Pada sikel, warna berselang-seling hanya berhasil jika panjangnya genap, sehingga <span class="math inline">\(\chi'(C_n)=2\)</span> untuk <span class="math inline">\(n\)</span> genap dan <span class="math inline">\(3\)</span> untuk <span class="math inline">\(n\)</span> ganjil.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg07-011.svg" alt="Pewarnaan sisi optimal pada lintasan, C5, dan C6"><img class="tz" loading="lazy" src="fig/tg07-012.svg" alt="Pewarnaan sisi optimal pada lintasan, C5, dan C6"><img class="tz" loading="lazy" src="fig/tg07-013.svg" alt="Pewarnaan sisi optimal pada lintasan, C5, dan C6"><figcaption>Pewarnaan sisi optimal pada <span class="math inline">\(P_n\)</span>, <span class="math inline">\(C_5\)</span>, dan <span class="math inline">\(C_6\)</span>.</figcaption></figure>
-<div class="box thm"><p class="lb">Teorema 7.5</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5</p>
 <p>Indeks kromatik graf lengkap adalah <span class="math inline">\(\chi'(K_n)=n-1\)</span> jika <span class="math inline">\(n\)</span> genap dan <span class="math inline">\(\chi'(K_n)=n\)</span> jika <span class="math inline">\(n\)</span> ganjil.</p>
 </div>
 <div class="box pf-b">
@@ -96,7 +96,7 @@ Untuk <span class="math inline">\(k=3\)</span> diperoleh <span class="math inlin
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg07-014.svg" alt="Pewarnaan sisi K5 dengan lima warna dan K6 dengan lima warna"><img class="tz" loading="lazy" src="fig/tg07-015.svg" alt="Pewarnaan sisi K5 dengan lima warna dan K6 dengan lima warna"><figcaption>Pewarnaan sisi optimal pada <span class="math inline">\(K_5\)</span> dan <span class="math inline">\(K_6\)</span>.</figcaption></figure>
 <p>Konstruksi untuk <span class="math inline">\(n\)</span> genap adalah cara klasik menyusun jadwal kompetisi setengah musim: <span class="math inline">\(n\)</span> tim dapat saling bertanding tepat sekali dalam <span class="math inline">\(n-1\)</span> putaran. Pada graf bipartit, batas bawah <span class="math inline">\(\Delta(G)\)</span> selalu tercapai.</p>
-<div class="box thm"><p class="lb">Teorema 7.6</p>
+<div class="box thm"><p class="lb" id="teorema-7-6">Teorema 7.6</p>
 <p>Jika <span class="math inline">\(G\)</span> graf bipartit, maka <span class="math inline">\(\chi'(G)=\Delta(G)\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -104,11 +104,11 @@ Untuk <span class="math inline">\(k=3\)</span> diperoleh <span class="math inlin
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg07-016.svg" alt="Pewarnaan sisi K3,5 dengan lima warna"><figcaption>Pewarnaan sisi <span class="math inline">\(K_{3,5}\)</span> dengan <span class="math inline">\(\Delta=5\)</span> warna.</figcaption></figure>
 <p>Untuk graf sederhana sembarang, Vizing membuktikan bahwa indeks kromatik hanya dapat melebihi <span class="math inline">\(\Delta\)</span> paling banyak satu.</p>
-<div class="box thm"><p class="lb">Teorema 7.7 (Vizing, 1964)</p>
+<div class="box thm"><p class="lb" id="teorema-7-7">Teorema 7.7 (Vizing, 1964)</p>
 <p>Untuk setiap graf sederhana <span class="math inline">\(G\)</span> berlaku <span class="math inline">\(\Delta(G)\le\chi'(G)\le\Delta(G)+1\)</span>.</p>
 </div>
 <p>Graf dengan <span class="math inline">\(\chi'(G)=\Delta(G)\)</span> disebut graf <b>kelas satu</b>, dan graf dengan <span class="math inline">\(\chi'(G)=\Delta(G)+1\)</span> disebut graf <b>kelas dua</b>. Graf bipartit dan <span class="math inline">\(K_n\)</span> dengan <span class="math inline">\(n\)</span> genap termasuk kelas satu, sedangkan sikel ganjil, <span class="math inline">\(K_n\)</span> dengan <span class="math inline">\(n\)</span> ganjil, dan graf Petersen termasuk kelas dua. Menentukan kelas sebuah graf secara umum sulit, tetapi argumen penghitungan berikut sering cukup.</p>
-<div class="box thm"><p class="lb">Teorema 7.8</p>
+<div class="box thm"><p class="lb" id="teorema-7-8">Teorema 7.8</p>
 <p>Jika graf <span class="math inline">\(G\)</span> berorde <span class="math inline">\(n\)</span> dan berukuran <span class="math inline">\(m\)</span> memenuhi <span class="math inline">\(m&gt;\Delta(G)\lfloor n/2\rfloor\)</span>, maka <span class="math inline">\(G\)</span> termasuk kelas dua.</p>
 </div>
 <div class="box pf-b">

@@ -1,10 +1,10 @@
-<p class="intro">Deret tak hingga adalah barisan jumlah parsial, sehingga semua alat barisan dari bab-bab sebelumnya dapat dipakai untuk menguji kekonvergenannya. Bab ini memperkenalkan deret, deret geometri dan teleskopik, uji suku ke-<span class="math inline">\(n\)</span>, kriteria Cauchy untuk deret, deret dengan suku tak negatif, dan uji pembanding. Pembahasan yang lebih lengkap, termasuk uji rasio, uji akar, dan deret berganti tanda, diberikan pada Analisis Real II.</p>
+<p class="intro">Deret tak hingga adalah barisan jumlah parsial, sehingga semua alat barisan dari bab-bab sebelumnya dapat dipakai untuk menguji kekonvergenannya. Bab ini memperkenalkan deret, deret geometri dan teleskopik, uji suku ke-<span class="math inline">\(n\)</span>, <a class="xr" href="#ra-deret-tak-hingga/teorema-10-3" title="Teorema 10.3, Analisis Real I, Bab 10: Pengantar Deret Tak Hingga">kriteria Cauchy untuk deret</a>, deret dengan suku tak negatif, dan <a class="xr" href="#ra-deret-tak-hingga/teorema-10-6" title="Teorema 10.6, Analisis Real I, Bab 10: Pengantar Deret Tak Hingga">uji pembanding</a>. Pembahasan yang lebih lengkap, termasuk uji rasio, uji akar, dan deret berganti tanda, diberikan pada Analisis Real II.</p>
 <h2>Deret dan Jumlahnya</h2>
 <p class="lead">Deret tak hingga adalah barisan jumlah parsial, dan kekonvergenannya diuji dengan alat-alat barisan.</p>
-<div class="box def"><p class="lb">Definisi 10.1 (Deret)</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Deret)</p>
 <p>Untuk barisan <span class="math inline">\((x_n)\)</span>, <b>deret</b> <span class="math inline">\(\sum x_n\)</span> adalah barisan jumlah parsial <span class="math inline">\(s_k=x_1+x_2+\dots+x_k\)</span>. Jika <span class="math inline">\(s_k\to s\)</span>, deret dikatakan <b>konvergen</b> dan <span class="math inline">\(s=\sum_{n=1}^\infty x_n\)</span> disebut <b>jumlahnya</b>; jika tidak, deret <b>divergen</b>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.1</p>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
 <p>Tunjukkan bahwa (a) <span class="math inline">\(\sum_{n=0}^\infty r^n=\frac1{1-r}\)</span> untuk <span class="math inline">\(|r|&lt;1\)</span>; (b) <span class="math inline">\(\sum_{n=1}^\infty\frac1{n(n+1)}=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(s_k=1+r+\dots+r^{k-1}=\frac{1-r^k}{1-r}\)</span> dan <span class="math inline">\(r^k\to0\)</span>, sehingga <span class="math inline">\(s_k\to\frac1{1-r}\)</span>. Untuk <span class="math inline">\(|r|\ge1\)</span> deret divergen karena sukunya tidak menuju 0.
@@ -12,13 +12,13 @@
 </details>
 </div>
 <p>Perhatikan bahwa pengubahan, penambahan, atau penghapusan berhingga banyak suku tidak mengubah kekonvergenan deret, walaupun dapat mengubah jumlahnya. Karena itu, dalam membahas kekonvergenan, indeks awal deret sering tidak dituliskan.</p>
-<div class="box thm"><p class="lb">Teorema 10.1 (Kelinearan deret)</p>
+<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1 (Kelinearan deret)</p>
 <p>Jika <span class="math inline">\(\sum x_n=s\)</span> dan <span class="math inline">\(\sum y_n=t\)</span> konvergen, maka untuk setiap <span class="math inline">\(a,b\in\mathbb R\)</span>, deret <span class="math inline">\(\sum(ax_n+by_n)\)</span> konvergen dan jumlahnya <span class="math inline">\(as+bt\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jumlah parsial deret <span class="math inline">\(\sum(ax_n+by_n)\)</span> adalah <span class="math inline">\(as_k+bt_k\)</span>, dengan <span class="math inline">\(s_k\)</span> dan <span class="math inline">\(t_k\)</span> jumlah parsial kedua deret; menurut teorema limit barisan, <span class="math inline">\(as_k+bt_k\to as+bt\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.2</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
 <p>Hitung (a) <span class="math inline">\(\sum_{n=1}^\infty\frac{2^n+3^n}{6^n}\)</span>; (b) <span class="math inline">\(\sum_{n=1}^\infty\frac1{n(n+2)}\)</span>; (c) <span class="math inline">\(\sum_{n=1}^\infty\frac{2n+1}{n^2(n+1)^2}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(\frac{2^n+3^n}{6^n}=\left(\frac13\right)^n+\left(\frac12\right)^n\)</span>. Menurut kelinearan, jumlahnya <span class="math inline">\(\frac{1/3}{1-1/3}+\frac{1/2}{1-1/2}=\frac12+1=\frac32\)</span>.
@@ -26,7 +26,7 @@
 (c) <span class="math inline">\(\frac{2n+1}{n^2(n+1)^2}=\frac1{n^2}-\frac1{(n+1)^2}\)</span>, sehingga <span class="math inline">\(s_k=1-\frac1{(k+1)^2}\to1\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.3</p>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
 <p>Tuliskan desimal berulang <span class="math inline">\(0{,}\overline{27}=0{,}272727\ldots\)</span> sebagai pecahan.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(0{,}\overline{27}=\sum_{n=1}^\infty\frac{27}{100^n}=27\cdot\frac{1/100}{1-1/100}=\frac{27}{99}=\frac3{11}\)</span>. Dengan cara yang sama, setiap desimal berulang adalah deret geometri, sehingga merupakan bilangan rasional.</p>
@@ -34,15 +34,15 @@
 </div>
 <h2>Uji Suku ke-<span class="math inline">\(n\)</span> dan Kriteria Cauchy</h2>
 <p class="lead">Suku deret konvergen harus menuju 0, tetapi syarat itu tidak cukup.</p>
-<div class="box thm"><p class="lb">Teorema 10.2 (Uji suku ke-<span class="math inline">\(n\)</span>)</p>
+<div class="box thm"><p class="lb" id="teorema-10-2">Teorema 10.2 (Uji suku ke-<span class="math inline">\(n\)</span>)</p>
 <p>Jika <span class="math inline">\(\sum x_n\)</span> konvergen, maka <span class="math inline">\(\lim x_n=0\)</span>.</p>
 </div>
 <p>Buktinya: <span class="math inline">\(x_n=s_n-s_{n-1}\to s-s=0\)</span>. Kebalikannya salah, seperti ditunjukkan deret harmonik <span class="math inline">\(\sum\frac1n\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 10.3 (Kriteria Cauchy untuk deret)</p>
+<div class="box thm"><p class="lb" id="teorema-10-3">Teorema 10.3 (Kriteria Cauchy untuk deret)</p>
 <p>Deret <span class="math inline">\(\sum x_n\)</span> konvergen jika dan hanya jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(M\)</span> sehingga <span class="math inline">\(|x_{n+1}+x_{n+2}+\dots+x_m|&lt;\varepsilon\)</span> untuk setiap <span class="math inline">\(m&gt;n\ge M\)</span>.</p>
 </div>
 <p>Misalnya, <span class="math inline">\(\sum\frac n{2n+1}\)</span> dan <span class="math inline">\(\sum\cos\frac1n\)</span> divergen karena sukunya menuju <span class="math inline">\(\frac12\)</span> dan 1, dan <span class="math inline">\(\sum(-1)^n\)</span> divergen karena sukunya tidak menuju apa pun. Kriteria Cauchy menunjukkan kedivergenan deret harmonik secara langsung: <span class="math inline">\(s_{2n}-s_n=\frac1{n+1}+\dots+\frac1{2n}\ge\frac12\)</span> untuk setiap <span class="math inline">\(n\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 10.4</p>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
 <p>Gunakan kriteria Cauchy untuk menunjukkan bahwa <span class="math inline">\(\sum\frac{\sin n}{2^n}\)</span> konvergen.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(m&gt;n\)</span>,
@@ -52,23 +52,23 @@ Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, pilih <span class="
 </div>
 <h2>Deret dengan Suku Tak Negatif</h2>
 <p class="lead">Untuk deret dengan suku tak negatif, kekonvergenan setara dengan keterbatasan jumlah parsial.</p>
-<div class="box thm"><p class="lb">Teorema 10.4 (Deret dengan suku tak negatif)</p>
+<div class="box thm"><p class="lb" id="teorema-10-4">Teorema 10.4 (Deret dengan suku tak negatif)</p>
 <p>Jika <span class="math inline">\(x_n\ge0\)</span>, maka <span class="math inline">\(\sum x_n\)</span> konvergen jika dan hanya jika barisan jumlah parsialnya terbatas.</p>
 </div>
-<p>Hal ini adalah Teorema Kekonvergenan Monoton untuk <span class="math inline">\((s_k)\)</span>, yang naik.</p>
-<div class="box ex"><p class="lb">Contoh 10.5</p>
+<p>Hal ini adalah <a class="xr" href="#ra-barisan-monoton/teorema-7-1" title="Teorema 7.1, Analisis Real I, Bab 7: Barisan Monoton">Teorema Kekonvergenan Monoton</a> untuk <span class="math inline">\((s_k)\)</span>, yang naik.</p>
+<div class="box ex"><p class="lb" id="contoh-10-5">Contoh 10.5</p>
 <p>Selidiki deret-<span class="math inline">\(p\)</span> <span class="math inline">\(\sum\frac1{n^p}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(p\le1\)</span>, <span class="math inline">\(\frac1{n^p}\ge\frac1n\)</span>, sehingga jumlah parsialnya paling sedikit jumlah parsial deret harmonik dan tidak terbatas: deret divergen. Untuk <span class="math inline">\(p=2\)</span>, <span class="math inline">\(\frac1{n^2}\le\frac1{n(n-1)}\)</span> untuk <span class="math inline">\(n\ge2\)</span>, sehingga <span class="math inline">\(s_k\le1+\left(1-\frac1k\right)&lt;2\)</span>: deret konvergen. Untuk <span class="math inline">\(p&gt;1\)</span> umum, kelompokkan suku dari <span class="math inline">\(2^j\)</span> sampai <span class="math inline">\(2^{j+1}-1\)</span>: jumlahnya paling banyak <span class="math inline">\(2^j\cdot\frac1{2^{jp}}=\left(2^{1-p}\right)^j\)</span>. Jadi <span class="math inline">\(s_k\le\sum_{j\ge0}\left(2^{1-p}\right)^j=\frac1{1-2^{1-p}}\)</span>, dan deret konvergen.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.6</p>
+<div class="box ex"><p class="lb" id="contoh-10-6">Contoh 10.6</p>
 <p>Selidiki <span class="math inline">\(\sum\frac1{n^2-n+1}\)</span> dan <span class="math inline">\(\sum\frac1{n\sqrt{n+1}}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(n^2-n+1\ge\frac{n^2}2\)</span> jika dan hanya jika <span class="math inline">\(n^2-2n+2\ge0\)</span>, yang selalu benar. Jadi <span class="math inline">\(\frac1{n^2-n+1}\le\frac2{n^2}\)</span>, dan deret konvergen. Untuk deret kedua, <span class="math inline">\(\frac1{n\sqrt{n+1}}&lt;\frac1{n^{3/2}}\)</span>, dan deret-<span class="math inline">\(p\)</span> dengan <span class="math inline">\(p=\frac32&gt;1\)</span> konvergen.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 10.5 (Uji kondensasi Cauchy)</p>
+<div class="box thm"><p class="lb" id="teorema-10-5">Teorema 10.5 (Uji kondensasi Cauchy)</p>
 <p>Misalkan <span class="math inline">\((x_n)\)</span> turun dan <span class="math inline">\(x_n\ge0\)</span>. Maka <span class="math inline">\(\sum x_n\)</span> konvergen jika dan hanya jika <span class="math inline">\(\sum2^kx_{2^k}\)</span> konvergen.</p>
 </div>
 <div class="box pf-b">
@@ -79,25 +79,25 @@ Penjumlahan atas <span class="math inline">\(k\)</span> menunjukkan bahwa jumlah
 <p>Untuk deret-<span class="math inline">\(p\)</span>, <span class="math inline">\(\sum2^k\cdot2^{-kp}=\sum\left(2^{1-p}\right)^k\)</span> adalah deret geometri yang konvergen tepat jika <span class="math inline">\(p&gt;1\)</span>, sesuai dengan contoh di atas.</p>
 <h2>Uji Pembanding</h2>
 <p class="lead">Deret dibandingkan dengan deret yang kekonvergenannya sudah diketahui, terutama deret geometri dan deret-<span class="math inline">\(p\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 10.6 (Uji pembanding)</p>
+<div class="box thm"><p class="lb" id="teorema-10-6">Teorema 10.6 (Uji pembanding)</p>
 <p>Misalkan <span class="math inline">\(0\le x_n\le y_n\)</span> untuk <span class="math inline">\(n\ge K\)</span>. Jika <span class="math inline">\(\sum y_n\)</span> konvergen, maka <span class="math inline">\(\sum x_n\)</span> konvergen; jika <span class="math inline">\(\sum x_n\)</span> divergen, maka <span class="math inline">\(\sum y_n\)</span> divergen.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 10.7 (Uji pembanding limit)</p>
+<div class="box thm"><p class="lb" id="teorema-10-7">Teorema 10.7 (Uji pembanding limit)</p>
 <p>Misalkan <span class="math inline">\(x_n,y_n&gt;0\)</span> dan <span class="math inline">\(r=\lim\frac{x_n}{y_n}\)</span> ada. Jika <span class="math inline">\(r&gt;0\)</span>, maka <span class="math inline">\(\sum x_n\)</span> dan <span class="math inline">\(\sum y_n\)</span> sama-sama konvergen atau sama-sama divergen. Jika <span class="math inline">\(r=0\)</span> dan <span class="math inline">\(\sum y_n\)</span> konvergen, maka <span class="math inline">\(\sum x_n\)</span> konvergen.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Jika <span class="math inline">\(r&gt;0\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(\frac r2y_n\le x_n\le2ry_n\)</span> untuk <span class="math inline">\(n\ge K\)</span>; terapkan uji pembanding dua kali. Jika <span class="math inline">\(r=0\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(x_n\le y_n\)</span> untuk <span class="math inline">\(n\ge K\)</span>.</p>
+<p><i>Bukti.</i> Jika <span class="math inline">\(r&gt;0\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(\frac r2y_n\le x_n\le2ry_n\)</span> untuk <span class="math inline">\(n\ge K\)</span>; terapkan <a class="xr" href="#ra-deret-tak-hingga/teorema-10-6" title="Teorema 10.6, Analisis Real I, Bab 10: Pengantar Deret Tak Hingga">uji pembanding</a> dua kali. Jika <span class="math inline">\(r=0\)</span>, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(x_n\le y_n\)</span> untuk <span class="math inline">\(n\ge K\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.7</p>
+<div class="box ex"><p class="lb" id="contoh-10-7">Contoh 10.7</p>
 <p>Selidiki (a) <span class="math inline">\(\sum\frac{n+1}{n^3+2}\)</span>; (b) <span class="math inline">\(\sum\frac1{\sqrt{n^2+1}}\)</span>; (c) <span class="math inline">\(\sum\frac1{n!}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Bandingkan dengan <span class="math inline">\(\frac1{n^2}\)</span>: <span class="math inline">\(\frac{n+1}{n^3+2}\cdot n^2=\frac{n^3+n^2}{n^3+2}\to1\)</span>, sehingga deret konvergen.
 (b) Bandingkan dengan <span class="math inline">\(\frac1n\)</span>: <span class="math inline">\(\frac n{\sqrt{n^2+1}}\to1\)</span>, sehingga deret divergen.
-(c) <span class="math inline">\(\frac1{n!}\le\frac1{2^{n-1}}\)</span> untuk <span class="math inline">\(n\ge1\)</span>, sehingga deret konvergen menurut uji pembanding dengan deret geometri.</p>
+(c) <span class="math inline">\(\frac1{n!}\le\frac1{2^{n-1}}\)</span> untuk <span class="math inline">\(n\ge1\)</span>, sehingga deret konvergen menurut <a class="xr" href="#ra-deret-tak-hingga/teorema-10-6" title="Teorema 10.6, Analisis Real I, Bab 10: Pengantar Deret Tak Hingga">uji pembanding</a> dengan deret geometri.</p>
 </details>
 </div>
 <p>Deret harmonik berganti tanda <span class="math inline">\(1-\frac12+\frac13-\cdots\)</span> konvergen, seperti ditunjukkan pada contoh barisan Cauchy, padahal deret nilai mutlaknya divergen. Deret seperti ini dibahas lebih lanjut pada Analisis Real II.</p>
-<div class="box ex"><p class="lb">Contoh 10.8</p>
+<div class="box ex"><p class="lb" id="contoh-10-8">Contoh 10.8</p>
 <p>Selidiki (a) <span class="math inline">\(\sum\frac{2^n+n}{3^n-n}\)</span>; (b) <span class="math inline">\(\sum\frac1{\sqrt n+\sqrt[3]n}\)</span>; (c) <span class="math inline">\(\sum\left(1-\cos\frac1n\right)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Bandingkan dengan <span class="math inline">\(\left(\frac23\right)^n\)</span>: <span class="math inline">\(\frac{(2^n+n)3^n}{(3^n-n)2^n}=\frac{1+n2^{-n}}{1-n3^{-n}}\to1\)</span>, dan deret geometri dengan rasio <span class="math inline">\(\frac23\)</span> konvergen; jadi deret (a) konvergen.
@@ -109,5 +109,5 @@ Penjumlahan atas <span class="math inline">\(k\)</span> menunjukkan bahwa jumlah
 <p class="lead">Dua puluh soal berikut mengikuti subbab-subbab bab ini, sejalan dengan jenis latihan pada Subbab 3.7 <i>Introduction to Real Analysis</i> karya Bartle dan Sherbert.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Deret dan jumlahnya</p><ol start="1"><li>Hitung jumlah deret (a) <span class="math inline">\(\sum_{n\ge1}\frac1{(n+1)(n+2)}\)</span>; (b) <span class="math inline">\(\sum_{n\ge1}\left(\frac23\right)^n\)</span>; (c) <span class="math inline">\(\sum_{n\ge2}\frac1{n^2-1}\)</span>.</li><li>Hitung <span class="math inline">\(\sum_{n=1}^\infty\frac{3^{n}-2^{n}}{5^{n}}\)</span> dan <span class="math inline">\(\sum_{n=2}^\infty\frac2{n^2-1}\)</span>.</li><li>Tuliskan <span class="math inline">\(0{,}1\overline{36}=0{,}13636\ldots\)</span> sebagai pecahan dengan memakai deret geometri.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n=1}^\infty\frac1{\sqrt n+\sqrt{n+1}}\)</span> divergen dengan menghitung jumlah parsialnya secara teleskopik.</li><li>Misalkan <span class="math inline">\(\sum x_n\)</span> konvergen dan <span class="math inline">\(\sum y_n\)</span> divergen. Tunjukkan bahwa <span class="math inline">\(\sum(x_n+y_n)\)</span> divergen.</li><li>Beri contoh dua deret divergen <span class="math inline">\(\sum x_n\)</span> dan <span class="math inline">\(\sum y_n\)</span> sehingga <span class="math inline">\(\sum(x_n+y_n)\)</span> konvergen.</li><li>Hitung <span class="math inline">\(\sum_{n=1}^\infty\frac1{n(n+1)(n+2)}\)</span> dengan menulis sukunya sebagai <span class="math inline">\(\frac12\left(\frac1{n(n+1)}-\frac1{(n+1)(n+2)}\right)\)</span>.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 8–11: Uji suku ke-<span class="math inline">\(n\)</span> dan kriteria Cauchy</p><ol start="8"><li>Tunjukkan bahwa deret berikut divergen: (a) <span class="math inline">\(\sum\frac{n^2}{n^2+4}\)</span>; (b) <span class="math inline">\(\sum n\sin\frac1n\)</span>; (c) <span class="math inline">\(\sum\left(1+\frac1n\right)^n\)</span>.</li><li>Gunakan kriteria Cauchy untuk menunjukkan bahwa <span class="math inline">\(\sum\frac{\cos n}{n^2}\)</span> konvergen.</li><li>Misalkan <span class="math inline">\(\sum x_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(\sum_{k=n}^\infty x_k\to0\)</span> ketika <span class="math inline">\(n\to\infty\)</span>.</li><li>Gunakan kriteria Cauchy untuk menunjukkan bahwa <span class="math inline">\(\sum\frac1{\sqrt n}\)</span> divergen.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 12–20: Deret suku tak negatif dan uji pembanding</p><ol start="12"><li>Selidiki kekonvergenan (a) <span class="math inline">\(\sum\frac1{2n+1}\)</span>; (b) <span class="math inline">\(\sum\frac n{n^3+1}\)</span>; (c) <span class="math inline">\(\sum\frac1{\sqrt{n(n+1)}}\)</span>; (d) <span class="math inline">\(\sum\frac{n+1}{n\,2^n}\)</span>.</li><li>Gunakan uji kondensasi Cauchy untuk menyelidiki <span class="math inline">\(\sum_{n\ge2}\frac1{n(\log_2n)^2}\)</span> dan <span class="math inline">\(\sum_{n\ge2}\frac1{n\log_2n}\)</span>.</li><li>Selidiki (a) <span class="math inline">\(\sum\frac{n+2}{n^3-n+5}\)</span>; (b) <span class="math inline">\(\sum\frac{\sqrt n}{n^2+1}\)</span>; (c) <span class="math inline">\(\sum\frac{2^n}{n!}\)</span>; (d) <span class="math inline">\(\sum\frac1{3^n-2^n}\)</span>.</li><li>Misalkan <span class="math inline">\(x_n\ge0\)</span> dan <span class="math inline">\(\sum x_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(\sum x_n^2\)</span> konvergen, dan beri contoh bahwa <span class="math inline">\(\sum\sqrt{x_n}\)</span> dapat divergen.</li><li>Misalkan <span class="math inline">\(x_n,y_n\ge0\)</span> dan <span class="math inline">\(\sum x_n\)</span>, <span class="math inline">\(\sum y_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(\sum\sqrt{x_ny_n}\)</span> konvergen.</li><li>Selidiki <span class="math inline">\(\sum\sin\frac1{n^2}\)</span> dan <span class="math inline">\(\sum\sin\frac1n\)</span> dengan uji pembanding limit.</li><li>Misalkan <span class="math inline">\(x_n&gt;0\)</span> turun dan <span class="math inline">\(\sum x_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(nx_n\to0\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n=0}^\infty\frac1{n!}\le3\)</span> dan <span class="math inline">\(\sum_{n=1}^\infty\frac1{n^2}&lt;2\)</span>.</li><li>Selidiki <span class="math inline">\(\sum\frac1{n^{1+1/n}}\)</span> dengan membandingkannya dengan deret harmonik.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 12–20: Deret suku tak negatif dan uji pembanding</p><ol start="12"><li>Selidiki kekonvergenan (a) <span class="math inline">\(\sum\frac1{2n+1}\)</span>; (b) <span class="math inline">\(\sum\frac n{n^3+1}\)</span>; (c) <span class="math inline">\(\sum\frac1{\sqrt{n(n+1)}}\)</span>; (d) <span class="math inline">\(\sum\frac{n+1}{n\,2^n}\)</span>.</li><li>Gunakan <a class="xr" href="#ra-deret-tak-hingga/teorema-10-5" title="Teorema 10.5, Analisis Real I, Bab 10: Pengantar Deret Tak Hingga">uji kondensasi Cauchy</a> untuk menyelidiki <span class="math inline">\(\sum_{n\ge2}\frac1{n(\log_2n)^2}\)</span> dan <span class="math inline">\(\sum_{n\ge2}\frac1{n\log_2n}\)</span>.</li><li>Selidiki (a) <span class="math inline">\(\sum\frac{n+2}{n^3-n+5}\)</span>; (b) <span class="math inline">\(\sum\frac{\sqrt n}{n^2+1}\)</span>; (c) <span class="math inline">\(\sum\frac{2^n}{n!}\)</span>; (d) <span class="math inline">\(\sum\frac1{3^n-2^n}\)</span>.</li><li>Misalkan <span class="math inline">\(x_n\ge0\)</span> dan <span class="math inline">\(\sum x_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(\sum x_n^2\)</span> konvergen, dan beri contoh bahwa <span class="math inline">\(\sum\sqrt{x_n}\)</span> dapat divergen.</li><li>Misalkan <span class="math inline">\(x_n,y_n\ge0\)</span> dan <span class="math inline">\(\sum x_n\)</span>, <span class="math inline">\(\sum y_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(\sum\sqrt{x_ny_n}\)</span> konvergen.</li><li>Selidiki <span class="math inline">\(\sum\sin\frac1{n^2}\)</span> dan <span class="math inline">\(\sum\sin\frac1n\)</span> dengan <a class="xr" href="#ra-deret-tak-hingga/teorema-10-7" title="Teorema 10.7, Analisis Real I, Bab 10: Pengantar Deret Tak Hingga">uji pembanding limit</a>.</li><li>Misalkan <span class="math inline">\(x_n&gt;0\)</span> turun dan <span class="math inline">\(\sum x_n\)</span> konvergen. Tunjukkan bahwa <span class="math inline">\(nx_n\to0\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\sum_{n=0}^\infty\frac1{n!}\le3\)</span> dan <span class="math inline">\(\sum_{n=1}^\infty\frac1{n^2}&lt;2\)</span>.</li><li>Selidiki <span class="math inline">\(\sum\frac1{n^{1+1/n}}\)</span> dengan membandingkannya dengan deret harmonik.</li></ol></div>
 <p class="note">Soal tambahan dapat ditemukan pada buku R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Subbab 3.7.</p>

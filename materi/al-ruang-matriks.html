@@ -1,16 +1,16 @@
 <p class="intro">Setiap matriks <span class="math inline">\(m\times n\)</span> menghasilkan tiga subruang yang erat kaitannya dengan sistem persamaan linear: ruang baris dan ruang solusi (ruang nol) di <span class="math inline">\(\mathbb R^n\)</span>, serta ruang kolom di <span class="math inline">\(\mathbb R^m\)</span>. Bab ini membahas ketiga ruang tersebut, hubungannya dengan penyelesaian <span class="math inline">\(A\mathbf x=\mathbf b\)</span>, dan cara menentukan basisnya dengan reduksi baris, termasuk cara memilih basis dari sekumpulan vektor.</p>
 <h2>Tiga Ruang yang Terkait dengan Matriks</h2>
 <p class="lead">Ruang kolom menentukan kapan sistem konsisten, dan ruang nol menentukan bentuk umum penyelesaiannya.</p>
-<div class="box def"><p class="lb">Definisi 10.1 (Ruang baris, ruang kolom, dan ruang nol)</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Ruang baris, ruang kolom, dan ruang nol)</p>
 <p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span> dengan vektor-vektor baris <span class="math inline">\(\mathbf r_1,\dots,\mathbf r_m\in\mathbb R^n\)</span> dan vektor-vektor kolom <span class="math inline">\(\mathbf c_1,\dots,\mathbf c_n\in\mathbb R^m\)</span>.</p><ol><li><b>Ruang baris</b> <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{row}(A)\)</span>, adalah <span class="math inline">\(\operatorname{span}\{\mathbf r_1,\dots,\mathbf r_m\}\)</span>, subruang <span class="math inline">\(\mathbb R^n\)</span>.</li><li><b>Ruang kolom</b> <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{col}(A)\)</span>, adalah <span class="math inline">\(\operatorname{span}\{\mathbf c_1,\dots,\mathbf c_n\}\)</span>, subruang <span class="math inline">\(\mathbb R^m\)</span>.</li><li><b>Ruang nol</b> atau ruang solusi <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{null}(A)\)</span>, adalah himpunan penyelesaian <span class="math inline">\(A\mathbf x=\mathbf0\)</span>, subruang <span class="math inline">\(\mathbb R^n\)</span>.</li></ol>
 </div>
-<div class="box thm"><p class="lb">Teorema 10.1 (Konsistensi dan ruang kolom)</p>
+<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1 (Konsistensi dan ruang kolom)</p>
 <p>Sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> konsisten jika dan hanya jika <span class="math inline">\(\mathbf b\in\operatorname{col}(A)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> <span class="math inline">\(A\mathbf x=x_1\mathbf c_1+\dots+x_n\mathbf c_n\)</span>. Jadi <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki penyelesaian tepat ketika <span class="math inline">\(\mathbf b\)</span> kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>, dengan koefisien berupa komponen penyelesaian.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.1</p>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\mathbf b=(5,1,4)\)</span> termuat di ruang kolom <span class="math inline">\(A=\begin{pmatrix}1&amp;2&amp;-1\\0&amp;1&amp;1\\1&amp;1&amp;2\end{pmatrix}\)</span>, lalu nyatakan <span class="math inline">\(\mathbf b\)</span> sebagai kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Reduksi baris <span class="math inline">\([A\mid\mathbf b]\)</span>:
@@ -23,17 +23,17 @@ Diperoleh <span class="math inline">\(x_3=0\)</span>, <span class="math inline">
 Bagian <span class="math inline">\(\mathbf x_0\)</span> disebut penyelesaian khusus, dan <span class="math inline">\(t_1\mathbf v_1+\dots+t_k\mathbf v_k\)</span> penyelesaian umum sistem homogennya.</p>
 <h2>Basis Ruang Baris, Ruang Kolom, dan Ruang Nol</h2>
 <p class="lead">Operasi baris elementer tidak mengubah ruang baris dan ruang nol, dan tidak mengubah hubungan kebergantungan di antara kolom-kolom.</p>
-<div class="box thm"><p class="lb">Teorema 10.2 (Pengaruh operasi baris)</p>
+<div class="box thm"><p class="lb" id="teorema-10-2">Teorema 10.2 (Pengaruh operasi baris)</p>
 <p>Operasi baris elementer tidak mengubah ruang nol dan tidak mengubah ruang baris suatu matriks.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Sistem <span class="math inline">\(A\mathbf x=\mathbf0\)</span> dan <span class="math inline">\(B\mathbf x=\mathbf0\)</span> setara jika <span class="math inline">\(B\)</span> diperoleh dari <span class="math inline">\(A\)</span> dengan operasi baris, sehingga ruang nolnya sama. Setiap baris <span class="math inline">\(B\)</span> adalah kombinasi linear baris-baris <span class="math inline">\(A\)</span>, sehingga <span class="math inline">\(\operatorname{row}(B)\subseteq\operatorname{row}(A)\)</span>; karena operasi baris dapat dibalik, juga <span class="math inline">\(\operatorname{row}(A)\subseteq\operatorname{row}(B)\)</span>.</p>
 </div>
 <p>Operasi baris <b>dapat</b> mengubah ruang kolom. Misalnya <span class="math inline">\(\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}\to\begin{pmatrix}1&amp;2\\0&amp;0\end{pmatrix}\)</span> mengubah ruang kolom dari garis <span class="math inline">\(y=2x\)</span> menjadi sumbu-<span class="math inline">\(x\)</span>. Meskipun demikian, kebergantungan di antara kolom-kolomnya tetap: jika <span class="math inline">\(B\)</span> diperoleh dari <span class="math inline">\(A\)</span> dengan operasi baris, maka <span class="math inline">\(k_1\mathbf c_1+\dots+k_n\mathbf c_n=\mathbf0\)</span> di <span class="math inline">\(A\)</span> tepat ketika persamaan yang sama berlaku untuk kolom-kolom <span class="math inline">\(B\)</span>, karena keduanya adalah sistem homogen yang setara.</p>
-<div class="box thm"><p class="lb">Teorema 10.3 (Basis dari bentuk eselon)</p>
+<div class="box thm"><p class="lb" id="teorema-10-3">Teorema 10.3 (Basis dari bentuk eselon)</p>
 <p>Jika <span class="math inline">\(R\)</span> bentuk eselon baris dari <span class="math inline">\(A\)</span>, maka:</p><ol><li>baris-baris tak nol <span class="math inline">\(R\)</span> membentuk basis <span class="math inline">\(\operatorname{row}(A)\)</span>;</li><li>kolom-kolom <b><span class="math inline">\(A\)</span></b> yang posisinya sama dengan kolom-kolom yang memuat 1 utama di <span class="math inline">\(R\)</span> membentuk basis <span class="math inline">\(\operatorname{col}(A)\)</span>;</li><li>vektor-vektor yang diperoleh dari parameter peubah bebas penyelesaian <span class="math inline">\(R\mathbf x=\mathbf0\)</span> membentuk basis <span class="math inline">\(\operatorname{null}(A)\)</span>.</li></ol>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.2</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
 <p>Tentukan basis ruang baris, ruang kolom, dan ruang nol dari
 <span class="math display">\[A=\begin{pmatrix}1&amp;2&amp;0&amp;1&amp;3\\2&amp;4&amp;1&amp;4&amp;7\\1&amp;2&amp;1&amp;3&amp;4\\-1&amp;-2&amp;1&amp;1&amp;-2\end{pmatrix}.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -48,7 +48,7 @@ sehingga ketiga vektor ini basis <span class="math inline">\(\operatorname{null}
 <h2>Memilih Basis dari Sekumpulan Vektor</h2>
 <p class="lead">Dari himpunan vektor yang merentang suatu ruang dapat dipilih basis, dan vektor yang lain dinyatakan dalam basis itu.</p>
 <p>Diberikan vektor-vektor <span class="math inline">\(\mathbf v_1,\dots,\mathbf v_k\)</span> di <span class="math inline">\(\mathbb R^n\)</span>, langkah-langkah berikut menghasilkan subhimpunan yang merupakan basis <span class="math inline">\(\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}\)</span>:</p><ol><li>susun matriks <span class="math inline">\(A\)</span> yang kolom-kolomnya <span class="math inline">\(\mathbf v_1,\dots,\mathbf v_k\)</span>;</li><li>reduksi <span class="math inline">\(A\)</span> menjadi bentuk eselon baris tereduksi <span class="math inline">\(R\)</span>;</li><li>kolom-kolom <span class="math inline">\(R\)</span> yang memuat 1 utama menunjukkan vektor-vektor yang dipilih sebagai basis;</li><li>setiap kolom lain <span class="math inline">\(R\)</span> dinyatakan sebagai kombinasi linear kolom-kolom 1 utama; persamaan yang sama berlaku untuk vektor-vektor <span class="math inline">\(\mathbf v_j\)</span>.</li></ol>
-<div class="box ex"><p class="lb">Contoh 10.3</p>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
 <p>Diberikan <span class="math inline">\(\mathbf v_1=(1,0,2,1)\)</span>, <span class="math inline">\(\mathbf v_2=(2,1,3,1)\)</span>, <span class="math inline">\(\mathbf v_3=(0,1,-1,-1)\)</span>, <span class="math inline">\(\mathbf v_4=(1,1,2,2)\)</span>. Pilih basis rentangnya dari vektor-vektor tersebut dan nyatakan vektor lain dalam basis itu.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{pmatrix}1&amp;2&amp;0&amp;1\\0&amp;1&amp;1&amp;1\\2&amp;3&amp;-1&amp;2\\1&amp;1&amp;-1&amp;2\end{pmatrix}\to\begin{pmatrix}1&amp;0&amp;-2&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0\end{pmatrix}.\]</span>
@@ -57,7 +57,7 @@ Satu utama di kolom 1, 2, dan 4, jadi <span class="math inline">\(\{\mathbf v_1,
 Pemeriksaan: <span class="math inline">\(-2(1,0,2,1)+(2,1,3,1)=(0,1,-1,-1)\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.4</p>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
 <p>Tentukan basis subruang <span class="math inline">\(W=\operatorname{span}\{1+x,\;2+x-x^2,\;1-x^2,\;x+x^2\}\)</span> di <span class="math inline">\(P_2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Gunakan vektor koordinat relatif terhadap <span class="math inline">\(\{1,x,x^2\}\)</span>: <span class="math inline">\((1,1,0)\)</span>, <span class="math inline">\((2,1,-1)\)</span>, <span class="math inline">\((1,0,-1)\)</span>, <span class="math inline">\((0,1,1)\)</span>. Matriks berkolom keempat vektor ini direduksi menjadi

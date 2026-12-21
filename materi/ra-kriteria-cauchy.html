@@ -1,30 +1,30 @@
-<p class="intro">Teorema Kekonvergenan Monoton hanya berlaku untuk barisan monoton. Kriteria Cauchy memberikan syarat kekonvergenan untuk barisan sebarang yang hanya memakai jarak antarsuku, tanpa menyebut limitnya. Bab ini membuktikan kriteria itu, memakainya untuk barisan kontraktif, lalu membahas barisan yang divergen secara teratur ke <span class="math inline">\(+\infty\)</span> atau <span class="math inline">\(-\infty\)</span>.</p>
+<p class="intro"><a class="xr" href="#ra-barisan-monoton/teorema-7-1" title="Teorema 7.1, Analisis Real I, Bab 7: Barisan Monoton">Teorema Kekonvergenan Monoton</a> hanya berlaku untuk barisan monoton. Kriteria Cauchy memberikan syarat kekonvergenan untuk barisan sebarang yang hanya memakai jarak antarsuku, tanpa menyebut limitnya. Bab ini membuktikan kriteria itu, memakainya untuk barisan kontraktif, lalu membahas barisan yang divergen secara teratur ke <span class="math inline">\(+\infty\)</span> atau <span class="math inline">\(-\infty\)</span>.</p>
 <h2>Barisan Cauchy</h2>
 <p class="lead">Kekonvergenan dapat dibuktikan hanya dari kedekatan suku-suku satu sama lain, tanpa mengetahui limitnya.</p>
-<div class="box def"><p class="lb">Definisi 9.1 (Barisan Cauchy)</p>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Barisan Cauchy)</p>
 <p>Barisan <span class="math inline">\((x_n)\)</span> disebut <b>barisan Cauchy</b> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(H(\varepsilon)\)</span> sehingga <span class="math inline">\(|x_n-x_m|&lt;\varepsilon\)</span> untuk setiap <span class="math inline">\(n,m\ge H(\varepsilon)\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Lemma 9.1 (Konvergen berakibat Cauchy, dan Cauchy berakibat terbatas)</p>
+<div class="box thm"><p class="lb" id="lemma-9-1">Lemma 9.1 (Konvergen berakibat Cauchy, dan Cauchy berakibat terbatas)</p>
 <p>Setiap barisan konvergen adalah barisan Cauchy, dan setiap barisan Cauchy terbatas.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(x_n\to x\)</span>, pilih <span class="math inline">\(K\)</span> dengan <span class="math inline">\(|x_n-x|&lt;\varepsilon/2\)</span> untuk <span class="math inline">\(n\ge K\)</span>; maka <span class="math inline">\(|x_n-x_m|&lt;\varepsilon\)</span> untuk <span class="math inline">\(n,m\ge K\)</span>. Jika <span class="math inline">\((x_n)\)</span> Cauchy, ambil <span class="math inline">\(\varepsilon=1\)</span> dan <span class="math inline">\(H=H(1)\)</span>; untuk <span class="math inline">\(n\ge H\)</span>, <span class="math inline">\(|x_n|\le|x_H|+1\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 9.1 (Kriteria kekonvergenan Cauchy)</p>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1 (Kriteria kekonvergenan Cauchy)</p>
 <p>Barisan bilangan real konvergen jika dan hanya jika merupakan barisan Cauchy.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\((x_n)\)</span> Cauchy. Barisan ini terbatas, sehingga menurut Teorema Bolzano–Weierstrass ada subbarisan <span class="math inline">\(x_{n_k}\to x\)</span>. Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, pilih <span class="math inline">\(H\)</span> dengan <span class="math inline">\(|x_n-x_m|&lt;\varepsilon/2\)</span> untuk <span class="math inline">\(n,m\ge H\)</span>, dan pilih <span class="math inline">\(k\)</span> dengan <span class="math inline">\(n_k\ge H\)</span> dan <span class="math inline">\(|x_{n_k}-x|&lt;\varepsilon/2\)</span>. Untuk <span class="math inline">\(n\ge H\)</span>, <span class="math inline">\(|x_n-x|\le|x_n-x_{n_k}|+|x_{n_k}-x|&lt;\varepsilon\)</span>.</p>
+<p><i>Bukti.</i> Misalkan <span class="math inline">\((x_n)\)</span> Cauchy. Barisan ini terbatas, sehingga menurut <a class="xr" href="#ra-subbarisan/teorema-8-4" title="Teorema 8.4, Analisis Real I, Bab 8: Subbarisan dan Teorema Bolzano–Weierstrass">Teorema Bolzano–Weierstrass</a> ada subbarisan <span class="math inline">\(x_{n_k}\to x\)</span>. Untuk <span class="math inline">\(\varepsilon&gt;0\)</span>, pilih <span class="math inline">\(H\)</span> dengan <span class="math inline">\(|x_n-x_m|&lt;\varepsilon/2\)</span> untuk <span class="math inline">\(n,m\ge H\)</span>, dan pilih <span class="math inline">\(k\)</span> dengan <span class="math inline">\(n_k\ge H\)</span> dan <span class="math inline">\(|x_{n_k}-x|&lt;\varepsilon/2\)</span>. Untuk <span class="math inline">\(n\ge H\)</span>, <span class="math inline">\(|x_n-x|\le|x_n-x_{n_k}|+|x_{n_k}-x|&lt;\varepsilon\)</span>.</p>
 </div>
 <p>Bukti ini memakai Teorema Bolzano–Weierstrass, yang bergantung pada sifat kelengkapan. Di <span class="math inline">\(\mathbb Q\)</span> kriteria Cauchy tidak berlaku: barisan desimal <span class="math inline">\(1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\dots\)</span> yang menuju <span class="math inline">\(\sqrt2\)</span> adalah barisan Cauchy bilangan rasional, karena dua suku setelah suku ke-<span class="math inline">\(n\)</span> berselisih kurang dari <span class="math inline">\(10^{-n+1}\)</span>, tetapi tidak memiliki limit di <span class="math inline">\(\mathbb Q\)</span>. Jadi kriteria Cauchy adalah salah satu bentuk setara sifat kelengkapan <span class="math inline">\(\mathbb R\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 9.1</p>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
 <p>Selidiki apakah barisan berikut Cauchy: (a) <span class="math inline">\(h_n=1+\frac12+\dots+\frac1n\)</span>; (b) <span class="math inline">\(y_n=1-\frac12+\frac13-\dots+\frac{(-1)^{n+1}}n\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) <span class="math inline">\(h_{2n}-h_n=\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12\)</span> untuk setiap <span class="math inline">\(n\)</span>. Jadi untuk <span class="math inline">\(\varepsilon=\frac12\)</span> tidak ada <span class="math inline">\(H\)</span> yang memenuhi syarat Cauchy; barisan ini bukan barisan Cauchy, sesuai dengan kedivergenannya.
 (b) Untuk <span class="math inline">\(m&gt;n\)</span>, <span class="math inline">\(y_m-y_n=(-1)^{n}\left(\frac1{n+1}-\frac1{n+2}+\frac1{n+3}-\cdots\pm\frac1m\right)\)</span>. Dengan mengelompokkan suku berpasangan, besaran di dalam kurung terletak di antara 0 dan <span class="math inline">\(\frac1{n+1}\)</span>. Jadi <span class="math inline">\(|y_m-y_n|&lt;\frac1n\)</span>, dan barisan ini Cauchy, sehingga konvergen.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.2</p>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
 <p>Tunjukkan langsung dari definisi bahwa <span class="math inline">\(x_n=\frac{n+1}{n}\)</span> adalah barisan Cauchy, dan tunjukkan bahwa <span class="math inline">\(s_n=\sum_{k=1}^n\frac1{k^2}\)</span> juga barisan Cauchy.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(m,n\ge H\)</span>, <span class="math inline">\(|x_n-x_m|=\left|\frac1n-\frac1m\right|\le\frac1n+\frac1m\le\frac2H\)</span>. Jadi pilih <span class="math inline">\(H&gt;\frac2\varepsilon\)</span>.
@@ -36,10 +36,10 @@ Pilih <span class="math inline">\(H&gt;\frac1\varepsilon\)</span>.</p>
 <p>Syarat <span class="math inline">\(|x_{n+1}-x_n|\to0\)</span> <b>tidak cukup</b> untuk barisan Cauchy. Untuk <span class="math inline">\(x_n=\sqrt n\)</span>, <span class="math inline">\(x_{n+1}-x_n=\frac1{\sqrt{n+1}+\sqrt n}\to0\)</span>, tetapi <span class="math inline">\(x_{4n}-x_n=\sqrt n\)</span> tidak terbatas. Deret harmonik juga contoh seperti itu. Definisi Cauchy menuntut kedekatan untuk <b>semua</b> pasangan <span class="math inline">\(m,n\ge H\)</span>, bukan hanya suku yang berurutan.</p>
 <h2>Barisan Kontraktif</h2>
 <p class="lead">Barisan yang selisih suku berurutannya menyusut dengan faktor tetap kurang dari 1 adalah barisan Cauchy.</p>
-<div class="box def"><p class="lb">Definisi 9.2 (Barisan kontraktif)</p>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Barisan kontraktif)</p>
 <p>Barisan <span class="math inline">\((x_n)\)</span> disebut <b>kontraktif</b> jika ada konstanta <span class="math inline">\(0&lt;C&lt;1\)</span> sehingga <span class="math inline">\(|x_{n+2}-x_{n+1}|\le C|x_{n+1}-x_n|\)</span> untuk setiap <span class="math inline">\(n\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 9.2 (Barisan kontraktif konvergen)</p>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Barisan kontraktif konvergen)</p>
 <p>Setiap barisan kontraktif adalah barisan Cauchy, sehingga konvergen. Jika <span class="math inline">\(x^\ast\)</span> limitnya, maka
 <span class="math display">\[|x^\ast-x_n|\le\frac{C^{n-1}}{1-C}|x_2-x_1|\qquad\text{dan}\qquad|x^\ast-x_n|\le\frac C{1-C}|x_n-x_{n-1}|.\]</span></p>
 </div>
@@ -48,7 +48,7 @@ Pilih <span class="math inline">\(H&gt;\frac1\varepsilon\)</span>.</p>
 <span class="math display">\[|x_m-x_n|\le|x_m-x_{m-1}|+\dots+|x_{n+1}-x_n|\le(C^{m-2}+\dots+C^{n-1})|x_2-x_1|&lt;\frac{C^{n-1}}{1-C}|x_2-x_1|.\]</span>
 Ruas kanan menuju 0, sehingga barisan Cauchy. Dengan <span class="math inline">\(m\to\infty\)</span> diperoleh taksiran pertama; taksiran kedua diperoleh dengan cara yang sama dimulai dari <span class="math inline">\(|x_{n+1}-x_n|\le C|x_n-x_{n-1}|\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.3</p>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
 <p>Misalkan <span class="math inline">\(x_1=1\)</span> dan <span class="math inline">\(x_{n+1}=\dfrac1{2+x_n}\)</span>. Tunjukkan bahwa <span class="math inline">\((x_n)\)</span> konvergen dan tentukan limitnya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Semua suku positif, sehingga
@@ -56,15 +56,15 @@ Ruas kanan menuju 0, sehingga barisan Cauchy. Dengan <span class="math inline">\
 Jadi barisan kontraktif dengan <span class="math inline">\(C=\frac14\)</span> dan konvergen ke suatu <span class="math inline">\(x\ge0\)</span>. Limitnya memenuhi <span class="math inline">\(x=\frac1{2+x}\)</span>, yaitu <span class="math inline">\(x^2+2x-1=0\)</span>, sehingga <span class="math inline">\(x=\sqrt2-1\)</span>. Karena <span class="math inline">\(|x_2-x_1|=\frac23\)</span>, taksiran galat memberikan <span class="math inline">\(|x^\ast-x_n|\le\frac43\cdot4^{-(n-1)}\cdot\frac23\)</span>; untuk <span class="math inline">\(n=8\)</span>, galatnya kurang dari <span class="math inline">\(6\cdot10^{-5}\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 9.4</p>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
 <p>Misalkan <span class="math inline">\(x_1=2\)</span> dan <span class="math inline">\(x_{n+1}=1+\frac1{x_n}\)</span>. Tunjukkan bahwa <span class="math inline">\((x_n)\)</span> kontraktif dan tentukan limitnya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan induksi, <span class="math inline">\(\frac32\le x_n\le2\)</span>: jika <span class="math inline">\(x_n\in\left[\frac32,2\right]\)</span>, maka <span class="math inline">\(x_{n+1}\in\left[\frac32,\frac53\right]\)</span>. Maka
 <span class="math display">\[|x_{n+2}-x_{n+1}|=\left|\frac1{x_{n+1}}-\frac1{x_n}\right|=\frac{|x_n-x_{n+1}|}{x_nx_{n+1}}\le\frac49|x_{n+1}-x_n|.\]</span>
-Jadi barisan kontraktif dengan <span class="math inline">\(C=\frac49\)</span> dan konvergen ke <span class="math inline">\(x\ge\frac32\)</span> yang memenuhi <span class="math inline">\(x=1+\frac1x\)</span>, yaitu <span class="math inline">\(x=\frac{1+\sqrt5}2\)</span>, rasio emas. Barisan ini bukan monoton: <span class="math inline">\(2;\ 1{,}5;\ 1{,}667;\ 1{,}6;\ 1{,}625;\dots\)</span> berselang-seling di sekitar limitnya, sehingga Teorema Kekonvergenan Monoton tidak dapat dipakai langsung.</p>
+Jadi barisan kontraktif dengan <span class="math inline">\(C=\frac49\)</span> dan konvergen ke <span class="math inline">\(x\ge\frac32\)</span> yang memenuhi <span class="math inline">\(x=1+\frac1x\)</span>, yaitu <span class="math inline">\(x=\frac{1+\sqrt5}2\)</span>, rasio emas. Barisan ini bukan monoton: <span class="math inline">\(2;\ 1{,}5;\ 1{,}667;\ 1{,}6;\ 1{,}625;\dots\)</span> berselang-seling di sekitar limitnya, sehingga <a class="xr" href="#ra-barisan-monoton/teorema-7-1" title="Teorema 7.1, Analisis Real I, Bab 7: Barisan Monoton">Teorema Kekonvergenan Monoton</a> tidak dapat dipakai langsung.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb">Teorema 9.3 (Selisih yang dibatasi deret geometri)</p>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Selisih yang dibatasi deret geometri)</p>
 <p>Jika ada <span class="math inline">\(M&gt;0\)</span> dan <span class="math inline">\(0&lt;r&lt;1\)</span> sehingga <span class="math inline">\(|x_{n+1}-x_n|\le Mr^n\)</span> untuk setiap <span class="math inline">\(n\)</span>, maka <span class="math inline">\((x_n)\)</span> adalah barisan Cauchy.</p>
 </div>
 <div class="box pf-b">
@@ -72,28 +72,28 @@ Jadi barisan kontraktif dengan <span class="math inline">\(C=\frac49\)</span> da
 </div>
 <h2>Barisan Divergen Sejati</h2>
 <p class="lead">Beberapa barisan divergen dengan cara yang teratur, yaitu menuju <span class="math inline">\(+\infty\)</span> atau <span class="math inline">\(-\infty\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 9.3 (Divergen ke tak hingga)</p>
+<div class="box def"><p class="lb" id="definisi-9-3">Definisi 9.3 (Divergen ke tak hingga)</p>
 <p>Barisan <span class="math inline">\((x_n)\)</span> <b>menuju</b> <span class="math inline">\(+\infty\)</span>, ditulis <span class="math inline">\(\lim x_n=+\infty\)</span>, jika untuk setiap <span class="math inline">\(\alpha\in\mathbb R\)</span> ada <span class="math inline">\(K(\alpha)\)</span> sehingga <span class="math inline">\(x_n&gt;\alpha\)</span> untuk setiap <span class="math inline">\(n\ge K(\alpha)\)</span>. Definisi <span class="math inline">\(\lim x_n=-\infty\)</span> serupa dengan <span class="math inline">\(x_n&lt;\beta\)</span>. Barisan seperti itu disebut <b>divergen sejati</b>.</p>
 </div>
 <p>Misalnya, <span class="math inline">\(n^2\to+\infty\)</span> dan <span class="math inline">\(\sqrt n\to+\infty\)</span>; untuk <span class="math inline">\(c&gt;1\)</span>, tulis <span class="math inline">\(c=1+b\)</span> dengan <span class="math inline">\(b&gt;0\)</span>; menurut Bernoulli <span class="math inline">\(c^n\ge1+nb\)</span>, sehingga <span class="math inline">\(c^n\to+\infty\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 9.4 (Barisan monoton tak terbatas)</p>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4 (Barisan monoton tak terbatas)</p>
 <p>Barisan monoton divergen sejati jika dan hanya jika tidak terbatas. Barisan naik yang tidak terbatas menuju <span class="math inline">\(+\infty\)</span>, dan barisan turun yang tidak terbatas menuju <span class="math inline">\(-\infty\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 9.5 (Pembandingan barisan divergen sejati)</p>
+<div class="box thm"><p class="lb" id="teorema-9-5">Teorema 9.5 (Pembandingan barisan divergen sejati)</p>
 <ol><li>Jika <span class="math inline">\(x_n\le y_n\)</span> untuk setiap <span class="math inline">\(n\)</span> dan <span class="math inline">\(x_n\to+\infty\)</span>, maka <span class="math inline">\(y_n\to+\infty\)</span>.</li><li>Jika <span class="math inline">\(x_n,y_n&gt;0\)</span> dan <span class="math inline">\(\lim\frac{x_n}{y_n}=L\)</span> dengan <span class="math inline">\(0&lt;L&lt;\infty\)</span>, maka <span class="math inline">\(x_n\to+\infty\)</span> jika dan hanya jika <span class="math inline">\(y_n\to+\infty\)</span>.</li></ol>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Butir 1 langsung dari definisi. Untuk butir 2, ada <span class="math inline">\(K\)</span> dengan <span class="math inline">\(\frac L2&lt;\frac{x_n}{y_n}&lt;\frac{3L}2\)</span> untuk <span class="math inline">\(n\ge K\)</span>, sehingga <span class="math inline">\(\frac L2y_n&lt;x_n&lt;\frac{3L}2y_n\)</span>, lalu gunakan butir 1.</p>
 </div>
 <p>Misalnya, <span class="math inline">\(\frac{n^2+1}{n+3}\to+\infty\)</span>, karena perbandingannya dengan <span class="math inline">\(n\)</span> menuju 1. Barisan <span class="math inline">\((-1)^nn\)</span> tidak terbatas tetapi tidak divergen sejati.</p>
-<div class="box thm"><p class="lb">Teorema 9.6 (Kebalikan dan aritmetika limit tak hingga)</p>
+<div class="box thm"><p class="lb" id="teorema-9-6">Teorema 9.6 (Kebalikan dan aritmetika limit tak hingga)</p>
 <ol><li>Jika <span class="math inline">\(x_n&gt;0\)</span>, maka <span class="math inline">\(x_n\to+\infty\)</span> jika dan hanya jika <span class="math inline">\(\frac1{x_n}\to0\)</span>.</li><li>Jika <span class="math inline">\(x_n\to+\infty\)</span> dan <span class="math inline">\((y_n)\)</span> terbatas di bawah, maka <span class="math inline">\(x_n+y_n\to+\infty\)</span>.</li><li>Jika <span class="math inline">\(x_n\to+\infty\)</span> dan ada <span class="math inline">\(c&gt;0\)</span> dengan <span class="math inline">\(y_n\ge c\)</span> untuk <span class="math inline">\(n\)</span> cukup besar, maka <span class="math inline">\(x_ny_n\to+\infty\)</span>.</li></ol>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> (1) <span class="math inline">\(x_n&gt;\alpha\)</span> dengan <span class="math inline">\(\alpha&gt;0\)</span> setara dengan <span class="math inline">\(0&lt;\frac1{x_n}&lt;\frac1\alpha\)</span>. (2) Jika <span class="math inline">\(y_n\ge b\)</span>, maka untuk <span class="math inline">\(\alpha\)</span> sebarang, <span class="math inline">\(x_n&gt;\alpha-b\)</span> untuk <span class="math inline">\(n\)</span> cukup besar, sehingga <span class="math inline">\(x_n+y_n&gt;\alpha\)</span>. (3) Untuk <span class="math inline">\(\alpha&gt;0\)</span>, <span class="math inline">\(x_n&gt;\frac\alpha c\)</span> untuk <span class="math inline">\(n\)</span> cukup besar, sehingga <span class="math inline">\(x_ny_n&gt;\alpha\)</span>.</p>
 </div>
 <p>Bentuk <span class="math inline">\(\infty-\infty\)</span> dan <span class="math inline">\(0\cdot\infty\)</span> tidak tentu. Untuk <span class="math inline">\(x_n=n\)</span>, barisan <span class="math inline">\(y_n=-n+c\)</span>, <span class="math inline">\(y_n=-n^2\)</span>, dan <span class="math inline">\(y_n=-n+(-1)^n\)</span> semuanya menuju <span class="math inline">\(-\infty\)</span>, tetapi <span class="math inline">\(x_n+y_n\)</span> berturut-turut menuju <span class="math inline">\(c\)</span>, menuju <span class="math inline">\(-\infty\)</span>, dan divergen tanpa menuju tak hingga.</p>
-<div class="box ex"><p class="lb">Contoh 9.5</p>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
 <p>Tunjukkan bahwa (a) <span class="math inline">\(\frac{n!}{2^n}\to+\infty\)</span>; (b) <span class="math inline">\(\sqrt{n^2+n}-n\)</span> tidak menuju <span class="math inline">\(+\infty\)</span>, padahal kedua sukunya menuju <span class="math inline">\(+\infty\)</span>; (c) <span class="math inline">\(\frac{n^2-3n}{n+5}\to+\infty\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Untuk <span class="math inline">\(n\ge4\)</span>, <span class="math inline">\(\frac{n!}{2^n}=\frac{4!}{2^4}\cdot\frac52\cdot\frac62\cdots\frac n2\ge\frac32\left(\frac52\right)^{n-4}\)</span>, dan <span class="math inline">\(\left(\frac52\right)^{n-4}\to+\infty\)</span>.

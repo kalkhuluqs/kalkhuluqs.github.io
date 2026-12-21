@@ -1,8 +1,8 @@
-<p class="intro">Bab sebelumnya menunjukkan bahwa deret pangkat mendefinisikan fungsi yang dapat diturunkan berkali-kali. Bab ini menjawab pertanyaan sebaliknya: jika sebuah fungsi dapat diturunkan berkali-kali, deret pangkat manakah yang mewakilinya, dan kapan deret itu benar-benar konvergen ke fungsi tersebut? Jawabannya adalah deret Taylor. Bab ini membahas polinomial dan deret Taylor, Teorema Taylor beserta sisanya, deret binomial, dan beberapa penerapan deret Taylor.</p>
+<p class="intro"><a class="xr" href="#kd-deret-pangkat" title="Kalkulus Diferensial, Bab 18: Deret Pangkat">Bab sebelumnya</a> menunjukkan bahwa deret pangkat mendefinisikan fungsi yang dapat diturunkan berkali-kali. Bab ini menjawab pertanyaan sebaliknya: jika sebuah fungsi dapat diturunkan berkali-kali, deret pangkat manakah yang mewakilinya, dan kapan deret itu benar-benar konvergen ke fungsi tersebut? Jawabannya adalah deret Taylor. Bab ini membahas polinomial dan deret Taylor, <a class="xr" href="#kd-deret-taylor/teorema-19-1" title="Teorema 19.1, Kalkulus Diferensial, Bab 19: Deret Taylor">Teorema Taylor</a> beserta sisanya, deret binomial, dan beberapa penerapan deret Taylor.</p>
 <h2>Deret Taylor dan Maclaurin</h2>
 <p class="lead">Jika sebuah fungsi dinyatakan oleh deret pangkat, koefisien-koefisiennya ditentukan oleh turunan-turunan fungsi itu di titik pusat.</p>
 <p>Misalkan <span class="math inline">\(f(x)=\sum_{n=0}^\infty c_n(x-a)^n\)</span> pada suatu interval di sekitar <span class="math inline">\(a\)</span>. Menurunkan suku demi suku sebanyak <span class="math inline">\(k\)</span> kali lalu mensubstitusi <span class="math inline">\(x=a\)</span> memberikan <span class="math inline">\(f^{(k)}(a)=k!\,c_k\)</span>. Jadi koefisiennya harus <span class="math inline">\(c_k=\dfrac{f^{(k)}(a)}{k!}\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 19.1 (Deret Taylor)</p>
+<div class="box def"><p class="lb" id="definisi-19-1">Definisi 19.1 (Deret Taylor)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> memiliki turunan semua orde pada interval yang memuat <span class="math inline">\(a\)</span>. <b>Deret Taylor</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(x=a\)</span> adalah
 <span class="math display">\[\sum_{k=0}^\infty\frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots.\]</span>
 Deret Taylor di <span class="math inline">\(a=0\)</span> disebut <b>deret Maclaurin</b>. Jumlah parsial
@@ -11,7 +11,7 @@ disebut <b>polinomial Taylor berorde <span class="math inline">\(n\)</span></b> 
 </div>
 <p>Polinomial Taylor berorde 1 adalah linearisasi <span class="math inline">\(f\)</span> di <span class="math inline">\(a\)</span>. Polinomial Taylor berorde <span class="math inline">\(n\)</span> adalah satu-satunya polinomial berderajat paling tinggi <span class="math inline">\(n\)</span> yang nilai dan <span class="math inline">\(n\)</span> turunan pertamanya di <span class="math inline">\(a\)</span> sama dengan milik <span class="math inline">\(f\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kd19-1.svg" alt="Grafik sin x bersama polinomial Taylor berorde 1, 3, 5, dan 7 di sekitar 0"><figcaption>Polinomial Maclaurin <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_3\)</span>, <span class="math inline">\(P_5\)</span>, dan <span class="math inline">\(P_7\)</span> untuk <span class="math inline">\(\sin x\)</span> menghampiri <span class="math inline">\(\sin x\)</span> pada interval yang makin lebar.</figcaption></figure>
-<div class="box ex"><p class="lb">Contoh 19.1</p>
+<div class="box ex"><p class="lb" id="contoh-19-1">Contoh 19.1</p>
 <p>Tentukan deret Maclaurin <span class="math inline">\(e^x\)</span>, <span class="math inline">\(\sin x\)</span>, dan <span class="math inline">\(\cos x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(f(x)=e^x\)</span>, semua turunannya <span class="math inline">\(e^x\)</span>, sehingga <span class="math inline">\(f^{(k)}(0)=1\)</span> dan deretnya <span class="math inline">\(\sum\dfrac{x^k}{k!}\)</span>.</p>
@@ -20,7 +20,7 @@ disebut <b>polinomial Taylor berorde <span class="math inline">\(n\)</span></b> 
 Untuk <span class="math inline">\(\cos x\)</span>, pola turunannya <span class="math inline">\(1,0,-1,0,\ldots\)</span>, sehingga deretnya <span class="math inline">\(\displaystyle\sum_{k=0}^\infty\frac{(-1)^kx^{2k}}{(2k)!}\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 19.2</p>
+<div class="box ex"><p class="lb" id="contoh-19-2">Contoh 19.2</p>
 <p>Tentukan polinomial Taylor berorde 3 untuk <span class="math inline">\(f(x)=\ln x\)</span> di <span class="math inline">\(a=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f(1)=0\)</span>, <span class="math inline">\(f'(x)=x^{-1}\)</span>, <span class="math inline">\(f''(x)=-x^{-2}\)</span>, dan <span class="math inline">\(f'''(x)=2x^{-3}\)</span>, sehingga <span class="math inline">\(f'(1)=1\)</span>, <span class="math inline">\(f''(1)=-1\)</span>, <span class="math inline">\(f'''(1)=2\)</span>. Maka
@@ -30,23 +30,23 @@ Untuk <span class="math inline">\(\cos x\)</span>, pola turunannya <span class="
 <p>Deret Taylor sebuah fungsi tidak selalu konvergen ke fungsi tersebut. Fungsi <span class="math inline">\(f(x)=e^{-1/x^2}\)</span> untuk <span class="math inline">\(x\neq0\)</span> dan <span class="math inline">\(f(0)=0\)</span> memiliki <span class="math inline">\(f^{(k)}(0)=0\)</span> untuk semua <span class="math inline">\(k\)</span>, sehingga deret Maclaurinnya identik nol, padahal <span class="math inline">\(f(x)&gt;0\)</span> untuk <span class="math inline">\(x\neq0\)</span>. Karena itu, kekonvergenan deret Taylor ke fungsinya perlu dibuktikan.</p>
 <h2>Teorema Taylor dan Kekonvergenan</h2>
 <p class="lead">Selisih antara fungsi dan polinomial Taylornya dapat ditaksir dengan turunan berikutnya.</p>
-<div class="box thm"><p class="lb">Teorema 19.1 (Teorema Taylor)</p>
+<div class="box thm"><p class="lb" id="teorema-19-1">Teorema 19.1 (Teorema Taylor)</p>
 <p>Jika <span class="math inline">\(f\)</span> beserta <span class="math inline">\(n\)</span> turunan pertamanya kontinu pada interval <span class="math inline">\(I\)</span> yang memuat <span class="math inline">\(a\)</span>, dan <span class="math inline">\(f^{(n+1)}\)</span> ada pada interval tersebut, maka untuk setiap <span class="math inline">\(x\in I\)</span> terdapat <span class="math inline">\(c\)</span> di antara <span class="math inline">\(a\)</span> dan <span class="math inline">\(x\)</span> sehingga
 <span class="math display">\[f(x)=P_n(x)+R_n(x),\qquad R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}.\]</span></p>
 </div>
-<p>Untuk <span class="math inline">\(n=0\)</span>, teorema ini adalah Teorema Nilai Rata-Rata. Suku <span class="math inline">\(R_n(x)\)</span> disebut <b>sisa berorde <span class="math inline">\(n\)</span></b> (bentuk Lagrange). Deret Taylor <span class="math inline">\(f\)</span> konvergen ke <span class="math inline">\(f(x)\)</span> tepat ketika <span class="math inline">\(R_n(x)\to0\)</span>. Taksiran berikut sering digunakan.</p>
-<div class="box thm"><p class="lb">Teorema 19.2 (Taksiran sisa)</p>
+<p>Untuk <span class="math inline">\(n=0\)</span>, teorema ini adalah <a class="xr" href="#kd-nilai-ekstrem/teorema-10-4" title="Teorema 10.4, Kalkulus Diferensial, Bab 10: Nilai Ekstrem">Teorema Nilai Rata-Rata</a>. Suku <span class="math inline">\(R_n(x)\)</span> disebut <b>sisa berorde <span class="math inline">\(n\)</span></b> (bentuk Lagrange). Deret Taylor <span class="math inline">\(f\)</span> konvergen ke <span class="math inline">\(f(x)\)</span> tepat ketika <span class="math inline">\(R_n(x)\to0\)</span>. Taksiran berikut sering digunakan.</p>
+<div class="box thm"><p class="lb" id="teorema-19-2">Teorema 19.2 (Taksiran sisa)</p>
 <p>Jika <span class="math inline">\(\bigl|f^{(n+1)}(t)\bigr|\le M\)</span> untuk semua <span class="math inline">\(t\)</span> di antara <span class="math inline">\(a\)</span> dan <span class="math inline">\(x\)</span>, maka
 <span class="math display">\[|R_n(x)|\le M\frac{|x-a|^{n+1}}{(n+1)!}.\]</span></p>
 </div>
-<div class="box ex"><p class="lb">Contoh 19.3</p>
+<div class="box ex"><p class="lb" id="contoh-19-3">Contoh 19.3</p>
 <p>Tunjukkan bahwa deret Maclaurin <span class="math inline">\(e^x\)</span> dan <span class="math inline">\(\sin x\)</span> konvergen ke fungsinya masing-masing untuk setiap <span class="math inline">\(x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(e^x\)</span>, <span class="math inline">\(R_n(x)=\dfrac{e^c}{(n+1)!}x^{n+1}\)</span> dengan <span class="math inline">\(c\)</span> di antara 0 dan <span class="math inline">\(x\)</span>, sehingga <span class="math inline">\(|R_n(x)|\le e^{|x|}\dfrac{|x|^{n+1}}{(n+1)!}\to0\)</span>, karena <span class="math inline">\(\dfrac{|x|^m}{m!}\to0\)</span>.</p>
 <p>Untuk <span class="math inline">\(\sin x\)</span>, semua turunannya bernilai mutlak paling besar 1, sehingga <span class="math inline">\(|R_n(x)|\le\dfrac{|x|^{n+1}}{(n+1)!}\to0\)</span>. Cara yang sama berlaku untuk <span class="math inline">\(\cos x\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 19.4</p>
+<div class="box ex"><p class="lb" id="contoh-19-4">Contoh 19.4</p>
 <p>Gunakan polinomial Taylor untuk menghitung <span class="math inline">\(e\)</span> dengan kesalahan kurang dari <span class="math inline">\(10^{-5}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan <span class="math inline">\(x=1\)</span>, <span class="math inline">\(e=P_n(1)+R_n(1)\)</span> dan <span class="math inline">\(0&lt;R_n(1)=\dfrac{e^c}{(n+1)!}&lt;\dfrac{3}{(n+1)!}\)</span>. Agar <span class="math inline">\(\dfrac3{(n+1)!}&lt;10^{-5}\)</span>, cukup <span class="math inline">\((n+1)!&gt;300\,000\)</span>, yaitu <span class="math inline">\(n+1\ge9\)</span>. Dengan <span class="math inline">\(n=8\)</span>,
@@ -55,7 +55,7 @@ Untuk <span class="math inline">\(\cos x\)</span>, pola turunannya <span class="
 </div>
 <p>Karena deret Taylor sebuah fungsi tunggal, deret yang diperoleh dengan cara apa pun, misalnya substitusi, perkalian, diferensiasi, atau integrasi deret yang sudah dikenal, adalah deret Taylornya. Tabel berikut merangkum deret yang paling sering dipakai.</p>
 <div class="scroll"><table><thead><tr><th>Fungsi</th><th>Deret Maclaurin</th><th>Berlaku untuk</th></tr></thead><tbody><tr><td><span class="math inline">\(\dfrac1{1-x}\)</span></td><td><span class="math inline">\(1+x+x^2+x^3+\cdots\)</span></td><td><span class="math inline">\(-1&lt;x&lt;1\)</span></td></tr><tr><td><span class="math inline">\(e^x\)</span></td><td><span class="math inline">\(1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots\)</span></td><td>semua <span class="math inline">\(x\)</span></td></tr><tr><td><span class="math inline">\(\sin x\)</span></td><td><span class="math inline">\(x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots\)</span></td><td>semua <span class="math inline">\(x\)</span></td></tr><tr><td><span class="math inline">\(\cos x\)</span></td><td><span class="math inline">\(1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots\)</span></td><td>semua <span class="math inline">\(x\)</span></td></tr><tr><td><span class="math inline">\(\ln(1+x)\)</span></td><td><span class="math inline">\(x-\dfrac{x^2}2+\dfrac{x^3}3-\cdots\)</span></td><td><span class="math inline">\(-1&lt;x\le1\)</span></td></tr><tr><td><span class="math inline">\(\tan^{-1}x\)</span></td><td><span class="math inline">\(x-\dfrac{x^3}3+\dfrac{x^5}5-\cdots\)</span></td><td><span class="math inline">\(-1\le x\le1\)</span></td></tr></tbody></table></div>
-<div class="box ex"><p class="lb">Contoh 19.5</p>
+<div class="box ex"><p class="lb" id="contoh-19-5">Contoh 19.5</p>
 <p>Tentukan deret Maclaurin <span class="math inline">\(x^2e^{-x^2}\)</span> dan <span class="math inline">\(\cos^2x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Substitusi <span class="math inline">\(-x^2\)</span> ke deret <span class="math inline">\(e^x\)</span>, lalu kalikan dengan <span class="math inline">\(x^2\)</span>:
@@ -66,12 +66,12 @@ Untuk <span class="math inline">\(\cos^2x=\tfrac12(1+\cos2x)\)</span>, substitus
 </div>
 <h2>Deret Binomial</h2>
 <p class="lead">Ekspansi binomial untuk pangkat bilangan asli dapat diperluas ke pangkat real sembarang.</p>
-<div class="box thm"><p class="lb">Teorema 19.3 (Deret binomial)</p>
+<div class="box thm"><p class="lb" id="teorema-19-3">Teorema 19.3 (Deret binomial)</p>
 <p>Untuk setiap bilangan real <span class="math inline">\(m\)</span> dan <span class="math inline">\(-1&lt;x&lt;1\)</span>,
 <span class="math display">\[(1+x)^m=1+\sum_{k=1}^\infty\binom mkx^k,\qquad\binom mk=\frac{m(m-1)(m-2)\cdots(m-k+1)}{k!}.\]</span></p>
 </div>
 <p>Jika <span class="math inline">\(m\)</span> bilangan bulat tak negatif, koefisien <span class="math inline">\(\binom mk\)</span> bernilai nol untuk <span class="math inline">\(k&gt;m\)</span>, dan deretnya berhenti menjadi teorema binomial biasa. Untuk <span class="math inline">\(m\)</span> lainnya, deretnya tak hingga.</p>
-<div class="box ex"><p class="lb">Contoh 19.6</p>
+<div class="box ex"><p class="lb" id="contoh-19-6">Contoh 19.6</p>
 <p>Tentukan empat suku pertama deret binomial <span class="math inline">\(\sqrt{1+x}\)</span>, lalu gunakan untuk menaksir <span class="math inline">\(\sqrt{1{,}1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan <span class="math inline">\(m=\tfrac12\)</span>: <span class="math inline">\(\binom{1/2}{1}=\tfrac12\)</span>, <span class="math inline">\(\binom{1/2}{2}=\dfrac{\tfrac12\cdot(-\tfrac12)}{2}=-\tfrac18\)</span>, dan <span class="math inline">\(\binom{1/2}{3}=\dfrac{\tfrac12(-\tfrac12)(-\tfrac32)}{6}=\tfrac1{16}\)</span>. Jadi
@@ -81,8 +81,8 @@ Dengan <span class="math inline">\(x=0{,}1\)</span>: <span class="math inline">\
 </div>
 <h2>Penerapan Deret Taylor</h2>
 <p class="lead">Deret Taylor dipakai untuk menghitung limit, menghampiri integral, dan menghubungkan fungsi-fungsi dasar.</p>
-<p>Limit bentuk tak tentu sering lebih mudah dihitung dengan deret daripada dengan aturan L’Hôpital berulang.</p>
-<div class="box ex"><p class="lb">Contoh 19.7</p>
+<p>Limit bentuk tak tentu sering lebih mudah dihitung dengan deret daripada dengan <a class="xr" href="#kd-tak-tentu/teorema-15-1" title="Teorema 15.1, Kalkulus Diferensial, Bab 15: Bentuk Tak Tentu">aturan L’Hôpital</a> berulang.</p>
+<div class="box ex"><p class="lb" id="contoh-19-7">Contoh 19.7</p>
 <p>Hitung <span class="math inline">\(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\)</span> dan <span class="math inline">\(\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}\)</span> dengan deret Taylor.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(e^x-1-x=\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots\)</span>, sehingga <span class="math inline">\(\dfrac{e^x-1-x}{x^2}=\dfrac12+\dfrac x6+\cdots\to\dfrac12\)</span>.</p>
@@ -90,7 +90,7 @@ Dengan <span class="math inline">\(x=0{,}1\)</span>: <span class="math inline">\
 </details>
 </div>
 <p>Integral yang tidak memiliki antiturunan elementer, seperti <span class="math inline">\(\int e^{-x^2}dx\)</span> dan <span class="math inline">\(\int\sin(x^2)\,dx\)</span>, dapat dihampiri dengan mengintegralkan deret Taylornya suku demi suku.</p>
-<div class="box ex"><p class="lb">Contoh 19.8</p>
+<div class="box ex"><p class="lb" id="contoh-19-8">Contoh 19.8</p>
 <p>Hampirilah <span class="math inline">\(\displaystyle\int_0^1e^{-x^2}\,dx\)</span> dengan kesalahan kurang dari <span class="math inline">\(0{,}001\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(e^{-x^2}=1-x^2+\dfrac{x^4}{2!}-\dfrac{x^6}{3!}+\cdots\)</span>. Integralkan dari 0 sampai 1:

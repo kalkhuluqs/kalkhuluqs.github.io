@@ -1,13 +1,13 @@
 <p class="intro">Dalam beberapa persoalan pencacahan, satu barisan tidak dapat dihitung tanpa bantuan barisan lain yang berkaitan dengannya. Banyak untai dengan sifat tertentu, misalnya, sering bergantung pada banyak untai yang "hampir" memiliki sifat tersebut, dan sebaliknya. Hubungan timbal balik seperti itu dirumuskan sebagai sistem relasi rekurensi. Bab ini membahas cara memodelkan persoalan dengan sistem relasi rekurensi dan tiga cara menyelesaikannya, yaitu eliminasi, fungsi pembangkit, dan bentuk matriks.</p>
 <h2>Sistem Relasi Rekurensi Linear</h2>
 <p class="lead">Seperti sistem persamaan linear, sistem relasi rekurensi linear dapat diselesaikan dengan mengeliminasi salah satu barisan.</p>
-<div class="box def"><p class="lb">Definisi 10.1 (Sistem relasi rekurensi linear)</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Sistem relasi rekurensi linear)</p>
 <p>Sistem relasi rekurensi linear berorde satu untuk dua barisan <span class="math inline">\(\{a_n\}\)</span> dan <span class="math inline">\(\{b_n\}\)</span> adalah sistem berbentuk
 <span class="math display">\[\begin{cases}a_n=p\,a_{n-1}+q\,b_{n-1},\\ b_n=r\,a_{n-1}+s\,b_{n-1},\end{cases}\qquad n\ge1,\]</span>
 dengan <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(r\)</span>, dan <span class="math inline">\(s\)</span> konstanta. Sistem ini menentukan kedua barisan secara tunggal setelah <span class="math inline">\(a_0\)</span> dan <span class="math inline">\(b_0\)</span> diketahui.</p>
 </div>
 <p>Jika <span class="math inline">\(q\ne0\)</span>, persamaan pertama dapat dipakai untuk menyatakan <span class="math inline">\(b_{n-1}\)</span> dalam suku-suku <span class="math inline">\(\{a_n\}\)</span>. Substitusi ke persamaan kedua menghasilkan relasi rekurensi linear homogen berorde dua yang hanya melibatkan <span class="math inline">\(\{a_n\}\)</span>, dan relasi ini diselesaikan dengan persamaan karakteristik. Barisan <span class="math inline">\(\{b_n\}\)</span> kemudian diperoleh kembali dari persamaan pertama.</p>
-<div class="box ex"><p class="lb">Contoh 10.1</p>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
 <p>Selesaikan sistem <span class="math inline">\(a_n+2a_{n-1}-4b_{n-1}=0\)</span> dan <span class="math inline">\(b_n+5a_{n-1}-7b_{n-1}=0\)</span> untuk <span class="math inline">\(n\ge2\)</span>, dengan <span class="math inline">\(a_1=4\)</span> dan <span class="math inline">\(b_1=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari persamaan pertama, <span class="math inline">\(b_{n-1}=\tfrac14(a_n+2a_{n-1})\)</span>, sehingga <span class="math inline">\(b_n=\tfrac14(a_{n+1}+2a_n)\)</span>. Substitusi ke persamaan kedua dan perkalian dengan <span class="math inline">\(4\)</span> menghasilkan
@@ -21,7 +21,7 @@ Periksa: <span class="math inline">\(a_2=-4=-2\cdot4+4\cdot1\)</span> dan <span 
 </div>
 <h2>Memodelkan dengan Sistem Relasi Rekurensi</h2>
 <p class="lead">Sistem muncul ketika kita mengelompokkan objek ke dalam beberapa "keadaan" dan mencatat bagaimana objek berpindah dari satu keadaan ke keadaan lain ketika ukurannya bertambah.</p>
-<div class="box ex"><p class="lb">Contoh 10.2</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
 <p>Tentukan banyak untai terner (atas <span class="math inline">\(\{0,1,2\}\)</span>) dengan panjang <span class="math inline">\(n\)</span> yang memuat angka <span class="math inline">\(0\)</span> sebanyak genap.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(a_n\)</span> banyak untai dengan banyak <span class="math inline">\(0\)</span> genap dan <span class="math inline">\(b_n\)</span> banyak untai dengan banyak <span class="math inline">\(0\)</span> ganjil. Untai dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span>-nya genap diperoleh dengan menambahkan <span class="math inline">\(1\)</span> atau <span class="math inline">\(2\)</span> pada untai genap, atau menambahkan <span class="math inline">\(0\)</span> pada untai ganjil. Jadi
@@ -31,7 +31,7 @@ Menjumlahkan kedua persamaan memberikan <span class="math inline">\(a_n+b_n=3(a_
 Teknik menjumlahkan dan mengurangkan persamaan seperti ini bekerja karena sistemnya simetris.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 10.3</p>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
 <p>Tentukan banyak cara menutup papan berukuran <span class="math inline">\(3\times n\)</span> dengan domino <span class="math inline">\(1\times2\)</span> yang boleh diletakkan mendatar atau tegak.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Banyak petak <span class="math inline">\(3n\)</span> harus genap, sehingga <span class="math inline">\(n\)</span> genap. Misalkan <span class="math inline">\(f_n\)</span> banyak penutupan papan <span class="math inline">\(3\times n\)</span>, dan <span class="math inline">\(g_n\)</span> banyak penutupan papan <span class="math inline">\(3\times n\)</span> yang petak pojok kiri atasnya dibuang. Pada papan <span class="math inline">\(3\times n\)</span>, kolom paling kiri ditutup dengan salah satu dari tiga cara: tiga domino mendatar (sisanya papan <span class="math inline">\(3\times(n-2)\)</span>), atau satu domino tegak di dua petak atas dan satu domino mendatar di petak bawah, atau sebaliknya (sisanya papan <span class="math inline">\(3\times(n-1)\)</span> yang satu petak pojoknya hilang). Pada papan dengan pojok hilang, dua petak tersisa di kolom kiri ditutup satu domino tegak (sisanya <span class="math inline">\(3\times(n-1)\)</span>), atau dua domino mendatar yang memaksa satu domino mendatar lagi di baris atas (sisanya <span class="math inline">\(3\times(n-2)\)</span> dengan pojok hilang). Jadi
@@ -44,7 +44,7 @@ Dengan <span class="math inline">\(f_0=1\)</span> dan <span class="math inline">
 </div>
 <h2>Metode Fungsi Pembangkit</h2>
 <p class="lead">Setiap persamaan dalam sistem diubah menjadi persamaan aljabar, sehingga diperoleh sistem persamaan linear untuk fungsi-fungsi pembangkitnya.</p>
-<div class="box ex"><p class="lb">Contoh 10.4</p>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
 <p>Selesaikan sistem <span class="math inline">\(a_n+2a_{n-1}+4b_{n-1}=0\)</span> dan <span class="math inline">\(b_n-4a_{n-1}-6b_{n-1}=0\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(A(x)=\sum_{n\ge0}a_nx^n\)</span> dan <span class="math inline">\(B(x)=\sum_{n\ge0}b_nx^n\)</span>. Kalikan setiap persamaan dengan <span class="math inline">\(x^n\)</span> dan jumlahkan untuk <span class="math inline">\(n\ge1\)</span>. Dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span> diperoleh

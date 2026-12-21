@@ -1,7 +1,7 @@
 <p class="intro">Fungsi kompleks memetakan bilangan kompleks ke bilangan kompleks. Karena domain dan daerah hasilnya masing-masing berdimensi dua, grafik fungsi kompleks tidak dapat digambar seperti grafik fungsi real; sebagai gantinya, fungsi dipandang sebagai pemetaan dari bidang-<span class="math inline">\(z\)</span> ke bidang-<span class="math inline">\(w\)</span>. Bab ini membahas fungsi bernilai kompleks dan bagian real serta imajinernya, kemudian pemetaan-pemetaan dasar: pemetaan linear, pemetaan <span class="math inline">\(w=z^n\)</span> dan <span class="math inline">\(w=1/z\)</span>, transformasi bilinear, serta pemetaan <span class="math inline">\(w=\sin z\)</span> dan cabang akar kuadrat.</p>
 <h2>Fungsi Bernilai Kompleks</h2>
 <p class="lead">Setiap fungsi kompleks setara dengan sepasang fungsi real dua peubah.</p>
-<div class="box def"><p class="lb">Definisi 2.1 (Fungsi kompleks)</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Fungsi kompleks)</p>
 <p>Misalkan <span class="math inline">\(S\subseteq\mathbb C\)</span>. <b>Fungsi kompleks</b> <span class="math inline">\(f\)</span> pada <span class="math inline">\(S\)</span> adalah aturan yang mengaitkan setiap <span class="math inline">\(z\in S\)</span> dengan tepat satu bilangan kompleks <span class="math inline">\(w=f(z)\)</span>, ditulis <span class="math inline">\(f\colon S\to\mathbb C\)</span>. Himpunan <span class="math inline">\(S\)</span> disebut <b>domain</b> <span class="math inline">\(f\)</span>, dan <span class="math inline">\(f(S)=\{f(z):z\in S\}\)</span> disebut <b>daerah hasil</b> atau <b>bayangan</b> <span class="math inline">\(f\)</span>.</p>
 </div>
 <p>Jika fungsi diberikan dengan rumus tanpa menyebut domainnya, domainnya adalah himpunan terbesar tempat rumus itu terdefinisi, yang disebut <b>domain alamiah</b>. Fungsi <span class="math inline">\(f\)</span> disebut <b>satu-satu</b> pada <span class="math inline">\(S\)</span> jika <span class="math inline">\(f(z_1)=f(z_2)\)</span> dengan <span class="math inline">\(z_1,z_2\in S\)</span> berakibat <span class="math inline">\(z_1=z_2\)</span>. Misalnya, <span class="math inline">\(f(z)=iz\)</span> satu-satu, tetapi <span class="math inline">\(f(z)=z^2\)</span> tidak, karena <span class="math inline">\(f(i)=f(-i)=-1\)</span>. Fungsi satu-satu dan pada disebut <b>bijektif</b>.</p>
@@ -9,24 +9,24 @@
 <p>Karena <span class="math inline">\(z=x+iy\)</span> ditentukan oleh pasangan bilangan real <span class="math inline">\((x,y)\)</span>, setiap fungsi kompleks dapat ditulis
 <span class="math display">\[f(z)=u(x,y)+iv(x,y),\]</span>
 dengan <span class="math inline">\(u=\operatorname{Re}f\)</span> dan <span class="math inline">\(v=\operatorname{Im}f\)</span> fungsi real dua peubah, yang disebut <b>bagian real</b> dan <b>bagian imajiner</b> <span class="math inline">\(f\)</span>. Setiap fungsi real juga merupakan fungsi kompleks, dan fungsi kompleks dapat pula diberikan langsung dalam <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>, misalnya <span class="math inline">\(f(z)=\cos x+i\sin y\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 2.1</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
 <p>Tentukan bagian real dan imajiner <span class="math inline">\(f(z)=3z^2+7z\)</span> dan <span class="math inline">\(g(z)=|z|^2\)</span>, serta domain dan daerah hasil <span class="math inline">\(h(z)=z/|z|\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[f(x+iy)=3(x^2-y^2+2ixy)+7x+7iy=(3x^2-3y^2+7x)+i(6xy+7y),\]</span>
 sehingga <span class="math inline">\(u=3x^2-3y^2+7x\)</span> dan <span class="math inline">\(v=6xy+7y\)</span>. Untuk <span class="math inline">\(g\)</span>, <span class="math inline">\(u=x^2+y^2\)</span> dan <span class="math inline">\(v=0\)</span>; <span class="math inline">\(g\)</span> adalah fungsi bernilai real dari peubah kompleks. Domain <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> adalah <span class="math inline">\(\mathbb C\)</span>. Fungsi <span class="math inline">\(h\)</span> terdefinisi untuk <span class="math inline">\(z\neq0\)</span>, dan <span class="math inline">\(|h(z)|=1\)</span>; setiap <span class="math inline">\(w\)</span> dengan <span class="math inline">\(|w|=1\)</span> adalah <span class="math inline">\(h(w)\)</span>, sehingga daerah hasil <span class="math inline">\(h\)</span> adalah lingkaran satuan <span class="math inline">\(|w|=1\)</span>.</p>
 </details>
 </div>
-<p>Contoh penting lainnya adalah <b>fungsi eksponensial kompleks</b> <span class="math inline">\(e^z=e^x(\cos y+i\sin y)\)</span>, dengan <span class="math inline">\(u=e^x\cos y\)</span> dan <span class="math inline">\(v=e^x\sin y\)</span>, yang terdefinisi pada seluruh <span class="math inline">\(\mathbb C\)</span>. Fungsi ini dibahas mendalam pada bab berikutnya.</p>
+<p>Contoh penting lainnya adalah <b>fungsi eksponensial kompleks</b> <span class="math inline">\(e^z=e^x(\cos y+i\sin y)\)</span>, dengan <span class="math inline">\(u=e^x\cos y\)</span> dan <span class="math inline">\(v=e^x\sin y\)</span>, yang terdefinisi pada seluruh <span class="math inline">\(\mathbb C\)</span>. Fungsi ini dibahas mendalam pada <a class="xr" href="#ak-fungsi-elementer" title="Analisis Kompleks, Bab 3: Fungsi Elementer">bab berikutnya</a>.</p>
 <p>Fungsi kompleks juga dapat dipandang sebagai <b>medan vektor</b> di bidang: fungsi <span class="math inline">\(f=u+iv\)</span> bersesuaian dengan medan <span class="math inline">\(F(x,y)=u(x,y)\,\mathbf i+v(x,y)\,\mathbf j\)</span>, dan sebaliknya. Tafsiran ini sering dipakai dalam penerapan, misalnya aliran fluida dan medan listrik dua dimensi.</p>
 <h2>Pemetaan Linear</h2>
 <p class="lead">Pemetaan <span class="math inline">\(w=Az+B\)</span> adalah gabungan perbesaran, rotasi, dan translasi.</p>
 <p>Dalam membahas pemetaan, sering berguna menambahkan satu titik <span class="math inline">\(\infty\)</span> pada <span class="math inline">\(\mathbb C\)</span>. Himpunan <span class="math inline">\(\mathbb C\cup\{\infty\}\)</span> disebut <b>bidang kompleks yang diperluas</b>. Berbeda dengan garis real yang diperluas, di sini tidak ada <span class="math inline">\(-\infty\)</span>: semua arah menuju titik <span class="math inline">\(\infty\)</span> yang sama.</p>
 <p>Fungsi <span class="math inline">\(w=f(z)\)</span> dipandang sebagai pemetaan dari bidang-<span class="math inline">\(z\)</span>, dengan titik <span class="math inline">\(z=x+iy\)</span>, ke bidang-<span class="math inline">\(w\)</span>, dengan titik <span class="math inline">\(w=u+iv\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 2.2 (Dilatasi-rotasi, translasi, dan pemetaan linear)</p>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Dilatasi-rotasi, translasi, dan pemetaan linear)</p>
 <p>Untuk konstanta kompleks <span class="math inline">\(A\neq0\)</span> dan <span class="math inline">\(B\)</span>:</p><ol><li><span class="math inline">\(w=Az\)</span> disebut <b>dilatasi-rotasi</b>;</li><li><span class="math inline">\(w=z+B\)</span> disebut <b>translasi</b>;</li><li><span class="math inline">\(w=Az+B\)</span> disebut <b>pemetaan linear</b>.</li></ol>
 </div>
 <p>Tulis <span class="math inline">\(A=ae^{i\alpha}\)</span> dan <span class="math inline">\(z=re^{i\theta}\)</span>. Maka <span class="math inline">\(Az=(ar)e^{i(\alpha+\theta)}\)</span>: pemetaan <span class="math inline">\(w=Az\)</span> memperbesar (atau memperkecil) modulus dengan faktor <span class="math inline">\(a=|A|\)</span> dan memutar sejauh <span class="math inline">\(\alpha=\arg A\)</span> terhadap titik asal. Bayangan suatu daerah sebangun dengan daerah semula; khususnya garis dipetakan ke garis dan lingkaran ke lingkaran. Translasi <span class="math inline">\(w=z+B\)</span>, dengan <span class="math inline">\(B=b_1+ib_2\)</span>, memindahkan titik <span class="math inline">\((x,y)\)</span> ke <span class="math inline">\((x+b_1,y+b_2)\)</span>, sehingga bayangannya kongruen dengan daerah semula. Pemetaan linear umum adalah dilatasi-rotasi yang diikuti translasi.</p>
-<div class="box ex"><p class="lb">Contoh 2.2</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
 <p>Tentukan bayangan persegi panjang dengan titik sudut <span class="math inline">\(0\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(2+i\)</span>, dan <span class="math inline">\(i\)</span> oleh <span class="math inline">\(w=(1+i)z+2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Tulis pemetaan sebagai komposisi <span class="math inline">\(Z=(1+i)z\)</span> dan <span class="math inline">\(w=Z+2\)</span>. Karena <span class="math inline">\(1+i=\sqrt2e^{i\pi/4}\)</span>, pemetaan pertama memperbesar dengan faktor <span class="math inline">\(\sqrt2\)</span> dan memutar sejauh <span class="math inline">\(\pi/4\)</span>; pemetaan kedua menggeser dua satuan ke kanan. Bayangan titik-titik sudutnya adalah
@@ -38,7 +38,7 @@ sehingga bayangannya persegi panjang dengan titik sudut <span class="math inline
 <h2>Pemetaan <span class="math inline">\(w=z^n\)</span> dan <span class="math inline">\(w=1/z\)</span></h2>
 <p class="lead">Pangkat melipat-gandakan sudut, sedangkan kebalikan menukar bagian dalam dan luar lingkaran satuan.</p>
 <p>Dalam bentuk polar, <span class="math inline">\(w=z^n\)</span> menjadi <span class="math inline">\(\rho e^{i\phi}=r^ne^{in\theta}\)</span>: modulus dipangkatkan dan argumen dikalikan <span class="math inline">\(n\)</span>. Akibatnya, sektor <span class="math inline">\(0\le\arg z\le\pi/n\)</span> dipetakan satu-satu ke setengah bidang atas <span class="math inline">\(0\le\arg w\le\pi\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 2.3</p>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
 <p>Tentukan bayangan sektor <span class="math inline">\(S=\{z:|z|\le2,\ 0\le\arg z\le\tfrac\pi6\}\)</span> oleh <span class="math inline">\(w=z^3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Modulus dipangkatkan tiga dan argumen dikalikan tiga, sehingga
@@ -46,7 +46,7 @@ sehingga bayangannya persegi panjang dengan titik sudut <span class="math inline
 yaitu seperempat cakram berjari-jari 8 di kuadran pertama.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.4</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
 <p>Tentukan bayangan pita <span class="math inline">\(S=\{z=x+iy:2\le x\le3\}\)</span> oleh <span class="math inline">\(w=z^2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(w=x^2-y^2+2ixy\)</span>, titik <span class="math inline">\((x,y)\)</span> dipetakan ke <span class="math inline">\((u,v)=(x^2-y^2,\,2xy)\)</span>. Pada garis <span class="math inline">\(x=x_0&gt;0\)</span>, <span class="math inline">\(y=v/(2x_0)\)</span>, sehingga
@@ -68,10 +68,10 @@ dengan <span class="math inline">\(A,B,C,D\)</span> real. Untuk <span class="mat
 Substitusi rumus <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> di atas memberikan persamaan bayangannya,
 <span class="math display">\[D(u^2+v^2)+Bu-Cv+A=0,\]</span>
 yang juga menyatakan garis atau lingkaran.</p>
-<div class="box thm"><p class="lb">Teorema 2.1 (Bayangan garis dan lingkaran oleh <span class="math inline">\(w=1/z\)</span>)</p>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Bayangan garis dan lingkaran oleh <span class="math inline">\(w=1/z\)</span>)</p>
 <p>Pemetaan <span class="math inline">\(w=1/z\)</span> membawa garis dan lingkaran ke garis dan lingkaran. Lebih tepatnya:</p><ol><li>lingkaran yang tidak melalui titik asal (<span class="math inline">\(A\neq0\)</span>, <span class="math inline">\(D\neq0\)</span>) dipetakan ke lingkaran yang tidak melalui titik asal;</li><li>lingkaran yang melalui titik asal (<span class="math inline">\(A\neq0\)</span>, <span class="math inline">\(D=0\)</span>) dipetakan ke garis yang tidak melalui titik asal;</li><li>garis yang tidak melalui titik asal (<span class="math inline">\(A=0\)</span>, <span class="math inline">\(D\neq0\)</span>) dipetakan ke lingkaran yang melalui titik asal;</li><li>garis yang melalui titik asal (<span class="math inline">\(A=0\)</span>, <span class="math inline">\(D=0\)</span>) dipetakan ke garis yang melalui titik asal.</li></ol>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.5</p>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
 <p>Tentukan bayangan garis tegak <span class="math inline">\(x=c_1\)</span> dan garis datar <span class="math inline">\(y=c_2\)</span> (dengan <span class="math inline">\(c_1,c_2\neq0\)</span>), serta setengah bidang <span class="math inline">\(x\ge c_1&gt;0\)</span>, oleh <span class="math inline">\(w=1/z\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Garis <span class="math inline">\(x=c_1\)</span> berarti <span class="math inline">\(A=0\)</span>, <span class="math inline">\(B=1\)</span>, <span class="math inline">\(C=0\)</span>, <span class="math inline">\(D=-c_1\)</span>, sehingga bayangannya <span class="math inline">\(-c_1(u^2+v^2)+u=0\)</span>, atau
@@ -83,7 +83,7 @@ lingkaran yang berpusat pada sumbu-<span class="math inline">\(u\)</span> dan me
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/ak02-3.svg" alt="Garis-garis tegak dan datar di bidang-z dan bayangannya oleh w = 1/z berupa lingkaran yang melalui titik asal"><figcaption>Pemetaan <span class="math inline">\(w=1/z\)</span> membawa garis tegak dan garis datar yang tidak melalui titik asal ke lingkaran yang melalui titik asal.</figcaption></figure>
 <h2>Transformasi Bilinear</h2>
 <p class="lead">Transformasi bilinear memetakan lingkaran-dan-garis ke lingkaran-dan-garis, dan ditentukan oleh bayangan tiga titik.</p>
-<div class="box def"><p class="lb">Definisi 2.3 (Transformasi bilinear)</p>
+<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Transformasi bilinear)</p>
 <p>Transformasi
 <span class="math display">\[w=T(z)=\frac{az+b}{cz+d},\qquad ad-bc\neq0,\]</span>
 dengan <span class="math inline">\(a,b,c,d\)</span> bilangan kompleks, disebut <b>transformasi bilinear</b>, transformasi fraksional linear, atau <b>transformasi Möbius</b>.</p>
@@ -92,7 +92,7 @@ dengan <span class="math inline">\(a,b,c,d\)</span> bilangan kompleks, disebut <
 <span class="math display">\[T(z)=\frac ac+\frac{bc-ad}{c}\cdot\frac1{cz+d},\]</span>
 sehingga <span class="math inline">\(T\)</span> adalah komposisi pemetaan
 <span class="math display">\[Z=cz+d,\qquad W=\frac1Z,\qquad w=\frac ac+\frac{bc-ad}{c}W.\]</span></p>
-<div class="box thm"><p class="lb">Teorema 2.2 (Sifat transformasi bilinear)</p>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2 (Sifat transformasi bilinear)</p>
 <p>Setiap transformasi bilinear memetakan himpunan garis dan lingkaran ke himpunan garis dan lingkaran.</p>
 </div>
 <div class="box pf-b">
@@ -104,12 +104,12 @@ yang juga transformasi bilinear. Jika <span class="math inline">\(c\neq0\)</span
 <p>Komposisi dua transformasi bilinear <span class="math inline">\(T_1(z)=\frac{a_1z+b_1}{c_1z+d_1}\)</span> dan <span class="math inline">\(T_2(z)=\frac{a_2z+b_2}{c_2z+d_2}\)</span> adalah
 <span class="math display">\[T_2(T_1(z))=\frac{(a_2a_1+b_2c_1)z+(a_2b_1+b_2d_1)}{(c_2a_1+d_2c_1)z+(c_2b_1+d_2d_1)},\]</span>
 dengan determinan <span class="math inline">\((a_1d_1-b_1c_1)(a_2d_2-b_2c_2)\neq0\)</span>, sehingga juga transformasi bilinear. Koefisien-koefisien ini adalah entri hasil kali matriks <span class="math inline">\(\begin{pmatrix}a_2&amp;b_2\\c_2&amp;d_2\end{pmatrix}\begin{pmatrix}a_1&amp;b_1\\c_1&amp;d_1\end{pmatrix}\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 2.3 (Transformasi melalui tiga titik)</p>
+<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3 (Transformasi melalui tiga titik)</p>
 <p>Untuk tiga titik berbeda <span class="math inline">\(z_1,z_2,z_3\)</span> dan tiga titik berbeda <span class="math inline">\(w_1,w_2,w_3\)</span>, terdapat tepat satu transformasi bilinear yang memetakan <span class="math inline">\(z_k\)</span> ke <span class="math inline">\(w_k\)</span>, <span class="math inline">\(k=1,2,3\)</span>, yaitu yang didefinisikan secara implisit oleh
 <span class="math display">\[\frac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}.\]</span></p>
 </div>
 <p>Untuk <span class="math inline">\(z=z_1\)</span> ruas kanan nol, sehingga <span class="math inline">\(w=w_1\)</span>; untuk <span class="math inline">\(z=z_3\)</span> kedua ruas tak hingga, sehingga <span class="math inline">\(w=w_3\)</span>; dan untuk <span class="math inline">\(z=z_2\)</span> kedua ruas bernilai 1, sehingga <span class="math inline">\(w=w_2\)</span>. Jika salah satu titik adalah <span class="math inline">\(\infty\)</span>, faktor-faktor yang memuat titik itu dihapus dari rumus; misalnya untuk <span class="math inline">\(w_2=\infty\)</span> ruas kirinya menjadi <span class="math inline">\(\frac{w-w_1}{w-w_3}\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 2.6</p>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
 <p>Tentukan transformasi bilinear yang memetakan <span class="math inline">\(z_1=-1\)</span>, <span class="math inline">\(z_2=0\)</span>, <span class="math inline">\(z_3=1\)</span> ke <span class="math inline">\(w_1=-i\)</span>, <span class="math inline">\(w_2=1\)</span>, <span class="math inline">\(w_3=i\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Rumus tiga titik memberikan
@@ -121,7 +121,7 @@ Menjabarkan kedua ruas dan menyelesaikan untuk <span class="math inline">\(w\)</
 Pemeriksaan: <span class="math inline">\(z=0\mapsto1\)</span>, <span class="math inline">\(z=1\mapsto\frac{i-1}{i+1}=i\)</span>, dan <span class="math inline">\(z=-1\mapsto\frac{i+1}{i-1}=-i\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.7</p>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
 <p>Tentukan transformasi bilinear yang memetakan <span class="math inline">\(z_1=1\)</span>, <span class="math inline">\(z_2=0\)</span>, <span class="math inline">\(z_3=-1\)</span> ke <span class="math inline">\(w_1=i\)</span>, <span class="math inline">\(w_2=\infty\)</span>, <span class="math inline">\(w_3=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(w_2=\infty\)</span>, faktor yang memuat <span class="math inline">\(w_2\)</span> dihapus:
@@ -133,7 +133,7 @@ Pemeriksaan: <span class="math inline">\(z=1\mapsto\frac{2i}2=i\)</span>, <span 
 </div>
 <h2>Pemetaan <span class="math inline">\(w=\sin z\)</span> dan Cabang Akar</h2>
 <p class="lead">Fungsi sinus memetakan pita setengah tak hingga ke setengah bidang, dan akar kuadrat utama membagi dua argumen utama.</p>
-<p>Dengan rumus yang dibuktikan pada bab berikutnya, <span class="math inline">\(\sin z=\sin x\cosh y+i\cos x\sinh y\)</span>, sehingga
+<p>Dengan rumus yang dibuktikan pada <a class="xr" href="#ak-fungsi-elementer" title="Analisis Kompleks, Bab 3: Fungsi Elementer">bab berikutnya</a>, <span class="math inline">\(\sin z=\sin x\cosh y+i\cos x\sinh y\)</span>, sehingga
 <span class="math display">\[u=\sin x\cosh y,\qquad v=\cos x\sinh y.\]</span>
 Pandang pita setengah tak hingga <span class="math inline">\(S=\{x+iy:-\tfrac\pi2\le x\le\tfrac\pi2,\ y\ge0\}\)</span>.</p><ol><li>Pada alas <span class="math inline">\(y=0\)</span>, <span class="math inline">\(v=0\)</span> dan <span class="math inline">\(u=\sin x\)</span>, sehingga ruas <span class="math inline">\(-\frac\pi2\le x\le\frac\pi2\)</span> dipetakan ke <span class="math inline">\([-1,1]\)</span>.</li><li>Pada sisi <span class="math inline">\(x=\frac\pi2\)</span>, <span class="math inline">\(u=\cosh y\ge1\)</span> dan <span class="math inline">\(v=0\)</span>; pada sisi <span class="math inline">\(x=-\frac\pi2\)</span>, <span class="math inline">\(u=-\cosh y\le-1\)</span> dan <span class="math inline">\(v=0\)</span>. Jadi batas <span class="math inline">\(S\)</span> dipetakan ke seluruh sumbu real bidang-<span class="math inline">\(w\)</span>.</li><li>Pada ruas datar <span class="math inline">\(y=y_0&gt;0\)</span>, <span class="math inline">\(v=\cos x\sinh y_0\ge0\)</span> dan</li></ol><p><span class="math display">\[\frac{u^2}{\cosh^2y_0}+\frac{v^2}{\sinh^2y_0}=1,\]</span>
 yaitu setengah elips atas dengan titik potong <span class="math inline">\(u=\pm\cosh y_0\)</span> dan <span class="math inline">\(v=\sinh y_0\)</span>.

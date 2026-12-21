@@ -1,8 +1,8 @@
-<p class="intro">Bab sebelumnya memperkenalkan fungsi pembangkit sebagai alat aljabar. Bab ini memperlihatkan kekuatannya dalam memodelkan dan menyelesaikan persoalan pencacahan: membayar sejumlah uang dengan pecahan tertentu, membagi benda dengan batas atas dan batas bawah, mencacah partisi bilangan bulat, membuktikan identitas kombinatorial, serta mencacah susunan dengan fungsi pembangkit eksponensial. Pola kerjanya selalu sama: terjemahkan setiap syarat menjadi sebuah faktor, kalikan faktor-faktor itu, lalu tentukan koefisien yang diperlukan.</p>
+<p class="intro"><a class="xr" href="#md-fp" title="Matematika Diskret, Bab 5: Fungsi Pembangkit">Bab sebelumnya</a> memperkenalkan fungsi pembangkit sebagai alat aljabar. Bab ini memperlihatkan kekuatannya dalam memodelkan dan menyelesaikan persoalan pencacahan: membayar sejumlah uang dengan pecahan tertentu, membagi benda dengan batas atas dan batas bawah, mencacah partisi bilangan bulat, membuktikan identitas kombinatorial, serta mencacah susunan dengan fungsi pembangkit eksponensial. Pola kerjanya selalu sama: terjemahkan setiap syarat menjadi sebuah faktor, kalikan faktor-faktor itu, lalu tentukan koefisien yang diperlukan.</p>
 <h2>Memodelkan Persoalan Pencacahan</h2>
 <p class="lead">Setiap jenis objek menyumbang satu faktor, dan pangkat <span class="math inline">\(x\)</span> pada faktor itu mencatat banyak objek yang dipilih dari jenis tersebut.</p>
 <p>Jika banyak objek jenis ke-<span class="math inline">\(i\)</span> yang boleh dipilih termuat dalam himpunan <span class="math inline">\(S_i\)</span>, maka banyak cara memilih <span class="math inline">\(r\)</span> objek adalah koefisien <span class="math inline">\(x^r\)</span> dari <span class="math inline">\(\prod_i\sum_{e\in S_i}x^e\)</span>. Dalam persoalan uang, objek jenis ke-<span class="math inline">\(i\)</span> adalah koin bernilai <span class="math inline">\(v_i\)</span>, sehingga setiap koin menyumbang <span class="math inline">\(v_i\)</span> pada pangkat <span class="math inline">\(x\)</span>, dan faktornya adalah <span class="math inline">\(1+x^{v_i}+x^{2v_i}+\cdots=\dfrac1{1-x^{v_i}}\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 6.1</p>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
 <p>Berapa banyak cara membayar Rp<span class="math inline">\(1\,000\)</span> dengan koin Rp<span class="math inline">\(100\)</span>, Rp<span class="math inline">\(200\)</span>, dan Rp<span class="math inline">\(500\)</span>, jika urutan koin tidak diperhatikan?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dalam satuan Rp<span class="math inline">\(100\)</span>, kita mencari koefisien <span class="math inline">\(x^{10}\)</span> dari
@@ -10,8 +10,8 @@
 Koefisien ini adalah banyak penyelesaian <span class="math inline">\(a+2b+5c=10\)</span> dengan <span class="math inline">\(a,b,c\ge0\)</span>. Untuk <span class="math inline">\(c=0\)</span>, nilai <span class="math inline">\(b\)</span> dapat <span class="math inline">\(0,\ldots,5\)</span>, sehingga ada <span class="math inline">\(6\)</span> penyelesaian; untuk <span class="math inline">\(c=1\)</span>, <span class="math inline">\(a+2b=5\)</span> memberikan <span class="math inline">\(b=0,1,2\)</span>, yaitu <span class="math inline">\(3\)</span> penyelesaian; untuk <span class="math inline">\(c=2\)</span> hanya ada <span class="math inline">\(1\)</span> penyelesaian. Jadi ada <span class="math inline">\(10\)</span> cara.</p>
 </details>
 </div>
-<p>Fungsi pembangkit sangat berguna untuk batas atas, yang sulit ditangani dengan teknik bintang dan sekat. Faktor untuk <span class="math inline">\(0\le e\le m\)</span> adalah <span class="math inline">\(1+x+\cdots+x^m=\dfrac{1-x^{m+1}}{1-x}\)</span>, sehingga penjabarannya memadukan teorema binomial biasa dan teorema binomial yang diperluas.</p>
-<div class="box ex"><p class="lb">Contoh 6.2</p>
+<p>Fungsi pembangkit sangat berguna untuk batas atas, yang sulit ditangani dengan teknik bintang dan sekat. Faktor untuk <span class="math inline">\(0\le e\le m\)</span> adalah <span class="math inline">\(1+x+\cdots+x^m=\dfrac{1-x^{m+1}}{1-x}\)</span>, sehingga penjabarannya memadukan <a class="xr" href="#md-binomial/teorema-3-1" title="Teorema 3.1, Matematika Diskret, Bab 3: Koefisien Binomial">teorema binomial</a> biasa dan teorema binomial yang diperluas.</p>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
 <p>Berapa banyak penyelesaian bilangan bulat dari <span class="math inline">\(x_1+x_2+x_3=20\)</span> dengan <span class="math inline">\(0\le x_i\le8\)</span> untuk setiap <span class="math inline">\(i\)</span>?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Kita mencari koefisien <span class="math inline">\(x^{20}\)</span> dari
@@ -24,13 +24,13 @@ Sebagai pemeriksaan, substitusi <span class="math inline">\(y_i=8-x_i\)</span> m
 <p>Perhatikan bahwa penjabaran <span class="math inline">\((1-x^9)^3\)</span> menghasilkan suku-suku bertanda berselang-seling. Tanda-tanda ini persis sama dengan yang muncul pada prinsip inklusi dan eksklusi di Bab 11, ketika kita mengurangkan penyelesaian yang melanggar batas atas.</p>
 <h2>Partisi Bilangan Bulat</h2>
 <p class="lead">Menulis bilangan bulat positif sebagai jumlah bilangan bulat positif tanpa memperhatikan urutan adalah persoalan yang tampak sederhana tetapi tidak memiliki rumus tertutup. Fungsi pembangkit memberikan cara yang ampuh untuk mempelajarinya.</p>
-<div class="box def"><p class="lb">Definisi 6.1 (Partisi bilangan bulat)</p>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Partisi bilangan bulat)</p>
 <p><b>Partisi</b> bilangan bulat positif <span class="math inline">\(n\)</span> adalah cara menulis <span class="math inline">\(n\)</span> sebagai jumlah bilangan bulat positif tanpa memperhatikan urutan suku-sukunya, yang disebut <b>bagian</b>. Banyak partisi dari <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(p(n)\)</span>, dengan <span class="math inline">\(p(0)=1\)</span>.</p>
 </div>
 <p>Misalnya, <span class="math inline">\(5\)</span> memiliki tujuh partisi: <span class="math inline">\(5\)</span>, <span class="math inline">\(4+1\)</span>, <span class="math inline">\(3+2\)</span>, <span class="math inline">\(3+1+1\)</span>, <span class="math inline">\(2+2+1\)</span>, <span class="math inline">\(2+1+1+1\)</span>, dan <span class="math inline">\(1+1+1+1+1\)</span>, sehingga <span class="math inline">\(p(5)=7\)</span>. Sebuah partisi ditentukan oleh banyak bagian <span class="math inline">\(1\)</span>, banyak bagian <span class="math inline">\(2\)</span>, dan seterusnya. Bagian <span class="math inline">\(k\)</span> yang muncul <span class="math inline">\(m_k\)</span> kali menyumbang <span class="math inline">\(km_k\)</span> pada jumlah, sehingga diperoleh
 <span class="math display">\[\sum_{n\ge0}p(n)x^n=\prod_{k=1}^{\infty}\frac{1}{1-x^k}.\]</span>
 Dengan membatasi faktor-faktornya, diperoleh fungsi pembangkit untuk partisi dengan syarat tertentu. Partisi dengan bagian-bagian yang berbeda dibangkitkan oleh <span class="math inline">\(\prod_{k\ge1}(1+x^k)\)</span>, karena setiap bagian muncul paling banyak sekali, sedangkan partisi dengan bagian-bagian ganjil dibangkitkan oleh <span class="math inline">\(\prod_{k\ge1}\dfrac1{1-x^{2k-1}}\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 6.1</p>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1</p>
 <p>Untuk setiap <span class="math inline">\(n\)</span>, banyak partisi <span class="math inline">\(n\)</span> menjadi bagian-bagian yang berbeda sama dengan banyak partisi <span class="math inline">\(n\)</span> menjadi bagian-bagian ganjil.</p>
 </div>
 <div class="box pf-b">
@@ -38,7 +38,7 @@ Dengan membatasi faktor-faktornya, diperoleh fungsi pembangkit untuk partisi den
 <span class="math display">\[\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}.\]</span>
 Semua faktor <span class="math inline">\(1-x^{2k}\)</span> pada pembilang menghapus faktor-faktor berindeks genap pada penyebut, sehingga yang tersisa adalah <span class="math inline">\(\prod_{k\ge1}\dfrac1{1-x^{2k-1}}\)</span>. Kedua fungsi pembangkit sama, sehingga semua koefisiennya sama.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 6.3</p>
+<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
 <p>Periksa teorema Euler untuk <span class="math inline">\(n=7\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Partisi <span class="math inline">\(7\)</span> menjadi bagian-bagian berbeda adalah <span class="math inline">\(7\)</span>, <span class="math inline">\(6+1\)</span>, <span class="math inline">\(5+2\)</span>, <span class="math inline">\(4+3\)</span>, dan <span class="math inline">\(4+2+1\)</span>, sebanyak <span class="math inline">\(5\)</span>. Partisi <span class="math inline">\(7\)</span> menjadi bagian-bagian ganjil adalah <span class="math inline">\(7\)</span>, <span class="math inline">\(5+1+1\)</span>, <span class="math inline">\(3+3+1\)</span>, <span class="math inline">\(3+1+1+1+1\)</span>, dan <span class="math inline">\(1+1+1+1+1+1+1\)</span>, juga sebanyak <span class="math inline">\(5\)</span>.</p>
@@ -48,14 +48,14 @@ Semua faktor <span class="math inline">\(1-x^{2k}\)</span> pada pembilang mengha
 <div class="scroll"><table><thead><tr><th><span class="math inline">\(n\)</span></th><th><span class="math inline">\(0\)</span></th><th><span class="math inline">\(1\)</span></th><th><span class="math inline">\(2\)</span></th><th><span class="math inline">\(3\)</span></th><th><span class="math inline">\(4\)</span></th><th><span class="math inline">\(5\)</span></th><th><span class="math inline">\(6\)</span></th><th><span class="math inline">\(7\)</span></th><th><span class="math inline">\(8\)</span></th><th><span class="math inline">\(9\)</span></th><th><span class="math inline">\(10\)</span></th></tr></thead><tbody><tr><td><span class="math inline">\(p(n)\)</span></td><td><span class="math inline">\(1\)</span></td><td><span class="math inline">\(1\)</span></td><td><span class="math inline">\(2\)</span></td><td><span class="math inline">\(3\)</span></td><td><span class="math inline">\(5\)</span></td><td><span class="math inline">\(7\)</span></td><td><span class="math inline">\(11\)</span></td><td><span class="math inline">\(15\)</span></td><td><span class="math inline">\(22\)</span></td><td><span class="math inline">\(30\)</span></td><td><span class="math inline">\(42\)</span></td></tr></tbody></table></div>
 <h2>Membuktikan Identitas</h2>
 <p class="lead">Jika dua fungsi pembangkit sama, semua koefisiennya sama. Prinsip ini memberikan cara aljabar untuk membuktikan identitas kombinatorial.</p>
-<div class="box ex"><p class="lb">Contoh 6.4</p>
+<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
 <p>Buktikan identitas <span class="math inline">\(\displaystyle\sum_{k=0}^{n}\binom nk^2=\binom{2n}{n}\)</span> dengan fungsi pembangkit.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Koefisien <span class="math inline">\(x^n\)</span> dari <span class="math inline">\((1+x)^{2n}\)</span> adalah <span class="math inline">\(\binom{2n}n\)</span>. Di sisi lain, <span class="math inline">\((1+x)^{2n}=(1+x)^n(1+x)^n\)</span>, dan menurut aturan konvolusi koefisien <span class="math inline">\(x^n\)</span> dari hasil kali ini adalah
 <span class="math display">\[\sum_{k=0}^{n}\binom nk\binom n{n-k}=\sum_{k=0}^{n}\binom nk^2.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 6.5</p>
+<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
 <p>Buktikan bahwa <span class="math inline">\(\displaystyle\sum_{k=0}^{n}\binom{k+r}{r}=\binom{n+r+1}{r+1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ruas kiri adalah jumlah parsial dari barisan <span class="math inline">\(\binom{k+r}{r}\)</span>, yang dibangkitkan oleh <span class="math inline">\(\dfrac{1}{(1-x)^{r+1}}\)</span>. Fungsi pembangkit jumlah parsialnya adalah <span class="math inline">\(\dfrac{1}{(1-x)^{r+2}}\)</span>, yang koefisien <span class="math inline">\(x^n\)</span>-nya <span class="math inline">\(\binom{n+r+1}{n}=\binom{n+r+1}{r+1}\)</span>.</p>
@@ -66,7 +66,7 @@ Semua faktor <span class="math inline">\(1-x^{2k}\)</span> pada pembilang mengha
 <p>Banyak kata dengan panjang <span class="math inline">\(k\)</span> yang memuat <span class="math inline">\(k_1\)</span> huruf jenis pertama, <span class="math inline">\(\ldots\)</span>, <span class="math inline">\(k_n\)</span> huruf jenis ke-<span class="math inline">\(n\)</span> adalah <span class="math inline">\(\dfrac{k!}{k_1!\cdots k_n!}\)</span>. Akibatnya, jika banyak huruf jenis ke-<span class="math inline">\(i\)</span> harus termuat dalam <span class="math inline">\(S_i\)</span>, banyak kata dengan panjang <span class="math inline">\(k\)</span> adalah <span class="math inline">\(k!\)</span> kali koefisien <span class="math inline">\(x^k\)</span> dari
 <span class="math display">\[\prod_{i=1}^{n}\Bigl(\sum_{e\in S_i}\frac{x^e}{e!}\Bigr).\]</span>
 Tiga faktor yang sering dipakai adalah <span class="math inline">\(e^x\)</span> untuk huruf tanpa batasan, <span class="math inline">\(\dfrac{e^x+e^{-x}}2\)</span> untuk huruf yang muncul sebanyak bilangan genap, dan <span class="math inline">\(e^x-1\)</span> untuk huruf yang harus muncul sedikitnya sekali.</p>
-<div class="box ex"><p class="lb">Contoh 6.6</p>
+<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
 <p>Sebanyak <span class="math inline">\(k\)</span> petak dalam satu baris diwarnai merah, putih, atau biru. Berapa banyak pewarnaan dengan banyak petak merah genap dan sedikitnya satu petak putih?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Fungsi pembangkit eksponensialnya adalah
@@ -74,7 +74,7 @@ Tiga faktor yang sering dipakai adalah <span class="math inline">\(e^x\)</span> 
 Untuk <span class="math inline">\(k\ge1\)</span>, koefisien <span class="math inline">\(\dfrac{x^k}{k!}\)</span> adalah <span class="math inline">\(\dfrac{3^k-2^k+1}{2}\)</span>. Untuk <span class="math inline">\(k=2\)</span>, misalnya, diperoleh <span class="math inline">\(3\)</span> pewarnaan, yaitu <span class="math inline">\(PP\)</span>, <span class="math inline">\(PB\)</span>, dan <span class="math inline">\(BP\)</span>, dengan <span class="math inline">\(P\)</span> menyatakan putih dan <span class="math inline">\(B\)</span> biru.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 6.7</p>
+<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p>
 <p>Tentukan banyak fungsi surjektif dari himpunan berukuran <span class="math inline">\(k\)</span> ke himpunan berukuran <span class="math inline">\(n\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Fungsi surjektif dari <span class="math inline">\(\{1,\ldots,k\}\)</span> ke <span class="math inline">\(\{1,\ldots,n\}\)</span> dapat dipandang sebagai kata dengan panjang <span class="math inline">\(k\)</span> atas <span class="math inline">\(n\)</span> huruf, dengan setiap huruf muncul sedikitnya sekali. Fungsi pembangkit eksponensialnya adalah

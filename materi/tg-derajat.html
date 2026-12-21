@@ -1,49 +1,49 @@
 <p class="intro">Setelah mengenal graf dan cara menelusurinya, kita mulai mengukur graf. Ukuran paling dasar adalah derajat titik, yaitu banyak sisi yang terkait dengan titik tersebut. Meskipun derajat hanya melihat keadaan di sekitar satu titik, jumlah seluruh derajat ternyata menentukan ukuran graf, dan barisan derajat membatasi bentuk graf yang mungkin. Bab ini juga membahas cara menyajikan graf dengan matriks sehingga sifat graf dapat dihitung secara aljabar, cara membentuk graf baru dari graf yang ada, dan kapan dua graf yang digambar berbeda sebenarnya sama.</p>
 <h2>Derajat Titik dan Lemma Jabat Tangan</h2>
 <p class="lead">Derajat adalah informasi lokal, tetapi jumlah semua derajat sudah memuat informasi global tentang graf.</p>
-<div class="box def"><p class="lb">Definisi 2.1 (Derajat)</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Derajat)</p>
 <p><b>Derajat</b> titik <span class="math inline">\(v\)</span> pada graf <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(\deg v\)</span> atau <span class="math inline">\(\deg_G v\)</span>, adalah banyak sisi yang terkait dengan <span class="math inline">\(v\)</span>, dengan setiap gelung dihitung dua kali. <b>Derajat minimum</b> dan <b>derajat maksimum</b> <span class="math inline">\(G\)</span> ditulis
 <span class="math display">\[\delta(G)=\min_{v\in V(G)}\deg v,\qquad \Delta(G)=\max_{v\in V(G)}\deg v.\]</span></p>
 </div>
 <p>Pada graf sederhana, derajat sebuah titik sama dengan banyak tetangganya, yaitu <span class="math inline">\(\deg v=|N(v)|\)</span>, sehingga <span class="math inline">\(0\le\deg v\le n-1\)</span> untuk graf berorde <span class="math inline">\(n\)</span>. Titik berderajat <span class="math inline">\(0\)</span> disebut <b>titik terisolasi</b>, sedangkan titik berderajat <span class="math inline">\(1\)</span> disebut <b>titik ujung</b> atau <b>daun</b>. Titik berderajat genap dan ganjil berturut-turut disebut titik genap dan titik ganjil.</p>
-<div class="box ex"><p class="lb">Contoh 2.1</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
 <p>Gambar berikut memperlihatkan graf <span class="math inline">\(G\)</span> yang memuat sisi rangkap. Tentukan derajat setiap titik, <span class="math inline">\(\delta(G)\)</span>, dan <span class="math inline">\(\Delta(G)\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg02-001.svg" alt="Graf G dengan empat titik v1 sampai v4"><figcaption>Graf <span class="math inline">\(G\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan menghitung sisi yang terkait dengan setiap titik diperoleh <span class="math inline">\(\deg v_1=1\)</span>, <span class="math inline">\(\deg v_2=5\)</span>, <span class="math inline">\(\deg v_3=3\)</span>, dan <span class="math inline">\(\deg v_4=3\)</span>. Jadi <span class="math inline">\(\delta(G)=1\)</span> dan <span class="math inline">\(\Delta(G)=5\)</span>. Perhatikan bahwa jumlah derajatnya <span class="math inline">\(1+5+3+3=12\)</span>, tepat dua kali banyak sisi graf tersebut.</p>
 </details>
 </div>
-<p>Pengamatan terakhir pada contoh di atas bukan kebetulan. Setiap sisi memiliki dua ujung, sehingga ketika derajat semua titik dijumlahkan, setiap sisi terhitung tepat dua kali. Hasil ini adalah teorema pertama dalam teori graf dan sering disebut lemma jabat tangan: dalam sebuah pesta, jumlah banyak jabat tangan yang dilakukan setiap tamu sama dengan dua kali banyak jabat tangan yang terjadi.</p>
-<div class="box thm"><p class="lb">Teorema 2.1 (Lemma jabat tangan)</p>
+<p>Pengamatan terakhir pada contoh di atas bukan kebetulan. Setiap sisi memiliki dua ujung, sehingga ketika derajat semua titik dijumlahkan, setiap sisi terhitung tepat dua kali. Hasil ini adalah teorema pertama dalam teori graf dan sering disebut <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a>: dalam sebuah pesta, jumlah banyak jabat tangan yang dilakukan setiap tamu sama dengan dua kali banyak jabat tangan yang terjadi.</p>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Lemma jabat tangan)</p>
 <p>Untuk setiap graf <span class="math inline">\(G\)</span> berukuran <span class="math inline">\(m\)</span> berlaku
 <span class="math display">\[\sum_{v\in V(G)}\deg v=2m.\]</span></p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Hitung banyak pasangan <span class="math inline">\((v,e)\)</span> dengan <span class="math inline">\(v\)</span> titik dan <span class="math inline">\(e\)</span> sisi yang terkait dengan <span class="math inline">\(v\)</span>, dengan gelung dihitung dua kali. Jika dihitung menurut titik, banyaknya adalah <span class="math inline">\(\sum_v\deg v\)</span>. Jika dihitung menurut sisi, setiap sisi menyumbang tepat dua pasangan. Kedua cara penghitungan harus memberikan hasil yang sama.</p>
 </div>
-<div class="box thm"><p class="lb">Akibat 2.1</p>
+<div class="box thm"><p class="lb" id="akibat-2-1">Akibat 2.1</p>
 <p>Setiap graf memuat titik ganjil dalam jumlah genap.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Jumlah derajat titik genap adalah bilangan genap, dan jumlah seluruh derajat juga genap menurut Teorema 2.1. Akibatnya jumlah derajat titik ganjil genap, dan jumlah sejumlah bilangan ganjil hanya genap jika banyak suku penjumlahannya genap.</p>
+<p><i>Bukti.</i> Jumlah derajat titik genap adalah bilangan genap, dan jumlah seluruh derajat juga genap menurut <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">Teorema 2.1</a>. Akibatnya jumlah derajat titik ganjil genap, dan jumlah sejumlah bilangan ganjil hanya genap jika banyak suku penjumlahannya genap.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.2</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
 <p>Graf <span class="math inline">\(G\)</span> berorde <span class="math inline">\(25\)</span> dan berukuran <span class="math inline">\(62\)</span>. Setiap titiknya berderajat <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, atau <span class="math inline">\(6\)</span>; tepat dua titik berderajat <span class="math inline">\(4\)</span> dan sebelas titik berderajat <span class="math inline">\(6\)</span>. Berapa banyak titik berderajat <span class="math inline">\(5\)</span>?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Misalkan ada <span class="math inline">\(x\)</span> titik berderajat <span class="math inline">\(5\)</span>. Maka ada <span class="math inline">\(25-2-11-x=12-x\)</span> titik berderajat <span class="math inline">\(3\)</span>. Menurut lemma jabat tangan,
+<p>Misalkan ada <span class="math inline">\(x\)</span> titik berderajat <span class="math inline">\(5\)</span>. Maka ada <span class="math inline">\(25-2-11-x=12-x\)</span> titik berderajat <span class="math inline">\(3\)</span>. Menurut <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a>,
 <span class="math display">\[3(12-x)+4\cdot2+5x+6\cdot11=2\cdot62,\]</span>
 yaitu <span class="math inline">\(110+2x=124\)</span>. Jadi <span class="math inline">\(x=7\)</span>, dan graf tersebut memuat tujuh titik berderajat <span class="math inline">\(5\)</span>.</p>
 </details>
 </div>
 <h2>Graf Reguler</h2>
 <p class="lead">Graf yang semua titiknya berderajat sama mempunyai keteraturan yang sering memudahkan perhitungan.</p>
-<div class="box def"><p class="lb">Definisi 2.2 (Graf reguler)</p>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Graf reguler)</p>
 <p>Graf <span class="math inline">\(G\)</span> disebut <b>graf <span class="math inline">\(r\)</span>-reguler</b> jika <span class="math inline">\(\deg v=r\)</span> untuk setiap titik <span class="math inline">\(v\)</span>. Graf <span class="math inline">\(3\)</span>-reguler juga disebut <b>graf kubik</b>.</p>
 </div>
-<p>Graf <span class="math inline">\(K_n\)</span> adalah graf <span class="math inline">\((n-1)\)</span>-reguler, graf <span class="math inline">\(C_n\)</span> adalah graf <span class="math inline">\(2\)</span>-reguler, <span class="math inline">\(K_{r,r}\)</span> adalah graf <span class="math inline">\(r\)</span>-reguler, dan graf Petersen adalah graf kubik. Lemma jabat tangan langsung memberikan ukuran graf reguler: graf <span class="math inline">\(r\)</span>-reguler berorde <span class="math inline">\(n\)</span> berukuran <span class="math inline">\(nr/2\)</span>. Khususnya, tidak ada graf <span class="math inline">\(r\)</span>-reguler berorde <span class="math inline">\(n\)</span> jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> keduanya ganjil; misalnya, tidak ada graf kubik berorde <span class="math inline">\(7\)</span>.</p>
+<p>Graf <span class="math inline">\(K_n\)</span> adalah graf <span class="math inline">\((n-1)\)</span>-reguler, graf <span class="math inline">\(C_n\)</span> adalah graf <span class="math inline">\(2\)</span>-reguler, <span class="math inline">\(K_{r,r}\)</span> adalah graf <span class="math inline">\(r\)</span>-reguler, dan graf Petersen adalah graf kubik. <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">Lemma jabat tangan</a> langsung memberikan ukuran graf reguler: graf <span class="math inline">\(r\)</span>-reguler berorde <span class="math inline">\(n\)</span> berukuran <span class="math inline">\(nr/2\)</span>. Khususnya, tidak ada graf <span class="math inline">\(r\)</span>-reguler berorde <span class="math inline">\(n\)</span> jika <span class="math inline">\(n\)</span> dan <span class="math inline">\(r\)</span> keduanya ganjil; misalnya, tidak ada graf kubik berorde <span class="math inline">\(7\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg02-002.svg" alt="Tiga graf reguler G, H, K berderajat 2, 3, dan 4"><figcaption>Graf <span class="math inline">\(G\)</span>, <span class="math inline">\(H\)</span>, dan <span class="math inline">\(K\)</span> berturut-turut <span class="math inline">\(2\)</span>-reguler, <span class="math inline">\(3\)</span>-reguler, dan <span class="math inline">\(4\)</span>-reguler.</figcaption></figure>
 <p>Syarat paritas tersebut ternyata satu-satunya hambatan.</p>
-<div class="box thm"><p class="lb">Teorema 2.2</p>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2</p>
 <p>Untuk bilangan bulat <span class="math inline">\(0\le r\le n-1\)</span>, terdapat graf <span class="math inline">\(r\)</span>-reguler berorde <span class="math inline">\(n\)</span> jika dan hanya jika <span class="math inline">\(nr\)</span> genap.</p>
 </div>
 <div class="box pf-b">
@@ -52,14 +52,14 @@ yaitu <span class="math inline">\(110+2x=124\)</span>. Jadi <span class="math in
 <h2>Barisan Derajat</h2>
 <p class="lead">Jika derajat semua titik dicatat, timbul pertanyaan sebaliknya: barisan bilangan mana yang benar-benar dapat menjadi derajat sebuah graf?</p>
 <p>Daftar derajat titik-titik sebuah graf yang disusun tak naik disebut <b>barisan derajat</b> graf tersebut. Graf pada contoh pertama bab ini memiliki barisan derajat <span class="math inline">\((5,3,3,1)\)</span>. Barisan bilangan bulat taknegatif disebut <b>grafis</b> jika barisan itu merupakan barisan derajat sebuah graf <i>sederhana</i>. Untuk graf yang boleh memuat gelung dan sisi rangkap, jawabannya sangat sederhana.</p>
-<div class="box thm"><p class="lb">Teorema 2.3</p>
+<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3</p>
 <p>Barisan bilangan bulat taknegatif <span class="math inline">\((d_1,\ldots,d_n)\)</span> adalah barisan derajat sebuah multigraf yang boleh memuat gelung jika dan hanya jika <span class="math inline">\(d_1+\cdots+d_n\)</span> genap.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Syarat perlu adalah lemma jabat tangan. Sebaliknya, jika jumlahnya genap, maka banyak suku ganjil genap. Pasangkan suku-suku ganjil dan hubungkan setiap pasangan dengan satu sisi; sesudah itu setiap titik membutuhkan tambahan derajat genap, yang dipenuhi dengan menambahkan gelung secukupnya.</p>
+<p><i>Bukti.</i> Syarat perlu adalah <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a>. Sebaliknya, jika jumlahnya genap, maka banyak suku ganjil genap. Pasangkan suku-suku ganjil dan hubungkan setiap pasangan dengan satu sisi; sesudah itu setiap titik membutuhkan tambahan derajat genap, yang dipenuhi dengan menambahkan gelung secukupnya.</p>
 </div>
 <p>Untuk graf sederhana, syarat paritas tidak cukup. Barisan <span class="math inline">\((3,3,1,1)\)</span>, misalnya, berjumlah genap tetapi tidak grafis: dua titik berderajat <span class="math inline">\(3\)</span> pada graf berorde <span class="math inline">\(4\)</span> harus bertetangga dengan semua titik lain, sehingga kedua titik lainnya berderajat sedikitnya <span class="math inline">\(2\)</span>. Pengujian yang efisien diberikan oleh teorema berikut, yang mengurangi panjang barisan satu demi satu.</p>
-<div class="box thm"><p class="lb">Teorema 2.4 (Havel–Hakimi)</p>
+<div class="box thm"><p class="lb" id="teorema-2-4">Teorema 2.4 (Havel–Hakimi)</p>
 <p>Misalkan <span class="math inline">\(d_1\ge d_2\ge\cdots\ge d_n\ge0\)</span> dengan <span class="math inline">\(n\ge2\)</span> dan <span class="math inline">\(d_1\le n-1\)</span>. Barisan <span class="math inline">\((d_1,\ldots,d_n)\)</span> grafis jika dan hanya jika barisan
 <span class="math display">\[(d_2-1,\;d_3-1,\;\ldots,\;d_{d_1+1}-1,\;d_{d_1+2},\;\ldots,\;d_n)\]</span>
 grafis.</p>
@@ -67,7 +67,7 @@ grafis.</p>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika barisan yang baru grafis, tambahkan sebuah titik baru dan hubungkan dengan <span class="math inline">\(d_1\)</span> titik yang derajatnya dikurangi; diperoleh graf dengan barisan derajat semula. Sebaliknya, misalkan <span class="math inline">\(G\)</span> graf sederhana dengan <span class="math inline">\(\deg v_i=d_i\)</span>. Cukup ditunjukkan bahwa ada graf seperti itu yang titik <span class="math inline">\(v_1\)</span>-nya bertetangga dengan <span class="math inline">\(v_2,\ldots,v_{d_1+1}\)</span>, karena menghapus <span class="math inline">\(v_1\)</span> dari graf tersebut memberikan barisan baru. Jika <span class="math inline">\(v_1\)</span> tidak bertetangga dengan suatu <span class="math inline">\(v_i\)</span> (<span class="math inline">\(i\le d_1+1\)</span>) tetapi bertetangga dengan suatu <span class="math inline">\(v_j\)</span> (<span class="math inline">\(j&gt;d_1+1\)</span>), maka <span class="math inline">\(d_i\ge d_j\)</span>. Karena itu ada titik <span class="math inline">\(w\)</span> yang bertetangga dengan <span class="math inline">\(v_i\)</span> tetapi tidak dengan <span class="math inline">\(v_j\)</span>. Ganti sisi <span class="math inline">\(v_1v_j\)</span> dan <span class="math inline">\(wv_i\)</span> dengan <span class="math inline">\(v_1v_i\)</span> dan <span class="math inline">\(wv_j\)</span>; semua derajat tetap, dan banyak tetangga <span class="math inline">\(v_1\)</span> di antara <span class="math inline">\(v_2,\ldots,v_{d_1+1}\)</span> bertambah satu. Ulangi sampai <span class="math inline">\(v_1\)</span> bertetangga dengan semua titik tersebut.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.3</p>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
 <p>Periksa apakah barisan <span class="math inline">\((5,4,3,3,2,2,2,1,1,1)\)</span> dan <span class="math inline">\((7,7,4,3,3,3,2,1)\)</span> grafis.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk barisan pertama, hapus suku <span class="math inline">\(5\)</span> dan kurangi lima suku berikutnya dengan <span class="math inline">\(1\)</span>, lalu urutkan kembali:
@@ -83,11 +83,11 @@ Barisan terakhir memuat bilangan negatif, sehingga tidak grafis. Jadi barisan ke
 Ruas kiri adalah jumlah derajat <span class="math inline">\(k\)</span> titik terbesar, sedangkan ruas kanan adalah batas atas banyak ujung sisi yang dapat ditampung, yaitu sisi di antara <span class="math inline">\(k\)</span> titik tersebut ditambah sisi ke titik-titik lainnya.</p>
 <h2>Penyajian Graf dengan Matriks</h2>
 <p class="lead">Gambar memudahkan mata, tetapi komputer bekerja dengan matriks. Penyajian matriks juga membuka jalan bagi alat-alat aljabar linear.</p>
-<div class="box def"><p class="lb">Definisi 2.3 (Matriks ketetanggaan)</p>
+<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Matriks ketetanggaan)</p>
 <p>Misalkan <span class="math inline">\(V(G)=\{v_1,\ldots,v_n\}\)</span>. <b>Matriks ketetanggaan</b> <span class="math inline">\(G\)</span> adalah matriks <span class="math inline">\(A=A(G)=[a_{ij}]\)</span> berukuran <span class="math inline">\(n\times n\)</span> dengan <span class="math inline">\(a_{ij}\)</span> banyak sisi yang menghubungkan <span class="math inline">\(v_i\)</span> dan <span class="math inline">\(v_j\)</span>, dan <span class="math inline">\(a_{ii}\)</span> banyak gelung pada <span class="math inline">\(v_i\)</span>.</p>
 </div>
 <p>Matriks ketetanggaan selalu simetris. Untuk graf sederhana, entrinya hanya <span class="math inline">\(0\)</span> dan <span class="math inline">\(1\)</span>, diagonal utamanya nol, dan jumlah baris ke-<span class="math inline">\(i\)</span> sama dengan <span class="math inline">\(\deg v_i\)</span>. Pada multigraf dengan konvensi di atas, <span class="math inline">\(\deg v_i=a_{ii}+\sum_j a_{ij}\)</span>, karena gelung dihitung dua kali.</p>
-<div class="box ex"><p class="lb">Contoh 2.4</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
 <p>Susun matriks ketetanggaan graf berikut dengan urutan titik <span class="math inline">\(v_1,v_2,v_3,v_4\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg02-003.svg" alt="Graf G dengan gelung dan sisi rangkap pada titik v1 sampai v4"><figcaption>Graf <span class="math inline">\(G\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -97,7 +97,7 @@ Entri <span class="math inline">\(a_{11}=1\)</span> menyatakan gelung pada <span
 </details>
 </div>
 <p>Kegunaan utama matriks ketetanggaan terletak pada perkalian matriks. Entri <span class="math inline">\((i,j)\)</span> dari <span class="math inline">\(A^2\)</span> adalah <span class="math inline">\(\sum_k a_{ik}a_{kj}\)</span>, yaitu banyak cara melangkah dari <span class="math inline">\(v_i\)</span> ke suatu <span class="math inline">\(v_k\)</span> lalu ke <span class="math inline">\(v_j\)</span>. Penalaran yang sama berlaku untuk pangkat yang lebih tinggi.</p>
-<div class="box thm"><p class="lb">Teorema 2.5</p>
+<div class="box thm"><p class="lb" id="teorema-2-5">Teorema 2.5</p>
 <p>Jika <span class="math inline">\(A\)</span> matriks ketetanggaan graf <span class="math inline">\(G\)</span>, maka untuk setiap <span class="math inline">\(k\ge1\)</span>, entri <span class="math inline">\((i,j)\)</span> dari <span class="math inline">\(A^k\)</span> sama dengan banyak jalan dengan panjang <span class="math inline">\(k\)</span> dari <span class="math inline">\(v_i\)</span> ke <span class="math inline">\(v_j\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -106,11 +106,11 @@ Entri <span class="math inline">\(a_{11}=1\)</span> menyatakan gelung pada <span
 <p>Untuk graf pada contoh di atas,
 <span class="math display">\[A^3=\begin{pmatrix}15&amp;33&amp;9&amp;9\\33&amp;8&amp;42&amp;17\\9&amp;42&amp;0&amp;6\\9&amp;17&amp;6&amp;5\end{pmatrix},\]</span>
 sehingga terdapat tepat <span class="math inline">\(6\)</span> jalan dengan panjang <span class="math inline">\(3\)</span> dari <span class="math inline">\(v_3\)</span> ke <span class="math inline">\(v_4\)</span>. Teorema ini memberikan beberapa akibat yang berguna untuk graf sederhana: diagonal <span class="math inline">\(A^2\)</span> memuat derajat setiap titik, jumlah diagonal <span class="math inline">\(A^3\)</span> sama dengan enam kali banyak segitiga, dan <span class="math inline">\(G\)</span> berorde <span class="math inline">\(n\)</span> terhubung jika dan hanya jika setiap entri di luar diagonal matriks <span class="math inline">\(A+A^2+\cdots+A^{n-1}\)</span> positif, karena lintasan terpanjang berorde paling banyak <span class="math inline">\(n\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 2.4 (Matriks insidensi)</p>
+<div class="box def"><p class="lb" id="definisi-2-4">Definisi 2.4 (Matriks insidensi)</p>
 <p>Misalkan <span class="math inline">\(V(G)=\{v_1,\ldots,v_n\}\)</span> dan <span class="math inline">\(E(G)=\{e_1,\ldots,e_m\}\)</span>. <b>Matriks insidensi</b> <span class="math inline">\(G\)</span> adalah matriks <span class="math inline">\(M=[m_{ij}]\)</span> berukuran <span class="math inline">\(n\times m\)</span> dengan <span class="math inline">\(m_{ij}=1\)</span> jika <span class="math inline">\(v_i\)</span> ujung sisi biasa <span class="math inline">\(e_j\)</span>, <span class="math inline">\(m_{ij}=2\)</span> jika <span class="math inline">\(e_j\)</span> gelung pada <span class="math inline">\(v_i\)</span>, dan <span class="math inline">\(m_{ij}=0\)</span> dalam hal lain.</p>
 </div>
-<p>Setiap kolom matriks insidensi berjumlah <span class="math inline">\(2\)</span>, dan jumlah baris ke-<span class="math inline">\(i\)</span> adalah <span class="math inline">\(\deg v_i\)</span>; kedua fakta ini sekali lagi memberikan lemma jabat tangan.</p>
-<div class="box ex"><p class="lb">Contoh 2.5</p>
+<p>Setiap kolom matriks insidensi berjumlah <span class="math inline">\(2\)</span>, dan jumlah baris ke-<span class="math inline">\(i\)</span> adalah <span class="math inline">\(\deg v_i\)</span>; kedua fakta ini sekali lagi memberikan <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
 <p>Susun matriks insidensi graf berikut.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg02-004.svg" alt="Graf G dengan empat titik dan delapan sisi e1 sampai e8"><figcaption>Graf <span class="math inline">\(G\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -119,7 +119,7 @@ sehingga terdapat tepat <span class="math inline">\(6\)</span> jalan dengan panj
 Kolom pertama bernilai <span class="math inline">\(2\)</span> pada <span class="math inline">\(v_1\)</span> karena <span class="math inline">\(e_1\)</span> adalah gelung. Jumlah baris memberikan derajat <span class="math inline">\(5,6,3,2\)</span>, yang berjumlah <span class="math inline">\(16=2\cdot8\)</span>.</p>
 </details>
 </div>
-<p>Dua matriks lain sering dipakai dalam teori graf aljabar. <b>Matriks Laplace</b> graf sederhana <span class="math inline">\(G\)</span> adalah <span class="math inline">\(L=D-A\)</span>, dengan <span class="math inline">\(D\)</span> matriks diagonal yang memuat derajat titik. Jika setiap sisi diberi arah sembarang dan kolom matriks insidensi diisi <span class="math inline">\(+1\)</span> pada pangkal dan <span class="math inline">\(-1\)</span> pada ujung, diperoleh matriks insidensi berarah <span class="math inline">\(N\)</span> yang memenuhi <span class="math inline">\(L=NN^{\mathsf T}\)</span>. Akibatnya <span class="math inline">\(L\)</span> semidefinit positif, dan setiap baris <span class="math inline">\(L\)</span> berjumlah nol. Matriks ini muncul lagi pada bab Pohon untuk menghitung banyak pohon rentang. Nilai eigen matriks ketetanggaan disebut <b>nilai eigen graf</b>. Misalnya, <span class="math inline">\(K_n\)</span> memiliki nilai eigen <span class="math inline">\(n-1\)</span> (sekali) dan <span class="math inline">\(-1\)</span> (sebanyak <span class="math inline">\(n-1\)</span> kali), dan graf <span class="math inline">\(r\)</span>-reguler selalu memiliki nilai eigen <span class="math inline">\(r\)</span> dengan vektor eigen <span class="math inline">\(\mathbf 1\)</span> yang semua entrinya <span class="math inline">\(1\)</span>.</p>
+<p>Dua matriks lain sering dipakai dalam teori graf aljabar. <b>Matriks Laplace</b> graf sederhana <span class="math inline">\(G\)</span> adalah <span class="math inline">\(L=D-A\)</span>, dengan <span class="math inline">\(D\)</span> matriks diagonal yang memuat derajat titik. Jika setiap sisi diberi arah sembarang dan kolom matriks insidensi diisi <span class="math inline">\(+1\)</span> pada pangkal dan <span class="math inline">\(-1\)</span> pada ujung, diperoleh matriks insidensi berarah <span class="math inline">\(N\)</span> yang memenuhi <span class="math inline">\(L=NN^{\mathsf T}\)</span>. Akibatnya <span class="math inline">\(L\)</span> semidefinit positif, dan setiap baris <span class="math inline">\(L\)</span> berjumlah nol. Matriks ini muncul lagi pada <a class="xr" href="#tg-pohon" title="Teori Graf, Bab 3: Pohon">bab Pohon</a> untuk menghitung banyak pohon rentang. Nilai eigen matriks ketetanggaan disebut <b>nilai eigen graf</b>. Misalnya, <span class="math inline">\(K_n\)</span> memiliki nilai eigen <span class="math inline">\(n-1\)</span> (sekali) dan <span class="math inline">\(-1\)</span> (sebanyak <span class="math inline">\(n-1\)</span> kali), dan graf <span class="math inline">\(r\)</span>-reguler selalu memiliki nilai eigen <span class="math inline">\(r\)</span> dengan vektor eigen <span class="math inline">\(\mathbf 1\)</span> yang semua entrinya <span class="math inline">\(1\)</span>.</p>
 <h2>Operasi pada Graf</h2>
 <p class="lead">Banyak graf penting dapat dibangun dari graf-graf yang lebih kecil. Bagian ini mengumpulkan operasi yang paling sering dipakai.</p>
 <p>Misalkan <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> graf dengan himpunan titik saling lepas. <b>Gabungan</b> <span class="math inline">\(G\cup H\)</span> adalah graf dengan himpunan titik <span class="math inline">\(V(G)\cup V(H)\)</span> dan himpunan sisi <span class="math inline">\(E(G)\cup E(H)\)</span>; gabungan <span class="math inline">\(k\)</span> salinan <span class="math inline">\(G\)</span> ditulis <span class="math inline">\(kG\)</span>. <b>Join</b> <span class="math inline">\(G+H\)</span> diperoleh dari <span class="math inline">\(G\cup H\)</span> dengan menambahkan semua sisi yang menghubungkan titik <span class="math inline">\(G\)</span> dengan titik <span class="math inline">\(H\)</span>. Sebagai contoh, <span class="math inline">\(\overline{K_s}+\overline{K_t}=K_{s,t}\)</span> dan <span class="math inline">\(C_n+K_1\)</span> adalah <b>graf roda</b> <span class="math inline">\(W_n\)</span>.</p>
@@ -128,7 +128,7 @@ Kolom pertama bernilai <span class="math inline">\(2\)</span> pada <span class="
 <p>Tiga jenis produk graf memakai himpunan titik yang sama, yaitu <span class="math inline">\(V(G)\times V(H)\)</span>, tetapi berbeda dalam aturan ketetanggaannya. Misalkan <span class="math inline">\((u,v)\)</span> dan <span class="math inline">\((u',v')\)</span> dua titik berbeda.</p>
 <ul><li>Pada <b>produk Kartesius</b> <span class="math inline">\(G\square H\)</span>, keduanya bertetangga jika <span class="math inline">\(u=u'\)</span> dan <span class="math inline">\(vv'\in E(H)\)</span>, atau <span class="math inline">\(v=v'\)</span> dan <span class="math inline">\(uu'\in E(G)\)</span>. Jadi kita bergerak pada satu koordinat saja.</li><li>Pada <b>produk langsung</b> <span class="math inline">\(G\times H\)</span>, keduanya bertetangga jika <span class="math inline">\(uu'\in E(G)\)</span> dan <span class="math inline">\(vv'\in E(H)\)</span>. Jadi kita bergerak pada kedua koordinat sekaligus.</li><li>Pada <b>produk kuat</b> <span class="math inline">\(G\boxtimes H\)</span>, keduanya bertetangga jika memenuhi salah satu aturan di atas, sehingga <span class="math inline">\(E(G\boxtimes H)=E(G\square H)\cup E(G\times H)\)</span>.</li></ul>
 <p>Dari definisi ini, derajat titik <span class="math inline">\((u,v)\)</span> pada ketiga produk berturut-turut adalah <span class="math inline">\(\deg u+\deg v\)</span>, <span class="math inline">\(\deg u\cdot\deg v\)</span>, dan <span class="math inline">\(\deg u+\deg v+\deg u\cdot\deg v\)</span>. Produk Kartesius yang paling terkenal adalah <b>kubus</b> <span class="math inline">\(Q_n\)</span>, yang didefinisikan dengan <span class="math inline">\(Q_1=K_2\)</span> dan <span class="math inline">\(Q_n=Q_{n-1}\square K_2\)</span>; graf ini <span class="math inline">\(n\)</span>-reguler, berorde <span class="math inline">\(2^n\)</span>, dan bipartit.</p>
-<div class="box ex"><p class="lb">Contoh 2.6</p>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
 <p>Gambar berikut memperlihatkan ketiga produk <span class="math inline">\(C_4\)</span> dengan <span class="math inline">\(P_3\)</span>. Hitung ukuran setiap produk dengan rumus derajat di atas.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg02-008.svg" alt="Produk Kartesius, produk langsung, dan produk kuat dari C4 dan P3"><img class="tz" loading="lazy" src="fig/tg02-009.svg" alt="Produk Kartesius, produk langsung, dan produk kuat dari C4 dan P3"><img class="tz" loading="lazy" src="fig/tg02-010.svg" alt="Produk Kartesius, produk langsung, dan produk kuat dari C4 dan P3"><figcaption>Produk <span class="math inline">\(C_4\square P_3\)</span>, <span class="math inline">\(C_4\times P_3\)</span>, dan <span class="math inline">\(C_4\boxtimes P_3\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -137,20 +137,20 @@ Kolom pertama bernilai <span class="math inline">\(2\)</span> pada <span class="
 </div>
 <h2>Isomorfisme Graf</h2>
 <p class="lead">Graf yang sama dapat digambar dengan banyak cara. Isomorfisme memberikan arti yang tepat bagi pernyataan bahwa dua graf "sama".</p>
-<div class="box def"><p class="lb">Definisi 2.5 (Isomorfisme)</p>
+<div class="box def"><p class="lb" id="definisi-2-5">Definisi 2.5 (Isomorfisme)</p>
 <p>Graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> <b>isomorfik</b>, ditulis <span class="math inline">\(G\cong H\)</span>, jika terdapat fungsi bijektif <span class="math inline">\(\phi:V(G)\to V(H)\)</span> sehingga untuk setiap <span class="math inline">\(u,v\in V(G)\)</span>,
 <span class="math display">\[uv\in E(G)\iff\phi(u)\phi(v)\in E(H).\]</span>
 Fungsi <span class="math inline">\(\phi\)</span> disebut <b>isomorfisme</b>. Isomorfisme dari <span class="math inline">\(G\)</span> ke dirinya sendiri disebut <b>automorfisme</b>.</p>
 </div>
 <p>Relasi isomorfik adalah relasi ekuivalen pada himpunan semua graf, sehingga graf-graf terbagi ke dalam kelas-kelas isomorfisme. Ketika kita berbicara tentang "graf <span class="math inline">\(C_5\)</span>" atau "graf Petersen", yang dimaksud sebenarnya adalah sebuah kelas isomorfisme. Sebuah isomorfisme mempertahankan setiap sifat yang dirumuskan hanya melalui titik dan ketetanggaan. Sifat seperti itu disebut <b>invarian</b>.</p>
-<div class="box thm"><p class="lb">Teorema 2.6</p>
+<div class="box thm"><p class="lb" id="teorema-2-6">Teorema 2.6</p>
 <p>Jika <span class="math inline">\(G\cong H\)</span>, maka <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> memiliki orde yang sama, ukuran yang sama, barisan derajat yang sama, banyak komponen yang sama, dan banyak sikel dengan panjang <span class="math inline">\(k\)</span> yang sama untuk setiap <span class="math inline">\(k\)</span>. Lebih jauh, <span class="math inline">\(\deg_H\phi(v)=\deg_G v\)</span> untuk setiap titik <span class="math inline">\(v\)</span>, dan <span class="math inline">\(\overline G\cong\overline H\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Isomorfisme <span class="math inline">\(\phi\)</span> adalah bijeksi pada titik yang membawa sisi ke sisi dan bukan sisi ke bukan sisi, sehingga membawa persekitaran <span class="math inline">\(N(v)\)</span> secara bijektif ke <span class="math inline">\(N(\phi(v))\)</span>, lintasan ke lintasan, dan sikel ke sikel dengan panjang yang sama. Semua pernyataan teorema adalah akibat langsung dari fakta-fakta tersebut.</p>
 </div>
 <p>Teorema ini paling berguna untuk menunjukkan bahwa dua graf <i>tidak</i> isomorfik: cukup ditemukan satu invarian yang berbeda. Sebaliknya, kesamaan beberapa invarian tidak menjamin isomorfisme; untuk menunjukkan <span class="math inline">\(G\cong H\)</span>, kita harus menuliskan sebuah isomorfisme secara eksplisit.</p>
-<div class="box ex"><p class="lb">Contoh 2.7</p>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
 <p>Tunjukkan bahwa graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> pada gambar berikut isomorfik, tetapi <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> tidak isomorfik.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg02-011.svg" alt="Tiga graf G, H, dan K berorde enam"><figcaption>Graf <span class="math inline">\(G\)</span>, <span class="math inline">\(H\)</span>, dan <span class="math inline">\(K\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>

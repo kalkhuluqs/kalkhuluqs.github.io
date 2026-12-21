@@ -1,11 +1,11 @@
 <p class="intro">Dua graf dapat sama-sama terhubung, tetapi kekuatan keterhubungannya sangat berbeda. Pohon terputus jika satu sisi saja hilang, sedangkan graf lengkap tetap terhubung meskipun banyak titiknya dihapus. Perbedaan ini penting dalam perancangan jaringan komunikasi atau jaringan jalan yang harus tetap berfungsi ketika sebagian komponennya rusak. Bab ini mengukur kekuatan keterhubungan graf, mulai dari titik potong dan blok, kemudian konektivitas titik dan konektivitas sisi, sampai Teorema Menger yang menghubungkan banyak titik yang harus dihapus dengan banyak lintasan yang saling lepas.</p>
 <h2>Titik Potong</h2>
-<p class="lead">Pada bab sebelumnya kita mempelajari jembatan, yaitu sisi yang penghapusannya memutus graf. Padanannya untuk titik adalah titik potong.</p>
-<div class="box def"><p class="lb">Definisi 4.1 (Titik potong)</p>
+<p class="lead">Pada <a class="xr" href="#tg-pohon" title="Teori Graf, Bab 3: Pohon">bab sebelumnya</a> kita mempelajari jembatan, yaitu sisi yang penghapusannya memutus graf. Padanannya untuk titik adalah titik potong.</p>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Titik potong)</p>
 <p>Titik <span class="math inline">\(v\)</span> pada graf <span class="math inline">\(G\)</span> disebut <b>titik potong</b> (<i>cut-vertex</i>) atau titik artikulasi jika <span class="math inline">\(G-v\)</span> memiliki komponen lebih banyak daripada <span class="math inline">\(G\)</span>.</p>
 </div>
 <p>Berbeda dengan penghapusan sebuah sisi, penghapusan sebuah titik dapat menambah banyak komponen secara besar-besaran: menghapus pusat graf bintang <span class="math inline">\(K_{1,t}\)</span> menghasilkan <span class="math inline">\(t\)</span> komponen. Pada graf terhubung, <span class="math inline">\(v\)</span> adalah titik potong tepat ketika <span class="math inline">\(G-v\)</span> tak terhubung.</p>
-<div class="box ex"><p class="lb">Contoh 4.1</p>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
 <p>Tentukan titik-titik potong graf <span class="math inline">\(G\)</span> berikut.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-001.svg" alt="Graf G dan graf G − v"><figcaption>Graf <span class="math inline">\(G\)</span> (kiri) dan <span class="math inline">\(G-v\)</span> (kanan).</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -13,14 +13,14 @@
 </details>
 </div>
 <p>Titik potong dan jembatan berkaitan erat. Jika <span class="math inline">\(uv\)</span> jembatan dan <span class="math inline">\(\deg v\ge2\)</span>, maka <span class="math inline">\(v\)</span> memiliki tetangga <span class="math inline">\(w\ne u\)</span>, dan setiap lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span> harus melalui <span class="math inline">\(v\)</span>; akibatnya <span class="math inline">\(v\)</span> titik potong. Sebaliknya, ujung jembatan yang berderajat <span class="math inline">\(1\)</span> jelas bukan titik potong. Jadi setiap graf terhubung berorde sedikitnya <span class="math inline">\(3\)</span> yang memuat jembatan juga memuat titik potong, tetapi kebalikannya tidak berlaku: dua segitiga yang berbagi satu titik memiliki titik potong tanpa jembatan. Karakterisasi titik potong melalui lintasan berikut sering dipakai.</p>
-<div class="box thm"><p class="lb">Teorema 4.1</p>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1</p>
 <p>Titik <span class="math inline">\(v\)</span> pada graf terhubung <span class="math inline">\(G\)</span> adalah titik potong jika dan hanya jika ada dua titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(w\)</span>, keduanya berbeda dari <span class="math inline">\(v\)</span>, sehingga <span class="math inline">\(v\)</span> terletak pada setiap lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(v\)</span> titik potong, pilih <span class="math inline">\(u\)</span> dan <span class="math inline">\(w\)</span> pada komponen berbeda dari <span class="math inline">\(G-v\)</span>. Setiap lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span> di <span class="math inline">\(G\)</span> yang tidak memuat <span class="math inline">\(v\)</span> adalah lintasan di <span class="math inline">\(G-v\)</span>, padahal lintasan seperti itu tidak ada. Sebaliknya, jika <span class="math inline">\(v\)</span> terletak pada setiap lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span>, maka tidak ada lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span> di <span class="math inline">\(G-v\)</span>, sehingga <span class="math inline">\(G-v\)</span> tak terhubung.</p>
 </div>
 <p>Setiap sisi pohon adalah jembatan, tetapi tidak ada graf terhubung tak trivial yang semua titiknya titik potong.</p>
-<div class="box thm"><p class="lb">Teorema 4.2</p>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2</p>
 <p>Misalkan <span class="math inline">\(G\)</span> graf terhubung tak trivial dan <span class="math inline">\(u\)</span> sembarang titik. Jika <span class="math inline">\(v\)</span> titik yang jaraknya dari <span class="math inline">\(u\)</span> paling besar, maka <span class="math inline">\(v\)</span> bukan titik potong. Akibatnya setiap graf terhubung tak trivial memiliki sedikitnya dua titik yang bukan titik potong.</p>
 </div>
 <div class="box pf-b">
@@ -28,11 +28,11 @@
 </div>
 <h2>Graf Tak Terpisahkan dan Blok</h2>
 <p class="lead">Graf tanpa titik potong merupakan satuan dasar keterhubungan. Setiap graf terhubung tersusun dari satuan-satuan seperti itu yang direkatkan pada titik potong.</p>
-<div class="box def"><p class="lb">Definisi 4.2 (Graf tak terpisahkan)</p>
+<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Graf tak terpisahkan)</p>
 <p>Graf terhubung tak trivial yang tidak memiliki titik potong disebut <b>graf tak terpisahkan</b> (<i>nonseparable</i>).</p>
 </div>
 <p>Satu-satunya graf tak terpisahkan berorde <span class="math inline">\(2\)</span> adalah <span class="math inline">\(K_2\)</span>. Graf tak terpisahkan berorde sedikitnya <span class="math inline">\(3\)</span> tidak memiliki jembatan, karena ujung jembatan yang berderajat sedikitnya <span class="math inline">\(2\)</span> adalah titik potong.</p>
-<div class="box ex"><p class="lb">Contoh 4.2</p>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
 <p>Di antara graf-graf berikut, manakah yang tak terpisahkan?</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-002.svg" alt="Tujuh graf G1 sampai G7"><figcaption>Graf <span class="math inline">\(G_1\)</span> sampai <span class="math inline">\(G_7\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -40,7 +40,7 @@
 </details>
 </div>
 <p>Teorema Whitney berikut menyatakan bahwa ketakterpisahan sama dengan kekayaan sikel: setiap pasangan titik harus "dilindungi" oleh sebuah sikel.</p>
-<div class="box thm"><p class="lb">Teorema 4.3</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3</p>
 <p>Graf <span class="math inline">\(G\)</span> berorde sedikitnya <span class="math inline">\(3\)</span> tak terpisahkan jika dan hanya jika setiap dua titik <span class="math inline">\(G\)</span> terletak pada sebuah sikel yang sama.</p>
 </div>
 <div class="box pf-b">
@@ -48,33 +48,33 @@
 <p>Sebaliknya, misalkan <span class="math inline">\(G\)</span> tak terpisahkan, dan andaikan ada pasangan titik <span class="math inline">\(u,v\)</span> yang tidak terletak pada sikel yang sama; pilih pasangan dengan <span class="math inline">\(d(u,v)\)</span> terkecil. Karena <span class="math inline">\(G\)</span> tak memiliki jembatan, <span class="math inline">\(d(u,v)\ge2\)</span>. Misalkan <span class="math inline">\(w\)</span> titik sebelum <span class="math inline">\(v\)</span> pada lintasan terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>. Menurut pemilihan, <span class="math inline">\(u\)</span> dan <span class="math inline">\(w\)</span> terletak pada sebuah sikel <span class="math inline">\(C\)</span>. Karena <span class="math inline">\(w\)</span> bukan titik potong, ada lintasan <span class="math inline">\(P\)</span> dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> di <span class="math inline">\(G-w\)</span>. Misalkan <span class="math inline">\(x\)</span> titik terakhir pada <span class="math inline">\(P\)</span> yang terletak pada <span class="math inline">\(C\)</span>. Titik <span class="math inline">\(v\)</span> tidak terletak pada <span class="math inline">\(C\)</span>, sebab jika demikian <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> terletak pada sikel yang sama. Sikel <span class="math inline">\(C\)</span> terdiri atas dua lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span>; misalkan <span class="math inline">\(x\)</span> terletak pada lintasan <span class="math inline">\(Q_1\)</span>, dan <span class="math inline">\(Q_2\)</span> lintasan lainnya. Gabungan <span class="math inline">\(Q_2\)</span> dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span>, sisi <span class="math inline">\(wv\)</span>, bagian <span class="math inline">\(P\)</span> dari <span class="math inline">\(v\)</span> mundur ke <span class="math inline">\(x\)</span>, dan bagian <span class="math inline">\(Q_1\)</span> dari <span class="math inline">\(x\)</span> ke <span class="math inline">\(u\)</span> membentuk sikel yang memuat <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>, suatu kontradiksi.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-003.svg" alt="Sikel C dan lintasan pada bukti teorema Whitney"><figcaption>Konstruksi sikel pada bukti teorema Whitney.</figcaption></figure>
-<div class="box def"><p class="lb">Definisi 4.3 (Blok)</p>
+<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Blok)</p>
 <p><b>Blok</b> graf <span class="math inline">\(G\)</span> adalah subgraf tak terpisahkan yang maksimal, yaitu subgraf tak terpisahkan yang tidak termuat dalam subgraf tak terpisahkan lain yang lebih besar.</p>
 </div>
 <p>Graf tak terpisahkan hanya memiliki satu blok, yaitu dirinya sendiri. Setiap jembatan, bersama kedua ujungnya, membentuk blok <span class="math inline">\(K_2\)</span>. Pada pohon, setiap sisi adalah blok.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-004.svg" alt="Graf terhubung G dan keempat bloknya B1 sampai B4"><figcaption>Graf <span class="math inline">\(G\)</span> dan keempat bloknya <span class="math inline">\(B_1,\ldots,B_4\)</span>.</figcaption></figure>
 <p>Blok dapat ditemukan melalui sikel. Untuk sisi <span class="math inline">\(e\)</span> dan <span class="math inline">\(f\)</span>, tuliskan <span class="math inline">\(e\sim f\)</span> jika <span class="math inline">\(e=f\)</span> atau <span class="math inline">\(e\)</span> dan <span class="math inline">\(f\)</span> terletak pada sikel yang sama. Relasi ini merupakan relasi ekuivalen pada <span class="math inline">\(E(G)\)</span>, dan setiap kelas ekuivalensinya menginduksi tepat satu blok. Dari sini diperoleh sifat-sifat berikut.</p>
-<div class="box thm"><p class="lb">Teorema 4.4</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4</p>
 <p>Pada graf terhubung tak trivial, setiap dua blok berbeda tidak memiliki sisi persekutuan dan memiliki paling banyak satu titik persekutuan. Titik persekutuan dua blok selalu titik potong, dan setiap titik potong merupakan titik persekutuan sedikitnya dua blok.</p>
 </div>
 <p>Teorema ini menunjukkan bahwa graf terhubung tersusun atas blok-blok yang direkatkan seperti rantai bercabang. Jika setiap blok dan setiap titik potong diwakili sebuah titik, dan setiap titik potong dihubungkan dengan blok yang memuatnya, diperoleh graf yang disebut <b>pohon blok-potong</b>. Seperti namanya, graf ini selalu pohon. Daun pohon tersebut adalah <b>blok ujung</b>, yaitu blok yang memuat tepat satu titik potong, sehingga setiap graf terhubung yang memiliki titik potong mempunyai sedikitnya dua blok ujung.</p>
 <h2>Konektivitas Titik dan Konektivitas Sisi</h2>
 <p class="lead">Titik potong menjawab pertanyaan apakah satu titik cukup untuk memutus graf. Pertanyaan yang lebih umum adalah berapa titik atau sisi yang diperlukan.</p>
-<div class="box def"><p class="lb">Definisi 4.4 (Himpunan pemotong titik dan konektivitas)</p>
+<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Himpunan pemotong titik dan konektivitas)</p>
 <p>Himpunan titik <span class="math inline">\(U\)</span> pada graf terhubung <span class="math inline">\(G\)</span> disebut <b>himpunan pemotong titik</b> jika <span class="math inline">\(G-U\)</span> tak terhubung. <b>Konektivitas titik</b> <span class="math inline">\(\kappa(G)\)</span> adalah ukuran terkecil himpunan pemotong titik. Untuk graf lengkap, yang tidak memiliki himpunan pemotong titik, didefinisikan <span class="math inline">\(\kappa(K_n)=n-1\)</span>, dan untuk graf tak terhubung <span class="math inline">\(\kappa(G)=0\)</span>. Graf <span class="math inline">\(G\)</span> disebut <b><span class="math inline">\(k\)</span>-terhubung</b> jika <span class="math inline">\(\kappa(G)\ge k\)</span>.</p>
 </div>
 <p>Graf <span class="math inline">\(1\)</span>-terhubung adalah graf terhubung tak trivial, dan graf <span class="math inline">\(2\)</span>-terhubung adalah graf tak terpisahkan berorde sedikitnya <span class="math inline">\(3\)</span>. Perlu dibedakan antara himpunan pemotong yang <b>minimal</b>, yaitu tidak memuat himpunan pemotong lain yang lebih kecil, dan yang <b>minimum</b>, yaitu berukuran terkecil di antara semua himpunan pemotong.</p>
-<div class="box ex"><p class="lb">Contoh 4.3</p>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
 <p>Pada graf <span class="math inline">\(H\)</span> berikut, periksa himpunan <span class="math inline">\(U_1=\{v_2,v_5\}\)</span>, <span class="math inline">\(U_2=\{v_2,v_4\}\)</span>, dan <span class="math inline">\(U_3=\{v_2,v_3,v_5\}\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-005.svg" alt="Graf H dengan titik v1 sampai v6"><figcaption>Graf <span class="math inline">\(H\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ketiganya himpunan pemotong titik karena penghapusannya memutus <span class="math inline">\(H\)</span>. Himpunan <span class="math inline">\(U_1\)</span> dan <span class="math inline">\(U_2\)</span> minimal, dan karena <span class="math inline">\(H\)</span> tidak memiliki titik potong, keduanya juga minimum; jadi <span class="math inline">\(\kappa(H)=2\)</span>. Himpunan <span class="math inline">\(U_3\)</span> tidak minimal karena memuat <span class="math inline">\(U_1\)</span>.</p>
 </details>
 </div>
-<div class="box def"><p class="lb">Definisi 4.5 (Himpunan pemotong sisi dan konektivitas sisi)</p>
+<div class="box def"><p class="lb" id="definisi-4-5">Definisi 4.5 (Himpunan pemotong sisi dan konektivitas sisi)</p>
 <p>Himpunan sisi <span class="math inline">\(X\)</span> pada graf terhubung tak trivial <span class="math inline">\(G\)</span> disebut <b>himpunan pemotong sisi</b> jika <span class="math inline">\(G-X\)</span> tak terhubung. <b>Konektivitas sisi</b> <span class="math inline">\(\lambda(G)\)</span> adalah ukuran terkecil himpunan pemotong sisi, dengan <span class="math inline">\(\lambda(G)=0\)</span> untuk graf tak terhubung atau trivial. Graf <span class="math inline">\(G\)</span> disebut <b><span class="math inline">\(k\)</span>-terhubung-sisi</b> jika <span class="math inline">\(\lambda(G)\ge k\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 4.4</p>
+<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p>
 <p>Pada graf <span class="math inline">\(H\)</span> berikut, periksa himpunan sisi <span class="math inline">\(X_1=\{e_3,e_4,e_5\}\)</span>, <span class="math inline">\(X_2=\{e_1,e_2,e_6\}\)</span>, dan <span class="math inline">\(X_3=\{e_1,e_6\}\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-006.svg" alt="Graf H dengan sisi e1 sampai e7"><figcaption>Graf <span class="math inline">\(H\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -82,13 +82,13 @@
 </details>
 </div>
 <p>Menghapus semua sisi yang terkait dengan titik berderajat terkecil jelas memutus graf, sehingga <span class="math inline">\(\lambda(G)\le\delta(G)\)</span>. Ketaksamaan lain menyatakan bahwa memutus graf dengan menghapus titik tidak pernah lebih sulit daripada dengan menghapus sisi.</p>
-<div class="box thm"><p class="lb">Teorema 4.5</p>
+<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p>
 <p>Untuk setiap graf <span class="math inline">\(G\)</span> berlaku <span class="math inline">\(\kappa(G)\le\lambda(G)\le\delta(G)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Bagian kanan telah dijelaskan. Untuk bagian kiri, misalkan <span class="math inline">\(G\)</span> terhubung, bukan graf lengkap, dan <span class="math inline">\(X\)</span> himpunan pemotong sisi minimum dengan <span class="math inline">\(|X|=\lambda\)</span>. Graf <span class="math inline">\(G-X\)</span> memiliki tepat dua komponen, katakan dengan himpunan titik <span class="math inline">\(S\)</span> dan <span class="math inline">\(\overline S\)</span>. Jika ada titik <span class="math inline">\(x\in S\)</span> dan <span class="math inline">\(y\in\overline S\)</span> yang tidak bertetangga, pilih dari setiap sisi di <span class="math inline">\(X\)</span> ujungnya di <span class="math inline">\(S\)</span> jika ujung itu bukan <span class="math inline">\(x\)</span>, dan ujungnya di <span class="math inline">\(\overline S\)</span> jika ujung di <span class="math inline">\(S\)</span> adalah <span class="math inline">\(x\)</span>; ujung terakhir ini bukan <span class="math inline">\(y\)</span> karena <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> tidak bertetangga. Setiap lintasan dari <span class="math inline">\(x\)</span> ke <span class="math inline">\(y\)</span> memakai sebuah sisi di <span class="math inline">\(X\)</span> dan karenanya memuat salah satu titik terpilih, sehingga himpunan titik terpilih, yang berukuran paling banyak <span class="math inline">\(\lambda\)</span>, memisahkan <span class="math inline">\(x\)</span> dari <span class="math inline">\(y\)</span>. Jika setiap titik <span class="math inline">\(S\)</span> bertetangga dengan setiap titik <span class="math inline">\(\overline S\)</span>, maka <span class="math inline">\(\lambda=|S|\cdot|\overline S|\ge n-1\ge\kappa\)</span>. Dalam kedua kasus <span class="math inline">\(\kappa\le\lambda\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 4.5</p>
+<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p>
 <p>Tentukan <span class="math inline">\(\kappa\)</span>, <span class="math inline">\(\lambda\)</span>, dan <span class="math inline">\(\delta\)</span> untuk graf berikut.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-007.svg" alt="Dua salinan K4 yang dihubungkan melalui satu titik tengah"><figcaption>Graf <span class="math inline">\(G\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -100,11 +100,11 @@
 <p class="lead">Mengapa graf <span class="math inline">\(k\)</span>-terhubung sulit diputus? Teorema Menger menjawab: karena setiap dua titiknya dihubungkan oleh <span class="math inline">\(k\)</span> jalur yang tidak saling bergantung.</p>
 <p>Misalkan <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> dua titik yang tidak bertetangga. Himpunan titik <span class="math inline">\(S\)</span> yang tidak memuat <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> disebut <b>himpunan pemisah</b> <span class="math inline">\(u\)</span>-<span class="math inline">\(v\)</span> jika <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> terletak pada komponen berbeda dari <span class="math inline">\(G-S\)</span>. Sekumpulan lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> disebut <b>saling lepas internal</b> jika setiap dua lintasan tidak memiliki titik persekutuan selain <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>.</p>
 <p>Jika ada <span class="math inline">\(k\)</span> lintasan saling lepas internal dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, setiap himpunan pemisah harus memuat sedikitnya satu titik dari setiap lintasan, sehingga berukuran sedikitnya <span class="math inline">\(k\)</span>. Jadi banyak maksimum lintasan saling lepas internal tidak melebihi ukuran minimum himpunan pemisah. Teorema Menger menyatakan bahwa kedua bilangan ini selalu sama.</p>
-<div class="box thm"><p class="lb">Teorema 4.6 (Menger, 1927)</p>
+<div class="box thm"><p class="lb" id="teorema-4-6">Teorema 4.6 (Menger, 1927)</p>
 <p>Jika <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> dua titik yang tidak bertetangga pada graf <span class="math inline">\(G\)</span>, maka ukuran minimum himpunan pemisah <span class="math inline">\(u\)</span>-<span class="math inline">\(v\)</span> sama dengan banyak maksimum lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> yang saling lepas internal.</p>
 </div>
-<p>Teorema Menger adalah contoh pertama dari banyak <b>teorema min-maks</b> dalam teori graf: sebuah nilai minimum dari satu jenis objek (himpunan pemisah) sama dengan nilai maksimum dari jenis objek lain (lintasan). Pada bab Jaringan kita akan membuktikan teorema ini sebagai akibat dari teorema aliran maksimum dan potongan minimum.</p>
-<div class="box ex"><p class="lb">Contoh 4.6</p>
+<p>Teorema Menger adalah contoh pertama dari banyak <b>teorema min-maks</b> dalam teori graf: sebuah nilai minimum dari satu jenis objek (himpunan pemisah) sama dengan nilai maksimum dari jenis objek lain (lintasan). Pada <a class="xr" href="#tg-jaringan" title="Teori Graf, Bab 10: Jaringan">bab Jaringan</a> kita akan membuktikan teorema ini sebagai akibat dari teorema aliran maksimum dan potongan minimum.</p>
+<div class="box ex"><p class="lb" id="contoh-4-6">Contoh 4.6</p>
 <p>Gambar berikut memperlihatkan titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> pada sebuah graf. Periksa Teorema Menger untuk pasangan titik ini.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tg04-008.svg" alt="Graf dengan titik u dan v, himpunan pemisah w1, w2, w3, dan tiga lintasan tebal"><figcaption>Ilustrasi Teorema Menger.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -112,11 +112,11 @@
 </details>
 </div>
 <p>Dengan menerapkan teorema Menger pada setiap pasangan titik, diperoleh karakterisasi graf <span class="math inline">\(k\)</span>-terhubung berikut, yang juga dibuktikan oleh Whitney. Kasus <span class="math inline">\(k=2\)</span> adalah teorema Whitney tentang sikel pada bagian sebelumnya.</p>
-<div class="box thm"><p class="lb">Teorema 4.7</p>
+<div class="box thm"><p class="lb" id="teorema-4-7">Teorema 4.7</p>
 <p>Graf tak trivial <span class="math inline">\(G\)</span> adalah <span class="math inline">\(k\)</span>-terhubung jika dan hanya jika setiap dua titik berbeda di <span class="math inline">\(G\)</span> dihubungkan oleh sedikitnya <span class="math inline">\(k\)</span> lintasan yang saling lepas internal.</p>
 </div>
 <p>Teorema Menger juga mempunyai versi sisi: ukuran minimum himpunan sisi yang memisahkan <span class="math inline">\(u\)</span> dari <span class="math inline">\(v\)</span> sama dengan banyak maksimum lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> yang saling lepas sisi. Akibatnya, <span class="math inline">\(G\)</span> adalah <span class="math inline">\(k\)</span>-terhubung-sisi jika dan hanya jika setiap dua titiknya dihubungkan oleh sedikitnya <span class="math inline">\(k\)</span> lintasan yang tidak berbagi sisi. Konektivitas tinggi juga menjamin adanya sikel melalui titik-titik yang ditentukan: Dirac membuktikan bahwa pada graf <span class="math inline">\(k\)</span>-terhubung dengan <span class="math inline">\(k\ge2\)</span>, setiap <span class="math inline">\(k\)</span> titik terletak pada sebuah sikel yang sama.</p>
-<div class="box ex"><p class="lb">Contoh 4.7</p>
+<div class="box ex"><p class="lb" id="contoh-4-7">Contoh 4.7</p>
 <p>Sebuah jaringan komputer dimodelkan dengan kubus <span class="math inline">\(Q_3\)</span>. Berapa banyak komputer yang dapat rusak sekaligus tanpa memutus komunikasi di antara komputer-komputer lainnya?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Graf <span class="math inline">\(Q_3\)</span> berorde <span class="math inline">\(8\)</span> dan <span class="math inline">\(3\)</span>-reguler, sehingga <span class="math inline">\(\kappa(Q_3)\le\delta(Q_3)=3\)</span>. Untuk dua titik berbeda, kita dapat menemukan tiga lintasan saling lepas internal; misalnya dari <span class="math inline">\(000\)</span> ke <span class="math inline">\(111\)</span> terdapat lintasan melalui <span class="math inline">\(100,110\)</span>, melalui <span class="math inline">\(010,011\)</span>, dan melalui <span class="math inline">\(001,101\)</span>. Pemeriksaan serupa untuk pasangan lain menunjukkan <span class="math inline">\(\kappa(Q_3)=3\)</span> menurut teorema Whitney. Jadi kerusakan dua komputer mana pun tidak memutus jaringan, tetapi ada tiga komputer yang kerusakannya mengisolasi sebuah komputer, yaitu ketiga tetangganya.</p>

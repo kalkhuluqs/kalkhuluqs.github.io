@@ -2,7 +2,7 @@
 <h2>Memodelkan dengan Relasi Rekurensi</h2>
 <p class="lead">Kunci pemodelan adalah memperhatikan langkah pertama atau langkah terakhir suatu susunan, lalu melihat sisa susunan sebagai persoalan yang sama dengan ukuran lebih kecil.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md07-001.svg" alt="Sebuah papan yang ditutup ubin berwarna"><figcaption>Dari susunan ubin menuju relasi rekurensi.</figcaption></figure>
-<div class="box ex"><p class="lb">Contoh 7.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Sebuah papan berukuran <span class="math inline">\(1\times n\)</span> akan ditutup seluruhnya dengan ubin berukuran <span class="math inline">\(1\times1\)</span> (tipe 1) dan <span class="math inline">\(1\times2\)</span> (tipe 2) tanpa tumpang tindih. Misalkan <span class="math inline">\(a_n\)</span> banyak cara penutupan. Tentukan relasi rekurensi untuk <span class="math inline">\(a_n\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md07-002.svg" alt="Papan ABCD berukuran 1 kali n serta dua tipe ubin"><figcaption>Papan <span class="math inline">\(1\times n\)</span> dan dua tipe ubin.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -15,7 +15,7 @@
 </details>
 </div>
 <p>Contoh klasik berikutnya adalah teka-teki menara Hanoi. Terdapat tiga tiang <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, dan <span class="math inline">\(R\)</span>, dan <span class="math inline">\(n\)</span> cakram dengan ukuran berbeda yang semula tersusun di tiang <span class="math inline">\(P\)</span>, terbesar di bawah. Cakram harus dipindahkan ke tiang lain satu per satu, dan cakram yang lebih besar tidak boleh diletakkan di atas cakram yang lebih kecil.</p>
-<div class="box ex"><p class="lb">Contoh 7.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
 <p>Misalkan <span class="math inline">\(H_n\)</span> banyak perpindahan paling sedikit untuk memindahkan <span class="math inline">\(n\)</span> cakram dari satu tiang ke tiang lain. Tentukan relasi rekurensi dan rumus <span class="math inline">\(H_n\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md07-009.svg" alt="Menara Hanoi dengan cakram di tiang P"><figcaption>Keadaan awal menara Hanoi.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -32,11 +32,11 @@ Kebenaran rumus ini dapat dipastikan dengan induksi. Relasi ini tidak homogen ka
 </div>
 <h2>Relasi Rekurensi dan Penyelesaiannya</h2>
 <p class="lead">Setelah contoh-contoh di atas, pengertian relasi rekurensi dapat dirumuskan dengan tepat.</p>
-<div class="box def"><p class="lb">Definisi 7.1 (Relasi rekurensi)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Relasi rekurensi)</p>
 <p><b>Relasi rekurensi</b> untuk barisan <span class="math inline">\((a_n)\)</span> adalah persamaan yang menyatakan <span class="math inline">\(a_n\)</span> dalam satu atau lebih suku sebelumnya <span class="math inline">\(a_0,\ldots,a_{n-1}\)</span> untuk setiap <span class="math inline">\(n\ge n_0\)</span>. Nilai-nilai suku awal yang diberikan disebut <b>kondisi awal</b>. Barisan yang memenuhi relasi rekurensi disebut <b>penyelesaian</b> relasi tersebut.</p>
 </div>
 <p>Sebuah relasi rekurensi umumnya memiliki banyak penyelesaian; kondisi awal memilih satu di antaranya. Untuk relasi yang menyatakan <span class="math inline">\(a_n\)</span> dalam <span class="math inline">\(k\)</span> suku sebelumnya, <span class="math inline">\(k\)</span> kondisi awal yang berurutan menentukan barisan secara tunggal, karena suku-suku berikutnya dapat dihitung satu per satu. Tujuan bab ini adalah memperoleh <b>bentuk tertutup</b>, yaitu rumus <span class="math inline">\(a_n\)</span> yang langsung dalam <span class="math inline">\(n\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 7.3</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Tunjukkan bahwa <span class="math inline">\(a_n=3\cdot2^n-n-2\)</span> adalah penyelesaian dari <span class="math inline">\(a_n=2a_{n-1}+n\)</span> dengan <span class="math inline">\(a_0=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(n=0\)</span>, rumus memberikan <span class="math inline">\(3-0-2=1\)</span>. Untuk <span class="math inline">\(n\ge1\)</span>,
@@ -45,7 +45,7 @@ Kebenaran rumus ini dapat dipastikan dengan induksi. Relasi ini tidak homogen ka
 </div>
 <h2>Relasi Rekurensi Linear Homogen</h2>
 <p class="lead">Untuk kelas relasi yang paling penting, penyelesaiannya dapat dicari dengan menebak bentuk <span class="math inline">\(r^n\)</span>.</p>
-<div class="box def"><p class="lb">Definisi 7.2 (Relasi rekurensi linear homogen)</p>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Relasi rekurensi linear homogen)</p>
 <p><b>Relasi rekurensi linear homogen berderajat <span class="math inline">\(k\)</span> dengan koefisien konstan</b> berbentuk
 <span class="math display">\[a_n=c_1a_{n-1}+c_2a_{n-2}+\cdots+c_ka_{n-k},\]</span>
 dengan <span class="math inline">\(c_1,\ldots,c_k\)</span> bilangan real dan <span class="math inline">\(c_k\ne0\)</span>. Persamaan
@@ -53,7 +53,7 @@ dengan <span class="math inline">\(c_1,\ldots,c_k\)</span> bilangan real dan <sp
 disebut <b>persamaan karakteristik</b>, dan akar-akarnya disebut <b>akar karakteristik</b>.</p>
 </div>
 <p>Relasi ini <b>linear</b> karena ruas kanannya kombinasi linear dari suku-suku sebelumnya, dan <b>homogen</b> karena tidak ada suku yang tidak memuat <span class="math inline">\(a_j\)</span>. Relasi <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span> adalah contohnya, sedangkan <span class="math inline">\(H_n=2H_{n-1}+1\)</span> dan <span class="math inline">\(a_n=a_{n-1}^2\)</span> bukan. Dua sifat sederhana menjadi dasar seluruh metode: barisan <span class="math inline">\(a_n=r^n\)</span> dengan <span class="math inline">\(r\ne0\)</span> adalah penyelesaian tepat ketika <span class="math inline">\(r\)</span> akar karakteristik, karena substitusi lalu pembagian dengan <span class="math inline">\(r^{n-k}\)</span> menghasilkan persamaan karakteristik; dan kombinasi linear dari penyelesaian-penyelesaian juga merupakan penyelesaian.</p>
-<div class="box thm"><p class="lb">Teorema 7.1</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p>
 <p>Jika persamaan karakteristik memiliki <span class="math inline">\(k\)</span> akar berbeda <span class="math inline">\(r_1,\ldots,r_k\)</span>, maka setiap penyelesaian relasi rekurensi linear homogen berbentuk
 <span class="math display">\[a_n=\alpha_1r_1^n+\alpha_2r_2^n+\cdots+\alpha_kr_k^n\]</span>
 untuk konstanta-konstanta <span class="math inline">\(\alpha_1,\ldots,\alpha_k\)</span> yang ditentukan oleh kondisi awal.</p>
@@ -61,7 +61,7 @@ untuk konstanta-konstanta <span class="math inline">\(\alpha_1,\ldots,\alpha_k\)
 <div class="box pf-b">
 <p><i>Bukti.</i> Setiap barisan berbentuk tersebut adalah penyelesaian menurut kedua sifat di atas. Sebaliknya, untuk kondisi awal <span class="math inline">\(a_0,\ldots,a_{k-1}\)</span> sembarang, sistem persamaan <span class="math inline">\(\sum_i\alpha_ir_i^j=a_j\)</span> untuk <span class="math inline">\(j=0,\ldots,k-1\)</span> memiliki matriks Vandermonde yang determinannya <span class="math inline">\(\prod_{i&lt;j}(r_j-r_i)\ne0\)</span>, sehingga selalu dapat diselesaikan. Penyelesaian yang diperoleh dan penyelesaian yang diberikan memiliki kondisi awal yang sama, sehingga keduanya sama untuk semua <span class="math inline">\(n\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.4</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Tentukan rumus eksplisit barisan Fibonacci <span class="math inline">\(F_0=0\)</span>, <span class="math inline">\(F_1=1\)</span>, <span class="math inline">\(F_n=F_{n-1}+F_{n-2}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan karakteristiknya <span class="math inline">\(r^2-r-1=0\)</span>, dengan akar <span class="math inline">\(\varphi=\frac{1+\sqrt5}2\)</span> dan <span class="math inline">\(\psi=\frac{1-\sqrt5}2\)</span>. Jadi <span class="math inline">\(F_n=\alpha\varphi^n+\beta\psi^n\)</span>. Kondisi awal memberikan <span class="math inline">\(\alpha+\beta=0\)</span> dan <span class="math inline">\(\alpha\varphi+\beta\psi=1\)</span>, sehingga <span class="math inline">\(\alpha=-\beta=\frac1{\sqrt5}\)</span>. Diperoleh <b>rumus Binet</b>
@@ -69,7 +69,7 @@ untuk konstanta-konstanta <span class="math inline">\(\alpha_1,\ldots,\alpha_k\)
 Karena <span class="math inline">\(|\psi|&lt;1\)</span>, suku kedua mengecil dengan cepat, sehingga <span class="math inline">\(F_n\)</span> adalah bilangan bulat terdekat dengan <span class="math inline">\(\varphi^n/\sqrt5\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.5</p>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
 <p>Selesaikan <span class="math inline">\(a_n=a_{n-1}+6a_{n-2}\)</span> dengan <span class="math inline">\(a_0=3\)</span> dan <span class="math inline">\(a_1=4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan karakteristik <span class="math inline">\(r^2-r-6=(r-3)(r+2)=0\)</span> memiliki akar <span class="math inline">\(3\)</span> dan <span class="math inline">\(-2\)</span>, sehingga <span class="math inline">\(a_n=\alpha3^n+\beta(-2)^n\)</span>. Dari <span class="math inline">\(\alpha+\beta=3\)</span> dan <span class="math inline">\(3\alpha-2\beta=4\)</span> diperoleh <span class="math inline">\(\alpha=2\)</span> dan <span class="math inline">\(\beta=1\)</span>. Jadi <span class="math inline">\(a_n=2\cdot3^n+(-2)^n\)</span>. Pemeriksaan: <span class="math inline">\(a_2=a_1+6a_0=22\)</span>, dan rumus memberikan <span class="math inline">\(18+4=22\)</span>.</p>
@@ -77,20 +77,20 @@ Karena <span class="math inline">\(|\psi|&lt;1\)</span>, suku kedua mengecil den
 </div>
 <h2>Akar Karakteristik Kembar</h2>
 <p class="lead">Jika akar karakteristik berulang, bentuk <span class="math inline">\(r^n\)</span> tidak lagi menghasilkan cukup banyak penyelesaian yang berbeda. Kekurangannya ditutup dengan mengalikan <span class="math inline">\(r^n\)</span> dengan pangkat-pangkat <span class="math inline">\(n\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 7.2</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p>
 <p>Misalkan persamaan karakteristik memiliki akar-akar berbeda <span class="math inline">\(r_1,\ldots,r_t\)</span> dengan multiplisitas <span class="math inline">\(m_1,\ldots,m_t\)</span>, <span class="math inline">\(m_1+\cdots+m_t=k\)</span>. Maka setiap penyelesaian berbentuk
 <span class="math display">\[a_n=\sum_{i=1}^{t}\bigl(\alpha_{i,0}+\alpha_{i,1}n+\cdots+\alpha_{i,m_i-1}n^{m_i-1}\bigr)r_i^n.\]</span></p>
 </div>
 <p>Untuk kasus derajat dua dengan akar kembar <span class="math inline">\(r\)</span>, persamaan karakteristiknya <span class="math inline">\((x-r)^2=x^2-2rx+r^2\)</span>, sehingga relasinya <span class="math inline">\(a_n=2ra_{n-1}-r^2a_{n-2}\)</span>. Barisan <span class="math inline">\(nr^n\)</span> memenuhi relasi ini, karena
 <span class="math display">\[2r(n-1)r^{n-1}-r^2(n-2)r^{n-2}=(2n-2-n+2)r^n=nr^n.\]</span>
 Kasus umum dibuktikan dengan cara yang serupa.</p>
-<div class="box ex"><p class="lb">Contoh 7.6</p>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
 <p>Selesaikan <span class="math inline">\(a_n=6a_{n-1}-9a_{n-2}\)</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=6\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan karakteristik <span class="math inline">\(r^2-6r+9=(r-3)^2=0\)</span> memiliki akar kembar <span class="math inline">\(3\)</span>, sehingga <span class="math inline">\(a_n=(\alpha+\beta n)3^n\)</span>. Dari <span class="math inline">\(a_0=1\)</span> diperoleh <span class="math inline">\(\alpha=1\)</span>, dan dari <span class="math inline">\(a_1=3(1+\beta)=6\)</span> diperoleh <span class="math inline">\(\beta=1\)</span>. Jadi <span class="math inline">\(a_n=(n+1)3^n\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb">Contoh 7.7</p>
+<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p>
 <p>Selesaikan <span class="math inline">\(a_n=-3a_{n-1}-3a_{n-2}-a_{n-3}\)</span> dengan <span class="math inline">\(a_0=2\)</span>, <span class="math inline">\(a_1=-1\)</span>, dan <span class="math inline">\(a_2=4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan karakteristiknya <span class="math inline">\(r^3+3r^2+3r+1=(r+1)^3=0\)</span>, sehingga <span class="math inline">\(-1\)</span> adalah akar dengan multiplisitas <span class="math inline">\(3\)</span> dan <span class="math inline">\(a_n=(\alpha+\beta n+\gamma n^2)(-1)^n\)</span>. Kondisi awal memberikan <span class="math inline">\(\alpha=2\)</span>, <span class="math inline">\(-(2+\beta+\gamma)=-1\)</span>, dan <span class="math inline">\(2+2\beta+4\gamma=4\)</span>. Dari dua persamaan terakhir, <span class="math inline">\(\beta+\gamma=-1\)</span> dan <span class="math inline">\(\beta+2\gamma=1\)</span>, sehingga <span class="math inline">\(\gamma=2\)</span> dan <span class="math inline">\(\beta=-3\)</span>. Jadi
@@ -102,7 +102,7 @@ Pemeriksaan: relasi memberikan <span class="math inline">\(a_3=-12+3-2=-11\)</sp
 <p class="lead">Persamaan karakteristik dengan koefisien real dapat memiliki akar kompleks yang muncul berpasangan. Penyelesaiannya tetap real dan dapat ditulis dengan fungsi trigonometri.</p>
 <p>Teorema akar berbeda tetap berlaku untuk akar kompleks; konstanta <span class="math inline">\(\alpha_i\)</span> yang diperoleh juga kompleks, tetapi suku-suku barisan tetap real. Jika akar-akarnya <span class="math inline">\(\rho e^{\pm i\theta}=\rho(\cos\theta\pm i\sin\theta)\)</span>, maka dengan rumus de Moivre penyelesaian umumnya dapat ditulis tanpa bilangan kompleks:
 <span class="math display">\[a_n=\rho^n\bigl(\beta_1\cos n\theta+\beta_2\sin n\theta\bigr).\]</span></p>
-<div class="box ex"><p class="lb">Contoh 7.8</p>
+<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p>
 <p>Selesaikan <span class="math inline">\(a_n=2a_{n-1}-2a_{n-2}\)</span> dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=1\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/md07-025.svg" alt="Akar 1 + i dan 1 − i pada bidang kompleks dengan sudut π/4"><figcaption>Akar karakteristik <span class="math inline">\(1\pm i=\sqrt2\,e^{\pm i\pi/4}\)</span>.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>

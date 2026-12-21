@@ -1,26 +1,26 @@
 <p class="intro">Dua pertanyaan dasar dalam pencacahan adalah banyak cara <i>menyusun</i> objek dengan memperhatikan urutan dan banyak cara <i>memilih</i> objek tanpa memperhatikan urutan. Jawaban atas pertanyaan pertama adalah permutasi, sedangkan jawaban atas pertanyaan kedua adalah kombinasi. Bab ini membahas keduanya, termasuk permutasi melingkar, permutasi objek yang tidak semuanya berbeda, kombinasi dengan pengulangan, masalah distribusi objek ke dalam kotak, dan cara membangkitkan semua permutasi secara berurutan.</p>
 <h2>Permutasi</h2>
 <p class="lead">Permutasi adalah susunan berurutan. Mengubah urutan menghasilkan permutasi yang berbeda.</p>
-<div class="box def"><p class="lb">Definisi 2.1 (Permutasi-<span class="math inline">\(r\)</span>)</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Permutasi-<span class="math inline">\(r\)</span>)</p>
 <p>Misalkan <span class="math inline">\(A\)</span> himpunan dengan <span class="math inline">\(n\)</span> unsur dan <span class="math inline">\(0\le r\le n\)</span>. <b>Permutasi-<span class="math inline">\(r\)</span></b> dari <span class="math inline">\(A\)</span> adalah barisan terurut <span class="math inline">\(r\)</span> unsur berbeda dari <span class="math inline">\(A\)</span>. Banyak permutasi-<span class="math inline">\(r\)</span> dari himpunan berukuran <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(P(n,r)\)</span>. Permutasi-<span class="math inline">\(n\)</span> disebut juga <b>permutasi</b> dari <span class="math inline">\(A\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 2.1</p>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1</p>
 <p>Untuk <span class="math inline">\(0\le r\le n\)</span>,
 <span class="math display">\[P(n,r)=n(n-1)(n-2)\cdots(n-r+1)=\frac{n!}{(n-r)!}.\]</span>
 Khususnya, banyak permutasi dari <span class="math inline">\(n\)</span> objek berbeda adalah <span class="math inline">\(P(n,n)=n!\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Posisi pertama dapat diisi <span class="math inline">\(n\)</span> cara, posisi kedua <span class="math inline">\(n-1\)</span> cara karena unsur yang sudah dipakai tidak boleh dipakai lagi, dan seterusnya sampai posisi ke-<span class="math inline">\(r\)</span> yang dapat diisi <span class="math inline">\(n-r+1\)</span> cara. Menurut aturan perkalian, hasilnya adalah hasil kali bilangan-bilangan tersebut.</p>
+<p><i>Bukti.</i> Posisi pertama dapat diisi <span class="math inline">\(n\)</span> cara, posisi kedua <span class="math inline">\(n-1\)</span> cara karena unsur yang sudah dipakai tidak boleh dipakai lagi, dan seterusnya sampai posisi ke-<span class="math inline">\(r\)</span> yang dapat diisi <span class="math inline">\(n-r+1\)</span> cara. Menurut <a class="xr" href="#md-pencacahan/teorema-1-2" title="Teorema 1.2, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan perkalian</a>, hasilnya adalah hasil kali bilangan-bilangan tersebut.</p>
 </div>
 <p>Dengan konvensi <span class="math inline">\(0!=1\)</span>, rumus tersebut juga berlaku untuk <span class="math inline">\(r=0\)</span>: hanya ada satu barisan kosong.</p>
-<div class="box ex"><p class="lb">Contoh 2.1</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
 <p>Sepuluh pelari mengikuti final lomba lari. Berapa banyak kemungkinan susunan peraih medali emas, perak, dan perunggu?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Susunan peraih medali adalah barisan terurut tiga pelari berbeda dari sepuluh pelari, sehingga banyaknya <span class="math inline">\(P(10,3)=10\cdot9\cdot8=720\)</span>.</p>
 </details>
 </div>
 <p>Persoalan permutasi dengan syarat tambahan biasanya diselesaikan dengan menempatkan objek yang bersyarat lebih dahulu, atau dengan menganggap beberapa objek yang harus berdampingan sebagai satu blok.</p>
-<div class="box ex"><p class="lb">Contoh 2.2</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
 <p>Enam laki-laki dan empat perempuan akan berbaris dalam satu baris. Berapa banyak susunan jika (a) keempat perempuan harus berdampingan; (b) tidak ada dua perempuan yang berdampingan?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Anggap keempat perempuan sebagai satu blok. Blok tersebut bersama enam laki-laki membentuk <span class="math inline">\(7\)</span> objek yang dapat disusun dengan <span class="math inline">\(7!\)</span> cara, dan di dalam blok keempat perempuan dapat disusun dengan <span class="math inline">\(4!\)</span> cara. Jadi terdapat <span class="math inline">\(7!\cdot4!=5040\cdot24=120\,960\)</span> susunan.</p>
@@ -29,10 +29,10 @@ Khususnya, banyak permutasi dari <span class="math inline">\(n\)</span> objek be
 </div>
 <h2>Permutasi Melingkar</h2>
 <p class="lead">Pada susunan melingkar, tidak ada posisi pertama: yang penting hanyalah siapa duduk di sebelah siapa.</p>
-<p>Dua susunan <span class="math inline">\(r\)</span> objek pada sebuah lingkaran dianggap sama jika yang satu dapat diperoleh dari yang lain dengan rotasi. Setiap permutasi melingkar dapat "dipotong" di <span class="math inline">\(r\)</span> tempat untuk menghasilkan <span class="math inline">\(r\)</span> permutasi-<span class="math inline">\(r\)</span> yang berbeda, sehingga menurut aturan pembagian banyak <b>permutasi melingkar-<span class="math inline">\(r\)</span></b> dari <span class="math inline">\(n\)</span> objek adalah
+<p>Dua susunan <span class="math inline">\(r\)</span> objek pada sebuah lingkaran dianggap sama jika yang satu dapat diperoleh dari yang lain dengan rotasi. Setiap permutasi melingkar dapat "dipotong" di <span class="math inline">\(r\)</span> tempat untuk menghasilkan <span class="math inline">\(r\)</span> permutasi-<span class="math inline">\(r\)</span> yang berbeda, sehingga menurut <a class="xr" href="#md-pencacahan/teorema-1-4" title="Teorema 1.4, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan pembagian</a> banyak <b>permutasi melingkar-<span class="math inline">\(r\)</span></b> dari <span class="math inline">\(n\)</span> objek adalah
 <span class="math display">\[Q(n,r)=\frac{P(n,r)}{r},\qquad\text{khususnya}\qquad Q(n,n)=(n-1)!.\]</span>
 Jika susunan juga dianggap sama apabila dibalik, seperti manik-manik pada kalung yang dapat dibalik, maka untuk <span class="math inline">\(n\ge3\)</span> banyaknya menjadi <span class="math inline">\((n-1)!/2\)</span>.</p>
-<div class="box ex"><p class="lb">Contoh 2.3</p>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
 <p>Tujuh orang duduk mengelilingi meja bundar. Berapa banyak susunan yang membuat dua orang tertentu, <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>, tidak duduk bersebelahan?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Seluruhnya ada <span class="math inline">\(Q(7,7)=6!=720\)</span> susunan. Untuk menghitung susunan dengan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> bersebelahan, anggap keduanya satu blok; blok tersebut bersama lima orang lain membentuk <span class="math inline">\(6\)</span> objek pada lingkaran, yang dapat disusun dengan <span class="math inline">\(5!=120\)</span> cara, dan di dalam blok <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dapat bertukar tempat. Jadi ada <span class="math inline">\(2\cdot120=240\)</span> susunan dengan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> bersebelahan, dan <span class="math inline">\(720-240=480\)</span> susunan dengan keduanya tidak bersebelahan.</p>
@@ -40,18 +40,18 @@ Jika susunan juga dianggap sama apabila dibalik, seperti manik-manik pada kalung
 </div>
 <h2>Kombinasi</h2>
 <p class="lead">Kombinasi adalah pilihan tanpa urutan. Banyak kombinasi diperoleh dari banyak permutasi dengan menghilangkan pengaruh urutan.</p>
-<div class="box def"><p class="lb">Definisi 2.2 (Kombinasi-<span class="math inline">\(r\)</span>)</p>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Kombinasi-<span class="math inline">\(r\)</span>)</p>
 <p><b>Kombinasi-<span class="math inline">\(r\)</span></b> dari himpunan <span class="math inline">\(A\)</span> adalah himpunan bagian <span class="math inline">\(A\)</span> yang beranggotakan <span class="math inline">\(r\)</span> unsur. Banyak kombinasi-<span class="math inline">\(r\)</span> dari himpunan berukuran <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(C(n,r)\)</span> atau <span class="math inline">\(\binom nr\)</span>, dibaca "<span class="math inline">\(n\)</span> pilih <span class="math inline">\(r\)</span>".</p>
 </div>
-<div class="box thm"><p class="lb">Teorema 2.2</p>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2</p>
 <p>Untuk <span class="math inline">\(0\le r\le n\)</span>,
 <span class="math display">\[\binom nr=\frac{P(n,r)}{r!}=\frac{n!}{r!\,(n-r)!}.\]</span>
 Akibatnya <span class="math inline">\(\binom nr=\binom n{n-r}\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Setiap permutasi-<span class="math inline">\(r\)</span> diperoleh dengan memilih himpunan <span class="math inline">\(r\)</span> unsur lalu mengurutkannya. Menurut aturan perkalian, <span class="math inline">\(P(n,r)=\binom nr\cdot r!\)</span>. Kesamaan <span class="math inline">\(\binom nr=\binom n{n-r}\)</span> mengikuti dari rumus, atau dari bijeksi yang memasangkan setiap himpunan bagian dengan komplemennya.</p>
+<p><i>Bukti.</i> Setiap permutasi-<span class="math inline">\(r\)</span> diperoleh dengan memilih himpunan <span class="math inline">\(r\)</span> unsur lalu mengurutkannya. Menurut <a class="xr" href="#md-pencacahan/teorema-1-2" title="Teorema 1.2, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan perkalian</a>, <span class="math inline">\(P(n,r)=\binom nr\cdot r!\)</span>. Kesamaan <span class="math inline">\(\binom nr=\binom n{n-r}\)</span> mengikuti dari rumus, atau dari bijeksi yang memasangkan setiap himpunan bagian dengan komplemennya.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.4</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
 <p>Dari <span class="math inline">\(7\)</span> laki-laki dan <span class="math inline">\(5\)</span> perempuan akan dibentuk panitia beranggotakan <span class="math inline">\(5\)</span> orang. Berapa banyak panitia yang memuat sedikitnya dua perempuan?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Bagi menurut banyak perempuan <span class="math inline">\(w\)</span> di panitia, <span class="math inline">\(w=2,3,4,5\)</span>:
@@ -62,8 +62,8 @@ Cara lain adalah melalui komplemen. Seluruhnya ada <span class="math inline">\(\
 <p>Kesalahan yang sering terjadi pada soal "sedikitnya" adalah memilih dua perempuan lebih dahulu lalu memilih tiga anggota lain secara bebas, yang menghasilkan <span class="math inline">\(\binom52\binom{10}3=1200\)</span>. Jawaban ini terlalu besar karena panitia dengan tiga perempuan atau lebih terhitung beberapa kali.</p>
 <h2>Permutasi dengan Pengulangan</h2>
 <p class="lead">Jika objek boleh dipakai berulang atau beberapa objek identik, rumus permutasi harus disesuaikan.</p>
-<p>Jika setiap unsur dari himpunan berukuran <span class="math inline">\(n\)</span> boleh dipakai berulang kali, banyak barisan dengan panjang <span class="math inline">\(r\)</span> adalah <span class="math inline">\(n^r\)</span> menurut aturan perkalian. Situasi lain muncul ketika objek yang disusun tidak semuanya dapat dibedakan.</p>
-<div class="box thm"><p class="lb">Teorema 2.3</p>
+<p>Jika setiap unsur dari himpunan berukuran <span class="math inline">\(n\)</span> boleh dipakai berulang kali, banyak barisan dengan panjang <span class="math inline">\(r\)</span> adalah <span class="math inline">\(n^r\)</span> menurut <a class="xr" href="#md-pencacahan/teorema-1-2" title="Teorema 1.2, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan perkalian</a>. Situasi lain muncul ketika objek yang disusun tidak semuanya dapat dibedakan.</p>
+<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3</p>
 <p>Banyak susunan berbeda dari <span class="math inline">\(n\)</span> objek yang terdiri atas <span class="math inline">\(n_1\)</span> objek identik jenis pertama, <span class="math inline">\(n_2\)</span> objek identik jenis kedua, <span class="math inline">\(\ldots\)</span>, dan <span class="math inline">\(n_k\)</span> objek identik jenis ke-<span class="math inline">\(k\)</span>, dengan <span class="math inline">\(n_1+\cdots+n_k=n\)</span>, adalah
 <span class="math display">\[\frac{n!}{n_1!\,n_2!\cdots n_k!}.\]</span></p>
 </div>
@@ -72,7 +72,7 @@ Cara lain adalah melalui komplemen. Seluruhnya ada <span class="math inline">\(\
 <span class="math display">\[\binom n{n_1}\binom{n-n_1}{n_2}\cdots\binom{n_k}{n_k}=\frac{n!}{n_1!\,n_2!\cdots n_k!},\]</span>
 karena faktor-faktor faktorial di tengah saling menghapus.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.5</p>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
 <p>Berapa banyak susunan huruf yang berbeda dari kata MATEMATIKA? Berapa banyak yang ketiga huruf A-nya berdampingan?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Kata MATEMATIKA terdiri atas <span class="math inline">\(10\)</span> huruf: A tiga kali, M dua kali, T dua kali, serta E, I, dan K masing-masing sekali. Banyak susunan adalah
@@ -83,14 +83,14 @@ Jika ketiga A berdampingan, anggap AAA sebagai satu huruf baru. Tersisa <span cl
 <h2>Kombinasi dengan Pengulangan</h2>
 <p class="lead">Memilih <span class="math inline">\(r\)</span> objek dari <span class="math inline">\(n\)</span> jenis dengan pengulangan setara dengan menyusun bintang dan sekat.</p>
 <p>Misalkan sebuah toko roti menjual <span class="math inline">\(n\)</span> jenis roti, dan kita membeli <span class="math inline">\(r\)</span> roti dengan jenis yang boleh berulang. Pembelian ditentukan oleh banyak roti <span class="math inline">\(x_i\)</span> dari setiap jenis, sehingga yang dihitung adalah banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+x_2+\cdots+x_n=r\)</span>.</p>
-<div class="box thm"><p class="lb">Teorema 2.4</p>
+<div class="box thm"><p class="lb" id="teorema-2-4">Teorema 2.4</p>
 <p>Banyak kombinasi-<span class="math inline">\(r\)</span> dengan pengulangan dari <span class="math inline">\(n\)</span> jenis objek, yaitu banyak penyelesaian bilangan bulat taknegatif dari <span class="math inline">\(x_1+\cdots+x_n=r\)</span>, adalah
 <span class="math display">\[\binom{n+r-1}{r}=\binom{n+r-1}{n-1}.\]</span></p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Nyatakan setiap penyelesaian dengan barisan <span class="math inline">\(r\)</span> bintang dan <span class="math inline">\(n-1\)</span> sekat: <span class="math inline">\(x_1\)</span> bintang, sebuah sekat, <span class="math inline">\(x_2\)</span> bintang, sebuah sekat, dan seterusnya. Misalnya, untuk <span class="math inline">\(n=4\)</span> dan <span class="math inline">\(r=6\)</span>, penyelesaian <span class="math inline">\((2,0,3,1)\)</span> ditulis <span class="math inline">\(\star\star\,|\,|\,\star\star\star\,|\,\star\)</span>. Pemasangan ini bijektif, dan sebuah barisan ditentukan oleh posisi <span class="math inline">\(n-1\)</span> sekat di antara <span class="math inline">\(n+r-1\)</span> posisi.</p>
 </div>
-<div class="box ex"><p class="lb">Contoh 2.6</p>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
 <p>Berapa banyak penyelesaian bilangan bulat dari <span class="math inline">\(x_1+x_2+x_3+x_4=20\)</span> dengan <span class="math inline">\(x_1\ge2\)</span>, <span class="math inline">\(x_2\ge0\)</span>, <span class="math inline">\(x_3\ge3\)</span>, dan <span class="math inline">\(x_4\ge1\)</span>?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Substitusi <span class="math inline">\(y_1=x_1-2\)</span>, <span class="math inline">\(y_2=x_2\)</span>, <span class="math inline">\(y_3=x_3-3\)</span>, dan <span class="math inline">\(y_4=x_4-1\)</span> mengubah soal menjadi <span class="math inline">\(y_1+y_2+y_3+y_4=14\)</span> dengan semua <span class="math inline">\(y_i\ge0\)</span>. Menurut teorema bintang dan sekat, banyaknya <span class="math inline">\(\binom{14+3}{3}=\binom{17}3=680\)</span>.</p>
@@ -105,7 +105,7 @@ Jika ketiga A berdampingan, anggap AAA sebagai satu huruf baru. Tersisa <span cl
 <span class="math display">\[S(n,j)=S(n-1,j-1)+j\,S(n-1,j),\]</span>
 karena unsur ke-<span class="math inline">\(n\)</span> membentuk blok sendiri atau masuk ke salah satu dari <span class="math inline">\(j\)</span> blok partisi unsur-unsur lainnya. Rumus eksplisitnya diturunkan dengan prinsip inklusi dan eksklusi pada Bab 11, sedangkan partisi bilangan dibahas dengan fungsi pembangkit pada Bab 6.</p>
 <p>Jika bola berbeda dan banyak bola pada setiap kotak ditentukan, yaitu <span class="math inline">\(n_1,\ldots,n_k\)</span> dengan jumlah <span class="math inline">\(n\)</span>, banyak cara penempatannya adalah <span class="math inline">\(n!/(n_1!\cdots n_k!)\)</span>, sama dengan banyak susunan objek yang tidak semuanya berbeda.</p>
-<div class="box ex"><p class="lb">Contoh 2.7</p>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
 <p>Lima buku berbeda dibagikan kepada tiga mahasiswa. Berapa banyak cara pembagian jika (a) tidak ada batasan; (b) setiap mahasiswa menerima sedikitnya satu buku; (c) mahasiswa pertama menerima tiga buku dan dua lainnya masing-masing satu buku?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>(a) Setiap buku memilih penerimanya, sehingga ada <span class="math inline">\(3^5=243\)</span> cara.</p>
@@ -117,7 +117,7 @@ karena unsur ke-<span class="math inline">\(n\)</span> membentuk blok sendiri at
 <p class="lead">Dalam pemrograman sering diperlukan daftar <i>semua</i> permutasi atau kombinasi. Urutan leksikografis memberikan cara yang sistematis.</p>
 <p>Permutasi dari <span class="math inline">\(\{1,\ldots,n\}\)</span> diurutkan secara <b>leksikografis</b>, seperti kata dalam kamus: <span class="math inline">\(a_1a_2\cdots a_n\)</span> mendahului <span class="math inline">\(b_1b_2\cdots b_n\)</span> jika pada posisi pertama yang berbeda berlaku <span class="math inline">\(a_i&lt;b_i\)</span>. Permutasi berikutnya dari <span class="math inline">\(a_1a_2\cdots a_n\)</span> diperoleh dengan langkah berikut.</p>
 <ol><li>Cari indeks terbesar <span class="math inline">\(j\)</span> dengan <span class="math inline">\(a_j&lt;a_{j+1}\)</span>. Jika tidak ada, permutasi tersebut adalah yang terakhir.</li><li>Di antara <span class="math inline">\(a_{j+1},\ldots,a_n\)</span>, cari unsur terkecil yang lebih besar daripada <span class="math inline">\(a_j\)</span>, lalu tukarkan dengan <span class="math inline">\(a_j\)</span>.</li><li>Balik urutan unsur-unsur sesudah posisi <span class="math inline">\(j\)</span> sehingga menjadi naik.</li></ol>
-<div class="box ex"><p class="lb">Contoh 2.8</p>
+<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p>
 <p>Tentukan permutasi yang tepat sesudah <span class="math inline">\(362541\)</span> dalam urutan leksikografis.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Indeks terbesar dengan <span class="math inline">\(a_j&lt;a_{j+1}\)</span> adalah <span class="math inline">\(j=3\)</span>, karena <span class="math inline">\(2&lt;5\)</span> sedangkan <span class="math inline">\(5&gt;4&gt;1\)</span>. Unsur terkecil di sebelah kanan yang lebih besar daripada <span class="math inline">\(2\)</span> adalah <span class="math inline">\(4\)</span>; menukarkannya menghasilkan <span class="math inline">\(364521\)</span>. Membalik bagian sesudah posisi ketiga, yaitu <span class="math inline">\(521\)</span>, menjadi <span class="math inline">\(125\)</span> menghasilkan <span class="math inline">\(364125\)</span>.</p>
