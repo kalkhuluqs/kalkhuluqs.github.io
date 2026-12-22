@@ -1,0 +1,55 @@
+<p class="intro">Integral lipat tiga menjumlahkan sebuah fungsi pada benda pejal di ruang. Jika fungsinya adalah rapat massa, hasilnya adalah massa benda. Kesulitan utamanya bukan pada antiturunan, melainkan pada penentuan batas integral.</p>
+<h2>Definisi</h2>
+<p class="lead">Potong benda menjadi balok-balok kecil.</p>
+<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Integral lipat tiga)</p>
+<p>Untuk fungsi terbatas pada kotak <span class="math inline">\(B=[a,b]\times[c,d]\times[p,q]\)</span>, <span class="math inline">\(\iiint_Bf\,dV\)</span> adalah limit jumlah Riemann <span class="math inline">\(\sum f(\mathbf c_{ijk})\,\Delta V\)</span> jika limit itu ada dan tidak bergantung pada titik sampel. Untuk daerah <span class="math inline">\(W\)</span> di dalam <span class="math inline">\(B\)</span>, fungsi diperluas dengan nol di luar <span class="math inline">\(W\)</span>.</p>
+</div>
+<p><a class="xr" href="#kv-integral-dua/teorema-11-1" title="Teorema 11.1, Kalkulus Vektor, Bab 11: Integral Lipat Dua">Teorema Fubini</a> tetap berlaku: integral pada kotak sama dengan integral berulang dalam keenam urutan yang mungkin.</p>
+<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p>
+<p>Hitung <span class="math inline">\(\iiint_Bxyz^2\,dV\)</span> dengan <span class="math inline">\(B=[0,1]\times[-1,2]\times[0,3]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Fungsi terpisah, sehingga hasilnya <span class="math inline">\(\int_0^1x\,dx\int_{-1}^2y\,dy\int_0^3z^2\,dz=\tfrac12\cdot\tfrac32\cdot9=\tfrac{27}{4}\)</span>.</p>
+</details>
+</div>
+<h2>Daerah Elementer</h2>
+<p class="lead">Jalankan sebuah garis sejajar sumbu menembus benda.</p>
+<p>Daerah <span class="math inline">\(W\)</span> disebut <b>elementer</b> jika satu peubah diapit dua fungsi dari dua peubah lain, dan dua peubah lain itu berada di daerah sederhana, misalnya
+<span class="math display">\[\begin{gathered}(x,y)\in D,\qquad\gamma_1(x,y)\le z\le\gamma_2(x,y).\end{gathered}\]</span>
+Maka
+<span class="math display">\[\iiint_Wf\,dV=\iint_D\left(\int_{\gamma_1(x,y)}^{\gamma_2(x,y)}f\,dz\right)dA.\]</span></p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv12-1.svg" alt="Tetrahedron di oktan pertama beserta bayangannya di bidang xy"><figcaption>Tetrahedron <span class="math inline">\(x+y+z\le1\)</span> di oktan pertama dan bayangannya <span class="math inline">\(D\)</span> pada bidang <span class="math inline">\(xy\)</span>.</figcaption></figure>
+<p>Volume <span class="math inline">\(W\)</span> adalah <span class="math inline">\(\iiint_W1\,dV\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p>
+<p>Hitung volume tetrahedron yang dibatasi bidang koordinat dan <span class="math inline">\(x+y+z=1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}V&amp;=\int_0^1\!\!\int_0^{1-x}\!\!\int_0^{1-x-y}dz\,dy\,dx \\ &amp;=\int_0^1\frac{(1-x)^2}{2}\,dx=\frac16.\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p>
+<p>Hitung volume bola berjari-jari <span class="math inline">\(1\)</span> dengan integral lipat tiga.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bayangan pada bidang <span class="math inline">\(xy\)</span> adalah cakram <span class="math inline">\(x^2+y^2\le1\)</span>, dan <span class="math inline">\(-h\le z\le h\)</span> dengan <span class="math inline">\(h=\sqrt{1-x^2-y^2}\)</span>. Integrasi terhadap <span class="math inline">\(y\)</span> pada <span class="math inline">\(\iint 2h\,dA\)</span> menghasilkan <span class="math inline">\(\pi(1-x^2)\)</span>, sehingga
+<span class="math display">\[V=\int_{-1}^1\pi(1-x^2)\,dx=\frac{4\pi}{3}.\]</span></p>
+</details>
+</div>
+<h2>Mengubah Urutan</h2>
+<p class="lead">Benda yang sama dapat dibaca dari sisi yang berbeda.</p>
+<div class="box ex"><p class="lb" id="contoh-12-4">Contoh 12.4</p>
+<p>Tuliskan integral pada tetrahedron di atas dalam urutan <span class="math inline">\(dx\,dz\,dy\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(y\)</span> tetap, irisannya segitiga <span class="math inline">\(x+z\le1-y\)</span>. Jadi
+<span class="math display">\[\int_0^1\!\!\int_0^{1-y}\!\!\int_0^{1-y-z}f\,dx\,dz\,dy.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-5">Contoh 12.5</p>
+<p>Hitung nilai rata-rata <span class="math inline">\(z\)</span> pada tetrahedron tersebut.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\iiint z\,dV=\int_0^1z\cdot\tfrac12(1-z)^2\,dz=\tfrac1{24}\)</span>, karena irisan pada ketinggian <span class="math inline">\(z\)</span> berupa segitiga berluas <span class="math inline">\(\tfrac12(1-z)^2\)</span>. Dibagi volume <span class="math inline">\(\tfrac16\)</span> diperoleh <span class="math inline">\(\tfrac14\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Tentukan batas dari luar ke dalam.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Kotak</p><ol start="1"><li>Hitung <span class="math inline">\(\iiint_B x^2y\,dV\)</span>, <span class="math inline">\(B=[0,1]\times[0,2]\times[0,3]\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_B e^{x+y+z}\,dV\)</span>, <span class="math inline">\(B=[0,1]^3\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_B (x+yz)\,dV\)</span>, <span class="math inline">\(B=[-1,1]\times[0,1]\times[0,2]\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_B z\cos x\,dV\)</span>, <span class="math inline">\(B=[0,\pi/2]\times[0,1]\times[0,2]\)</span>.</li><li>Tentukan nilai rata-rata <span class="math inline">\(xyz\)</span> pada kubus <span class="math inline">\([0,2]^3\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–12: Daerah umum</p><ol start="6"><li>Hitung <span class="math inline">\(\int_0^1\!\int_0^x\!\int_0^{x+y}dz\,dy\,dx\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_W x\,dV\)</span>, <span class="math inline">\(W\)</span> tetrahedron <span class="math inline">\(x+y+z\le1\)</span> di oktan pertama.</li><li>Hitung volume <span class="math inline">\(W\)</span> di antara <span class="math inline">\(z=x^2+y^2\)</span> dan <span class="math inline">\(z=2-x^2-y^2\)</span>.</li><li>Hitung volume silinder parabolik <span class="math inline">\(y=x^2\)</span> yang dipotong <span class="math inline">\(z=0\)</span> dan <span class="math inline">\(y+z=1\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_W z\,dV\)</span>, <span class="math inline">\(W\)</span> dibatasi <span class="math inline">\(y^2+z^2=9\)</span>, <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=3x\)</span>, <span class="math inline">\(z=0\)</span> di oktan pertama.</li><li>Tuliskan integral volume bola <span class="math inline">\(x^2+y^2+z^2\le4\)</span> di atas bidang <span class="math inline">\(z=1\)</span>.</li><li>Hitung volume prisma dengan alas segitiga <span class="math inline">\((0,0),(1,0),(0,1)\)</span> di bidang <span class="math inline">\(xy\)</span> dan atap <span class="math inline">\(z=2+x\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–20: Urutan integrasi</p><ol start="13"><li>Tuliskan <span class="math inline">\(\int_0^1\!\int_0^{1-x}\!\int_0^{1-x-y}f\,dz\,dy\,dx\)</span> dalam urutan <span class="math inline">\(dy\,dz\,dx\)</span>.</li><li>Tuliskan <span class="math inline">\(\int_0^1\!\int_{\sqrt x}^1\!\int_0^{1-y}f\,dz\,dy\,dx\)</span> dalam lima urutan lain.</li><li>Hitung <span class="math inline">\(\int_0^2\!\int_0^{4-x^2}\!\int_0^x\dfrac{\sin 2z}{4-z}\,dy\,dz\,dx\)</span> dengan menukar urutan.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_{3y}^{3}\!\int_0^1 e^{x^2}\,dz\,dx\,dy\)</span>.</li><li>Buktikan <span class="math inline">\(\int_0^a\!\int_0^x\!\int_0^yf(z)\,dz\,dy\,dx=\tfrac12\int_0^a(a-z)^2f(z)\,dz\)</span>.</li><li>Tentukan daerah <span class="math inline">\(W\)</span> yang memaksimumkan <span class="math inline">\(\iiint_W(1-x^2-y^2-z^2)\,dV\)</span>.</li><li>Jelaskan mengapa <span class="math inline">\(\iiint_W1\,dV\)</span> memberi volume.</li><li>Tentukan <span class="math inline">\(a\)</span> sehingga volume di bawah <span class="math inline">\(z=a-x-y\)</span> di oktan pertama sama dengan <span class="math inline">\(36\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 15.5; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 5.5.</p>

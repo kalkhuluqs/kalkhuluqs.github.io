@@ -1,0 +1,62 @@
+<p class="intro">Medan vektor memasangkan sebuah vektor pada setiap titik, misalnya kecepatan aliran air atau gaya gravitasi. Dua operasi turunan, yaitu divergensi dan curl, mengukur pemuaian dan perputaran medan. Keduanya menjadi tokoh utama dalam teorema integral.</p>
+<h2>Medan Vektor</h2>
+<p class="lead">Di setiap titik ada satu anak panah.</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Medan vektor dan garis alir)</p>
+<p><b>Medan vektor</b> pada <span class="math inline">\(A\subseteq\mathbb R^n\)</span> adalah fungsi <span class="math inline">\(\mathbf F:A\to\mathbb R^n\)</span>. <b>Garis alir</b> <span class="math inline">\(\mathbf F\)</span> adalah lintasan <span class="math inline">\(\mathbf c\)</span> dengan <span class="math inline">\(\mathbf c'(t)=\mathbf F(\mathbf c(t))\)</span>.</p>
+</div>
+<p><b>Medan gradien</b> adalah medan berbentuk <span class="math inline">\(\mathbf F=\nabla f\)</span>, dan <span class="math inline">\(f\)</span> disebut fungsi potensialnya. Dalam fisika sering dipakai <span class="math inline">\(\mathbf F=-\nabla V\)</span>, misalnya untuk gaya gravitasi dan medan listrik.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv10-1.svg" alt="Medan vektor radial dan medan vektor rotasi"><figcaption>Medan <span class="math inline">\((x,y)\)</span> memancar keluar, sedangkan medan <span class="math inline">\((-y,x)\)</span> berputar.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
+<p>Tentukan garis alir <span class="math inline">\(\mathbf F(x,y)=(-y,x)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Diperlukan <span class="math inline">\(x'=-y\)</span> dan <span class="math inline">\(y'=x\)</span>. Penyelesaiannya <span class="math inline">\(x=r\cos(t-t_0)\)</span>, <span class="math inline">\(y=r\sin(t-t_0)\)</span>: lingkaran berpusat di titik asal yang ditempuh berlawanan arah jarum jam.</p>
+</details>
+</div>
+<h2>Divergensi</h2>
+<p class="lead">Divergensi mengukur laju pemuaian per satuan volume.</p>
+<div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2 (Divergensi)</p>
+<p>Untuk <span class="math inline">\(\mathbf F=(F_1,F_2,F_3)\)</span>,
+<span class="math display">\[\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}.\]</span></p>
+</div>
+<p>Jika <span class="math inline">\(\mathbf F\)</span> adalah kecepatan fluida, <span class="math inline">\(\operatorname{div}\mathbf F&gt;0\)</span> berarti fluida memuai (ada sumber), <span class="math inline">\(\operatorname{div}\mathbf F&lt;0\)</span> berarti memampat, dan <span class="math inline">\(\operatorname{div}\mathbf F=0\)</span> disebut <b>inkompresibel</b>. Medan <span class="math inline">\((x,y)\)</span> berdivergensi <span class="math inline">\(2\)</span>, sedangkan medan <span class="math inline">\((-y,x)\)</span> berdivergensi <span class="math inline">\(0\)</span>.</p>
+<h2>Curl</h2>
+<p class="lead">Curl mengukur perputaran lokal.</p>
+<div class="box def"><p class="lb" id="definisi-10-3">Definisi 10.3 (Curl)</p>
+<p><span class="math display">\[\operatorname{curl}\mathbf F=\nabla\times\mathbf F=\begin{vmatrix}\mathbf i&amp;\mathbf j&amp;\mathbf k\\ \partial_x&amp;\partial_y&amp;\partial_z\\ F_1&amp;F_2&amp;F_3\end{vmatrix}.\]</span></p>
+</div>
+<p>Untuk medan bidang <span class="math inline">\(\mathbf F=(P,Q,0)\)</span>, curl-nya <span class="math inline">\((Q_x-P_y)\,\mathbf k\)</span>, dan <span class="math inline">\(Q_x-P_y\)</span> disebut <b>curl skalar</b>. Pada rotasi benda tegar dengan kecepatan sudut <span class="math inline">\(\boldsymbol\omega\)</span>, medan kecepatannya <span class="math inline">\(\mathbf v=\boldsymbol\omega\times\mathbf r\)</span> memenuhi <span class="math inline">\(\operatorname{curl}\mathbf v=2\boldsymbol\omega\)</span>. Medan dengan <span class="math inline">\(\operatorname{curl}\mathbf F=\mathbf0\)</span> disebut <b>irotasional</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
+<p>Hitung divergensi dan curl <span class="math inline">\(\mathbf F=(x^2y,\;z,\;xyz)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\operatorname{div}\mathbf F=2xy+0+xy=3xy\)</span>. Curl-nya
+<span class="math display">\[\operatorname{curl}\mathbf F=(xz-1,\;-yz,\;-x^2).\]</span></p>
+</details>
+</div>
+<h2>Identitas Penting</h2>
+<p class="lead">Dua turunan berturutan tertentu selalu nol.</p>
+<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1 (Curl gradien dan divergensi curl)</p>
+<p>Untuk <span class="math inline">\(f\)</span> dan <span class="math inline">\(\mathbf F\)</span> kelas <span class="math inline">\(C^2\)</span>,
+<span class="math display">\[\nabla\times(\nabla f)=\mathbf0,\qquad\nabla\cdot(\nabla\times\mathbf F)=0.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap komponennya berupa selisih turunan campuran, yang nol karena turunan campuran sama.</p>
+</div>
+<p>Akibatnya, medan dengan curl tak nol bukan medan gradien, dan medan dengan divergensi tak nol bukan curl dari medan lain.</p>
+<div class="box def"><p class="lb" id="definisi-10-4">Definisi 10.4 (Operator Laplace)</p>
+<p><span class="math inline">\(\nabla^2f=\nabla\cdot\nabla f=f_{xx}+f_{yy}+f_{zz}\)</span>.</p>
+</div>
+<p>Beberapa identitas hasil kali:
+<span class="math display">\[\begin{gathered}\operatorname{div}(f\mathbf F)=f\operatorname{div}\mathbf F+\mathbf F\cdot\nabla f,\\ \operatorname{curl}(f\mathbf F)=f\operatorname{curl}\mathbf F+\nabla f\times\mathbf F,\\ \operatorname{div}(\mathbf F\times\mathbf G)=\mathbf G\cdot\operatorname{curl}\mathbf F-\mathbf F\cdot\operatorname{curl}\mathbf G.\end{gathered}\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
+<p>Tunjukkan medan <span class="math inline">\(\mathbf F=\mathbf r/r^3\)</span> berdivergensi nol di luar titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\operatorname{div}\mathbf r=3\)</span> dan <span class="math inline">\(\nabla(r^{-3})=-3r^{-5}\mathbf r\)</span>. Jadi
+<span class="math display">\[\begin{aligned}\operatorname{div}\mathbf F&amp;=3r^{-3}+\mathbf r\cdot(-3r^{-5}\mathbf r) \\ &amp;=3r^{-3}-3r^{-3}=0.\end{aligned}\]</span></p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Gunakan identitas untuk menghemat hitungan.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Medan vektor dan garis alir</p><ol start="1"><li>Sketsakan medan <span class="math inline">\(\mathbf F=(x,-y)\)</span>.</li><li>Sketsakan medan <span class="math inline">\(\mathbf F=(y,0)\)</span> dan tentukan garis alirnya.</li><li>Tunjukkan <span class="math inline">\(\mathbf c(t)=(e^{2t},e^{-t})\)</span> garis alir <span class="math inline">\(\mathbf F=(2x,-y)\)</span>.</li><li>Tentukan medan gradien <span class="math inline">\(f=x^2y+z\)</span>.</li><li>Tunjukkan bahwa sepanjang garis alir <span class="math inline">\(\mathbf F=-\nabla V\)</span>, nilai <span class="math inline">\(V\)</span> tidak naik.</li><li>Apakah <span class="math inline">\(\mathbf F=(-y,x)\)</span> medan gradien? Jelaskan.</li><li>Tuliskan medan gravitasi oleh massa di titik asal dan tentukan potensialnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Divergensi dan curl</p><ol start="8"><li>Hitung <span class="math inline">\(\operatorname{div}\)</span> dan <span class="math inline">\(\operatorname{curl}\)</span> dari <span class="math inline">\(\mathbf F=(x^2,y^2,z^2)\)</span>.</li><li>Hitung <span class="math inline">\(\operatorname{curl}\)</span> dari <span class="math inline">\(\mathbf F=(yz,xz,xy)\)</span>.</li><li>Hitung curl skalar <span class="math inline">\(\mathbf F=(x^2-y^2,2xy)\)</span>.</li><li>Tafsirkan tanda divergensi <span class="math inline">\(\mathbf F=(x,y)\)</span> dan <span class="math inline">\(\mathbf F=(-x,-y)\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{curl}\mathbf r=\mathbf0\)</span> dan <span class="math inline">\(\operatorname{div}\mathbf r=3\)</span>.</li><li>Untuk <span class="math inline">\(\mathbf v=\boldsymbol\omega\times\mathbf r\)</span>, buktikan <span class="math inline">\(\operatorname{div}\mathbf v=0\)</span> dan <span class="math inline">\(\operatorname{curl}\mathbf v=2\boldsymbol\omega\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Identitas</p><ol start="14"><li>Buktikan <span class="math inline">\(\operatorname{div}(f\mathbf F)=f\operatorname{div}\mathbf F+\mathbf F\cdot\nabla f\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{curl}(f\mathbf F)=f\operatorname{curl}\mathbf F+\nabla f\times\mathbf F\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{div}(\nabla f\times\nabla g)=0\)</span>.</li><li>Hitung <span class="math inline">\(\nabla^2(r^2)\)</span> dan <span class="math inline">\(\nabla^2(1/r)\)</span> untuk <span class="math inline">\(r\neq0\)</span>.</li><li>Tentukan semua <span class="math inline">\(n\)</span> sehingga <span class="math inline">\(\operatorname{div}(r^n\mathbf r)=0\)</span>.</li><li>Adakah medan <span class="math inline">\(\mathbf G\)</span> dengan <span class="math inline">\(\operatorname{curl}\mathbf G=(x,y,z)\)</span>? Jelaskan.</li><li>Tentukan <span class="math inline">\(\mathbf G\)</span> dengan <span class="math inline">\(\operatorname{curl}\mathbf G=(0,0,1)\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 16.2; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 4.3–4.4.</p>

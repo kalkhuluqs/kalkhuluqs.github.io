@@ -1,0 +1,80 @@
+<p class="intro"><a class="xr" href="#kv-aturan-rantai/teorema-5-1" title="Teorema 5.1, Kalkulus Vektor, Bab 5: Aturan Rantai">Aturan rantai</a> menjelaskan bagaimana perubahan merambat melalui komposisi fungsi. Dalam bentuk matriks, aturan ini sesederhana pada satu peubah: turunan komposisi adalah hasil kali turunan.</p>
+<h2>Aturan Dasar</h2>
+<p class="lead">Jumlah, hasil kali, dan hasil bagi diturunkan seperti biasa.</p>
+<p>Jika <span class="math inline">\(f,g:U\subseteq\mathbb R^n\to\mathbb R\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span>, maka di titik itu
+<span class="math display">\[\begin{gathered}D(cf)=c\,Df, \\ D(f+g)=Df+Dg, \\ D(fg)=g\,Df+f\,Dg, \\ D\!\left(\frac fg\right)=\frac{g\,Df-f\,Dg}{g^2},\end{gathered}\]</span>
+dengan syarat <span class="math inline">\(g\neq0\)</span> untuk hasil bagi.</p>
+<h2>Aturan Rantai</h2>
+<p class="lead">Turunan komposisi adalah hasil kali matriks turunan.</p>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Aturan rantai)</p>
+<p>Jika <span class="math inline">\(g:\mathbb R^n\to\mathbb R^m\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span> dan <span class="math inline">\(f:\mathbb R^m\to\mathbb R^p\)</span> terdiferensialkan di <span class="math inline">\(g(\mathbf x_0)\)</span>, maka <span class="math inline">\(f\circ g\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span> dan
+<span class="math display">\[D(f\circ g)(\mathbf x_0)=Df(g(\mathbf x_0))\;Dg(\mathbf x_0).\]</span></p>
+</div>
+<p>Dua kasus khusus paling sering dipakai.</p>
+<div class="box thm"><p class="lb" id="akibat-5-1">Akibat 5.1 (Satu parameter)</p>
+<p>Jika <span class="math inline">\(h(t)=f(x(t),y(t),z(t))\)</span>, maka
+<span class="math display">\[\frac{dh}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}+\frac{\partial f}{\partial z}\frac{dz}{dt},\]</span>
+atau <span class="math inline">\(h'(t)=\nabla f(\mathbf c(t))\cdot\mathbf c'(t)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Tulis <span class="math inline">\(f(\mathbf c(t+k))-f(\mathbf c(t))\)</span> sebagai jumlah perubahan per koordinat dan terapkan teorema nilai rata-rata pada setiap suku. Setelah dibagi <span class="math inline">\(k\)</span> dan diambil limit, kekontinuan turunan parsial memberikan rumus tersebut.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-5-2">Akibat 5.2 (Dua peubah antara)</p>
+<p>Jika <span class="math inline">\(w=f(u,v)\)</span> dengan <span class="math inline">\(u=u(x,y)\)</span> dan <span class="math inline">\(v=v(x,y)\)</span>, maka
+<span class="math display">\[\frac{\partial w}{\partial x}=\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial x},\]</span>
+dan serupa untuk <span class="math inline">\(\partial w/\partial y\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv05-1.svg" alt="Diagram pohon ketergantungan w pada u dan v, serta u dan v pada x dan y"><figcaption>Diagram ketergantungan: jumlahkan hasil kali turunan di sepanjang setiap jalur dari <span class="math inline">\(w\)</span> ke <span class="math inline">\(x\)</span>.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<p>Suhu di bidang adalah <span class="math inline">\(T(x,y)=x^2+y^2\)</span>. Semut bergerak pada <span class="math inline">\(\mathbf c(t)=(\cos t,2\sin t)\)</span>. Berapa laju perubahan suhu yang dirasakannya?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla T=(2x,2y)\)</span> dan <span class="math inline">\(\mathbf c'=(-\sin t,2\cos t)\)</span>, sehingga <span class="math inline">\(\dfrac{dT}{dt}=-2\sin t\cos t+8\sin t\cos t=3\sin2t\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<p>Misalkan <span class="math inline">\(f(u,v)\)</span> terdiferensialkan dan <span class="math inline">\(u=r\cos\theta\)</span>, <span class="math inline">\(v=r\sin\theta\)</span>. Nyatakan <span class="math inline">\(f_r\)</span> dan <span class="math inline">\(f_\theta\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{gathered}f_r=f_u\cos\theta+f_v\sin\theta, \\ f_\theta=-f_u\,r\sin\theta+f_v\,r\cos\theta.\end{gathered}\]</span>
+Akibatnya <span class="math inline">\(f_u^2+f_v^2=f_r^2+\dfrac{1}{r^2}f_\theta^2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Verifikasi <a class="xr" href="#kv-aturan-rantai/teorema-5-1" title="Teorema 5.1, Kalkulus Vektor, Bab 5: Aturan Rantai">aturan rantai</a> dalam bentuk matriks untuk <span class="math inline">\(g(x,y)=(x^2+1,\,y^2)\)</span> dan <span class="math inline">\(f(u,v)=(u+v,\,u,\,v^2)\)</span> di <span class="math inline">\((1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di <span class="math inline">\((1,1)\)</span>, <span class="math inline">\(g=(2,1)\)</span>,
+<span class="math display">\[Dg=\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix},\qquad Df(2,1)=\begin{pmatrix}1&amp;1\\1&amp;0\\0&amp;2\end{pmatrix}.\]</span>
+Hasil kalinya
+<span class="math display">\[D(f\circ g)(1,1)=\begin{pmatrix}2&amp;2\\2&amp;0\\0&amp;4\end{pmatrix},\]</span>
+sesuai dengan turunan langsung <span class="math inline">\((x^2+1+y^2,\,x^2+1,\,y^4)\)</span>.</p>
+</details>
+</div>
+<h2>Penurunan Implisit</h2>
+<p class="lead">Turunan fungsi implisit diperoleh tanpa menyelesaikan persamaan.</p>
+<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Rumus turunan implisit)</p>
+<p>Jika <span class="math inline">\(F(x,y)=0\)</span> mendefinisikan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span> yang terdiferensialkan dan <span class="math inline">\(F_y\neq0\)</span>, maka <span class="math inline">\(\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}\)</span>. Untuk <span class="math inline">\(F(x,y,z)=0\)</span> dengan <span class="math inline">\(F_z\neq0\)</span>,
+<span class="math display">\[\frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Turunkan <span class="math inline">\(F(x,y(x))=0\)</span> dengan <a class="xr" href="#kv-aturan-rantai/teorema-5-1" title="Teorema 5.1, Kalkulus Vektor, Bab 5: Aturan Rantai">aturan rantai</a>: <span class="math inline">\(F_x+F_y\,y'=0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
+<p>Tentukan <span class="math inline">\(dy/dx\)</span> pada <span class="math inline">\(x^3+y^3=6xy\)</span> di titik <span class="math inline">\((3,3)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F=x^3+y^3-6xy\)</span>, sehingga <span class="math inline">\(\dfrac{dy}{dx}=-\dfrac{3x^2-6y}{3y^2-6x}\)</span>. Di <span class="math inline">\((3,3)\)</span> nilainya <span class="math inline">\(-1\)</span>.</p>
+</details>
+</div>
+<h2>Peubah yang Terkendala</h2>
+<p class="lead">Jika peubah saling terikat, harus disebut peubah mana yang ditahan.</p>
+<p>Notasi <span class="math inline">\(\left(\dfrac{\partial w}{\partial x}\right)_y\)</span> berarti <span class="math inline">\(y\)</span> ditahan, sedangkan peubah lain mengikuti kendala.</p>
+<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p>
+<p>Misalkan <span class="math inline">\(w=x^2+y^2+z^2\)</span> dengan kendala <span class="math inline">\(z=x^2+y^2\)</span>. Hitung <span class="math inline">\((\partial w/\partial x)_y\)</span> dan <span class="math inline">\((\partial w/\partial x)_z\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika <span class="math inline">\(x,y\)</span> bebas, <span class="math inline">\(w=x^2+y^2+(x^2+y^2)^2\)</span>, sehingga <span class="math inline">\((\partial w/\partial x)_y=2x+4x(x^2+y^2)\)</span>. Jika <span class="math inline">\(x,z\)</span> bebas, <span class="math inline">\(y^2=z-x^2\)</span> dan <span class="math inline">\(w=z+z^2\)</span>, sehingga <span class="math inline">\((\partial w/\partial x)_z=0\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Gambarkan diagram ketergantungan peubah sebelum menurunkan.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Aturan rantai dasar</p><ol start="1"><li>Jika <span class="math inline">\(z=x^2y\)</span>, <span class="math inline">\(x=\cos t\)</span>, <span class="math inline">\(y=\sin t\)</span>, tentukan <span class="math inline">\(dz/dt\)</span>.</li><li>Jika <span class="math inline">\(w=xy+z\)</span>, <span class="math inline">\(x=t\)</span>, <span class="math inline">\(y=t^2\)</span>, <span class="math inline">\(z=e^t\)</span>, tentukan <span class="math inline">\(dw/dt\)</span> di <span class="math inline">\(t=0\)</span>.</li><li>Jika <span class="math inline">\(z=e^x\sin y\)</span>, <span class="math inline">\(x=st^2\)</span>, <span class="math inline">\(y=s^2t\)</span>, tentukan <span class="math inline">\(\partial z/\partial s\)</span> dan <span class="math inline">\(\partial z/\partial t\)</span>.</li><li>Jika <span class="math inline">\(w=f(x-y,y-z,z-x)\)</span>, tunjukkan <span class="math inline">\(w_x+w_y+w_z=0\)</span>.</li><li>Jika <span class="math inline">\(z=f(y/x)\)</span>, tunjukkan <span class="math inline">\(xz_x+yz_y=0\)</span>.</li><li>Jika <span class="math inline">\(z=f(x^2+y^2)\)</span>, tunjukkan <span class="math inline">\(yz_x-xz_y=0\)</span>.</li><li>Nyatakan <span class="math inline">\(u_r\)</span> dan <span class="math inline">\(u_\theta\)</span> melalui <span class="math inline">\(u_x\)</span> dan <span class="math inline">\(u_y\)</span> dalam koordinat polar.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Aturan rantai matriks</p><ol start="8"><li>Untuk <span class="math inline">\(g(x,y)=(x^2,xy)\)</span> dan <span class="math inline">\(f(u,v)=u+v^2\)</span>, hitung <span class="math inline">\(\mathbf D(f\circ g)(1,2)\)</span>.</li><li>Untuk <span class="math inline">\(g(t)=(t,t^2,t^3)\)</span> dan <span class="math inline">\(f(x,y,z)=x+y+z\)</span>, hitung <span class="math inline">\((f\circ g)'(t)\)</span> dengan dua cara.</li><li>Untuk <span class="math inline">\(g(x,y)=(x+y,x-y)\)</span> dan <span class="math inline">\(f(u,v)=(uv,u/v)\)</span>, tentukan <span class="math inline">\(\mathbf D(f\circ g)\)</span> di <span class="math inline">\((2,1)\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> saling invers dan terdiferensialkan, buktikan <span class="math inline">\(\mathbf Df(g(\mathbf y))\,\mathbf Dg(\mathbf y)=I\)</span>.</li><li>Buktikan aturan hasil kali <span class="math inline">\(\mathbf D(fg)=g\,\mathbf Df+f\,\mathbf Dg\)</span>.</li><li>Jika <span class="math inline">\(f(t\mathbf x)=t^kf(\mathbf x)\)</span>, buktikan teorema Euler <span class="math inline">\(\mathbf x\cdot\nabla f=kf\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Turunan implisit dan peubah terikat</p><ol start="14"><li>Tentukan <span class="math inline">\(dy/dx\)</span> dari <span class="math inline">\(x^2+xy+y^3=3\)</span> di <span class="math inline">\((1,1)\)</span>.</li><li>Tentukan <span class="math inline">\(\partial z/\partial x\)</span> dan <span class="math inline">\(\partial z/\partial y\)</span> dari <span class="math inline">\(x^3+y^3+z^3+6xyz=1\)</span>.</li><li>Jika <span class="math inline">\(w=x^2+y^2+z^2\)</span> dan <span class="math inline">\(z=x^2+y^2\)</span>, hitung <span class="math inline">\((\partial w/\partial x)_y\)</span> dan <span class="math inline">\((\partial w/\partial x)_z\)</span>.</li><li>Jika <span class="math inline">\(u=x^2-y^2\)</span> dan <span class="math inline">\(v=2xy\)</span>, tentukan <span class="math inline">\(\partial x/\partial u\)</span>.</li><li>Volume kerucut berubah dengan <span class="math inline">\(dr/dt=2\)</span> dan <span class="math inline">\(dh/dt=-3\)</span>. Tentukan <span class="math inline">\(dV/dt\)</span> saat <span class="math inline">\(r=3\)</span>, <span class="math inline">\(h=4\)</span>.</li><li>Buktikan <span class="math inline">\(\dfrac{d}{dx}\int_0^{x}g(x,t)\,dt=g(x,x)+\int_0^xg_x(x,t)\,dt\)</span> untuk <span class="math inline">\(g\)</span> mulus.</li><li>Gunakan rumus tersebut untuk menurunkan <span class="math inline">\(F(x)=\int_0^x(x-t)^2\,dt\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.4 dan 14.10; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.5.</p>

@@ -1,0 +1,63 @@
+<p class="intro">Integral lipat dua memperluas integral tentu ke daerah di bidang. Untuk fungsi tak negatif, nilainya adalah volume di bawah grafik. Bab ini membahas definisinya, <a class="xr" href="#kv-integral-dua/teorema-11-1" title="Teorema 11.1, Kalkulus Vektor, Bab 11: Integral Lipat Dua">teorema Fubini</a>, integrasi pada daerah umum, penukaran urutan integrasi, serta luas dan nilai rata-rata.</p>
+<h2>Integral pada Persegi Panjang</h2>
+<p class="lead">Jumlahkan volume balok-balok tipis, lalu ambil limit.</p>
+<div class="box def"><p class="lb" id="definisi-11-1">Definisi 11.1 (Integral lipat dua)</p>
+<p>Bagi <span class="math inline">\(R=[a,b]\times[c,d]\)</span> menjadi persegi panjang kecil berluas <span class="math inline">\(\Delta A\)</span>, pilih titik sampel <span class="math inline">\(\mathbf c_{jk}\)</span>, dan bentuk <b>jumlah Riemann</b> <span class="math inline">\(S_n=\sum_{j,k}f(\mathbf c_{jk})\,\Delta A\)</span>. Jika <span class="math inline">\(S_n\)</span> memiliki limit yang sama untuk semua pilihan titik sampel, <span class="math inline">\(f\)</span> <b>terintegralkan</b> dan
+<span class="math display">\[\iint_Rf\,dA=\lim_{n\to\infty}S_n.\]</span></p>
+</div>
+<p>Setiap fungsi kontinu pada <span class="math inline">\(R\)</span> terintegralkan. Fungsi terbatas yang diskontinuitasnya terletak pada hingga banyak grafik fungsi kontinu juga terintegralkan. Integral ini linear, monoton, dan aditif terhadap daerah.</p>
+<div class="box thm"><p class="lb" id="teorema-11-1">Teorema 11.1 (Teorema Fubini)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(R=[a,b]\times[c,d]\)</span>, maka
+<span class="math display">\[\iint_Rf\,dA=\int_a^b\!\!\int_c^df\,dy\,dx=\int_c^d\!\!\int_a^bf\,dx\,dy.\]</span></p>
+</div>
+<p>Gagasannya sama dengan <b>prinsip Cavalieri</b>: volume adalah integral luas irisan.</p>
+<div class="box ex"><p class="lb" id="contoh-11-1">Contoh 11.1</p>
+<p>Hitung <span class="math inline">\(\iint_R(x^2+y)\,dA\)</span> dengan <span class="math inline">\(R=[0,1]\times[0,2]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\int_0^1\!\!\int_0^2(x^2+y)\,dy\,dx=\int_0^1(2x^2+2)\,dx=\frac83.\]</span></p>
+</details>
+</div>
+<h2>Daerah Umum</h2>
+<p class="lead">Batas integral dalam boleh bergantung pada peubah luar.</p>
+<div class="box def"><p class="lb" id="definisi-11-2">Definisi 11.2 (Daerah y-sederhana dan x-sederhana)</p>
+<p>Daerah <b><span class="math inline">\(y\)</span>-sederhana</b> berbentuk <span class="math inline">\(a\le x\le b\)</span>, <span class="math inline">\(\phi_1(x)\le y\le\phi_2(x)\)</span>. Daerah <b><span class="math inline">\(x\)</span>-sederhana</b> berbentuk <span class="math inline">\(c\le y\le d\)</span>, <span class="math inline">\(\psi_1(y)\le x\le\psi_2(y)\)</span>. Daerah yang keduanya disebut sederhana.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv11-1.svg" alt="Daerah antara dua kurva yang dipotong oleh garis tegak dan garis mendatar"><figcaption>Menentukan batas: garis tegak untuk urutan <span class="math inline">\(dy\,dx\)</span>, garis mendatar untuk urutan <span class="math inline">\(dx\,dy\)</span>.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-11-2">Teorema 11.2 (Integral berulang pada daerah umum)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada daerah <span class="math inline">\(y\)</span>-sederhana <span class="math inline">\(D\)</span>, maka
+<span class="math display">\[\iint_Df\,dA=\int_a^b\!\!\int_{\phi_1(x)}^{\phi_2(x)}f(x,y)\,dy\,dx.\]</span>
+Rumus serupa berlaku untuk daerah <span class="math inline">\(x\)</span>-sederhana.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-2">Contoh 11.2</p>
+<p>Hitung <span class="math inline">\(\iint_Dxy\,dA\)</span> dengan <span class="math inline">\(D\)</span> daerah antara <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\int_0^1\!\!\int_{x^2}^{x}xy\,dy\,dx=\int_0^1\frac{x^3-x^5}{2}\,dx=\frac1{24}.\]</span></p>
+</details>
+</div>
+<h2>Menukar Urutan Integrasi</h2>
+<p class="lead">Urutan yang tepat dapat mengubah integral mustahil menjadi mudah.</p>
+<div class="box ex"><p class="lb" id="contoh-11-3">Contoh 11.3</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int_0^1\!\!\int_x^1\sin(y^2)\,dy\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Daerahnya <span class="math inline">\(0\le x\le y\le1\)</span>. Dengan urutan <span class="math inline">\(dx\,dy\)</span>:
+<span class="math display">\[\begin{aligned}\int_0^1\!\!\int_0^y\sin(y^2)\,dx\,dy&amp;=\int_0^1y\sin(y^2)\,dy \\ &amp;=\frac{1-\cos1}{2}.\end{aligned}\]</span></p>
+</details>
+</div>
+<h2>Luas, Nilai Rata-Rata, dan Ketaksamaan</h2>
+<p class="lead">Integral lipat juga mengukur luas dan rata-rata.</p>
+<p>Luas <span class="math inline">\(D\)</span> adalah <span class="math inline">\(A(D)=\iint_D1\,dA\)</span>, dan <b>nilai rata-rata</b> <span class="math inline">\(f\)</span> pada <span class="math inline">\(D\)</span> adalah <span class="math inline">\(\dfrac{1}{A(D)}\iint_Df\,dA\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-11-3">Teorema 11.3 (Ketaksamaan dan teorema nilai rata-rata)</p>
+<p>Jika <span class="math inline">\(m\le f\le M\)</span> pada <span class="math inline">\(D\)</span>, maka <span class="math inline">\(mA(D)\le\iint_Df\,dA\le MA(D)\)</span>. Jika <span class="math inline">\(f\)</span> kontinu dan <span class="math inline">\(D\)</span> sederhana, ada <span class="math inline">\((x_0,y_0)\in D\)</span> dengan <span class="math inline">\(\iint_Df\,dA=f(x_0,y_0)\,A(D)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-4">Contoh 11.4</p>
+<p>Taksir <span class="math inline">\(\displaystyle\iint_D\frac{dA}{1+x^6+y^8}\)</span> dengan <span class="math inline">\(D=[0,1]^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di <span class="math inline">\(D\)</span> berlaku <span class="math inline">\(\tfrac13\le f\le1\)</span> dan <span class="math inline">\(A(D)=1\)</span>, sehingga nilainya di antara <span class="math inline">\(\tfrac13\)</span> dan <span class="math inline">\(1\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Gambarkan daerah integrasi terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Persegi panjang</p><ol start="1"><li>Hitung <span class="math inline">\(\iint_R(x+y^2)\,dA\)</span>, <span class="math inline">\(R=[0,2]\times[0,1]\)</span>.</li><li>Hitung <span class="math inline">\(\iint_R ye^{xy}\,dA\)</span>, <span class="math inline">\(R=[0,1]\times[0,1]\)</span>.</li><li>Hitung <span class="math inline">\(\iint_R x\sin(x+y)\,dA\)</span>, <span class="math inline">\(R=[0,\pi/2]^2\)</span>.</li><li>Taksir <span class="math inline">\(\iint_R xy\,dA\)</span>, <span class="math inline">\(R=[0,2]^2\)</span>, dengan jumlah Riemann <span class="math inline">\(4\)</span> kotak dan titik tengah.</li><li>Hitung volume di bawah <span class="math inline">\(z=4-x^2-y^2\)</span> di atas <span class="math inline">\([0,1]^2\)</span>.</li><li>Buktikan <span class="math inline">\(\iint_{[a,b]\times[c,d]}g(x)h(y)\,dA=\int_a^bg\int_c^dh\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–12: Daerah umum</p><ol start="7"><li>Hitung <span class="math inline">\(\iint_D x\,dA\)</span>, <span class="math inline">\(D\)</span> dibatasi <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=2x\)</span>.</li><li>Hitung <span class="math inline">\(\iint_D y\,dA\)</span>, <span class="math inline">\(D\)</span> segitiga <span class="math inline">\((0,0),(2,0),(1,1)\)</span>.</li><li>Hitung <span class="math inline">\(\iint_D(x+y)\,dA\)</span>, <span class="math inline">\(D\)</span> daerah antara <span class="math inline">\(x=y^2\)</span> dan <span class="math inline">\(x=y+2\)</span>.</li><li>Hitung volume tetrahedron di bawah <span class="math inline">\(z=1-x-y\)</span> di oktan pertama.</li><li>Hitung luas daerah yang dibatasi <span class="math inline">\(y=\ln x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=e\)</span>.</li><li>Hitung volume benda di antara <span class="math inline">\(z=x^2+y^2\)</span> dan <span class="math inline">\(z=2\)</span> dalam koordinat Kartesius (tuliskan integralnya).</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–20: Menukar urutan dan rata-rata</p><ol start="13"><li>Tukar urutan <span class="math inline">\(\int_0^4\!\int_{\sqrt y}^2 f\,dx\,dy\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_y^1 e^{x^2}\,dx\,dy\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_{\sqrt x}^1\sqrt{1+y^3}\,dy\,dx\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^\pi\!\int_x^\pi\dfrac{\sin y}{y}\,dy\,dx\)</span>.</li><li>Tentukan nilai rata-rata <span class="math inline">\(f=xy\)</span> pada <span class="math inline">\([0,1]\times[0,2]\)</span>.</li><li>Taksir <span class="math inline">\(\iint_D e^{x^2+y^2}\,dA\)</span> pada cakram satuan.</li><li>Buktikan bahwa jika <span class="math inline">\(f\)</span> ganjil terhadap <span class="math inline">\(x\)</span> dan <span class="math inline">\(D\)</span> simetris terhadap sumbu <span class="math inline">\(y\)</span>, maka <span class="math inline">\(\iint_Df=0\)</span>.</li><li>Jika <span class="math inline">\(f\ge0\)</span> kontinu dan <span class="math inline">\(\iint_Df=0\)</span>, buktikan <span class="math inline">\(f=0\)</span> pada <span class="math inline">\(D\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 15.1–15.3; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 5.1–5.4.</p>

@@ -1,0 +1,56 @@
+<p class="intro"><a class="xr" href="#kv-divergensi/teorema-20-1" title="Teorema 20.1, Kalkulus Vektor, Bab 20: Teorema Divergensi dan Bentuk Diferensial">Teorema divergensi Gauss</a> menghubungkan fluks keluar melalui permukaan tertutup dengan integral divergensi di dalamnya. Bersama <a class="xr" href="#kv-green/teorema-18-1" title="Teorema 18.1, Kalkulus Vektor, Bab 18: Teorema Green dan Medan Konservatif">teorema Green</a> dan Stokes, teorema ini adalah perluasan teorema dasar kalkulus. Bahasa bentuk diferensial menyatukan semuanya dalam satu rumus.</p>
+<h2>Teorema Divergensi</h2>
+<p class="lead">Total sumber di dalam sama dengan total aliran keluar.</p>
+<div class="box thm"><p class="lb" id="teorema-20-1">Teorema 20.1 (Teorema divergensi Gauss)</p>
+<p>Misalkan <span class="math inline">\(W\)</span> daerah elementer simetris di ruang, <span class="math inline">\(\partial W\)</span> permukaan tertutupnya dengan normal keluar, dan <span class="math inline">\(\mathbf F\)</span> medan <span class="math inline">\(C^1\)</span>. Maka
+<span class="math display">\[\iint_{\partial W}\mathbf F\cdot d\mathbf S=\iiint_W\operatorname{div}\mathbf F\,dV.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Cukup dibuktikan untuk setiap komponen. Untuk <span class="math inline">\(F_3\mathbf k\)</span>, pandang <span class="math inline">\(W\)</span> sebagai <span class="math inline">\(\gamma_1(x,y)\le z\le\gamma_2(x,y)\)</span>. Teorema dasar kalkulus memberi
+<span class="math display">\[\begin{aligned}\iiint_W&amp;\frac{\partial F_3}{\partial z}\,dV \\ &amp;=\iint_D\big[F_3(x,y,\gamma_2)-F_3(x,y,\gamma_1)\big]dA,\end{aligned}\]</span>
+yang tepat sama dengan fluks <span class="math inline">\(F_3\mathbf k\)</span> melalui tutup atas dan bawah. Sisi tegak tidak berkontribusi. Dua komponen lainnya serupa.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv20-1.svg" alt="Benda pejal dengan vektor normal keluar pada permukaannya"><figcaption>Teorema divergensi: fluks keluar sama dengan jumlah divergensi di dalam.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-20-1">Contoh 20.1</p>
+<p>Hitung fluks keluar <span class="math inline">\(\mathbf F=(2x,y^2,z^2)\)</span> melalui bola satuan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\operatorname{div}\mathbf F=2+2y+2z\)</span>. Suku <span class="math inline">\(2y\)</span> dan <span class="math inline">\(2z\)</span> berintegral nol karena simetri, sehingga fluksnya <span class="math inline">\(2\cdot\tfrac{4\pi}{3}=\tfrac{8\pi}{3}\)</span>.</p>
+</details>
+</div>
+<h2>Divergensi sebagai Rapat Fluks</h2>
+<p class="lead">Divergensi adalah fluks keluar per satuan volume.</p>
+<p>Untuk bola <span class="math inline">\(W_\rho\)</span> berjari-jari <span class="math inline">\(\rho\)</span> berpusat di <span class="math inline">\(P\)</span>,
+<span class="math display">\[\operatorname{div}\mathbf F(P)=\lim_{\rho\to0}\frac{1}{V(W_\rho)}\iint_{\partial W_\rho}\mathbf F\cdot d\mathbf S.\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-20-2">Teorema 20.2 (Hukum Gauss)</p>
+<p>Misalkan <span class="math inline">\(M\)</span> daerah elementer dengan <span class="math inline">\((0,0,0)\notin\partial M\)</span>. Maka
+<span class="math display">\[\iint_{\partial M}\frac{\mathbf r\cdot\mathbf n}{r^3}\,dS\]</span>
+bernilai <span class="math inline">\(4\pi\)</span> jika titik asal berada di dalam <span class="math inline">\(M\)</span>, dan <span class="math inline">\(0\)</span> jika di luar.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Di luar titik asal, <span class="math inline">\(\operatorname{div}(\mathbf r/r^3)=0\)</span>. Jika titik asal di luar, teorema divergensi langsung memberi nol. Jika di dalam, buang bola kecil <span class="math inline">\(N\)</span> berpusat di titik asal. Fluks melalui <span class="math inline">\(\partial M\)</span> sama dengan fluks melalui <span class="math inline">\(\partial N\)</span>, yaitu <span class="math inline">\(4\pi\)</span>.</p>
+</div>
+<h2>Teorema Dasar yang Terpadu</h2>
+<p class="lead">Integral turunan pada suatu daerah sama dengan integral fungsi pada batasnya.</p>
+<div class="scroll"><table><thead><tr><th>Teorema</th><th>Turunan</th><th>Daerah dan batas</th></tr></thead><tbody><tr><td>Dasar kalkulus</td><td><span class="math inline">\(f'\)</span></td><td>ruas dan dua ujung</td></tr><tr><td>Integral garis</td><td><span class="math inline">\(\nabla f\)</span></td><td>kurva dan dua ujung</td></tr><tr><td>Green dan Stokes</td><td>curl</td><td>permukaan dan kurva tepi</td></tr><tr><td>Gauss</td><td>div</td><td>benda dan permukaan</td></tr></tbody></table></div>
+<h2>Bentuk Diferensial</h2>
+<p class="lead">Satu operasi turunan untuk semua.</p>
+<div class="box def"><p class="lb" id="definisi-20-1">Definisi 20.1 (Bentuk diferensial)</p>
+<p>Di <span class="math inline">\(\mathbb R^3\)</span>: bentuk-0 adalah fungsi <span class="math inline">\(f\)</span>, bentuk-1 adalah <span class="math inline">\(P\,dx+Q\,dy+R\,dz\)</span>, bentuk-2 adalah <span class="math inline">\(F\,dy\,dz+G\,dz\,dx+H\,dx\,dy\)</span>, dan bentuk-3 adalah <span class="math inline">\(f\,dx\,dy\,dz\)</span>. <b>Hasil kali baji</b> bersifat antisimetris: <span class="math inline">\(dx\wedge dy=-dy\wedge dx\)</span> dan <span class="math inline">\(dx\wedge dx=0\)</span>.</p>
+</div>
+<p><b>Turunan luar</b> <span class="math inline">\(d\)</span> menaikkan derajat bentuk satu tingkat. Pada bentuk-0 diperoleh gradien, pada bentuk-1 diperoleh curl, dan pada bentuk-2 diperoleh divergensi. Sifat <span class="math inline">\(d(d\omega)=0\)</span> merangkum identitas curl gradien dan divergensi curl.</p>
+<div class="box thm"><p class="lb" id="teorema-20-3">Teorema 20.3 (Teorema Stokes umum)</p>
+<p>Untuk bentuk <span class="math inline">\(\omega\)</span> yang mulus pada daerah berorientasi <span class="math inline">\(M\)</span> dengan batas <span class="math inline">\(\partial M\)</span>,
+<span class="math display">\[\int_{\partial M}\omega=\int_Md\omega.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-20-2">Contoh 20.2</p>
+<p>Hitung <span class="math inline">\(d\omega\)</span> untuk <span class="math inline">\(\omega=xy\,dy+z\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(d\omega=y\,dx\wedge dy+dz\wedge dx\)</span>, karena <span class="math inline">\(d(xy)\wedge dy=y\,dx\wedge dy\)</span> dan <span class="math inline">\(d(z)\wedge dx=dz\wedge dx\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Periksa apakah permukaannya tertutup.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Teorema divergensi</p><ol start="1"><li>Hitung fluks keluar <span class="math inline">\(\mathbf F=(x^3,y^3,z^3)\)</span> melalui bola satuan.</li><li>Hitung fluks keluar <span class="math inline">\(\mathbf F=(xy,y^2+e^{xz^2},\sin xy)\)</span> melalui batas daerah <span class="math inline">\(z\le1-x^2\)</span>, <span class="math inline">\(y\le2-z\)</span>, <span class="math inline">\(y,z\ge0\)</span>.</li><li>Hitung fluks keluar <span class="math inline">\(\mathbf F=(x,y,z)\)</span> melalui kubus <span class="math inline">\([0,1]^3\)</span>.</li><li>Hitung fluks keluar <span class="math inline">\(\mathbf F=(y,xz,z^2)\)</span> melalui silinder pejal <span class="math inline">\(r\le2\)</span>, <span class="math inline">\(0\le z\le3\)</span>.</li><li>Verifikasi Gauss untuk <span class="math inline">\(\mathbf F=(x,y,z)\)</span> pada bola berjari-jari <span class="math inline">\(a\)</span>.</li><li>Hitung fluks <span class="math inline">\(\mathbf F=(x,y,z)\)</span> melalui belahan bola atas dengan menambahkan cakram alas.</li><li>Buktikan <span class="math inline">\(V(W)=\tfrac13\iint_{\partial W}\mathbf r\cdot d\mathbf S\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Akibat dan hukum Gauss</p><ol start="8"><li>Buktikan <span class="math inline">\(\iint_{\partial W}\operatorname{curl}\mathbf F\cdot d\mathbf S=0\)</span>.</li><li>Buktikan <span class="math inline">\(\iint_{\partial W}f\nabla g\cdot d\mathbf S=\iiint_W(f\nabla^2g+\nabla f\cdot\nabla g)\,dV\)</span>.</li><li>Buktikan identitas Green kedua.</li><li>Jika <span class="math inline">\(u\)</span> harmonik di <span class="math inline">\(W\)</span>, buktikan <span class="math inline">\(\iint_{\partial W}\nabla u\cdot d\mathbf S=0\)</span>.</li><li>Hitung fluks <span class="math inline">\(\mathbf r/r^3\)</span> melalui permukaan kubus <span class="math inline">\([-1,1]^3\)</span>.</li><li>Hitung fluks <span class="math inline">\(\mathbf r/r^3\)</span> melalui bola berpusat <span class="math inline">\((3,0,0)\)</span> berjari-jari <span class="math inline">\(1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Bentuk diferensial</p><ol start="14"><li>Sederhanakan <span class="math inline">\((dx+dy)\wedge(dx-dy)\)</span>.</li><li>Hitung <span class="math inline">\(d\omega\)</span> untuk <span class="math inline">\(\omega=x^2y\,dx+yz\,dz\)</span>.</li><li>Hitung <span class="math inline">\(d\omega\)</span> untuk <span class="math inline">\(\omega=x\,dy\,dz+y\,dz\,dx+z\,dx\,dy\)</span>.</li><li>Tunjukkan <span class="math inline">\(d(df)=0\)</span> untuk <span class="math inline">\(f(x,y,z)\)</span> kelas <span class="math inline">\(C^2\)</span>.</li><li>Tunjukkan <a class="xr" href="#kv-green/teorema-18-1" title="Teorema 18.1, Kalkulus Vektor, Bab 18: Teorema Green dan Medan Konservatif">teorema Green</a> sebagai kasus <span class="math inline">\(\int_{\partial M}\omega=\int_Md\omega\)</span>.</li><li>Hitung <span class="math inline">\((x\,dx+y\,dy)\wedge(-y\,dx+x\,dy)\)</span>.</li><li>Tentukan bentuk-1 <span class="math inline">\(\eta\)</span> dengan <span class="math inline">\(d\eta=dx\wedge dy\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 16.8; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 8.4–8.5.</p>

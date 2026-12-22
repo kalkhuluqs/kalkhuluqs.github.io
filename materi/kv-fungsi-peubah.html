@@ -1,0 +1,77 @@
+<p class="intro">Banyak besaran bergantung pada lebih dari satu peubah: suhu bergantung pada posisi, volume tabung bergantung pada jari-jari dan tinggi. Bab ini membahas fungsi beberapa peubah, cara memvisualisasikannya lewat grafik dan himpunan level, serta konsep limit dan kekontinuan.</p>
+<h2>Fungsi Beberapa Peubah</h2>
+<p class="lead">Daerah asalnya adalah himpunan di bidang, ruang, atau ruang berdimensi tinggi.</p>
+<p>Fungsi <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R\)</span> disebut <b>fungsi bernilai skalar</b>, sedangkan <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R^m\)</span> dengan <span class="math inline">\(m&gt;1\)</span> disebut <b>fungsi bernilai vektor</b>.</p>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Titik dalam, titik batas, himpunan terbuka)</p>
+<p><b>Cakram terbuka</b> <span class="math inline">\(D_r(\mathbf x_0)\)</span> adalah himpunan titik yang jaraknya dari <span class="math inline">\(\mathbf x_0\)</span> kurang dari <span class="math inline">\(r\)</span>. Himpunan <span class="math inline">\(U\)</span> <b>terbuka</b> jika setiap titiknya memiliki cakram terbuka yang termuat dalam <span class="math inline">\(U\)</span>. Titik <span class="math inline">\(\mathbf x\)</span> adalah <b>titik batas</b> <span class="math inline">\(A\)</span> jika setiap cakram di sekitarnya memuat titik di dalam dan di luar <span class="math inline">\(A\)</span>. Himpunan <b>tertutup</b> memuat semua titik batasnya, dan himpunan <b>terbatas</b> termuat dalam suatu cakram.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<p>Tentukan daerah asal <span class="math inline">\(f(x,y)=\sqrt{y-x^2}\)</span> dan <span class="math inline">\(g(x,y)=\ln(1-x^2-y^2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Daerah asal <span class="math inline">\(f\)</span> adalah <span class="math inline">\(\{y\ge x^2\}\)</span>, daerah di atas parabola, yang tertutup dan tak terbatas. Daerah asal <span class="math inline">\(g\)</span> adalah cakram terbuka <span class="math inline">\(x^2+y^2&lt;1\)</span>, yang terbatas.</p>
+</details>
+</div>
+<h2>Grafik dan Himpunan Level</h2>
+<p class="lead">Peta kontur memampatkan informasi grafik ke dalam bidang.</p>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Grafik dan himpunan level)</p>
+<p><b>Grafik</b> <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R\)</span> adalah <span class="math inline">\(\{(\mathbf x,f(\mathbf x)):\mathbf x\in U\}\subseteq\mathbb R^{n+1}\)</span>. <b>Himpunan level</b> bernilai <span class="math inline">\(c\)</span> adalah <span class="math inline">\(\{\mathbf x\in U: f(\mathbf x)=c\}\)</span>. Untuk <span class="math inline">\(n=2\)</span> disebut kurva level dan untuk <span class="math inline">\(n=3\)</span> permukaan level.</p>
+</div>
+<p>Untuk menggambar grafik, amati <b>irisan</b>-nya dengan bidang <span class="math inline">\(x=\)</span> konstan, <span class="math inline">\(y=\)</span> konstan, dan <span class="math inline">\(z=c\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
+<p>Deskripsikan grafik <span class="math inline">\(z=x^2+y^2\)</span> dan <span class="math inline">\(z=x^2-y^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kurva level <span class="math inline">\(z=x^2+y^2\)</span> adalah lingkaran berjari-jari <span class="math inline">\(\sqrt c\)</span>, dan irisan tegaknya parabola ke atas: grafiknya <b>paraboloid</b>. Untuk <span class="math inline">\(z=x^2-y^2\)</span>, kurva levelnya hiperbola, irisan <span class="math inline">\(y=0\)</span> membuka ke atas, dan irisan <span class="math inline">\(x=0\)</span> membuka ke bawah: grafiknya <b>permukaan pelana</b>.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv03-1.svg" alt="Peta kontur paraboloid berupa lingkaran sepusat dan peta kontur pelana berupa hiperbola"><figcaption>Peta kontur <span class="math inline">\(x^2+y^2\)</span> (kiri) dan <span class="math inline">\(x^2-y^2\)</span> (kanan).</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<p>Deskripsikan permukaan level <span class="math inline">\(f(x,y,z)=x^2+y^2-z^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(c&gt;0\)</span> diperoleh hiperboloid berdaun satu, untuk <span class="math inline">\(c=0\)</span> kerucut ganda, dan untuk <span class="math inline">\(c&lt;0\)</span> hiperboloid berdaun dua.</p>
+</details>
+</div>
+<p>Permukaan berderajat dua lain yang sering muncul adalah elipsoid <span class="math inline">\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1\)</span> dan silinder, misalnya <span class="math inline">\(x^2+y^2=a^2\)</span>, yang tidak memuat <span class="math inline">\(z\)</span>.</p>
+<h2>Limit</h2>
+<p class="lead">Titik boleh didekati dari segala arah.</p>
+<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Limit)</p>
+<p>Misalkan <span class="math inline">\(f:A\subseteq\mathbb R^n\to\mathbb R^m\)</span> dan <span class="math inline">\(\mathbf x_0\)</span> di <span class="math inline">\(A\)</span> atau di batas <span class="math inline">\(A\)</span>. Ditulis <span class="math inline">\(\lim_{\mathbf x\to\mathbf x_0}f(\mathbf x)=\mathbf L\)</span> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\delta&gt;0\)</span> sehingga <span class="math inline">\(\mathbf x\in A\)</span> dan <span class="math inline">\(0&lt;\|\mathbf x-\mathbf x_0\|&lt;\delta\)</span> mengakibatkan <span class="math inline">\(\|f(\mathbf x)-\mathbf L\|&lt;\varepsilon\)</span>.</p>
+</div>
+<p>Limit, jika ada, tunggal. Aturan jumlah, hasil kali, dan hasil bagi (dengan penyebut tak nol) berlaku seperti pada satu peubah.</p>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Uji dua jalur)</p>
+<p>Jika <span class="math inline">\(f\)</span> mendekati nilai berbeda sepanjang dua jalur menuju <span class="math inline">\(\mathbf x_0\)</span>, maka <span class="math inline">\(\lim_{\mathbf x\to\mathbf x_0}f(\mathbf x)\)</span> tidak ada.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
+<p>Selidiki <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{2x^2y}{x^4+y^2}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Sepanjang setiap garis <span class="math inline">\(y=mx\)</span> nilainya menuju <span class="math inline">\(0\)</span>. Namun sepanjang parabola <span class="math inline">\(y=x^2\)</span> nilainya selalu <span class="math inline">\(1\)</span>. Jadi limit tidak ada. Memeriksa garis saja tidak cukup.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{3x^2y}{x^2+y^2}=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(x^2\le x^2+y^2\)</span>, berlaku
+<span class="math display">\[\left|\frac{3x^2y}{x^2+y^2}\right|\le3|y|\le3\sqrt{x^2+y^2}.\]</span>
+Jadi cukup dipilih <span class="math inline">\(\delta=\varepsilon/3\)</span>. Koordinat polar juga dapat dipakai: nilai mutlaknya <span class="math inline">\(3r|\cos^2\theta\sin\theta|\le3r\)</span>.</p>
+</details>
+</div>
+<h2>Kekontinuan</h2>
+<p class="lead">Fungsi kontinu memiliki limit yang sama dengan nilainya.</p>
+<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Kekontinuan)</p>
+<p>Fungsi <span class="math inline">\(f\)</span> <b>kontinu di</b> <span class="math inline">\(\mathbf x_0\in A\)</span> jika <span class="math inline">\(\lim_{\mathbf x\to\mathbf x_0}f(\mathbf x)=f(\mathbf x_0)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Sifat fungsi kontinu)</p>
+<p>Jumlah, hasil kali, hasil bagi (penyebut tak nol), dan komposisi fungsi kontinu bersifat kontinu. Fungsi bernilai vektor kontinu tepat ketika setiap komponennya kontinu.</p>
+</div>
+<p>Akibatnya, polinom dan fungsi rasional kontinu pada daerah asalnya, demikian pula komposisinya dengan fungsi elementer, misalnya <span class="math inline">\(e^{xy}\)</span> atau <span class="math inline">\(\cos(x^2+y)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p>Apakah <span class="math inline">\(f(x,y)=\dfrac{\sin(x^2+y^2)}{x^2+y^2}\)</span>, dengan <span class="math inline">\(f(0,0)=1\)</span>, kontinu di <span class="math inline">\((0,0)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan <span class="math inline">\(u=x^2+y^2\to0\)</span>, nilainya <span class="math inline">\(\sin u/u\to1=f(0,0)\)</span>. Jadi <span class="math inline">\(f\)</span> kontinu.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Uji limit lewat berbagai lintasan.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Domain dan kurva ketinggian</p><ol start="1"><li>Tentukan domain dan daerah hasil <span class="math inline">\(f(x,y)=\sqrt{9-x^2-y^2}\)</span>.</li><li>Tentukan domain <span class="math inline">\(f(x,y)=\ln(x+y-1)\)</span> dan gambarkan.</li><li>Tentukan domain <span class="math inline">\(f(x,y,z)=1/\sqrt{x^2+y^2+z^2-4}\)</span>.</li><li>Gambarkan kurva ketinggian <span class="math inline">\(f(x,y)=y-x^2\)</span> untuk <span class="math inline">\(c=-1,0,1\)</span>.</li><li>Gambarkan kurva ketinggian <span class="math inline">\(f(x,y)=xy\)</span>.</li><li>Deskripsikan permukaan ketinggian <span class="math inline">\(f(x,y,z)=x^2+y^2-z^2\)</span> untuk <span class="math inline">\(c=-1,0,1\)</span>.</li><li>Sketsakan grafik <span class="math inline">\(z=4-x^2-4y^2\)</span> menggunakan irisannya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–11: Himpunan di bidang dan ruang</p><ol start="8"><li>Tentukan interior dan batas himpunan <span class="math inline">\(\{(x,y):1\le x^2+y^2&lt;4\}\)</span>.</li><li>Apakah <span class="math inline">\(\{(x,y):xy&gt;0\}\)</span> himpunan terbuka? Buktikan.</li><li>Apakah <span class="math inline">\(\{(x,y):y\ge x\}\)</span> himpunan tertutup? Jelaskan.</li><li>Tentukan titik-titik limit <span class="math inline">\(\{(1/n,0):n\in\mathbb N\}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 12–20: Limit dan kekontinuan</p><ol start="12"><li>Hitung <span class="math inline">\(\lim_{(x,y)\to(1,2)}(x^2y+3x-y)\)</span>.</li><li>Hitung <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{x^2-y^2}{x-y}\)</span> pada domainnya.</li><li>Hitung <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{\sin(x^2+y^2)}{x^2+y^2}\)</span>.</li><li>Tunjukkan <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{xy}{x^2+y^2}\)</span> tidak ada.</li><li>Selidiki <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{x^2y}{x^4+y^2}\)</span> lewat garis dan parabola.</li><li>Buktikan <span class="math inline">\(\lim_{(x,y)\to(0,0)}\dfrac{3x^2y}{x^2+y^2}=0\)</span> dengan <span class="math inline">\(\varepsilon\)</span>-<span class="math inline">\(\delta\)</span>.</li><li>Tentukan apakah <span class="math inline">\(f(x,y)=\dfrac{x^3+y^3}{x^2+y^2}\)</span>, <span class="math inline">\(f(0,0)=0\)</span>, kontinu di <span class="math inline">\((0,0)\)</span>.</li><li>Buktikan bahwa jumlah dua fungsi kontinu dari <span class="math inline">\(\mathbb R^2\)</span> ke <span class="math inline">\(\mathbb R\)</span> kontinu.</li><li>Tentukan himpunan titik tempat <span class="math inline">\(f(x,y)=\dfrac{1}{x^2-y}\)</span> kontinu.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.1–14.2; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.1–2.2.</p>

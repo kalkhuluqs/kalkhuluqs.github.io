@@ -1,0 +1,84 @@
+<p class="intro">Kalkulus vektor mempelajari besaran yang memiliki banyak komponen dan bergantung pada satu atau beberapa peubah. Titik tolaknya adalah fungsi bernilai vektor, yang memodelkan gerak sebuah partikel. Bab ini membahas kurva di ruang, turunan dan integral fungsi vektor, serta hukum gerak Newton dan gerak peluru.</p>
+<h2>Pengingat tentang Vektor</h2>
+<p class="lead">Hasil kali titik mengukur sudut, hasil kali silang menghasilkan arah tegak lurus.</p>
+<p>Vektor di <span class="math inline">\(\mathbb R^3\)</span> ditulis <span class="math inline">\(\mathbf a=a_1\mathbf i+a_2\mathbf j+a_3\mathbf k\)</span> atau <span class="math inline">\((a_1,a_2,a_3)\)</span>, dengan panjang <span class="math inline">\(\|\mathbf a\|=\sqrt{a_1^2+a_2^2+a_3^2}\)</span>. Dua operasi yang paling sering dipakai adalah
+<span class="math display">\[\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3=\|\mathbf a\|\,\|\mathbf b\|\cos\theta\]</span>
+dan hasil kali silang <span class="math inline">\(\mathbf a\times\mathbf b\)</span>, yang tegak lurus terhadap <span class="math inline">\(\mathbf a\)</span> dan <span class="math inline">\(\mathbf b\)</span>, memenuhi kaidah tangan kanan, dan panjangnya <span class="math inline">\(\|\mathbf a\|\,\|\mathbf b\|\sin\theta\)</span>.</p>
+<h2>Fungsi Bernilai Vektor</h2>
+<p class="lead">Satu parameter menghasilkan satu kurva.</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Lintasan dan kurva)</p>
+<p><b>Lintasan</b> di <span class="math inline">\(\mathbb R^3\)</span> adalah fungsi <span class="math inline">\(\mathbf r:I\to\mathbb R^3\)</span> pada suatu interval <span class="math inline">\(I\)</span>,
+<span class="math display">\[\mathbf r(t)=x(t)\,\mathbf i+y(t)\,\mathbf j+z(t)\,\mathbf k.\]</span>
+Himpunan petanya disebut <b>kurva</b> yang dilalui lintasan, dan <span class="math inline">\(t\)</span> disebut parameter.</p>
+</div>
+<p>Limit, kekontinuan, turunan, dan integral fungsi vektor dikerjakan per komponen. Misalnya <span class="math inline">\(\lim_{t\to a}\mathbf r(t)=\mathbf L\)</span> berarti <span class="math inline">\(\|\mathbf r(t)-\mathbf L\|\to0\)</span>, dan ini setara dengan limit ketiga komponennya.</p>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p>Deskripsikan lintasan (a) <span class="math inline">\(\mathbf r(t)=\mathbf p+t\mathbf v\)</span>, (b) <span class="math inline">\(\mathbf r(t)=(\cos t,\sin t,0)\)</span>, dan (c) <span class="math inline">\(\mathbf r(t)=(\cos t,\sin t,t)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Garis lurus melalui <span class="math inline">\(\mathbf p\)</span> dengan arah <span class="math inline">\(\mathbf v\)</span>. (b) Lingkaran satuan di bidang <span class="math inline">\(xy\)</span>, ditempuh berlawanan arah jarum jam. (c) <b>Heliks</b>: proyeksinya pada bidang <span class="math inline">\(xy\)</span> adalah lingkaran, sedangkan ketinggiannya naik sebanding dengan <span class="math inline">\(t\)</span>.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv01-1.svg" alt="Heliks dengan vektor kecepatan di salah satu titik"><figcaption>Heliks <span class="math inline">\(\mathbf r(t)=(\cos t,\sin t,t/4)\)</span> dengan vektor kecepatan yang menyinggung kurva.</figcaption></figure>
+<p>Satu kurva dapat dilalui oleh banyak lintasan. Lintasan <span class="math inline">\((\cos 2t,\sin 2t,0)\)</span> menempuh lingkaran yang sama dengan contoh (b), tetapi dua kali lebih cepat.</p>
+<h2>Kecepatan dan Percepatan</h2>
+<p class="lead">Turunan lintasan menyinggung kurva.</p>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Kecepatan, laju, percepatan)</p>
+<p>Jika <span class="math inline">\(\mathbf r\)</span> terdiferensialkan, <b>vektor kecepatan</b>-nya
+<span class="math display">\[\mathbf v(t)=\mathbf r'(t)=\lim_{h\to0}\frac{\mathbf r(t+h)-\mathbf r(t)}{h},\]</span>
+<b>laju</b>-nya <span class="math inline">\(\|\mathbf v(t)\|\)</span>, dan <b>percepatan</b>-nya <span class="math inline">\(\mathbf a(t)=\mathbf r''(t)\)</span>. Lintasan disebut <b>mulus</b> jika <span class="math inline">\(\mathbf r'\)</span> kontinu dan tidak pernah nol.</p>
+</div>
+<p>Jika <span class="math inline">\(\mathbf r'(t_0)\neq\mathbf0\)</span>, maka <b>garis singgung</b> di <span class="math inline">\(\mathbf r(t_0)\)</span> adalah <span class="math inline">\(\boldsymbol\ell(s)=\mathbf r(t_0)+s\,\mathbf r'(t_0)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Tentukan garis singgung heliks <span class="math inline">\(\mathbf r(t)=(\cos t,\sin t,t)\)</span> di <span class="math inline">\(t=\pi/2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\mathbf r(\pi/2)=(0,1,\pi/2)\)</span> dan <span class="math inline">\(\mathbf r'(t)=(-\sin t,\cos t,1)\)</span>, sehingga <span class="math inline">\(\mathbf r'(\pi/2)=(-1,0,1)\)</span>. Garis singgungnya <span class="math inline">\(\boldsymbol\ell(s)=(-s,\,1,\,\pi/2+s)\)</span>. Laju heliks konstan, yaitu <span class="math inline">\(\sqrt2\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Aturan turunan fungsi vektor)</p>
+<p>Untuk <span class="math inline">\(\mathbf u,\mathbf w\)</span> dan fungsi skalar <span class="math inline">\(f\)</span> yang terdiferensialkan:</p><ol><li><span class="math inline">\((\mathbf u+\mathbf w)'=\mathbf u'+\mathbf w'\)</span>;</li><li><span class="math inline">\((f\mathbf u)'=f'\mathbf u+f\mathbf u'\)</span>;</li><li><span class="math inline">\((\mathbf u\cdot\mathbf w)'=\mathbf u'\cdot\mathbf w+\mathbf u\cdot\mathbf w'\)</span>;</li><li><span class="math inline">\((\mathbf u\times\mathbf w)'=\mathbf u'\times\mathbf w+\mathbf u\times\mathbf w'\)</span>;</li><li><span class="math inline">\(\big(\mathbf u(f(t))\big)'=f'(t)\,\mathbf u'(f(t))\)</span>.</li></ol>
+</div>
+<p>Pada aturan (4) urutan faktor tidak boleh ditukar.</p>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Vektor dengan panjang tetap)</p>
+<p>Jika <span class="math inline">\(\|\mathbf u(t)\|\)</span> konstan, maka <span class="math inline">\(\mathbf u(t)\cdot\mathbf u'(t)=0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Turunkan persamaan <span class="math inline">\(\mathbf u\cdot\mathbf u=c^2\)</span>, diperoleh <span class="math inline">\(2\,\mathbf u\cdot\mathbf u'=0\)</span>.</p>
+</div>
+<p>Akibatnya, pada gerak dengan laju konstan, percepatan selalu tegak lurus terhadap kecepatan.</p>
+<h2>Integral Fungsi Vektor</h2>
+<p class="lead">Posisi diperoleh dari kecepatan dengan mengintegralkan.</p>
+<p>Integral <span class="math inline">\(\int_a^b\mathbf r(t)\,dt\)</span> dihitung komponen demi komponen. Jika <span class="math inline">\(\mathbf R'=\mathbf r\)</span>, maka <span class="math inline">\(\int_a^b\mathbf r(t)\,dt=\mathbf R(b)-\mathbf R(a)\)</span>, dan integral tak tentu memuat konstanta vektor <span class="math inline">\(\mathbf C\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Partikel memiliki <span class="math inline">\(\mathbf a(t)=(0,0,-2)\)</span>, <span class="math inline">\(\mathbf v(0)=(1,3,4)\)</span>, dan <span class="math inline">\(\mathbf r(0)=(0,0,5)\)</span>. Tentukan <span class="math inline">\(\mathbf r(t)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\mathbf v(t)=\mathbf v(0)+\int_0^t\mathbf a=(1,3,4-2t)\)</span>. Selanjutnya
+<span class="math display">\[\mathbf r(t)=\mathbf r(0)+\int_0^t\mathbf v=(t,\;3t,\;5+4t-t^2).\]</span></p>
+</details>
+</div>
+<h2>Hukum Newton dan Gerak Peluru</h2>
+<p class="lead">Gaya menentukan percepatan.</p>
+<p>Hukum kedua Newton menyatakan <span class="math inline">\(\mathbf F(\mathbf r(t))=m\,\mathbf a(t)\)</span>. Untuk peluru bermassa <span class="math inline">\(m\)</span> di dekat permukaan bumi tanpa hambatan udara, <span class="math inline">\(\mathbf F=-mg\,\mathbf j\)</span>. Dengan posisi awal di titik asal, laju awal <span class="math inline">\(v_0\)</span>, dan sudut tembak <span class="math inline">\(\alpha\)</span>, dua kali pengintegralan memberikan
+<span class="math display">\[\mathbf r(t)=(v_0\cos\alpha)\,t\,\mathbf i+\left((v_0\sin\alpha)\,t-\tfrac12gt^2\right)\mathbf j.\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Waktu terbang, tinggi maksimum, dan jangkauan)</p>
+<p>Pada tanah datar berlaku
+<span class="math display">\[\begin{gathered}T=\frac{2v_0\sin\alpha}{g}, \\ H=\frac{(v_0\sin\alpha)^2}{2g}, \\ R=\frac{v_0^2\sin2\alpha}{g}.\end{gathered}\]</span>
+Jangkauan maksimum dicapai pada <span class="math inline">\(\alpha=45^\circ\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(T\)</span> adalah akar positif komponen tegak, <span class="math inline">\(H\)</span> dicapai ketika komponen tegak kecepatan nol, yaitu pada <span class="math inline">\(t=T/2\)</span>, dan <span class="math inline">\(R=x(T)\)</span>. Nilai <span class="math inline">\(\sin2\alpha\)</span> maksimum saat <span class="math inline">\(\alpha=45^\circ\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv01-2.svg" alt="Lintasan parabola peluru untuk beberapa sudut tembak"><figcaption>Lintasan peluru untuk sudut <span class="math inline">\(30^\circ\)</span>, <span class="math inline">\(45^\circ\)</span>, dan <span class="math inline">\(60^\circ\)</span> dengan laju awal sama.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Sebuah satelit bermassa <span class="math inline">\(m\)</span> bergerak pada orbit lingkaran berjari-jari <span class="math inline">\(r\)</span> mengelilingi benda bermassa <span class="math inline">\(M\)</span>. Tentukan hubungan periode <span class="math inline">\(T\)</span> dengan <span class="math inline">\(r\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Posisinya <span class="math inline">\(\mathbf r(t)=r(\cos\omega t,\sin\omega t)\)</span>, sehingga <span class="math inline">\(\mathbf a=-\omega^2\mathbf r\)</span>. Gaya gravitasi <span class="math inline">\(\mathbf F=-\dfrac{GMm}{r^3}\mathbf r\)</span>. Menyamakan <span class="math inline">\(\mathbf F=m\mathbf a\)</span> memberi <span class="math inline">\(\omega^2=GM/r^3\)</span>. Karena <span class="math inline">\(T=2\pi/\omega\)</span>,
+<span class="math display">\[T^2=\frac{4\pi^2}{GM}\,r^3.\]</span>
+Ini adalah hukum ketiga Kepler untuk orbit lingkaran.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Gambarkan kurvanya lebih dulu bila memungkinkan.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Kurva terparameter</p><ol start="1"><li>Sketsakan kurva <span class="math inline">\(\mathbf r(t)=(2\cos t,3\sin t)\)</span>, <span class="math inline">\(0\le t\le2\pi\)</span>, dan tentukan arah geraknya.</li><li>Parameterkan ruas garis dari <span class="math inline">\((1,0,2)\)</span> ke <span class="math inline">\((3,4,-1)\)</span>.</li><li>Parameterkan lingkaran berjari-jari <span class="math inline">\(2\)</span> berpusat di <span class="math inline">\((1,-1)\)</span> yang ditempuh searah jarum jam.</li><li>Parameterkan perpotongan silinder <span class="math inline">\(x^2+y^2=4\)</span> dan bidang <span class="math inline">\(z=x+y\)</span>.</li><li>Tentukan domain <span class="math inline">\(\mathbf r(t)=(\ln t,\sqrt{4-t^2},t)\)</span>.</li><li>Hitung <span class="math inline">\(\lim_{t\to0}\mathbf r(t)\)</span> jika komponennya <span class="math inline">\(\tfrac{\sin t}{t}\)</span>, <span class="math inline">\(\tfrac{e^t-1}{t}\)</span>, dan <span class="math inline">\(t\cos\tfrac1t\)</span>.</li><li>Di titik mana heliks <span class="math inline">\((\cos t,\sin t,t)\)</span> menembus bidang <span class="math inline">\(z=\pi\)</span>?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Turunan dan garis singgung</p><ol start="8"><li>Tentukan kecepatan, kelajuan, dan percepatan <span class="math inline">\(\mathbf r(t)=(t,t^2,t^3)\)</span> di <span class="math inline">\(t=1\)</span>.</li><li>Tentukan persamaan garis singgung heliks <span class="math inline">\((\cos t,\sin t,t)\)</span> di <span class="math inline">\(t=\pi/2\)</span>.</li><li>Tentukan sudut antara vektor posisi dan kecepatan <span class="math inline">\(\mathbf r(t)=(e^t\cos t,e^t\sin t)\)</span>.</li><li>Buktikan <span class="math inline">\((f\mathbf r)'=f'\mathbf r+f\mathbf r'\)</span> untuk fungsi skalar <span class="math inline">\(f\)</span> terturunkan.</li><li>Buktikan <span class="math inline">\((\mathbf u\times\mathbf v)'=\mathbf u'\times\mathbf v+\mathbf u\times\mathbf v'\)</span>.</li><li>Jika <span class="math inline">\(\|\mathbf r(t)\|\)</span> konstan, tunjukkan bahwa <span class="math inline">\(\mathbf r\cdot\mathbf r'=0\)</span>.</li><li>Hitung <span class="math inline">\(\dfrac{d}{dt}\big[\mathbf r\cdot(\mathbf r'\times\mathbf r'')\big]\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Integral dan gerak</p><ol start="15"><li>Hitung <span class="math inline">\(\int_0^1(t,\,e^t,\,\sqrt t)\,dt\)</span>.</li><li>Tentukan <span class="math inline">\(\mathbf r(t)\)</span> jika <span class="math inline">\(\mathbf r'(t)=(2t,\cos t,1)\)</span> dan <span class="math inline">\(\mathbf r(0)=(1,0,2)\)</span>.</li><li>Peluru ditembakkan dengan kelajuan awal <span class="math inline">\(50\)</span> m/s dan sudut <span class="math inline">\(30^\circ\)</span>. Tentukan tinggi maksimum dan jarak jangkaunya (ambil <span class="math inline">\(g=9{,}8\)</span>).</li><li>Untuk kelajuan awal tetap, buktikan bahwa jangkauan maksimum tercapai pada sudut <span class="math inline">\(45^\circ\)</span>.</li><li>Partikel bermassa <span class="math inline">\(m\)</span> bergerak dengan <span class="math inline">\(\mathbf r(t)=(\cos\omega t,\sin\omega t)\)</span>. Tentukan gaya yang bekerja padanya.</li><li>Jika <span class="math inline">\(\mathbf r''(t)=\mathbf0\)</span> untuk semua <span class="math inline">\(t\)</span>, buktikan lintasannya garis lurus atau satu titik.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 13.1–13.2; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.4 dan 4.1.</p>

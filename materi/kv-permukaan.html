@@ -1,0 +1,63 @@
+<p class="intro">Kurva digambarkan dengan satu parameter, sedangkan permukaan dengan dua parameter. Bab ini membahas permukaan terparameter, vektor singgung dan normalnya, serta cara menghitung luasnya.</p>
+<h2>Parameterisasi Permukaan</h2>
+<p class="lead">Permukaan adalah citra daerah di bidang.</p>
+<div class="box def"><p class="lb" id="definisi-16-1">Definisi 16.1 (Permukaan terparameter)</p>
+<p><b>Permukaan terparameter</b> adalah fungsi <span class="math inline">\(\boldsymbol\Phi:D\subseteq\mathbb R^2\to\mathbb R^3\)</span>, <span class="math inline">\(\boldsymbol\Phi(u,v)=(x(u,v),y(u,v),z(u,v))\)</span>. Vektor singgungnya <span class="math inline">\(\mathbf T_u=\partial\boldsymbol\Phi/\partial u\)</span> dan <span class="math inline">\(\mathbf T_v=\partial\boldsymbol\Phi/\partial v\)</span>. Permukaan <b>mulus</b> di suatu titik jika <span class="math inline">\(\mathbf T_u\times\mathbf T_v\neq\mathbf0\)</span> di sana.</p>
+</div>
+<p>Jika mulus, <span class="math inline">\(\mathbf n=\mathbf T_u\times\mathbf T_v\)</span> normal terhadap permukaan, dan bidang singgung di <span class="math inline">\(\boldsymbol\Phi(u_0,v_0)\)</span> adalah <span class="math inline">\(\mathbf n\cdot(\mathbf x-\mathbf x_0)=0\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-16-1">Contoh 16.1</p>
+<p>Parameterkan bola berjari-jari <span class="math inline">\(a\)</span>, silinder berjari-jari <span class="math inline">\(a\)</span>, dan grafik <span class="math inline">\(z=g(x,y)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bola: <span class="math inline">\((a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi)\)</span>. Silinder: <span class="math inline">\((a\cos\theta,\,a\sin\theta,\,z)\)</span>. Grafik: <span class="math inline">\((u,v,g(u,v))\)</span>.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv16-1.svg" alt="Torus dan permukaan bola dengan garis parameter"><figcaption>Garis-garis parameter pada bola dan torus.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-16-2">Contoh 16.2</p>
+<p>Kerucut <span class="math inline">\((u\cos v,u\sin v,u)\)</span>, <span class="math inline">\(u\ge0\)</span>: di mana permukaan ini tidak mulus?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\mathbf T_u\times\mathbf T_v=(-u\cos v,-u\sin v,u)\)</span>, yang nol tepat di <span class="math inline">\(u=0\)</span>, yaitu di puncak kerucut.</p>
+</details>
+</div>
+<h2>Luas Permukaan</h2>
+<p class="lead">Setiap kotak kecil parameter dipetakan menjadi jajargenjang kecil.</p>
+<div class="box def"><p class="lb" id="definisi-16-2">Definisi 16.2 (Luas permukaan)</p>
+<p><span class="math display">\[A(S)=\iint_D\|\mathbf T_u\times\mathbf T_v\|\,du\,dv.\]</span>
+Besaran <span class="math inline">\(dS=\|\mathbf T_u\times\mathbf T_v\|\,du\,dv\)</span> disebut <b>elemen luas</b>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-16-1">Teorema 16.1 (Luas grafik dan permukaan implisit)</p>
+<p>Untuk grafik <span class="math inline">\(z=g(x,y)\)</span> di atas <span class="math inline">\(D\)</span>,
+<span class="math display">\[A=\iint_D\sqrt{1+g_x^2+g_y^2}\,dA.\]</span>
+Untuk permukaan <span class="math inline">\(F=c\)</span> yang proyeksinya <span class="math inline">\(R\)</span> satu-satu pada bidang berormal <span class="math inline">\(\mathbf p\)</span> dan <span class="math inline">\(\nabla F\cdot\mathbf p\neq0\)</span>,
+<span class="math display">\[A=\iint_R\frac{\|\nabla F\|}{|\nabla F\cdot\mathbf p|}\,dA.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-16-3">Contoh 16.3</p>
+<p>Hitung luas bola berjari-jari <span class="math inline">\(a\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\|\mathbf T_\phi\times\mathbf T_\theta\|=a^2\sin\phi\)</span>, sehingga
+<span class="math display">\[A=\int_0^{2\pi}\!\!\int_0^\pi a^2\sin\phi\,d\phi\,d\theta=4\pi a^2.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-16-4">Contoh 16.4</p>
+<p>Hitung luas bagian paraboloid <span class="math inline">\(z=x^2+y^2\)</span> di bawah <span class="math inline">\(z=4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan koordinat polar:
+<span class="math display">\[\begin{aligned}A&amp;=\int_0^{2\pi}\!\!\int_0^2\sqrt{1+4r^2}\,r\,dr\,d\theta\\&amp;=\frac{\pi}{6}\left(17^{3/2}-1\right).\end{aligned}\]</span></p>
+</details>
+</div>
+<h2>Permukaan Putar</h2>
+<p class="lead">Kurva yang diputar menyapu permukaan.</p>
+<p>Jika grafik <span class="math inline">\(y=f(x)\ge0\)</span>, <span class="math inline">\(a\le x\le b\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>, maka
+<span class="math display">\[A=2\pi\int_a^bf(x)\sqrt{1+f'(x)^2}\,dx.\]</span>
+Rumus ini diperoleh dari parameterisasi <span class="math inline">\((u,f(u)\cos v,f(u)\sin v)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-16-5">Contoh 16.5</p>
+<p>Hitung luas kerucut <span class="math inline">\(y=x\)</span>, <span class="math inline">\(0\le x\le1\)</span>, yang diputar pada sumbu <span class="math inline">\(x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(A=2\pi\int_0^1x\sqrt2\,dx=\pi\sqrt2\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Periksa vektor normal dan kemulusannya.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Parameterisasi</p><ol start="1"><li>Parameterkan bidang melalui <span class="math inline">\((1,0,0)\)</span>, <span class="math inline">\((0,1,0)\)</span>, <span class="math inline">\((0,0,1)\)</span>.</li><li>Parameterkan bagian paraboloid <span class="math inline">\(z=4-x^2-y^2\)</span> di atas bidang <span class="math inline">\(xy\)</span>.</li><li>Parameterkan silinder <span class="math inline">\(x^2+z^2=9\)</span>, <span class="math inline">\(0\le y\le 5\)</span>.</li><li>Parameterkan torus dengan jari-jari <span class="math inline">\(R\)</span> dan <span class="math inline">\(r\)</span>.</li><li>Parameterkan hiperboloid <span class="math inline">\(x^2+y^2-z^2=1\)</span>.</li><li>Kenali permukaan <span class="math inline">\((u\cos v,u\sin v,v)\)</span> dan sketsakan.</li><li>Kenali permukaan <span class="math inline">\((2\sin\phi\cos\theta,3\sin\phi\sin\theta,\cos\phi)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–12: Bidang singgung</p><ol start="8"><li>Tentukan bidang singgung <span class="math inline">\((u^2,v^2,u+v)\)</span> di <span class="math inline">\((u,v)=(1,1)\)</span>.</li><li>Tentukan bidang singgung helikoid <span class="math inline">\((u\cos v,u\sin v,v)\)</span> di <span class="math inline">\((1,0)\)</span>.</li><li>Tentukan titik tak mulus <span class="math inline">\((u^3,v,u^2)\)</span> dan jelaskan.</li><li>Hitung <span class="math inline">\(\mathbf T_\phi\times\mathbf T_\theta\)</span> pada bola dan tunjukkan arahnya keluar.</li><li>Tunjukkan bahwa vektor normal grafik <span class="math inline">\(z=g(x,y)\)</span> adalah <span class="math inline">\((-g_x,-g_y,1)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–20: Luas permukaan</p><ol start="13"><li>Hitung luas bagian bidang <span class="math inline">\(x+2y+z=4\)</span> di oktan pertama.</li><li>Hitung luas helikoid <span class="math inline">\((u\cos v,u\sin v,v)\)</span>, <span class="math inline">\(0\le u\le1\)</span>, <span class="math inline">\(0\le v\le2\pi\)</span>.</li><li>Hitung luas kerucut <span class="math inline">\(z=\sqrt{x^2+y^2}\)</span> di bawah <span class="math inline">\(z=h\)</span>.</li><li>Hitung luas torus dengan jari-jari <span class="math inline">\(R&gt;r\)</span>.</li><li>Hitung luas bagian bola <span class="math inline">\(x^2+y^2+z^2=4\)</span> di dalam silinder <span class="math inline">\(x^2+y^2=1\)</span>.</li><li>Hitung luas <span class="math inline">\(z=xy\)</span> di atas cakram satuan.</li><li>Hitung luas permukaan putar <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(0\le x\le2\)</span>, terhadap sumbu <span class="math inline">\(x\)</span>.</li><li>Buktikan luas zona bola antara <span class="math inline">\(z=a\)</span> dan <span class="math inline">\(z=b\)</span> sama dengan <span class="math inline">\(2\pi R(b-a)\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 16.5; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 7.3–7.4.</p>

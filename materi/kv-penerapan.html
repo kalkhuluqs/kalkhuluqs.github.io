@@ -1,0 +1,56 @@
+<p class="intro">Integral lipat dipakai untuk menghitung massa, pusat massa, momen inersia, rata-rata, dan potensial gravitasi. Bab ini juga membahas integral tak wajar, yaitu ketika daerah tak terbatas atau fungsinya tak terbatas.</p>
+<h2>Massa dan Pusat Massa</h2>
+<p class="lead">Rapat massa diintegralkan menjadi massa.</p>
+<div class="box def"><p class="lb" id="definisi-14-1">Definisi 14.1 (Massa, momen, pusat massa)</p>
+<p>Untuk benda <span class="math inline">\(W\)</span> dengan rapat massa <span class="math inline">\(\delta(x,y,z)\)</span>: massa <span class="math inline">\(m=\iiint_W\delta\,dV\)</span> dan <b>pusat massa</b>
+<span class="math display">\[\bar x=\frac1m\iiint_Wx\,\delta\,dV,\]</span>
+serupa untuk <span class="math inline">\(\bar y\)</span> dan <span class="math inline">\(\bar z\)</span>. Jika <span class="math inline">\(\delta\)</span> konstan, titik ini disebut <b>sentroid</b>.</p>
+</div>
+<p>Untuk pelat di bidang, integral lipat tiga diganti integral lipat dua.</p>
+<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p>
+<p>Tentukan sentroid belahan bola pejal <span class="math inline">\(x^2+y^2+z^2\le a^2\)</span>, <span class="math inline">\(z\ge0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena simetri, <span class="math inline">\(\bar x=\bar y=0\)</span>. Dalam koordinat bola
+<span class="math display">\[\begin{aligned}\iiint z\,dV&amp;=\int_0^{2\pi}\!\!\int_0^{\pi/2}\!\!\int_0^a\rho^3\cos\phi\sin\phi\,d\rho\,d\phi\,d\theta \\ &amp;=\frac{\pi a^4}{4}.\end{aligned}\]</span>
+Dibagi volume <span class="math inline">\(\tfrac23\pi a^3\)</span> diperoleh <span class="math inline">\(\bar z=\tfrac38a\)</span>.</p>
+</details>
+</div>
+<h2>Momen Inersia</h2>
+<p class="lead">Momen inersia mengukur sulitnya memutar benda.</p>
+<div class="box def"><p class="lb" id="definisi-14-2">Definisi 14.2 (Momen inersia)</p>
+<p>Terhadap sumbu <span class="math inline">\(z\)</span>, <span class="math inline">\(I_z=\iiint_W(x^2+y^2)\,\delta\,dV\)</span>. Rumus untuk <span class="math inline">\(I_x\)</span> dan <span class="math inline">\(I_y\)</span> serupa. Energi kinetik rotasinya <span class="math inline">\(\tfrac12I\omega^2\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p>
+<p>Hitung <span class="math inline">\(I_z\)</span> silinder pejal <span class="math inline">\(r\le a\)</span>, <span class="math inline">\(0\le z\le h\)</span>, dengan <span class="math inline">\(\delta\)</span> konstan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(I_z=\delta\int_0^{2\pi}\!\int_0^a\!\int_0^h r^3\,dz\,dr\,d\theta=\delta\pi ha^4/2\)</span>. Karena <span class="math inline">\(m=\delta\pi a^2h\)</span>, maka <span class="math inline">\(I_z=\tfrac12ma^2\)</span>.</p>
+</details>
+</div>
+<h2>Potensial Gravitasi</h2>
+<p class="lead">Sebuah bola menarik benda di luarnya seolah massanya terpusat di pusatnya.</p>
+<p>Potensial di titik <span class="math inline">\(\mathbf p\)</span> akibat benda <span class="math inline">\(W\)</span> adalah <span class="math inline">\(V(\mathbf p)=-G\iiint_W\dfrac{\delta(\mathbf q)}{\|\mathbf p-\mathbf q\|}\,dV\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-14-1">Teorema 14.1 (Teorema kulit bola Newton)</p>
+<p>Untuk kulit atau bola dengan rapat massa yang hanya bergantung pada jarak ke pusat, potensial di luar benda sama dengan <span class="math inline">\(-GM/R\)</span>, dengan <span class="math inline">\(M\)</span> massa total dan <span class="math inline">\(R\)</span> jarak ke pusat. Di dalam rongga kulit bola, potensialnya konstan sehingga gaya gravitasinya nol.</p>
+</div>
+<p>Buktinya berupa integrasi dalam koordinat bola dengan memilih titik <span class="math inline">\(\mathbf p\)</span> pada sumbu <span class="math inline">\(z\)</span>.</p>
+<h2>Integral Tak Wajar</h2>
+<p class="lead">Daerah atau fungsi yang tak terbatas ditangani dengan limit.</p>
+<p>Untuk <span class="math inline">\(f\ge0\)</span>, integral tak wajar didefinisikan sebagai limit integral pada daerah-daerah terbatas yang membesar menuju seluruh daerah. Jika limitnya berhingga, integralnya <b>konvergen</b>. Untuk fungsi tak negatif, urutan integral berulang boleh ditukar.</p>
+<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p>
+<p>Selidiki <span class="math inline">\(\iint_D\dfrac{dA}{(x^2+y^2)^{p}}\)</span> pada cakram satuan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dalam koordinat polar menjadi <span class="math inline">\(2\pi\int_0^1r^{1-2p}\,dr\)</span>, yang konvergen tepat ketika <span class="math inline">\(p&lt;1\)</span>, dengan nilai <span class="math inline">\(\pi/(1-p)\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int_0^\infty\!\!\int_0^\infty e^{-(x+2y)}\,dx\,dy\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Integrannya terpisah, sehingga hasilnya <span class="math inline">\(1\cdot\tfrac12=\tfrac12\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Manfaatkan simetri.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Massa dan pusat massa</p><ol start="1"><li>Tentukan pusat massa pelat segitiga <span class="math inline">\((0,0),(1,0),(0,1)\)</span> dengan <span class="math inline">\(\delta=1\)</span>.</li><li>Tentukan pusat massa pelat <span class="math inline">\([0,1]^2\)</span> dengan <span class="math inline">\(\delta=x+y\)</span>.</li><li>Tentukan sentroid setengah cakram berjari-jari <span class="math inline">\(a\)</span>.</li><li>Tentukan massa bola berjari-jari <span class="math inline">\(a\)</span> dengan <span class="math inline">\(\delta=\rho\)</span>.</li><li>Tentukan sentroid kerucut pejal setinggi <span class="math inline">\(h\)</span> dan jari-jari alas <span class="math inline">\(a\)</span>.</li><li>Tentukan sentroid tetrahedron <span class="math inline">\(x+y+z\le1\)</span> di oktan pertama.</li><li>Tentukan nilai rata-rata jarak ke titik asal pada bola berjari-jari <span class="math inline">\(a\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–12: Momen inersia</p><ol start="8"><li>Hitung <span class="math inline">\(I_x\)</span> dan <span class="math inline">\(I_y\)</span> pelat <span class="math inline">\([0,a]\times[0,b]\)</span> dengan <span class="math inline">\(\delta\)</span> konstan.</li><li>Hitung <span class="math inline">\(I_z\)</span> bola pejal bermassa <span class="math inline">\(m\)</span> berjari-jari <span class="math inline">\(a\)</span>.</li><li>Hitung <span class="math inline">\(I_z\)</span> cangkang silinder pejal <span class="math inline">\(a\le r\le b\)</span>, <span class="math inline">\(0\le z\le h\)</span>.</li><li>Buktikan teorema sumbu sejajar <span class="math inline">\(I_L=I_{\text{pm}}+md^2\)</span>.</li><li>Tentukan momen inersia cakram terhadap diameternya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–20: Potensial dan integral tak wajar</p><ol start="13"><li>Tentukan potensial gravitasi di pusat bola pejal berjari-jari <span class="math inline">\(a\)</span> dengan rapat tetap.</li><li>Hitung gaya gravitasi di dalam bola pejal homogen pada jarak <span class="math inline">\(r&lt;a\)</span> dari pusat.</li><li>Selidiki kekonvergenan <span class="math inline">\(\iiint\rho^{-p}\,dV\)</span> pada bola satuan.</li><li>Selidiki kekonvergenan <span class="math inline">\(\iint_{x^2+y^2\ge1}(x^2+y^2)^{-p}\,dA\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_0^1\dfrac{dx\,dy}{\sqrt{xy}}\)</span>.</li><li>Hitung <span class="math inline">\(\iint_{\mathbb R^2}\dfrac{dA}{(1+x^2+y^2)^2}\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_0^{x}\dfrac{dy\,dx}{x}\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_{\mathbb R^3}e^{-(x^2+y^2+z^2)}\,dV\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 15.6; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 6.3–6.4.</p>

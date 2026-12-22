@@ -1,0 +1,67 @@
+<p class="intro">Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh satu vektor, yaitu gradien. Gradien juga tegak lurus terhadap permukaan level, sehingga memberi bidang singgung.</p>
+<h2>Gradien dan Turunan Berarah</h2>
+<p class="lead">Turunan berarah adalah laju perubahan per satuan jarak ke arah tertentu.</p>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Gradien dan turunan berarah)</p>
+<p><b>Gradien</b> <span class="math inline">\(f\)</span> adalah <span class="math inline">\(\nabla f=(f_x,f_y,f_z)\)</span>. <b>Turunan berarah</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(\mathbf x\)</span> ke arah vektor satuan <span class="math inline">\(\mathbf v\)</span> adalah
+<span class="math display">\[D_{\mathbf v}f(\mathbf x)=\left.\frac{d}{dt}f(\mathbf x+t\mathbf v)\right|_{t=0}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Rumus turunan berarah)</p>
+<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan, maka <span class="math inline">\(D_{\mathbf v}f(\mathbf x)=\nabla f(\mathbf x)\cdot\mathbf v\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Terapkan <a class="xr" href="#kv-aturan-rantai/teorema-5-1" title="Teorema 5.1, Kalkulus Vektor, Bab 5: Aturan Rantai">aturan rantai</a> pada <span class="math inline">\(f(\mathbf c(t))\)</span> dengan <span class="math inline">\(\mathbf c(t)=\mathbf x+t\mathbf v\)</span> dan <span class="math inline">\(\mathbf c'(t)=\mathbf v\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
+<p>Tentukan turunan berarah <span class="math inline">\(f(x,y,z)=x^2e^{-yz}\)</span> di <span class="math inline">\((1,0,0)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla f=(2xe^{-yz},-x^2ze^{-yz},-x^2ye^{-yz})=(2,0,0)\)</span> di titik itu. Vektor satuannya <span class="math inline">\(\tfrac{1}{\sqrt3}(1,1,1)\)</span>, sehingga <span class="math inline">\(D_{\mathbf v}f=2/\sqrt3\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Arah naik tercepat)</p>
+<p>Jika <span class="math inline">\(\nabla f(\mathbf x)\neq\mathbf0\)</span>, maka <span class="math inline">\(f\)</span> bertambah paling cepat ke arah <span class="math inline">\(\nabla f\)</span> dengan laju <span class="math inline">\(\|\nabla f\|\)</span>, dan berkurang paling cepat ke arah <span class="math inline">\(-\nabla f\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(D_{\mathbf v}f=\|\nabla f\|\cos\theta\)</span>, dengan <span class="math inline">\(\theta\)</span> sudut antara <span class="math inline">\(\nabla f\)</span> dan <span class="math inline">\(\mathbf v\)</span>.</p>
+</div>
+<p>Sifat aljabar gradien mengikuti aturan turunan: <span class="math inline">\(\nabla(f+g)=\nabla f+\nabla g\)</span> dan <span class="math inline">\(\nabla(fg)=f\,\nabla g+g\,\nabla f\)</span>.</p>
+<h2>Gradien Tegak Lurus Permukaan Level</h2>
+<p class="lead">Di sepanjang permukaan level, fungsi tidak berubah.</p>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Gradien normal terhadap permukaan level)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^1\)</span> dan <span class="math inline">\(S=\{f=k\}\)</span>. Di setiap titik <span class="math inline">\(\mathbf x_0\in S\)</span>, <span class="math inline">\(\nabla f(\mathbf x_0)\)</span> tegak lurus terhadap vektor singgung setiap kurva di <span class="math inline">\(S\)</span> yang melalui <span class="math inline">\(\mathbf x_0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(\mathbf c(t)\)</span> berada di <span class="math inline">\(S\)</span> dengan <span class="math inline">\(\mathbf c(0)=\mathbf x_0\)</span>, maka <span class="math inline">\(f(\mathbf c(t))=k\)</span>. Turunannya di <span class="math inline">\(t=0\)</span> adalah <span class="math inline">\(\nabla f(\mathbf x_0)\cdot\mathbf c'(0)=0\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv06-1.svg" alt="Kurva level fungsi dengan vektor gradien tegak lurus di beberapa titik"><figcaption>Vektor gradien tegak lurus terhadap kurva level dan menunjuk ke nilai yang lebih besar.</figcaption></figure>
+<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Bidang singgung permukaan level)</p>
+<p>Jika <span class="math inline">\(\nabla f(\mathbf x_0)\neq\mathbf0\)</span>, <b>bidang singgung</b> <span class="math inline">\(S\)</span> di <span class="math inline">\(\mathbf x_0\)</span> adalah
+<span class="math display">\[\nabla f(\mathbf x_0)\cdot(\mathbf x-\mathbf x_0)=0,\]</span>
+dan <b>garis normalnya</b> <span class="math inline">\(\mathbf x_0+t\,\nabla f(\mathbf x_0)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
+<p>Tentukan bidang singgung dan garis normal elipsoid <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla f=(2x,4y,6z)=(2,4,6)\)</span>. Bidang singgungnya <span class="math inline">\((x-1)+2(y-1)+3(z-1)=0\)</span>, yaitu <span class="math inline">\(x+2y+3z=6\)</span>. Garis normalnya <span class="math inline">\((1,1,1)+t(2,4,6)\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
+<p>Tentukan garis singgung kurva potong <span class="math inline">\(x^2+y^2-2=0\)</span> dan <span class="math inline">\(x+z-4=0\)</span> di <span class="math inline">\((1,1,3)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Arah garis tegak lurus kedua gradien: <span class="math inline">\((2,2,0)\times(1,0,1)=(2,-2,-2)\)</span>. Garisnya <span class="math inline">\((1,1,3)+t(1,-1,-1)\)</span>.</p>
+</details>
+</div>
+<h2>Taksiran Perubahan</h2>
+<p class="lead">Gradien menaksir perubahan untuk langkah kecil ke arah tertentu.</p>
+<p>Untuk langkah sejauh <span class="math inline">\(ds\)</span> ke arah <span class="math inline">\(\mathbf v\)</span>, perubahan <span class="math inline">\(f\)</span> kira-kira <span class="math inline">\(df=(\nabla f\cdot\mathbf v)\,ds\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
+<p>Potensial gravitasi <span class="math inline">\(V(\mathbf r)=-GMm/r\)</span> dengan <span class="math inline">\(r=\|\mathbf r\|\)</span>. Hitung <span class="math inline">\(-\nabla V\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla r=\mathbf r/r\)</span>, sehingga <span class="math inline">\(\nabla V=\dfrac{GMm}{r^2}\,\dfrac{\mathbf r}{r}\)</span>. Jadi <span class="math inline">\(\mathbf F=-\nabla V=-\dfrac{GMm}{r^3}\mathbf r\)</span>, yaitu gaya gravitasi yang menuju pusat dan berbanding terbalik dengan kuadrat jarak.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Gradien tegak lurus terhadap himpunan ketinggian.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Turunan berarah</p><ol start="1"><li>Hitung turunan berarah <span class="math inline">\(f=x^2y\)</span> di <span class="math inline">\((1,2)\)</span> ke arah <span class="math inline">\((3,4)\)</span>.</li><li>Hitung turunan berarah <span class="math inline">\(f=xe^y+z\)</span> di <span class="math inline">\((2,0,1)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan arah kenaikan tercepat <span class="math inline">\(f=x^2+3y^2\)</span> di <span class="math inline">\((2,1)\)</span> dan lajunya.</li><li>Tentukan arah penurunan tercepat suhu <span class="math inline">\(T=100-x^2-2y^2-z^2\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan semua arah satuan sehingga turunan berarah <span class="math inline">\(f=xy\)</span> di <span class="math inline">\((1,1)\)</span> bernilai nol.</li><li>Apakah ada arah dengan turunan berarah <span class="math inline">\(3\)</span> untuk <span class="math inline">\(f=x+2y\)</span>? Jelaskan.</li><li>Buktikan <span class="math inline">\(D_{-\mathbf v}f=-D_{\mathbf v}f\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Gradien</p><ol start="8"><li>Hitung <span class="math inline">\(\nabla(1/r)\)</span> dengan <span class="math inline">\(r=\|(x,y,z)\|\)</span>.</li><li>Buktikan <span class="math inline">\(\nabla(fg)=f\nabla g+g\nabla f\)</span>.</li><li>Tentukan titik dengan <span class="math inline">\(\nabla f=\mathbf0\)</span> untuk <span class="math inline">\(f=x^2+y^2-4x\)</span>, lalu tafsirkan pada grafiknya.</li><li>Gambarkan beberapa vektor gradien dan kurva ketinggian <span class="math inline">\(f=x^2-y^2\)</span>.</li><li>Tentukan <span class="math inline">\(f\)</span> jika <span class="math inline">\(\nabla f=(2xy,\,x^2+3y^2)\)</span> dan <span class="math inline">\(f(0,0)=1\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\nabla f\)</span> tegak lurus terhadap setiap kurva pada permukaan ketinggian <span class="math inline">\(f\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Bidang singgung dan garis normal</p><ol start="14"><li>Tentukan bidang singgung dan garis normal <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan bidang singgung <span class="math inline">\(xyz=8\)</span> di <span class="math inline">\((2,2,2)\)</span>.</li><li>Tentukan titik pada elipsoid <span class="math inline">\(x^2+2y^2+z^2=1\)</span> yang bidang singgungnya sejajar <span class="math inline">\(x-y+z=0\)</span>.</li><li>Tunjukkan bola <span class="math inline">\(x^2+y^2+z^2=18\)</span> dan kerucut <span class="math inline">\(z^2=x^2+y^2\)</span> berpotongan tegak lurus di <span class="math inline">\((3,0,3)\)</span>.</li><li>Tentukan garis singgung perpotongan <span class="math inline">\(x^2+y^2=2\)</span> dan <span class="math inline">\(x+z=4\)</span> di <span class="math inline">\((1,1,3)\)</span>.</li><li>Buktikan bahwa bidang singgung kerucut <span class="math inline">\(z^2=x^2+y^2\)</span> melalui titik asal.</li><li>Tentukan sudut antara permukaan <span class="math inline">\(z=x^2+y^2\)</span> dan <span class="math inline">\(z=2\)</span> di titik perpotongannya.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.5–14.6; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.6.</p>

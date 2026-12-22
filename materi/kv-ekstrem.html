@@ -1,0 +1,66 @@
+<p class="intro">Menentukan nilai terbesar dan terkecil adalah salah satu penerapan utama turunan. Pada fungsi beberapa peubah muncul jenis titik kritis baru, yaitu titik pelana. Bab ini membahas <a class="xr" href="#kv-ekstrem/teorema-8-1" title="Teorema 8.1, Kalkulus Vektor, Bab 8: Nilai Ekstrem dan Titik Pelana">uji turunan pertama</a>, uji turunan kedua, dan nilai ekstrem mutlak.</p>
+<h2>Titik Kritis</h2>
+<p class="lead">Di titik ekstrem di bagian dalam, gradien harus nol.</p>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Ekstrem lokal dan titik kritis)</p>
+<p>Titik <span class="math inline">\(\mathbf x_0\)</span> adalah <b>minimum lokal</b> <span class="math inline">\(f\)</span> jika <span class="math inline">\(f(\mathbf x)\ge f(\mathbf x_0)\)</span> untuk semua <span class="math inline">\(\mathbf x\)</span> di suatu lingkungan <span class="math inline">\(\mathbf x_0\)</span>, dan <b>maksimum lokal</b> jika berlaku <span class="math inline">\(\le\)</span>. Titik <span class="math inline">\(\mathbf x_0\)</span> disebut <b>titik kritis</b> jika <span class="math inline">\(f\)</span> tidak terdiferensialkan di sana atau <span class="math inline">\(Df(\mathbf x_0)=\mathbf0\)</span>. Titik kritis yang bukan ekstrem disebut <b>titik pelana</b>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Uji turunan pertama)</p>
+<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan dan <span class="math inline">\(\mathbf x_0\)</span> ekstrem lokal di bagian dalam daerah asal, maka <span class="math inline">\(Df(\mathbf x_0)=\mathbf0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk setiap arah <span class="math inline">\(\mathbf h\)</span>, fungsi <span class="math inline">\(g(t)=f(\mathbf x_0+t\mathbf h)\)</span> memiliki ekstrem lokal di <span class="math inline">\(t=0\)</span>, sehingga <span class="math inline">\(g'(0)=\nabla f(\mathbf x_0)\cdot\mathbf h=0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Tentukan dan klasifikasikan titik kritis <span class="math inline">\(f(x,y)=x^2+y^2-2x-6y+14\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f_x=2x-2\)</span> dan <span class="math inline">\(f_y=2y-6\)</span> nol di <span class="math inline">\((1,3)\)</span>. Karena <span class="math inline">\(f=(x-1)^2+(y-3)^2+4\)</span>, titik itu minimum mutlak dengan nilai <span class="math inline">\(4\)</span>.</p>
+</details>
+</div>
+<h2>Uji Turunan Kedua</h2>
+<p class="lead">Bentuk kuadrat Hessian menentukan jenis titik kritis.</p>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Uji turunan kedua, dua peubah)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^3\)</span>, <span class="math inline">\((x_0,y_0)\)</span> titik kritis, dan <span class="math inline">\(D=f_{xx}f_{yy}-f_{xy}^2\)</span> di titik itu.</p><ol><li>Jika <span class="math inline">\(D&gt;0\)</span> dan <span class="math inline">\(f_{xx}&gt;0\)</span>, titik itu minimum lokal.</li><li>Jika <span class="math inline">\(D&gt;0\)</span> dan <span class="math inline">\(f_{xx}&lt;0\)</span>, titik itu maksimum lokal.</li><li>Jika <span class="math inline">\(D&lt;0\)</span>, titik itu titik pelana.</li><li>Jika <span class="math inline">\(D=0\)</span>, uji tidak memberi kesimpulan.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Menurut teorema Taylor, <span class="math inline">\(f(\mathbf x_0+\mathbf h)-f(\mathbf x_0)\)</span> ditentukan oleh <span class="math inline">\(Q=Ah^2+2Bhk+Ck^2\)</span> dengan <span class="math inline">\(A=f_{xx}\)</span>, <span class="math inline">\(B=f_{xy}\)</span>, <span class="math inline">\(C=f_{yy}\)</span>. Jika <span class="math inline">\(A\neq0\)</span>,
+<span class="math display">\[Q=A\left(h+\frac BAk\right)^2+\frac{AC-B^2}{A}k^2.\]</span>
+Jika <span class="math inline">\(D&gt;0\)</span>, kedua suku bertanda sama dengan <span class="math inline">\(A\)</span>. Jika <span class="math inline">\(D&lt;0\)</span>, <span class="math inline">\(Q\)</span> mengambil kedua tanda.</p>
+</div>
+<p>Untuk <span class="math inline">\(n\)</span> peubah, <span class="math inline">\(\mathbf x_0\)</span> minimum lokal jika semua minor utama terdepan Hessian positif, dan maksimum lokal jika tandanya berselang-seling mulai dari negatif.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kv08-1.svg" alt="Tiga permukaan: mangkuk, kubah, dan pelana"><figcaption>Minimum lokal, maksimum lokal, dan titik pelana.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Klasifikasikan titik kritis <span class="math inline">\(f(x,y)=x^3+y^3-3xy\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(3x^2-3y=0\)</span> dan <span class="math inline">\(3y^2-3x=0\)</span> memberi <span class="math inline">\((0,0)\)</span> dan <span class="math inline">\((1,1)\)</span>. Dengan <span class="math inline">\(D=36xy-9\)</span>: di <span class="math inline">\((0,0)\)</span>, <span class="math inline">\(D&lt;0\)</span> (pelana); di <span class="math inline">\((1,1)\)</span>, <span class="math inline">\(D&gt;0\)</span> dan <span class="math inline">\(f_{xx}=6&gt;0\)</span> (minimum lokal, nilai <span class="math inline">\(-1\)</span>).</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<p>Bagaimana dengan <span class="math inline">\(f=x^4+y^4\)</span>, <span class="math inline">\(g=-x^4-y^4\)</span>, dan <span class="math inline">\(h=x^4-y^4\)</span> di titik asal?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ketiganya memiliki <span class="math inline">\(D=0\)</span>. Namun <span class="math inline">\(f\)</span> minimum, <span class="math inline">\(g\)</span> maksimum, dan <span class="math inline">\(h\)</span> titik pelana. Uji turunan kedua memang tidak dapat memutuskan.</p>
+</details>
+</div>
+<h2>Ekstrem Mutlak</h2>
+<p class="lead">Fungsi kontinu pada himpunan tertutup dan terbatas pasti mencapai ekstrem.</p>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3 (Keberadaan ekstrem mutlak)</p>
+<p>Jika <span class="math inline">\(D\subset\mathbb R^n\)</span> tertutup dan terbatas serta <span class="math inline">\(f:D\to\mathbb R\)</span> kontinu, maka <span class="math inline">\(f\)</span> mencapai maksimum dan minimum mutlak pada <span class="math inline">\(D\)</span>.</p>
+</div>
+<p>Strateginya: cari titik kritis di bagian dalam, cari ekstrem pada batas, lalu bandingkan semua nilainya.</p>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
+<p>Tentukan ekstrem mutlak <span class="math inline">\(f(x,y)=x^2+y^2-x-y+1\)</span> pada cakram <span class="math inline">\(x^2+y^2\le1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Titik kritisnya <span class="math inline">\((\tfrac12,\tfrac12)\)</span> dengan <span class="math inline">\(f=\tfrac12\)</span>. Pada batas <span class="math inline">\((\cos t,\sin t)\)</span>, <span class="math inline">\(f=2-\cos t-\sin t\)</span>, yang berkisar antara <span class="math inline">\(2-\sqrt2\)</span> dan <span class="math inline">\(2+\sqrt2\)</span>. Jadi minimumnya <span class="math inline">\(\tfrac12\)</span> dan maksimumnya <span class="math inline">\(2+\sqrt2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
+<p>Sebuah kotak tanpa tutup bervolume <span class="math inline">\(32\)</span>. Tentukan ukuran dengan luas permukaan terkecil.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(z=32/(xy)\)</span>, sehingga <span class="math inline">\(A=xy+\dfrac{64}{x}+\dfrac{64}{y}\)</span>. Dari <span class="math inline">\(y=64/x^2\)</span> dan <span class="math inline">\(x=64/y^2\)</span> diperoleh <span class="math inline">\(x=y=4\)</span> dan <span class="math inline">\(z=2\)</span>. Uji turunan kedua menunjukkan minimum, dengan <span class="math inline">\(A=48\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Klasifikasikan setiap titik kritis.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Uji turunan kedua</p><ol start="1"><li>Tentukan dan klasifikasikan titik kritis <span class="math inline">\(f=x^2+y^2-2x+4y\)</span>.</li><li>Tentukan dan klasifikasikan titik kritis <span class="math inline">\(f=x^3+y^3-3xy\)</span>.</li><li>Tentukan dan klasifikasikan titik kritis <span class="math inline">\(f=xy(3-x-y)\)</span>.</li><li>Tentukan dan klasifikasikan titik kritis <span class="math inline">\(f=x^4+y^4-4xy+1\)</span>.</li><li>Tentukan dan klasifikasikan titik kritis <span class="math inline">\(f=e^{-(x^2+y^2)}(x^2+2y^2)\)</span>.</li><li>Tunjukkan <span class="math inline">\(f=\sin x+\sin y\)</span> mempunyai maksimum di <span class="math inline">\((\pi/2,\pi/2)\)</span>.</li><li>Selidiki <span class="math inline">\((0,0)\)</span> untuk <span class="math inline">\(f=x^4+y^4\)</span>, <span class="math inline">\(f=-x^4-y^4\)</span>, dan <span class="math inline">\(f=x^4-y^4\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–12: Bentuk kuadrat</p><ol start="8"><li>Tentukan apakah <span class="math inline">\(h_1^2+4h_1h_2+h_2^2\)</span> definit positif.</li><li>Tentukan sifat bentuk kuadrat dengan matriks Hesse <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;0\\1&amp;2&amp;1\\0&amp;1&amp;2\end{pmatrix}\)</span>.</li><li>Klasifikasikan titik kritis <span class="math inline">\(f=x^2+y^2+z^2+xy+yz\)</span>.</li><li>Klasifikasikan titik kritis <span class="math inline">\(f=x^2-y^2+z^2\)</span>.</li><li>Buktikan bahwa titik kritis fungsi harmonik dengan <span class="math inline">\(D\neq0\)</span> selalu titik pelana.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–20: Ekstrem mutlak</p><ol start="13"><li>Tentukan ekstrem mutlak <span class="math inline">\(f=x^2+y^2-2x\)</span> pada cakram <span class="math inline">\(x^2+y^2\le4\)</span>.</li><li>Tentukan ekstrem mutlak <span class="math inline">\(f=xy-x\)</span> pada segitiga <span class="math inline">\((0,0),(2,0),(0,4)\)</span>.</li><li>Tentukan ekstrem mutlak <span class="math inline">\(f=2x^2-4x+y^2-4y+1\)</span> pada daerah <span class="math inline">\(x\ge0\)</span>, <span class="math inline">\(y\le2\)</span>, <span class="math inline">\(y\ge x\)</span>.</li><li>Tentukan titik pada bidang <span class="math inline">\(x+2y+2z=9\)</span> yang terdekat ke titik asal.</li><li>Tentukan balok tanpa tutup bervolume <span class="math inline">\(32\)</span> dengan luas permukaan terkecil.</li><li>Tiga bilangan positif berjumlah <span class="math inline">\(12\)</span>. Tentukan hasil kali maksimumnya.</li><li>Tentukan garis terbaik (kuadrat terkecil) untuk titik <span class="math inline">\((0,1),(1,3),(2,4)\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(f=x^2+y^2\)</span> tidak mencapai maksimum pada bidang.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.7; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 3.3.</p>
