@@ -1,78 +1,122 @@
 <p class="intro">Turunan parsial mengukur perubahan fungsi ketika satu peubah digerakkan dan yang lain ditahan. Namun keberadaan turunan parsial saja belum menjamin fungsi berperilaku mulus. Konsep yang tepat adalah keterdiferensialan, yaitu kemungkinan menghampiri fungsi dengan fungsi linear.</p>
 <h2>Turunan Parsial</h2>
 <p class="lead">Turunkan terhadap satu peubah, anggap yang lain konstanta.</p>
-<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Turunan parsial)</p>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Turunan parsial)</p>
 <p><b>Turunan parsial</b> <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R\)</span> terhadap <span class="math inline">\(x_j\)</span> di <span class="math inline">\(\mathbf x\)</span> adalah
 <span class="math display">\[\frac{\partial f}{\partial x_j}(\mathbf x)=\lim_{h\to0}\frac{f(\mathbf x+h\mathbf e_j)-f(\mathbf x)}{h},\]</span>
 jika limitnya ada. Notasi lain: <span class="math inline">\(f_{x_j}\)</span>.</p>
 </div>
 <p>Secara geometris, <span class="math inline">\(f_x(x_0,y_0)\)</span> adalah kemiringan irisan grafik oleh bidang <span class="math inline">\(y=y_0\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
 <p>Tentukan <span class="math inline">\(f_x\)</span> dan <span class="math inline">\(f_y\)</span> untuk <span class="math inline">\(f(x,y)=x^2y+\sin(xy)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f_x=2xy+y\cos(xy)\)</span> dan <span class="math inline">\(f_y=x^2+x\cos(xy)\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
 <p>Untuk gas ideal <span class="math inline">\(P=nRT/V\)</span>, tunjukkan <span class="math inline">\(\dfrac{\partial P}{\partial V}\dfrac{\partial V}{\partial T}\dfrac{\partial T}{\partial P}=-1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(P_V=-nRT/V^2\)</span>, dari <span class="math inline">\(V=nRT/P\)</span> diperoleh <span class="math inline">\(V_T=nR/P\)</span>, dan dari <span class="math inline">\(T=PV/(nR)\)</span> diperoleh <span class="math inline">\(T_P=V/(nR)\)</span>. Hasil kalinya <span class="math inline">\(-nRT/(PV)=-1\)</span>. Turunan parsial tidak dapat "dicoret" seperti pecahan.</p>
 </details>
 </div>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Sifat turunan parsial)</p>
+<p>Jika turunan parsial <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> terhadap <span class="math inline">\(x\)</span> ada, maka:</p><ol><li><span class="math inline">\((kf+g)_x=kf_x+g_x\)</span>;</li><li><span class="math inline">\((fg)_x=f_x\,g+f\,g_x\)</span>;</li><li><span class="math inline">\((f/g)_x=(f_x\,g-f\,g_x)/g^2\)</span> jika <span class="math inline">\(g\neq0\)</span>;</li><li><span class="math inline">\(\big(h(f)\big)_x=h'(f)\,f_x\)</span> untuk <span class="math inline">\(h\)</span> terturunkan.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<p>Tentukan turunan parsial <span class="math inline">\(f(x,y,z)=xy\,e^{z}+\ln(x^2+z^2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{gathered}f_x=ye^z+\frac{2x}{x^2+z^2},\qquad f_y=xe^z,\\ f_z=xye^z+\frac{2z}{x^2+z^2}.\end{gathered}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
+<p>Dari definisi, tentukan <span class="math inline">\(f_x(2,1)\)</span> untuk <span class="math inline">\(f(x,y)=x^2y\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}f_x(2,1)&amp;=\lim_{h\to0}\frac{(2+h)^2-4}{h}\\ &amp;=\lim_{h\to0}(4+h)=4.\end{aligned}\]</span></p>
+</details>
+</div>
 <h2>Keterdiferensialan</h2>
 <p class="lead">Fungsi terdiferensialkan tampak seperti bidang jika diperbesar.</p>
 <p>Turunan parsial dapat ada padahal fungsi tidak kontinu. Fungsi <span class="math inline">\(f(x,y)=\dfrac{xy}{x^2+y^2}\)</span> dengan <span class="math inline">\(f(0,0)=0\)</span> memiliki <span class="math inline">\(f_x(0,0)=f_y(0,0)=0\)</span>, tetapi bernilai <span class="math inline">\(\tfrac12\)</span> sepanjang garis <span class="math inline">\(y=x\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Terdiferensialkan)</p>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Terdiferensialkan)</p>
 <p>Fungsi <span class="math inline">\(f:U\subseteq\mathbb R^2\to\mathbb R\)</span> <b>terdiferensialkan</b> di <span class="math inline">\((x_0,y_0)\)</span> jika <span class="math inline">\(f_x\)</span> dan <span class="math inline">\(f_y\)</span> ada di titik itu dan
 <span class="math display">\[\lim_{(x,y)\to(x_0,y_0)}\frac{f(x,y)-L(x,y)}{\|(x,y)-(x_0,y_0)\|}=0,\]</span>
 dengan <span class="math inline">\(L(x,y)=f(x_0,y_0)+f_x\,(x-x_0)+f_y\,(y-y_0)\)</span> dan turunan parsial dihitung di <span class="math inline">\((x_0,y_0)\)</span>.</p>
 </div>
 <p>Grafik <span class="math inline">\(z=L(x,y)\)</span> disebut <b>bidang singgung</b>, dan <span class="math inline">\(L\)</span> disebut <b>linearisasi</b> <span class="math inline">\(f\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Matriks turunan)</p>
+<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Matriks turunan)</p>
 <p>Untuk <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R^m\)</span>, <b>matriks turunan</b> <span class="math inline">\(Df(\mathbf x_0)\)</span> adalah matriks <span class="math inline">\(m\times n\)</span> dengan entri <span class="math inline">\(\partial f_i/\partial x_j\)</span>. Fungsi <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span> jika
 <span class="math display">\[\lim_{\mathbf x\to\mathbf x_0}\frac{\|f(\mathbf x)-f(\mathbf x_0)-Df(\mathbf x_0)(\mathbf x-\mathbf x_0)\|}{\|\mathbf x-\mathbf x_0\|}=0.\]</span></p>
 </div>
 <p>Untuk <span class="math inline">\(m=1\)</span>, matriks ini berupa vektor baris yang disebut <b>gradien</b>, <span class="math inline">\(\nabla f\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
+<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
 <p>Tentukan <span class="math inline">\(Df\)</span> untuk <span class="math inline">\(f(x,y)=(e^{x+y}+y,\;y^2x)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[Df(x,y)=\begin{pmatrix}e^{x+y}&amp;e^{x+y}+1\\ y^2&amp;2xy\end{pmatrix}.\]</span></p>
 </details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Terdiferensialkan mengakibatkan kontinu)</p>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Terdiferensialkan mengakibatkan kontinu)</p>
 <p>Jika <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span>, maka <span class="math inline">\(f\)</span> kontinu di <span class="math inline">\(\mathbf x_0\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Ruas <span class="math inline">\(f(\mathbf x)-f(\mathbf x_0)\)</span> sama dengan suku linear <span class="math inline">\(Df(\mathbf x_0)(\mathbf x-\mathbf x_0)\)</span> ditambah galat yang lebih kecil daripada <span class="math inline">\(\|\mathbf x-\mathbf x_0\|\)</span>. Keduanya menuju nol.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2 (Turunan parsial kontinu menjamin keterdiferensialan)</p>
+<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Turunan parsial kontinu menjamin keterdiferensialan)</p>
 <p>Jika semua turunan parsial <span class="math inline">\(f\)</span> ada dan kontinu di sekitar <span class="math inline">\(\mathbf x_0\)</span>, maka <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk dua peubah, tulis selisih <span class="math inline">\(f(x,y)-f(x_0,y_0)\)</span> sebagai jumlah perubahan dalam arah <span class="math inline">\(x\)</span> lalu arah <span class="math inline">\(y\)</span>. Teorema nilai rata-rata mengubahnya menjadi <span class="math inline">\(f_x(c,y)(x-x_0)+f_y(x_0,d)(y-y_0)\)</span>. Kekontinuan turunan parsial membuat <span class="math inline">\(f_x(c,y)\)</span> dan <span class="math inline">\(f_y(x_0,d)\)</span> mendekati nilainya di <span class="math inline">\((x_0,y_0)\)</span>.</p>
 </div>
 <p>Fungsi seperti ini disebut kelas <span class="math inline">\(C^1\)</span>. Jadi <span class="math inline">\(C^1\)</span> mengakibatkan terdiferensialkan, yang mengakibatkan kontinu dan memiliki turunan parsial.</p>
+<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4 (Sifat keterdiferensialan)</p>
+<ol><li>Pemetaan afin <span class="math inline">\(f(\mathbf x)=A\mathbf x+\mathbf b\)</span> terdiferensialkan dengan <span class="math inline">\(Df=A\)</span>.</li><li><span class="math inline">\(f=(f_1,\dots,f_m)\)</span> terdiferensialkan tepat ketika setiap <span class="math inline">\(f_i\)</span> terdiferensialkan.</li><li>Matriks turunan, jika ada, tunggal.</li><li>Jumlah, hasil kali skalar, dan komposisi fungsi terdiferensialkan tetap terdiferensialkan.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p>Apakah <span class="math inline">\(f(x,y)=\sqrt{x^2+y^2}\)</span> terdiferensialkan di titik asal?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tidak. <span class="math inline">\(f\)</span> kontinu di sana, tetapi <span class="math inline">\(\dfrac{f(h,0)-f(0,0)}{h}=\dfrac{|h|}{h}\)</span> tidak berlimit, sehingga <span class="math inline">\(f_x(0,0)\)</span> tidak ada.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-7">Contoh 3.7</p>
+<p>Tentukan <span class="math inline">\(Df\)</span> untuk pemetaan polar <span class="math inline">\(f(r,\theta)=(r\cos\theta,\,r\sin\theta)\)</span> beserta determinannya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{gathered}Df=\begin{pmatrix}\cos\theta&amp;-r\sin\theta\\ \sin\theta&amp;r\cos\theta\end{pmatrix},\\ \det Df=r.\end{gathered}\]</span></p>
+</details>
+</div>
 <h2>Bidang Singgung, Linearisasi, dan Diferensial</h2>
 <p class="lead">Hampiran linear berguna untuk menaksir nilai dan galat.</p>
-<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p>
+<div class="box ex"><p class="lb" id="contoh-3-8">Contoh 3.8</p>
 <p>Tentukan bidang singgung <span class="math inline">\(z=x^2+y^4+e^{xy}\)</span> di <span class="math inline">\((1,0)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f(1,0)=2\)</span>, <span class="math inline">\(f_x=2x+ye^{xy}=2\)</span>, dan <span class="math inline">\(f_y=4y^3+xe^{xy}=1\)</span> di <span class="math inline">\((1,0)\)</span>. Bidang singgungnya <span class="math inline">\(z=2+2(x-1)+y\)</span>, atau <span class="math inline">\(z=2x+y\)</span>.</p>
 </details>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kv04-1.svg" alt="Permukaan paraboloid beserta bidang singgungnya di satu titik"><figcaption>Bidang singgung menghampiri permukaan di sekitar titik singgung.</figcaption></figure>
-<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Diferensial total)</p>
+<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Diferensial total)</p>
 <p><b>Diferensial total</b> <span class="math inline">\(f\)</span> di <span class="math inline">\((x_0,y_0)\)</span> adalah <span class="math inline">\(df=f_x(x_0,y_0)\,dx+f_y(x_0,y_0)\,dy\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p>
+<div class="box ex"><p class="lb" id="contoh-3-9">Contoh 3.9</p>
 <p>Sebuah tabung berjari-jari <span class="math inline">\(1\)</span> dan tinggi <span class="math inline">\(5\)</span>. Jari-jari bertambah <span class="math inline">\(0{,}03\)</span> dan tinggi berkurang <span class="math inline">\(0{,}1\)</span>. Taksir perubahan volumenya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(V=\pi r^2h\)</span>, sehingga <span class="math inline">\(dV=2\pi rh\,dr+\pi r^2\,dh=10\pi(0{,}03)+\pi(-0{,}1)=0{,}2\pi\)</span>.</p>
 </details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-3-10">Contoh 3.10</p>
+<p>Gunakan linearisasi <span class="math inline">\(f(x,y)=\ln(x-3y)\)</span> di <span class="math inline">\((7,2)\)</span> untuk menaksir <span class="math inline">\(f(6{,}9,\;2{,}06)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f(7,2)=0\)</span>, <span class="math inline">\(f_x=1\)</span>, <span class="math inline">\(f_y=-3\)</span>, sehingga <span class="math inline">\(L=(x-7)-3(y-2)\)</span>. Diperoleh <span class="math inline">\(L(6{,}9,\,2{,}06)=-0{,}28\)</span>. Nilai sebenarnya sekitar <span class="math inline">\(-0{,}33\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-11">Contoh 3.11</p>
+<p>Jari-jari dan tinggi kerucut diukur dengan galat relatif paling besar <span class="math inline">\(1\%\)</span> dan <span class="math inline">\(2\%\)</span>. Taksir galat relatif volumenya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dari <span class="math inline">\(V=\tfrac13\pi r^2h\)</span> diperoleh
+<span class="math display">\[\frac{dV}{V}=2\,\frac{dr}{r}+\frac{dh}{h},\]</span>
+sehingga galatnya paling besar sekitar <span class="math inline">\(2(1\%)+2\%=4\%\)</span>.</p>
+</details>
+</div>
 <h2>Latihan</h2>
 <p class="lead">Turunan parsial belum menjamin keterdiferensialan.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Turunan parsial</p><ol start="1"><li>Tentukan <span class="math inline">\(f_x\)</span> dan <span class="math inline">\(f_y\)</span> untuk <span class="math inline">\(f(x,y)=x^3y^2-5x+y\)</span>.</li><li>Tentukan <span class="math inline">\(f_x\)</span> dan <span class="math inline">\(f_y\)</span> untuk <span class="math inline">\(f(x,y)=e^{xy}\sin y\)</span>.</li><li>Tentukan <span class="math inline">\(f_x,f_y,f_z\)</span> untuk <span class="math inline">\(f(x,y,z)=\ln(x^2+y^2+z^2)\)</span>.</li><li>Tentukan <span class="math inline">\(f_x\)</span> dan <span class="math inline">\(f_y\)</span> untuk <span class="math inline">\(f(x,y)=x^y\)</span> dengan <span class="math inline">\(x&gt;0\)</span>.</li><li>Dari definisi limit, hitung <span class="math inline">\(f_x(1,2)\)</span> untuk <span class="math inline">\(f(x,y)=x^2+xy\)</span>.</li><li>Tentukan kemiringan irisan <span class="math inline">\(z=x^2+y^2\)</span> oleh bidang <span class="math inline">\(y=2\)</span> di <span class="math inline">\((1,2,5)\)</span>.</li><li>Untuk <span class="math inline">\(PV=nRT\)</span>, buktikan <span class="math inline">\(\dfrac{\partial P}{\partial V}\dfrac{\partial V}{\partial T}\dfrac{\partial T}{\partial P}=-1\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 8–13: Matriks turunan</p><ol start="8"><li>Tentukan <span class="math inline">\(\mathbf Df\)</span> untuk <span class="math inline">\(f(x,y)=(xy,\,x+y,\,\sin x)\)</span>.</li><li>Tentukan <span class="math inline">\(\mathbf Df\)</span> untuk <span class="math inline">\(f(r,\theta)=(r\cos\theta,r\sin\theta)\)</span>.</li><li>Tentukan <span class="math inline">\(\mathbf Df\)</span> untuk <span class="math inline">\(f(x,y,z)=(x^2+z,\,ye^z)\)</span>.</li><li>Tentukan bidang singgung <span class="math inline">\(z=x^2+y^4\)</span> di <span class="math inline">\((1,1,2)\)</span>.</li><li>Gunakan hampiran linear untuk menaksir <span class="math inline">\(\sqrt{(3{,}02)^2+(3{,}97)^2}\)</span>.</li><li>Jari-jari dan tinggi tabung diukur dengan galat relatif <span class="math inline">\(1\%\)</span>. Taksir galat relatif volumenya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Matriks turunan</p><ol start="8"><li>Tentukan <span class="math inline">\(\mathbf Df\)</span> untuk <span class="math inline">\(f(x,y)=(xy,\,x+y,\,\sin x)\)</span>.</li><li>Tentukan <span class="math inline">\(\mathbf Df\)</span> untuk <span class="math inline">\(f(u,v)=(u\cos v,\,u\sin v,\,v)\)</span>.</li><li>Tentukan <span class="math inline">\(\mathbf Df\)</span> untuk <span class="math inline">\(f(x,y,z)=(x^2+z,\,ye^z)\)</span>.</li><li>Tentukan bidang singgung <span class="math inline">\(z=x^2+y^4\)</span> di <span class="math inline">\((1,1,2)\)</span>.</li><li>Gunakan hampiran linear untuk menaksir <span class="math inline">\(\sqrt{(3{,}02)^2+(3{,}97)^2}\)</span>.</li><li>Panjang, lebar, dan tinggi balok diukur dengan galat relatif <span class="math inline">\(1\%\)</span>. Taksir galat relatif volumenya.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 14–20: Keterdiferensialan</p><ol start="14"><li>Untuk <span class="math inline">\(f(x,y)=\sqrt{|xy|}\)</span>, tunjukkan <span class="math inline">\(f_x(0,0)\)</span> dan <span class="math inline">\(f_y(0,0)\)</span> ada tetapi <span class="math inline">\(f\)</span> tak terdiferensialkan di sana.</li><li>Buktikan bahwa <span class="math inline">\(f(x,y)=x^2+y^2\)</span> terdiferensialkan di setiap titik dari definisinya.</li><li>Tunjukkan bahwa <span class="math inline">\(f(x,y)=xy/(x^2+y^2)\)</span>, <span class="math inline">\(f(0,0)=0\)</span>, punya turunan parsial di <span class="math inline">\((0,0)\)</span> tetapi tidak kontinu.</li><li>Jelaskan mengapa <span class="math inline">\(f(x,y)=\dfrac{\cos x+e^{xy}}{x^2+y^2+1}\)</span> terdiferensialkan di mana-mana.</li><li>Buktikan bahwa keterdiferensialan menyiratkan kekontinuan.</li><li>Jika <span class="math inline">\(\mathbf Df=\mathbf0\)</span> di seluruh cakram terbuka, buktikan <span class="math inline">\(f\)</span> konstan di sana.</li><li>Tentukan <span class="math inline">\(df\)</span> untuk <span class="math inline">\(f(x,y,z)=xy^2z^3\)</span>.</li></ol></div>
 <p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.3; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.3.</p>

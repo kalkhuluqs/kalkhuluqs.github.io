@@ -1,47 +1,75 @@
 <p class="intro">Kurva digambarkan dengan satu parameter, sedangkan permukaan dengan dua parameter. Bab ini membahas permukaan terparameter, vektor singgung dan normalnya, serta cara menghitung luasnya.</p>
 <h2>Parameterisasi Permukaan</h2>
 <p class="lead">Permukaan adalah citra daerah di bidang.</p>
-<div class="box def"><p class="lb" id="definisi-16-1">Definisi 16.1 (Permukaan terparameter)</p>
+<div class="box def"><p class="lb" id="definisi-15-1">Definisi 15.1 (Permukaan terparameter)</p>
 <p><b>Permukaan terparameter</b> adalah fungsi <span class="math inline">\(\boldsymbol\Phi:D\subseteq\mathbb R^2\to\mathbb R^3\)</span>, <span class="math inline">\(\boldsymbol\Phi(u,v)=(x(u,v),y(u,v),z(u,v))\)</span>. Vektor singgungnya <span class="math inline">\(\mathbf T_u=\partial\boldsymbol\Phi/\partial u\)</span> dan <span class="math inline">\(\mathbf T_v=\partial\boldsymbol\Phi/\partial v\)</span>. Permukaan <b>mulus</b> di suatu titik jika <span class="math inline">\(\mathbf T_u\times\mathbf T_v\neq\mathbf0\)</span> di sana.</p>
 </div>
 <p>Jika mulus, <span class="math inline">\(\mathbf n=\mathbf T_u\times\mathbf T_v\)</span> normal terhadap permukaan, dan bidang singgung di <span class="math inline">\(\boldsymbol\Phi(u_0,v_0)\)</span> adalah <span class="math inline">\(\mathbf n\cdot(\mathbf x-\mathbf x_0)=0\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-16-1">Contoh 16.1</p>
+<div class="box ex"><p class="lb" id="contoh-15-1">Contoh 15.1</p>
 <p>Parameterkan bola berjari-jari <span class="math inline">\(a\)</span>, silinder berjari-jari <span class="math inline">\(a\)</span>, dan grafik <span class="math inline">\(z=g(x,y)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Bola: <span class="math inline">\((a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi)\)</span>. Silinder: <span class="math inline">\((a\cos\theta,\,a\sin\theta,\,z)\)</span>. Grafik: <span class="math inline">\((u,v,g(u,v))\)</span>.</p>
 </details>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kv16-1.svg" alt="Torus dan permukaan bola dengan garis parameter"><figcaption>Garis-garis parameter pada bola dan torus.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-16-2">Contoh 16.2</p>
+<div class="box ex"><p class="lb" id="contoh-15-2">Contoh 15.2</p>
 <p>Kerucut <span class="math inline">\((u\cos v,u\sin v,u)\)</span>, <span class="math inline">\(u\ge0\)</span>: di mana permukaan ini tidak mulus?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\mathbf T_u\times\mathbf T_v=(-u\cos v,-u\sin v,u)\)</span>, yang nol tepat di <span class="math inline">\(u=0\)</span>, yaitu di puncak kerucut.</p>
 </details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-15-3">Contoh 15.3</p>
+<p>Tentukan bidang singgung <span class="math inline">\(\boldsymbol\Phi=(u\cos v,\,u\sin v,\,u^2)\)</span> di <span class="math inline">\((u,v)=(1,0)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\mathbf T_u=(1,0,2)\)</span> dan <span class="math inline">\(\mathbf T_v=(0,1,0)\)</span>, sehingga <span class="math inline">\(\mathbf n=(-2,0,1)\)</span>. Bidang singgung di <span class="math inline">\((1,0,1)\)</span> adalah <span class="math inline">\(z=2x-1\)</span>.</p>
+</details>
+</div>
 <h2>Luas Permukaan</h2>
 <p class="lead">Setiap kotak kecil parameter dipetakan menjadi jajargenjang kecil.</p>
-<div class="box def"><p class="lb" id="definisi-16-2">Definisi 16.2 (Luas permukaan)</p>
+<div class="box def"><p class="lb" id="definisi-15-2">Definisi 15.2 (Luas permukaan)</p>
 <p><span class="math display">\[A(S)=\iint_D\|\mathbf T_u\times\mathbf T_v\|\,du\,dv.\]</span>
 Besaran <span class="math inline">\(dS=\|\mathbf T_u\times\mathbf T_v\|\,du\,dv\)</span> disebut <b>elemen luas</b>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-16-1">Teorema 16.1 (Luas grafik dan permukaan implisit)</p>
+<div class="box thm"><p class="lb" id="teorema-15-1">Teorema 15.1 (Luas grafik dan permukaan implisit)</p>
 <p>Untuk grafik <span class="math inline">\(z=g(x,y)\)</span> di atas <span class="math inline">\(D\)</span>,
 <span class="math display">\[A=\iint_D\sqrt{1+g_x^2+g_y^2}\,dA.\]</span>
 Untuk permukaan <span class="math inline">\(F=c\)</span> yang proyeksinya <span class="math inline">\(R\)</span> satu-satu pada bidang berormal <span class="math inline">\(\mathbf p\)</span> dan <span class="math inline">\(\nabla F\cdot\mathbf p\neq0\)</span>,
 <span class="math display">\[A=\iint_R\frac{\|\nabla F\|}{|\nabla F\cdot\mathbf p|}\,dA.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-16-3">Contoh 16.3</p>
+<div class="box ex"><p class="lb" id="contoh-15-4">Contoh 15.4</p>
 <p>Hitung luas bola berjari-jari <span class="math inline">\(a\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\|\mathbf T_\phi\times\mathbf T_\theta\|=a^2\sin\phi\)</span>, sehingga
 <span class="math display">\[A=\int_0^{2\pi}\!\!\int_0^\pi a^2\sin\phi\,d\phi\,d\theta=4\pi a^2.\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-16-4">Contoh 16.4</p>
+<div class="box ex"><p class="lb" id="contoh-15-5">Contoh 15.5</p>
 <p>Hitung luas bagian paraboloid <span class="math inline">\(z=x^2+y^2\)</span> di bawah <span class="math inline">\(z=4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan koordinat polar:
 <span class="math display">\[\begin{aligned}A&amp;=\int_0^{2\pi}\!\!\int_0^2\sqrt{1+4r^2}\,r\,dr\,d\theta\\&amp;=\frac{\pi}{6}\left(17^{3/2}-1\right).\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-15-2">Teorema 15.2 (Sifat luas permukaan)</p>
+<ol><li>Luas tidak bergantung pada parameterisasi mulus yang satu-satu.</li><li>Luas bersifat aditif terhadap pemecahan permukaan.</li><li>Translasi dan rotasi tidak mengubah luas.</li><li>Penskalaan dengan faktor <span class="math inline">\(\lambda&gt;0\)</span> mengalikan luas dengan <span class="math inline">\(\lambda^2\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-6">Contoh 15.6</p>
+<p>Hitung luas bagian bidang <span class="math inline">\(z=2x+2y\)</span> di atas cakram satuan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\sqrt{1+z_x^2+z_y^2}=3\)</span>, sehingga luasnya <span class="math inline">\(3\pi\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-7">Contoh 15.7</p>
+<p>Hitung luas torus dengan jari-jari besar <span class="math inline">\(R\)</span> dan jari-jari kecil <span class="math inline">\(r&lt;R\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di sini <span class="math inline">\(\|\mathbf T_u\times\mathbf T_v\|=r(R+r\cos v)\)</span>. Maka
+<span class="math display">\[\begin{aligned}A&amp;=\int_0^{2\pi}\!\!\int_0^{2\pi}r(R+r\cos v)\,du\,dv\\ &amp;=4\pi^2Rr.\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-8">Contoh 15.8</p>
+<p>Hitung luas <span class="math inline">\(z=\tfrac12(x^2+y^2)\)</span> di atas cakram satuan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}A&amp;=\int_0^{2\pi}\!\!\int_0^1\sqrt{1+r^2}\,r\,dr\,d\theta\\ &amp;=\frac{2\pi}{3}\big(2\sqrt2-1\big).\end{aligned}\]</span></p>
 </details>
 </div>
 <h2>Permukaan Putar</h2>
@@ -49,7 +77,7 @@ Untuk permukaan <span class="math inline">\(F=c\)</span> yang proyeksinya <span 
 <p>Jika grafik <span class="math inline">\(y=f(x)\ge0\)</span>, <span class="math inline">\(a\le x\le b\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>, maka
 <span class="math display">\[A=2\pi\int_a^bf(x)\sqrt{1+f'(x)^2}\,dx.\]</span>
 Rumus ini diperoleh dari parameterisasi <span class="math inline">\((u,f(u)\cos v,f(u)\sin v)\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-16-5">Contoh 16.5</p>
+<div class="box ex"><p class="lb" id="contoh-15-9">Contoh 15.9</p>
 <p>Hitung luas kerucut <span class="math inline">\(y=x\)</span>, <span class="math inline">\(0\le x\le1\)</span>, yang diputar pada sumbu <span class="math inline">\(x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(A=2\pi\int_0^1x\sqrt2\,dx=\pi\sqrt2\)</span>.</p>

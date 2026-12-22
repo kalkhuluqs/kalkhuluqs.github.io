@@ -1,38 +1,59 @@
 <p class="intro">Integral dapat diambil di sepanjang kurva. Integral lintasan menjumlahkan fungsi skalar, misalnya massa kawat, sedangkan integral garis menjumlahkan komponen singgung medan vektor, misalnya kerja sebuah gaya.</p>
 <h2>Integral Lintasan</h2>
 <p class="lead">Fungsi skalar ditimbang dengan panjang busur.</p>
-<div class="box def"><p class="lb" id="definisi-15-1">Definisi 15.1 (Integral lintasan)</p>
+<div class="box def"><p class="lb" id="definisi-14-1">Definisi 14.1 (Integral lintasan)</p>
 <p>Untuk lintasan <span class="math inline">\(\mathbf c:[a,b]\to\mathbb R^3\)</span> kelas <span class="math inline">\(C^1\)</span> dan <span class="math inline">\(f\)</span> kontinu,
 <span class="math display">\[\int_{\mathbf c}f\,ds=\int_a^bf(\mathbf c(t))\,\|\mathbf c'(t)\|\,dt.\]</span></p>
 </div>
 <p>Dengan <span class="math inline">\(f=1\)</span> diperoleh panjang kurva. Jika <span class="math inline">\(f\)</span> rapat massa kawat, hasilnya massa kawat.</p>
-<div class="box ex"><p class="lb" id="contoh-15-1">Contoh 15.1</p>
+<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p>
 <p>Hitung <span class="math inline">\(\int_{\mathbf c}(x^2+y^2+z^2)\,ds\)</span> untuk heliks <span class="math inline">\((\cos t,\sin t,t)\)</span>, <span class="math inline">\(0\le t\le2\pi\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\|\mathbf c'\|=\sqrt2\)</span>, sehingga
 <span class="math display">\[\int_0^{2\pi}(1+t^2)\sqrt2\,dt=\sqrt2\left(2\pi+\frac{8\pi^3}{3}\right).\]</span></p>
 </details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p>
+<p>Hitung <span class="math inline">\(\int_Cxy\,ds\)</span> pada seperempat lingkaran satuan di kuadran pertama.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\int_0^{\pi/2}\cos t\,\sin t\,dt=\frac12.\]</span></p>
+</details>
+</div>
 <h2>Integral Garis</h2>
 <p class="lead">Hanya komponen medan yang searah gerak yang bekerja.</p>
-<div class="box def"><p class="lb" id="definisi-15-2">Definisi 15.2 (Integral garis)</p>
+<div class="box def"><p class="lb" id="definisi-14-2">Definisi 14.2 (Integral garis)</p>
 <p>Untuk medan vektor <span class="math inline">\(\mathbf F\)</span> sepanjang <span class="math inline">\(\mathbf c\)</span>,
 <span class="math display">\[\int_{\mathbf c}\mathbf F\cdot d\mathbf s=\int_a^b\mathbf F(\mathbf c(t))\cdot\mathbf c'(t)\,dt.\]</span>
 Dalam notasi diferensial: <span class="math inline">\(\int_{\mathbf c}P\,dx+Q\,dy+R\,dz\)</span>.</p>
 </div>
 <p>Jika <span class="math inline">\(\mathbf F\)</span> gaya, nilai ini adalah <b>kerja</b>. Jika <span class="math inline">\(\mathbf c\)</span> tertutup, nilainya disebut <b>sirkulasi</b>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kv15-1.svg" alt="Kurva di dalam medan vektor dengan komponen singgung medan"><figcaption>Integral garis menjumlahkan komponen medan sepanjang arah gerak.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-15-2">Contoh 15.2</p>
+<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p>
 <p>Hitung kerja <span class="math inline">\(\mathbf F=(x,y,z)\)</span> sepanjang <span class="math inline">\((\sin t,\cos t,t)\)</span>, <span class="math inline">\(0\le t\le2\pi\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\mathbf F(\mathbf c)\cdot\mathbf c'=\sin t\cos t-\cos t\sin t+t=t\)</span>, sehingga kerjanya <span class="math inline">\(2\pi^2\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-1">Teorema 14.1 (Sifat integral garis)</p>
+<ol><li>Linear: <span class="math inline">\(\int_C(a\mathbf F+\mathbf G)\cdot d\mathbf s=a\int_C\mathbf F\cdot d\mathbf s+\int_C\mathbf G\cdot d\mathbf s\)</span>.</li><li>Aditif terhadap sambungan: integral pada <span class="math inline">\(C_1\cup C_2\)</span> adalah jumlah integral pada <span class="math inline">\(C_1\)</span> dan <span class="math inline">\(C_2\)</span>.</li><li>Membalik arah mengubah tanda.</li><li>Jika <span class="math inline">\(\|\mathbf F\|\le M\)</span> pada <span class="math inline">\(C\)</span> yang panjangnya <span class="math inline">\(L\)</span>, maka <span class="math inline">\(\big|\int_C\mathbf F\cdot d\mathbf s\big|\le ML\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p>
+<p>Hitung kerja <span class="math inline">\(\mathbf F=(y,-x)\)</span> sepanjang <span class="math inline">\(y=x^2\)</span> dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(\mathbf c=(t,t^2)\)</span>. Diperoleh <span class="math inline">\(\mathbf F\cdot\mathbf c'=t^2-2t^2=-t^2\)</span>, sehingga kerjanya <span class="math inline">\(-\tfrac13\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p>
+<p>Hitung <span class="math inline">\(\int_Cx\,dx+xy\,dy\)</span> sepanjang ruas <span class="math inline">\((0,0)\to(1,0)\to(1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ruas pertama memberi <span class="math inline">\(\int_0^1x\,dx=\tfrac12\)</span>. Ruas kedua (<span class="math inline">\(x=1\)</span>) memberi <span class="math inline">\(\int_0^1y\,dy=\tfrac12\)</span>. Totalnya <span class="math inline">\(1\)</span>.</p>
 </details>
 </div>
 <h2>Fluks Melintasi Kurva Bidang</h2>
 <p class="lead">Komponen normal mengukur aliran yang menembus kurva.</p>
 <p>Untuk kurva tertutup sederhana <span class="math inline">\(C\)</span> di bidang yang berorientasi berlawanan jarum jam dan <span class="math inline">\(\mathbf F=(M,N)\)</span>, <b>fluks keluar</b> adalah
 <span class="math display">\[\oint_C\mathbf F\cdot\mathbf n\,ds=\oint_CM\,dy-N\,dx.\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-15-3">Contoh 15.3</p>
+<div class="box ex"><p class="lb" id="contoh-14-6">Contoh 14.6</p>
 <p>Hitung sirkulasi dan fluks <span class="math inline">\(\mathbf F=(x,y)\)</span> pada lingkaran satuan.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan <span class="math inline">\(x=\cos t\)</span>, <span class="math inline">\(y=\sin t\)</span>: sirkulasinya <span class="math inline">\(\oint x\,dx+y\,dy=0\)</span>, sedangkan fluksnya <span class="math inline">\(\oint x\,dy-y\,dx=2\pi\)</span>.</p>
@@ -40,23 +61,29 @@ Dalam notasi diferensial: <span class="math inline">\(\int_{\mathbf c}P\,dx+Q\,d
 </div>
 <h2>Parameterisasi Ulang dan Orientasi</h2>
 <p class="lead">Nilai integral ditentukan oleh kurva dan arahnya, bukan kecepatannya.</p>
-<div class="box thm"><p class="lb" id="teorema-15-1">Teorema 15.1 (Ketakbergantungan pada parameterisasi)</p>
+<div class="box thm"><p class="lb" id="teorema-14-2">Teorema 14.2 (Ketakbergantungan pada parameterisasi)</p>
 <p>Jika <span class="math inline">\(\mathbf p\)</span> parameterisasi ulang dari <span class="math inline">\(\mathbf c\)</span> yang mengawetkan orientasi, maka <span class="math inline">\(\int_{\mathbf p}\mathbf F\cdot d\mathbf s=\int_{\mathbf c}\mathbf F\cdot d\mathbf s\)</span>. Jika membalik orientasi, tandanya berubah. Integral lintasan <span class="math inline">\(\int f\,ds\)</span> tidak berubah dalam kedua kasus.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Gunakan substitusi <span class="math inline">\(t=h(u)\)</span> pada integral. Faktor <span class="math inline">\(h'(u)\)</span> positif untuk parameterisasi yang mengawetkan orientasi dan negatif untuk yang membaliknya, sedangkan pada <span class="math inline">\(\|\mathbf c'\|\)</span> yang muncul adalah <span class="math inline">\(|h'(u)|\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-15-2">Teorema 15.2 (Teorema dasar integral garis)</p>
+<div class="box thm"><p class="lb" id="teorema-14-3">Teorema 14.3 (Teorema dasar integral garis)</p>
 <p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^1\)</span>, maka
 <span class="math display">\[\int_{\mathbf c}\nabla f\cdot d\mathbf s=f(\mathbf c(b))-f(\mathbf c(a)).\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Menurut <a class="xr" href="#kv-aturan-rantai/teorema-5-1" title="Teorema 5.1, Kalkulus Vektor, Bab 5: Aturan Rantai">aturan rantai</a>, integrannya <span class="math inline">\(\dfrac{d}{dt}f(\mathbf c(t))\)</span>, lalu terapkan teorema dasar kalkulus.</p>
+<p><i>Bukti.</i> Menurut <a class="xr" href="#kv-aturan-rantai/teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">aturan rantai</a>, integrannya <span class="math inline">\(\dfrac{d}{dt}f(\mathbf c(t))\)</span>, lalu terapkan teorema dasar kalkulus.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-15-4">Contoh 15.4</p>
+<div class="box ex"><p class="lb" id="contoh-14-7">Contoh 14.7</p>
 <p>Hitung <span class="math inline">\(\int_{\mathbf c}y\,dx+x\,dy\)</span> sepanjang <span class="math inline">\(\mathbf c(t)=(t^5,\cos^3(\pi t))\)</span>, <span class="math inline">\(0\le t\le1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Integrannya <span class="math inline">\(\nabla(xy)\cdot d\mathbf s\)</span>, sehingga nilainya <span class="math inline">\(xy\big|_{(0,1)}^{(1,-1)}=-1\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-8">Contoh 14.8</p>
+<p>Tentukan potensial <span class="math inline">\(\mathbf F=(yz,\,xz,\,xy)\)</span> lalu hitung integralnya dari <span class="math inline">\((1,1,1)\)</span> ke <span class="math inline">\((2,3,4)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Potensialnya <span class="math inline">\(f=xyz\)</span>, sehingga nilainya <span class="math inline">\(24-1=23\)</span>, apa pun lintasannya.</p>
 </details>
 </div>
 <h2>Latihan</h2>

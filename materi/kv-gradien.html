@@ -1,67 +1,197 @@
-<p class="intro">Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh satu vektor, yaitu gradien. Gradien juga tegak lurus terhadap permukaan level, sehingga memberi bidang singgung.</p>
+<p class="intro">Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh gradien. Turunan parsial juga dapat diturunkan lagi, dan turunan tingkat tinggi itu membentuk rumus Taylor, yang menghampiri fungsi dengan polinom.</p>
 <h2>Gradien dan Turunan Berarah</h2>
 <p class="lead">Turunan berarah adalah laju perubahan per satuan jarak ke arah tertentu.</p>
-<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Gradien dan turunan berarah)</p>
+<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Gradien dan turunan berarah)</p>
 <p><b>Gradien</b> <span class="math inline">\(f\)</span> adalah <span class="math inline">\(\nabla f=(f_x,f_y,f_z)\)</span>. <b>Turunan berarah</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(\mathbf x\)</span> ke arah vektor satuan <span class="math inline">\(\mathbf v\)</span> adalah
 <span class="math display">\[D_{\mathbf v}f(\mathbf x)=\left.\frac{d}{dt}f(\mathbf x+t\mathbf v)\right|_{t=0}.\]</span></p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Rumus turunan berarah)</p>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Rumus turunan berarah)</p>
 <p>Jika <span class="math inline">\(f\)</span> terdiferensialkan, maka <span class="math inline">\(D_{\mathbf v}f(\mathbf x)=\nabla f(\mathbf x)\cdot\mathbf v\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Terapkan <a class="xr" href="#kv-aturan-rantai/teorema-5-1" title="Teorema 5.1, Kalkulus Vektor, Bab 5: Aturan Rantai">aturan rantai</a> pada <span class="math inline">\(f(\mathbf c(t))\)</span> dengan <span class="math inline">\(\mathbf c(t)=\mathbf x+t\mathbf v\)</span> dan <span class="math inline">\(\mathbf c'(t)=\mathbf v\)</span>.</p>
+<p><i>Bukti.</i> Terapkan <a class="xr" href="#kv-aturan-rantai/teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">aturan rantai</a> pada <span class="math inline">\(f(\mathbf c(t))\)</span> dengan <span class="math inline">\(\mathbf c(t)=\mathbf x+t\mathbf v\)</span> dan <span class="math inline">\(\mathbf c'(t)=\mathbf v\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
 <p>Tentukan turunan berarah <span class="math inline">\(f(x,y,z)=x^2e^{-yz}\)</span> di <span class="math inline">\((1,0,0)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\nabla f=(2xe^{-yz},-x^2ze^{-yz},-x^2ye^{-yz})=(2,0,0)\)</span> di titik itu. Vektor satuannya <span class="math inline">\(\tfrac{1}{\sqrt3}(1,1,1)\)</span>, sehingga <span class="math inline">\(D_{\mathbf v}f=2/\sqrt3\)</span>.</p>
 </details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Arah naik tercepat)</p>
+<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Arah naik tercepat)</p>
 <p>Jika <span class="math inline">\(\nabla f(\mathbf x)\neq\mathbf0\)</span>, maka <span class="math inline">\(f\)</span> bertambah paling cepat ke arah <span class="math inline">\(\nabla f\)</span> dengan laju <span class="math inline">\(\|\nabla f\|\)</span>, dan berkurang paling cepat ke arah <span class="math inline">\(-\nabla f\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> <span class="math inline">\(D_{\mathbf v}f=\|\nabla f\|\cos\theta\)</span>, dengan <span class="math inline">\(\theta\)</span> sudut antara <span class="math inline">\(\nabla f\)</span> dan <span class="math inline">\(\mathbf v\)</span>.</p>
 </div>
 <p>Sifat aljabar gradien mengikuti aturan turunan: <span class="math inline">\(\nabla(f+g)=\nabla f+\nabla g\)</span> dan <span class="math inline">\(\nabla(fg)=f\,\nabla g+g\,\nabla f\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3 (Sifat gradien)</p>
+<p>Untuk <span class="math inline">\(f,g\)</span> terdiferensialkan, konstanta <span class="math inline">\(a,b\)</span>, dan <span class="math inline">\(h\)</span> fungsi satu peubah yang terturunkan:</p><ol><li><span class="math inline">\(\nabla(af+bg)=a\,\nabla f+b\,\nabla g\)</span>;</li><li><span class="math inline">\(\nabla(fg)=f\,\nabla g+g\,\nabla f\)</span>;</li><li><span class="math inline">\(\nabla(f/g)=(g\,\nabla f-f\,\nabla g)/g^2\)</span>, jika <span class="math inline">\(g\neq0\)</span>;</li><li><span class="math inline">\(\nabla(h\circ f)=h'(f)\,\nabla f\)</span>;</li><li>pada daerah terhubung, <span class="math inline">\(\nabla f=\mathbf0\)</span> di mana-mana tepat ketika <span class="math inline">\(f\)</span> konstan.</li></ol>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4 (Sifat turunan berarah)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> terdiferensialkan dan <span class="math inline">\(\mathbf v\)</span> vektor satuan. Maka:</p><ol><li><span class="math inline">\(D_{-\mathbf v}f=-D_{\mathbf v}f\)</span>;</li><li><span class="math inline">\(D_{\mathbf v}(af+bg)=a\,D_{\mathbf v}f+b\,D_{\mathbf v}g\)</span>;</li><li><span class="math inline">\(D_{\mathbf v}(fg)=f\,D_{\mathbf v}g+g\,D_{\mathbf v}f\)</span>;</li><li><span class="math inline">\(|D_{\mathbf v}f|\le\|\nabla f\|\)</span>;</li><li><span class="math inline">\(D_{\mathbf v}f=0\)</span> tepat ketika <span class="math inline">\(\mathbf v\perp\nabla f\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<p>Hitung <span class="math inline">\(\nabla(r^n)\)</span> dengan <span class="math inline">\(r=\|\mathbf r\|\)</span>, lalu <span class="math inline">\(\nabla\ln(x^2+y^2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(\nabla r=\mathbf r/r\)</span>, sifat rantai memberi <span class="math inline">\(\nabla(r^n)=n\,r^{n-2}\,\mathbf r\)</span>. Selanjutnya
+<span class="math display">\[\nabla\ln(x^2+y^2)=\frac{(2x,\,2y)}{x^2+y^2}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Ke arah mana <span class="math inline">\(f=x^2-xy+y^2\)</span> tidak berubah (orde pertama) di <span class="math inline">\((1,1)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla f(1,1)=(1,1)\)</span>. Arah yang tegak lurus gradien adalah <span class="math inline">\(\pm\tfrac{1}{\sqrt2}(1,-1)\)</span>.</p>
+</details>
+</div>
 <h2>Gradien Tegak Lurus Permukaan Level</h2>
 <p class="lead">Di sepanjang permukaan level, fungsi tidak berubah.</p>
-<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Gradien normal terhadap permukaan level)</p>
+<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5 (Gradien normal terhadap permukaan level)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^1\)</span> dan <span class="math inline">\(S=\{f=k\}\)</span>. Di setiap titik <span class="math inline">\(\mathbf x_0\in S\)</span>, <span class="math inline">\(\nabla f(\mathbf x_0)\)</span> tegak lurus terhadap vektor singgung setiap kurva di <span class="math inline">\(S\)</span> yang melalui <span class="math inline">\(\mathbf x_0\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(\mathbf c(t)\)</span> berada di <span class="math inline">\(S\)</span> dengan <span class="math inline">\(\mathbf c(0)=\mathbf x_0\)</span>, maka <span class="math inline">\(f(\mathbf c(t))=k\)</span>. Turunannya di <span class="math inline">\(t=0\)</span> adalah <span class="math inline">\(\nabla f(\mathbf x_0)\cdot\mathbf c'(0)=0\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kv06-1.svg" alt="Kurva level fungsi dengan vektor gradien tegak lurus di beberapa titik"><figcaption>Vektor gradien tegak lurus terhadap kurva level dan menunjuk ke nilai yang lebih besar.</figcaption></figure>
-<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Bidang singgung permukaan level)</p>
+<div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Bidang singgung permukaan level)</p>
 <p>Jika <span class="math inline">\(\nabla f(\mathbf x_0)\neq\mathbf0\)</span>, <b>bidang singgung</b> <span class="math inline">\(S\)</span> di <span class="math inline">\(\mathbf x_0\)</span> adalah
 <span class="math display">\[\nabla f(\mathbf x_0)\cdot(\mathbf x-\mathbf x_0)=0,\]</span>
 dan <b>garis normalnya</b> <span class="math inline">\(\mathbf x_0+t\,\nabla f(\mathbf x_0)\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
+<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
 <p>Tentukan bidang singgung dan garis normal elipsoid <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\nabla f=(2x,4y,6z)=(2,4,6)\)</span>. Bidang singgungnya <span class="math inline">\((x-1)+2(y-1)+3(z-1)=0\)</span>, yaitu <span class="math inline">\(x+2y+3z=6\)</span>. Garis normalnya <span class="math inline">\((1,1,1)+t(2,4,6)\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
+<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p>
 <p>Tentukan garis singgung kurva potong <span class="math inline">\(x^2+y^2-2=0\)</span> dan <span class="math inline">\(x+z-4=0\)</span> di <span class="math inline">\((1,1,3)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Arah garis tegak lurus kedua gradien: <span class="math inline">\((2,2,0)\times(1,0,1)=(2,-2,-2)\)</span>. Garisnya <span class="math inline">\((1,1,3)+t(1,-1,-1)\)</span>.</p>
 </details>
 </div>
+<div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6 (Bidang singgung grafik)</p>
+<p>Bidang singgung <span class="math inline">\(z=f(x,y)\)</span> di <span class="math inline">\((x_0,y_0,z_0)\)</span> adalah
+<span class="math display">\[z=z_0+f_x\,(x-x_0)+f_y\,(y-y_0).\]</span>
+Rumus ini kasus khusus bidang singgung permukaan level dengan <span class="math inline">\(F(x,y,z)=f(x,y)-z\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p>
+<p>Tentukan titik pada <span class="math inline">\(z=x^2+y^2\)</span> yang bidang singgungnya sejajar dengan <span class="math inline">\(z=4x-2y\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Harus berlaku <span class="math inline">\(f_x=2x=4\)</span> dan <span class="math inline">\(f_y=2y=-2\)</span>. Jadi titiknya <span class="math inline">\((2,-1,5)\)</span>.</p>
+</details>
+</div>
 <h2>Taksiran Perubahan</h2>
 <p class="lead">Gradien menaksir perubahan untuk langkah kecil ke arah tertentu.</p>
 <p>Untuk langkah sejauh <span class="math inline">\(ds\)</span> ke arah <span class="math inline">\(\mathbf v\)</span>, perubahan <span class="math inline">\(f\)</span> kira-kira <span class="math inline">\(df=(\nabla f\cdot\mathbf v)\,ds\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
+<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p>
 <p>Potensial gravitasi <span class="math inline">\(V(\mathbf r)=-GMm/r\)</span> dengan <span class="math inline">\(r=\|\mathbf r\|\)</span>. Hitung <span class="math inline">\(-\nabla V\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\nabla r=\mathbf r/r\)</span>, sehingga <span class="math inline">\(\nabla V=\dfrac{GMm}{r^2}\,\dfrac{\mathbf r}{r}\)</span>. Jadi <span class="math inline">\(\mathbf F=-\nabla V=-\dfrac{GMm}{r^3}\mathbf r\)</span>, yaitu gaya gravitasi yang menuju pusat dan berbanding terbalik dengan kuadrat jarak.</p>
 </details>
 </div>
+<h2>Turunan Parsial Tingkat Tinggi</h2>
+<p class="lead">Ada empat turunan kedua untuk fungsi dua peubah.</p>
+<p>Turunan kedua ditulis <span class="math inline">\(f_{xx}\)</span>, <span class="math inline">\(f_{xy}=\dfrac{\partial^2f}{\partial y\,\partial x}\)</span>, <span class="math inline">\(f_{yx}\)</span>, dan <span class="math inline">\(f_{yy}\)</span>. Fungsi disebut kelas <span class="math inline">\(C^2\)</span> jika semua turunan keduanya ada dan kontinu.</p>
+<div class="box thm"><p class="lb" id="teorema-5-7">Teorema 5.7 (Kesamaan turunan campuran)</p>
+<p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^2\)</span>, maka <span class="math inline">\(f_{xy}=f_{yx}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Perhatikan selisih ganda
+<span class="math display">\[\begin{aligned}S(h,k)=\;&amp;f(x+h,y+k)-f(x+h,y)\\&amp;-f(x,y+k)+f(x,y).\end{aligned}\]</span>
+Dua kali teorema nilai rata-rata dalam urutan <span class="math inline">\(x\)</span> lalu <span class="math inline">\(y\)</span> memberi <span class="math inline">\(S=hk\,f_{xy}\)</span> di suatu titik dekat <span class="math inline">\((x,y)\)</span>. Dalam urutan sebaliknya diperoleh <span class="math inline">\(S=hk\,f_{yx}\)</span> di titik lain. Bagi dengan <span class="math inline">\(hk\)</span> dan ambil limit dengan memakai kekontinuan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p>
+<p>Verifikasi <span class="math inline">\(f_{xy}=f_{yx}\)</span> untuk <span class="math inline">\(f(x,y)=x^3y^2+e^{xy}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f_x=3x^2y^2+ye^{xy}\)</span>, sehingga <span class="math inline">\(f_{xy}=6x^2y+(1+xy)e^{xy}\)</span>. Dari <span class="math inline">\(f_y=2x^3y+xe^{xy}\)</span> diperoleh <span class="math inline">\(f_{yx}=6x^2y+(1+xy)e^{xy}\)</span>.</p>
+</details>
+</div>
+<p>Tanpa kekontinuan, kesamaan dapat gagal. Untuk <span class="math inline">\(f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}\)</span> dengan <span class="math inline">\(f(0,0)=0\)</span> berlaku <span class="math inline">\(f_{xy}(0,0)=-1\)</span> tetapi <span class="math inline">\(f_{yx}(0,0)=1\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-8">Teorema 5.8 (Sifat turunan tingkat tinggi)</p>
+<ol><li>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^k\)</span>, turunan campuran sampai orde <span class="math inline">\(k\)</span> tidak bergantung pada urutan penurunan.</li><li>Penurunan bersifat linear: <span class="math inline">\((af+bg)_{xy}=a f_{xy}+b g_{xy}\)</span>.</li><li>Operator Laplace <span class="math inline">\(\nabla^2\)</span> juga linear, sehingga kombinasi linear fungsi harmonik tetap harmonik.</li><li>Aturan Leibniz: <span class="math inline">\((fg)_{xx}=f_{xx}g+2f_xg_x+fg_{xx}\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-9">Contoh 5.9</p>
+<p>Hitung <span class="math inline">\(f_{xxy}\)</span> untuk <span class="math inline">\(f(x,y)=x^3\sin y\)</span> dalam dua urutan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f_x=3x^2\sin y\)</span>, <span class="math inline">\(f_{xx}=6x\sin y\)</span>, <span class="math inline">\(f_{xxy}=6x\cos y\)</span>. Lewat urutan lain: <span class="math inline">\(f_y=x^3\cos y\)</span>, <span class="math inline">\(f_{yx}=3x^2\cos y\)</span>, <span class="math inline">\(f_{yxx}=6x\cos y\)</span>.</p>
+</details>
+</div>
+<h2>Persamaan Diferensial Parsial</h2>
+<p class="lead">Banyak hukum fisika dinyatakan dengan turunan kedua.</p>
+<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Persamaan Laplace, panas, dan gelombang)</p>
+<p>Persamaan <b>Laplace</b> <span class="math inline">\(u_{xx}+u_{yy}=0\)</span> (penyelesaiannya disebut fungsi harmonik), persamaan <b>panas</b> <span class="math inline">\(u_t=k\,u_{xx}\)</span>, dan persamaan <b>gelombang</b> <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-10">Contoh 5.10</p>
+<p>Tunjukkan <span class="math inline">\(u(x,t)=\sin(x-ct)\)</span> memenuhi persamaan gelombang dan <span class="math inline">\(v(x,y)=\ln(x^2+y^2)\)</span> harmonik di luar titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(u_{tt}=-c^2\sin(x-ct)\)</span> dan <span class="math inline">\(u_{xx}=-\sin(x-ct)\)</span>. Untuk <span class="math inline">\(v\)</span>: <span class="math inline">\(v_{xx}=\dfrac{2(y^2-x^2)}{(x^2+y^2)^2}\)</span> dan <span class="math inline">\(v_{yy}=\dfrac{2(x^2-y^2)}{(x^2+y^2)^2}\)</span>, sehingga jumlahnya nol.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-11">Contoh 5.11</p>
+<p>Tunjukkan <span class="math inline">\(u=\dfrac{x}{x^2+y^2}\)</span> harmonik di luar titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}u_{xx}&amp;=\frac{2x^3-6xy^2}{(x^2+y^2)^3},\\ u_{yy}&amp;=\frac{6xy^2-2x^3}{(x^2+y^2)^3}.\end{aligned}\]</span>
+Jumlah keduanya nol.</p>
+</details>
+</div>
+<h2>Teorema Taylor</h2>
+<p class="lead">Fungsi mulus tampak seperti polinom di sekitar sebuah titik.</p>
+<div class="box thm"><p class="lb" id="teorema-5-9">Teorema 5.9 (Taylor orde satu)</p>
+<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span>, maka
+<span class="math display">\[\begin{aligned}f(\mathbf x_0+\mathbf h)&amp;=f(\mathbf x_0)+\nabla f(\mathbf x_0)\cdot\mathbf h\\ &amp;\quad+R_1(\mathbf h),\end{aligned}\]</span>
+dengan <span class="math inline">\(R_1(\mathbf h)/\|\mathbf h\|\to0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-10">Teorema 5.10 (Taylor orde dua)</p>
+<p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^3\)</span>, maka
+<span class="math display">\[\begin{aligned}f(\mathbf x_0+\mathbf h)&amp;=f(\mathbf x_0)+\sum_ih_if_{x_i} \\ &amp;\quad+\frac12\sum_{i,j}h_ih_jf_{x_ix_j}+R_2(\mathbf h),\end{aligned}\]</span>
+dengan turunan dihitung di <span class="math inline">\(\mathbf x_0\)</span> dan <span class="math inline">\(R_2(\mathbf h)/\|\mathbf h\|^2\to0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Terapkan teorema Taylor satu peubah pada <span class="math inline">\(g(t)=f(\mathbf x_0+t\mathbf h)\)</span> di <span class="math inline">\([0,1]\)</span>. <a class="xr" href="#kv-aturan-rantai/teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">Aturan rantai</a> memberi <span class="math inline">\(g'(t)=\sum_ih_if_{x_i}\)</span> dan <span class="math inline">\(g''(t)=\sum_{i,j}h_ih_jf_{x_ix_j}\)</span>.</p>
+</div>
+<p>Matriks <span class="math inline">\(Hf=(f_{x_ix_j})\)</span> disebut <b>matriks Hessian</b>, sehingga suku kuadratnya <span class="math inline">\(\tfrac12\,\mathbf h^{T}Hf\,\mathbf h\)</span>. Untuk orde lebih tinggi pada dua peubah, sukunya berbentuk
+<span class="math display">\[\frac{1}{n!}\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{n}f(x_0,y_0).\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-5-12">Contoh 5.12</p>
+<p>Tentukan hampiran kuadrat <span class="math inline">\(f(x,y)=e^x\cos y\)</span> di titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f=1\)</span>, <span class="math inline">\(f_x=1\)</span>, <span class="math inline">\(f_y=0\)</span>, <span class="math inline">\(f_{xx}=1\)</span>, <span class="math inline">\(f_{xy}=0\)</span>, <span class="math inline">\(f_{yy}=-1\)</span>. Jadi
+<span class="math display">\[f(x,y)\approx1+x+\tfrac12(x^2-y^2).\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-13">Contoh 5.13</p>
+<p>Hampiri <span class="math inline">\(\sin x\sin y\)</span> di sekitar titik asal dengan polinom kuadrat, lalu taksir galatnya untuk <span class="math inline">\(|x|,|y|\le0{,}1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hampirannya <span class="math inline">\(xy\)</span>. Sisa Taylor berorde tiga, dan setiap turunan ketiga bernilai mutlak tidak lebih dari <span class="math inline">\(1\)</span>, sehingga
+<span class="math display">\[|R_2|\le\tfrac16(|x|+|y|)^3\le\tfrac16(0{,}2)^3\approx0{,}00134.\]</span></p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-11">Teorema 5.11 (Taylor dengan sisa Lagrange)</p>
+<p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^{n+1}\)</span> di cakram yang memuat ruas dari <span class="math inline">\((x_0,y_0)\)</span> ke <span class="math inline">\((x_0+h,y_0+k)\)</span>, dan <span class="math inline">\(\mathcal D=h\,\partial_x+k\,\partial_y\)</span>, maka
+<span class="math display">\[\begin{aligned}f(x_0+h,&amp;\,y_0+k)\\ &amp;=\sum_{m=0}^{n}\frac{\mathcal D^mf(x_0,y_0)}{m!}+R_n,\end{aligned}\]</span>
+dengan
+<span class="math display">\[\begin{gathered}R_n=\frac{\mathcal D^{n+1}f(x_0+ch,\,y_0+ck)}{(n+1)!},\\ 0&lt;c&lt;1.\end{gathered}\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-12">Teorema 5.12 (Sifat polinom Taylor)</p>
+<ol><li>Polinom Taylor orde <span class="math inline">\(n\)</span> adalah satu-satunya polinom berderajat paling besar <span class="math inline">\(n\)</span> dengan galat <span class="math inline">\(o(\|\mathbf h\|^n)\)</span>.</li><li>Polinom Taylor jumlah adalah jumlah polinom Taylor.</li><li>Polinom Taylor hasil kali adalah hasil kali polinom Taylor yang dipotong pada orde <span class="math inline">\(n\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-14">Contoh 5.14</p>
+<p>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> dari <span class="math inline">\(e^x\ln(1+y)\)</span> di titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kalikan <span class="math inline">\(1+x+\tfrac{x^2}{2}\)</span> dengan <span class="math inline">\(y-\tfrac{y^2}{2}\)</span> dan buang suku berderajat di atas dua. Hasilnya
+<span class="math display">\[y+xy-\tfrac12y^2.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-15">Contoh 5.15</p>
+<p>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> dari <span class="math inline">\(f=xy^2\)</span> di <span class="math inline">\((1,2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tulis <span class="math inline">\(x=1+h\)</span> dan <span class="math inline">\(y=2+k\)</span>, lalu uraikan <span class="math inline">\((1+h)(2+k)^2\)</span>. Sampai orde dua:
+<span class="math display">\[4+4h+4k+4hk+k^2.\]</span></p>
+</details>
+</div>
 <h2>Latihan</h2>
-<p class="lead">Gradien tegak lurus terhadap himpunan ketinggian.</p>
-<div class="box soal"><p class="lb">Soal 1–7: Turunan berarah</p><ol start="1"><li>Hitung turunan berarah <span class="math inline">\(f=x^2y\)</span> di <span class="math inline">\((1,2)\)</span> ke arah <span class="math inline">\((3,4)\)</span>.</li><li>Hitung turunan berarah <span class="math inline">\(f=xe^y+z\)</span> di <span class="math inline">\((2,0,1)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan arah kenaikan tercepat <span class="math inline">\(f=x^2+3y^2\)</span> di <span class="math inline">\((2,1)\)</span> dan lajunya.</li><li>Tentukan arah penurunan tercepat suhu <span class="math inline">\(T=100-x^2-2y^2-z^2\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan semua arah satuan sehingga turunan berarah <span class="math inline">\(f=xy\)</span> di <span class="math inline">\((1,1)\)</span> bernilai nol.</li><li>Apakah ada arah dengan turunan berarah <span class="math inline">\(3\)</span> untuk <span class="math inline">\(f=x+2y\)</span>? Jelaskan.</li><li>Buktikan <span class="math inline">\(D_{-\mathbf v}f=-D_{\mathbf v}f\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 8–13: Gradien</p><ol start="8"><li>Hitung <span class="math inline">\(\nabla(1/r)\)</span> dengan <span class="math inline">\(r=\|(x,y,z)\|\)</span>.</li><li>Buktikan <span class="math inline">\(\nabla(fg)=f\nabla g+g\nabla f\)</span>.</li><li>Tentukan titik dengan <span class="math inline">\(\nabla f=\mathbf0\)</span> untuk <span class="math inline">\(f=x^2+y^2-4x\)</span>, lalu tafsirkan pada grafiknya.</li><li>Gambarkan beberapa vektor gradien dan kurva ketinggian <span class="math inline">\(f=x^2-y^2\)</span>.</li><li>Tentukan <span class="math inline">\(f\)</span> jika <span class="math inline">\(\nabla f=(2xy,\,x^2+3y^2)\)</span> dan <span class="math inline">\(f(0,0)=1\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\nabla f\)</span> tegak lurus terhadap setiap kurva pada permukaan ketinggian <span class="math inline">\(f\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–20: Bidang singgung dan garis normal</p><ol start="14"><li>Tentukan bidang singgung dan garis normal <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan bidang singgung <span class="math inline">\(xyz=8\)</span> di <span class="math inline">\((2,2,2)\)</span>.</li><li>Tentukan titik pada elipsoid <span class="math inline">\(x^2+2y^2+z^2=1\)</span> yang bidang singgungnya sejajar <span class="math inline">\(x-y+z=0\)</span>.</li><li>Tunjukkan bola <span class="math inline">\(x^2+y^2+z^2=18\)</span> dan kerucut <span class="math inline">\(z^2=x^2+y^2\)</span> berpotongan tegak lurus di <span class="math inline">\((3,0,3)\)</span>.</li><li>Tentukan garis singgung perpotongan <span class="math inline">\(x^2+y^2=2\)</span> dan <span class="math inline">\(x+z=4\)</span> di <span class="math inline">\((1,1,3)\)</span>.</li><li>Buktikan bahwa bidang singgung kerucut <span class="math inline">\(z^2=x^2+y^2\)</span> melalui titik asal.</li><li>Tentukan sudut antara permukaan <span class="math inline">\(z=x^2+y^2\)</span> dan <span class="math inline">\(z=2\)</span> di titik perpotongannya.</li></ol></div>
-<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.5–14.6; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.6.</p>
+<p class="lead">Gradien memberi arah, turunan tingkat tinggi memberi bentuk.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Turunan berarah dan gradien</p><ol start="1"><li>Hitung turunan berarah <span class="math inline">\(f=x^2y\)</span> di <span class="math inline">\((1,2)\)</span> ke arah <span class="math inline">\((3,4)\)</span>.</li><li>Hitung turunan berarah <span class="math inline">\(f=xe^y+z\)</span> di <span class="math inline">\((2,0,1)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan arah kenaikan tercepat <span class="math inline">\(f=x^2+3y^2\)</span> di <span class="math inline">\((2,1)\)</span> dan lajunya.</li><li>Tentukan arah penurunan tercepat suhu <span class="math inline">\(T=100-x^2-2y^2-z^2\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Apakah ada arah dengan turunan berarah <span class="math inline">\(3\)</span> untuk <span class="math inline">\(f=x+2y\)</span>? Jelaskan.</li><li>Tentukan <span class="math inline">\(f\)</span> jika <span class="math inline">\(\nabla f=(2xy,\,x^2+3y^2)\)</span> dan <span class="math inline">\(f(0,0)=1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–10: Bidang singgung dan garis normal</p><ol start="7"><li>Tentukan bidang singgung dan garis normal <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan titik pada elipsoid <span class="math inline">\(x^2+2y^2+z^2=1\)</span> yang bidang singgungnya sejajar <span class="math inline">\(x-y+z=0\)</span>.</li><li>Tunjukkan bola <span class="math inline">\(x^2+y^2+z^2=18\)</span> dan kerucut <span class="math inline">\(z^2=x^2+y^2\)</span> berpotongan tegak lurus di <span class="math inline">\((3,0,3)\)</span>.</li><li>Tentukan garis singgung perpotongan <span class="math inline">\(x^2+y^2=2\)</span> dan <span class="math inline">\(x+z=4\)</span> di <span class="math inline">\((1,1,3)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Turunan tingkat tinggi</p><ol start="11"><li>Hitung semua turunan parsial kedua <span class="math inline">\(f=x^3y+e^{xy}\)</span>.</li><li>Hitung <span class="math inline">\(f_{xyz}\)</span> untuk <span class="math inline">\(f=e^{xyz}\)</span>.</li><li>Tunjukkan <span class="math inline">\(u=f(x-ct)+g(x+ct)\)</span> memenuhi persamaan gelombang.</li><li>Tunjukkan <span class="math inline">\(u=e^{-k^2t}\sin kx\)</span> memenuhi persamaan panas <span class="math inline">\(u_t=u_{xx}\)</span>.</li><li>Adakah <span class="math inline">\(f\)</span> dengan <span class="math inline">\(f_x=y\)</span> dan <span class="math inline">\(f_y=2x\)</span>? Jelaskan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Teorema Taylor dan hampiran</p><ol start="16"><li>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> <span class="math inline">\(f=e^x\cos y\)</span> di <span class="math inline">\((0,0)\)</span>.</li><li>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> <span class="math inline">\(f=x^2y+y^3\)</span> di <span class="math inline">\((1,1)\)</span>.</li><li>Tentukan polinom Taylor orde <span class="math inline">\(3\)</span> <span class="math inline">\(f=\sin(xy)\)</span> di <span class="math inline">\((0,0)\)</span>.</li><li>Taksir <span class="math inline">\(e^{0{,}1}\cos0{,}2\)</span> dengan polinom orde <span class="math inline">\(2\)</span> dan batasi galatnya.</li><li>Buktikan bahwa galat orde pertama dibatasi <span class="math inline">\(\tfrac12M(|h|+|k|)^2\)</span> jika <span class="math inline">\(|f_{xx}|,|f_{xy}|,|f_{yy}|\le M\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.5–14.6 dan 14.9; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.6, 3.1–3.2.</p>

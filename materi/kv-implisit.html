@@ -1,0 +1,122 @@
+<p class="intro">Kapan persamaan <span class="math inline">\(F(x,y)=0\)</span> dapat diselesaikan untuk <span class="math inline">\(y\)</span>? Kapan suatu pemetaan memiliki invers? Kedua pertanyaan dijawab secara lokal oleh matriks turunan. Bab ini membahas penurunan implisit, teorema fungsi implisit, <a class="xr" href="#kv-implisit/teorema-8-4" title="Teorema 8.4, Kalkulus Vektor, Bab 8: Teorema Fungsi Implisit dan Teorema Fungsi Invers">teorema fungsi invers</a>, dan hubungan di antara keduanya.</p>
+<h2>Penurunan Implisit</h2>
+<p class="lead">Turunan fungsi implisit diperoleh tanpa menyelesaikan persamaan.</p>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Rumus turunan implisit)</p>
+<p>Jika <span class="math inline">\(F(x,y)=0\)</span> mendefinisikan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span> yang terdiferensialkan dan <span class="math inline">\(F_y\neq0\)</span>, maka <span class="math inline">\(\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}\)</span>. Untuk <span class="math inline">\(F(x,y,z)=0\)</span> dengan <span class="math inline">\(F_z\neq0\)</span>,
+<span class="math display">\[\frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Turunkan <span class="math inline">\(F(x,y(x))=0\)</span> dengan <a class="xr" href="#kv-aturan-rantai/teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">aturan rantai</a>: <span class="math inline">\(F_x+F_y\,y'=0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Tentukan <span class="math inline">\(dy/dx\)</span> pada <span class="math inline">\(x^3+y^3=6xy\)</span> di titik <span class="math inline">\((3,3)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F=x^3+y^3-6xy\)</span>, sehingga <span class="math inline">\(\dfrac{dy}{dx}=-\dfrac{3x^2-6y}{3y^2-6x}\)</span>. Di <span class="math inline">\((3,3)\)</span> nilainya <span class="math inline">\(-1\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Tentukan <span class="math inline">\(z_x\)</span> dan <span class="math inline">\(z_y\)</span> pada <span class="math inline">\(x^2+y^2+z^2+xyz=4\)</span> di <span class="math inline">\((1,1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F_x=2x+yz=3\)</span>, <span class="math inline">\(F_y=3\)</span>, dan <span class="math inline">\(F_z=2z+xy=3\)</span>. Jadi <span class="math inline">\(z_x=z_y=-1\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<p>Tentukan <span class="math inline">\(y''\)</span> pada lingkaran <span class="math inline">\(x^2+y^2=25\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(y'=-x/y\)</span>, sehingga
+<span class="math display">\[y''=-\frac{y-xy'}{y^2}=-\frac{x^2+y^2}{y^3}=-\frac{25}{y^3}.\]</span></p>
+</details>
+</div>
+<h2>Teorema Fungsi Implisit</h2>
+<p class="lead">Turunan parsial tak nol menjamin persamaan dapat diselesaikan secara lokal.</p>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Fungsi implisit, bentuk khusus)</p>
+<p>Misalkan <span class="math inline">\(F(\mathbf x,z)\)</span> kelas <span class="math inline">\(C^1\)</span> dengan <span class="math inline">\(\mathbf x\in\mathbb R^n\)</span>, <span class="math inline">\(F(\mathbf x_0,z_0)=0\)</span>, dan <span class="math inline">\(F_z(\mathbf x_0,z_0)\neq0\)</span>. Maka di sekitar titik itu persamaan <span class="math inline">\(F=0\)</span> menentukan tepat satu fungsi <span class="math inline">\(z=g(\mathbf x)\)</span> yang <span class="math inline">\(C^1\)</span>, dengan
+<span class="math display">\[\frac{\partial g}{\partial x_i}=-\frac{F_{x_i}}{F_z}.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
+<p>Di titik mana lingkaran <span class="math inline">\(x^2+y^2=1\)</span> dapat dinyatakan sebagai <span class="math inline">\(y=g(x)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F_y=2y\neq0\)</span> kecuali di <span class="math inline">\((\pm1,0)\)</span>. Di kedua titik itu garis singgungnya tegak, sehingga lingkaran bukan grafik <span class="math inline">\(y=g(x)\)</span> di sekitarnya.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kvimp-1.svg" alt="Lingkaran satuan dengan busur yang merupakan grafik fungsi dan dua titik bergaris singgung tegak"><figcaption>Di sekitar titik <span class="math inline">\(P\)</span> lingkaran adalah grafik <span class="math inline">\(y=g(x)\)</span>; di <span class="math inline">\((\pm1,0)\)</span> tidak.</figcaption></figure>
+<p>Untuk sistem <span class="math inline">\(F_i(\mathbf x,\mathbf z)=0\)</span> dengan <span class="math inline">\(i=1,\dots,m\)</span>, syaratnya determinan Jacobi <span class="math inline">\(\Delta=\det\big(\partial F_i/\partial z_j\big)\neq0\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3 (Fungsi implisit, bentuk umum)</p>
+<p>Misalkan <span class="math inline">\(F:\mathbb R^{n+m}\to\mathbb R^m\)</span> kelas <span class="math inline">\(C^1\)</span>, <span class="math inline">\(F(\mathbf x_0,\mathbf z_0)=\mathbf0\)</span>, dan <span class="math inline">\(\det D_{\mathbf z}F(\mathbf x_0,\mathbf z_0)\neq0\)</span>. Maka di sekitar titik itu:</p><ol><li>ada tepat satu fungsi <span class="math inline">\(\mathbf z=g(\mathbf x)\)</span> dengan <span class="math inline">\(F(\mathbf x,g(\mathbf x))=\mathbf0\)</span> dan <span class="math inline">\(g(\mathbf x_0)=\mathbf z_0\)</span>;</li><li><span class="math inline">\(g\)</span> kelas <span class="math inline">\(C^1\)</span>;</li><li><span class="math inline">\(Dg=-\big(D_{\mathbf z}F\big)^{-1}D_{\mathbf x}F\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
+<p>Tunjukkan <span class="math inline">\(y+e^y=x\)</span> menentukan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span>, lalu tentukan turunannya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F=y+e^y-x\)</span> memiliki <span class="math inline">\(F_y=1+e^y&gt;0\)</span>. Jadi teorema berlaku di setiap titik, dan
+<span class="math display">\[g'(x)=\frac{1}{1+e^{g(x)}}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p>
+<p>Apa yang terjadi pada <span class="math inline">\(x^3+y^3=3xy\)</span> di titik asal?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F_x=F_y=0\)</span> di sana, sehingga teorema tidak dapat diterapkan. Kurvanya memang memotong dirinya sendiri di titik asal.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-7">Contoh 8.7</p>
+<p>Apakah <span class="math inline">\(F=y^3-x=0\)</span> dapat diselesaikan untuk <span class="math inline">\(y\)</span> di dekat titik asal?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(F_y=0\)</span>, sehingga teorema tidak menjamin apa pun. Namun <span class="math inline">\(y=\sqrt[3]{x}\)</span> tetap ada, hanya tidak terturunkan di <span class="math inline">\(0\)</span>. Syarat <span class="math inline">\(F_y\neq0\)</span> bersifat cukup, bukan perlu.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-8">Contoh 8.8</p>
+<p>Sistem <span class="math inline">\(u^2+v=x\)</span> dan <span class="math inline">\(u+v^2=y\)</span> dipenuhi di <span class="math inline">\((x,y,u,v)=(2,2,1,1)\)</span>. Tentukan <span class="math inline">\(u_x\)</span> dan <span class="math inline">\(v_x\)</span> di sana.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\det D_{(u,v)}F=\det\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}=3\neq0\)</span>. Penurunan terhadap <span class="math inline">\(x\)</span> memberi <span class="math inline">\(2u_x+v_x=1\)</span> dan <span class="math inline">\(u_x+2v_x=0\)</span>. Jadi <span class="math inline">\(u_x=\tfrac23\)</span> dan <span class="math inline">\(v_x=-\tfrac13\)</span>.</p>
+</details>
+</div>
+<h2>Teorema Fungsi Invers</h2>
+<p class="lead">Matriks turunan yang dapat dibalik menjamin pemetaan dapat dibalik secara lokal.</p>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4 (Teorema fungsi invers)</p>
+<p>Jika <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R^n\)</span> kelas <span class="math inline">\(C^1\)</span> dan <span class="math inline">\(\det Df(\mathbf x_0)\neq0\)</span>, maka <span class="math inline">\(f\)</span> memiliki invers <span class="math inline">\(C^1\)</span> di sekitar <span class="math inline">\(\mathbf x_0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-9">Contoh 8.9</p>
+<p>Apakah <span class="math inline">\(u=x^2-y^2\)</span>, <span class="math inline">\(v=2xy\)</span> dapat dibalik di sekitar <span class="math inline">\((1,0)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\det\begin{pmatrix}2x&amp;-2y\\2y&amp;2x\end{pmatrix}=4(x^2+y^2)=4\neq0\)</span>, sehingga dapat. Di titik asal determinannya nol, dan pemetaan itu memang tidak satu-satu di sekitarnya.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-5">Teorema 8.5 (Sifat invers lokal)</p>
+<p>Dengan hipotesis <a class="xr" href="#kv-implisit/teorema-8-4" title="Teorema 8.4, Kalkulus Vektor, Bab 8: Teorema Fungsi Implisit dan Teorema Fungsi Invers">teorema fungsi invers</a> dan <span class="math inline">\(\mathbf y=f(\mathbf x)\)</span>:</p><ol><li><span class="math inline">\(D(f^{-1})(\mathbf y)=\big[Df(\mathbf x)\big]^{-1}\)</span>;</li><li>determinan Jacobi invers adalah kebalikan determinan Jacobi <span class="math inline">\(f\)</span>;</li><li><span class="math inline">\(f\)</span> memetakan suatu himpunan terbuka di sekitar <span class="math inline">\(\mathbf x\)</span> ke himpunan terbuka;</li><li>jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^k\)</span>, maka <span class="math inline">\(f^{-1}\)</span> juga kelas <span class="math inline">\(C^k\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Turunkan <span class="math inline">\(f^{-1}(f(\mathbf x))=\mathbf x\)</span> dengan <a class="xr" href="#kv-aturan-rantai/teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">aturan rantai</a>: <span class="math inline">\(D(f^{-1})(\mathbf y)\,Df(\mathbf x)=I\)</span>. Butir (2) mengikuti dari determinan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-10">Contoh 8.10</p>
+<p>Tentukan turunan invers pemetaan polar <span class="math inline">\((r,\theta)\mapsto(r\cos\theta,r\sin\theta)\)</span> untuk <span class="math inline">\(r&gt;0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\det Df=r\neq0\)</span>, sehingga
+<span class="math display">\[Df^{-1}=\begin{pmatrix}\cos\theta&amp;\sin\theta\\ -\dfrac{\sin\theta}{r}&amp;\dfrac{\cos\theta}{r}\end{pmatrix}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-11">Contoh 8.11</p>
+<p>Untuk <span class="math inline">\(f(x,y)=(x+y^2,\;y+x^2)\)</span>, tentukan <span class="math inline">\(D(f^{-1})\)</span> di <span class="math inline">\(f(1,0)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(Df(1,0)=\begin{pmatrix}1&amp;0\\2&amp;1\end{pmatrix}\)</span> dengan determinan <span class="math inline">\(1\)</span>. Karena <span class="math inline">\(f(1,0)=(1,1)\)</span>, maka
+<span class="math display">\[D(f^{-1})(1,1)=\begin{pmatrix}1&amp;0\\-2&amp;1\end{pmatrix}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-12">Contoh 8.12</p>
+<p>Apakah <span class="math inline">\(f(x,y)=(e^x\cos y,\;e^x\sin y)\)</span> memiliki invers?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\det Df=e^{2x}\neq0\)</span>, sehingga ada invers lokal di setiap titik. Invers global tidak ada, sebab <span class="math inline">\(f(x,y+2\pi)=f(x,y)\)</span>.</p>
+</details>
+</div>
+<h2>Hubungan Kedua Teorema</h2>
+<p class="lead">Masing-masing teorema dapat diturunkan dari yang lain.</p>
+<div class="box thm"><p class="lb" id="teorema-8-6">Teorema 8.6 (Kesetaraan)</p>
+<p>Teorema fungsi implisit dan <a class="xr" href="#kv-implisit/teorema-8-4" title="Teorema 8.4, Kalkulus Vektor, Bab 8: Teorema Fungsi Implisit dan Teorema Fungsi Invers">teorema fungsi invers</a> setara: yang satu mengakibatkan yang lain.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Invers dari implisit: terapkan teorema implisit pada <span class="math inline">\(F(\mathbf x,\mathbf y)=f(\mathbf x)-\mathbf y\)</span> untuk menyelesaikan <span class="math inline">\(\mathbf x\)</span> sebagai fungsi <span class="math inline">\(\mathbf y\)</span>. Implisit dari invers: pemetaan <span class="math inline">\(\Phi(\mathbf x,\mathbf z)=(\mathbf x,F(\mathbf x,\mathbf z))\)</span> memiliki <span class="math inline">\(\det D\Phi=\det D_{\mathbf z}F\neq0\)</span>. Komponen <span class="math inline">\(\mathbf z\)</span> dari <span class="math inline">\(\Phi^{-1}(\mathbf x,\mathbf0)\)</span> adalah <span class="math inline">\(g(\mathbf x)\)</span>.</p>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Periksa determinan sebelum menyimpulkan adanya fungsi atau invers.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Penurunan implisit</p><ol start="1"><li>Tentukan <span class="math inline">\(dy/dx\)</span> dari <span class="math inline">\(x^2+xy+y^3=3\)</span> di <span class="math inline">\((1,1)\)</span>.</li><li>Tentukan <span class="math inline">\(\partial z/\partial x\)</span> dan <span class="math inline">\(\partial z/\partial y\)</span> dari <span class="math inline">\(x^3+y^3+z^3+6xyz=1\)</span>.</li><li>Tentukan <span class="math inline">\(dy/dx\)</span> dari <span class="math inline">\(e^{y}+xy=e\)</span> di <span class="math inline">\((0,1)\)</span>.</li><li>Tentukan <span class="math inline">\(dy/dx\)</span> dari <span class="math inline">\(\sin(x+y)=y^2\cos x\)</span> di <span class="math inline">\((0,0)\)</span>.</li><li>Tentukan <span class="math inline">\(y^{\prime\prime}\)</span> pada elips <span class="math inline">\(x^2+4y^2=4\)</span>.</li><li>Tentukan <span class="math inline">\(z_x\)</span> dan <span class="math inline">\(z_y\)</span> dari <span class="math inline">\(z^3-xz+y=0\)</span> di <span class="math inline">\((3,-2,2)\)</span>.</li><li>Jika <span class="math inline">\(F(x,y,z)=0\)</span> menentukan tiap peubah sebagai fungsi dua lainnya, buktikan <span class="math inline">\(x_y\,y_z\,z_x=-1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Teorema fungsi implisit</p><ol start="8"><li>Tunjukkan <span class="math inline">\(x^3+y^3+y=1\)</span> menentukan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span> di sekitar setiap titik.</li><li>Di titik mana <span class="math inline">\(x^2-y^2=1\)</span> tidak menentukan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span>?</li><li>Tunjukkan <span class="math inline">\(xz+\sin z+y=0\)</span> dapat diselesaikan untuk <span class="math inline">\(z\)</span> dekat <span class="math inline">\((0,0,0)\)</span>, lalu hitung <span class="math inline">\(z_x\)</span> dan <span class="math inline">\(z_y\)</span>.</li><li>Periksa apakah <span class="math inline">\(x^2+u^3=y\)</span>, <span class="math inline">\(y^2+v^3=x\)</span> dapat diselesaikan untuk <span class="math inline">\(u,v\)</span> dekat <span class="math inline">\((1,1,0,0)\)</span>.</li><li>Tunjukkan <span class="math inline">\(y^5+y=x\)</span> menentukan <span class="math inline">\(y=g(x)\)</span> untuk semua <span class="math inline">\(x\)</span>, lalu hitung <span class="math inline">\(g^{\prime}(2)\)</span>.</li><li>Periksa apakah <span class="math inline">\(x+y+u^2=3\)</span>, <span class="math inline">\(xy+u+v=3\)</span> dapat diselesaikan untuk <span class="math inline">\(u,v\)</span> dekat <span class="math inline">\((1,1,1,1)\)</span>, lalu hitung <span class="math inline">\(u_x\)</span> dan <span class="math inline">\(v_x\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Teorema fungsi invers</p><ol start="14"><li>Tunjukkan <span class="math inline">\(f(x,y)=(x^2-y^2,2xy)\)</span> mempunyai invers lokal di setiap titik selain titik asal, tetapi tidak satu-satu.</li><li>Hitung <span class="math inline">\(\mathbf D(f^{-1})\)</span> untuk <span class="math inline">\(f(x,y)=(x^2-y^2,2xy)\)</span> di <span class="math inline">\(f(1,1)\)</span>.</li><li>Untuk <span class="math inline">\(f(x,y)=(x+e^y,\;y+e^{-x})\)</span>, hitung <span class="math inline">\(\mathbf D(f^{-1})\)</span> di <span class="math inline">\(f(0,0)\)</span>.</li><li>Untuk <span class="math inline">\(f(x)=x+x^3\)</span>, hitung <span class="math inline">\((f^{-1})^{\prime}(2)\)</span>.</li><li>Tentukan titik-titik tempat <span class="math inline">\(f(u,v)=(u+v,\,uv)\)</span> mempunyai invers lokal.</li><li>Jelaskan mengapa <span class="math inline">\(f(x)=x^3\)</span> mempunyai invers meskipun <span class="math inline">\(f^{\prime}(0)=0\)</span>.</li><li>Tunjukkan <span class="math inline">\(f(x,y)=(x+xy,\;y+x^2)\)</span> mempunyai invers lokal di sekitar <span class="math inline">\((0,0)\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.4; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 3.5.</p>

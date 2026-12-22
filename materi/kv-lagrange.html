@@ -1,7 +1,7 @@
-<p class="intro">Banyak masalah optimisasi memiliki kendala, misalnya memaksimumkan volume dengan luas permukaan tetap. <a class="xr" href="#kv-lagrange/teorema-9-1" title="Teorema 9.1, Kalkulus Vektor, Bab 9: Pengali Lagrange dan Teorema Fungsi Implisit">Metode pengali Lagrange</a> menyelesaikannya tanpa harus mengeliminasi peubah. Bab ini juga membahas teorema fungsi implisit, yang menjamin bahwa suatu persamaan dapat diselesaikan untuk salah satu peubahnya.</p>
+<p class="intro">Banyak masalah optimisasi memiliki kendala, misalnya memaksimumkan volume dengan luas permukaan tetap. <a class="xr" href="#kv-lagrange/teorema-7-1" title="Teorema 7.1, Kalkulus Vektor, Bab 7: Pengali Lagrange">Metode pengali Lagrange</a> menyelesaikannya tanpa harus mengeliminasi peubah. Bab ini membahas satu dan dua kendala, <a class="xr" href="#kv-lagrange/teorema-7-2" title="Teorema 7.2, Kalkulus Vektor, Bab 7: Pengali Lagrange">arti pengali Lagrange</a>, serta uji turunan kedua terkendala.</p>
 <h2>Pengali Lagrange</h2>
 <p class="lead">Di titik ekstrem terkendala, permukaan level menyinggung kendala.</p>
-<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1 (Metode pengali Lagrange)</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Metode pengali Lagrange)</p>
 <p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kelas <span class="math inline">\(C^1\)</span>, <span class="math inline">\(S=\{g=c\}\)</span>, dan <span class="math inline">\(\nabla g(\mathbf x_0)\neq\mathbf0\)</span>. Jika <span class="math inline">\(f\)</span> yang dibatasi pada <span class="math inline">\(S\)</span> memiliki ekstrem lokal di <span class="math inline">\(\mathbf x_0\)</span>, maka ada <span class="math inline">\(\lambda\)</span> dengan
 <span class="math display">\[\nabla f(\mathbf x_0)=\lambda\,\nabla g(\mathbf x_0).\]</span></p>
 </div>
@@ -9,23 +9,55 @@
 <p><i>Bukti.</i> Untuk setiap kurva <span class="math inline">\(\mathbf c(t)\)</span> di <span class="math inline">\(S\)</span> melalui <span class="math inline">\(\mathbf x_0\)</span>, fungsi <span class="math inline">\(f(\mathbf c(t))\)</span> ekstrem di <span class="math inline">\(t=0\)</span>, sehingga <span class="math inline">\(\nabla f\cdot\mathbf c'(0)=0\)</span>. Jadi <span class="math inline">\(\nabla f\)</span> tegak lurus bidang singgung <span class="math inline">\(S\)</span>, sehingga sejajar dengan <span class="math inline">\(\nabla g\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kv09-1.svg" alt="Kurva level f yang menyinggung lingkaran kendala di titik ekstrem"><figcaption>Di titik ekstrem, kurva level <span class="math inline">\(f\)</span> menyinggung kurva kendala <span class="math inline">\(g=c\)</span>.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Tentukan ekstrem <span class="math inline">\(f(x,y)=x+y\)</span> pada lingkaran <span class="math inline">\(x^2+y^2=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\((1,1)=\lambda(2x,2y)\)</span> memberi <span class="math inline">\(x=y=\pm1/\sqrt2\)</span>. Maksimumnya <span class="math inline">\(\sqrt2\)</span> dan minimumnya <span class="math inline">\(-\sqrt2\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
 <p>Kotak dengan luas permukaan <span class="math inline">\(10\)</span> memiliki volume terbesar berapa?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Maksimumkan <span class="math inline">\(xyz\)</span> dengan <span class="math inline">\(2(xy+yz+xz)=10\)</span>. Persamaannya <span class="math inline">\(yz=2\lambda(y+z)\)</span>, <span class="math inline">\(xz=2\lambda(x+z)\)</span>, dan <span class="math inline">\(xy=2\lambda(x+y)\)</span>. Ketiganya memberi <span class="math inline">\(x=y=z=\sqrt{5/3}\)</span>, sehingga volumenya <span class="math inline">\((5/3)^{3/2}\)</span>.</p>
 </details>
 </div>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Arti pengali Lagrange)</p>
+<p>Misalkan <span class="math inline">\(M(c)\)</span> nilai ekstrem <span class="math inline">\(f\)</span> pada <span class="math inline">\(g=c\)</span>, dan titik ekstremnya bergantung secara terturunkan pada <span class="math inline">\(c\)</span>. Maka <span class="math inline">\(M'(c)=\lambda\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(\mathbf x(c)\)</span> titik ekstrem. <a class="xr" href="#kv-aturan-rantai/teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">Aturan rantai</a> memberi <span class="math inline">\(M'(c)=\nabla f\cdot\mathbf x'(c)=\lambda\,\nabla g\cdot\mathbf x'(c)\)</span>. Karena <span class="math inline">\(g(\mathbf x(c))=c\)</span>, berlaku <span class="math inline">\(\nabla g\cdot\mathbf x'(c)=1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
+<p>Periksa teorema tersebut untuk maksimum <span class="math inline">\(xy\)</span> dengan <span class="math inline">\(x+y=c\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Diperoleh <span class="math inline">\(x=y=c/2\)</span>, <span class="math inline">\(M(c)=c^2/4\)</span>, dan <span class="math inline">\(\lambda=c/2\)</span>. Terbukti <span class="math inline">\(M'(c)=\lambda\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
+<p>Tentukan titik pada garis <span class="math inline">\(2x+y=5\)</span> yang terdekat ke titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Minimumkan <span class="math inline">\(x^2+y^2\)</span>: <span class="math inline">\((2x,2y)=\lambda(2,1)\)</span> memberi <span class="math inline">\(x=2y\)</span>. Jadi titiknya <span class="math inline">\((2,1)\)</span> dengan jarak <span class="math inline">\(\sqrt5\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
+<p>Tentukan ekstrem <span class="math inline">\(f=xy^2\)</span> pada lingkaran <span class="math inline">\(x^2+y^2=3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Syaratnya <span class="math inline">\(y^2=2\lambda x\)</span> dan <span class="math inline">\(2xy=2\lambda y\)</span>. Jika <span class="math inline">\(y=0\)</span>, <span class="math inline">\(f=0\)</span>. Jika <span class="math inline">\(x=\lambda\)</span>, maka <span class="math inline">\(y^2=2x^2\)</span>, sehingga <span class="math inline">\(x=\pm1\)</span>. Maksimumnya <span class="math inline">\(2\)</span> dan minimumnya <span class="math inline">\(-2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
+<p>Tentukan persegi panjang terbesar di dalam elips <span class="math inline">\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)</span> dengan sisi sejajar sumbu.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Maksimumkan <span class="math inline">\(4xy\)</span>. Syarat Lagrange memberi <span class="math inline">\(x^2/a^2=y^2/b^2=\tfrac12\)</span>, sehingga luas terbesarnya <span class="math inline">\(2ab\)</span>.</p>
+</details>
+</div>
 <h2>Dua Kendala</h2>
 <p class="lead">Setiap kendala menambah satu pengali.</p>
-<p>Untuk kendala <span class="math inline">\(g_1=c_1\)</span> dan <span class="math inline">\(g_2=c_2\)</span> dengan <span class="math inline">\(\nabla g_1,\nabla g_2\)</span> bebas linear, syaratnya
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3 (Pengali Lagrange dengan dua kendala)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> memiliki ekstrem lokal di <span class="math inline">\(\mathbf x_0\)</span> pada <span class="math inline">\(\{g_1=c_1,\;g_2=c_2\}\)</span>, dan <span class="math inline">\(\nabla g_1,\nabla g_2\)</span> bebas linear di sana. Maka ada <span class="math inline">\(\lambda_1,\lambda_2\)</span> dengan
 <span class="math display">\[\nabla f=\lambda_1\nabla g_1+\lambda_2\nabla g_2.\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p>
 <p>Tentukan maksimum <span class="math inline">\(f=x+2y+3z\)</span> pada perpotongan <span class="math inline">\(x-y+z=1\)</span> dan <span class="math inline">\(x^2+y^2=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari komponen <span class="math inline">\(z\)</span>: <span class="math inline">\(\lambda_1=3\)</span>. Selanjutnya <span class="math inline">\(1=3+2\lambda_2x\)</span> dan <span class="math inline">\(2=-3+2\lambda_2y\)</span>, sehingga <span class="math inline">\(x=-1/\lambda_2\)</span> dan <span class="math inline">\(y=5/(2\lambda_2)\)</span>. Kendala lingkaran memberi <span class="math inline">\(\lambda_2=\pm\sqrt{29}/2\)</span>. Nilai maksimumnya <span class="math inline">\(3+\sqrt{29}\)</span>.</p>
@@ -33,34 +65,22 @@
 </div>
 <h2>Uji Turunan Kedua Terkendala</h2>
 <p class="lead">Hessian yang dibatasi menentukan jenis titik kritis.</p>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Uji Hessian berbatas)</p>
 <p>Untuk <span class="math inline">\(f(x,y)\)</span> dengan kendala <span class="math inline">\(g=c\)</span>, bentuk <span class="math inline">\(h=f-\lambda g\)</span> dan <b>Hessian berbatas</b>
 <span class="math display">\[|\bar H|=\begin{vmatrix}0&amp;-g_x&amp;-g_y\\-g_x&amp;h_{xx}&amp;h_{xy}\\-g_y&amp;h_{xy}&amp;h_{yy}\end{vmatrix}\]</span>
 di titik kritis. Jika <span class="math inline">\(|\bar H|&gt;0\)</span>, titik itu maksimum lokal pada kendala. Jika <span class="math inline">\(|\bar H|&lt;0\)</span>, titik itu minimum lokal.</p>
-<h2>Teorema Fungsi Implisit</h2>
-<p class="lead">Turunan parsial tak nol menjamin persamaan dapat diselesaikan secara lokal.</p>
-<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Fungsi implisit, bentuk khusus)</p>
-<p>Misalkan <span class="math inline">\(F(\mathbf x,z)\)</span> kelas <span class="math inline">\(C^1\)</span> dengan <span class="math inline">\(\mathbf x\in\mathbb R^n\)</span>, <span class="math inline">\(F(\mathbf x_0,z_0)=0\)</span>, dan <span class="math inline">\(F_z(\mathbf x_0,z_0)\neq0\)</span>. Maka di sekitar titik itu persamaan <span class="math inline">\(F=0\)</span> menentukan tepat satu fungsi <span class="math inline">\(z=g(\mathbf x)\)</span> yang <span class="math inline">\(C^1\)</span>, dengan
-<span class="math display">\[\frac{\partial g}{\partial x_i}=-\frac{F_{x_i}}{F_z}.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
-<p>Di titik mana lingkaran <span class="math inline">\(x^2+y^2=1\)</span> dapat dinyatakan sebagai <span class="math inline">\(y=g(x)\)</span>?</p>
+<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p>
+<p>Uji titik <span class="math inline">\((1,1)\)</span> untuk <span class="math inline">\(f=xy\)</span> dengan kendala <span class="math inline">\(x+y=2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(F_y=2y\neq0\)</span> kecuali di <span class="math inline">\((\pm1,0)\)</span>. Di kedua titik itu garis singgungnya tegak, sehingga lingkaran bukan grafik <span class="math inline">\(y=g(x)\)</span> di sekitarnya.</p>
-</details>
-</div>
-<p>Untuk sistem <span class="math inline">\(F_i(\mathbf x,\mathbf z)=0\)</span> dengan <span class="math inline">\(i=1,\dots,m\)</span>, syaratnya determinan Jacobi <span class="math inline">\(\Delta=\det\big(\partial F_i/\partial z_j\big)\neq0\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Teorema fungsi invers)</p>
-<p>Jika <span class="math inline">\(f:U\subseteq\mathbb R^n\to\mathbb R^n\)</span> kelas <span class="math inline">\(C^1\)</span> dan <span class="math inline">\(\det Df(\mathbf x_0)\neq0\)</span>, maka <span class="math inline">\(f\)</span> memiliki invers <span class="math inline">\(C^1\)</span> di sekitar <span class="math inline">\(\mathbf x_0\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
-<p>Apakah <span class="math inline">\(u=x^2-y^2\)</span>, <span class="math inline">\(v=2xy\)</span> dapat dibalik di sekitar <span class="math inline">\((1,0)\)</span>?</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(\det\begin{pmatrix}2x&amp;-2y\\2y&amp;2x\end{pmatrix}=4(x^2+y^2)=4\neq0\)</span>, sehingga dapat. Di titik asal determinannya nol, dan pemetaan itu memang tidak satu-satu di sekitarnya.</p>
+<p><span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(h=xy-x-y\)</span>, sehingga <span class="math inline">\(h_{xx}=h_{yy}=0\)</span> dan <span class="math inline">\(h_{xy}=1\)</span>. Determinannya
+<span class="math display">\[|\bar H|=\begin{vmatrix}0&amp;-1&amp;-1\\-1&amp;0&amp;1\\-1&amp;1&amp;0\end{vmatrix}=2&gt;0,\]</span>
+jadi <span class="math inline">\((1,1)\)</span> maksimum lokal pada kendala.</p>
 </details>
 </div>
 <h2>Latihan</h2>
 <p class="lead">Jangan lupa periksa titik dengan <span class="math inline">\(\nabla g=\mathbf0\)</span>.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Satu kendala</p><ol start="1"><li>Tentukan ekstrem <span class="math inline">\(f=x+y\)</span> pada <span class="math inline">\(x^2+y^2=8\)</span>.</li><li>Tentukan ekstrem <span class="math inline">\(f=xy\)</span> pada <span class="math inline">\(4x^2+y^2=8\)</span>.</li><li>Tentukan jarak terdekat dari <span class="math inline">\((0,0)\)</span> ke hiperbola <span class="math inline">\(xy=4\)</span>.</li><li>Tentukan ekstrem <span class="math inline">\(f=x^2+2y^2\)</span> pada lingkaran <span class="math inline">\(x^2+y^2=1\)</span>.</li><li>Tentukan balok terbesar yang termuat dalam elipsoid <span class="math inline">\(x^2/a^2+y^2/b^2+z^2/c^2=1\)</span>.</li><li>Tentukan ekstrem <span class="math inline">\(f=x+2y+3z\)</span> pada bola satuan.</li><li>Buktikan ketaksamaan rata-rata aritmetika–geometri tiga bilangan dengan pengali Lagrange.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 8–13: Dua kendala dan daerah</p><ol start="8"><li>Tentukan ekstrem <span class="math inline">\(f=z\)</span> pada <span class="math inline">\(x^2+y^2=1\)</span> dan <span class="math inline">\(x+y+z=1\)</span>.</li><li>Tentukan titik pada perpotongan <span class="math inline">\(x+y+z=1\)</span> dan <span class="math inline">\(x^2+y^2=1\)</span> yang terjauh dari titik asal.</li><li>Tentukan ekstrem mutlak <span class="math inline">\(f=x^2+y^2+2x\)</span> pada <span class="math inline">\(x^2+y^2\le4\)</span> dengan pengali Lagrange di tepi.</li><li>Tentukan ekstrem <span class="math inline">\(f=x^2+y^2+z^2\)</span> dengan kendala <span class="math inline">\(x+y=2\)</span> dan <span class="math inline">\(y+z=2\)</span>.</li><li>Untuk matriks simetris <span class="math inline">\(A\)</span>, tunjukkan ekstrem <span class="math inline">\(\mathbf x^{T}A\mathbf x\)</span> pada bola satuan adalah nilai eigen.</li><li>Tafsirkan pengali <span class="math inline">\(\lambda\)</span> sebagai laju perubahan nilai optimum terhadap <span class="math inline">\(c\)</span> pada contoh <span class="math inline">\(f=xy\)</span>, <span class="math inline">\(x+y=c\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–20: Fungsi implisit dan invers</p><ol start="14"><li>Tunjukkan <span class="math inline">\(x^3+y^3+y=1\)</span> menentukan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span> di sekitar setiap titik.</li><li>Di titik mana <span class="math inline">\(x^2+y^2=1\)</span> tidak menentukan <span class="math inline">\(y\)</span> sebagai fungsi <span class="math inline">\(x\)</span>?</li><li>Tunjukkan <span class="math inline">\(xz+\sin z+y=0\)</span> dapat diselesaikan untuk <span class="math inline">\(z\)</span> dekat <span class="math inline">\((0,0,0)\)</span>, lalu hitung <span class="math inline">\(z_x\)</span> dan <span class="math inline">\(z_y\)</span>.</li><li>Periksa apakah <span class="math inline">\(x^2+u^3=y\)</span>, <span class="math inline">\(y^2+v^3=x\)</span> dapat diselesaikan untuk <span class="math inline">\(u,v\)</span> dekat <span class="math inline">\((1,1,0,0)\)</span>.</li><li>Untuk <span class="math inline">\(f(x,y)=(e^x\cos y,e^x\sin y)\)</span>, tunjukkan <span class="math inline">\(f\)</span> punya invers lokal di setiap titik tetapi tidak global.</li><li>Hitung <span class="math inline">\(\mathbf D(f^{-1})\)</span> untuk <span class="math inline">\(f(x,y)=(x^2-y^2,2xy)\)</span> di <span class="math inline">\(f(1,1)\)</span>.</li><li>Buat contoh <span class="math inline">\(F(x,y)=0\)</span> dengan <span class="math inline">\(F_y=0\)</span> tetapi <span class="math inline">\(y\)</span> tetap fungsi dari <span class="math inline">\(x\)</span>.</li></ol></div>
-<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.8; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 3.4–3.5.</p>
+<div class="box soal"><p class="lb">Soal 8–13: Dua kendala dan daerah</p><ol start="8"><li>Tentukan ekstrem <span class="math inline">\(f=z\)</span> pada <span class="math inline">\(x^2+y^2=1\)</span> dan <span class="math inline">\(x+y+z=1\)</span>.</li><li>Tentukan titik pada perpotongan <span class="math inline">\(x+y+z=1\)</span> dan <span class="math inline">\(x^2+y^2=1\)</span> yang terjauh dari titik asal.</li><li>Tentukan ekstrem mutlak <span class="math inline">\(f=x^2+y^2+2x\)</span> pada <span class="math inline">\(x^2+y^2\le4\)</span> dengan pengali Lagrange di tepi.</li><li>Tentukan ekstrem <span class="math inline">\(f=x^2+y^2+z^2\)</span> dengan kendala <span class="math inline">\(x+y=2\)</span> dan <span class="math inline">\(y+z=2\)</span>.</li><li>Untuk matriks simetris <span class="math inline">\(A\)</span>, tunjukkan ekstrem <span class="math inline">\(\mathbf x^{T}A\mathbf x\)</span> pada bola satuan adalah nilai eigen.</li><li>Taksir perubahan nilai maksimum <span class="math inline">\(xy\)</span> pada <span class="math inline">\(x+y=10\)</span> jika kendalanya menjadi <span class="math inline">\(x+y=10{,}2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Penerapan dan pendalaman</p><ol start="14"><li>Tentukan titik pada parabola <span class="math inline">\(y=x^2\)</span> yang terdekat ke titik <span class="math inline">\((0,3)\)</span>.</li><li>Tentukan kaleng tabung tertutup bervolume <span class="math inline">\(16\pi\)</span> dengan luas permukaan terkecil.</li><li>Tentukan ekstrem <span class="math inline">\(f=x^2y\)</span> pada elips <span class="math inline">\(x^2+2y^2=6\)</span>.</li><li>Tentukan maksimum <span class="math inline">\(xyz\)</span> dengan kendala <span class="math inline">\(x+2y+3z=18\)</span> dan <span class="math inline">\(x,y,z&gt;0\)</span>.</li><li>Gunakan Hessian berbatas untuk menguji titik ekstrem <span class="math inline">\(f=x^2+y^2\)</span> pada <span class="math inline">\(x+y=4\)</span>.</li><li>Tentukan dua bilangan positif berhasil kali <span class="math inline">\(64\)</span> dengan jumlah terkecil.</li><li>Jelaskan mengapa metode Lagrange gagal saat meminimumkan <span class="math inline">\(f=x\)</span> pada <span class="math inline">\(y^2-x^3=0\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.8; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 3.4.</p>

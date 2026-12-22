@@ -2,7 +2,7 @@
 <h2>Pemetaan pada Bidang</h2>
 <p class="lead">Sebuah transformasi membawa daerah sederhana menjadi daerah yang diinginkan.</p>
 <p>Pemetaan <span class="math inline">\(T(u,v)=(x(u,v),y(u,v))\)</span> membawa daerah <span class="math inline">\(D^*\)</span> di bidang <span class="math inline">\(uv\)</span> ke daerah <span class="math inline">\(D=T(D^*)\)</span>. Pemetaan linear <span class="math inline">\(T(\mathbf u)=A\mathbf u\)</span> dengan <span class="math inline">\(\det A\neq0\)</span> membawa jajargenjang ke jajargenjang, dan luasnya dikalikan <span class="math inline">\(|\det A|\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p>
+<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p>
 <p>Ke mana <span class="math inline">\(T(r,\theta)=(r\cos\theta,r\sin\theta)\)</span> membawa persegi panjang <span class="math inline">\([0,1]\times[0,2\pi]\)</span>?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ke cakram satuan. Pemetaan ini tidak satu-satu di tepi <span class="math inline">\(r=0\)</span> dan pada <span class="math inline">\(\theta=0,2\pi\)</span>, tetapi himpunan itu berluas nol.</p>
@@ -11,45 +11,79 @@
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/kv13-1.svg" alt="Persegi panjang di bidang r-theta yang dipetakan menjadi sektor cincin"><figcaption>Koordinat polar membawa persegi panjang menjadi sektor cincin; faktor luasnya <span class="math inline">\(r\)</span>.</figcaption></figure>
 <h2>Teorema Penggantian Peubah</h2>
 <p class="lead">Determinan Jacobi adalah faktor skala lokal.</p>
-<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Determinan Jacobi)</p>
+<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Determinan Jacobi)</p>
 <p><span class="math display">\[\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u&amp;x_v\\ y_u&amp;y_v\end{vmatrix}.\]</span></p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Penggantian peubah)</p>
+<div class="box thm"><p class="lb" id="teorema-12-1">Teorema 12.1 (Penggantian peubah)</p>
 <p>Jika <span class="math inline">\(T:D^*\to D\)</span> kelas <span class="math inline">\(C^1\)</span>, satu-satu (kecuali mungkin pada batas), dan surjektif, maka
 <span class="math display">\[\begin{aligned}\iint_D&amp;f\,dx\,dy \\ &amp;=\iint_{D^*}f(T(u,v))\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv.\end{aligned}\]</span>
 Pernyataan serupa berlaku untuk tiga peubah.</p>
 </div>
 <p>Jacobi koordinat polar adalah <span class="math inline">\(r\)</span>, sehingga <span class="math inline">\(dA=r\,dr\,d\theta\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Integral Gauss)</p>
+<div class="box thm"><p class="lb" id="teorema-12-2">Teorema 12.2 (Integral Gauss)</p>
 <p><span class="math display">\[\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi.\]</span></p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Kuadrat integral itu sama dengan <span class="math inline">\(\iint_{\mathbb R^2}e^{-x^2-y^2}\,dA\)</span>. Dalam koordinat polar nilainya <span class="math inline">\(\int_0^{2\pi}\!\int_0^\infty e^{-r^2}r\,dr\,d\theta=\pi\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
+<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p>
 <p>Hitung <span class="math inline">\(\iint_Dx\,dA\)</span> dengan <span class="math inline">\(D\)</span> daerah yang dibatasi <span class="math inline">\(x+y=1\)</span>, <span class="math inline">\(x+y=2\)</span>, <span class="math inline">\(x-y=0\)</span>, dan <span class="math inline">\(x-y=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil <span class="math inline">\(u=x+y\)</span>, <span class="math inline">\(v=x-y\)</span>, sehingga <span class="math inline">\(x=(u+v)/2\)</span> dan <span class="math inline">\(|\partial(x,y)/\partial(u,v)|=\tfrac12\)</span>. Maka
 <span class="math display">\[\int_1^2\!\!\int_0^1\frac{u+v}{2}\cdot\frac12\,dv\,du=\frac12.\]</span></p>
 </details>
 </div>
+<div class="box thm"><p class="lb" id="teorema-12-3">Teorema 12.3 (Sifat determinan Jacobi)</p>
+<ol><li><span class="math inline">\(\dfrac{\partial(x,y)}{\partial(u,v)}\cdot\dfrac{\partial(u,v)}{\partial(x,y)}=1\)</span>;</li><li>Jacobi komposisi adalah hasil kali Jacobi;</li><li>pemetaan linear <span class="math inline">\(A\)</span> mengalikan luas atau volume dengan <span class="math inline">\(|\det A|\)</span>;</li><li>translasi dan rotasi mengawetkan luas dan volume.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p>
+<p>Hitung luas daerah di kuadran pertama dengan <span class="math inline">\(1\le xy\le2\)</span> dan <span class="math inline">\(1\le y/x\le3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(u=xy\)</span>, <span class="math inline">\(v=y/x\)</span>. Diperoleh <span class="math inline">\(\partial(u,v)/\partial(x,y)=2y/x=2v\)</span>, sehingga Jacobi inversnya <span class="math inline">\(1/(2v)\)</span>. Maka
+<span class="math display">\[A=\int_1^2\!\!\int_1^3\frac{dv\,du}{2v}=\frac{\ln3}{2}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-4">Contoh 12.4</p>
+<p>Hitung volume elipsoid dengan setengah sumbu <span class="math inline">\(a,b,c\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pemetaan linear <span class="math inline">\((u,v,w)\mapsto(au,bv,cw)\)</span> membawa bola satuan ke elipsoid. Jadi <span class="math inline">\(V=abc\cdot\tfrac{4\pi}{3}\)</span>.</p>
+</details>
+</div>
 <h2>Koordinat Silinder dan Bola</h2>
 <p class="lead">Pilih koordinat yang mengikuti bentuk benda.</p>
-<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Koordinat silinder dan bola)</p>
+<div class="box def"><p class="lb" id="definisi-12-2">Definisi 12.2 (Koordinat silinder dan bola)</p>
 <p><b>Silinder</b>: <span class="math inline">\((x,y,z)=(r\cos\theta,r\sin\theta,z)\)</span> dengan <span class="math inline">\(dV=r\,dr\,d\theta\,dz\)</span>. <b>Bola</b>:
 <span class="math display">\[\begin{gathered}x=\rho\sin\phi\cos\theta, \\ y=\rho\sin\phi\sin\theta, \\ z=\rho\cos\phi, \\ dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi,\end{gathered}\]</span>
 dengan <span class="math inline">\(\rho\ge0\)</span>, <span class="math inline">\(0\le\theta&lt;2\pi\)</span>, dan <span class="math inline">\(0\le\phi\le\pi\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p>
+<div class="box ex"><p class="lb" id="contoh-12-5">Contoh 12.5</p>
 <p>Hitung volume di atas paraboloid <span class="math inline">\(z=x^2+y^2\)</span> dan di bawah <span class="math inline">\(z=4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}V&amp;=\int_0^{2\pi}\!\!\int_0^2\!\!\int_{r^2}^4r\,dz\,dr\,d\theta \\ &amp;=2\pi\int_0^2(4r-r^3)\,dr=8\pi.\end{aligned}\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p>
+<div class="box ex"><p class="lb" id="contoh-12-6">Contoh 12.6</p>
 <p>Hitung volume "es krim": di dalam bola <span class="math inline">\(\rho\le a\)</span> dan di atas kerucut <span class="math inline">\(\phi=\pi/4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}V&amp;=\int_0^{2\pi}\!\!\int_0^{\pi/4}\!\!\int_0^a\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\\&amp;=\frac{2\pi a^3}{3}\left(1-\frac{\sqrt2}{2}\right).\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-7">Contoh 12.7</p>
+<p>Hitung <span class="math inline">\(\displaystyle\iint_D\frac{dA}{x^2+y^2}\)</span> pada cincin <span class="math inline">\(1\le r\le2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\int_0^{2\pi}\!\!\int_1^2\frac{1}{r^2}\,r\,dr\,d\theta=2\pi\ln2.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-8">Contoh 12.8</p>
+<p>Hitung <span class="math inline">\(\iiint_Wz\,dV\)</span> dengan <span class="math inline">\(W\)</span> kerucut <span class="math inline">\(r\le z\le2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}\int_0^{2\pi}\!\!\int_0^2\!\!\int_r^2&amp;z\,r\,dz\,dr\,d\theta\\ &amp;=\pi\int_0^2r(4-r^2)\,dr=4\pi.\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-9">Contoh 12.9</p>
+<p>Hitung <span class="math inline">\(\iiint x^2\,dV\)</span> pada bola berjari-jari <span class="math inline">\(a\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena simetri, nilainya sepertiga dari <span class="math inline">\(\iiint\rho^2\,dV=4\pi a^5/5\)</span>. Jadi hasilnya <span class="math inline">\(4\pi a^5/15\)</span>.</p>
 </details>
 </div>
 <h2>Latihan</h2>
