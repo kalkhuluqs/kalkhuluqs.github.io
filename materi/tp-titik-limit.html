@@ -1,0 +1,70 @@
+<p class="intro">Titik limit menjelaskan closure dengan cara lain: titik yang dapat "didekati" oleh anggota lain dari himpunan. Di ruang topologi umum, perilaku titik limit dan barisan dapat sangat berbeda dari di garis real. Aksioma Hausdorff menyingkirkan keanehan tersebut.</p>
+<h2>Titik Limit</h2>
+<p class="lead">Titik limit selalu didekati oleh titik himpunan yang berbeda dari dirinya.</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Titik limit)</p>
+<p>Titik <span class="math inline">\(x\in X\)</span> disebut <b>titik limit</b> dari <span class="math inline">\(A\subseteq X\)</span> jika setiap lingkungan <span class="math inline">\(x\)</span> memuat titik <span class="math inline">\(A\)</span> yang berbeda dari <span class="math inline">\(x\)</span>. Himpunan semua titik limit <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(A'\)</span>.</p>
+</div>
+<p>Titik limit boleh berada di <span class="math inline">\(A\)</span> maupun di luar <span class="math inline">\(A\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
+<p>Tentukan <span class="math inline">\(A'\)</span> untuk <span class="math inline">\(A=(0,1]\)</span>, <span class="math inline">\(K=\{1/n\}\)</span>, dan <span class="math inline">\(\mathbb Z_+\)</span> di <span class="math inline">\(\mathbb R\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\((0,1]'=[0,1]\)</span>. Satu-satunya titik limit <span class="math inline">\(K\)</span> adalah <span class="math inline">\(0\)</span>. Himpunan <span class="math inline">\(\mathbb Z_+\)</span> tidak memiliki titik limit.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Closure dan titik limit)</p>
+<p>Untuk setiap <span class="math inline">\(A\subseteq X\)</span> berlaku <span class="math inline">\(\bar A=A\cup A'\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Menurut <a class="xr" href="#tp-himpunan-tutup/teorema-6-4" title="Teorema 6.4, Topologi, Bab 6: Himpunan Tutup, Interior, dan Closure">kriteria closure</a>, <span class="math inline">\(A\cup A'\subseteq\bar A\)</span>. Sebaliknya, jika <span class="math inline">\(x\in\bar A\)</span> tetapi <span class="math inline">\(x\notin A\)</span>, maka setiap lingkungan <span class="math inline">\(x\)</span> memotong <span class="math inline">\(A\)</span> di titik yang pasti berbeda dari <span class="math inline">\(x\)</span>. Jadi <span class="math inline">\(x\in A'\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-7-1">Akibat 7.1</p>
+<p>Himpunan <span class="math inline">\(A\)</span> tutup jika dan hanya jika <span class="math inline">\(A\)</span> memuat semua titik limitnya.</p>
+</div>
+<h2>Barisan Konvergen</h2>
+<p class="lead">Kekonvergenan dapat dirumuskan hanya dengan lingkungan.</p>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Kekonvergenan barisan)</p>
+<p>Barisan <span class="math inline">\(x_1,x_2,\dots\)</span> di <span class="math inline">\(X\)</span> <b>konvergen</b> ke <span class="math inline">\(x\)</span> jika untuk setiap lingkungan <span class="math inline">\(U\)</span> dari <span class="math inline">\(x\)</span> ada <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(x_n\in U\)</span> untuk semua <span class="math inline">\(n\ge N\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
+<p>Misalkan <span class="math inline">\(X=\{a,b,c\}\)</span> dengan topologi <span class="math inline">\(\{\varnothing,\{b\},\{a,b\},\{b,c\},X\}\)</span>. Ke mana barisan konstan <span class="math inline">\(b,b,b,\dots\)</span> konvergen?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Setiap lingkungan dari <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, maupun <span class="math inline">\(c\)</span> memuat <span class="math inline">\(b\)</span>. Jadi barisan itu konvergen ke ketiga titik sekaligus. Selain itu, <span class="math inline">\(\{b\}\)</span> tidak tutup karena komplemennya <span class="math inline">\(\{a,c\}\)</span> tidak buka.</p>
+</details>
+</div>
+<h2>Ruang Hausdorff</h2>
+<p class="lead">Ruang Hausdorff dapat memisahkan setiap dua titik berbeda.</p>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Ruang Hausdorff dan aksioma <span class="math inline">\(T_1\)</span>)</p>
+<p>Ruang <span class="math inline">\(X\)</span> disebut <b>Hausdorff</b> jika untuk setiap dua titik berbeda <span class="math inline">\(x_1,x_2\)</span> ada lingkungan <span class="math inline">\(U_1\)</span> dari <span class="math inline">\(x_1\)</span> dan <span class="math inline">\(U_2\)</span> dari <span class="math inline">\(x_2\)</span> yang saling lepas. Ruang <span class="math inline">\(X\)</span> memenuhi <b>aksioma <span class="math inline">\(T_1\)</span></b> jika setiap himpunan hingga di <span class="math inline">\(X\)</span> tutup.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/tp07-1.svg" alt="Dua titik x1 dan x2 yang dipisahkan oleh lingkungan U1 dan U2 yang saling lepas"><figcaption>Aksioma Hausdorff: dua titik berbeda memiliki lingkungan yang saling lepas.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Hausdorff mengakibatkan <span class="math inline">\(T_1\)</span>)</p>
+<p>Setiap himpunan hingga di ruang Hausdorff bersifat tutup.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Cukup diperiksa <span class="math inline">\(\{x_0\}\)</span>. Jika <span class="math inline">\(x\neq x_0\)</span>, ada lingkungan <span class="math inline">\(U\)</span> dari <span class="math inline">\(x\)</span> yang tidak memuat <span class="math inline">\(x_0\)</span>, sehingga <span class="math inline">\(x\notin\overline{\{x_0\}}\)</span>. Jadi <span class="math inline">\(\overline{\{x_0\}}=\{x_0\}\)</span>.</p>
+</div>
+<p>Kebalikannya salah: <span class="math inline">\(\mathbb R\)</span> dengan topologi komplemen hingga memenuhi <span class="math inline">\(T_1\)</span>, tetapi tidak Hausdorff karena dua himpunan buka tak kosong selalu berpotongan.</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3 (Titik limit di ruang <span class="math inline">\(T_1\)</span>)</p>
+<p>Misalkan <span class="math inline">\(X\)</span> memenuhi <span class="math inline">\(T_1\)</span> dan <span class="math inline">\(A\subseteq X\)</span>. Maka <span class="math inline">\(x\)</span> titik limit <span class="math inline">\(A\)</span> jika dan hanya jika setiap lingkungan <span class="math inline">\(x\)</span> memuat tak hingga banyaknya titik <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Arah dari kanan ke kiri jelas. Andaikan lingkungan <span class="math inline">\(U\)</span> dari <span class="math inline">\(x\)</span> hanya memuat hingga banyak titik <span class="math inline">\(x_1,\dots,x_m\)</span> dari <span class="math inline">\(A\setminus\{x\}\)</span>. Maka <span class="math inline">\(U\setminus\{x_1,\dots,x_m\}\)</span> masih lingkungan <span class="math inline">\(x\)</span> dan tidak memuat titik <span class="math inline">\(A\)</span> selain <span class="math inline">\(x\)</span>. Jadi <span class="math inline">\(x\)</span> bukan titik limit.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Ketunggalan limit)</p>
+<p>Di ruang Hausdorff, sebuah barisan konvergen ke paling banyak satu titik.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Andaikan <span class="math inline">\(x_n\to x\)</span> dan <span class="math inline">\(y\neq x\)</span>. Pilih lingkungan <span class="math inline">\(U\ni x\)</span> dan <span class="math inline">\(V\ni y\)</span> yang saling lepas. Semua <span class="math inline">\(x_n\)</span> dengan <span class="math inline">\(n\)</span> besar berada di <span class="math inline">\(U\)</span>, sehingga tidak berada di <span class="math inline">\(V\)</span>. Jadi barisan tidak konvergen ke <span class="math inline">\(y\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Pewarisan sifat Hausdorff)</p>
+<p>Setiap himpunan terurut dengan topologi urutan bersifat Hausdorff. Hasil kali dua ruang Hausdorff bersifat Hausdorff, demikian pula subruang dari ruang Hausdorff.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk hasil kali, dua titik berbeda berbeda pada salah satu koordinat, misalnya <span class="math inline">\(x_1\neq x_2\)</span>. Pisahkan dengan <span class="math inline">\(U_1,U_2\)</span> di <span class="math inline">\(X\)</span>, lalu gunakan <span class="math inline">\(U_1\times Y\)</span> dan <span class="math inline">\(U_2\times Y\)</span>. Untuk subruang, iriskan lingkungan pemisah dengan subruang. Untuk topologi urutan dengan <span class="math inline">\(a&lt;b\)</span>: jika ada <span class="math inline">\(c\)</span> di antaranya, gunakan sinar <span class="math inline">\((-\infty,c)\)</span> dan <span class="math inline">\((c,+\infty)\)</span>, dan jika tidak ada, gunakan <span class="math inline">\((-\infty,b)\)</span> dan <span class="math inline">\((a,+\infty)\)</span>.</p>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Periksa lingkungan setiap calon titik limit.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Titik limit</p><ol start="1"><li>Tentukan <span class="math inline">\(A'\)</span> untuk <span class="math inline">\(A=\{(-1)^n+1/n:n\in\mathbb Z_+\}\)</span>.</li><li>Tentukan titik limit <span class="math inline">\(\mathbb Q\)</span> di <span class="math inline">\(\mathbb R\)</span> dan <span class="math inline">\(\mathbb Q\times\mathbb Q\)</span> di <span class="math inline">\(\mathbb R^2\)</span>.</li><li>Pada <span class="math inline">\(X=\{a,b,c\}\)</span> dengan <span class="math inline">\(\mathcal T=\{\varnothing,\{a\},\{a,b\},X\}\)</span>, tentukan <span class="math inline">\(A'\)</span> untuk <span class="math inline">\(A=\{a\}\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(A\subseteq B\)</span> mengakibatkan <span class="math inline">\(A'\subseteq B'\)</span>.</li><li>Buktikan <span class="math inline">\((A\cup B)'=A'\cup B'\)</span>.</li><li>Tunjukkan bahwa di ruang diskrit tidak ada himpunan yang memiliki titik limit.</li><li>Di ruang nondiskrit, tentukan <span class="math inline">\(A'\)</span> jika <span class="math inline">\(A\)</span> beranggotakan satu titik dan jika beranggotakan dua titik.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Barisan</p><ol start="8"><li>Di topologi komplemen hingga pada <span class="math inline">\(\mathbb R\)</span>, ke titik mana saja barisan <span class="math inline">\(x_n=1/n\)</span> konvergen?</li><li>Di topologi yang sama, ke titik mana barisan konstan <span class="math inline">\(x_n=3\)</span> konvergen?</li><li>Di <span class="math inline">\(\mathbb R_\ell\)</span>, selidiki kekonvergenan <span class="math inline">\(1/n\)</span> dan <span class="math inline">\(-1/n\)</span> ke <span class="math inline">\(0\)</span>.</li><li>Pada <span class="math inline">\(\mathbb R\)</span> dengan topologi sinar <span class="math inline">\((a,\infty)\)</span>, ke titik mana barisan konstan <span class="math inline">\(0,0,0,\dots\)</span> konvergen?</li><li>Buktikan bahwa di ruang diskrit barisan konvergen tepat ketika akhirnya konstan.</li><li>Tunjukkan bahwa di ruang nondiskrit setiap barisan konvergen ke setiap titik.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Ruang Hausdorff</p><ol start="14"><li>Tunjukkan bahwa setiap ruang diskrit Hausdorff.</li><li>Tunjukkan bahwa ruang hingga yang memenuhi <span class="math inline">\(T_1\)</span> pasti diskrit.</li><li>Buktikan bahwa <span class="math inline">\(X\)</span> Hausdorff jika dan hanya jika diagonal <span class="math inline">\(\{x\times x\}\)</span> tutup di <span class="math inline">\(X\times X\)</span>.</li><li>Apakah <span class="math inline">\(\mathbb R\)</span> dengan topologi komplemen terhitung Hausdorff? Apakah memenuhi <span class="math inline">\(T_1\)</span>?</li><li>Jika <span class="math inline">\((X,\mathcal T)\)</span> Hausdorff dan <span class="math inline">\(\mathcal T'\)</span> lebih halus, tunjukkan <span class="math inline">\((X,\mathcal T')\)</span> Hausdorff.</li><li>Di ruang Hausdorff, tunjukkan bahwa titik-titik berbeda <span class="math inline">\(x_1,\dots,x_n\)</span> memiliki lingkungan yang saling lepas berpasangan.</li><li>Tunjukkan bahwa <span class="math inline">\(\mathbb R_K\)</span> Hausdorff.</li></ol></div>
+<p class="note">Rujukan utama: J. R. Munkres, <i>Topology</i>, edisi ke-2, Section 17.</p>

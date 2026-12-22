@@ -1,0 +1,81 @@
+<p class="intro">Banyak ruang topologi yang penting berasal dari konsep jarak. Metrik memberikan jarak, jarak melahirkan bola buka, dan bola-bola buka menjadi basis suatu topologi. Bab ini membahas metrik dan contohnya, topologi metrik, perbandingan beberapa metrik, serta metrik pada hasil kali.</p>
+<h2>Metrik</h2>
+<p class="lead">Metrik adalah fungsi jarak yang memenuhi tiga sifat alami.</p>
+<div class="box def"><p class="lb" id="definisi-11-1">Definisi 11.1 (Metrik)</p>
+<p><b>Metrik</b> pada <span class="math inline">\(X\)</span> adalah fungsi <span class="math inline">\(d:X\times X\to\mathbb R\)</span> yang untuk semua <span class="math inline">\(x,y,z\in X\)</span> memenuhi</p><ol><li><span class="math inline">\(d(x,y)\ge0\)</span>, dan <span class="math inline">\(d(x,y)=0\)</span> jika dan hanya jika <span class="math inline">\(x=y\)</span>;</li><li><span class="math inline">\(d(x,y)=d(y,x)\)</span>;</li><li>ketaksamaan segitiga <span class="math inline">\(d(x,z)\le d(x,y)+d(y,z)\)</span>.</li></ol><p>Pasangan <span class="math inline">\((X,d)\)</span> disebut <b>ruang metrik</b>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-1">Contoh 11.1</p>
+<p>Berikan contoh metrik pada berbagai himpunan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><b>Metrik diskrit</b> pada sebarang himpunan: <span class="math inline">\(d(x,y)=1\)</span> jika <span class="math inline">\(x\neq y\)</span> dan <span class="math inline">\(0\)</span> jika <span class="math inline">\(x=y\)</span>. Pada <span class="math inline">\(\mathbb R^n\)</span>: metrik Euclid <span class="math inline">\(d_2\)</span>, metrik Manhattan <span class="math inline">\(d_1(x,y)=\sum|x_i-y_i|\)</span>, dan metrik Chebyshev <span class="math inline">\(d_\infty(x,y)=\max|x_i-y_i|\)</span>. Pada <span class="math inline">\(C[0,1]\)</span>: <span class="math inline">\(d_\infty(f,g)=\max|f-g|\)</span> dan <span class="math inline">\(d_1(f,g)=\int_0^1|f-g|\)</span>. Pada graf terhubung: panjang lintasan terpendek. Pada kata dengan panjang sama: jarak Hamming, yaitu banyaknya posisi yang berbeda.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-2">Contoh 11.2</p>
+<p>Kecelakaan terjadi di <span class="math inline">\(C=(-2,5)\)</span>. Mobil polisi berada di <span class="math inline">\(A=(3,2)\)</span> dan <span class="math inline">\(D=(-2,-2)\)</span>. Mobil mana yang lebih dekat?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan jarak Euclid, <span class="math inline">\(d_2(A,C)=\sqrt{34}\approx5{,}83\)</span> dan <span class="math inline">\(d_2(D,C)=7\)</span>, sehingga mobil di <span class="math inline">\(A\)</span> lebih dekat. Jika perjalanan hanya melalui jalan mendatar dan tegak, dipakai jarak Manhattan: <span class="math inline">\(d_1(A,C)=8\)</span> dan <span class="math inline">\(d_1(D,C)=7\)</span>, sehingga mobil di <span class="math inline">\(D\)</span> lebih dekat. Pilihan metrik menentukan jawaban.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-3">Contoh 11.3</p>
+<p>Untuk <span class="math inline">\(f(t)=t\)</span> dan <span class="math inline">\(g(t)=t^2\)</span> di <span class="math inline">\(C[0,1]\)</span>, hitung <span class="math inline">\(d_\infty(f,g)\)</span> dan <span class="math inline">\(d_1(f,g)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(d_\infty(f,g)=\max_{[0,1]}(t-t^2)=\tfrac14\)</span>, sedangkan <span class="math inline">\(d_1(f,g)=\int_0^1(t-t^2)\,dt=\tfrac16\)</span>.</p>
+</details>
+</div>
+<h2>Topologi Metrik</h2>
+<p class="lead">Bola-bola buka membentuk basis.</p>
+<div class="box def"><p class="lb" id="definisi-11-2">Definisi 11.2 (Bola buka dan topologi metrik)</p>
+<p><b>Bola buka</b> berpusat <span class="math inline">\(x\)</span> berjari-jari <span class="math inline">\(\varepsilon&gt;0\)</span> adalah <span class="math inline">\(B_d(x,\varepsilon)=\{y: d(x,y)&lt;\varepsilon\}\)</span>. Topologi yang dibangun oleh semua bola buka disebut <b>topologi metrik</b>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/tp11-1.svg" alt="Bola satuan untuk metrik Manhattan, Euclid, dan Chebyshev di bidang"><figcaption>Bola satuan di <span class="math inline">\(\mathbb R^2\)</span> untuk <span class="math inline">\(d_1\)</span>, <span class="math inline">\(d_2\)</span>, dan <span class="math inline">\(d_\infty\)</span>. Bentuknya berbeda, tetapi topologinya sama.</figcaption></figure>
+<div class="box thm"><p class="lb" id="lemma-11-1">Lemma 11.1 (Bola di dalam bola)</p>
+<p>Jika <span class="math inline">\(y\in B(x,\varepsilon)\)</span>, maka ada <span class="math inline">\(\delta&gt;0\)</span> dengan <span class="math inline">\(B(y,\delta)\subseteq B(x,\varepsilon)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil <span class="math inline">\(\delta=\varepsilon-d(x,y)&gt;0\)</span>. Jika <span class="math inline">\(d(y,z)&lt;\delta\)</span>, maka <span class="math inline">\(d(x,z)\le d(x,y)+d(y,z)&lt;\varepsilon\)</span>.</p>
+</div>
+<p>Dari lemma ini, bola buka memenuhi syarat basis, dan <span class="math inline">\(U\)</span> buka tepat ketika setiap <span class="math inline">\(y\in U\)</span> memiliki <span class="math inline">\(\delta&gt;0\)</span> dengan <span class="math inline">\(B(y,\delta)\subseteq U\)</span>. Metrik diskrit membangun topologi diskrit, dan <span class="math inline">\(d(x,y)=|x-y|\)</span> membangun topologi standar <span class="math inline">\(\mathbb R\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-11-3">Definisi 11.3 (Ruang termetrikkan)</p>
+<p>Ruang topologi <span class="math inline">\(X\)</span> disebut <b>termetrikkan</b> (metrizable) jika ada metrik pada <span class="math inline">\(X\)</span> yang membangun topologinya.</p>
+</div>
+<p>Setiap ruang metrik Hausdorff, karena bola berjari-jari <span class="math inline">\(d(x,y)/2\)</span> di sekitar <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> saling lepas. Jadi ruang yang tidak Hausdorff tidak termetrikkan.</p>
+<h2>Keterbatasan dan Perbandingan Metrik</h2>
+<p class="lead">Keterbatasan bukan sifat topologis.</p>
+<div class="box def"><p class="lb" id="definisi-11-4">Definisi 11.4 (Himpunan terbatas dan diameter)</p>
+<p>Himpunan <span class="math inline">\(A\)</span> disebut <b>terbatas</b> jika ada <span class="math inline">\(M\)</span> dengan <span class="math inline">\(d(a,b)\le M\)</span> untuk semua <span class="math inline">\(a,b\in A\)</span>. <b>Diameter</b> <span class="math inline">\(A\)</span> tak kosong yang terbatas adalah <span class="math inline">\(\sup\{d(a,b): a,b\in A\}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-1">Teorema 11.1 (Metrik terbatas standar)</p>
+<p>Fungsi <span class="math inline">\(\bar d(x,y)=\min\{d(x,y),1\}\)</span> merupakan metrik yang membangun topologi yang sama dengan <span class="math inline">\(d\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ketaksamaan segitiga: jika salah satu suku kanan bernilai <span class="math inline">\(1\)</span>, jelas. Jika tidak, <span class="math inline">\(\bar d(x,z)\le d(x,z)\le\bar d(x,y)+\bar d(y,z)\)</span>. Bola berjari-jari kurang dari <span class="math inline">\(1\)</span> untuk <span class="math inline">\(d\)</span> dan <span class="math inline">\(\bar d\)</span> sama, dan bola-bola kecil ini sudah membentuk basis.</p>
+</div>
+<div class="box thm"><p class="lb" id="lemma-11-2">Lemma 11.2 (Kriteria perbandingan)</p>
+<p>Misalkan <span class="math inline">\(d\)</span> dan <span class="math inline">\(d'\)</span> metrik pada <span class="math inline">\(X\)</span> dengan topologi <span class="math inline">\(\mathcal T\)</span> dan <span class="math inline">\(\mathcal T'\)</span>. Maka <span class="math inline">\(\mathcal T'\)</span> lebih halus daripada <span class="math inline">\(\mathcal T\)</span> jika dan hanya jika untuk setiap <span class="math inline">\(x\)</span> dan <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\delta&gt;0\)</span> dengan <span class="math inline">\(B_{d'}(x,\delta)\subseteq B_d(x,\varepsilon)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-2">Teorema 11.2 (Metrik pada <span class="math inline">\(\mathbb R^n\)</span>)</p>
+<p>Metrik <span class="math inline">\(d_1\)</span>, <span class="math inline">\(d_2\)</span>, dan <span class="math inline">\(d_\infty\)</span> membangun topologi yang sama pada <span class="math inline">\(\mathbb R^n\)</span>, yaitu topologi hasil kali.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Berlaku <span class="math inline">\(d_\infty\le d_2\le d_1\le\sqrt n\,d_2\le n\,d_\infty\)</span>, sehingga menurut <a class="xr" href="#tp-metrik/lemma-11-2" title="Lemma 11.2, Topologi, Bab 11: Topologi Metrik">kriteria perbandingan</a> ketiganya membangun topologi yang sama. Bola <span class="math inline">\(d_\infty\)</span> adalah hasil kali interval buka, sehingga buka di topologi hasil kali. Sebaliknya, di dalam setiap hasil kali interval yang memuat <span class="math inline">\(x\)</span> terdapat bola <span class="math inline">\(d_\infty\)</span> berpusat di <span class="math inline">\(x\)</span>.</p>
+</div>
+<h2>Metrik pada Hasil Kali Tak Hingga</h2>
+<p class="lead">Barisan bilangan real juga dapat diberi metrik yang cocok dengan topologi hasil kali.</p>
+<div class="box def"><p class="lb" id="definisi-11-5">Definisi 11.5 (Metrik seragam)</p>
+<p>Pada <span class="math inline">\(\mathbb R^J\)</span>, <b>metrik seragam</b> adalah <span class="math inline">\(\bar\rho(\mathbf x,\mathbf y)=\sup_{\alpha\in J}\bar d(x_\alpha,y_\alpha)\)</span>, dengan <span class="math inline">\(\bar d(a,b)=\min\{|a-b|,1\}\)</span>.</p>
+</div>
+<p>Topologi seragam berada di antara topologi hasil kali dan topologi kotak, dan ketiganya berbeda jika <span class="math inline">\(J\)</span> tak hingga.</p>
+<div class="box thm"><p class="lb" id="teorema-11-3">Teorema 11.3 (<span class="math inline">\(\mathbb R^\omega\)</span> termetrikkan)</p>
+<p>Fungsi
+<span class="math display">\[D(\mathbf x,\mathbf y)=\sup_{i\ge1}\frac{\bar d(x_i,y_i)}{i}\]</span>
+merupakan metrik yang membangun topologi hasil kali pada <span class="math inline">\(\mathbb R^\omega\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Sifat metrik diperiksa per suku. Misalkan <span class="math inline">\(\mathbf y\in B_D(\mathbf x,\varepsilon)\)</span>, <span class="math inline">\(\delta=\varepsilon-D(\mathbf x,\mathbf y)\)</span>, dan <span class="math inline">\(N&gt;2/\delta\)</span>. Himpunan <span class="math inline">\(\{\mathbf z:\bar d(y_i,z_i)/i&lt;\delta/2 \text{ untuk } i\le N\}\)</span> anggota basis hasil kali yang termuat dalam bola tersebut, karena suku dengan <span class="math inline">\(i&gt;N\)</span> tidak melebihi <span class="math inline">\(1/N&lt;\delta/2\)</span>. Sebaliknya, pada anggota basis <span class="math inline">\(\prod U_i\ni\mathbf x\)</span> yang hanya membatasi <span class="math inline">\(i\in F\)</span>, pilih <span class="math inline">\(\varepsilon_i\le1\)</span> dengan <span class="math inline">\((x_i-\varepsilon_i,x_i+\varepsilon_i)\subseteq U_i\)</span> dan ambil <span class="math inline">\(\varepsilon=\min_{i\in F}\varepsilon_i/i\)</span>. Maka <span class="math inline">\(B_D(\mathbf x,\varepsilon)\subseteq\prod U_i\)</span>.</p>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Periksa ketiga aksioma sebelum menyebut suatu fungsi sebagai metrik.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Metrik</p><ol start="1"><li>Apakah <span class="math inline">\(d(x,y)=(x-y)^2\)</span> metrik pada <span class="math inline">\(\mathbb R\)</span>?</li><li>Apakah <span class="math inline">\(d(x,y)=\sqrt{|x-y|}\)</span> metrik pada <span class="math inline">\(\mathbb R\)</span>?</li><li>Tunjukkan bahwa <span class="math inline">\(d(x,y)=|x-y|/(1+|x-y|)\)</span> metrik pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Untuk <span class="math inline">\(x=(1,2)\)</span> dan <span class="math inline">\(y=(4,-2)\)</span>, hitung <span class="math inline">\(d_1\)</span>, <span class="math inline">\(d_2\)</span>, dan <span class="math inline">\(d_\infty\)</span>.</li><li>Gambarkan <span class="math inline">\(B((1,1),2)\)</span> untuk <span class="math inline">\(d_1\)</span>, <span class="math inline">\(d_2\)</span>, dan <span class="math inline">\(d_\infty\)</span>.</li><li>Hitung jarak Hamming antara kata <span class="math inline">\(1011101\)</span> dan <span class="math inline">\(1001001\)</span>.</li><li>Pada graf siklus <span class="math inline">\(C_6\)</span> dengan jarak lintasan terpendek, tentukan <span class="math inline">\(B(v,2)\)</span> untuk suatu titik <span class="math inline">\(v\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Topologi metrik</p><ol start="8"><li>Tunjukkan bahwa metrik diskrit membangun topologi diskrit.</li><li>Tunjukkan bahwa setiap metrik pada himpunan hingga membangun topologi diskrit.</li><li>Tunjukkan bahwa bola tutup <span class="math inline">\(\{y:d(x,y)\le\varepsilon\}\)</span> tutup.</li><li>Berikan contoh bola tutup yang bukan closure dari bola buka berjari-jari sama.</li><li>Tunjukkan bahwa <span class="math inline">\(d:X\times X\to\mathbb R\)</span> kontinu.</li><li>Tunjukkan bahwa restriksi metrik pada <span class="math inline">\(A\)</span> membangun topologi subruang <span class="math inline">\(A\)</span>.</li><li>Tunjukkan bahwa himpunan tak hingga bertopologi komplemen hingga tidak termetrikkan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Perbandingan dan penerapan</p><ol start="15"><li>Buktikan <span class="math inline">\(d_2\le d_1\le\sqrt n\,d_2\)</span> pada <span class="math inline">\(\mathbb R^n\)</span>.</li><li>Tentukan diameter <span class="math inline">\([0,1]^2\)</span> terhadap <span class="math inline">\(d_1\)</span>, <span class="math inline">\(d_2\)</span>, dan <span class="math inline">\(d_\infty\)</span>.</li><li>Tentukan diameter himpunan titik sudut segienam beraturan bersisi <span class="math inline">\(1\)</span> terhadap <span class="math inline">\(d_2\)</span>.</li><li>Pada <span class="math inline">\(C[0,1]\)</span>, tunjukkan bahwa <span class="math inline">\(d_1\)</span> dan <span class="math inline">\(d_\infty\)</span> membangun topologi yang berbeda.</li><li>Pada contoh mobil polisi, mobil mana yang lebih dekat jika dipakai jarak Chebyshev?</li><li>Susun graf berbobot rute jalan antara kampus Unesa Ketintang dan Lidah Wetan, lalu tentukan jarak lintasan terpendeknya.</li></ol></div>
+<p class="note">Rujukan utama: J. R. Munkres, <i>Topology</i>, edisi ke-2, Section 20.</p>

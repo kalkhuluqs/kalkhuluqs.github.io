@@ -1,0 +1,70 @@
+<p class="intro">Di ruang metrik, definisi kekontinuan topologis bertemu kembali dengan definisi epsilon dan delta dari analisis. Barisan juga menjadi alat yang cukup kuat untuk mengenali closure dan kekontinuan. Bab ini ditutup dengan kekonvergenan seragam dan contoh ruang yang tidak termetrikkan.</p>
+<h2>Definisi Epsilon dan Delta</h2>
+<p class="lead">Kedua definisi kekontinuan setara di ruang metrik.</p>
+<div class="box thm"><p class="lb" id="teorema-12-1">Teorema 12.1 (Kriteria epsilon–delta)</p>
+<p>Misalkan <span class="math inline">\(f:X\to Y\)</span> dengan <span class="math inline">\((X,d_X)\)</span> dan <span class="math inline">\((Y,d_Y)\)</span> ruang metrik. Maka <span class="math inline">\(f\)</span> kontinu jika dan hanya jika untuk setiap <span class="math inline">\(x\in X\)</span> dan <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\delta&gt;0\)</span> sehingga <span class="math inline">\(d_X(x,y)&lt;\delta\)</span> mengakibatkan <span class="math inline">\(d_Y(f(x),f(y))&lt;\varepsilon\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(f\)</span> kontinu, maka <span class="math inline">\(f^{-1}(B(f(x),\varepsilon))\)</span> buka dan memuat <span class="math inline">\(x\)</span>, sehingga memuat suatu <span class="math inline">\(B(x,\delta)\)</span>. Sebaliknya, untuk <span class="math inline">\(V\)</span> buka dan <span class="math inline">\(x\in f^{-1}(V)\)</span>, pilih <span class="math inline">\(B(f(x),\varepsilon)\subseteq V\)</span> dan <span class="math inline">\(\delta\)</span> yang sesuai. Maka <span class="math inline">\(B(x,\delta)\subseteq f^{-1}(V)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p>
+<p>Tunjukkan bahwa <span class="math inline">\(x\mapsto d(x,a)\)</span> kontinu pada setiap ruang metrik.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ketaksamaan segitiga memberikan <span class="math inline">\(|d(x,a)-d(y,a)|\le d(x,y)\)</span>, sehingga dapat diambil <span class="math inline">\(\delta=\varepsilon\)</span>.</p>
+</details>
+</div>
+<h2>Barisan dan Closure</h2>
+<p class="lead">Di ruang termetrikkan, closure dapat dicapai dengan barisan.</p>
+<div class="box thm"><p class="lb" id="lemma-12-1">Lemma 12.1 (Lemma barisan)</p>
+<p>Misalkan <span class="math inline">\(A\subseteq X\)</span>. Jika ada barisan di <span class="math inline">\(A\)</span> yang konvergen ke <span class="math inline">\(x\)</span>, maka <span class="math inline">\(x\in\bar A\)</span>. Kebalikannya berlaku jika <span class="math inline">\(X\)</span> termetrikkan.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bagian pertama jelas karena setiap lingkungan <span class="math inline">\(x\)</span> memuat suku barisan. Untuk kebalikannya, pilih <span class="math inline">\(x_n\in B(x,1/n)\cap A\)</span>. Maka <span class="math inline">\(x_n\to x\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-12-2">Teorema 12.2 (Kekontinuan dan barisan)</p>
+<p>Jika <span class="math inline">\(f:X\to Y\)</span> kontinu dan <span class="math inline">\(x_n\to x\)</span>, maka <span class="math inline">\(f(x_n)\to f(x)\)</span>. Jika <span class="math inline">\(X\)</span> termetrikkan, kebalikannya juga berlaku.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk lingkungan <span class="math inline">\(V\)</span> dari <span class="math inline">\(f(x)\)</span>, <span class="math inline">\(f^{-1}(V)\)</span> lingkungan <span class="math inline">\(x\)</span>, sehingga memuat <span class="math inline">\(x_n\)</span> untuk <span class="math inline">\(n\)</span> besar. Sebaliknya, ambil <span class="math inline">\(A\subseteq X\)</span> dan <span class="math inline">\(x\in\bar A\)</span>. Ada <span class="math inline">\(x_n\in A\)</span> dengan <span class="math inline">\(x_n\to x\)</span>, sehingga <span class="math inline">\(f(x_n)\to f(x)\)</span> dan <span class="math inline">\(f(x)\in\overline{f(A)}\)</span>. Jadi <span class="math inline">\(f(\bar A)\subseteq\overline{f(A)}\)</span>.</p>
+</div>
+<h2>Operasi pada Fungsi Bernilai Real</h2>
+<p class="lead">Jumlah, hasil kali, dan hasil bagi fungsi kontinu tetap kontinu.</p>
+<div class="box thm"><p class="lb" id="teorema-12-3">Teorema 12.3 (Aljabar fungsi kontinu)</p>
+<p>Jika <span class="math inline">\(f,g:X\to\mathbb R\)</span> kontinu, maka <span class="math inline">\(f+g\)</span>, <span class="math inline">\(f-g\)</span>, dan <span class="math inline">\(f\cdot g\)</span> kontinu. Jika <span class="math inline">\(g(x)\neq0\)</span> untuk semua <span class="math inline">\(x\)</span>, maka <span class="math inline">\(f/g\)</span> kontinu.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Fungsi <span class="math inline">\(h(x)=(f(x),g(x))\)</span> kontinu ke <span class="math inline">\(\mathbb R^2\)</span>. Operasi penjumlahan, pengurangan, dan perkalian kontinu pada <span class="math inline">\(\mathbb R^2\)</span>, dan pembagian kontinu pada <span class="math inline">\(\mathbb R\times(\mathbb R\setminus\{0\})\)</span>. Fungsi yang diminta adalah komposisinya dengan <span class="math inline">\(h\)</span>.</p>
+</div>
+<h2>Kekonvergenan Seragam</h2>
+<p class="lead">Limit seragam dari fungsi kontinu tetap kontinu.</p>
+<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Konvergen seragam)</p>
+<p>Barisan fungsi <span class="math inline">\(f_n:X\to Y\)</span>, dengan <span class="math inline">\(Y\)</span> ruang metrik, <b>konvergen seragam</b> ke <span class="math inline">\(f\)</span> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(N\)</span> sehingga <span class="math inline">\(d(f_n(x),f(x))&lt;\varepsilon\)</span> untuk semua <span class="math inline">\(n\ge N\)</span> dan semua <span class="math inline">\(x\in X\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-12-4">Teorema 12.4 (Teorema limit seragam)</p>
+<p>Misalkan <span class="math inline">\(X\)</span> ruang topologi, <span class="math inline">\(Y\)</span> ruang metrik, dan <span class="math inline">\(f_n:X\to Y\)</span> kontinu. Jika <span class="math inline">\(f_n\)</span> konvergen seragam ke <span class="math inline">\(f\)</span>, maka <span class="math inline">\(f\)</span> kontinu.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil <span class="math inline">\(x_0\in X\)</span> dan <span class="math inline">\(\varepsilon&gt;0\)</span>. Pilih <span class="math inline">\(N\)</span> dengan <span class="math inline">\(d(f_N(x),f(x))&lt;\varepsilon/3\)</span> untuk semua <span class="math inline">\(x\)</span>, lalu lingkungan <span class="math inline">\(U\)</span> dari <span class="math inline">\(x_0\)</span> dengan <span class="math inline">\(f_N(U)\subseteq B(f_N(x_0),\varepsilon/3)\)</span>. Untuk <span class="math inline">\(x\in U\)</span>, tiga suku <span class="math inline">\(d(f(x),f_N(x))\)</span>, <span class="math inline">\(d(f_N(x),f_N(x_0))\)</span>, dan <span class="math inline">\(d(f_N(x_0),f(x_0))\)</span> masing-masing kurang dari <span class="math inline">\(\varepsilon/3\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p>
+<p>Apakah <span class="math inline">\(f_n(x)=x^n\)</span> pada <span class="math inline">\([0,1]\)</span> konvergen seragam?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Limit titik demi titiknya bernilai <span class="math inline">\(0\)</span> untuk <span class="math inline">\(x&lt;1\)</span> dan <span class="math inline">\(1\)</span> untuk <span class="math inline">\(x=1\)</span>, yang tidak kontinu. Menurut <a class="xr" href="#tp-kontinu-metrik/teorema-12-4" title="Teorema 12.4, Topologi, Bab 12: Kekontinuan di Ruang Metrik">teorema limit seragam</a>, kekonvergenannya tidak seragam.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/tp12-1.svg" alt="Grafik x pangkat n pada [0,1] untuk beberapa n"><figcaption>Grafik <span class="math inline">\(x^n\)</span> untuk <span class="math inline">\(n=1,2,4,8,30\)</span>. Limitnya melompat di <span class="math inline">\(x=1\)</span>.</figcaption></figure>
+<h2>Ruang yang Tidak Termetrikkan</h2>
+<p class="lead"><a class="xr" href="#tp-kontinu-metrik/lemma-12-1" title="Lemma 12.1, Topologi, Bab 12: Kekontinuan di Ruang Metrik">Lemma barisan</a> menjadi alat untuk membuktikan ketidaktermetrikkan.</p>
+<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbb R^\omega\)</span> dengan topologi kotak tidak termetrikkan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(A\)</span> himpunan barisan yang semua sukunya positif. Titik <span class="math inline">\(\mathbf 0\)</span> berada di <span class="math inline">\(\bar A\)</span>, karena setiap anggota basis di sekitar <span class="math inline">\(\mathbf 0\)</span> memuat barisan positif. Ambil barisan <span class="math inline">\(\mathbf a_n\)</span> di <span class="math inline">\(A\)</span> dan pilih interval <span class="math inline">\((-\varepsilon_n,\varepsilon_n)\)</span> dengan <span class="math inline">\(\varepsilon_n\)</span> kurang dari koordinat ke-<span class="math inline">\(n\)</span> dari <span class="math inline">\(\mathbf a_n\)</span>. Kotak <span class="math inline">\(\prod(-\varepsilon_n,\varepsilon_n)\)</span> tidak memuat satu pun <span class="math inline">\(\mathbf a_n\)</span>. Jadi tidak ada barisan di <span class="math inline">\(A\)</span> yang konvergen ke <span class="math inline">\(\mathbf 0\)</span>, sehingga <a class="xr" href="#tp-kontinu-metrik/lemma-12-1" title="Lemma 12.1, Topologi, Bab 12: Kekontinuan di Ruang Metrik">lemma barisan</a> gagal.</p>
+</details>
+</div>
+<p>Dengan argumen sejenis dapat ditunjukkan bahwa <span class="math inline">\(\mathbb R^J\)</span> dengan topologi hasil kali tidak termetrikkan jika <span class="math inline">\(J\)</span> tak terhitung.</p>
+<h2>Latihan</h2>
+<p class="lead">Gabungkan argumen epsilon, lingkungan, dan barisan.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Epsilon dan delta</p><ol start="1"><li>Buktikan dengan definisi epsilon–delta bahwa <span class="math inline">\(f(x)=3x-2\)</span> kontinu.</li><li>Buktikan bahwa <span class="math inline">\(x\mapsto x^2\)</span> kontinu di setiap titik.</li><li>Buktikan bahwa fungsi Lipschitz antara ruang metrik kontinu.</li><li>Tunjukkan bahwa <span class="math inline">\(x\mapsto d(x,A)=\inf_{a\in A}d(x,a)\)</span> kontinu.</li><li>Tunjukkan bahwa <span class="math inline">\(x\in\bar A\)</span> jika dan hanya jika <span class="math inline">\(d(x,A)=0\)</span>.</li><li>Buktikan bahwa penjumlahan <span class="math inline">\(\mathbb R^2\to\mathbb R\)</span> kontinu.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–13: Barisan</p><ol start="7"><li>Gunakan barisan untuk menunjukkan fungsi tangga satuan tidak kontinu di <span class="math inline">\(0\)</span>.</li><li>Buktikan bahwa limit barisan di ruang metrik tunggal.</li><li>Gunakan <a class="xr" href="#tp-kontinu-metrik/lemma-12-1" title="Lemma 12.1, Topologi, Bab 12: Kekontinuan di Ruang Metrik">lemma barisan</a> untuk menunjukkan <span class="math inline">\(\bar{\mathbb Q}=\mathbb R\)</span>.</li><li>Tentukan closure <span class="math inline">\(\{(1/m,1/n):m,n\in\mathbb Z_+\}\)</span> di <span class="math inline">\(\mathbb R^2\)</span>.</li><li>Jika <span class="math inline">\(x_n\to x\)</span> dan <span class="math inline">\(y_n\to y\)</span> di ruang metrik, buktikan <span class="math inline">\(d(x_n,y_n)\to d(x,y)\)</span>.</li><li>Di <span class="math inline">\(\mathbb R^J\)</span> dengan <span class="math inline">\(J\)</span> tak terhitung, misalkan <span class="math inline">\(A\)</span> himpunan titik yang koordinatnya <span class="math inline">\(1\)</span> kecuali pada hingga banyak indeks bernilai <span class="math inline">\(0\)</span>. Tunjukkan <span class="math inline">\(\mathbf 0\in\bar A\)</span> tetapi tidak ada barisan di <span class="math inline">\(A\)</span> yang konvergen ke <span class="math inline">\(\mathbf 0\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(x_n\to x\)</span> di <span class="math inline">\(\mathbb R_\ell\)</span> tepat ketika <span class="math inline">\(x_n\to x\)</span> di <span class="math inline">\(\mathbb R\)</span> dan <span class="math inline">\(x_n\ge x\)</span> untuk <span class="math inline">\(n\)</span> besar.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Kekonvergenan seragam</p><ol start="14"><li>Selidiki kekonvergenan seragam <span class="math inline">\(f_n(x)=x/n\)</span> pada <span class="math inline">\([0,1]\)</span> dan pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(f_n(x)=x/(1+nx^2)\)</span> konvergen seragam pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(f_n(x)=nx/(1+n^2x^2)\)</span> konvergen titik demi titik tetapi tidak seragam.</li><li>Jika <span class="math inline">\(f_n\)</span> kontinu, konvergen seragam ke <span class="math inline">\(f\)</span>, dan <span class="math inline">\(x_n\to x\)</span>, buktikan <span class="math inline">\(f_n(x_n)\to f(x)\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(f_n\to f\)</span> seragam tepat ketika <span class="math inline">\(f_n\to f\)</span> terhadap metrik seragam.</li><li>Berikan barisan fungsi tak kontinu yang konvergen seragam ke fungsi kontinu.</li><li>Jika setiap <span class="math inline">\(f_n\)</span> terbatas dan konvergen seragam ke <span class="math inline">\(f\)</span>, buktikan <span class="math inline">\(f\)</span> terbatas.</li></ol></div>
+<p class="note">Rujukan utama: J. R. Munkres, <i>Topology</i>, edisi ke-2, Section 21.</p>

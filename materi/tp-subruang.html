@@ -1,0 +1,73 @@
+<p class="intro">Setiap himpunan bagian dari ruang topologi mewarisi topologi dari ruang induknya. Bab ini membahas topologi subruang, basisnya, perbedaan antara buka di subruang dan buka di ruang induk, serta hubungannya dengan topologi hasil kali dan topologi urutan.</p>
+<h2>Topologi Subruang</h2>
+<p class="lead">Himpunan buka di subruang adalah irisan himpunan buka ruang induk dengan subruang itu.</p>
+<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Topologi subruang)</p>
+<p>Misalkan <span class="math inline">\((X,\mathcal T)\)</span> ruang topologi dan <span class="math inline">\(Y\subseteq X\)</span>. Koleksi
+<span class="math display">\[\mathcal T_Y=\{Y\cap U: U\in\mathcal T\}\]</span>
+disebut <b>topologi subruang</b> pada <span class="math inline">\(Y\)</span>. Dengan topologi ini, <span class="math inline">\(Y\)</span> disebut <b>subruang</b> dari <span class="math inline">\(X\)</span>.</p>
+</div>
+<p>Koleksi <span class="math inline">\(\mathcal T_Y\)</span> memang topologi, karena <span class="math inline">\(\varnothing=Y\cap\varnothing\)</span>, <span class="math inline">\(Y=Y\cap X\)</span>, <span class="math inline">\(\bigcup(Y\cap U_\alpha)=Y\cap\bigcup U_\alpha\)</span>, dan <span class="math inline">\(\bigcap_{i=1}^n(Y\cap U_i)=Y\cap\bigcap_{i=1}^nU_i\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<p>Misalkan <span class="math inline">\(X=\{a,b,c,d,e\}\)</span> dengan 
+<span class="math display">\[\begin{aligned}\mathcal T=\{&amp;\varnothing,X,\{a\},\{c,d\},\\&amp;\{a,c,d\},\{b,c,d,e\}\}\end{aligned}\]</span>
+Tentukan topologi subruang pada <span class="math inline">\(A=\{a,d,e\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Irisan <span class="math inline">\(A\)</span> dengan anggota <span class="math inline">\(\mathcal T\)</span> berturut-turut adalah <span class="math inline">\(\varnothing\)</span>, <span class="math inline">\(A\)</span>, <span class="math inline">\(\{a\}\)</span>, <span class="math inline">\(\{d\}\)</span>, <span class="math inline">\(\{a,d\}\)</span>, dan <span class="math inline">\(\{d,e\}\)</span>. Jadi
+<span class="math display">\[\mathcal T_A=\{\varnothing,A,\{a\},\{d\},\{a,d\},\{d,e\}\}.\]</span>
+Himpunan <span class="math inline">\(\{d\}\)</span> buka di <span class="math inline">\(A\)</span> tetapi tidak buka di <span class="math inline">\(X\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="lemma-5-1">Lemma 5.1 (Basis subruang)</p>
+<p>Jika <span class="math inline">\(\mathcal B\)</span> basis untuk topologi <span class="math inline">\(X\)</span>, maka <span class="math inline">\(\mathcal B_Y=\{B\cap Y: B\in\mathcal B\}\)</span> basis untuk topologi subruang pada <span class="math inline">\(Y\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(U\)</span> buka di <span class="math inline">\(X\)</span> dan <span class="math inline">\(y\in U\cap Y\)</span>. Ada <span class="math inline">\(B\in\mathcal B\)</span> dengan <span class="math inline">\(y\in B\subseteq U\)</span>, sehingga <span class="math inline">\(y\in B\cap Y\subseteq U\cap Y\)</span>. Kesimpulan mengikuti dari lemma untuk mengenali basis.</p>
+</div>
+<h2>Buka di <span class="math inline">\(Y\)</span> dan Buka di <span class="math inline">\(X\)</span></h2>
+<p class="lead">Kata "buka" harus selalu disertai keterangan relatif terhadap ruang mana.</p>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<p>Misalkan <span class="math inline">\(Y=[0,1]\cup(2,3)\)</span> sebagai subruang <span class="math inline">\(\mathbb R\)</span>. Periksa apakah <span class="math inline">\([0,1]\)</span> dan <span class="math inline">\((\tfrac12,1]\)</span> buka di <span class="math inline">\(Y\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\([0,1]=Y\cap(-\tfrac12,\tfrac32)\)</span>, sehingga buka di <span class="math inline">\(Y\)</span>, walaupun tidak buka di <span class="math inline">\(\mathbb R\)</span>. Demikian pula <span class="math inline">\((\tfrac12,1]=Y\cap(\tfrac12,\tfrac32)\)</span> buka di <span class="math inline">\(Y\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="lemma-5-2">Lemma 5.2 (Buka di dalam buka)</p>
+<p>Jika <span class="math inline">\(Y\)</span> buka di <span class="math inline">\(X\)</span> dan <span class="math inline">\(U\)</span> buka di <span class="math inline">\(Y\)</span>, maka <span class="math inline">\(U\)</span> buka di <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(U=Y\cap V\)</span> untuk suatu <span class="math inline">\(V\)</span> buka di <span class="math inline">\(X\)</span>, dan irisan dua himpunan buka bersifat buka.</p>
+</div>
+<h2>Subruang dan Hasil Kali</h2>
+<p class="lead">Membentuk hasil kali lalu mengambil subruang sama hasilnya dengan urutan sebaliknya.</p>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Hasil kali subruang)</p>
+<p>Jika <span class="math inline">\(A\)</span> subruang <span class="math inline">\(X\)</span> dan <span class="math inline">\(B\)</span> subruang <span class="math inline">\(Y\)</span>, maka topologi hasil kali pada <span class="math inline">\(A\times B\)</span> sama dengan topologi yang diwarisi <span class="math inline">\(A\times B\)</span> sebagai subruang <span class="math inline">\(X\times Y\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(U\)</span> buka di <span class="math inline">\(X\)</span> dan <span class="math inline">\(V\)</span> buka di <span class="math inline">\(Y\)</span> berlaku
+<span class="math display">\[(U\times V)\cap(A\times B)=(U\cap A)\times(V\cap B).\]</span>
+Ruas kiri adalah anggota basis umum topologi subruang, sedangkan ruas kanan anggota basis umum topologi hasil kali. Kedua basis sama.</p>
+</div>
+<h2>Subruang dan Topologi Urutan</h2>
+<p class="lead">Pada himpunan terurut, dua topologi alami pada <span class="math inline">\(Y\)</span> dapat berbeda.</p>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Misalkan <span class="math inline">\(Y=[0,1)\cup\{2\}\subseteq\mathbb R\)</span>. Bandingkan topologi subruang dan topologi urutan pada <span class="math inline">\(Y\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di topologi subruang, <span class="math inline">\(\{2\}=Y\cap(\tfrac32,\tfrac52)\)</span> buka. Di topologi urutan pada <span class="math inline">\(Y\)</span>, unsur <span class="math inline">\(2\)</span> adalah unsur terbesar, sehingga setiap anggota basis yang memuat <span class="math inline">\(2\)</span> berbentuk <span class="math inline">\((a,2]\)</span> dengan <span class="math inline">\(a\in[0,1)\)</span> dan memuat titik-titik <span class="math inline">\([0,1)\)</span> yang dekat dengan <span class="math inline">\(1\)</span>. Jadi <span class="math inline">\(\{2\}\)</span> tidak buka, sehingga kedua topologi berbeda.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Himpunan konveks)</p>
+<p>Misalkan <span class="math inline">\(X\)</span> himpunan terurut. Himpunan <span class="math inline">\(Y\subseteq X\)</span> disebut <b>konveks</b> di <span class="math inline">\(X\)</span> jika untuk setiap <span class="math inline">\(a&lt;b\)</span> di <span class="math inline">\(Y\)</span>, seluruh interval <span class="math inline">\((a,b)\)</span> di <span class="math inline">\(X\)</span> termuat dalam <span class="math inline">\(Y\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Subruang konveks)</p>
+<p>Misalkan <span class="math inline">\(X\)</span> himpunan terurut dengan topologi urutan dan <span class="math inline">\(Y\)</span> himpunan bagian konveks dengan paling sedikit dua unsur. Maka topologi urutan pada <span class="math inline">\(Y\)</span> sama dengan topologi subruang.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Irisan sinar <span class="math inline">\((a,+\infty)\)</span> dengan <span class="math inline">\(Y\)</span> adalah sinar di <span class="math inline">\(Y\)</span> jika <span class="math inline">\(a\in Y\)</span>. Jika <span class="math inline">\(a\notin Y\)</span>, maka konveksitas membuat <span class="math inline">\(a\)</span> menjadi batas bawah atau batas atas <span class="math inline">\(Y\)</span>, sehingga irisannya <span class="math inline">\(Y\)</span> atau <span class="math inline">\(\varnothing\)</span>. Hal serupa berlaku untuk sinar <span class="math inline">\((-\infty,a)\)</span>. Jadi topologi subruang termuat dalam topologi urutan. Sebaliknya, setiap sinar buka di <span class="math inline">\(Y\)</span> adalah irisan sinar di <span class="math inline">\(X\)</span> dengan <span class="math inline">\(Y\)</span>, sehingga buka di topologi subruang.</p>
+</div>
+<p>Untuk <span class="math inline">\(Y=[0,1]\times[0,1]\)</span> dengan urutan kamus, hipotesis konveks tidak terpenuhi di <span class="math inline">\(\mathbb R\times\mathbb R\)</span>, dan memang kedua topologinya berbeda: himpunan <span class="math inline">\(\{\tfrac12\}\times(\tfrac12,1]\)</span> buka di topologi subruang, tetapi tidak di topologi urutan.</p>
+<h2>Latihan</h2>
+<p class="lead">Selalu nyatakan ruang tempat suatu himpunan dikatakan buka.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Topologi subruang</p><ol start="1"><li>Untuk <span class="math inline">\(\mathcal T\)</span> pada contoh pertama, tentukan topologi subruang pada <span class="math inline">\(\{b,c,e\}\)</span>.</li><li>Tentukan topologi subruang <span class="math inline">\(\mathbb Z\subseteq\mathbb R\)</span>.</li><li>Apakah topologi subruang pada <span class="math inline">\(\{0\}\cup\{1/n\}\)</span> diskrit?</li><li>Pada <span class="math inline">\(Y=[-1,1]\)</span>, selidiki apakah buka di <span class="math inline">\(Y\)</span> dan di <span class="math inline">\(\mathbb R\)</span>: <span class="math inline">\(\{x:\tfrac12&lt;|x|&lt;1\}\)</span>, <span class="math inline">\(\{x:\tfrac12&lt;|x|\le1\}\)</span>, <span class="math inline">\(\{x:\tfrac12\le|x|&lt;1\}\)</span>.</li><li>Tunjukkan bahwa subruang dari suatu subruang <span class="math inline">\(X\)</span> adalah subruang <span class="math inline">\(X\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\{q\in\mathbb Q: q^2&lt;2\}\)</span> buka sekaligus tutup di <span class="math inline">\(\mathbb Q\)</span>.</li><li>Jika <span class="math inline">\(X\)</span> bertopologi komplemen hingga, tunjukkan bahwa subruangnya juga bertopologi komplemen hingga.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Buka relatif</p><ol start="8"><li>Berikan contoh himpunan yang buka di <span class="math inline">\(Y\)</span> tetapi tidak buka dan tidak tutup di <span class="math inline">\(\mathbb R\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(Y\)</span> buka di <span class="math inline">\(X\)</span>, maka setiap himpunan buka di <span class="math inline">\(Y\)</span> buka di <span class="math inline">\(X\)</span>.</li><li>Berikan contoh yang menunjukkan syarat <span class="math inline">\(Y\)</span> buka pada soal sebelumnya tidak dapat dihapus.</li><li>Tentukan topologi yang diwarisi sumbu <span class="math inline">\(x\)</span> dari <span class="math inline">\(\mathbb R_\ell\times\mathbb R\)</span>.</li><li>Tentukan topologi yang diwarisi garis <span class="math inline">\(\{x\times(-x)\}\)</span> dari <span class="math inline">\(\mathbb R_\ell\times\mathbb R_\ell\)</span>.</li><li>Tentukan topologi yang diwarisi diagonal <span class="math inline">\(\{x\times x\}\)</span> dari <span class="math inline">\(\mathbb R_\ell\times\mathbb R_\ell\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Urutan dan konveksitas</p><ol start="14"><li>Apakah <span class="math inline">\([0,1)\)</span> konveks di <span class="math inline">\(\mathbb R\)</span>? Bandingkan topologi urutan dan topologi subruangnya.</li><li>Apakah <span class="math inline">\(\mathbb Q\)</span> konveks di <span class="math inline">\(\mathbb R\)</span>? Bandingkan topologi urutan dan topologi subruang pada <span class="math inline">\(\mathbb Q\)</span>.</li><li>Untuk <span class="math inline">\(Y=[0,1)\cup\{2\}\)</span>, tunjukkan ada bijeksi yang mengawetkan urutan dari <span class="math inline">\(Y\)</span> ke <span class="math inline">\([0,1]\)</span>.</li><li>Pada <span class="math inline">\(I\times I\)</span> dengan urutan kamus, buktikan <span class="math inline">\(\{\tfrac12\}\times(\tfrac12,1]\)</span> tidak buka di topologi urutan.</li><li>Tunjukkan bahwa topologi subruang <span class="math inline">\(I\times I\)</span> dari urutan kamus <span class="math inline">\(\mathbb R\times\mathbb R\)</span> lebih halus daripada topologi urutan pada <span class="math inline">\(I\times I\)</span>.</li><li>Jika <span class="math inline">\(Y\)</span> konveks di <span class="math inline">\(X\)</span> dan <span class="math inline">\(a,b\in X\)</span>, tunjukkan bahwa <span class="math inline">\((a,b)\cap Y\)</span> buka di topologi urutan <span class="math inline">\(Y\)</span>.</li><li>Tentukan topologi yang diwarisi garis <span class="math inline">\(x=0\)</span> dari <span class="math inline">\(\mathbb R\times\mathbb R\)</span> berurutan kamus.</li></ol></div>
+<p class="note">Rujukan utama: J. R. Munkres, <i>Topology</i>, edisi ke-2, Section 16.</p>

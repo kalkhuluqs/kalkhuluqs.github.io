@@ -1,0 +1,63 @@
+<p class="intro">Konsep ruang topologi mengabstraksi sifat himpunan buka pada garis real dan ruang Euclid. Yang dipertahankan hanya tiga sifat: himpunan kosong dan seluruh ruang bersifat buka, gabungan sebarang himpunan buka tetap buka, dan irisan hingga himpunan buka tetap buka. Bab ini membahas definisi topologi, contoh-contoh pokoknya, serta cara membandingkan dua topologi.</p>
+<h2>Topologi dan Ruang Topologi</h2>
+<p class="lead">Topologi adalah pilihan himpunan bagian mana yang dianggap buka.</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Topologi)</p>
+<p><b>Topologi</b> pada himpunan <span class="math inline">\(X\)</span> adalah koleksi <span class="math inline">\(\mathcal T\)</span> himpunan bagian dari <span class="math inline">\(X\)</span> yang memenuhi</p><ol><li><span class="math inline">\(\varnothing\in\mathcal T\)</span> dan <span class="math inline">\(X\in\mathcal T\)</span>;</li><li>gabungan anggota setiap subkoleksi dari <span class="math inline">\(\mathcal T\)</span> berada di <span class="math inline">\(\mathcal T\)</span>;</li><li>irisan anggota setiap subkoleksi hingga tak kosong dari <span class="math inline">\(\mathcal T\)</span> berada di <span class="math inline">\(\mathcal T\)</span>.</li></ol><p>Pasangan <span class="math inline">\((X,\mathcal T)\)</span> disebut <b>ruang topologi</b>.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Himpunan buka dan himpunan tutup)</p>
+<p>Himpunan <span class="math inline">\(U\subseteq X\)</span> disebut <b>buka</b> jika <span class="math inline">\(U\in\mathcal T\)</span>. Himpunan <span class="math inline">\(C\subseteq X\)</span> disebut <b>tutup</b> jika <span class="math inline">\(X\setminus C\)</span> buka.</p>
+</div>
+<p>Dengan induksi, syarat ketiga cukup diperiksa untuk irisan dua anggota. Perhatikan pula bahwa "tutup" bukan lawan dari "buka": sebuah himpunan dapat buka sekaligus tutup, atau tidak keduanya.</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<p>Misalkan <span class="math inline">\(X=\{a,b,c,d,e\}\)</span>. Periksa apakah
+<span class="math display">\[\begin{aligned}\mathcal T_1=\{&amp;\varnothing,X,\{a\},\{c,d\},\\&amp;\{a,c,d\},\{b,c,d,e\}\}\\[4pt]\mathcal T_2=\{&amp;\varnothing,X,\{a\},\{c,d\},\\&amp;\{a,c,d\},\{b,c,d\}\}\\[4pt]\mathcal T_3=\{&amp;\varnothing,X,\{a\},\{c,d\},\\&amp;\{a,c,d\},\{a,b,d,e\}\}\end{aligned}\]</span>
+merupakan topologi pada <span class="math inline">\(X\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\mathcal T_1\)</span> memenuhi ketiga syarat, sehingga merupakan topologi. Himpunan tutupnya adalah komplemen anggotanya, yaitu
+<span class="math display">\[X,\ \varnothing,\ \{b,c,d,e\},\ \{a,b,e\},\ \{b,e\},\ \{a\}.\]</span>
+<span class="math inline">\(\mathcal T_2\)</span> bukan topologi, karena <span class="math inline">\(\{a\}\cup\{b,c,d\}=\{a,b,c,d\}\)</span> tidak berada di <span class="math inline">\(\mathcal T_2\)</span>.
+<span class="math inline">\(\mathcal T_3\)</span> bukan topologi, karena <span class="math inline">\(\{c,d\}\cap\{a,b,d,e\}=\{d\}\)</span> tidak berada di <span class="math inline">\(\mathcal T_3\)</span>.</p>
+</details>
+</div>
+<h2>Contoh-Contoh Topologi</h2>
+<p class="lead">Satu himpunan dapat diberi banyak topologi yang berbeda.</p>
+<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Topologi diskrit dan nondiskrit)</p>
+<p>Koleksi <span class="math inline">\(\mathcal P(X)\)</span> disebut <b>topologi diskrit</b> pada <span class="math inline">\(X\)</span>. Koleksi <span class="math inline">\(\{\varnothing,X\}\)</span> disebut <b>topologi nondiskrit</b> atau topologi trivial.</p>
+</div>
+<p>Pada topologi diskrit setiap himpunan bagian buka sekaligus tutup. Pada topologi nondiskrit hanya <span class="math inline">\(\varnothing\)</span> dan <span class="math inline">\(X\)</span> yang buka, dan keduanya pula yang tutup.</p>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Topologi komplemen hingga)</p>
+<p>Koleksi <span class="math inline">\(\mathcal T_f\)</span> yang terdiri atas <span class="math inline">\(\varnothing\)</span> dan semua <span class="math inline">\(U\subseteq X\)</span> dengan <span class="math inline">\(X\setminus U\)</span> hingga merupakan topologi pada <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jelas <span class="math inline">\(\varnothing\)</span> dan <span class="math inline">\(X\)</span> berada di <span class="math inline">\(\mathcal T_f\)</span>. Misalkan <span class="math inline">\(\{U_\alpha\}\)</span> anggota tak kosong dari <span class="math inline">\(\mathcal T_f\)</span>. Menurut <a class="xr" href="#tp-himpunan-relasi/teorema-1-1" title="Teorema 1.1, Topologi, Bab 1: Himpunan dan Relasi">hukum De Morgan</a>, <span class="math inline">\(X\setminus\bigcup U_\alpha=\bigcap(X\setminus U_\alpha)\)</span>, yang hingga karena termuat dalam salah satu <span class="math inline">\(X\setminus U_\alpha\)</span>. Untuk irisan hingga, <span class="math inline">\(X\setminus\bigcap_{i=1}^n U_i=\bigcup_{i=1}^n(X\setminus U_i)\)</span> adalah gabungan hingga dari himpunan hingga. Anggota kosong tidak memengaruhi gabungan dan membuat irisan kosong.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<p>Misalkan <span class="math inline">\(\mathcal T_c\)</span> terdiri atas <span class="math inline">\(\varnothing\)</span> dan semua <span class="math inline">\(U\subseteq X\)</span> dengan <span class="math inline">\(X\setminus U\)</span> terhitung. Apakah <span class="math inline">\(\mathcal T_c\)</span> topologi? Apa yang terjadi jika <span class="math inline">\(X\)</span> terhitung?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bukti di atas tetap berlaku, karena irisan yang termuat dalam himpunan terhitung bersifat terhitung dan gabungan hingga himpunan terhitung juga terhitung. Jadi <span class="math inline">\(\mathcal T_c\)</span> topologi, disebut <b>topologi komplemen terhitung</b>. Jika <span class="math inline">\(X\)</span> terhitung, setiap komplemen terhitung, sehingga <span class="math inline">\(\mathcal T_c\)</span> sama dengan topologi diskrit.</p>
+</details>
+</div>
+<h2>Membandingkan Topologi</h2>
+<p class="lead">Topologi yang memiliki lebih banyak himpunan buka disebut lebih halus.</p>
+<div class="box def"><p class="lb" id="definisi-2-4">Definisi 2.4 (Lebih halus dan lebih kasar)</p>
+<p>Misalkan <span class="math inline">\(\mathcal T\)</span> dan <span class="math inline">\(\mathcal T'\)</span> topologi pada <span class="math inline">\(X\)</span>. Jika <span class="math inline">\(\mathcal T'\supseteq\mathcal T\)</span>, maka <span class="math inline">\(\mathcal T'\)</span> disebut <b>lebih halus</b> (lebih besar) daripada <span class="math inline">\(\mathcal T\)</span>, dan <span class="math inline">\(\mathcal T\)</span> <b>lebih kasar</b> (lebih kecil) daripada <span class="math inline">\(\mathcal T'\)</span>. Jika inklusinya sejati, dipakai istilah <i>sejati lebih halus</i>. Keduanya disebut <b>terbandingkan</b> jika salah satu memuat yang lain.</p>
+</div>
+<p>Topologi nondiskrit adalah yang paling kasar dan topologi diskrit yang paling halus. Tidak semua dua topologi terbandingkan.</p>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2 (Irisan topologi)</p>
+<p>Jika <span class="math inline">\(\{\mathcal T_\alpha\}\)</span> keluarga tak kosong topologi pada <span class="math inline">\(X\)</span>, maka <span class="math inline">\(\bigcap\mathcal T_\alpha\)</span> juga topologi pada <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(\varnothing\)</span> dan <span class="math inline">\(X\)</span> berada di setiap <span class="math inline">\(\mathcal T_\alpha\)</span>. Jika sejumlah himpunan berada di setiap <span class="math inline">\(\mathcal T_\alpha\)</span>, maka gabungannya berada di setiap <span class="math inline">\(\mathcal T_\alpha\)</span>. Hal yang sama berlaku untuk irisan hingga.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<p>Tunjukkan bahwa gabungan dua topologi tidak selalu topologi, lalu tentukan topologi terkecil yang memuat keduanya untuk <span class="math inline">\(\mathcal T_1=\{\varnothing,X,\{a\}\}\)</span> dan <span class="math inline">\(\mathcal T_2=\{\varnothing,X,\{b\}\}\)</span> pada <span class="math inline">\(X=\{a,b,c\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Gabungannya memuat <span class="math inline">\(\{a\}\)</span> dan <span class="math inline">\(\{b\}\)</span> tetapi tidak memuat <span class="math inline">\(\{a,b\}\)</span>, sehingga bukan topologi. Topologi terkecil yang memuat keduanya harus memuat <span class="math inline">\(\{a,b\}\)</span>, dan koleksi <span class="math inline">\(\{\varnothing,\{a\},\{b\},\{a,b\},X\}\)</span> sudah merupakan topologi.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Gunakan definisi topologi secara langsung.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Definisi topologi</p><ol start="1"><li>Tentukan semua topologi pada <span class="math inline">\(X=\{a,b\}\)</span>.</li><li>Periksa apakah <span class="math inline">\(\{\varnothing,X,\{a\},\{b\},\{a,b\}\}\)</span> topologi pada <span class="math inline">\(X=\{a,b,c\}\)</span>.</li><li>Periksa apakah <span class="math inline">\(\{\varnothing,X,\{a,b\},\{b,c\}\}\)</span> topologi pada <span class="math inline">\(X=\{a,b,c\}\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\{\varnothing,\mathbb Z_+\}\cup\{\{1,\dots,n\}:n\in\mathbb Z_+\}\)</span> topologi pada <span class="math inline">\(\mathbb Z_+\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\{\varnothing,\mathbb R\}\cup\{(a,\infty):a\in\mathbb R\}\)</span> topologi pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Jika pada soal sebelumnya <span class="math inline">\(a\)</span> hanya boleh rasional, apakah koleksinya masih topologi? Jelaskan.</li><li>Buktikan bahwa jika setiap himpunan satu titik buka, maka topologinya diskrit.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Contoh topologi</p><ol start="8"><li>Untuk <span class="math inline">\(\mathcal T_1\)</span> pada contoh di atas, tentukan semua himpunan yang buka sekaligus tutup.</li><li>Di topologi komplemen hingga pada <span class="math inline">\(\mathbb R\)</span>, tentukan mana yang buka: <span class="math inline">\(\mathbb R\setminus\{1,2\}\)</span>, <span class="math inline">\((0,1)\)</span>, <span class="math inline">\(\mathbb R\setminus\mathbb Z\)</span>, <span class="math inline">\(\varnothing\)</span>.</li><li>Tunjukkan bahwa topologi komplemen hingga pada himpunan hingga adalah topologi diskrit.</li><li>Misalkan <span class="math inline">\(X\)</span> tak hingga. Apakah <span class="math inline">\(\{U: X\setminus U \text{ tak hingga}\}\cup\{X\}\)</span> topologi pada <span class="math inline">\(X\)</span>?</li><li>Misalkan <span class="math inline">\(p\in X\)</span>. Tunjukkan bahwa <span class="math inline">\(\varnothing\)</span> bersama semua himpunan yang memuat <span class="math inline">\(p\)</span> membentuk topologi.</li><li>Tunjukkan bahwa <span class="math inline">\(X\)</span> bersama semua himpunan yang tidak memuat <span class="math inline">\(p\)</span> juga membentuk topologi.</li><li>Untuk topologi pada soal 12 dengan <span class="math inline">\(X=\mathbb R\)</span> dan <span class="math inline">\(p=0\)</span>, tentukan semua himpunan tutupnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Perbandingan topologi</p><ol start="15"><li>Bandingkan topologi komplemen hingga dan topologi standar pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Bandingkan topologi komplemen hingga dan komplemen terhitung pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Apakah topologi komplemen terhitung terbandingkan dengan topologi standar pada <span class="math inline">\(\mathbb R\)</span>?</li><li>Tentukan topologi terkecil pada <span class="math inline">\(\{a,b,c\}\)</span> yang memuat <span class="math inline">\(\{a,b\}\)</span> dan <span class="math inline">\(\{b,c\}\)</span>.</li><li>Berikan contoh tiga topologi <span class="math inline">\(\mathcal T_1\subsetneq\mathcal T_2\subsetneq\mathcal T_3\)</span> pada <span class="math inline">\(\{a,b,c\}\)</span>.</li><li>Tentukan dua topologi pada <span class="math inline">\(\{a,b,c\}\)</span> yang tidak terbandingkan.</li></ol></div>
+<p class="note">Rujukan utama: J. R. Munkres, <i>Topology</i>, edisi ke-2, Section 12.</p>
