@@ -1,75 +1,197 @@
 <p class="intro">Fungsi rasional adalah hasil bagi dua polinomial. Integral fungsi rasional sederhana seperti <span class="math inline">\(1/(x-2)\)</span> atau <span class="math inline">\(1/(x^2+4)\)</span> sudah ada di tabel, tetapi integral seperti <span class="math inline">\(\int\frac{5x-1}{x^2-x-2}\,dx\)</span> belum. Bab ini membahas metode pecahan parsial, yaitu cara menguraikan fungsi rasional menjadi jumlah pecahan-pecahan sederhana yang masing-masing dapat diintegralkan dengan rumus dasar.</p>
-<h2>Pecahan Sejati dan Pembagian Polinomial</h2>
-<p class="lead">Metode pecahan parsial hanya berlaku untuk pecahan sejati. Karena itu, langkah pertama adalah memastikan derajat pembilang lebih kecil daripada derajat penyebut.</p>
-<p>Fungsi rasional <span class="math inline">\(f(x)=P(x)/Q(x)\)</span> disebut <b>pecahan sejati</b> jika derajat <span class="math inline">\(P\)</span> lebih kecil daripada derajat <span class="math inline">\(Q\)</span>. Jika tidak, bagi <span class="math inline">\(P\)</span> dengan <span class="math inline">\(Q\)</span> untuk memperoleh
-<span class="math display">\[\frac{P(x)}{Q(x)}=S(x)+\frac{R(x)}{Q(x)},\]</span>
-dengan <span class="math inline">\(S\)</span> polinomial hasil bagi dan <span class="math inline">\(R\)</span> sisa pembagian yang derajatnya lebih kecil daripada derajat <span class="math inline">\(Q\)</span>. Polinomial <span class="math inline">\(S\)</span> mudah diintegralkan, sehingga yang perlu diuraikan hanyalah pecahan sejati <span class="math inline">\(R/Q\)</span>.</p>
-<h2>Metode Pecahan Parsial</h2>
-<p class="lead">Setiap polinomial berkoefisien real dapat difaktorkan atas faktor linear dan faktor kuadrat yang tidak dapat difaktorkan lagi. Bentuk faktor-faktor penyebut menentukan bentuk pecahan parsialnya.</p>
-<p>Setelah penyebut <span class="math inline">\(Q(x)\)</span> difaktorkan, setiap faktornya menyumbang suku-suku berikut pada uraian pecahan parsial:</p><ul><li>faktor linear <span class="math inline">\((x-r)\)</span> yang muncul satu kali menyumbang <span class="math inline">\(\dfrac{A}{x-r}\)</span>;</li><li>faktor linear berulang <span class="math inline">\((x-r)^m\)</span> menyumbang <span class="math inline">\(\dfrac{A_1}{x-r}+\dfrac{A_2}{(x-r)^2}+\cdots+\dfrac{A_m}{(x-r)^m}\)</span>;</li><li>faktor kuadrat tak tereduksi <span class="math inline">\(x^2+px+q\)</span> (dengan <span class="math inline">\(p^2-4q\lt0\)</span>) menyumbang <span class="math inline">\(\dfrac{Bx+C}{x^2+px+q}\)</span>;</li><li>faktor kuadrat tak tereduksi berulang <span class="math inline">\((x^2+px+q)^m\)</span> menyumbang <span class="math inline">\(m\)</span> suku serupa dengan pangkat penyebut <span class="math inline">\(1,2,\ldots,m\)</span>.</li></ul>
-<p>Konstanta-konstanta <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>, dan seterusnya ditentukan dengan mengalikan kedua ruas dengan <span class="math inline">\(Q(x)\)</span>, lalu menyamakan koefisien pangkat yang sama, atau dengan memasukkan nilai-nilai <span class="math inline">\(x\)</span> yang menyederhanakan persamaan, terutama akar-akar penyebut.</p>
-<div class="box blk"><p><strong>Metode tutup Heaviside</strong></p>
-<p>Jika penyebut hanya memuat faktor linear yang berbeda, konstanta untuk faktor <span class="math inline">\((x-r)\)</span> dapat dihitung dengan cepat: tutup faktor <span class="math inline">\((x-r)\)</span> pada penyebut pecahan semula, lalu substitusikan <span class="math inline">\(x=r\)</span> ke bentuk yang tersisa. Misalnya, untuk <span class="math inline">\(\frac{5x-1}{(x-2)(x+1)}\)</span>, konstanta pada <span class="math inline">\(\frac{A}{x-2}\)</span> adalah <span class="math inline">\(\frac{5(2)-1}{2+1}=3\)</span>. Cara ini sama dengan memasukkan akar penyebut seperti pada contoh berikut.</p>
+<h2>Gagasan Pecahan Parsial</h2>
+<h3>Menguraikan Fungsi Rasional</h3>
+<p><em>Fungsi rasional</em> adalah hasil bagi dua polinomial. Pengintegralannya mudah jika fungsi itu diuraikan menjadi jumlah pecahan yang lebih sederhana.</p>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p><p>Fungsi <span class="math inline">\(\dfrac{5x-3}{x^2-2x-3}\)</span> dapat ditulis sebagai <span class="math inline">\(\dfrac2{x+1}+\dfrac3{x-3}\)</span>. Jadi, <span class="math display">\[\int\frac{5x-3}{(x+1)(x-3)}\,dx=\int\frac2{x+1}\,dx+\int\frac3{x-3}\,dx=2\ln|x+1|+3\ln|x-3|+C.\]</span></p>
 </div>
-<p class="lead">Kasus paling sederhana adalah penyebut yang terfaktor menjadi faktor-faktor linear yang berbeda.</p>
-<div class="box ex"><p class="lb" id="contoh-18-1">Contoh 18.1</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{5x-1}{x^2-x-2}\,dx\)</span>.</p>
+<p>Untuk menemukan <span class="math inline">\(2\)</span> dan <span class="math inline">\(3\)</span>, misalkan <span class="math inline">\(\dfrac{5x-3}{(x+1)(x-3)}=\dfrac A{x+1}+\dfrac B{x-3}\)</span>. Hilangkan penyebutnya: <span class="math display">\[5x-3=A(x-3)+B(x+1)=(A+B)x-3A+B.\]</span> Samakan koefisiennya: <span class="math inline">\(A+B=5\)</span> dan <span class="math inline">\(-3A+B=-3\)</span>. Jadi, <span class="math inline">\(A=2\)</span> dan <span class="math inline">\(B=3\)</span>.</p>
+<h3>Syarat Penguraian</h3>
+<ul>
+<li><p><strong>Derajat <span class="math inline">\(f\)</span> harus lebih kecil daripada derajat <span class="math inline">\(g\)</span>.</strong> Pecahannya harus sejati. Jika tidak, bagi dahulu <span class="math inline">\(f\)</span> dengan <span class="math inline">\(g\)</span>.</p></li>
+<li><p><strong>Faktor-faktor <span class="math inline">\(g(x)\)</span> harus diketahui.</strong> Secara teori, setiap polinomial dengan koefisien real dapat difaktorkan menjadi faktor linear dan faktor kuadrat yang tidak dapat difaktorkan lagi.</p></li>
+</ul>
+<div class="box blk">
+<p><strong>Faktor kuadrat yang tak tereduksi</strong></p>
+<p>Polinomial <span class="math inline">\(x^2+px+q\)</span> disebut <em>tak tereduksi</em> jika tidak dapat ditulis sebagai hasil kali dua faktor linear real, yaitu jika <span class="math inline">\(p^2-4q&lt;0\)</span>.</p>
+</div>
+<p>Contoh: <span class="math inline">\(x^2+1\)</span> dan <span class="math inline">\(x^2+2x+5\)</span> tak tereduksi, sedangkan <span class="math inline">\(x^2-2=(x-\sqrt2)(x+\sqrt2)\)</span> dapat difaktorkan.</p>
+<h3>Metode Pecahan Parsial</h3>
+<div class="box blk">
+<p><strong>Langkah-langkah untuk <span class="math inline">\(f(x)/g(x)\)</span> yang sejati</strong></p>
+<ol>
+<li><p>Untuk faktor linear <span class="math inline">\(x-r\)</span> dengan pangkat tertinggi <span class="math inline">\((x-r)^m\)</span> di <span class="math inline">\(g(x)\)</span>, tuliskan <span class="math inline">\(m\)</span> pecahan <span class="math display">\[\frac{A_1}{x-r}+\frac{A_2}{(x-r)^2}+\dots+\frac{A_m}{(x-r)^m}.\]</span></p></li>
+<li><p>Untuk faktor kuadrat tak tereduksi dengan pangkat tertinggi <span class="math inline">\((x^2+px+q)^n\)</span>, tuliskan <span class="math display">\[\frac{B_1x+C_1}{x^2+px+q}+\frac{B_2x+C_2}{(x^2+px+q)^2}+\dots+\frac{B_nx+C_n}{(x^2+px+q)^n}.\]</span></p></li>
+<li><p>Samakan <span class="math inline">\(f(x)/g(x)\)</span> dengan jumlah semua pecahan itu. Hilangkan penyebutnya, lalu susun menurut pangkat <span class="math inline">\(x\)</span>.</p></li>
+<li><p>Samakan koefisien pangkat <span class="math inline">\(x\)</span> yang bersesuaian, lalu selesaikan SPL-nya.</p></li>
+</ol>
+</div>
+<h2>Berbagai Bentuk Penyebut</h2>
+<h3>Faktor Linear yang Berbeda</h3>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{x^2+4x+1}{(x-1)(x+1)(x+3)}\,dx\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Penyebutnya <span class="math inline">\(x^2-x-2=(x-2)(x+1)\)</span>, sehingga
-<span class="math display">\[\frac{5x-1}{(x-2)(x+1)}=\frac{A}{x-2}+\frac{B}{x+1},\qquad 5x-1=A(x+1)+B(x-2).\]</span>
-Untuk <span class="math inline">\(x=2\)</span> diperoleh <span class="math inline">\(9=3A\)</span>, jadi <span class="math inline">\(A=3\)</span>. Untuk <span class="math inline">\(x=-1\)</span> diperoleh <span class="math inline">\(-6=-3B\)</span>, jadi <span class="math inline">\(B=2\)</span>. Maka
-<span class="math display">\[\int\frac{5x-1}{x^2-x-2}\,dx=3\ln\lvert x-2\rvert+2\ln\lvert x+1\rvert+C.\]</span></p>
+<p>Uraikan <span class="math inline">\(\dfrac{x^2+4x+1}{(x-1)(x+1)(x+3)}=\dfrac A{x-1}+\dfrac B{x+1}+\dfrac C{x+3}\)</span>. Maka <span class="math display">\[\begin{aligned}
+        x^2+4x+1&amp;=A(x+1)(x+3)+B(x-1)(x+3)+C(x-1)(x+1)\\
+        &amp;=(A+B+C)x^2+(4A+2B)x+(3A-3B-C).
+    
+\end{aligned}\]</span> Diperoleh <span class="math inline">\(A+B+C=1\)</span>, <span class="math inline">\(\;4A+2B=4\)</span>, <span class="math inline">\(\;3A-3B-C=1\)</span>, sehingga <span class="math inline">\(A=\frac34\)</span>, <span class="math inline">\(B=\frac12\)</span>, <span class="math inline">\(C=-\frac14\)</span>. Jadi, <span class="math display">\[\int\frac{x^2+4x+1}{(x-1)(x+1)(x+3)}\,dx=\frac34\ln|x-1|+\frac12\ln|x+1|-\frac14\ln|x+3|+K.\]</span></p>
 </details>
+<h3>Faktor Linear yang Berulang</h3>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{6x+7}{(x+2)^2}\,dx\)</span>.</p>
 </div>
-<p class="lead">Faktor linear berulang memerlukan satu suku untuk setiap pangkatnya. Contoh berikut juga memperlihatkan bahwa sebagian konstanta dapat bernilai nol.</p>
-<div class="box ex"><p class="lb" id="contoh-18-2">Contoh 18.2</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{x^2+1}{x(x-1)^2}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Tuliskan
-<span class="math display">\[\frac{x^2+1}{x(x-1)^2}=\frac{A}{x}+\frac{B}{x-1}+\frac{C}{(x-1)^2},\qquad x^2+1=A(x-1)^2+Bx(x-1)+Cx.\]</span>
-Untuk <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(A=1\)</span>. Untuk <span class="math inline">\(x=1\)</span> diperoleh <span class="math inline">\(C=2\)</span>. Koefisien <span class="math inline">\(x^2\)</span> memberikan <span class="math inline">\(1=A+B\)</span>, sehingga <span class="math inline">\(B=0\)</span>. Maka
-<span class="math display">\[\int\left(\frac1x+\frac{2}{(x-1)^2}\right)dx=\ln\lvert x\rvert-\frac{2}{x-1}+C.\]</span></p>
+<p>Faktor <span class="math inline">\((x+2)\)</span> berpangkat dua, jadi diperlukan <strong>dua</strong> pecahan: <span class="math display">\[\frac{6x+7}{(x+2)^2}=\frac A{x+2}+\frac B{(x+2)^2}\qquad\Rightarrow\qquad6x+7=A(x+2)+B=Ax+(2A+B).\]</span> Jadi, <span class="math inline">\(A=6\)</span> dan <span class="math inline">\(2A+B=7\)</span>, sehingga <span class="math inline">\(B=-5\)</span>. Maka <span class="math display">\[\begin{aligned}
+        \int\frac{6x+7}{(x+2)^2}\,dx&amp;=\int\left(\frac6{x+2}-\frac5{(x+2)^2}\right)dx\\
+        &amp;=6\int\frac{dx}{x+2}-5\int(x+2)^{-2}\,dx=6\ln|x+2|+\frac5{x+2}+C.
+    
+\end{aligned}\]</span></p>
 </details>
+<h3>Pecahan Tak Sejati</h3>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{2x^3-4x^2-x-3}{x^2-2x-3}\,dx\)</span>.</p>
 </div>
-<p class="lead">Faktor kuadrat yang tidak dapat difaktorkan menyumbang suku dengan pembilang linear. Integralnya menghasilkan logaritma dan arctan.</p>
-<div class="box ex"><p class="lb" id="contoh-18-3">Contoh 18.3</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{2x^2+x+4}{x\left(x^2+4\right)}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Tuliskan
-<span class="math display">\[\frac{2x^2+x+4}{x(x^2+4)}=\frac{A}{x}+\frac{Bx+C}{x^2+4},\qquad 2x^2+x+4=A\left(x^2+4\right)+(Bx+C)\,x.\]</span>
-Untuk <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(A=1\)</span>. Menyamakan koefisien <span class="math inline">\(x^2\)</span> memberikan <span class="math inline">\(2=A+B\)</span>, sehingga <span class="math inline">\(B=1\)</span>; koefisien <span class="math inline">\(x\)</span> memberikan <span class="math inline">\(C=1\)</span>. Maka
-<span class="math display">\[\int\left(\frac1x+\frac{x}{x^2+4}+\frac{1}{x^2+4}\right)dx=\ln\lvert x\rvert+\frac12\ln\left(x^2+4\right)+\frac12\tan^{-1}\frac x2+C.\]</span></p>
+<p>Derajat pembilang <span class="math inline">\(3\)</span>, penyebut <span class="math inline">\(2\)</span>. Bagi dahulu: <span class="math inline">\(2x^3-4x^2-x-3=2x(x^2-2x-3)+(5x-3)\)</span>. Jadi, <span class="math display">\[\frac{2x^3-4x^2-x-3}{x^2-2x-3}=2x+\frac{5x-3}{x^2-2x-3}.\]</span> Pecahan sisanya sudah diuraikan pada contoh pertama: <span class="math display">\[\begin{aligned}
+        \int\frac{2x^3-4x^2-x-3}{x^2-2x-3}\,dx&amp;=\int2x\,dx+\int\frac2{x+1}\,dx+\int\frac3{x-3}\,dx\\
+        &amp;=x^2+2\ln|x+1|+3\ln|x-3|+C.
+    
+\end{aligned}\]</span></p>
 </details>
+<h3>Faktor Kuadrat Tak Tereduksi (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{-2x+4}{(x^2+1)(x-1)^2}\,dx\)</span>.</p>
 </div>
-<h2>Pecahan Tak Sejati dan Faktor Kuadrat Umum</h2>
-<p class="lead">Jika fungsi rasionalnya bukan pecahan sejati, pembagian polinomial dilakukan terlebih dahulu.</p>
-<div class="box ex"><p class="lb" id="contoh-18-4">Contoh 18.4</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{x^3-x^2+2}{x^2-x}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pembagian memberikan <span class="math inline">\(x^3-x^2+2=x\left(x^2-x\right)+2\)</span>, sehingga
-<span class="math display">\[\frac{x^3-x^2+2}{x^2-x}=x+\frac{2}{x(x-1)}=x-\frac2x+\frac{2}{x-1}.\]</span>
-Uraian pecahan parsial pada langkah terakhir diperoleh seperti pada contoh pertama. Maka
-<span class="math display">\[\int\frac{x^3-x^2+2}{x^2-x}\,dx=\frac{x^2}{2}-2\ln\lvert x\rvert+2\ln\lvert x-1\rvert+C.\]</span></p>
+<p>Penyebutnya memuat faktor kuadrat <span class="math inline">\(x^2+1\)</span> dan faktor linear berulang <span class="math inline">\((x-1)^2\)</span>: <span class="math display">\[\frac{-2x+4}{(x^2+1)(x-1)^2}=\frac{Ax+B}{x^2+1}+\frac C{x-1}+\frac D{(x-1)^2}.\]</span> Hilangkan penyebutnya dan susun menurut pangkat <span class="math inline">\(x\)</span>: <span class="math display">\[\begin{aligned}
+        -2x+4&amp;=(Ax+B)(x-1)^2+C(x-1)(x^2+1)+D(x^2+1)\\
+        &amp;=(A+C)x^3+(-2A+B-C+D)x^2+(A-2B+C)x+(B-C+D).
+    
+\end{aligned}\]</span></p>
 </details>
+<h3>Faktor Kuadrat Tak Tereduksi (2/2)</h3>
+<p>Samakan koefisiennya: <span class="math display">\[A+C=0,\qquad-2A+B-C+D=0,\qquad A-2B+C=-2,\qquad B-C+D=4.\]</span></p>
+<ul>
+<li><p>Kurangkan persamaan keempat dari yang kedua: <span class="math inline">\(-2A=-4\)</span>, jadi <span class="math inline">\(A=2\)</span> dan <span class="math inline">\(C=-A=-2\)</span>.</p></li>
+<li><p>Dari persamaan ketiga, <span class="math inline">\(-2B=-2\)</span>, jadi <span class="math inline">\(B=1\)</span>. Dari persamaan keempat, <span class="math inline">\(D=4-B+C=1\)</span>.</p></li>
+</ul>
+<p>Jadi, <span class="math display">\[\begin{aligned}
+        \int\frac{-2x+4}{(x^2+1)(x-1)^2}\,dx&amp;=\int\left(\frac{2x}{x^2+1}+\frac1{x^2+1}-\frac2{x-1}+\frac1{(x-1)^2}\right)dx\\
+        &amp;=\ln(x^2+1)+\arctan x-2\ln|x-1|-\frac1{x-1}+K.
+    
+\end{aligned}\]</span></p>
+<h3>Faktor Kuadrat yang Berulang (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-9-6">Contoh 9.6</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{dx}{x(x^2+1)^2}\)</span>.</p>
 </div>
-<p class="lead">Jika penyebutnya berupa kuadrat tak tereduksi yang belum berbentuk <span class="math inline">\(u^2+a^2\)</span>, lengkapkan kuadratnya lalu pisahkan pembilang menjadi turunan penyebut ditambah sebuah konstanta.</p>
-<div class="box ex"><p class="lb" id="contoh-18-5">Contoh 18.5</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{x+3}{x^2+2x+5}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Lengkapkan kuadrat: <span class="math inline">\(x^2+2x+5=(x+1)^2+4\)</span>. Tulis pembilangnya sebagai <span class="math inline">\((x+1)+2\)</span>, sehingga
-<span class="math display">\[\int\frac{x+3}{x^2+2x+5}\,dx=\int\frac{x+1}{(x+1)^2+4}\,dx+\int\frac{2}{(x+1)^2+4}\,dx.\]</span>
-Integral pertama diselesaikan dengan <span class="math inline">\(u=(x+1)^2+4\)</span>, dan integral kedua dengan rumus arctan. Hasilnya
-<span class="math display">\[\frac12\ln\left(x^2+2x+5\right)+\tan^{-1}\frac{x+1}{2}+C.\]</span></p>
+<p>Bentuk uraiannya <span class="math display">\[\frac1{x(x^2+1)^2}=\frac Ax+\frac{Bx+C}{x^2+1}+\frac{Dx+E}{(x^2+1)^2}.\]</span> Kalikan dengan <span class="math inline">\(x(x^2+1)^2\)</span>: <span class="math display">\[\begin{aligned}
+        1&amp;=A(x^2+1)^2+(Bx+C)x(x^2+1)+(Dx+E)x\\
+        &amp;=(A+B)x^4+Cx^3+(2A+B+D)x^2+(C+E)x+A.
+    
+\end{aligned}\]</span> Jadi, <span class="math inline">\(A+B=0\)</span>, <span class="math inline">\(\;C=0\)</span>, <span class="math inline">\(\;2A+B+D=0\)</span>, <span class="math inline">\(\;C+E=0\)</span>, dan <span class="math inline">\(A=1\)</span>. Diperoleh <span class="math display">\[A=1,\quad B=-1,\quad C=0,\quad D=-1,\quad E=0.\]</span></p>
 </details>
+<h3>Faktor Kuadrat yang Berulang (2/2)</h3>
+<p><span class="math display">\[\begin{aligned}
+        \int\frac{dx}{x(x^2+1)^2}&amp;=\int\left(\frac1x-\frac x{x^2+1}-\frac x{(x^2+1)^2}\right)dx\\
+        &amp;=\int\frac{dx}x-\frac12\int\frac{du}u-\frac12\int\frac{du}{u^2}\quad\text{\textcolor{#4E2A1A}{$u=x^2+1$, $du=2x\,dx$}}\\
+        &amp;=\ln|x|-\frac12\ln|u|+\frac1{2u}+K\\
+        &amp;=\ln\frac{|x|}{\sqrt{x^2+1}}+\frac1{2(x^2+1)}+K
+    
+\end{aligned}\]</span> Suku berbentuk <span class="math inline">\(\dfrac{E}{(x^2+1)^2}\)</span> dengan <span class="math inline">\(E\neq0\)</span>, jika muncul, dihitung dengan substitusi <span class="math inline">\(x=\tan\theta\)</span>.</p>
+<h2>Cara Lain Menentukan Koefisien</h2>
+<h3>Metode Penutup Heaviside</h3>
+<p>Jika derajat <span class="math inline">\(f\)</span> lebih kecil daripada derajat <span class="math inline">\(g\)</span> dan <span class="math inline">\(g(x)=(x-r_1)(x-r_2)\cdots(x-r_n)\)</span> hasil kali faktor linear yang <strong>berbeda</strong>, koefisiennya dapat diperoleh dengan cepat.</p>
+<div class="box blk">
+<p><strong>Langkah-langkah</strong></p>
+<ol>
+<li><p>Tuliskan <span class="math inline">\(\dfrac{f(x)}{(x-r_1)(x-r_2)\cdots(x-r_n)}\)</span> dengan penyebut terfaktorkan.</p></li>
+<li><p>Untuk memperoleh <span class="math inline">\(A_i\)</span>, <strong>tutup</strong> faktor <span class="math inline">\((x-r_i)\)</span>, lalu ganti semua <span class="math inline">\(x\)</span> yang tersisa dengan <span class="math inline">\(r_i\)</span>.</p></li>
+<li><p>Integralkan <span class="math inline">\(\dfrac{A_1}{x-r_1}+\dfrac{A_2}{x-r_2}+\dots+\dfrac{A_n}{x-r_n}\)</span>.</p></li>
+</ol>
 </div>
-<div class="box blk"><p><strong>Ringkasan langkah</strong></p>
-<p>Untuk mengintegralkan fungsi rasional <span class="math inline">\(P/Q\)</span>: (1) jika derajat <span class="math inline">\(P\ge\)</span> derajat <span class="math inline">\(Q\)</span>, lakukan pembagian polinomial; (2) faktorkan <span class="math inline">\(Q\)</span> atas faktor linear dan kuadrat tak tereduksi; (3) tuliskan bentuk pecahan parsialnya dan tentukan konstanta-konstantanya; (4) integralkan setiap suku dengan rumus logaritma, pangkat, atau arctan.</p>
+<p><strong>Alasan</strong>: kalikan uraiannya dengan <span class="math inline">\((x-r_i)\)</span>, lalu ambil <span class="math inline">\(x=r_i\)</span>. Semua suku lain menjadi nol dan tersisa <span class="math inline">\(A_i\)</span>.</p>
+<h3>Metode Penutup: Contoh Pertama</h3>
+<div class="box ex"><p class="lb" id="contoh-9-7">Contoh 9.7</p><p>Tentukan <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> pada <span class="math inline">\(\dfrac{x^2+1}{(x-1)(x-2)(x-3)}=\dfrac A{x-1}+\dfrac B{x-2}+\dfrac C{x-3}\)</span>.</p>
 </div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tutup satu faktor setiap kali (bagian yang diwarnai). <span class="math display">\[\begin{aligned}
+        A&amp;=\frac{(1)^2+1}{\colorbox{#F5E6B3}{$(x-1)$}(1-2)(1-3)}=\frac2{(-1)(-2)}=1\quad\text{\textcolor{#4E2A1A}{$x=1$}}\\
+        B&amp;=\frac{(2)^2+1}{(2-1)\colorbox{#F5E6B3}{$(x-2)$}(2-3)}=\frac5{(1)(-1)}=-5\quad\text{\textcolor{#4E2A1A}{$x=2$}}\\
+        C&amp;=\frac{(3)^2+1}{(3-1)(3-2)\colorbox{#F5E6B3}{$(x-3)$}}=\frac{10}{(2)(1)}=5\quad\text{\textcolor{#4E2A1A}{$x=3$}}
+    
+\end{aligned}\]</span> Jadi, integralnya <span class="math inline">\(\ln|x-1|-5\ln|x-2|+5\ln|x-3|+K\)</span>.</p>
+</details>
+<h3>Metode Penutup: Contoh Kedua</h3>
+<div class="box ex"><p class="lb" id="contoh-9-8">Contoh 9.8</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{x+4}{x^3+3x^2-10x}\,dx\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(x^3+3x^2-10x=x(x-2)(x+5)\)</span>, jadi akarnya <span class="math inline">\(0\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(-5\)</span>: <span class="math display">\[A_1=\frac{0+4}{(0-2)(0+5)}=-\frac25,\quad\; A_2=\frac{2+4}{2(2+5)}=\frac37,\quad\; A_3=\frac{-5+4}{(-5)(-5-2)}=-\frac1{35}.\]</span> Jadi, <span class="math display">\[\frac{x+4}{x(x-2)(x+5)}=-\frac2{5x}+\frac3{7(x-2)}-\frac1{35(x+5)}\]</span> dan <span class="math display">\[\int\frac{x+4}{x^3+3x^2-10x}\,dx=-\frac25\ln|x|+\frac37\ln|x-2|-\frac1{35}\ln|x+5|+C.\]</span></p>
+</details>
+<h3>Menentukan Koefisien dengan Penurunan</h3>
+<div class="box ex"><p class="lb" id="contoh-9-9">Contoh 9.9</p><p>Tentukan <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> pada <span class="math inline">\(\dfrac{x-1}{(x+1)^3}=\dfrac A{x+1}+\dfrac B{(x+1)^2}+\dfrac C{(x+1)^3}\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hilangkan penyebutnya: <span class="math display">\[x-1=A(x+1)^2+B(x+1)+C.\]</span></p>
+<ul>
+<li><p>Substitusi <span class="math inline">\(x=-1\)</span> memberikan <span class="math inline">\(C=-2\)</span>.</p></li>
+<li><p>Turunkan kedua ruas terhadap <span class="math inline">\(x\)</span>: <span class="math inline">\(\;1=2A(x+1)+B\)</span>. Substitusi <span class="math inline">\(x=-1\)</span> memberikan <span class="math inline">\(B=1\)</span>.</p></li>
+<li><p>Turunkan sekali lagi: <span class="math inline">\(\;0=2A\)</span>, jadi <span class="math inline">\(A=0\)</span>.</p></li>
+</ul>
+<p>Jadi, <span class="math inline">\(\dfrac{x-1}{(x+1)^3}=\dfrac1{(x+1)^2}-\dfrac2{(x+1)^3}\)</span>. Cara ini cocok untuk faktor <strong>berulang</strong>.</p>
+</details>
+<h3>Menentukan Koefisien dengan Memilih Nilai <span class="math inline">\(x\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-9-10">Contoh 9.10</p><p>Tentukan <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> pada <span class="math inline">\(\dfrac{x^2+1}{(x-1)(x-2)(x-3)}=\dfrac A{x-1}+\dfrac B{x-2}+\dfrac C{x-3}\)</span> dengan memilih nilai-nilai <span class="math inline">\(x\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hilangkan penyebutnya: <span class="math display">\[x^2+1=A(x-2)(x-3)+B(x-1)(x-3)+C(x-1)(x-2).\]</span> Pilih nilai <span class="math inline">\(x\)</span> yang membuat sebagian besar suku menjadi nol.</p>
+<ul>
+<li><p><span class="math inline">\(x=1\)</span>: <span class="math inline">\(\;2=A(-1)(-2)\)</span>, jadi <span class="math inline">\(A=1\)</span>.</p></li>
+<li><p><span class="math inline">\(x=2\)</span>: <span class="math inline">\(\;5=B(1)(-1)\)</span>, jadi <span class="math inline">\(B=-5\)</span>.</p></li>
+<li><p><span class="math inline">\(x=3\)</span>: <span class="math inline">\(\;10=C(2)(1)\)</span>, jadi <span class="math inline">\(C=5\)</span>.</p></li>
+</ul>
+<p>Hasilnya sama dengan metode penutup. Jika nilai <span class="math inline">\(x\)</span> istimewa sudah habis, pilih nilai sederhana lain, misalnya <span class="math inline">\(x=0\)</span>.</p>
+</details>
+<h3>Rangkuman Integral Fungsi Rasional</h3>
+<figure class="tzf"><img class="tz" width="489" src="fig/pki09-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Hasil integralnya selalu tersusun dari fungsi rasional, <span class="math inline">\(\ln|x-r|\)</span>, <span class="math inline">\(\ln(x^2+px+q)\)</span>, dan <span class="math inline">\(\arctan\)</span>.</p>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
-<div class="box soal"><p class="lb">Soal 1–3: Menguraikan pecahan parsial</p><ol start="1"><li>Uraikan <span class="math inline">\(\dfrac{5x-13}{(x-3)(x-2)}\)</span> menjadi pecahan parsial.</li><li>Uraikan <span class="math inline">\(\dfrac{x+4}{x^2+x}\)</span> menjadi pecahan parsial.</li><li>Uraikan <span class="math inline">\(\dfrac{x^2+2}{(x+1)\left(x^2+1\right)}\)</span> menjadi pecahan parsial.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 4–8: Faktor linear yang berbeda</p><ol start="4"><li><span class="math inline">\(\displaystyle\int\frac{dx}{x^2-9}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{2x+1}{x^2-3x+2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x}{(x+1)(x+2)}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_2^4\frac{dx}{x^2-1}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x^2+1}{x^3-x}\,dx\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 9–12: Faktor linear berulang</p><ol start="9"><li><span class="math inline">\(\displaystyle\int\frac{x}{(x-1)^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x+3}{x(x+1)^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{x^2(x+2)}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{3x^2+1}{x(x-1)^2}\,dx\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 13–16: Faktor kuadrat tak tereduksi</p><ol start="13"><li><span class="math inline">\(\displaystyle\int\frac{dx}{x\left(x^2+1\right)}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x+1}{x^2+4x+8}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{2x^2-x+4}{x^3+4x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{x^3+1}\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 17–20: Pecahan tak sejati</p><ol start="17"><li><span class="math inline">\(\displaystyle\int\frac{x^2+3}{x-1}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x^3+1}{x^2-4}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{2x^3-5x^2+2}{x^2-2x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x^4}{x^2-1}\,dx\)</span></li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 8.5.</p>
+<div class="box soal"><p class="lb">Soal 1–2: Menguraikan dan Mengintegralkan</p>
+<ol start="1">
+<li><p>Uraikan menjadi pecahan parsial.<br />
+(a) <span class="math inline">\(\dfrac{5x-13}{(x-3)(x-2)}\)</span>     (b) <span class="math inline">\(\dfrac{x+4}{(x+1)^2}\)</span>     (c) <span class="math inline">\(\dfrac{z+1}{z^2(z-1)}\)</span>     (d) <span class="math inline">\(\dfrac{t^2+8}{t^2-5t+6}\)</span></p></li>
+<li><p>Hitunglah integral berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int\frac{dx}{1-x^2}\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int\frac{x+4}{x^2+5x-6}\,dx\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int_4^8\frac{y\,dy}{y^2-2y-3}\)</span></p>
+<p>(d) <span class="math inline">\(\displaystyle\int\frac{dt}{t^3+t^2-2t}\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int_0^1\frac{x^3\,dx}{x^2+2x+1}\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{x^2\,dx}{(x-1)(x+1)^2}\)</span></p>
+<p>(g) <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{(x+1)(x^2+1)}\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int\frac{y^2+2y+1}{(y^2+1)^2}\,dy\)</span><br />
+(i) <span class="math inline">\(\displaystyle\int\frac{x^4}{x^2-1}\,dx\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3–5: Substitusi Menjadi Fungsi Rasional</p>
+<ol start="3">
+<li><p>Hitunglah dengan substitusi yang mengubah integran menjadi fungsi rasional.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int\frac{e^t\,dt}{e^{2t}+3e^t+2}\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int\frac{\cos y\,dy}{\sin^2y+\sin y-6}\)</span></p>
+<p>  </p>
+<p>(c) <span class="math inline">\(\displaystyle\int\frac{\sqrt{x+1}}x\,dx\)</span><br />
+(d) <span class="math inline">\(\displaystyle\int\frac{dx}{x^{3/2}-\sqrt x}\)</span></p></li>
+<li><p>Selesaikan masalah nilai awal <span class="math inline">\((t^2-3t+2)\dfrac{dx}{dt}=1\)</span>, <span class="math inline">\(t&gt;2\)</span>, dengan <span class="math inline">\(x(3)=0\)</span>.</p></li>
+<li><p><strong>Pertumbuhan logistik.</strong> Penyebaran kabar di kelompok berisi <span class="math inline">\(N\)</span> orang memenuhi <span class="math inline">\(\dfrac{dx}{dt}=kx(N-x)\)</span>. Selesaikan untuk <span class="math inline">\(k=\frac1{250}\)</span>, <span class="math inline">\(N=1000\)</span>, dan <span class="math inline">\(x(0)=2\)</span>. Kapan separuh kelompok sudah mendengar kabar itu?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 6: Benar atau Salah</p>
+<ol start="6">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>Bentuk uraian <span class="math inline">\(\dfrac{x^2}{(x-1)(x+2)}\)</span> adalah <span class="math inline">\(\dfrac A{x-1}+\dfrac B{x+2}\)</span>.</p></li>
+<li><p>Bentuk uraian <span class="math inline">\(\dfrac{1}{x^2(x+3)}\)</span> adalah <span class="math inline">\(\dfrac A{x^2}+\dfrac B{x+3}\)</span>.</p></li>
+<li><p>Metode penutup berlaku untuk faktor linear yang berbeda.</p></li>
+<li><p>Faktor <span class="math inline">\(x^2-5\)</span> tak tereduksi atas bilangan real.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{2x+3}{x^2+3x+7}\,dx\)</span> dapat dihitung tanpa pecahan parsial.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{dx}{x^2+4x+13}\)</span> menghasilkan <span class="math inline">\(\arctan\)</span>.</p></li>
+</ol></li>
+</ol>
+</div>

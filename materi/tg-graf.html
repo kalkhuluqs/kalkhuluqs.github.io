@@ -1,176 +1,176 @@
 <p class="intro">Banyak persoalan sehari-hari pada dasarnya menanyakan hubungan antarobjek: kota mana yang terhubung oleh jalan raya, siapa berteman dengan siapa, atau komputer mana yang tersambung dalam sebuah jaringan. Graf adalah model matematika paling sederhana untuk hubungan semacam itu, yaitu sekumpulan titik dan sekumpulan garis yang menghubungkan pasangan titik. Bab ini membangun kosakata dasar yang dipakai di seluruh mata kuliah, mulai dari pengertian graf dan subgraf, kelas-kelas graf yang penting, cara menelusuri graf, keterhubungan dan jarak, sampai komplemen graf.</p>
-<h2>Masalah Jembatan Königsberg</h2>
-<p class="lead">Teori graf lahir dari sebuah teka-teki jalan-jalan sore, dan cara Euler memecahkannya masih menjadi pola berpikir utama dalam bidang ini.</p>
-<p>Kota Königsberg (kini Kaliningrad) dibelah oleh Sungai Pregel yang mengalir di sekitar dua pulau. Keempat daratan kota, yaitu dua tepi sungai dan dua pulau, dihubungkan oleh tujuh jembatan. Warga kota bertanya-tanya apakah seseorang dapat berjalan mengelilingi kota, melintasi setiap jembatan tepat satu kali, lalu kembali ke tempat semula.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="img/konigsberg.png" alt="Peta empat daratan kota Königsberg yang dihubungkan tujuh jembatan"><figcaption>Tujuh jembatan Königsberg yang menghubungkan empat daratan.</figcaption></figure>
-<p>Pada tahun 1736 Leonhard Euler menunjukkan bahwa perjalanan seperti itu mustahil. Kunci penyelesaiannya adalah membuang semua detail yang tidak penting: bentuk pulau, panjang jembatan, dan letak rumah tidak memengaruhi jawaban. Yang penting hanyalah daratan mana dihubungkan oleh jembatan mana. Jika setiap daratan diwakili sebuah titik dan setiap jembatan diwakili sebuah garis, teka-teki itu berubah menjadi pertanyaan tentang sebuah gambar dengan empat titik dan tujuh garis. Euler mengamati bahwa setiap kali pejalan kaki memasuki sebuah daratan ia juga harus meninggalkannya, sehingga banyak jembatan pada setiap daratan harus genap. Di Königsberg, keempat daratan memiliki banyak jembatan ganjil, sehingga perjalanan tersebut tidak mungkin dilakukan. Gagasan ini dibahas tuntas pada bab tentang graf Euler; untuk sekarang, kita perlu terlebih dahulu memberi nama yang tepat pada objek-objek yang muncul.</p>
-<h2>Graf dan Istilah Dasarnya</h2>
-<p class="lead">Abstraksi Euler di atas dirumuskan secara formal sebagai berikut.</p>
-<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Graf)</p>
-<p>Sebuah <b>graf</b> <span class="math inline">\(G\)</span> adalah pasangan terurut <span class="math inline">\(G=(V(G),E(G))\)</span>, dengan <span class="math inline">\(V(G)\)</span> himpunan berhingga tak kosong yang anggotanya disebut <b>titik</b>, dan <span class="math inline">\(E(G)\)</span> himpunan berhingga yang anggotanya disebut <b>sisi</b>. Setiap sisi menghubungkan sepasang titik, yang tidak harus berbeda.</p>
+<h2>Pengertian Graf</h2>
+<h3>Sejarah Graf</h3>
+<ul>
+<li><p>Sejarah kemunculan teori graf dilandasi oleh masalah jembatan Königsberg (Kaliningrad).</p></li>
+<li><p>Masalah tersebut berbunyi : "Apakah seseorang dapat berjalan-jalan mengelilingi kota, melintasi setiap jembatan tepat satu kali, dan kembali ke titik awal perjalanan?"</p></li>
+<li><p>Masalah ini dipecahkan oleh Euler (1736).</p>
+<figure class="tzf"><img class="tz" loading="lazy" alt="Ilustrasi" src="img/konigsberg.png"><figcaption>Jembatan Konigsberg</figcaption></figure></li>
+</ul>
+<h3>Definisi Graf</h3>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1</p><p>Graf <span class="math inline">\(G\)</span> adalah pasangan terurut dua himpunan <span class="math inline">\(G=(V(G),E(G))\)</span>, dengan <span class="math inline">\(V(G)\)</span> adalah himpunan tak kosong berhingga yang disebut himpunan titik atau <em>vertex set</em> dan <span class="math inline">\(E(G)\)</span> adalah himpunan berhingga yang anggotanya merupakan pasangan tak berurutan dari titik-titik di <span class="math inline">\(V(G)\)</span>, disebut himpunan sisi atau <em>edge set</em>.</p>
 </div>
-<p>Banyak titik <span class="math inline">\(|V(G)|\)</span> disebut <b>orde</b> graf <span class="math inline">\(G\)</span>, sedangkan banyak sisi <span class="math inline">\(|E(G)|\)</span> disebut <b>ukuran</b> graf <span class="math inline">\(G\)</span>. Graf berorde <span class="math inline">\(n\)</span> dan berukuran <span class="math inline">\(m\)</span> sering disebut graf-<span class="math inline">\((n,m)\)</span>. Graf yang hanya memiliki satu titik dan tidak memiliki sisi disebut <b>graf trivial</b>, dan graf tanpa sisi disebut <b>graf kosong</b>. Bila tidak menimbulkan kerancuan, <span class="math inline">\(V(G)\)</span> dan <span class="math inline">\(E(G)\)</span> cukup ditulis <span class="math inline">\(V\)</span> dan <span class="math inline">\(E\)</span>.</p>
-<p>Jika sisi <span class="math inline">\(e\)</span> menghubungkan titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>, kita menulis <span class="math inline">\(e=uv\)</span> dan menyebut <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> sebagai <b>titik ujung</b> sisi <span class="math inline">\(e\)</span>. Dalam keadaan ini titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> dikatakan <b>bertetangga</b> (<i>adjacent</i>), sedangkan sisi <span class="math inline">\(e\)</span> dikatakan <b>terkait</b> (<i>incident</i>) dengan <span class="math inline">\(u\)</span> dan dengan <span class="math inline">\(v\)</span>. Dua sisi yang memiliki titik ujung bersama juga disebut bertetangga. Himpunan semua tetangga sebuah titik <span class="math inline">\(v\)</span> disebut <b>persekitaran</b> <span class="math inline">\(v\)</span> dan ditulis
-<span class="math display">\[N(v)=\{u\in V(G): uv\in E(G)\}.\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
-<p>Misalkan <span class="math inline">\(V(G)=\{v_1,v_2,v_3,v_4\}\)</span> dan <span class="math inline">\(E(G)=\{e_1,e_2,e_3,e_4\}\)</span> dengan <span class="math inline">\(e_1=v_1v_2\)</span>, <span class="math inline">\(e_2=v_2v_3\)</span>, <span class="math inline">\(e_3=v_2v_4\)</span>, dan <span class="math inline">\(e_4=v_3v_4\)</span>. Tentukan orde dan ukuran <span class="math inline">\(G\)</span>, titik-titik yang bertetangga dengan <span class="math inline">\(v_4\)</span>, serta persekitaran setiap titik.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-001.svg" alt="Graf dengan empat titik v1, v2, v3, v4 dan empat sisi e1 sampai e4"><figcaption>Graf <span class="math inline">\(G\)</span> pada contoh ini.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Graf <span class="math inline">\(G\)</span> berorde <span class="math inline">\(4\)</span> dan berukuran <span class="math inline">\(4\)</span>. Titik <span class="math inline">\(v_4\)</span> bertetangga dengan <span class="math inline">\(v_2\)</span> dan <span class="math inline">\(v_3\)</span>, karena <span class="math inline">\(e_3=v_2v_4\)</span> dan <span class="math inline">\(e_4=v_3v_4\)</span>. Sisi <span class="math inline">\(e_2\)</span> terkait dengan <span class="math inline">\(v_2\)</span> dan <span class="math inline">\(v_3\)</span>. Persekitaran setiap titik adalah
-<span class="math display">\[N(v_1)=\{v_2\},\quad N(v_2)=\{v_1,v_3,v_4\},\quad N(v_3)=\{v_2,v_4\},\quad N(v_4)=\{v_2,v_3\}.\]</span></p>
-</details>
+<ul>
+<li><p>Banyak titik pada graf <span class="math inline">\(G\)</span> disebut orde dari <span class="math inline">\(G\)</span>, dinotasikan dengan <span class="math inline">\(|V(G)|\)</span>.</p></li>
+<li><p>Banyak sisi pada graf <span class="math inline">\(G\)</span> disebut ukuran dari <span class="math inline">\(G\)</span>, dinotasikan dengan <span class="math inline">\(|E(G)|\)</span>.</p></li>
+<li><p>Graf dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(m\)</span> sisi disebut graf-<span class="math inline">\((n,m)\)</span>.</p></li>
+<li><p>Graf yang tidak memiliki sisi disebut graf kosong.</p></li>
+<li><p>Graf dengan satu titik dan tanpa sisi disebut graf trivial.</p></li>
+</ul>
+<h3>Berhubungan Langsung dan Terkait</h3>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2</p><p>Misalkan <span class="math inline">\(G=(V,E)\)</span> graf. Titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> dikatakan <em>berhubungan langsung (adjacent)</em> di <span class="math inline">\(G\)</span> jika <span class="math inline">\(uv\)</span> adalah sisi di <span class="math inline">\(G\)</span>. Selanjutnya, sisi <span class="math inline">\(uv\)</span> dikatakan <em>terkait (incident)</em> dengan titik <span class="math inline">\(u\)</span> dan juga <span class="math inline">\(v\)</span>.</p>
 </div>
-<p>Definisi graf di atas membolehkan dua jenis sisi yang istimewa. Sisi yang kedua ujungnya sama disebut <b>gelung</b> (<i>loop</i>), dan dua sisi atau lebih yang menghubungkan pasangan titik yang sama disebut <b>sisi rangkap</b> (<i>multiple edges</i>). Graf Königsberg, misalnya, memiliki sisi rangkap karena dua daratan dihubungkan oleh lebih dari satu jembatan.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-002.svg" alt="Graf yang memuat gelung e6 dan sisi rangkap e4 dan e5"><figcaption>Gelung <span class="math inline">\(e_6\)</span> dan sisi rangkap <span class="math inline">\(e_4\)</span> dan <span class="math inline">\(e_5\)</span>.</figcaption></figure>
-<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Graf sederhana)</p>
-<p>Graf yang tidak memuat gelung dan tidak memuat sisi rangkap disebut <b>graf sederhana</b>. Graf yang mungkin memuat sisi rangkap atau gelung kadang disebut <b>multigraf</b>.</p>
+<ul>
+<li><p>Jika <span class="math inline">\(u,v \in V(G)\)</span> dan terdapat sisi yang menghubungkan <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>, maka sisi tersebut dapat ditulis sebagai <span class="math inline">\(e=uv \in E(G)\)</span>.</p></li>
+<li><p>Titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> disebut sebagai titik akhir sisi <span class="math inline">\(uv\in E(G)\)</span>.</p></li>
+<li><p>Himpunan semua titik yang berhubungan langsung dengan <span class="math inline">\(u\)</span> disebut persekitaran dari <span class="math inline">\(u\)</span>, dinotasikan <span class="math inline">\(N(u)=\{v\in V(G): uv\in E(G)\}\)</span>.</p></li>
+</ul>
+<p>Misalkan graf <span class="math inline">\(G=(V(G),E(G))\)</span> dengan <span class="math inline">\(V(G)=\{v_1,v_2,v_3,v_4\}\)</span> dan <span class="math inline patah">\(E(G)=\{e_1=v_1v_2,\allowbreak e_2=v_2v_3,\allowbreak e_3=v_2v_4,\allowbreak e_4=v_3v_4\}.\)</span></p>
+<figure>
+<figure class="tzf"><img class="tz" width="160" src="fig/ptg01-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figcaption>Graf <span class="math inline">\(G\)</span></figcaption>
+</figure>
+<p>Graf <span class="math inline">\(G\)</span> memiliki 4 titik dan 4 sisi. Titik <span class="math inline">\(v_4\)</span> berhubungan langsung dengan titik <span class="math inline">\(v_2\)</span> dan <span class="math inline">\(v_3\)</span>, sedangkan sisi <span class="math inline">\(e_2\)</span> terkait dengan titik <span class="math inline">\(v_2\)</span> dan <span class="math inline">\(v_3\)</span>. Sehingga <span class="math inline">\(N(v_4)=\{v_2,v_3\}\)</span>.</p>
+<h3>Gelung dan Sisi Rangkap</h3>
+<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3</p><p>Misalkan <span class="math inline">\(G\)</span> graf. Gelung atau <em>loop</em> adalah sisi yang menghubungkan suatu titik dengan dirinya sendiri. Sisi rangkap atau <em>multiple edge</em> adalah dua sisi atau lebih yang menghubungkan pasangan titik yang sama.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-003.svg" alt="Graf sederhana G di kiri dan graf tak sederhana H di kanan"><img class="tz" loading="lazy" src="fig/tg01-004.svg" alt="Graf sederhana G di kiri dan graf tak sederhana H di kanan"><figcaption>Graf sederhana <span class="math inline">\(G\)</span> (kiri) dan graf tak sederhana <span class="math inline">\(H\)</span> (kanan).</figcaption></figure>
-<p>Pada graf sederhana, setiap sisi ditentukan sepenuhnya oleh pasangan titik ujungnya, sehingga <span class="math inline">\(E(G)\)</span> dapat dipandang sebagai himpunan pasangan tak berurutan dari <span class="math inline">\(V(G)\)</span>. Sebagian besar hasil dalam mata kuliah ini dirumuskan untuk graf sederhana. Karena itu, <i>kecuali disebutkan lain, kata "graf" pada bab-bab berikutnya berarti graf sederhana</i>.</p>
+<figure class="tzf"><img class="tz" width="217" src="fig/ptg01-002.svg" alt="Ilustrasi" loading="lazy"><figcaption>Gelung (<span class="math inline">\(e_6\)</span>) dan sisi rangkap (<span class="math inline">\(e_4\)</span> dan <span class="math inline">\(e_5\)</span>)</figcaption></figure>
+<h3>Graf Sederhana</h3>
+<div class="box def"><p class="lb" id="definisi-1-4">Definisi 1.4</p><p>Graf sederhana ialah graf yang tidak memiliki gelung atau sisi rangkap.</p>
+</div>
+<figure class="tzf"><img class="tz" width="104" src="fig/ptg01-003.svg" alt="Ilustrasi" loading="lazy"> <img class="tz" width="139" src="fig/ptg01-004.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf sederhana <span class="math inline">\(G\)</span> dan graf tak sederhana <span class="math inline">\(H\)</span></figcaption></figure>
 <h2>Subgraf</h2>
-<p class="lead">Graf yang besar sering dipahami melalui bagian-bagiannya, sama seperti himpunan dipahami melalui himpunan bagiannya.</p>
-<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3 (Subgraf)</p>
-<p>Graf <span class="math inline">\(H\)</span> adalah <b>subgraf</b> dari graf <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(H\subseteq G\)</span>, jika <span class="math inline">\(V(H)\subseteq V(G)\)</span> dan <span class="math inline">\(E(H)\subseteq E(G)\)</span>. Subgraf <span class="math inline">\(H\)</span> disebut <b>subgraf rentang</b> (<i>spanning subgraph</i>) jika <span class="math inline">\(V(H)=V(G)\)</span>, dan disebut <b>subgraf sejati</b> jika <span class="math inline">\(H\ne G\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-1-5">Definisi 1.5</p><p>Misalkan <span class="math inline">\(G=(V(G),E(G))\)</span> dan <span class="math inline">\(H=(V(H),E(H))\)</span> adalah graf. Graf <span class="math inline">\(H\)</span> disebut subgraf dari <span class="math inline">\(G\)</span> jika <span class="math inline">\(V(H)\subseteq V(G)\)</span> dan <span class="math inline">\(E(H)\subseteq E(G)\)</span>.</p>
 </div>
-<p>Cara yang paling alami untuk membentuk subgraf adalah memilih sebagian titik lalu mempertahankan semua sisi di antara titik-titik tersebut. Untuk <span class="math inline">\(S\subseteq V(G)\)</span> yang tak kosong, <b>subgraf terinduksi</b> oleh <span class="math inline">\(S\)</span>, ditulis <span class="math inline">\(G[S]\)</span>, adalah subgraf dengan himpunan titik <span class="math inline">\(S\)</span> dan himpunan sisi yang memuat setiap sisi <span class="math inline">\(G\)</span> yang kedua ujungnya berada di <span class="math inline">\(S\)</span>. Dua operasi yang sangat sering dipakai adalah penghapusan titik dan penghapusan sisi. Graf <span class="math inline">\(G-v\)</span> diperoleh dengan menghapus titik <span class="math inline">\(v\)</span> beserta semua sisi yang terkait dengannya, sehingga <span class="math inline">\(G-v=G[V(G)-\{v\}]\)</span>. Graf <span class="math inline">\(G-e\)</span> diperoleh dengan menghapus sisi <span class="math inline">\(e\)</span> saja, sehingga <span class="math inline">\(G-e\)</span> merupakan subgraf rentang dari <span class="math inline">\(G\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
-<p>Gambar berikut memperlihatkan sebuah graf <span class="math inline">\(G\)</span> beserta tiga subgrafnya. Jelaskan jenis setiap subgraf.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-005.svg" alt="Graf G dan tiga subgraf H1, H2, H3"><figcaption>Graf <span class="math inline">\(G\)</span> dan subgraf <span class="math inline">\(H_1\)</span>, <span class="math inline">\(H_2\)</span>, <span class="math inline">\(H_3\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Subgraf <span class="math inline">\(H_1\)</span> memuat semua titik <span class="math inline">\(G\)</span> tetapi tidak semua sisinya, sehingga <span class="math inline">\(H_1\)</span> adalah subgraf rentang. Subgraf <span class="math inline">\(H_2\)</span> hanya memuat sebagian titik dan sebagian sisi; ada pasangan titik di <span class="math inline">\(H_2\)</span> yang bertetangga di <span class="math inline">\(G\)</span> tetapi sisinya tidak diambil, sehingga <span class="math inline">\(H_2\)</span> adalah subgraf yang bukan subgraf terinduksi. Subgraf <span class="math inline">\(H_3\)</span> memuat semua sisi <span class="math inline">\(G\)</span> di antara titik-titiknya, sehingga <span class="math inline">\(H_3\)</span> adalah subgraf terinduksi oleh himpunan titiknya.</p>
-</details>
+<ul>
+<li><p>Subgraf <span class="math inline">\(H\)</span> dari graf <span class="math inline">\(G\)</span> disebut subgraf rentang atau <em>spanning subgraph</em> jika <span class="math inline">\(V(H)=V(G).\)</span></p></li>
+<li><p>Subgraf <span class="math inline">\(H\)</span> dari graf <span class="math inline">\(G\)</span> disebut subgraf sejati jika <span class="math inline">\(H\neq G\)</span>.</p></li>
+<li><p>Subgraf <span class="math inline">\(H\)</span> dari graf <span class="math inline">\(G\)</span> disebut subgraf trivial jika <span class="math inline">\(H\)</span> hanya memuat satu titik dan tanpa sisi.</p></li>
+<li><p>Subgraf dari <span class="math inline">\(G\)</span> yang diinduksi oleh <span class="math inline">\(S\subset V(G)\)</span>, dinotasikan <span class="math inline">\(G[S]\)</span> adalah subgraf <span class="math inline">\(H\)</span> dengan <span class="math inline">\(V(H)=S\)</span> dan himpunan sisinya memuat semua sisi di <span class="math inline">\(G\)</span> dengan titik akhir di <span class="math inline">\(V\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="499" src="fig/ptg01-005.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf <span class="math inline">\(H_1\)</span> merupakan subgraf rentang dari <span class="math inline">\(G\)</span>, graf <span class="math inline">\(H_2\)</span> merupakan subgraf dari <span class="math inline">\(G\)</span>, dan <span class="math inline">\(H_3\)</span> merupakan subgraf terinduksi dari <span class="math inline">\(G\)</span></figcaption></figure>
+<h2>Jenis-Jenis Graf</h2>
+<h3>Graf Lengkap</h3>
+<div class="box def"><p class="lb" id="definisi-1-6">Definisi 1.6</p><p>Graf lengkap dengan <span class="math inline">\(n\)</span> titik, dinotasikan dengan <span class="math inline">\(K_n\)</span>, adalah graf sederhana dengan sifat bahwa setiap dua titik berbeda saling bertetangga atau terhubung langsung oleh satu sisi.</p>
 </div>
-<h2>Beberapa Kelas Graf Penting</h2>
-<p class="lead">Sejumlah graf muncul begitu sering sehingga diberi nama dan notasi sendiri. Graf-graf ini akan menjadi contoh dan contoh penyangkal di sepanjang mata kuliah.</p>
-<p>Graf sederhana berorde <span class="math inline">\(n\)</span> yang setiap dua titiknya bertetangga disebut <b>graf lengkap</b> dan ditulis <span class="math inline">\(K_n\)</span>. Sebaliknya, graf berorde <span class="math inline">\(n\)</span> tanpa sisi ditulis <span class="math inline">\(\overline{K_n}\)</span>. Karena setiap pasangan titik pada <span class="math inline">\(K_n\)</span> menyumbang tepat satu sisi, ukuran <span class="math inline">\(K_n\)</span> sama dengan banyak cara memilih dua titik dari <span class="math inline">\(n\)</span> titik.</p>
-<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1</p>
-<p>Graf lengkap <span class="math inline">\(K_n\)</span> berukuran <span class="math inline">\(\displaystyle\binom n2=\frac{n(n-1)}{2}\)</span>. Akibatnya, setiap graf sederhana berorde <span class="math inline">\(n\)</span> berukuran paling banyak <span class="math inline">\(n(n-1)/2\)</span>.</p>
+<ul>
+<li><p>Jika <span class="math inline">\(K_n\)</span> adalah graf lengkap dengan <span class="math inline">\(n\)</span> titik, maka banyak sisi pada <span class="math inline">\(K_n\)</span> adalah <span class="math inline">\(\frac{1}{2}n(n-1).\)</span></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="383" src="fig/ptg01-006.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf Lengkap</figcaption></figure>
+<h3>Graf Bipartisi</h3>
+<div class="box def"><p class="lb" id="definisi-1-7">Definisi 1.7</p><p>Graf <span class="math inline">\(G\)</span> disebut graf bipartisi jika himpunan titiknya dapat dipartisi menjadi dua himpunan tak kosong <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sehingga setiap sisi pada <span class="math inline">\(G\)</span> menghubungkan titik di <span class="math inline">\(A\)</span> dengan titik di <span class="math inline">\(B\)</span>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Sisi-sisi <span class="math inline">\(K_n\)</span> berkorespondensi satu-satu dengan himpunan bagian dua anggota dari <span class="math inline">\(V(K_n)\)</span>, dan banyak himpunan bagian seperti itu adalah <span class="math inline">\(\binom n2\)</span>. Setiap graf sederhana berorde <span class="math inline">\(n\)</span> merupakan subgraf rentang dari <span class="math inline">\(K_n\)</span>, sehingga ukurannya tidak melebihi <span class="math inline">\(\binom n2\)</span>.</p>
-</div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-006.svg" alt="Graf lengkap K1 sampai K5"><figcaption>Graf lengkap berorde kecil.</figcaption></figure>
-<p><b>Graf lintasan</b> <span class="math inline">\(P_n\)</span> adalah graf berorde <span class="math inline">\(n\)</span> yang titik-titiknya dapat diurutkan <span class="math inline">\(v_1,v_2,\ldots,v_n\)</span> sehingga sisinya tepat <span class="math inline">\(v_1v_2,v_2v_3,\ldots,v_{n-1}v_n\)</span>. Jika ditambahkan sisi <span class="math inline">\(v_nv_1\)</span> (dengan <span class="math inline">\(n\ge3\)</span>), diperoleh <b>graf sikel</b> <span class="math inline">\(C_n\)</span>. Graf <span class="math inline">\(P_n\)</span> berukuran <span class="math inline">\(n-1\)</span>, sedangkan <span class="math inline">\(C_n\)</span> berukuran <span class="math inline">\(n\)</span>.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-011.svg" alt="Graf lintasan P5 dan graf sikel C6"><figcaption>Graf lintasan <span class="math inline">\(P_5\)</span> dan graf sikel <span class="math inline">\(C_6\)</span>.</figcaption></figure>
-<p>Kelas yang sangat penting berikutnya adalah graf bipartit. Graf ini memodelkan hubungan antara dua jenis objek, misalnya pelamar dan lowongan kerja, atau mahasiswa dan mata kuliah.</p>
-<div class="box def"><p class="lb" id="definisi-1-4">Definisi 1.4 (Graf bipartit)</p>
-<p>Graf <span class="math inline">\(G\)</span> disebut <b>graf bipartit</b> jika <span class="math inline">\(V(G)\)</span> dapat dipartisi menjadi dua himpunan <span class="math inline">\(U\)</span> dan <span class="math inline">\(W\)</span>, disebut <b>partit</b>, sehingga setiap sisi <span class="math inline">\(G\)</span> menghubungkan sebuah titik di <span class="math inline">\(U\)</span> dengan sebuah titik di <span class="math inline">\(W\)</span>. Jika setiap titik di <span class="math inline">\(U\)</span> bertetangga dengan setiap titik di <span class="math inline">\(W\)</span>, dengan <span class="math inline">\(|U|=s\)</span> dan <span class="math inline">\(|W|=t\)</span>, graf tersebut disebut <b>graf bipartit lengkap</b> dan ditulis <span class="math inline">\(K_{s,t}\)</span>.</p>
-</div>
-<p>Graf <span class="math inline">\(K_{s,t}\)</span> berorde <span class="math inline">\(s+t\)</span> dan berukuran <span class="math inline">\(st\)</span>. Graf <span class="math inline">\(K_{1,t}\)</span> disebut <b>graf bintang</b>. Perlu diperhatikan bahwa definisi graf bipartit tidak mensyaratkan semua sisi antarpartit hadir; syaratnya hanya tidak ada sisi di dalam satu partit.</p>
-<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
-<p>Gambar berikut memperlihatkan graf bipartit <span class="math inline">\(G\)</span> dan graf bipartit lengkap <span class="math inline">\(K_{3,5}\)</span>. Tentukan partit <span class="math inline">\(K_{3,5}\)</span> beserta orde dan ukurannya.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-007.svg" alt="Graf bipartit G dan graf bipartit lengkap K3,5"><figcaption>Graf bipartit <span class="math inline">\(G\)</span> dan graf bipartit lengkap <span class="math inline">\(K_{3,5}\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Partit <span class="math inline">\(K_{3,5}\)</span> terdiri atas tiga titik pada baris pertama dan lima titik pada baris kedua. Setiap titik pada partit pertama bertetangga dengan kelima titik pada partit kedua, sehingga <span class="math inline">\(K_{3,5}\)</span> berorde <span class="math inline">\(3+5=8\)</span> dan berukuran <span class="math inline">\(3\cdot5=15\)</span>.</p>
-</details>
-</div>
-<p>Contoh terakhir pada bagian ini adalah <b>graf Petersen</b>, graf berorde <span class="math inline">\(10\)</span> dan berukuran <span class="math inline">\(15\)</span> yang terdiri atas sebuah sikel luar <span class="math inline">\(u_1u_2u_3u_4u_5u_1\)</span>, sebuah "bintang" dalam <span class="math inline">\(v_1v_3v_5v_2v_4v_1\)</span>, dan lima jari-jari <span class="math inline">\(u_iv_i\)</span>. Graf ini kecil tetapi memiliki banyak sifat ekstrem, sehingga sering dipakai sebagai contoh penyangkal. Kita akan bertemu lagi dengannya pada bab tentang graf Hamilton, keplanaran, dan penjodohan.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tgx-petersen.svg" alt="Graf Petersen dengan sikel luar u1 sampai u5, bintang dalam v1 sampai v5, dan lima jari-jari"><figcaption>Graf Petersen.</figcaption></figure>
+<ul>
+<li><p>Graf bipartisi <span class="math inline">\(G\)</span> disebut graf bipartisi lengkap apabila <span class="math inline">\(G\)</span> merupakan graf sederhana dan bipartisi dengan partisi <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sehingga setiap titik di <span class="math inline">\(A\)</span> berhubungan langsung dengan setiap titik di <span class="math inline">\(B\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(|A|=m\)</span> dan <span class="math inline">\(|B|=n\)</span>, maka graf bipartisi lengkap dinotasikan dengan <span class="math inline">\(K_{m,n}\)</span>.</p></li>
+<li><p>Banyaknya titik pada graf bipartisi lengkap <span class="math inline">\(K_{m,n}\)</span> adalah <span class="math inline">\(m+n\)</span>, dan banyaknya sisi adalah <span class="math inline">\(mn\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="420" src="fig/ptg01-007.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf bipartisi <span class="math inline">\(G\)</span> dan graf bipartisi lengkap <span class="math inline">\(K_{3,5}\)</span></figcaption></figure>
 <h2>Jalan, Jejak, Lintasan, Sirkuit, dan Sikel</h2>
-<p class="lead">Untuk berpindah dari satu titik ke titik lain, kita menyusuri sisi-sisi graf. Penyusuran ini dibedakan menurut boleh tidaknya titik atau sisi diulang.</p>
-<div class="box def"><p class="lb" id="definisi-1-5">Definisi 1.5 (Jalan)</p>
-<p>Sebuah <b>jalan</b> (<i>walk</i>) dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> pada graf <span class="math inline">\(G\)</span> adalah barisan berhingga titik dan sisi yang bergantian
-<span class="math display">\[W=(u=v_0,\,e_1,\,v_1,\,e_2,\,v_2,\,\ldots,\,e_k,\,v_k=v),\]</span>
-dengan <span class="math inline">\(e_i=v_{i-1}v_i\)</span> untuk setiap <span class="math inline">\(i\)</span>. Bilangan <span class="math inline">\(k\)</span>, yaitu banyak sisi yang dilalui (dengan pengulangan), disebut <b>panjang</b> jalan <span class="math inline">\(W\)</span>. Jalan <span class="math inline">\(W\)</span> disebut <b>tertutup</b> jika <span class="math inline">\(u=v\)</span> dan <b>terbuka</b> jika <span class="math inline">\(u\ne v\)</span>.</p>
+<h3>Jalan</h3>
+<div class="box def"><p class="lb" id="definisi-1-8">Definisi 1.8</p><p>Jalan atau <em>walk</em> pada graf <span class="math inline">\(G\)</span> adalah barisan bergantian antara titik dan sisi <span class="math inline">\(W=(u=v_0,e_1,v_1,e_2,v_2,\ldots,e_k,v_k=v)\)</span>, dengan setiap sisi <span class="math inline">\(e_i\)</span> menghubungkan titik <span class="math inline">\(v_{i-1}\)</span> dan <span class="math inline">\(v_i\)</span>. Jalan <span class="math inline">\(W\)</span> disebut sebagai jalan-<span class="math inline">\((u,v)\)</span>.</p>
 </div>
-<p>Pada graf sederhana, sebuah jalan cukup ditulis sebagai barisan titiknya, <span class="math inline">\(W=(v_0,v_1,\ldots,v_k)\)</span>, karena sisi di antara dua titik berurutan sudah tertentu. Jalan dengan panjang <span class="math inline">\(0\)</span> hanya terdiri atas satu titik.</p>
-<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
-<p>Gambar berikut memperlihatkan tiga jalan berbeda yang menghubungkan <span class="math inline">\(v_1\)</span> dan <span class="math inline">\(v_9\)</span> pada graf yang sama. Apa yang dapat disimpulkan dari perbandingan ketiganya?</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-008.svg" alt="Tiga jalan dari v1 ke v9 pada satu graf"><figcaption>Tiga jalan-<span class="math inline">\((v_1,v_9)\)</span> pada graf <span class="math inline">\(G\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ketiga jalan memiliki titik awal dan titik akhir yang sama, tetapi panjangnya berbeda dan sebagian di antaranya mengulang titik atau sisi. Jadi dua titik pada sebuah graf umumnya dihubungkan oleh banyak jalan, dan sebuah jalan boleh berputar-putar sebelum mencapai tujuannya. Hal inilah yang mendorong didefinisikannya jenis jalan yang lebih ketat pada definisi berikutnya.</p>
-</details>
+<ul>
+<li><p>Titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> berturut-turut disebut titik awal dan titik akhir dari <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Titik <span class="math inline">\(v_1,v_2,\dots,v_{k-1}\)</span> disebut titik interior dari <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Panjang jalan <span class="math inline">\(W\)</span> adalah banyak sisi yang dilalui oleh <span class="math inline">\(W\)</span>. Jalan dengan <span class="math inline">\(k\)</span> sisi memiliki panjang <span class="math inline">\(k\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(u\neq v\)</span>, maka <span class="math inline">\(W\)</span> disebut jalan terbuka. Jika <span class="math inline">\(u=v\)</span>, maka <span class="math inline">\(W\)</span> disebut jalan tertutup.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="262" src="fig/ptg01-008.svg" alt="Ilustrasi" loading="lazy"><figcaption>Tiga contoh jalan-<span class="math inline">\((v_1,v_9)\)</span> pada graf <span class="math inline">\(G\)</span></figcaption></figure>
+<h3>Jejak dan Lintasan</h3>
+<div class="box def"><p class="lb" id="definisi-1-9">Definisi 1.9</p><p>Misalkan <span class="math inline">\(W\)</span> adalah jalan pada <span class="math inline">\(G\)</span>.</p>
+<ul>
+<li><p>Jalan <span class="math inline">\(W\)</span> disebut jejak atau <em>trail</em> jika setiap sisi yang dilalui oleh <span class="math inline">\(W\)</span> berbeda.</p></li>
+<li><p>Jejak <span class="math inline">\(W\)</span> disebut lintasan atau <em>path</em> jika setiap titik yang dilalui berbeda.</p></li>
+</ul>
 </div>
-<div class="box def"><p class="lb" id="definisi-1-6">Definisi 1.6 (Jejak, lintasan, sirkuit, dan sikel)</p>
-<p>Jalan yang tidak mengulang sisi disebut <b>jejak</b> (<i>trail</i>), dan jalan yang tidak mengulang titik disebut <b>lintasan</b> (<i>path</i>). Jejak tertutup dengan panjang positif disebut <b>sirkuit</b>. Sirkuit <span class="math inline">\((v_0,v_1,\ldots,v_k=v_0)\)</span> dengan <span class="math inline">\(k\ge3\)</span> yang titik-titik <span class="math inline">\(v_0,v_1,\ldots,v_{k-1}\)</span> semuanya berbeda disebut <b>sikel</b>.</p>
+<figure class="tzf"><img class="tz" width="534" src="fig/ptg01-009.svg" alt="Ilustrasi" loading="lazy"><figcaption>Jejak-<span class="math inline">\((v_1,v_4)\)</span> dan lintasan-<span class="math inline">\((v_1,v_4)\)</span> pada graf <span class="math inline">\(G\)</span></figcaption></figure>
+<h3>Sirkuit dan Sikel</h3>
+<div class="box def"><p class="lb" id="definisi-1-10">Definisi 1.10</p><p>Misalkan <span class="math inline">\(W\)</span> adalah jejak pada <span class="math inline">\(G\)</span>.</p>
+<ul>
+<li><p>Jejak tertutup <span class="math inline">\(W\)</span> disebut sebagai sirkuit.</p></li>
+<li><p>Sikel <span class="math inline">\(W\)</span> merupakan jejak tertutup yang titik awal dan semua titik internalnya berbeda.</p></li>
+</ul>
 </div>
-<p>Setiap lintasan adalah jejak, karena sisi yang berulang pasti mengulang titik ujungnya. Sebaliknya, sebuah jejak dapat melewati satu titik beberapa kali asalkan melalui sisi yang berbeda. Sikel dengan panjang <span class="math inline">\(k\)</span> disebut sikel-<span class="math inline">\(k\)</span>; sikel-<span class="math inline">\(3\)</span> sering disebut segitiga.</p>
-<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
-<p>Pada gambar berikut, bandingkan jejak dan lintasan dari <span class="math inline">\(v_1\)</span> ke <span class="math inline">\(v_4\)</span>, lalu bandingkan sirkuit dan sikel pada graf yang sama.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-009.svg" alt="Jejak dan lintasan dari v1 ke v4, serta sirkuit dan sikel pada graf G"><img class="tz" loading="lazy" src="fig/tg01-010.svg" alt="Jejak dan lintasan dari v1 ke v4, serta sirkuit dan sikel pada graf G"><figcaption>Jejak dan lintasan-<span class="math inline">\((v_1,v_4)\)</span>, serta sirkuit dan sikel pada graf <span class="math inline">\(G\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Jejak pada gambar tidak mengulang sisi tetapi melewati salah satu titik dua kali, sehingga jejak tersebut bukan lintasan. Lintasannya menuju <span class="math inline">\(v_4\)</span> tanpa mengunjungi titik mana pun dua kali. Demikian pula, sirkuit pada gambar kembali ke titik awal tanpa mengulang sisi tetapi melalui satu titik lebih dari sekali, sedangkan sikelnya tidak mengulang titik selain titik awal.</p>
-</details>
+<ul>
+<li><p>Sirkuit yang memuat semua sisi <span class="math inline">\(G\)</span> disebut sirkuit Euler, dan graf <span class="math inline">\(G\)</span> yang memuat sirkuit Euler disebut graf Euler.</p></li>
+<li><p>Sikel yang memuat semua titik <span class="math inline">\(G\)</span> disebut sikel Hamilton, dan graf <span class="math inline">\(G\)</span> yang memuat sikel Hamilton disebut graf Hamilton.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="534" src="fig/ptg01-010.svg" alt="Ilustrasi" loading="lazy"><figcaption>Sirkit dan sikel pada graf <span class="math inline">\(G\)</span></figcaption></figure>
+<h3>Graf Lintasan dan Graf Sikel</h3>
+<div class="box def"><p class="lb" id="definisi-1-11">Definisi 1.11</p>
+<ul>
+<li><p>Graf lintasan <span class="math inline">\(P_n\)</span> merupakan lintasan dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(n-1\)</span> sisi.</p></li>
+<li><p>Graf sikel <span class="math inline">\(C_n\)</span> merupakan sikel dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(n\)</span> sisi.</p></li>
+</ul>
 </div>
-<p>Teorema berikut membenarkan kebiasaan untuk selalu mencari lintasan ketika yang ditanyakan hanyalah apakah dua titik dapat saling dicapai.</p>
-<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2</p>
-<p>Jika graf <span class="math inline">\(G\)</span> memuat jalan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, maka <span class="math inline">\(G\)</span> memuat lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> yang panjangnya tidak melebihi panjang jalan tersebut.</p>
+<figure class="tzf"><img class="tz" width="402" src="fig/ptg01-011.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf <span class="math inline">\(P_5\)</span> dan<span class="math inline">\(C_6\)</span></figcaption></figure>
+<h2>Graf Terhubung</h2>
+<div class="box def"><p class="lb" id="definisi-1-12">Definisi 1.12</p><p>Graf <span class="math inline">\(G\)</span> disebut graf terhubung jika untuk setiap dua titik berbeda <span class="math inline">\(u,v\in V(G)\)</span>, terdapat lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Di antara semua jalan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, pilih jalan <span class="math inline">\(W=(u=v_0,v_1,\ldots,v_k=v)\)</span> yang terpendek. Andaikan <span class="math inline">\(W\)</span> mengulang titik, misalnya <span class="math inline">\(v_i=v_j\)</span> dengan <span class="math inline">\(i&lt;j\)</span>. Dengan membuang bagian <span class="math inline">\(v_{i+1},\ldots,v_j\)</span>, diperoleh jalan <span class="math inline">\((v_0,\ldots,v_i,v_{j+1},\ldots,v_k)\)</span> dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> yang lebih pendek, bertentangan dengan pemilihan <span class="math inline">\(W\)</span>. Jadi <span class="math inline">\(W\)</span> tidak mengulang titik, sehingga <span class="math inline">\(W\)</span> adalah lintasan.</p>
+<ul>
+<li><p>Jika ada dua titik yang tidak dapat dihubungkan oleh lintasan, maka graf tersebut tidak terhubung.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="362" src="fig/ptg01-012.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf terhubung <span class="math inline">\(G\)</span> dan graf tak terhubung <span class="math inline">\(H\)</span></figcaption></figure>
+<h3>Komponen Graf</h3>
+<div class="box def"><p class="lb" id="definisi-1-13">Definisi 1.13</p><p>Komponen graf adalah subgraf terhubung maksimal dari suatu graf.</p>
 </div>
-<h2>Keterhubungan, Komponen, dan Jarak</h2>
-<p class="lead">Dengan konsep lintasan, kita dapat menanyakan apakah setiap titik dapat mencapai titik lainnya dan seberapa jauh jaraknya.</p>
-<div class="box def"><p class="lb" id="definisi-1-7">Definisi 1.7 (Graf terhubung)</p>
-<p>Dua titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> dikatakan <b>terhubung</b> jika <span class="math inline">\(G\)</span> memuat lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>. Graf <span class="math inline">\(G\)</span> disebut <b>graf terhubung</b> jika setiap dua titiknya terhubung; jika tidak, <span class="math inline">\(G\)</span> disebut <b>tak terhubung</b>.</p>
-</div>
-<p>Relasi "terhubung" bersifat refleksif (lintasan dengan panjang <span class="math inline">\(0\)</span>), simetris (lintasan dapat dibalik), dan transitif (menurut [[jalan-lintasan]], gabungan lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> dan dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(w\)</span> adalah jalan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span> yang memuat lintasan). Jadi relasi ini adalah relasi ekuivalen pada <span class="math inline">\(V(G)\)</span>. Subgraf yang diinduksi oleh setiap kelas ekuivalensinya disebut <b>komponen</b> <span class="math inline">\(G\)</span>. Dengan kata lain, komponen adalah subgraf terhubung yang tidak termuat dalam subgraf terhubung lain yang lebih besar. Banyak komponen <span class="math inline">\(G\)</span> ditulis <span class="math inline">\(k(G)\)</span>; graf <span class="math inline">\(G\)</span> terhubung tepat ketika <span class="math inline">\(k(G)=1\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p>
-<p>Gambar berikut memperlihatkan graf terhubung <span class="math inline">\(G\)</span> dan graf tak terhubung <span class="math inline">\(H\)</span>. Jelaskan perbedaannya.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-012.svg" alt="Graf terhubung G dan graf tak terhubung H"><figcaption>Graf terhubung <span class="math inline">\(G\)</span> dan graf tak terhubung <span class="math inline">\(H\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada <span class="math inline">\(G\)</span>, setiap titik dapat dicapai dari titik lain melalui sisi-sisi graf, sehingga <span class="math inline">\(G\)</span> hanya memiliki satu komponen. Pada <span class="math inline">\(H\)</span>, terdapat dua kelompok titik yang tidak dihubungkan oleh sisi mana pun, sehingga tidak ada lintasan dari kelompok yang satu ke kelompok yang lain. Kedua kelompok tersebut adalah komponen <span class="math inline">\(H\)</span>, sehingga <span class="math inline">\(k(H)=2\)</span>.</p>
-</details>
-</div>
-<p>Pada graf terhubung, panjang lintasan memberikan ukuran kedekatan antartitik.</p>
-<div class="box def"><p class="lb" id="definisi-1-8">Definisi 1.8 (Jarak, eksentrisitas, radius, dan diameter)</p>
-<p>Misalkan <span class="math inline">\(G\)</span> graf terhubung. <b>Jarak</b> <span class="math inline">\(d(u,v)\)</span> adalah panjang lintasan terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>. <b>Eksentrisitas</b> titik <span class="math inline">\(v\)</span> adalah <span class="math inline">\(e(v)=\max\{d(v,x):x\in V(G)\}\)</span>. <b>Radius</b> dan <b>diameter</b> <span class="math inline">\(G\)</span> berturut-turut adalah
-<span class="math display">\[\operatorname{rad}(G)=\min_{v\in V(G)}e(v),\qquad \operatorname{diam}(G)=\max_{v\in V(G)}e(v).\]</span>
-Titik dengan eksentrisitas sama dengan radius disebut <b>titik pusat</b>, dan himpunan titik pusat disebut <b>pusat</b> <span class="math inline">\(G\)</span>.</p>
-</div>
-<p>Jarak memenuhi ketiga aksioma metrik: <span class="math inline">\(d(u,v)\ge0\)</span> dengan kesamaan tepat ketika <span class="math inline">\(u=v\)</span>, <span class="math inline">\(d(u,v)=d(v,u)\)</span>, dan <span class="math inline">\(d(u,w)\le d(u,v)+d(v,w)\)</span>. Ketaksamaan segitiga berlaku karena lintasan terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> yang disambung dengan lintasan terpendek dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(w\)</span> adalah jalan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span> dengan panjang <span class="math inline">\(d(u,v)+d(v,w)\)</span>. Dari ketaksamaan segitiga juga diperoleh <span class="math inline">\(\operatorname{rad}(G)\le\operatorname{diam}(G)\le2\operatorname{rad}(G)\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p>
-<p>Tentukan radius, diameter, dan pusat graf <span class="math inline">\(P_5\)</span>, <span class="math inline">\(C_6\)</span>, <span class="math inline">\(K_{3,4}\)</span>, dan graf Petersen.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada <span class="math inline">\(P_5=(v_1,v_2,v_3,v_4,v_5)\)</span>, eksentrisitasnya berturut-turut <span class="math inline">\(4,3,2,3,4\)</span>. Jadi <span class="math inline">\(\operatorname{rad}(P_5)=2\)</span>, <span class="math inline">\(\operatorname{diam}(P_5)=4\)</span>, dan pusatnya hanya <span class="math inline">\(\{v_3\}\)</span>.</p>
-<p>Pada <span class="math inline">\(C_6\)</span>, setiap titik berjarak <span class="math inline">\(3\)</span> dari titik di seberangnya dan berjarak paling banyak <span class="math inline">\(3\)</span> dari titik lain, sehingga semua eksentrisitas bernilai <span class="math inline">\(3\)</span>. Jadi <span class="math inline">\(\operatorname{rad}=\operatorname{diam}=3\)</span> dan pusatnya adalah seluruh titik.</p>
-<p>Pada <span class="math inline">\(K_{3,4}\)</span>, dua titik pada partit berbeda berjarak <span class="math inline">\(1\)</span>, sedangkan dua titik pada partit yang sama berjarak <span class="math inline">\(2\)</span>. Semua eksentrisitas bernilai <span class="math inline">\(2\)</span>, sehingga <span class="math inline">\(\operatorname{rad}=\operatorname{diam}=2\)</span>.</p>
-<p>Pada graf Petersen, dua titik yang tidak bertetangga selalu memiliki tepat satu tetangga bersama. Misalnya <span class="math inline">\(u_1\)</span> dan <span class="math inline">\(u_3\)</span> sama-sama bertetangga dengan <span class="math inline">\(u_2\)</span>, sedangkan <span class="math inline">\(u_1\)</span> dan <span class="math inline">\(v_3\)</span> sama-sama bertetangga dengan <span class="math inline">\(v_1\)</span>. Jadi setiap dua titik berjarak paling banyak <span class="math inline">\(2\)</span>, dan graf Petersen memiliki radius dan diameter <span class="math inline">\(2\)</span>.</p>
-</details>
-</div>
-<h2>Karakterisasi Graf Bipartit</h2>
-<p class="lead">Memeriksa definisi graf bipartit secara langsung berarti mencoba banyak sekali partisi. Teorema berikut memberikan kriteria yang jauh lebih mudah diperiksa.</p>
-<p>Pada graf bipartit, setiap langkah sepanjang sisi berpindah dari satu partit ke partit yang lain. Akibatnya, setiap jalan tertutup harus melakukan perpindahan dalam jumlah genap, sehingga graf bipartit tidak mungkin memuat sikel ganjil. Yang mengejutkan, syarat perlu ini juga merupakan syarat cukup.</p>
-<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Karakterisasi graf bipartit)</p>
-<p>Graf tak trivial <span class="math inline">\(G\)</span> adalah graf bipartit jika dan hanya jika <span class="math inline">\(G\)</span> tidak memuat sikel dengan panjang ganjil.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Syarat perlu telah dijelaskan di atas. Untuk syarat cukup, misalkan <span class="math inline">\(G\)</span> tidak memuat sikel ganjil. Cukup dibuktikan bahwa setiap komponen <span class="math inline">\(G\)</span> bipartit, sehingga kita boleh mengasumsikan <span class="math inline">\(G\)</span> terhubung. Pilih sebuah titik <span class="math inline">\(r\)</span>, lalu definisikan
-<span class="math display">\[U=\{x: d(r,x)\text{ genap}\},\qquad W=\{x: d(r,x)\text{ ganjil}\}.\]</span>
-Andaikan ada sisi <span class="math inline">\(xy\)</span> dengan <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> sama-sama di <span class="math inline">\(U\)</span> atau sama-sama di <span class="math inline">\(W\)</span>. Ambil lintasan terpendek <span class="math inline">\(P\)</span> dari <span class="math inline">\(r\)</span> ke <span class="math inline">\(x\)</span> dan <span class="math inline">\(Q\)</span> dari <span class="math inline">\(r\)</span> ke <span class="math inline">\(y\)</span>, dan misalkan <span class="math inline">\(z\)</span> titik terakhir yang dimiliki bersama oleh <span class="math inline">\(P\)</span> dan <span class="math inline">\(Q\)</span>. Bagian <span class="math inline">\(P\)</span> dan <span class="math inline">\(Q\)</span> sesudah <span class="math inline">\(z\)</span> bersama sisi <span class="math inline">\(xy\)</span> membentuk sikel dengan panjang
-<span class="math display">\[\bigl(d(r,x)-d(r,z)\bigr)+\bigl(d(r,y)-d(r,z)\bigr)+1.\]</span>
-Karena <span class="math inline">\(d(r,x)\)</span> dan <span class="math inline">\(d(r,y)\)</span> berparitas sama, bilangan ini ganjil, bertentangan dengan pemisalan. Jadi setiap sisi menghubungkan <span class="math inline">\(U\)</span> dan <span class="math inline">\(W\)</span>, dan <span class="math inline">\(G\)</span> bipartit.</p>
-</div>
-<p>Bukti di atas sekaligus memberikan cara praktis untuk menguji keterbipartitan: mulai dari sebuah titik, beri label "genap" dan "ganjil" lapis demi lapis menurut jaraknya, lalu periksa apakah ada sisi yang menghubungkan dua titik berlabel sama.</p>
-<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p>
-<p>Periksa apakah <span class="math inline">\(C_6\)</span>, <span class="math inline">\(C_7\)</span>, <span class="math inline">\(K_{3,5}\)</span>, dan graf Petersen merupakan graf bipartit.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Graf <span class="math inline">\(C_6\)</span> satu-satunya memuat sikel dengan panjang <span class="math inline">\(6\)</span>, sehingga bipartit, dengan partit berupa titik-titik berindeks ganjil dan berindeks genap. Graf <span class="math inline">\(C_7\)</span> merupakan sikel ganjil, sehingga tidak bipartit. Graf <span class="math inline">\(K_{3,5}\)</span> bipartit menurut definisinya. Graf Petersen memuat sikel luar <span class="math inline">\(u_1u_2u_3u_4u_5u_1\)</span> yang panjangnya <span class="math inline">\(5\)</span>, sehingga tidak bipartit.</p>
-</details>
-</div>
+<ul>
+<li><p>Suatu subgraf <span class="math inline">\(H\)</span> dari <span class="math inline">\(G\)</span> dikatakan terhubung maksimal apabila tidak ada subgraf lain selain <span class="math inline">\(G\)</span> yang memuat <span class="math inline">\(H\)</span>.</p></li>
+<li><p>Jika graf terhubung, maka graf tersebut hanya memiliki satu komponen.</p></li>
+<li><p>Jika graf tidak terhubung, maka graf tersebut memiliki lebih dari satu komponen.</p></li>
+<li><p>Komponen-komponen graf saling terpisah, yaitu tidak ada sisi yang menghubungkan titik pada komponen berbeda.</p></li>
+</ul>
 <h2>Komplemen Graf</h2>
-<p class="lead">Bagian terakhir bab ini membahas graf yang sisinya tepat merupakan "sisi yang hilang" dari graf semula.</p>
-<div class="box def"><p class="lb" id="definisi-1-9">Definisi 1.9 (Komplemen)</p>
-<p><b>Komplemen</b> graf sederhana <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(\overline{G}\)</span>, adalah graf dengan <span class="math inline">\(V(\overline G)=V(G)\)</span> sehingga dua titik berbeda bertetangga di <span class="math inline">\(\overline G\)</span> jika dan hanya jika keduanya tidak bertetangga di <span class="math inline">\(G\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-1-14">Definisi 1.14</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf sederhana dengan himpunan titik <span class="math inline">\(V(G)\)</span>. Komplemen graf <span class="math inline">\(G\)</span>, dinotasikan dengan <span class="math inline">\(\overline{G}\)</span>, adalah graf dengan himpunan titik <span class="math inline">\(V(\overline{G})=V(G)\)</span>, dan dua titik berbeda bertetangga di <span class="math inline">\(\overline{G}\)</span> jika dan hanya jika dua titik tersebut tidak bertetangga di <span class="math inline">\(G\)</span>.</p>
 </div>
-<p>Graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(\overline G\)</span> bersama-sama membentuk <span class="math inline">\(K_n\)</span>, sehingga jika <span class="math inline">\(G\)</span> berukuran <span class="math inline">\(m\)</span>, maka <span class="math inline">\(\overline G\)</span> berukuran <span class="math inline">\(\binom n2-m\)</span>. Komplemen dari <span class="math inline">\(K_n\)</span> adalah <span class="math inline">\(\overline{K_n}\)</span>, dan komplemen dari <span class="math inline">\(K_{s,t}\)</span> adalah gabungan saling lepas <span class="math inline">\(K_s\)</span> dan <span class="math inline">\(K_t\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p>
-<p>Gambar berikut memperlihatkan sebuah graf <span class="math inline">\(G\)</span> dan komplemennya. Jika <span class="math inline">\(G\)</span> berorde <span class="math inline">\(5\)</span> dan berukuran <span class="math inline">\(4\)</span>, berapa ukuran <span class="math inline">\(\overline G\)</span>?</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-013.svg" alt="Graf G dan komplemennya"><figcaption>Graf <span class="math inline">\(G\)</span> dan komplemennya <span class="math inline">\(\overline G\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ukuran <span class="math inline">\(\overline G\)</span> adalah <span class="math inline">\(\binom52-4=10-4=6\)</span>. Setiap pasangan titik yang tidak bertetangga di <span class="math inline">\(G\)</span> menjadi sisi di <span class="math inline">\(\overline G\)</span>, dan sebaliknya.</p>
-</details>
-</div>
-<p>Sebuah graf disebut <b>swakomplemen</b> jika <span class="math inline">\(G\)</span> isomorfik dengan <span class="math inline">\(\overline G\)</span>, yaitu <span class="math inline">\(\overline G\)</span> hanyalah gambar ulang dari <span class="math inline">\(G\)</span> dengan penamaan titik yang berbeda. Konsep isomorfisme dibahas rinci pada <a class="xr" href="#tg-derajat" title="Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">bab berikutnya</a>. Contoh paling sederhana adalah <span class="math inline">\(P_4\)</span>: komplemen dari lintasan <span class="math inline">\(a\,b\,c\,d\)</span> adalah lintasan <span class="math inline">\(b\,d\,a\,c\)</span>. Graf <span class="math inline">\(C_5\)</span> juga swakomplemen, karena komplemennya adalah "bintang dalam" yang juga merupakan sikel dengan panjang <span class="math inline">\(5\)</span>.</p>
+<ul>
+<li><p>Jika <span class="math inline">\(G\)</span> merupakan graf dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(m\)</span> sisi, maka <span class="math inline">\(\overline{G}\)</span> memiliki <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(\binom{n}{2}-m\)</span> sisi.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="418" src="fig/ptg01-013.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(\overline{G}\)</span></figcaption></figure>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini. Kerjakan secara mandiri terlebih dahulu sebelum mendiskusikannya.</p>
-<div class="box soal"><p class="lb">Soal 1–4: Graf, istilah dasar, dan subgraf</p><ol start="1"><li>Gambarlah graf dengan <span class="math inline">\(V=\{u,v,w,x\}\)</span> dan <span class="math inline">\(E=\{uv,vw,ux,vx\}\)</span>. Tentukan orde, ukuran, dan <span class="math inline">\(N(v)\)</span>.</li><li>Gambarlah graf dengan <span class="math inline">\(V=\{v_1,\ldots,v_5\}\)</span> dan sisi <span class="math inline">\(v_1v_2\)</span>, <span class="math inline">\(v_2v_2\)</span>, <span class="math inline">\(v_2v_3\)</span>, <span class="math inline">\(v_2v_3\)</span>, <span class="math inline">\(v_4v_5\)</span>. Apakah graf ini sederhana? Apakah terhubung?</li><li>Apakah ada graf sederhana berorde <span class="math inline">\(10\)</span> dan berukuran <span class="math inline">\(46\)</span>? Jelaskan.</li><li>Misalkan <span class="math inline">\(G\)</span> graf berorde <span class="math inline">\(n\)</span> dan berukuran <span class="math inline">\(m\)</span>. Ada berapa subgraf rentang dari <span class="math inline">\(G\)</span>? Ada berapa subgraf terinduksi dari <span class="math inline">\(G\)</span>?</li></ol></div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-015.svg" alt="Graf G untuk Soal 5"><figcaption>Graf <span class="math inline">\(G\)</span> untuk Soal 5.</figcaption></figure>
-<div class="box soal"><p class="lb">Soal 5–5: Subgraf pada graf yang diberikan</p><ol start="5"><li>Untuk graf <span class="math inline">\(G\)</span> pada gambar di atas, berikan contoh atau jelaskan mengapa contoh tersebut tidak ada: (a) subgraf yang bukan subgraf rentang; (b) subgraf rentang yang tak terhubung; (c) subgraf yang diinduksi oleh <span class="math inline">\(\{r,s,t,v\}\)</span>; (d) subgraf rentang yang tidak memuat sikel.</li></ol></div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-014.svg" alt="Beberapa graf untuk Soal 8"><figcaption>Graf-graf untuk Soal 8.</figcaption></figure>
-<div class="box soal"><p class="lb">Soal 6–9: Kelas graf khusus</p><ol start="6"><li>Gambarlah <span class="math inline">\(K_6\)</span>, <span class="math inline">\(K_{4,4}\)</span>, <span class="math inline">\(P_7\)</span>, dan <span class="math inline">\(C_7\)</span>, kemudian gambarlah komplemen masing-masing.</li><li>Buktikan bahwa graf bipartit sederhana berorde <span class="math inline">\(n\)</span> berukuran paling banyak <span class="math inline">\(n^2/4\)</span>. Untuk <span class="math inline">\(n\)</span> genap, graf manakah yang mencapai batas ini?</li><li>Tentukan manakah di antara graf pada gambar di atas yang merupakan graf bipartit. Untuk graf yang bipartit, tuliskan partitnya; untuk yang tidak, tunjukkan sebuah sikel ganjil.</li><li>Tentukan panjang sikel terpendek pada graf Petersen dan tunjukkan bahwa graf Petersen tidak memuat sikel dengan panjang <span class="math inline">\(3\)</span> maupun <span class="math inline">\(4\)</span>.</li></ol></div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg01-016.svg" alt="Graf G untuk Soal 10"><figcaption>Graf <span class="math inline">\(G\)</span> untuk Soal 10.</figcaption></figure>
-<div class="box soal"><p class="lb">Soal 10–13: Jalan, jejak, lintasan, dan sikel</p><ol start="10"><li>Untuk graf pada gambar di atas, berikan contoh atau jelaskan mengapa contoh tersebut tidak ada: (a) jejak dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(w\)</span> yang bukan lintasan; (b) lintasan dari <span class="math inline">\(r\)</span> ke <span class="math inline">\(z\)</span> dengan panjang <span class="math inline">\(2\)</span>; (c) sirkuit dengan panjang <span class="math inline">\(10\)</span>; (d) sikel dengan panjang <span class="math inline">\(8\)</span>.</li><li>Buktikan bahwa setiap jalan tertutup dengan panjang ganjil memuat sikel dengan panjang ganjil.</li><li>Tentukan banyak lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> pada <span class="math inline">\(K_4\)</span>, dengan <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> dua titik berbeda, lalu kelompokkan menurut panjangnya.</li><li>Buktikan bahwa jika setiap titik graf <span class="math inline">\(G\)</span> bertetangga dengan sedikitnya dua titik lain, maka <span class="math inline">\(G\)</span> memuat sikel.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–17: Keterhubungan, komponen, dan jarak</p><ol start="14"><li>Buktikan bahwa graf berorde <span class="math inline">\(n\)</span>, berukuran <span class="math inline">\(m\)</span>, dan memiliki <span class="math inline">\(k\)</span> komponen memenuhi <span class="math inline">\(m\ge n-k\)</span>.</li><li>Apakah ada graf berorde <span class="math inline">\(15\)</span>, berukuran <span class="math inline">\(10\)</span>, dan memiliki <span class="math inline">\(4\)</span> komponen? Jelaskan.</li><li>Buktikan bahwa jika <span class="math inline">\(G\)</span> tak terhubung, maka <span class="math inline">\(\overline G\)</span> terhubung dan <span class="math inline">\(\operatorname{diam}(\overline G)\le2\)</span>.</li><li>Tentukan radius, diameter, dan pusat dari <span class="math inline">\(P_8\)</span>, <span class="math inline">\(C_9\)</span>, <span class="math inline">\(K_{2,5}\)</span>, dan graf bintang <span class="math inline">\(K_{1,6}\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 18–20: Graf bipartit dan komplemen</p><ol start="18"><li>Buktikan bahwa graf <span class="math inline">\(G\)</span> bipartit jika dan hanya jika titik-titiknya dapat diwarnai dengan dua warna sehingga setiap dua titik bertetangga berbeda warna.</li><li>Buktikan bahwa jika <span class="math inline">\(G\)</span> graf swakomplemen berorde <span class="math inline">\(n\)</span>, maka <span class="math inline">\(n\equiv0\)</span> atau <span class="math inline">\(n\equiv1\pmod 4\)</span>.</li><li>Tentukan semua graf swakomplemen berorde <span class="math inline">\(4\)</span> dan berorde <span class="math inline">\(5\)</span>, sampai isomorfisme.</li></ol></div>
-<p class="note">Rujukan pada referensi utama: G. Chartrand dan P. Zhang, <i>A First Course in Graph Theory</i> (Dover, 2012), Bab 1 dan Bab 12; S. M. Cioabă dan M. R. Murty, <i>A First Course in Graph Theory and Combinatorics</i>, edisi ke-2 (Springer, 2022), Bab 1.</p>
+<div class="box soal"><p class="lb">Soal 1–12</p>
+<ol start="1">
+<li><p>Gambarlah graf <span class="math inline">\(G=(V,E)\)</span> jika diberikan</p>
+<ol type="a">
+<li><p><span class="math inline">\(V(G)=\{u,v,w,x\}\)</span> dan <span class="math inline">\(E(G)=\{uv,vw,ux,vx\}\)</span>.</p></li>
+<li><p><span class="math inline">\(V(G)=\{v_1,v_2,v_3,v_4,v_5\}\)</span> dan<span class="math inline">\(E(G)=\{v_1v_2, v_2v_2, v_2v_3, v_4v_5, v_2v_3\}\)</span></p></li>
+</ol>
+<p>Manakah yang merupakan graf terhubung? graf sederhana?</p></li>
+<li><p>Gambarlah graf <span class="math inline">\(K_{6}, K_{4,4}, P_7,\)</span> dan <span class="math inline">\(C_7\)</span>. Kemudian gambarlah komplemennya.</p></li>
+<li><p>Buktikan, jika graf <span class="math inline">\(G\)</span> tidak terhubung, maka graf <span class="math inline">\(\overline{G}\)</span> terhubung.</p></li>
+<li><p>Buktikan, graf tak trivial <span class="math inline">\(G\)</span> merupakan graf bipartisi jika dan hanya jika tidak memuat sikel berorde ganjil.</p></li>
+<li><p>Buktikan, jika <span class="math inline">\(G\)</span> merupakan graf dengan <span class="math inline">\(n\)</span> titik, <span class="math inline">\(m\)</span> sisi, dan <span class="math inline">\(k\)</span> komponen, maka <span class="math inline">\(m\geq n-k\)</span>.</p></li>
+<li><p>Buktikan, graf sederhana <span class="math inline">\(G\)</span> adalah bipartisi jika dan hanya jika dimungkinkan untuk menetapkan satu dari dua warna berbeda pada setiap titik graf sedemikian rupa sehingga tidak ada dua titik bertetangga yang memiliki warna yang sama.</p></li>
+<li><p>Buktikan, jika <span class="math inline">\(G\)</span> merupakan graf bipartisi sederhana dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(m\)</span> sisi, maka <span class="math inline">\(m\leq \frac{n^2}{4}\)</span>.</p></li>
+<li><p>Tentukan manakah diantara graf berikut yang merupakan graf bipartisi.</p>
+<figure>
+<figure class="tzf"><img class="tz" width="485" src="fig/ptg01-014.svg" alt="Ilustrasi" loading="lazy"></figure>
+</figure></li>
+<li><p>Untuk graf <span class="math inline">\(G\)</span> berikut, berikan contohnatau jelaskan mengapa contoh tersebut tidak ada:</p>
+<figure class="tzf"><img class="tz" width="267" src="fig/ptg01-015.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Carilah sebuah subgraf bukan rentang dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Carilah sebuah subgraf rentang tak terhubung dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Carilah sebuah subgraf dari <span class="math inline">\(G\)</span> yang dibangun oleh <span class="math inline">\(\{r,s,t,v\}\)</span>.</p></li>
+<li><p>Carilah sebuah subgraf yang tidak memuat sikel di <span class="math inline">\(G\)</span>.</p></li>
+</ul></li>
+<li><p>Untuk graf <span class="math inline">\(G\)</span> berikut, berikan contohnatau jelaskan mengapa contoh tersebut tidak ada:</p>
+<figure class="tzf"><img class="tz" width="267" src="fig/ptg01-016.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Jejak dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(w\)</span> yang bukan merupakan lintasan dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(w\)</span>.</p></li>
+<li><p>Lintasan dari <span class="math inline">\(r\)</span> ke <span class="math inline">\(z\)</span> dengan panjang 2.</p></li>
+<li><p>Sirkuit dengan panjang 10.</p></li>
+<li><p>Sikel dengan panjang 8.</p></li>
+</ul></li>
+<li><ol>
+<li><p>Apakah ada graf sederhana dengan 10 titik dan 46 sisi?</p></li>
+<li><p>Apakah ada graf dengan 15 titik, 10 sisi, dan 4 komponen?</p></li>
+</ol></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> merupakan graf dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(m\)</span> sisi.</p>
+<ol>
+<li><p>Berapakah banyaknya subgraf rentang dari <span class="math inline">\(G\)</span>?</p></li>
+<li><p>Berapakah banyaknya subgraf terinduksi dari <span class="math inline">\(G\)</span>?</p></li>
+</ol></li>
+</ol>
+</div>

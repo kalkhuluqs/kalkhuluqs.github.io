@@ -1,67 +1,182 @@
-<p class="intro"><a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">Metode cakram</a> dan cincin memotong benda putar tegak lurus sumbu putar. Untuk beberapa benda, cara ini merepotkan karena jari-jari irisan sulit dinyatakan. Bab ini memperkenalkan <a class="xr" href="#ki-volume-kulit/teorema-9-1" title="Teorema 9.1, Kalkulus Integral, Bab 9: Volume dengan Kulit Tabung">metode kulit tabung</a>, yang memotong benda sejajar sumbu putar. Setiap pita tipis pada daerah datar, jika diputar, membentuk sebuah tabung berdinding tipis, dan volume benda adalah jumlah volume tabung-tabung tersebut.</p>
-<h2>Gagasan Metode Kulit Tabung</h2>
-<p class="lead">Kita mulai dari satu benda yang sulit dihitung dengan <a class="xr" href="#ki-volume-irisan/teorema-8-2" title="Teorema 8.2, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cincin</a>, lalu melihat bagaimana pemotongan sejajar sumbu putar menyederhanakannya.</p>
-<p>Misalkan daerah di antara parabola <span class="math inline">\(y=2x-x^2\)</span> dan sumbu <span class="math inline">\(x\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Dengan metode cincin, kita perlu menyatakan <span class="math inline">\(x\)</span> sebagai fungsi dari <span class="math inline">\(y\)</span>, padahal persamaan <span class="math inline">\(y=2x-x^2\)</span> memberikan dua nilai <span class="math inline">\(x=1\pm\sqrt{1-y}\)</span>. Perhitungannya menjadi panjang.</p>
-<p>Pandanglah pita tegak pada posisi <span class="math inline">\(x\)</span> dengan lebar <span class="math inline">\(\Delta x\)</span> dan tinggi <span class="math inline">\(f(x)\)</span>. Jika pita ini diputar mengelilingi sumbu <span class="math inline">\(y\)</span>, terbentuk kulit tabung dengan jari-jari kira-kira <span class="math inline">\(x\)</span>, tinggi <span class="math inline">\(f(x)\)</span>, dan tebal <span class="math inline">\(\Delta x\)</span>. Jika kulit tersebut dibuka dan dibentangkan, ia hampir berupa lempengan persegi panjang dengan panjang <span class="math inline">\(2\pi x\)</span>, tinggi <span class="math inline">\(f(x)\)</span>, dan tebal <span class="math inline">\(\Delta x\)</span>. Jadi volumenya kira-kira
-<span class="math display">\[\Delta V\approx2\pi x\,f(x)\,\Delta x.\]</span></p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki10-1.svg" alt="Daerah di bawah y = 2x − x² dengan pita tegak pada posisi x, dan kulit tabung yang terbentuk ketika pita itu diputar mengelilingi sumbu y"><figcaption>Pita tegak setinggi <span class="math inline">\(f(x)\)</span> pada jarak <span class="math inline">\(x\)</span> dari sumbu <span class="math inline">\(y\)</span> membentuk kulit tabung ketika diputar.</figcaption></figure>
-<p>Lebih tepatnya, kulit tabung dengan jari-jari dalam <span class="math inline">\(x_{k-1}\)</span>, jari-jari luar <span class="math inline">\(x_k\)</span>, dan tinggi <span class="math inline">\(h\)</span> bervolume
-<span class="math display">\[\pi x_k^2h-\pi x_{k-1}^2h=2\pi\cdot\frac{x_k+x_{k-1}}{2}\cdot h\cdot\Delta x_k,\]</span>
-yaitu <span class="math inline">\(2\pi\)</span> dikali jari-jari rata-rata, tinggi, dan tebal. Jumlah volume kulit-kulit tersebut adalah jumlah Riemann, dan limitnya menghasilkan rumus berikut.</p>
-<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1 (Metode kulit tabung)</p>
-<p>Misalkan <span class="math inline">\(f\)</span> kontinu dan <span class="math inline">\(f(x)\ge0\)</span> pada <span class="math inline">\([a,b]\)</span> dengan <span class="math inline">\(0\le a\lt b\)</span>. Volume benda yang diperoleh dengan memutar daerah di antara grafik <span class="math inline">\(f\)</span> dan sumbu <span class="math inline">\(x\)</span>, untuk <span class="math inline">\(a\le x\le b\)</span>, mengelilingi sumbu <span class="math inline">\(y\)</span> adalah
-<span class="math display">\[V=\int_a^b2\pi x\,f(x)\,dx.\]</span>
-Secara umum,
-<span class="math display">\[V=\int_a^b2\pi\,(\text{jari-jari kulit})\,(\text{tinggi kulit})\,dx,\]</span>
-dengan jari-jari kulit diukur dari sumbu putar.</p>
+<p class="intro">Metode cakram dan cincin memotong benda putar tegak lurus sumbu putar. Untuk beberapa benda, cara ini merepotkan karena jari-jari irisan sulit dinyatakan. Bab ini memperkenalkan metode kulit tabung, yang memotong benda sejajar sumbu putar. Setiap pita tipis pada daerah datar, jika diputar, membentuk sebuah tabung berdinding tipis, dan volume benda adalah jumlah volume tabung-tabung tersebut.</p>
+<h2>Metode Kulit Tabung</h2>
+<h3>Mengapa Perlu Metode Lain?</h3>
+<p>Volume <span class="math inline">\(V=\int_a^bA(x)\,dx\)</span> tidak hanya berlaku untuk penampang datar. Benda juga dapat diiris dengan <strong>tabung-tabung</strong> yang makin besar, seperti cetakan kue.</p>
+<ul>
+<li><p>Setiap irisan berupa <strong>kulit tabung</strong> yang tipis.</p></li>
+<li><p>Jika kulit itu dibuka dan dibentangkan, hasilnya hampir berupa balok tipis dengan ukuran <span class="math display">\[\text{keliling}\times\text{tinggi}\times\text{tebal}.\]</span></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="266" src="fig/pki13-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p><p>Daerah yang dibatasi sumbu-<span class="math inline">\(x\)</span> dan parabola <span class="math inline">\(y=3x-x^2\)</span> diputar terhadap garis tegak <span class="math inline">\(x=-1\)</span>. Tentukan volume bendanya.</p>
 </div>
-<p class="lead">Dengan rumus ini, benda putar yang menjadi motivasi bab ini dapat dihitung dengan mudah.</p>
-<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
-<p>Daerah di antara parabola <span class="math inline">\(y=2x-x^2\)</span> dan sumbu <span class="math inline">\(x\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Tentukan volumenya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Parabola memotong sumbu <span class="math inline">\(x\)</span> di <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=2\)</span>. Kulit pada posisi <span class="math inline">\(x\)</span> memiliki jari-jari <span class="math inline">\(x\)</span> dan tinggi <span class="math inline">\(2x-x^2\)</span>. Maka
-<span class="math display">\[V=\int_0^22\pi x\left(2x-x^2\right)dx=2\pi\left[\frac{2x^3}{3}-\frac{x^4}{4}\right]_0^2=2\pi\left(\frac{16}{3}-4\right)=\frac{8\pi}{3}.\]</span></p>
+<p>Metode cincin sulit dipakai, karena parabolanya harus dinyatakan dalam <span class="math inline">\(y\)</span> untuk sisi kiri dan sisi kanan. Iris bendanya dengan kulit tabung.</p>
+<ul>
+<li><p>Kulit di <span class="math inline">\(x_k\)</span> berjari-jari <span class="math inline">\(1+x_k\)</span>, tingginya <span class="math inline">\(3x_k-x_k^2\)</span>, dan tebalnya <span class="math inline">\(\Delta x_k\)</span>.</p></li>
+<li><p>Kelilingnya <span class="math inline">\(2\pi(1+x_k)\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="282" src="fig/pki13-002.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<p>Kulit ke-<span class="math inline">\(k\)</span> dibentangkan menjadi balok tipis, sehingga volumenya kira-kira <span class="math display">\[\Delta V_k=\text{keliling}\times\text{tinggi}\times\text{tebal}=2\pi(1+x_k)\cdot(3x_k-x_k^2)\cdot\Delta x_k.\]</span> Jumlahkan semua kulit dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=3\)</span>, lalu ambil limitnya: <span class="math display">\[\begin{aligned}
+        V&amp;=\int_0^32\pi(x+1)(3x-x^2)\,dx=2\pi\int_0^3(2x^2+3x-x^3)\,dx\\
+        &amp;=2\pi\left[\,\frac23x^3+\frac32x^2-\frac14x^4\,\right]_{0}^{3}=\frac{45\pi}2.
+    
+\end{aligned}\]</span></p>
+<h3>Rumus Kulit Tabung</h3>
+<p>Misalkan daerahnya dibatasi grafik fungsi taknegatif <span class="math inline">\(y=f(x)\)</span> dan sumbu-<span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span>, dan terletak di kanan garis tegak <span class="math inline">\(x=L\)</span>.</p>
+<div class="box blk">
+<p><strong>Volume benda putar terhadap garis tegak</strong></p>
+<p><span class="math display">\[V=\int_a^b2\pi\begin{pmatrix}\text{jari-jari}\\ \text{kulit}\end{pmatrix}\begin{pmatrix}\text{tinggi}\\ \text{kulit}\end{pmatrix}dx\]</span></p>
 </div>
-<p class="lead">Kadang faktor jari-jari dan tinggi saling menyederhanakan, sehingga integralnya sangat sederhana.</p>
-<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
-<p>Daerah di bawah kurva <span class="math inline">\(y=1/x\)</span> pada <span class="math inline">\([1,3]\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Tentukan volumenya.</p>
+<ul>
+<li><p>jari-jari kulit <span class="math inline">\(=x-L\)</span></p></li>
+<li><p>tinggi kulit <span class="math inline">\(=f(x)\)</span></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="237" src="fig/pki13-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Metode Kulit: Diputar terhadap Sumbu-<span class="math inline">\(y\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p><p>Daerah yang dibatasi kurva <span class="math inline">\(y=\sqrt x\)</span>, sumbu-<span class="math inline">\(x\)</span>, dan garis <span class="math inline">\(x=4\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>. Tentukan volume bendanya.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Jari-jari kulit <span class="math inline">\(x\)</span> dan tingginya <span class="math inline">\(1/x\)</span>, sehingga hasil kalinya 1. Maka
-<span class="math display">\[V=\int_1^32\pi x\cdot\frac1x\,dx=2\pi\int_1^3dx=4\pi.\]</span></p>
+<p>Gambar ruas garis <strong>sejajar sumbu putar</strong>. Ruas di <span class="math inline">\(x\)</span> menghasilkan kulit dengan jari-jari <span class="math inline">\(x\)</span> dan tinggi <span class="math inline">\(\sqrt x\)</span>. <span class="math display">\[\begin{aligned}
+                V&amp;=\int_0^42\pi(x)\left(\sqrt x\right)dx=2\pi\int_0^4x^{3/2}\,dx\\
+                &amp;=2\pi\left[\,\frac25x^{5/2}\,\right]_{0}^{4}=\frac{128\pi}5
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="258" src="fig/pki13-004.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Metode Kulit: Diputar terhadap Sumbu-<span class="math inline">\(x\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p><p>Daerah pada contoh sebelumnya diputar terhadap sumbu-<span class="math inline">\(x\)</span>. Tentukan volumenya dengan metode kulit.</p>
 </div>
-<h2>Sumbu Putar Mendatar dan Sumbu Putar Lain</h2>
-<p class="lead">Metode kulit juga dapat dipakai untuk sumbu putar mendatar. Pita yang dipakai kemudian adalah pita mendatar, dan integrasinya terhadap <span class="math inline">\(y\)</span>.</p>
-<p>Jika daerah diputar mengelilingi sumbu <span class="math inline">\(x\)</span>, kulit tabung dibentuk oleh pita mendatar pada ketinggian <span class="math inline">\(y\)</span>. Jari-jarinya <span class="math inline">\(y\)</span> dan tingginya adalah panjang pita, yaitu selisih batas kanan dan batas kiri daerah pada ketinggian tersebut:
-<span class="math display">\[V=\int_c^d2\pi y\,\bigl(\text{panjang pita}\bigr)\,dy.\]</span></p>
-<p class="lead">Contoh berikut menghitung satu volume dengan metode kulit dan memeriksanya dengan <a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cakram</a>.</p>
-<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
-<p>Daerah di kuadran pertama yang dibatasi oleh <span class="math inline">\(x=4-y^2\)</span> dan kedua sumbu koordinat diputar mengelilingi sumbu <span class="math inline">\(x\)</span>. Tentukan volumenya dengan metode kulit, lalu periksa dengan <a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cakram</a>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dengan metode kulit, pita mendatar pada ketinggian <span class="math inline">\(y\in[0,2]\)</span> terbentang dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=4-y^2\)</span>. Jari-jari kulit <span class="math inline">\(y\)</span> dan tingginya <span class="math inline">\(4-y^2\)</span>, sehingga
-<span class="math display">\[V=\int_0^22\pi y\left(4-y^2\right)dy=2\pi\left[2y^2-\frac{y^4}{4}\right]_0^2=2\pi(8-4)=8\pi.\]</span>
-Dengan metode cakram, daerah yang sama dibatasi di atas oleh <span class="math inline">\(y=\sqrt{4-x}\)</span> untuk <span class="math inline">\(0\le x\le4\)</span>, sehingga
-<span class="math display">\[V=\pi\int_0^4(4-x)\,dx=\pi\left[4x-\frac{x^2}{2}\right]_0^4=8\pi.\]</span>
-Kedua metode memberikan hasil yang sama.</p>
+<p>Ruas yang sejajar sumbu-<span class="math inline">\(x\)</span> terletak di ketinggian <span class="math inline">\(y\)</span>. Jari-jari kulitnya <span class="math inline">\(y\)</span> dan tingginya <span class="math inline">\(4-y^2\)</span>. <span class="math display">\[\begin{aligned}
+                V&amp;=\int_0^22\pi(y)(4-y^2)\,dy=2\pi\int_0^2(4y-y^3)\,dy\\
+                &amp;=2\pi\left[\,2y^2-\frac{y^4}4\,\right]_{0}^{2}=8\pi
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="258" src="fig/pki13-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Hasilnya sama dengan metode cakram.</p>
 </details>
+<h3>Ringkasan Metode Kulit</h3>
+<div class="box blk">
+<p><strong>Langkah-langkah</strong></p>
+<p>Apa pun letak sumbu putarnya, lakukan hal berikut.</p>
+<ol>
+<li><p>Gambar daerahnya dan ruas garis yang memotongnya <strong>sejajar</strong> sumbu putar. Beri keterangan <strong>tinggi</strong> ruas dan <strong>jarak</strong>nya ke sumbu putar.</p></li>
+<li><p>Tentukan <strong>batas integrasi</strong> untuk peubah ketebalannya.</p></li>
+<li><p>Integralkan <span class="math inline">\(2\pi(\text{jari-jari})(\text{tinggi})\)</span> terhadap peubah ketebalan itu, <span class="math inline">\(x\)</span> atau <span class="math inline">\(y\)</span>.</p></li>
+</ol>
 </div>
-<p class="lead">Jika sumbu putarnya garis tegak yang lain, jari-jari kulit adalah jarak dari pita ke garis tersebut.</p>
-<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
-<p>Daerah di bawah <span class="math inline">\(y=x^2\)</span> pada <span class="math inline">\([0,2]\)</span> diputar mengelilingi garis <span class="math inline">\(x=3\)</span>. Tentukan volumenya.</p>
+<p>Metode cincin dan metode kulit selalu memberi hasil yang sama jika keduanya dapat dipakai.</p>
+<h3>Cincin atau Kulit?</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Cakram atau cincin</strong></th>
+<th style="text-align: left;"><strong>Kulit tabung</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Arah pita</td>
+<td style="text-align: left;">tegak lurus sumbu putar</td>
+<td style="text-align: left;">sejajar sumbu putar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sumbu putar mendatar</td>
+<td style="text-align: left;">integral terhadap <span class="math inline">\(x\)</span></td>
+<td style="text-align: left;">integral terhadap <span class="math inline">\(y\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sumbu putar tegak</td>
+<td style="text-align: left;">integral terhadap <span class="math inline">\(y\)</span></td>
+<td style="text-align: left;">integral terhadap <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Integran</td>
+<td style="text-align: left;"><span class="math inline">\(\pi(R^2-r^2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2\pi(\text{jari-jari})(\text{tinggi})\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Pilih arah pita yang membuat daerahnya tidak perlu dipecah.</p></li>
+<li><p>Pilih peubah yang membuat persamaan kurvanya mudah.</p></li>
+</ul>
+<h3>Satu Benda dengan Dua Metode</h3>
+<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p><p>Daerah yang dibatasi <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=2x\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>. Hitung volumenya dengan metode kulit.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pita tegak pada posisi <span class="math inline">\(x\in[0,2]\)</span> berjarak <span class="math inline">\(3-x\)</span> dari garis <span class="math inline">\(x=3\)</span>, sehingga jari-jari kulitnya <span class="math inline">\(3-x\)</span> dan tingginya <span class="math inline">\(x^2\)</span>. Maka
-<span class="math display">\[V=\int_0^22\pi(3-x)\,x^2\,dx=2\pi\left[x^3-\frac{x^4}{4}\right]_0^2=2\pi(8-4)=8\pi.\]</span></p>
+<p>Pita tegak di <span class="math inline">\(x\)</span> mempunyai jari-jari <span class="math inline">\(x\)</span> dan tinggi <span class="math inline">\(2x-x^2\)</span>, untuk <span class="math inline">\(0\leq x\leq2\)</span>. <span class="math display">\[\begin{aligned}
+                V&amp;=\int_0^22\pi x(2x-x^2)\,dx=2\pi\left[\,\frac23x^3-\frac{x^4}4\,\right]_{0}^{2}\\
+                &amp;=\tfrac83\pi
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="162" src="fig/pki13-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Hasil ini sama dengan <span class="math inline">\(\displaystyle\int_0^4\pi\left(y-\frac{y^2}4\right)dy=\frac83\pi\)</span> dari metode cincin.</p>
 </details>
-</div>
-<h2>Memilih Metode yang Tepat</h2>
-<p class="lead">Kedua metode menghasilkan volume yang sama. Yang membedakan hanyalah kemudahan perhitungannya.</p>
-<div class="scroll"><table><thead><tr><th></th><th><a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">Metode cakram</a> atau cincin</th><th><a class="xr" href="#ki-volume-kulit/teorema-9-1" title="Teorema 9.1, Kalkulus Integral, Bab 9: Volume dengan Kulit Tabung">Metode kulit tabung</a></th></tr></thead><tbody><tr><td>Arah pita terhadap sumbu putar</td><td>tegak lurus</td><td>sejajar</td></tr><tr><td>Sumbu putar mendatar</td><td>integral terhadap <span class="math inline">\(x\)</span></td><td>integral terhadap <span class="math inline">\(y\)</span></td></tr><tr><td>Sumbu putar tegak</td><td>integral terhadap <span class="math inline">\(y\)</span></td><td>integral terhadap <span class="math inline">\(x\)</span></td></tr><tr><td>Bentuk integran</td><td><span class="math inline">\(\pi(R^2-r^2)\)</span></td><td><span class="math inline">\(2\pi\,(\text{jari-jari})(\text{tinggi})\)</span></td></tr></tbody></table></div>
-<p>Pilih metode yang memungkinkan batas-batas daerah dinyatakan dengan satu rumus pada seluruh interval integrasi. Jika dengan satu metode daerah harus dipecah atau persamaan kurva harus dibalik dengan susah payah, metode yang lain biasanya lebih sederhana.</p>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
-<div class="box soal"><p class="lb">Soal 1–6: Metode kulit, sumbu putar sumbu y</p><ol start="1"><li>Daerah di bawah <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(0\le x\le2\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(0\le x\le4\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\sin\left(x^2\right)\)</span>, <span class="math inline">\(0\le x\le\sqrt\pi\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=4x-x^2\)</span> dan <span class="math inline">\(y=x\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=e^{-x^2}\)</span>, <span class="math inline">\(0\le x\le1\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\dfrac{1}{1+x^2}\)</span>, <span class="math inline">\(0\le x\le1\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 7–11: Metode kulit, sumbu putar sumbu x</p><ol start="7"><li>Daerah di antara <span class="math inline">\(x=y^2\)</span> dan <span class="math inline">\(x=4\)</span>, <span class="math inline">\(y\ge0\)</span>.</li><li>Daerah di antara <span class="math inline">\(x=2y-y^2\)</span> dan sumbu <span class="math inline">\(y\)</span>.</li><li>Daerah yang dibatasi oleh <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=9\)</span>.</li><li>Daerah yang dibatasi oleh <span class="math inline">\(x=y^3\)</span>, <span class="math inline">\(x=8\)</span>, dan <span class="math inline">\(y=0\)</span>.</li><li>Daerah di antara <span class="math inline">\(x=1-y^2\)</span> dan sumbu <span class="math inline">\(y\)</span>, <span class="math inline">\(y\ge0\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 12–16: Metode kulit, sumbu putar garis lain</p><ol start="12"><li>Daerah di bawah <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(0\le x\le1\)</span>, diputar mengelilingi garis <span class="math inline">\(x=2\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=2x-x^2\)</span> dan sumbu <span class="math inline">\(x\)</span> diputar mengelilingi garis <span class="math inline">\(x=-1\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(0\le x\le4\)</span>, diputar mengelilingi garis <span class="math inline">\(x=5\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=x\)</span> dan <span class="math inline">\(y=x^2\)</span> diputar mengelilingi garis <span class="math inline">\(y=-2\)</span>.</li><li>Daerah yang dibatasi oleh <span class="math inline">\(y=x^3\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=1\)</span> diputar mengelilingi garis <span class="math inline">\(y=1\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 17–20: Memilih metode</p><ol start="17"><li>Daerah di antara <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=4\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>. Hitung volumenya dengan <a class="xr" href="#ki-volume-irisan/teorema-8-2" title="Teorema 8.2, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cincin</a> dan dengan metode kulit, lalu bandingkan.</li><li>Daerah yang dibatasi oleh <span class="math inline">\(y=e^x\)</span>, <span class="math inline">\(y=1\)</span>, dan <span class="math inline">\(x=1\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Metode mana yang lebih mudah? Hitung volumenya.</li><li>Dengan metode kulit, tunjukkan bahwa volume torus yang diperoleh dengan memutar cakram <span class="math inline">\((x-R)^2+y^2\le r^2\)</span> (<span class="math inline">\(0\lt r\lt R\)</span>) mengelilingi sumbu <span class="math inline">\(y\)</span> adalah <span class="math inline">\(2\pi^2Rr^2\)</span>.</li><li>Daerah yang dibatasi oleh <span class="math inline">\(y=\ln x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=e\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Pilih metode yang tepat dan hitung volumenya.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 6.2.</p>
+<div class="box soal"><p class="lb">Soal 1–2: Diputar terhadap Sumbu-<span class="math inline">\(y\)</span></p>
+<ol start="1">
+<li><p>Dengan metode kulit, tentukan volume benda putar jika daerah yang dibatasi oleh kurva berikut diputar terhadap sumbu-<span class="math inline">\(y\)</span>.<br />
+</p>
+<p>(a) <span class="math inline">\(y=x\)</span>, <span class="math inline">\(y=-\dfrac x2\)</span>, <span class="math inline">\(x=2\)</span><br />
+(b) <span class="math inline">\(y=2x\)</span>, <span class="math inline">\(y=\dfrac x2\)</span>, <span class="math inline">\(x=1\)</span><br />
+(c) <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(y=2-x\)</span>, <span class="math inline">\(x=0\)</span> (<span class="math inline">\(x\geq0\)</span>)</p>
+<p>  </p>
+<p>(d) <span class="math inline">\(y=2-x^2\)</span>, <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(x=0\)</span><br />
+(e) <span class="math inline">\(y=2x-1\)</span>, <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(x=0\)</span><br />
+(f) <span class="math inline">\(y=\dfrac3{2\sqrt x}\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(x=1\)</span>, <span class="math inline">\(x=4\)</span></p></li>
+<li><p>Misalkan <span class="math inline">\(f(x)=\dfrac{\sin x}x\)</span> untuk <span class="math inline">\(0&lt;x\leq\pi\)</span> dan <span class="math inline">\(f(0)=1\)</span>.</p>
+<ol>
+<li><p>Tunjukkan bahwa <span class="math inline">\(x\,f(x)=\sin x\)</span> untuk <span class="math inline">\(0\leq x\leq\pi\)</span>.</p></li>
+<li><p>Tentukan volume benda jika daerah di bawah <span class="math inline">\(y=f(x)\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>.</p></li>
+</ol></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3–4: Diputar terhadap Sumbu-<span class="math inline">\(x\)</span></p>
+<ol start="3">
+<li><p>Dengan metode kulit, tentukan volume benda putar jika daerah yang dibatasi oleh kurva berikut diputar terhadap sumbu-<span class="math inline">\(x\)</span>.<br />
+</p>
+<p>(a) <span class="math inline">\(x=\sqrt y\)</span>, <span class="math inline">\(x=-y\)</span>, <span class="math inline">\(y=2\)</span><br />
+(b) <span class="math inline">\(x=y^2\)</span>, <span class="math inline">\(x=-y\)</span>, <span class="math inline">\(y=2\)</span>, <span class="math inline">\(y\geq0\)</span><br />
+(c) <span class="math inline">\(x=2y-y^2\)</span>, <span class="math inline">\(x=0\)</span></p>
+<p>  </p>
+<p>(d) <span class="math inline">\(x=2y-y^2\)</span>, <span class="math inline">\(x=y\)</span><br />
+(e) <span class="math inline">\(y=|x|\)</span>, <span class="math inline">\(y=1\)</span><br />
+(f) <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(y=x-2\)</span></p></li>
+<li><p>Tentukan volume benda putar jika daerah yang dibatasi <span class="math inline">\(y=3x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=2\)</span> diputar terhadap<br />
+</p>
+<p>(a) sumbu-<span class="math inline">\(y\)</span><br />
+(d) sumbu-<span class="math inline">\(x\)</span></p>
+<p>  </p>
+<p>(b) garis <span class="math inline">\(x=4\)</span><br />
+(e) garis <span class="math inline">\(y=7\)</span></p>
+<p>  </p>
+<p>(c) garis <span class="math inline">\(x=-1\)</span><br />
+(f) garis <span class="math inline">\(y=-2\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 5–8: Memilih Metode</p>
+<ol start="5">
+<li><p>Daerah yang dibatasi <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=2x\)</span> diputar terhadap (a) sumbu-<span class="math inline">\(x\)</span> dan (b) sumbu-<span class="math inline">\(y\)</span>. Hitung masing-masing dengan metode kulit dan metode cincin.</p></li>
+<li><p>Daerah segitiga yang dibatasi <span class="math inline">\(2y=x+4\)</span>, <span class="math inline">\(y=x\)</span>, dan <span class="math inline">\(x=0\)</span> diputar terhadap (a) sumbu-<span class="math inline">\(x\)</span> dengan metode cincin, (b) sumbu-<span class="math inline">\(y\)</span> dengan metode kulit, (c) garis <span class="math inline">\(x=4\)</span>, dan (d) garis <span class="math inline">\(y=8\)</span>.</p></li>
+<li><p>Daerah di kuadran pertama yang dibatasi <span class="math inline">\(x=y-y^3\)</span>, <span class="math inline">\(x=1\)</span>, dan <span class="math inline">\(y=1\)</span> diputar terhadap (a) sumbu-<span class="math inline">\(x\)</span>, (b) sumbu-<span class="math inline">\(y\)</span>, (c) garis <span class="math inline">\(x=1\)</span>, (d) garis <span class="math inline">\(y=1\)</span>. Tentukan volumenya.</p></li>
+<li><p>Daerah yang dibatasi <span class="math inline">\(y=e^{-x^2}\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(x=0\)</span>, dan <span class="math inline">\(x=1\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>. Tentukan volumenya. Mengapa metode cincin lebih sulit di sini?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9–10: Benar atau Salah</p>
+<ol start="9">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan.</p>
+<ol>
+<li><p>Pada metode kulit, pita wakil dibuat sejajar sumbu putar.</p></li>
+<li><p>Untuk benda putar terhadap sumbu-<span class="math inline">\(x\)</span>, metode kulit selalu memakai integral terhadap <span class="math inline">\(x\)</span>.</p></li>
+<li><p>Jika daerahnya diputar terhadap <span class="math inline">\(x=5\)</span> dan terletak di kiri garis itu, jari-jari kulitnya <span class="math inline">\(5-x\)</span>.</p></li>
+<li><p>Jika daerah di bawah <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\([a,b]\)</span>, <span class="math inline">\(a&gt;0\)</span>, diputar terhadap sumbu-<span class="math inline">\(y\)</span>, menggandakan <span class="math inline">\(f\)</span> juga menggandakan volumenya.</p></li>
+<li><p>Untuk putaran yang sama, metode cincin dan metode kulit dapat memberikan volume yang berbeda.</p></li>
+</ol></li>
+<li><p>Tabung berjari-jari <span class="math inline">\(r\)</span> dilubangi sepanjang sumbunya sehingga lubangnya berjari-jari <span class="math inline">\(\frac r2\)</span>. Berapa bagian volume yang tersisa? Periksa dengan metode kulit.</p></li>
+</ol>
+</div>

@@ -1,90 +1,331 @@
-<p class="intro">Dengan hasil kali dalam, sudut dan keortogonalan dapat didefinisikan di ruang vektor umum, termasuk ruang fungsi. Basis yang vektor-vektornya saling ortogonal sangat memudahkan perhitungan: koordinat dan proyeksi dapat dihitung langsung dengan hasil kali dalam, tanpa menyelesaikan sistem persamaan. Bab ini membahas sudut dan keortogonalan dalam ruang hasil kali dalam, basis ortogonal dan ortonormal, <a class="xr" href="#al-gram-schmidt/teorema-13-5" title="Teorema 13.5, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">teorema proyeksi</a>, serta <a class="xr" href="#al-gram-schmidt/teorema-13-6" title="Teorema 13.6, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">proses Gram–Schmidt</a> untuk membentuk basis ortonormal.</p>
-<h2>Sudut dan Keortogonalan</h2>
-<p class="lead"><a class="xr" href="#al-gram-schmidt/teorema-13-1" title="Teorema 13.1, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">Ketaksamaan Cauchy–Schwarz</a> berlaku di setiap ruang hasil kali dalam, sehingga sudut selalu dapat didefinisikan.</p>
-<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Ketaksamaan Cauchy–Schwarz)</p>
-<p>Untuk vektor <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> di ruang hasil kali dalam real, <span class="math inline">\(\lvert\langle\mathbf u,\mathbf v\rangle\rvert\le\lVert\mathbf u\rVert\lVert\mathbf v\rVert\)</span>.</p>
+<p class="intro">Dengan hasil kali dalam, sudut dan keortogonalan dapat didefinisikan di ruang vektor umum, termasuk ruang fungsi. Basis yang vektor-vektornya saling ortogonal sangat memudahkan perhitungan: koordinat dan proyeksi dapat dihitung langsung dengan hasil kali dalam, tanpa menyelesaikan sistem persamaan. Bab ini membahas sudut dan keortogonalan dalam ruang hasil kali dalam, basis ortogonal dan ortonormal, <a class="xr" href="#al-gram-schmidt/teorema-9-4" title="Teorema 9.4, Aljabar Linear Elementer, Bab 9: Basis Ortonormal">teorema proyeksi</a>, serta proses Gram–Schmidt untuk membentuk basis ortonormal.</p>
+<h2>Basis Ortonormal dan Proses Gram–Schmidt</h2>
+<h3>Himpunan Ortogonal dan Ortonormal</h3>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Himpunan Ortogonal dan Ortonormal)</p>
+<ul>
+<li><p>Himpunan yang terdiri atas dua vektor atau lebih di ruang hasil kali dalam disebut <em>himpunan ortogonal</em> jika setiap pasangan vektor yang berbeda di dalamnya ortogonal.</p></li>
+<li><p>Himpunan ortogonal yang setiap vektornya bernorma <span class="math inline">\(1\)</span> disebut <em>himpunan ortonormal</em>.</p></li>
+</ul>
 </div>
-<p>Buktinya sama dengan bukti di <span class="math inline">\(\mathbb R^n\)</span>, karena hanya memakai aksioma hasil kali dalam. Akibatnya, untuk vektor tak nol didefinisikan <b>sudut</b> <span class="math inline">\(\theta\in[0,\pi]\)</span> dengan
-<span class="math display">\[\cos\theta=\frac{\langle\mathbf u,\mathbf v\rangle}{\lVert\mathbf u\rVert\lVert\mathbf v\rVert}.\]</span>
-<a class="xr" href="#al-ruang-euclid/teorema-5-3" title="Teorema 5.3, Aljabar Linear Elementer, Bab 5: Ruang Vektor Euclid">Ketaksamaan segitiga</a> <span class="math inline">\(\lVert\mathbf u+\mathbf v\rVert\le\lVert\mathbf u\rVert+\lVert\mathbf v\rVert\)</span> juga berlaku di setiap ruang hasil kali dalam.</p>
-<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Keortogonalan)</p>
-<p>Dua vektor <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> di ruang hasil kali dalam disebut <b>ortogonal</b> jika <span class="math inline">\(\langle\mathbf u,\mathbf v\rangle=0\)</span>. Jika <span class="math inline">\(W\)</span> subruang, himpunan <span class="math inline">\(W^\perp\)</span> semua vektor yang ortogonal terhadap setiap vektor di <span class="math inline">\(W\)</span> disebut <b>komplemen ortogonal</b> <span class="math inline">\(W\)</span>.</p>
+<ul>
+<li><p>Setiap vektor tak nol <span class="math inline">\(\mathbf{v}\)</span> dapat <em>dinormalisasi</em> menjadi vektor satuan <span class="math inline">\(\mathbf{u}=\frac{1}{\lVert \mathbf{v}\rVert}\mathbf{v}\)</span>. Arahnya tetap, dan normanya <span class="math display">\[\lVert \mathbf{u}\rVert=\left\lVert\frac{1}{\lVert \mathbf{v}\rVert}\mathbf{v}\right\rVert=\frac{1}{\lVert \mathbf{v}\rVert}\lVert \mathbf{v}\rVert=1.\]</span></p></li>
+<li><p>Himpunan ortogonal yang terdiri atas vektor-vektor tak nol dapat diubah menjadi himpunan ortonormal dengan menormalisasi setiap vektornya.</p></li>
+</ul>
+<h3>Himpunan Ortogonal dan Ortonormal: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p><p>Misalkan <span class="math inline">\(\mathbf{u}_1=(0,1,0)\)</span>, <span class="math inline">\(\mathbf{u}_2=(1,0,1)\)</span>, dan <span class="math inline">\(\mathbf{u}_3=(1,0,-1)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span> dengan hasil kali dalam Euclid. Tunjukkan bahwa <span class="math inline">\(S=\{\mathbf{u}_1,\mathbf{u}_2,\mathbf{u}_3\}\)</span> ortogonal, lalu ubah menjadi himpunan ortonormal.</p>
 </div>
-<p>Keortogonalan bergantung pada hasil kali dalam yang dipakai. Misalnya, <span class="math inline">\((1,1)\)</span> dan <span class="math inline">\((1,-1)\)</span> ortogonal terhadap hasil kali dalam Euclid, tetapi tidak terhadap <span class="math inline">\(\langle\mathbf u,\mathbf v\rangle=2u_1v_1+3u_2v_2\)</span>, karena <span class="math inline">\(2-3=-1\neq0\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Teorema Pythagoras umum)</p>
-<p>Jika <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> ortogonal di ruang hasil kali dalam, maka <span class="math inline">\(\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(\langle \mathbf{u}_1,\,\mathbf{u}_2\rangle=0\)</span>, <span class="math inline">\(\langle \mathbf{u}_1,\,\mathbf{u}_3\rangle=0\)</span>, dan <span class="math inline">\(\langle \mathbf{u}_2,\,\mathbf{u}_3\rangle=1+0-1=0\)</span>. Jadi, <span class="math inline">\(S\)</span> ortogonal.</p></li>
+<li><p>Normanya <span class="math inline">\(\lVert \mathbf{u}_1\rVert=1\)</span>, <span class="math inline">\(\lVert \mathbf{u}_2\rVert=\sqrt2\)</span>, dan <span class="math inline">\(\lVert \mathbf{u}_3\rVert=\sqrt2\)</span>.</p></li>
+<li><p>Hasil normalisasinya <span class="math display">\[\mathbf{v}_1=(0,1,0),\qquad\mathbf{v}_2=\Bigl(\tfrac1{\sqrt2},0,\tfrac1{\sqrt2}\Bigr),\qquad\mathbf{v}_3=\Bigl(\tfrac1{\sqrt2},0,-\tfrac1{\sqrt2}\Bigr).\]</span> Himpunan <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> ortonormal.</p></li>
+</ul>
+<p>Contoh lain: terhadap hasil kali dalam standar, <span class="math inline">\(\{\mathbf{e}_1,\dots,\mathbf{e}_n\}\)</span> ortonormal di <span class="math inline">\(\mathbb{R}^n\)</span> dan <span class="math inline">\(\{1,x,\dots,x^n\}\)</span> ortonormal di <span class="math inline">\(P_n\)</span>.</p>
+<h3>Himpunan Ortogonal Bebas Linear</h3>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1</p><p>Jika <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> himpunan ortogonal yang terdiri atas vektor-vektor <strong>tak nol</strong> di ruang hasil kali dalam, maka <span class="math inline">\(S\)</span> bebas linear.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p>
-<p>Di <span class="math inline">\(C[-1,1]\)</span> dengan <span class="math inline">\(\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx\)</span>, tunjukkan bahwa <span class="math inline">\(f(x)=x\)</span> dan <span class="math inline">\(g(x)=x^2\)</span> ortogonal, lalu hitung sudut antara <span class="math inline">\(f(x)=1\)</span> dan <span class="math inline">\(h(x)=x+1\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(k_1\mathbf{v}_1+k_2\mathbf{v}_2+\dots+k_n\mathbf{v}_n=\mathbf{0}\)</span>. Untuk setiap <span class="math inline">\(i\)</span>, <span class="math display">\[0=\langle \mathbf{0},\,\mathbf{v}_i\rangle=k_1\langle \mathbf{v}_1,\,\mathbf{v}_i\rangle+\dots+k_n\langle \mathbf{v}_n,\,\mathbf{v}_i\rangle=k_i\lVert \mathbf{v}_i\rVert^2,\]</span> karena <span class="math inline">\(\langle \mathbf{v}_j,\,\mathbf{v}_i\rangle=0\)</span> untuk <span class="math inline">\(j\neq i\)</span>. Karena <span class="math inline">\(\mathbf{v}_i\neq\mathbf{0}\)</span>, berlaku <span class="math inline">\(\lVert \mathbf{v}_i\rVert^2\neq0\)</span>, sehingga <span class="math inline">\(k_i=0\)</span>. Jadi, <span class="math inline">\(k_1=k_2=\dots=k_n=0\)</span>.</p>
+</div>
+<p><strong>Akibat</strong>: di ruang berdimensi <span class="math inline">\(n\)</span>, setiap himpunan ortogonal yang memuat <span class="math inline">\(n\)</span> vektor tak nol adalah basis. Basis ini disebut <em>basis ortogonal</em>, dan disebut <em>basis ortonormal</em> jika semua vektornya vektor satuan.</p>
+<h3>Koordinat terhadap Basis Ortogonal dan Ortonormal</h3>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> basis untuk ruang hasil kali dalam <span class="math inline">\(V\)</span> dan <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(V\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(S\)</span> basis <strong>ortogonal</strong>, maka <span class="math display">\[\mathbf{u}=\frac{\langle \mathbf{u},\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1+\frac{\langle \mathbf{u},\,\mathbf{v}_2\rangle}{\lVert \mathbf{v}_2\rVert^2}\mathbf{v}_2+\dots+\frac{\langle \mathbf{u},\,\mathbf{v}_n\rangle}{\lVert \mathbf{v}_n\rVert^2}\mathbf{v}_n.\]</span></p></li>
+<li><p>Jika <span class="math inline">\(S\)</span> basis <strong>ortonormal</strong>, maka <span class="math display">\[\mathbf{u}=\langle \mathbf{u},\,\mathbf{v}_1\rangle\mathbf{v}_1+\langle \mathbf{u},\,\mathbf{v}_2\rangle\mathbf{v}_2+\dots+\langle \mathbf{u},\,\mathbf{v}_n\rangle\mathbf{v}_n.\]</span></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Bukti (a).</em> Tulis <span class="math inline">\(\mathbf{u}=c_1\mathbf{v}_1+\dots+c_n\mathbf{v}_n\)</span>. Maka <span class="math inline">\(\langle \mathbf{u},\,\mathbf{v}_i\rangle=c_i\lVert \mathbf{v}_i\rVert^2\)</span>, sehingga <span class="math inline">\(c_i=\langle \mathbf{u},\,\mathbf{v}_i\rangle/\lVert \mathbf{v}_i\rVert^2\)</span>.</p>
+</div>
+<p>Jadi, vektor koordinat <span class="math inline">\((\mathbf{u})_S\)</span> diperoleh <strong>tanpa</strong> menyelesaikan SPL.</p>
+<h3>Koordinat terhadap Basis Ortonormal: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p><p>Himpunan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(0,1,0)\)</span>, <span class="math inline">\(\mathbf{v}_2=\left(-\frac45,0,\frac35\right)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=\left(\frac35,0,\frac45\right)\)</span> adalah basis ortonormal untuk <span class="math inline">\(\mathbb{R}^3\)</span> dengan hasil kali dalam Euclid. Tentukan <span class="math inline">\((\mathbf{u})_S\)</span> untuk <span class="math inline">\(\mathbf{u}=(1,1,1)\)</span>.</p>
+</div>
+<ul>
+<li><p>Hitung ketiga hasil kali dalamnya: <span class="math display">\[\langle \mathbf{u},\,\mathbf{v}_1\rangle=1,\qquad\langle \mathbf{u},\,\mathbf{v}_2\rangle=-\tfrac45+\tfrac35=-\tfrac15,\qquad\langle \mathbf{u},\,\mathbf{v}_3\rangle=\tfrac35+\tfrac45=\tfrac75.\]</span></p></li>
+<li><p>Jadi, <span class="math inline">\(\mathbf{u}=\mathbf{v}_1-\frac15\mathbf{v}_2+\frac75\mathbf{v}_3\)</span> dan <span class="math inline">\((\mathbf{u})_S=\left(1,-\frac15,\frac75\right)\)</span>.</p></li>
+</ul>
+<p><strong>Pemeriksaan</strong>: <span class="math display">\[(0,1,0)-\tfrac15\left(-\tfrac45,0,\tfrac35\right)+\tfrac75\left(\tfrac35,0,\tfrac45\right)=\left(\tfrac{4+21}{25},1,\tfrac{-3+28}{25}\right)=(1,1,1).\]</span></p>
+<h3>Koordinat terhadap Basis Ortogonal: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p><p>Tunjukkan bahwa <span class="math inline">\(\mathbf{v}_1=(1,1,0)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,-1,0)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(0,0,2)\)</span> membentuk basis ortogonal <span class="math inline">\(S\)</span> untuk <span class="math inline">\(\mathbb{R}^3\)</span>. Kemudian tentukan <span class="math inline">\((\mathbf{u})_S\)</span> untuk <span class="math inline">\(\mathbf{u}=(3,1,4)\)</span>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\langle \mathbf{v}_1,\,\mathbf{v}_2\rangle=1-1=0\)</span>, <span class="math inline">\(\langle \mathbf{v}_1,\,\mathbf{v}_3\rangle=0\)</span>, dan <span class="math inline">\(\langle \mathbf{v}_2,\,\mathbf{v}_3\rangle=0\)</span>. Ketiga vektor tak nol ini ortogonal, jadi bebas linear. Karena <span class="math inline">\(\dim(\mathbb{R}^3)=3\)</span>, <span class="math inline">\(S\)</span> basis.</p></li>
+<li><p>Vektor-vektornya bukan vektor satuan, sehingga pembaginya <span class="math inline">\(\lVert \mathbf{v}_i\rVert^2\)</span> harus dipakai: <span class="math display">\[\frac{\langle \mathbf{u},\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}=\frac{4}{2}=2,\qquad\frac{\langle \mathbf{u},\,\mathbf{v}_2\rangle}{\lVert \mathbf{v}_2\rVert^2}=\frac{2}{2}=1,\qquad\frac{\langle \mathbf{u},\,\mathbf{v}_3\rangle}{\lVert \mathbf{v}_3\rVert^2}=\frac{8}{4}=2.\]</span></p></li>
+<li><p>Jadi, <span class="math inline">\((\mathbf{u})_S=(2,1,2)\)</span>.</p></li>
+</ul>
+<p><strong>Pemeriksaan</strong>: <span class="math inline">\(2(1,1,0)+1(1,-1,0)+2(0,0,2)=(3,1,4)\)</span>.</p>
+<h3>Norma dan Jarak dari Koordinat</h3>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3</p><p>Misalkan <span class="math inline">\(S\)</span> basis <strong>ortonormal</strong> untuk ruang hasil kali dalam berdimensi <span class="math inline">\(n\)</span>, <span class="math inline">\((\mathbf{u})_S=(u_1,\dots,u_n)\)</span>, dan <span class="math inline">\((\mathbf{v})_S=(v_1,\dots,v_n)\)</span>. Maka</p>
+<ol>
+<li><p><span class="math inline">\(\lVert \mathbf{u}\rVert=\sqrt{u_1^2+u_2^2+\dots+u_n^2}\)</span>;</p></li>
+<li><p><span class="math inline">\(d(\mathbf{u},\mathbf{v})=\sqrt{(u_1-v_1)^2+(u_2-v_2)^2+\dots+(u_n-v_n)^2}\)</span>;</p></li>
+<li><p><span class="math inline">\(\langle \mathbf{u},\,\mathbf{v}\rangle=u_1v_1+u_2v_2+\dots+u_nv_n\)</span>.</p></li>
+</ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p><p>Vektor <span class="math inline">\(\mathbf{u}=(1,1,1)\)</span> mempunyai <span class="math inline">\((\mathbf{u})_S=\left(1,-\frac15,\frac75\right)\)</span> terhadap basis ortonormal pada contoh sebelumnya. Normanya <span class="math inline">\(\sqrt{1+\frac1{25}+\frac{49}{25}}=\sqrt3\)</span>, sama dengan perhitungan langsung <span class="math inline">\(\sqrt{1^2+1^2+1^2}\)</span>.</p>
+</div>
+<h3>Teorema Proyeksi</h3>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4 (Teorema Proyeksi)</p><p>Jika <span class="math inline">\(W\)</span> subruang berdimensi hingga dari ruang hasil kali dalam <span class="math inline">\(V\)</span>, maka setiap <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(V\)</span> dapat dinyatakan dengan <strong>tepat satu</strong> cara sebagai <span class="math inline">\(\mathbf{u}=\mathbf{w}_1+\mathbf{w}_2\)</span>, dengan <span class="math inline">\(\mathbf{w}_1\)</span> di <span class="math inline">\(W\)</span> dan <span class="math inline">\(\mathbf{w}_2\)</span> di <span class="math inline">\(W^\perp\)</span>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\mathbf{w}_1=\operatorname{proj}_W\mathbf{u}\)</span> disebut <em>proyeksi ortogonal</em> <span class="math inline">\(\mathbf{u}\)</span> pada <span class="math inline">\(W\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbf{w}_2=\operatorname{proj}_{W^\perp}\mathbf{u}\)</span> disebut <em>komponen <span class="math inline">\(\mathbf{u}\)</span> yang ortogonal terhadap</em> <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Jadi, <span class="math inline">\(\operatorname{proj}_{W^\perp}\mathbf{u}=\mathbf{u}-\operatorname{proj}_W\mathbf{u}\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="255" src="fig/pal09-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Rumus Proyeksi Ortogonal</h3>
+<div class="box thm"><p class="lb" id="teorema-9-5">Teorema 9.5</p><p>Misalkan <span class="math inline">\(W\)</span> subruang berdimensi hingga dari ruang hasil kali dalam <span class="math inline">\(V\)</span> dan <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(V\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\}\)</span> basis <strong>ortogonal</strong> untuk <span class="math inline">\(W\)</span>, maka <span class="math display">\[\operatorname{proj}_W\mathbf{u}=\frac{\langle \mathbf{u},\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1+\frac{\langle \mathbf{u},\,\mathbf{v}_2\rangle}{\lVert \mathbf{v}_2\rVert^2}\mathbf{v}_2+\dots+\frac{\langle \mathbf{u},\,\mathbf{v}_r\rangle}{\lVert \mathbf{v}_r\rVert^2}\mathbf{v}_r.\]</span></p></li>
+<li><p>Jika <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\}\)</span> basis <strong>ortonormal</strong> untuk <span class="math inline">\(W\)</span>, maka <span class="math display">\[\operatorname{proj}_W\mathbf{u}=\langle \mathbf{u},\,\mathbf{v}_1\rangle\mathbf{v}_1+\langle \mathbf{u},\,\mathbf{v}_2\rangle\mathbf{v}_2+\dots+\langle \mathbf{u},\,\mathbf{v}_r\rangle\mathbf{v}_r.\]</span></p></li>
+</ol>
+</div>
+<ul>
+<li><p>Setiap suku adalah proyeksi <span class="math inline">\(\mathbf{u}\)</span> pada garis yang direntang oleh satu vektor basis.</p></li>
+<li><p>Rumus ini <strong>tidak berlaku</strong> jika basis <span class="math inline">\(W\)</span> tidak ortogonal.</p></li>
+</ul>
+<h3>Menghitung Proyeksi: Basis Ortonormal</h3>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p><p>Misalkan <span class="math inline">\(W\)</span> subruang dari <span class="math inline">\(\mathbb{R}^3\)</span> yang direntang oleh vektor-vektor ortonormal <span class="math inline">\(\mathbf{v}_1=(0,1,0)\)</span> dan <span class="math inline">\(\mathbf{v}_2=\left(-\frac45,0,\frac35\right)\)</span>. Tentukan <span class="math inline">\(\operatorname{proj}_W\mathbf{u}\)</span> dan <span class="math inline">\(\operatorname{proj}_{W^\perp}\mathbf{u}\)</span> untuk <span class="math inline">\(\mathbf{u}=(1,1,1)\)</span>.</p>
+</div>
+<p>Karena <span class="math inline">\(\langle \mathbf{u},\,\mathbf{v}_1\rangle=1\)</span> dan <span class="math inline">\(\langle \mathbf{u},\,\mathbf{v}_2\rangle=-\frac15\)</span>, <span class="math display">\[\operatorname{proj}_W\mathbf{u}=1(0,1,0)-\tfrac15\left(-\tfrac45,0,\tfrac35\right)=\left(\tfrac4{25},1,-\tfrac3{25}\right),\]</span> <span class="math display">\[\operatorname{proj}_{W^\perp}\mathbf{u}=\mathbf{u}-\operatorname{proj}_W\mathbf{u}=(1,1,1)-\left(\tfrac4{25},1,-\tfrac3{25}\right)=\left(\tfrac{21}{25},0,\tfrac{28}{25}\right).\]</span> <strong>Pemeriksaan</strong>: <span class="math inline">\(\operatorname{proj}_{W^\perp}\mathbf{u}\)</span> harus ortogonal terhadap <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inline">\(\mathbf{v}_2\)</span>. Memang, <span class="math display">\[\left(\tfrac{21}{25},0,\tfrac{28}{25}\right)\cdot(0,1,0)=0,\qquad\left(\tfrac{21}{25},0,\tfrac{28}{25}\right)\cdot\left(-\tfrac45,0,\tfrac35\right)=\tfrac{-84+84}{125}=0.\]</span></p>
+<h3>Menghitung Proyeksi: Basis Ortogonal</h3>
+<div class="box ex"><p class="lb" id="contoh-9-6">Contoh 9.6</p><p>Misalkan <span class="math inline">\(W=\operatorname{span}\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(1,1,1)\)</span> dan <span class="math inline">\(\mathbf{v}_2=(1,-1,0)\)</span>. Tentukan <span class="math inline">\(\operatorname{proj}_W\mathbf{u}\)</span> untuk <span class="math inline">\(\mathbf{u}=(4,0,5)\)</span> dan jarak dari <span class="math inline">\(\mathbf{u}\)</span> ke <span class="math inline">\(W\)</span>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\langle \mathbf{v}_1,\,\mathbf{v}_2\rangle=0\)</span>, sehingga <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> basis ortogonal untuk <span class="math inline">\(W\)</span>. Jadi, <span class="math display">\[\operatorname{proj}_W\mathbf{u}=\frac{\langle \mathbf{u},\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1+\frac{\langle \mathbf{u},\,\mathbf{v}_2\rangle}{\lVert \mathbf{v}_2\rVert^2}\mathbf{v}_2=\frac93(1,1,1)+\frac42(1,-1,0)=(5,1,3).\]</span></p></li>
+<li><p>Komponen yang ortogonal terhadap <span class="math inline">\(W\)</span> adalah <span class="math inline">\(\mathbf{u}-\operatorname{proj}_W\mathbf{u}=(-1,-1,2)\)</span>.</p></li>
+<li><p>Jarak dari <span class="math inline">\(\mathbf{u}\)</span> ke <span class="math inline">\(W\)</span> adalah panjang komponen itu, yaitu <span class="math inline">\(\lVert (-1,-1,2)\rVert=\sqrt6\)</span>.</p></li>
+</ul>
+<h3>Gagasan Proses Gram–Schmidt</h3>
+<div class="box thm"><p class="lb" id="teorema-9-6">Teorema 9.6</p><p>Setiap ruang hasil kali dalam tak nol yang berdimensi hingga mempunyai basis ortonormal.</p>
+</div>
+<p>Basis itu dibuat dengan <em>proses Gram–Schmidt</em>. Gagasannya:</p>
+<ul>
+<li><p>ambil <span class="math inline">\(\mathbf{v}_1=\mathbf{u}_1\)</span>;</p></li>
+<li><p>dari <span class="math inline">\(\mathbf{u}_2\)</span>, buang bagian yang searah <span class="math inline">\(\mathbf{v}_1\)</span>;</p></li>
+<li><p>dari <span class="math inline">\(\mathbf{u}_3\)</span>, buang bagian yang terletak pada bidang yang direntang oleh <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inline">\(\mathbf{v}_2\)</span>;</p></li>
+<li><p>demikian seterusnya. Yang tersisa selalu ortogonal terhadap vektor-vektor sebelumnya.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="264" src="fig/pal09-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Langkah-Langkah Proses Gram–Schmidt</h3>
+<div class="box blk">
+<p><span>Mengubah basis <span class="math inline">\(\{\mathbf{u}_1,\dots,\mathbf{u}_r\}\)</span> menjadi basis ortogonal <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span></span></p>
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Langkah 1</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v}_1=\mathbf{u}_1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Langkah 2</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v}_2=\mathbf{u}_2-\dfrac{\langle \mathbf{u}_2,\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Langkah 3</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v}_3=\mathbf{u}_3-\dfrac{\langle \mathbf{u}_3,\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1-\dfrac{\langle \mathbf{u}_3,\,\mathbf{v}_2\rangle}{\lVert \mathbf{v}_2\rVert^2}\mathbf{v}_2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Langkah 4</strong></td>
+<td style="text-align: left;"><span class="math inline patah">\(\mathbf{v}_4=\mathbf{u}_4-\dfrac{\langle \mathbf{u}_4,\allowbreak \,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1-\dfrac{\langle \mathbf{u}_4,\allowbreak \,\mathbf{v}_2\rangle}{\lVert \mathbf{v}_2\rVert^2}\mathbf{v}_2-\dfrac{\langle \mathbf{u}_4,\allowbreak \,\mathbf{v}_3\rangle}{\lVert \mathbf{v}_3\rVert^2}\mathbf{v}_3\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>dan seterusnya sampai langkah ke-<span class="math inline">\(r\)</span>.</p>
+</div>
+<p><strong>Langkah tambahan</strong>: untuk memperoleh basis ortonormal <span class="math inline">\(\{\mathbf{q}_1,\dots,\mathbf{q}_r\}\)</span>, normalisasi setiap vektor, yaitu <span class="math inline">\(\mathbf{q}_i=\mathbf{v}_i/\lVert \mathbf{v}_i\rVert\)</span>.</p>
+<h3>Proses Gram–Schmidt di <span class="math inline">\(\mathbb{R}^3\)</span> (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-9-7">Contoh 9.7</p><p>Dengan hasil kali dalam Euclid, gunakan proses Gram–Schmidt untuk mengubah basis <span class="math inline">\(\mathbf{u}_1=(1,1,1)\)</span>, <span class="math inline">\(\mathbf{u}_2=(0,1,1)\)</span>, <span class="math inline">\(\mathbf{u}_3=(0,0,1)\)</span> menjadi basis ortogonal, lalu ortonormal.</p>
+</div>
+<p><strong>Langkah 1</strong>: <span class="math inline">\(\mathbf{v}_1=\mathbf{u}_1=(1,1,1)\)</span>.</p>
+<p><strong>Langkah 2</strong>: <span class="math inline">\(\langle \mathbf{u}_2,\,\mathbf{v}_1\rangle=2\)</span> dan <span class="math inline">\(\lVert \mathbf{v}_1\rVert^2=3\)</span>, sehingga <span class="math display">\[\mathbf{v}_2=\mathbf{u}_2-\frac{\langle \mathbf{u}_2,\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1=(0,1,1)-\frac23(1,1,1)=\left(-\tfrac23,\tfrac13,\tfrac13\right).\]</span> <strong>Langkah 3</strong>: <span class="math inline">\(\langle \mathbf{u}_3,\,\mathbf{v}_1\rangle=1\)</span>, <span class="math inline">\(\langle \mathbf{u}_3,\,\mathbf{v}_2\rangle=\frac13\)</span>, dan <span class="math inline">\(\lVert \mathbf{v}_2\rVert^2=\frac23\)</span>, sehingga <span class="math display">\[\mathbf{v}_3=\mathbf{u}_3-\frac13\mathbf{v}_1-\frac{1/3}{2/3}\mathbf{v}_2=(0,0,1)-\frac13(1,1,1)-\frac12\left(-\tfrac23,\tfrac13,\tfrac13\right)=\left(0,-\tfrac12,\tfrac12\right).\]</span></p>
+<h3>Proses Gram–Schmidt di <span class="math inline">\(\mathbb{R}^3\)</span> (2/2)</h3>
+<p>Basis ortogonal yang diperoleh: <span class="math display">\[\mathbf{v}_1=(1,1,1),\qquad\mathbf{v}_2=\left(-\tfrac23,\tfrac13,\tfrac13\right),\qquad\mathbf{v}_3=\left(0,-\tfrac12,\tfrac12\right).\]</span> Normanya <span class="math inline">\(\lVert \mathbf{v}_1\rVert=\sqrt3\)</span>, <span class="math inline">\(\lVert \mathbf{v}_2\rVert=\frac{\sqrt6}{3}\)</span>, dan <span class="math inline">\(\lVert \mathbf{v}_3\rVert=\frac1{\sqrt2}\)</span>. Jadi, basis ortonormalnya <span class="math display">\[\begin{aligned}
+        \mathbf{q}_1&amp;=\frac{\mathbf{v}_1}{\lVert \mathbf{v}_1\rVert}=\left(\tfrac1{\sqrt3},\tfrac1{\sqrt3},\tfrac1{\sqrt3}\right),\\
+        \mathbf{q}_2&amp;=\frac{\mathbf{v}_2}{\lVert \mathbf{v}_2\rVert}=\left(-\tfrac2{\sqrt6},\tfrac1{\sqrt6},\tfrac1{\sqrt6}\right),\\
+        \mathbf{q}_3&amp;=\frac{\mathbf{v}_3}{\lVert \mathbf{v}_3\rVert}=\left(0,-\tfrac1{\sqrt2},\tfrac1{\sqrt2}\right).
+    \end{aligned}\]</span></p>
+<ul>
+<li><p>Pecahan dapat dihindari dengan mengganti <span class="math inline">\(\mathbf{v}_2\)</span> dengan kelipatannya, misalnya <span class="math inline">\((-2,1,1)\)</span>. Keortogonalannya tidak berubah.</p></li>
+</ul>
+<h3>Proses Gram–Schmidt di <span class="math inline">\(P_2\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-9-8">Contoh 9.8</p><p>Dengan <span class="math inline">\(\displaystyle\langle \mathbf{p},\,\mathbf{q}\rangle=\int_{-1}^1p(x)q(x)\,\mathrm{d} x\)</span>, ubah basis standar <span class="math inline">\(\{1,x,x^2\}\)</span> untuk <span class="math inline">\(P_2\)</span> menjadi basis ortogonal.</p>
+</div>
+<p>Ambil <span class="math inline">\(\mathbf{u}_1=1\)</span>, <span class="math inline">\(\mathbf{u}_2=x\)</span>, dan <span class="math inline">\(\mathbf{u}_3=x^2\)</span>.</p>
+<ul>
+<li><p><strong>Langkah 1</strong>: <span class="math inline">\(\mathbf{v}_1=1\)</span> dan <span class="math inline">\(\lVert \mathbf{v}_1\rVert^2=\int_{-1}^11\,\mathrm{d} x=2\)</span>.</p></li>
+<li><p><strong>Langkah 2</strong>: <span class="math inline">\(\langle \mathbf{u}_2,\,\mathbf{v}_1\rangle=\int_{-1}^1x\,\mathrm{d} x=0\)</span>, sehingga <span class="math inline">\(\mathbf{v}_2=x\)</span>.</p></li>
+<li><p><strong>Langkah 3</strong>: <span class="math inline">\(\langle \mathbf{u}_3,\,\mathbf{v}_1\rangle=\int_{-1}^1x^2\,\mathrm{d} x=\frac23\)</span> dan <span class="math inline">\(\langle \mathbf{u}_3,\,\mathbf{v}_2\rangle=\int_{-1}^1x^3\,\mathrm{d} x=0\)</span>, sehingga <span class="math display">\[\mathbf{v}_3=x^2-\frac{2/3}{2}(1)-0=x^2-\tfrac13.\]</span></p></li>
+</ul>
+<p>Jadi, basis ortogonalnya <span class="math inline">\(\left\{1,\;x,\;x^2-\frac13\right\}\)</span>.</p>
+<h3>Polinomial Legendre</h3>
+<ul>
+<li><p>Pada contoh sebelumnya diperoleh basis ortogonal <span class="math inline">\(\left\{1,\;x,\;x^2-\frac13\right\}\)</span> untuk <span class="math inline">\(P_2\)</span>.</p></li>
+<li><p>Jika dikalikan konstanta agar bernilai <span class="math inline">\(1\)</span> di <span class="math inline">\(x=1\)</span>, diperoleh <span class="math inline">\(1\)</span>, <span class="math inline">\(x\)</span>, dan <span class="math inline">\(\frac12(3x^2-1)\)</span>. Ini tiga <em>polinomial Legendre</em> yang pertama.</p></li>
+<li><p><strong>Basis ortonormal</strong>: norma vektor-vektor ortogonal itu <span class="math display">\[\lVert 1\rVert=\sqrt2,\qquad\lVert x\rVert=\sqrt{\tfrac23},\qquad\left\lVert x^2-\tfrac13\right\rVert=\sqrt{\int_{-1}^1\left(x^2-\tfrac13\right)^2\,\mathrm{d} x}=\sqrt{\tfrac8{45}}.\]</span> Setelah dinormalisasi, diperoleh <span class="math display">\[\frac1{\sqrt2},\qquad\sqrt{\frac32}\,x,\qquad\frac12\sqrt{\frac52}\,(3x^2-1).\]</span></p></li>
+<li><p>Hasil ini bergantung pada intervalnya. Pada <span class="math inline">\([0,1]\)</span>, basis yang diperoleh berbeda. Kasus itu ada di bagian Latihan.</p></li>
+</ul>
+<h3>Memperluas Himpunan Ortonormal</h3>
+<div class="box thm"><p class="lb" id="teorema-9-7">Teorema 9.7</p><p>Misalkan <span class="math inline">\(W\)</span> ruang hasil kali dalam berdimensi hingga.</p>
+<ol>
+<li><p>Setiap himpunan ortogonal vektor-vektor tak nol di <span class="math inline">\(W\)</span> dapat diperluas menjadi basis ortogonal untuk <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Setiap himpunan ortonormal di <span class="math inline">\(W\)</span> dapat diperluas menjadi basis ortonormal untuk <span class="math inline">\(W\)</span>.</p></li>
+</ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-9">Contoh 9.9</p><p>Perluas <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(1,2,2)\)</span> dan <span class="math inline">\(\mathbf{v}_2=(2,1,-2)\)</span> menjadi basis ortogonal untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<p>Vektor <span class="math inline">\(\mathbf{v}_3=(x,y,z)\)</span> harus memenuhi <span class="math inline">\(x+2y+2z=0\)</span> dan <span class="math inline">\(2x+y-2z=0\)</span>. Solusinya kelipatan <span class="math inline">\((2,-2,1)\)</span>. Jadi, <span class="math inline">\(\{(1,2,2),(2,1,-2),(2,-2,1)\}\)</span> basis ortogonal. Bagi setiap vektor dengan normanya, yaitu <span class="math inline">\(3\)</span>, untuk memperoleh basis ortonormal.</p>
+</div>
+<h3>Dekomposisi <span class="math inline">\(QR\)</span></h3>
+<div class="box thm"><p class="lb" id="teorema-9-8">Teorema 9.8 (Dekomposisi <span class="math inline">\(QR\)</span>)</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span> yang kolom-kolomnya bebas linear, maka <span class="math inline">\(A\)</span> dapat difaktorkan sebagai <span class="math display">\[A=QR,\]</span> dengan <span class="math inline">\(Q\)</span> matriks <span class="math inline">\(m\times n\)</span> yang kolom-kolomnya ortonormal dan <span class="math inline">\(R\)</span> matriks segitiga atas <span class="math inline">\(n\times n\)</span> yang invertible.</p>
+</div>
+<ul>
+<li><p><em>Ortonormal</em> di sini terhadap hasil kali dalam Euclid di <span class="math inline">\(\mathbb{R}^m\)</span>, sehingga <span class="math inline">\(Q^TQ=I_n\)</span>.</p></li>
+<li><p>Dekomposisi ini banyak dipakai pada komputasi, misalnya untuk menghitung nilai eigen dan menyelesaikan masalah kuadrat terkecil.</p></li>
+</ul>
+<h3>Cara Membentuk <span class="math inline">\(Q\)</span> dan <span class="math inline">\(R\)</span></h3>
+<p>Kolom-kolom <span class="math inline">\(Q\)</span> adalah hasil proses Gram–Schmidt <span class="math inline">\(\mathbf{q}_1,\dots,\mathbf{q}_n\)</span> dari kolom-kolom <span class="math inline">\(A\)</span>, yaitu <span class="math inline">\(\mathbf{u}_1,\dots,\mathbf{u}_n\)</span>. Entri-entri <span class="math inline">\(R\)</span> adalah koordinat <span class="math inline">\(\mathbf{u}_j\)</span> terhadap <span class="math inline">\(\mathbf{q}_1,\dots,\mathbf{q}_n\)</span>: <span class="math display">\[R=\begin{bmatrix}\langle \mathbf{u}_1,\,\mathbf{q}_1\rangle&amp;\langle \mathbf{u}_2,\,\mathbf{q}_1\rangle&amp;\cdots&amp;\langle \mathbf{u}_n,\,\mathbf{q}_1\rangle\\0&amp;\langle \mathbf{u}_2,\,\mathbf{q}_2\rangle&amp;\cdots&amp;\langle \mathbf{u}_n,\,\mathbf{q}_2\rangle\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\0&amp;0&amp;\cdots&amp;\langle \mathbf{u}_n,\,\mathbf{q}_n\rangle\end{bmatrix}.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(R\)</span> segitiga atas karena <span class="math inline">\(\mathbf{q}_j\)</span> ortogonal terhadap <span class="math inline">\(\mathbf{u}_1,\dots,\mathbf{u}_{j-1}\)</span>.</p></li>
+<li><p>Entri diagonalnya <span class="math inline">\(\langle \mathbf{u}_j,\,\mathbf{q}_j\rangle=\lVert \mathbf{v}_j\rVert&gt;0\)</span>, sehingga <span class="math inline">\(R\)</span> invertible.</p></li>
+<li><p>Karena <span class="math inline">\(Q^TQ=I\)</span>, matriks <span class="math inline">\(R\)</span> juga dapat dihitung dengan <span class="math inline">\(R=Q^TA\)</span>.</p></li>
+</ul>
+<h3>Dekomposisi <span class="math inline">\(QR\)</span>: Contoh (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-9-10">Contoh 9.10</p><p>Tentukan dekomposisi <span class="math inline">\(QR\)</span> dari <span class="math inline">\(A=\begin{bmatrix}1&amp;1\\0&amp;1\\1&amp;3\end{bmatrix}\)</span>.</p>
+</div>
+<p>Kolom-kolomnya <span class="math inline">\(\mathbf{u}_1=(1,0,1)\)</span> dan <span class="math inline">\(\mathbf{u}_2=(1,1,3)\)</span>.</p>
+<ul>
+<li><p>Proses Gram–Schmidt memberikan <span class="math display">\[\mathbf{v}_1=\mathbf{u}_1=(1,0,1),\qquad\mathbf{v}_2=\mathbf{u}_2-\frac{\langle \mathbf{u}_2,\,\mathbf{v}_1\rangle}{\lVert \mathbf{v}_1\rVert^2}\mathbf{v}_1=(1,1,3)-\frac42(1,0,1)=(-1,1,1).\]</span></p></li>
+<li><p>Normanya <span class="math inline">\(\lVert \mathbf{v}_1\rVert=\sqrt2\)</span> dan <span class="math inline">\(\lVert \mathbf{v}_2\rVert=\sqrt3\)</span>, sehingga <span class="math display">\[\mathbf{q}_1=\left(\tfrac1{\sqrt2},0,\tfrac1{\sqrt2}\right),\qquad\mathbf{q}_2=\left(-\tfrac1{\sqrt3},\tfrac1{\sqrt3},\tfrac1{\sqrt3}\right).\]</span></p></li>
+</ul>
+<h3>Dekomposisi <span class="math inline">\(QR\)</span>: Contoh (2/2)</h3>
+<p>Entri-entri <span class="math inline">\(R\)</span>: <span class="math display">\[\langle \mathbf{u}_1,\,\mathbf{q}_1\rangle=\tfrac{2}{\sqrt2}=\sqrt2,\qquad\langle \mathbf{u}_2,\,\mathbf{q}_1\rangle=\tfrac4{\sqrt2}=2\sqrt2,\qquad\langle \mathbf{u}_2,\,\mathbf{q}_2\rangle=\tfrac{-1+1+3}{\sqrt3}=\sqrt3.\]</span> Jadi, <span class="math display">\[\underbrace{\begin{bmatrix}1&amp;1\\0&amp;1\\1&amp;3\end{bmatrix}}_{A}=\underbrace{\left[\begin{array}{rr}\frac1{\sqrt2}&amp;-\frac1{\sqrt3}\\[6pt]0&amp;\frac1{\sqrt3}\\[6pt]\frac1{\sqrt2}&amp;\frac1{\sqrt3}\end{array}\right]}_{Q}\underbrace{\begin{bmatrix}\sqrt2&amp;2\sqrt2\\0&amp;\sqrt3\end{bmatrix}}_{R}.\]</span> <strong>Pemeriksaan kolom kedua</strong>: <span class="math inline">\(2\sqrt2\,\mathbf{q}_1+\sqrt3\,\mathbf{q}_2=(2,0,2)+(-1,1,1)=(1,1,3)=\mathbf{u}_2\)</span>.</p>
+<h2>Hampiran Terbaik dan Kuadrat Terkecil</h2>
+<h3>Teorema Hampiran Terbaik</h3>
+<div class="box thm"><p class="lb" id="teorema-9-9">Teorema 9.9 (Teorema Hampiran Terbaik)</p><p>Misalkan <span class="math inline">\(W\)</span> subruang berdimensi hingga dari ruang hasil kali dalam <span class="math inline">\(V\)</span> dan <span class="math inline">\(\mathbf{b}\)</span> di <span class="math inline">\(V\)</span>. Maka <span class="math inline">\(\operatorname{proj}_W\mathbf{b}\)</span> adalah <em>hampiran terbaik</em> <span class="math inline">\(\mathbf{b}\)</span> dari <span class="math inline">\(W\)</span>, yaitu <span class="math display">\[\lVert \mathbf{b}-\operatorname{proj}_W\mathbf{b}\rVert&lt;\lVert \mathbf{b}-\mathbf{w}\rVert\]</span> untuk setiap <span class="math inline">\(\mathbf{w}\)</span> di <span class="math inline">\(W\)</span> yang berbeda dari <span class="math inline">\(\operatorname{proj}_W\mathbf{b}\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Tulis <span class="math inline">\(\mathbf{b}-\mathbf{w}=(\mathbf{b}-\operatorname{proj}_W\mathbf{b})+(\operatorname{proj}_W\mathbf{b}-\mathbf{w})\)</span>. Suku pertama berada di <span class="math inline">\(W^\perp\)</span> dan suku kedua di <span class="math inline">\(W\)</span>, sehingga keduanya ortogonal. Menurut <a class="xr" href="#al-hasil-kali-dalam/teorema-8-5" title="Teorema 8.5, Aljabar Linear Elementer, Bab 8: Ruang Hasil Kali Dalam">Teorema Pythagoras</a>, <span class="math display">\[\lVert \mathbf{b}-\mathbf{w}\rVert^2=\lVert \mathbf{b}-\operatorname{proj}_W\mathbf{b}\rVert^2+\lVert \operatorname{proj}_W\mathbf{b}-\mathbf{w}\rVert^2.\]</span> Jika <span class="math inline">\(\mathbf{w}\neq\operatorname{proj}_W\mathbf{b}\)</span>, suku terakhir positif. Jadi, <span class="math inline">\(\lVert \mathbf{b}-\mathbf{w}\rVert&gt;\lVert \mathbf{b}-\operatorname{proj}_W\mathbf{b}\rVert\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(\langle x,x^2\rangle=\int_{-1}^1x^3\,dx=0\)</span>, karena integran fungsi ganjil. Selanjutnya <span class="math inline">\(\langle1,x+1\rangle=\int_{-1}^1(x+1)\,dx=2\)</span>, <span class="math inline">\(\lVert1\rVert^2=2\)</span>, dan <span class="math inline">\(\lVert x+1\rVert^2=\int_{-1}^1(x+1)^2\,dx=\tfrac83\)</span>. Jadi
-<span class="math display">\[\cos\theta=\frac{2}{\sqrt2\sqrt{8/3}}=\frac{\sqrt3}{2},\qquad\theta=\frac\pi6.\]</span></p>
+<p>SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> dari data pengukuran sering tidak konsisten. Dalam hal ini, dicari <span class="math inline">\(\mathbf{x}\)</span> yang membuat <span class="math inline">\(A\mathbf{x}\)</span> <strong>sedekat mungkin</strong> dengan <span class="math inline">\(\mathbf{b}\)</span>.</p>
 </details>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Solusi Kuadrat Terkecil)</p><p>Misalkan <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> SPL dengan <span class="math inline">\(m\)</span> persamaan dan <span class="math inline">\(n\)</span> peubah. Vektor <span class="math inline">\(\mathbf{x}\)</span> yang membuat <span class="math inline">\(\lVert \mathbf{b}-A\mathbf{x}\rVert\)</span> minimum terhadap hasil kali dalam Euclid di <span class="math inline">\(\mathbb{R}^m\)</span> disebut <em>solusi kuadrat terkecil</em>. Vektor <span class="math inline">\(\mathbf{b}-A\mathbf{x}\)</span> disebut <em>vektor galat kuadrat terkecil</em>.</p>
 </div>
-<h2>Basis Ortogonal dan Ortonormal</h2>
-<p class="lead">Koordinat relatif terhadap basis ortonormal cukup dihitung dengan hasil kali dalam.</p>
-<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Himpunan ortogonal dan ortonormal)</p>
-<p>Himpunan vektor di ruang hasil kali dalam disebut <b>ortogonal</b> jika setiap dua vektor berbeda di dalamnya ortogonal, dan <b>ortonormal</b> jika selain itu setiap vektornya bernorma 1. Basis yang merupakan himpunan ortogonal (ortonormal) disebut <b>basis ortogonal</b> (<b>ortonormal</b>).</p>
+<ul>
+<li><p>Komponen-komponen <span class="math inline">\(\mathbf{b}-A\mathbf{x}\)</span> adalah galat pada setiap persamaan. Yang diminimumkan adalah <strong>jumlah kuadrat</strong> galat itu, sehingga disebut kuadrat terkecil.</p></li>
+<li><p><span class="math inline">\(A\mathbf{x}\)</span> selalu berada di ruang kolom <span class="math inline">\(A\)</span>. Menurut <a class="xr" href="#al-gram-schmidt/teorema-9-9" title="Teorema 9.9, Aljabar Linear Elementer, Bab 9: Basis Ortonormal">Teorema Hampiran Terbaik</a>, pilihan terbaiknya <span class="math inline">\(A\mathbf{x}=\operatorname{proj}_W\mathbf{b}\)</span> dengan <span class="math inline">\(W\)</span> ruang kolom <span class="math inline">\(A\)</span>.</p></li>
+</ul>
+<h3>Sistem Normal</h3>
+<div class="box thm"><p class="lb" id="teorema-9-10">Teorema 9.10</p><p>Solusi kuadrat terkecil dari <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> tepat sama dengan solusi SPL <span class="math display">\[A^TA\mathbf{x}=A^T\mathbf{b},\]</span> yang disebut <em>sistem normal</em>. Sistem normal <strong>selalu konsisten</strong>. Jika <span class="math inline">\(\mathbf{x}\)</span> solusinya dan <span class="math inline">\(W\)</span> ruang kolom <span class="math inline">\(A\)</span>, maka <span class="math inline">\(\operatorname{proj}_W\mathbf{b}=A\mathbf{x}\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3 (Himpunan ortogonal bebas linear)</p>
-<p>Himpunan ortogonal yang terdiri atas vektor-vektor tak nol bebas linear.</p>
+<div class="proof">
+<p><em>Alasan.</em> <span class="math inline">\(A\mathbf{x}=\operatorname{proj}_W\mathbf{b}\)</span> jika dan hanya jika <span class="math inline">\(\mathbf{b}-A\mathbf{x}\)</span> berada di <span class="math inline">\(W^\perp\)</span>, yaitu ortogonal terhadap setiap kolom <span class="math inline">\(A\)</span>. Dalam bentuk matriks, <span class="math inline">\(A^T(\mathbf{b}-A\mathbf{x})=\mathbf{0}\)</span>, sehingga <span class="math inline">\(A^TA\mathbf{x}=A^T\mathbf{b}\)</span>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Jika <span class="math inline">\(k_1\mathbf v_1+\dots+k_n\mathbf v_n=\mathbf0\)</span>, ambil hasil kali dalam kedua ruas dengan <span class="math inline">\(\mathbf v_i\)</span>: semua suku <span class="math inline">\(k_j\langle\mathbf v_j,\mathbf v_i\rangle\)</span> dengan <span class="math inline">\(j\neq i\)</span> bernilai nol, sehingga <span class="math inline">\(k_i\lVert\mathbf v_i\rVert^2=0\)</span> dan <span class="math inline">\(k_i=0\)</span>.</p>
+<h3>Garis Kuadrat Terkecil: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-9-11">Contoh 9.11</p><p>Tentukan garis <span class="math inline">\(y=a+bx\)</span> yang paling sesuai dengan titik <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,2)\)</span>, dan <span class="math inline">\((2,4)\)</span> menurut kriteria kuadrat terkecil.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-13-4">Teorema 13.4 (Koordinat relatif terhadap basis ortogonal)</p>
-<p>Jika <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis ortogonal ruang hasil kali dalam <span class="math inline">\(V\)</span>, maka untuk setiap <span class="math inline">\(\mathbf u\in V\)</span>,
-<span class="math display">\[\mathbf u=\frac{\langle\mathbf u,\mathbf v_1\rangle}{\lVert\mathbf v_1\rVert^2}\mathbf v_1+\dots+\frac{\langle\mathbf u,\mathbf v_n\rangle}{\lVert\mathbf v_n\rVert^2}\mathbf v_n.\]</span>
-Jika <span class="math inline">\(S\)</span> ortonormal, koefisiennya cukup <span class="math inline">\(\langle\mathbf u,\mathbf v_i\rangle\)</span>. Selain itu, jika <span class="math inline">\(S\)</span> ortonormal maka norma, jarak, dan hasil kali dalam dapat dihitung dari vektor koordinat dengan rumus Euclid: <span class="math inline">\(\langle\mathbf u,\mathbf w\rangle=(\mathbf u)_S\cdot(\mathbf w)_S\)</span>.</p>
+<p>SPL <span class="math inline">\(a=1\)</span>, <span class="math inline">\(a+b=2\)</span>, <span class="math inline">\(a+2b=4\)</span> tidak konsisten. Dengan <span class="math display">\[A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\quad\mathbf{b}=\begin{bmatrix}1\\2\\4\end{bmatrix},\]</span> sistem normalnya <span class="math display">\[\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=\begin{bmatrix}7\\10\end{bmatrix}\;\Rightarrow\; b=\tfrac32,\;a=\tfrac56.\]</span> Jadi, garisnya <span class="math inline">\(y=\frac56+\frac32x\)</span>.</p>
+<figure class="tzf"><img class="tz" width="144" src="fig/pal09-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="box thm"><p class="lb" id="teorema-9-11">Teorema 9.11</p><p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span>, pernyataan berikut ekuivalen.</p>
+<ol>
+<li><p>Kolom-kolom <span class="math inline">\(A\)</span> bebas linear.</p></li>
+<li><p><span class="math inline">\(A^TA\)</span> invertible.</p></li>
+</ol>
+<p>Dalam hal ini, <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai <strong>tepat satu</strong> solusi kuadrat terkecil untuk setiap <span class="math inline">\(\mathbf{b}\)</span>, yaitu <span class="math display">\[\mathbf{x}=(A^TA)^{-1}A^T\mathbf{b}.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
-<p>Tunjukkan bahwa <span class="math inline">\(\mathbf v_1=(1,2,2)\)</span>, <span class="math inline">\(\mathbf v_2=(2,1,-2)\)</span>, <span class="math inline">\(\mathbf v_3=(2,-2,1)\)</span> membentuk basis ortogonal <span class="math inline">\(\mathbb R^3\)</span>, lalu tentukan koordinat <span class="math inline">\(\mathbf u=(3,0,6)\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(\mathbf v_1\cdot\mathbf v_2=2+2-4=0\)</span>, <span class="math inline">\(\mathbf v_1\cdot\mathbf v_3=2-4+2=0\)</span>, dan <span class="math inline">\(\mathbf v_2\cdot\mathbf v_3=4-2-2=0\)</span>. Tiga vektor ortogonal tak nol di <span class="math inline">\(\mathbb R^3\)</span> bebas linear, sehingga membentuk basis. Setiap <span class="math inline">\(\lVert\mathbf v_i\rVert^2=9\)</span>, dan <span class="math inline">\(\mathbf u\cdot\mathbf v_1=15\)</span>, <span class="math inline">\(\mathbf u\cdot\mathbf v_2=-6\)</span>, <span class="math inline">\(\mathbf u\cdot\mathbf v_3=12\)</span>. Jadi
-<span class="math display">\[\mathbf u=\tfrac53\mathbf v_1-\tfrac23\mathbf v_2+\tfrac43\mathbf v_3,\qquad(\mathbf u)_S=\left(\tfrac53,-\tfrac23,\tfrac43\right).\]</span></p>
-</details>
-</div>
-<div class="box thm"><p class="lb" id="teorema-13-5">Teorema 13.5 (Teorema proyeksi)</p>
-<p>Jika <span class="math inline">\(W\)</span> subruang berdimensi hingga dari ruang hasil kali dalam <span class="math inline">\(V\)</span>, maka setiap <span class="math inline">\(\mathbf u\in V\)</span> dapat ditulis secara tunggal sebagai <span class="math inline">\(\mathbf u=\mathbf w_1+\mathbf w_2\)</span> dengan <span class="math inline">\(\mathbf w_1\in W\)</span> dan <span class="math inline">\(\mathbf w_2\in W^\perp\)</span>. Jika <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> basis ortogonal <span class="math inline">\(W\)</span>, maka
-<span class="math display">\[\mathbf w_1=\operatorname{proj}_W\mathbf u=\frac{\langle\mathbf u,\mathbf v_1\rangle}{\lVert\mathbf v_1\rVert^2}\mathbf v_1+\dots+\frac{\langle\mathbf u,\mathbf v_r\rangle}{\lVert\mathbf v_r\rVert^2}\mathbf v_r,\]</span>
-dan <span class="math inline">\(\mathbf w_2=\mathbf u-\operatorname{proj}_W\mathbf u\)</span> disebut komponen <span class="math inline">\(\mathbf u\)</span> yang ortogonal terhadap <span class="math inline">\(W\)</span>.</p>
-</div>
-<h2>Proses Gram–Schmidt</h2>
-<p class="lead">Setiap basis dapat diubah menjadi basis ortogonal dengan mengurangkan proyeksi secara berurutan.</p>
-<div class="box thm"><p class="lb" id="teorema-13-6">Teorema 13.6 (Proses Gram–Schmidt)</p>
-<p>Setiap ruang hasil kali dalam berdimensi hingga yang tak nol memiliki basis ortonormal. Secara konstruktif, jika <span class="math inline">\(\{\mathbf u_1,\dots,\mathbf u_r\}\)</span> basis subruang <span class="math inline">\(W\)</span>, maka vektor-vektor
-<span class="math display">\[\begin{aligned}\mathbf v_1&amp;=\mathbf u_1,\\\mathbf v_2&amp;=\mathbf u_2-\frac{\langle\mathbf u_2,\mathbf v_1\rangle}{\lVert\mathbf v_1\rVert^2}\mathbf v_1,\\\mathbf v_3&amp;=\mathbf u_3-\frac{\langle\mathbf u_3,\mathbf v_1\rangle}{\lVert\mathbf v_1\rVert^2}\mathbf v_1-\frac{\langle\mathbf u_3,\mathbf v_2\rangle}{\lVert\mathbf v_2\rVert^2}\mathbf v_2,\\&amp;\;\;\vdots\\\mathbf v_r&amp;=\mathbf u_r-\sum_{j=1}^{r-1}\frac{\langle\mathbf u_r,\mathbf v_j\rangle}{\lVert\mathbf v_j\rVert^2}\mathbf v_j\end{aligned}\]</span>
-membentuk basis ortogonal <span class="math inline">\(W\)</span>, dengan <span class="math inline">\(\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}=\operatorname{span}\{\mathbf u_1,\dots,\mathbf u_k\}\)</span> untuk setiap <span class="math inline">\(k\)</span>. Membagi setiap <span class="math inline">\(\mathbf v_i\)</span> dengan normanya menghasilkan basis ortonormal.</p>
-</div>
-<p>Pada setiap langkah, <span class="math inline">\(\mathbf v_k\)</span> adalah komponen <span class="math inline">\(\mathbf u_k\)</span> yang ortogonal terhadap <span class="math inline">\(W_{k-1}=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_{k-1}\}\)</span>, yaitu <span class="math inline">\(\mathbf v_k=\mathbf u_k-\operatorname{proj}_{W_{k-1}}\mathbf u_k\)</span>. Vektor ini tidak nol, karena <span class="math inline">\(\mathbf u_k\notin W_{k-1}\)</span>.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/al13-1.svg" alt="Langkah kedua proses Gram-Schmidt"><figcaption>Langkah kedua proses Gram–Schmidt: <span class="math inline">\(\mathbf v_2\)</span> diperoleh dengan mengurangkan proyeksi <span class="math inline">\(\mathbf u_2\)</span> pada <span class="math inline">\(\mathbf v_1\)</span>, sehingga <span class="math inline">\(\mathbf v_2\perp\mathbf v_1\)</span>.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p>
-<p>Terapkan <a class="xr" href="#al-gram-schmidt/teorema-13-6" title="Teorema 13.6, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">proses Gram–Schmidt</a> pada <span class="math inline">\(\mathbf u_1=(1,1,0)\)</span>, <span class="math inline">\(\mathbf u_2=(1,0,1)\)</span>, <span class="math inline">\(\mathbf u_3=(0,1,1)\)</span> dengan hasil kali dalam Euclid.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(\mathbf v_1=(1,1,0)\)</span> dengan <span class="math inline">\(\lVert\mathbf v_1\rVert^2=2\)</span>. Karena <span class="math inline">\(\mathbf u_2\cdot\mathbf v_1=1\)</span>,
-<span class="math display">\[\mathbf v_2=(1,0,1)-\tfrac12(1,1,0)=\left(\tfrac12,-\tfrac12,1\right),\qquad\lVert\mathbf v_2\rVert^2=\tfrac32.\]</span>
-Karena <span class="math inline">\(\mathbf u_3\cdot\mathbf v_1=1\)</span> dan <span class="math inline">\(\mathbf u_3\cdot\mathbf v_2=\tfrac12\)</span>,
-<span class="math display">\[\mathbf v_3=(0,1,1)-\tfrac12(1,1,0)-\tfrac13\left(\tfrac12,-\tfrac12,1\right)=\left(-\tfrac23,\tfrac23,\tfrac23\right).\]</span>
-Normalisasi menghasilkan basis ortonormal
-<span class="math display">\[\mathbf q_1=\tfrac1{\sqrt2}(1,1,0),\quad\mathbf q_2=\tfrac1{\sqrt6}(1,-1,2),\quad\mathbf q_3=\tfrac1{\sqrt3}(-1,1,1).\]</span></p>
-</details>
-</div>
-<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p>
-<p>Terapkan <a class="xr" href="#al-gram-schmidt/teorema-13-6" title="Teorema 13.6, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">proses Gram–Schmidt</a> pada basis <span class="math inline">\(\{1,x,x^2\}\)</span> dari <span class="math inline">\(P_2\)</span> dengan hasil kali dalam <span class="math inline">\(\langle p,q\rangle=\int_{-1}^1p(x)q(x)\,dx\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(\mathbf v_1=1\)</span> dengan <span class="math inline">\(\lVert1\rVert^2=2\)</span>. Karena <span class="math inline">\(\langle x,1\rangle=0\)</span>, <span class="math inline">\(\mathbf v_2=x\)</span>, dengan <span class="math inline">\(\lVert x\rVert^2=\tfrac23\)</span>. Selanjutnya <span class="math inline">\(\langle x^2,1\rangle=\tfrac23\)</span> dan <span class="math inline">\(\langle x^2,x\rangle=0\)</span>, sehingga
-<span class="math display">\[\mathbf v_3=x^2-\frac{2/3}{2}\cdot1=x^2-\tfrac13.\]</span>
-Basis ortogonalnya <span class="math inline">\(\{1,\;x,\;x^2-\tfrac13\}\)</span>. Polinomial-polinomial ini, sampai kelipatan skalar, dikenal sebagai polinomial Legendre.</p>
-</details>
-</div>
-<div class="box thm"><p class="lb" id="teorema-13-7">Teorema 13.7 (Dekomposisi QR)</p>
-<p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span> dengan kolom-kolom bebas linear, maka <span class="math inline">\(A=QR\)</span>, dengan <span class="math inline">\(Q\)</span> matriks <span class="math inline">\(m\times n\)</span> yang kolom-kolomnya ortonormal (hasil Gram–Schmidt pada kolom-kolom <span class="math inline">\(A\)</span>) dan <span class="math inline">\(R\)</span> matriks segitiga atas <span class="math inline">\(n\times n\)</span> yang dapat dibalik, dengan <span class="math inline">\(R=Q^TA\)</span>.</p>
-</div>
-<p>Pada contoh pertama, <span class="math inline">\(A\)</span> berkolom <span class="math inline">\(\mathbf u_1,\mathbf u_2,\mathbf u_3\)</span>, <span class="math inline">\(Q\)</span> berkolom <span class="math inline">\(\mathbf q_1,\mathbf q_2,\mathbf q_3\)</span>, dan entri <span class="math inline">\((i,j)\)</span> dari <span class="math inline">\(R\)</span> adalah <span class="math inline">\(\mathbf q_i\cdot\mathbf u_j\)</span>; misalnya <span class="math inline">\(r_{11}=\sqrt2\)</span>, <span class="math inline">\(r_{12}=r_{13}=\tfrac1{\sqrt2}\)</span>, dan <span class="math inline">\(r_{33}=\tfrac2{\sqrt3}\)</span>.</p>
+<ul>
+<li><p>Proyeksi <span class="math inline">\(\mathbf{b}\)</span> pada ruang kolom <span class="math inline">\(A\)</span> dapat ditulis <span class="math inline">\(\operatorname{proj}_W\mathbf{b}=A(A^TA)^{-1}A^T\mathbf{b}\)</span>. Rumus ini berlaku walaupun kolom-kolom <span class="math inline">\(A\)</span> tidak ortogonal.</p></li>
+<li><p>Jika <span class="math inline">\(A=QR\)</span>, sistem normal menjadi <span class="math inline">\(R\mathbf{x}=Q^T\mathbf{b}\)</span>, yang cukup diselesaikan dengan substitusi mundur.</p></li>
+</ul>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
-<div class="box soal"><p class="lb">Soal 1–5: Sudut dan keortogonalan</p><ol start="1"><li>Tentukan kosinus sudut antara <span class="math inline">\((1,2,0,-1)\)</span> dan <span class="math inline">\((2,1,1,0)\)</span> terhadap hasil kali dalam Euclid.</li><li>Tentukan kosinus sudut antara <span class="math inline">\(p=1+x\)</span> dan <span class="math inline">\(q=x-x^2\)</span> terhadap hasil kali dalam koefisien di <span class="math inline">\(P_2\)</span>.</li><li>Di <span class="math inline">\(C[-\pi,\pi]\)</span> dengan hasil kali dalam integral, tunjukkan bahwa <span class="math inline">\(\sin x\)</span>, <span class="math inline">\(\cos x\)</span>, <span class="math inline">\(\sin2x\)</span>, dan <span class="math inline">\(\cos2x\)</span> saling ortogonal.</li><li>Tentukan nilai <span class="math inline">\(k\)</span> sehingga <span class="math inline">\((1,k)\)</span> dan <span class="math inline">\((2,1)\)</span> ortogonal terhadap hasil kali dalam <span class="math inline">\(\langle\mathbf u,\mathbf v\rangle=u_1v_1+3u_2v_2\)</span>.</li><li>Tentukan basis komplemen ortogonal <span class="math inline">\(W=\operatorname{span}\{1\}\)</span> di <span class="math inline">\(P_2\)</span> dengan hasil kali dalam <span class="math inline">\(\int_{-1}^1p(x)q(x)\,dx\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 6–10: Basis ortogonal dan koordinat</p><ol start="6"><li>Tunjukkan bahwa <span class="math inline">\(\{(1,1,1),(1,-1,0),(1,1,-2)\}\)</span> basis ortogonal <span class="math inline">\(\mathbb R^3\)</span>, lalu nyatakan <span class="math inline">\((4,2,-3)\)</span> dalam basis itu dengan rumus koordinat ortogonal.</li><li>Normalisasi basis pada soal sebelumnya, lalu hitung <span class="math inline">\(\lVert(4,2,-3)\rVert\)</span> dari vektor koordinatnya relatif terhadap basis ortonormal tersebut.</li><li>Tentukan <span class="math inline">\(\operatorname{proj}_W\mathbf u\)</span> dan komponen <span class="math inline">\(\mathbf u\)</span> yang ortogonal terhadap <span class="math inline">\(W\)</span> untuk <span class="math inline">\(\mathbf u=(3,1,2)\)</span> dan <span class="math inline">\(W=\operatorname{span}\{(1,0,1),(1,2,-1)\}\)</span>.</li><li>Tentukan jarak titik <span class="math inline">\((2,1,4)\)</span> ke bidang <span class="math inline">\(W=\operatorname{span}\{(1,1,0),(0,1,1)\}\)</span> dengan memakai proyeksi ortogonal. (Petunjuk: buat dulu basis ortogonal <span class="math inline">\(W\)</span>.)</li><li>Buktikan bahwa jika <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis ortonormal, maka <span class="math inline">\(\lVert\mathbf u\rVert^2=\sum_i\langle\mathbf u,\mathbf v_i\rangle^2\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 11–16: Proses Gram–Schmidt</p><ol start="11"><li>Terapkan <a class="xr" href="#al-gram-schmidt/teorema-13-6" title="Teorema 13.6, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">proses Gram–Schmidt</a> pada <span class="math inline">\(\{(1,2),(3,1)\}\)</span> dengan hasil kali dalam Euclid.</li><li>Terapkan proses Gram–Schmidt pada <span class="math inline">\(\{(1,0,1),(1,1,0),(0,1,1)\}\)</span> untuk memperoleh basis ortonormal <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Tentukan basis ortonormal subruang <span class="math inline">\(\operatorname{span}\{(1,1,1,1),(1,1,0,0),(1,0,0,1)\}\)</span> dari <span class="math inline">\(\mathbb R^4\)</span>.</li><li>Terapkan proses Gram–Schmidt pada <span class="math inline">\(\{(1,0),(0,1)\}\)</span> dengan hasil kali dalam <span class="math inline">\(\langle\mathbf u,\mathbf v\rangle=2u_1v_1+u_1v_2+u_2v_1+u_2v_2\)</span>.</li><li>Terapkan proses Gram–Schmidt pada <span class="math inline">\(\{1,x,x^2\}\)</span> di <span class="math inline">\(P_2\)</span> dengan hasil kali dalam <span class="math inline">\(\int_0^1p(x)q(x)\,dx\)</span>.</li><li>Jelaskan apa yang terjadi jika proses Gram–Schmidt diterapkan pada himpunan yang bergantung linear, misalnya <span class="math inline">\(\{(1,1),(2,2)\}\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 17–20: Dekomposisi QR</p><ol start="17"><li>Tentukan <a class="xr" href="#al-gram-schmidt/teorema-13-7" title="Teorema 13.7, Aljabar Linear Elementer, Bab 13: Sudut dan Keortogonalan; Proses Gram–Schmidt">dekomposisi QR</a> dari <span class="math inline">\(A=\begin{pmatrix}1&amp;1\\1&amp;0\\0&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan dekomposisi QR dari <span class="math inline">\(A=\begin{pmatrix}3&amp;1\\4&amp;2\end{pmatrix}\)</span>, lalu gunakan untuk menyelesaikan <span class="math inline">\(A\mathbf x=(5,6)^T\)</span> melalui <span class="math inline">\(R\mathbf x=Q^T\mathbf b\)</span>.</li><li>Jelaskan mengapa entri diagonal <span class="math inline">\(R\)</span> dalam dekomposisi QR hasil Gram–Schmidt selalu positif.</li><li>Tunjukkan bahwa jika <span class="math inline">\(A=QR\)</span> dengan kolom <span class="math inline">\(A\)</span> bebas linear, maka <span class="math inline">\(A^TA=R^TR\)</span>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 6.2 dan 6.3.</p>
+<div class="box soal"><p class="lb">Soal 1–2: Himpunan Ortogonal dan Ortonormal (1/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.3</em></p>
+<ol start="1">
+<li><p>Tentukan apakah himpunan berikut ortogonal terhadap hasil kali dalam standar pada <span class="math inline">\(M_{22}\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix},\;\;\frac13\begin{bmatrix}0&amp;2\\1&amp;-2\end{bmatrix},\;\;\frac13\begin{bmatrix}0&amp;2\\-2&amp;1\end{bmatrix},\;\;\frac13\begin{bmatrix}0&amp;1\\2&amp;2\end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix},\;\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix},\;\begin{bmatrix}0&amp;0\\1&amp;1\end{bmatrix},\;\begin{bmatrix}0&amp;0\\1&amp;-1\end{bmatrix}\)</span></p></li>
+</ol></li>
+<li><p>Tentukan apakah himpunan berikut ortogonal atau ortonormal di <span class="math inline">\(\mathbb{R}^3\)</span> (Euclid).</p>
+<ol>
+<li><p><span class="math inline">\(\left(\frac1{\sqrt2},0,\frac1{\sqrt2}\right),\;\left(\frac1{\sqrt3},\frac1{\sqrt3},-\frac1{\sqrt3}\right),\;\left(-\frac1{\sqrt2},0,\frac1{\sqrt2}\right)\)</span></p></li>
+<li><p><span class="math inline">\(\left(\frac23,-\frac23,\frac13\right),\;\left(\frac23,\frac13,-\frac23\right),\;\left(\frac13,\frac23,\frac23\right)\)</span></p></li>
+<li><p><span class="math inline">\((1,0,0),\;\left(0,\frac1{\sqrt2},\frac1{\sqrt2}\right),\;(0,0,1)\)</span></p></li>
+<li><p><span class="math inline">\(\left(\frac1{\sqrt6},\frac1{\sqrt6},-\frac2{\sqrt6}\right),\;\left(\frac1{\sqrt2},-\frac1{\sqrt2},0\right)\)</span></p></li>
+</ol></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3–5: Himpunan Ortogonal dan Ortonormal (2/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.3</em></p>
+<ol start="3">
+<li><p>Tentukan apakah himpunan berikut ortogonal dan apakah ortonormal terhadap hasil kali dalam standar pada <span class="math inline">\(P_2\)</span>.</p>
+<ol>
+<li><p><span class="math inline patah">\(\mathbf{p}_1=\frac23-\frac23x+\frac13x^2,\allowbreak \quad\mathbf{p}_2=\frac23+\frac13x-\frac23x^2,\allowbreak \quad\mathbf{p}_3=\frac13+\frac23x+\frac23x^2\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{p}_1=1,\quad\mathbf{p}_2=\frac1{\sqrt2}x+\frac1{\sqrt2}x^2,\quad\mathbf{p}_3=x^2\)</span></p></li>
+</ol></li>
+<li><p>Tunjukkan bahwa kolom-kolom <span class="math inline">\(A=\begin{bmatrix}1&amp;2&amp;0\\0&amp;0&amp;5\\-1&amp;2&amp;0\end{bmatrix}\)</span> membentuk basis ortogonal untuk ruang kolom <span class="math inline">\(A\)</span>, lalu tentukan basis ortonormalnya.</p></li>
+<li><p>Periksa bahwa <span class="math inline">\(\mathbf{v}_1=\left(-\frac35,\frac45,0\right)\)</span>, <span class="math inline">\(\mathbf{v}_2=\left(\frac45,\frac35,0\right)\)</span>, <span class="math inline">\(\mathbf{v}_3=(0,0,1)\)</span> membentuk basis ortonormal untuk <span class="math inline">\(\mathbb{R}^3\)</span>. Nyatakan <span class="math inline">\(\mathbf{u}=(1,-2,2)\)</span> sebagai kombinasi linear dari <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 6–8: Proyeksi dan Gram–Schmidt (1/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.3</em></p>
+<ol start="6">
+<li><p>Misalkan <span class="math inline">\(W\)</span> bidang di <span class="math inline">\(\mathbb{R}^3\)</span> yang direntang oleh <span class="math inline">\(\mathbf{v}_1=\left(\frac13,\frac23,-\frac23\right)\)</span> dan <span class="math inline">\(\mathbf{v}_2=\left(\frac23,\frac13,\frac23\right)\)</span>, dan misalkan <span class="math inline">\(\mathbf{u}=(4,2,1)\)</span>.</p>
+<ol>
+<li><p>Tentukan proyeksi ortogonal <span class="math inline">\(\mathbf{u}\)</span> pada <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Tentukan komponen <span class="math inline">\(\mathbf{u}\)</span> yang ortogonal terhadap <span class="math inline">\(W\)</span>, lalu periksa keortogonalannya.</p></li>
+</ol></li>
+<li><p>Gunakan proses Gram–Schmidt untuk mengubah basis berikut menjadi basis ortonormal terhadap hasil kali dalam Euclid.</p>
+<ol>
+<li><p><span class="math inline">\(\mathbf{u}_1=(1,1,1)\)</span>, <span class="math inline">\(\mathbf{u}_2=(-1,1,0)\)</span>, <span class="math inline">\(\mathbf{u}_3=(1,2,1)\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{u}_1=(0,2,1,0)\)</span>, <span class="math inline">\(\mathbf{u}_2=(1,-1,0,0)\)</span>, <span class="math inline">\(\mathbf{u}_3=(1,2,0,-1)\)</span>, <span class="math inline">\(\mathbf{u}_4=(1,0,0,1)\)</span></p></li>
+</ol></li>
+<li><p>Tentukan jarak dari <span class="math inline">\(\mathbf{u}=(1,2,6)\)</span> ke bidang yang direntang oleh <span class="math inline">\((1,0,1)\)</span> dan <span class="math inline">\((0,1,1)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9–12: Proyeksi dan Gram–Schmidt (2/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.3</em></p>
+<ol start="9">
+<li><p>Misalkan <span class="math inline">\(\mathbb{R}^3\)</span> mempunyai hasil kali dalam <span class="math inline">\(\langle \mathbf{u},\,\mathbf{v}\rangle=u_1v_1+2u_2v_2+3u_3v_3\)</span>. Gunakan proses Gram–Schmidt untuk mengubah <span class="math inline">\(\mathbf{u}_1=(1,1,1)\)</span>, <span class="math inline">\(\mathbf{u}_2=(1,1,0)\)</span>, <span class="math inline">\(\mathbf{u}_3=(1,0,0)\)</span> menjadi basis ortonormal.</p></li>
+<li><p>Misalkan <span class="math inline">\(P_2\)</span> mempunyai hasil kali dalam <span class="math inline">\(\displaystyle\langle \mathbf{p},\,\mathbf{q}\rangle=\int_0^1p(x)q(x)\,\mathrm{d} x\)</span>. Gunakan proses Gram–Schmidt untuk mengubah basis standar <span class="math inline">\(\{1,x,x^2\}\)</span> menjadi basis ortonormal.</p></li>
+<li><p>Tentukan dekomposisi <span class="math inline">\(QR\)</span> dari <span class="math inline">\(A=\begin{bmatrix}1&amp;5\\2&amp;1\\2&amp;1\end{bmatrix}\)</span>.</p></li>
+<li><p>Perluas <span class="math inline">\(\left\{\frac1{\sqrt2}(1,0,1,0),\;\frac1{\sqrt2}(0,1,0,1)\right\}\)</span> menjadi basis ortonormal untuk <span class="math inline">\(\mathbb{R}^4\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 13–15: Kuadrat Terkecil</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.4 dan 6.5</em></p>
+<ol start="13">
+<li><p>Misalkan <span class="math inline">\(A=\begin{bmatrix}1&amp;0\\0&amp;1\\1&amp;1\end{bmatrix}\)</span> dan <span class="math inline">\(\mathbf{b}=\begin{bmatrix}1\\1\\5\end{bmatrix}\)</span>.</p>
+<ol>
+<li><p>Tentukan solusi kuadrat terkecil dari <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span>.</p></li>
+<li><p>Tentukan proyeksi ortogonal <span class="math inline">\(\mathbf{b}\)</span> pada ruang kolom <span class="math inline">\(A\)</span> dan vektor galatnya.</p></li>
+<li><p>Periksa bahwa vektor galat itu ortogonal terhadap kolom-kolom <span class="math inline">\(A\)</span>.</p></li>
+</ol></li>
+<li><p>Tentukan garis kuadrat terkecil <span class="math inline">\(y=a+bx\)</span> untuk titik <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((2,3)\)</span>, dan <span class="math inline">\((3,4)\)</span>.</p></li>
+<li><p>Tentukan semua solusi kuadrat terkecil dari SPL berikut, lalu jelaskan mengapa solusinya tidak tunggal. <span class="math display">\[x_1+x_2=1,\qquad 2x_1+2x_2=7\]</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 16–20: Pembuktian</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.3 dan 6.4</em></p>
+<ol start="16">
+<li><p>Buktikan bahwa jika <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span> basis ortonormal untuk <span class="math inline">\(V\)</span> dan <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(V\)</span>, maka <span class="math inline">\(\lVert \mathbf{u}\rVert^2=\langle \mathbf{u},\,\mathbf{v}_1\rangle^2+\dots+\langle \mathbf{u},\,\mathbf{v}_n\rangle^2\)</span>.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(\{\mathbf{u},\mathbf{v}\}\)</span> himpunan ortonormal, maka <span class="math inline">\(\lVert \mathbf{u}-\mathbf{v}\rVert=\sqrt2\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(W\)</span> subruang berdimensi hingga dari <span class="math inline">\(V\)</span>. Buktikan bahwa <span class="math inline">\(\lVert \operatorname{proj}_W\mathbf{u}\rVert\leq\lVert \mathbf{u}\rVert\)</span> untuk setiap <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(V\)</span>. Kapan kesamaan berlaku?</p></li>
+<li><p>Misalkan kolom-kolom <span class="math inline">\(A\)</span> ortonormal terhadap hasil kali dalam Euclid. Buktikan bahwa <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai tepat satu solusi kuadrat terkecil, yaitu <span class="math inline">\(\mathbf{x}=A^T\mathbf{b}\)</span>.</p></li>
+<li><p>Buktikan bahwa ruang null <span class="math inline">\(A^TA\)</span> sama dengan ruang null <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 21: Benar atau Salah</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 6.3 dan 6.4</em></p>
+<ol start="21">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>Setiap himpunan ortogonal di ruang hasil kali dalam bebas linear.</p></li>
+<li><p>Setiap himpunan ortonormal di ruang hasil kali dalam bebas linear.</p></li>
+<li><p>Setiap ruang hasil kali dalam berdimensi hingga yang tak nol mempunyai basis ortonormal.</p></li>
+<li><p>Jika <span class="math inline">\(\mathbf{u}\)</span> berada di subruang <span class="math inline">\(W\)</span>, maka <span class="math inline">\(\operatorname{proj}_W\mathbf{u}=\mathbf{u}\)</span>.</p></li>
+<li><p>Proses Gram–Schmidt hanya berlaku untuk hasil kali dalam Euclid.</p></li>
+<li><p>Setiap matriks persegi dengan determinan tak nol mempunyai dekomposisi <span class="math inline">\(QR\)</span>.</p></li>
+<li><p>SPL yang konsisten tidak mempunyai solusi kuadrat terkecil.</p></li>
+<li><p>Solusi kuadrat terkecil dari <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> selalu tunggal.</p></li>
+</ol></li>
+</ol>
+</div>

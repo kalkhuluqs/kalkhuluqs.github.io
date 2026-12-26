@@ -1,104 +1,189 @@
 <p class="intro">Integral yang memuat akar kuadrat seperti <span class="math inline">\(\sqrt{a^2-x^2}\)</span>, <span class="math inline">\(\sqrt{a^2+x^2}\)</span>, atau <span class="math inline">\(\sqrt{x^2-a^2}\)</span> sering muncul dalam perhitungan luas, panjang busur, dan fisika. Akar tersebut dapat dihilangkan dengan mengganti <span class="math inline">\(x\)</span> oleh fungsi trigonometri yang tepat, karena identitas Pythagoras mengubah bentuk di bawah akar menjadi kuadrat sempurna. Teknik ini disebut substitusi trigonometri. Bab ini membahas ketiga bentuk substitusinya, cara kembali ke variabel semula dengan segitiga acuan, dan penerapannya pada bentuk kuadrat umum.</p>
-<h2>Tiga Bentuk Substitusi</h2>
-<p class="lead">Setiap bentuk akar dipasangkan dengan satu identitas Pythagoras. Tabel berikut merangkum pasangan tersebut.</p>
-<p>Misalkan <span class="math inline">\(a&gt;0\)</span>. Tiga substitusi berikut mengubah bentuk di bawah akar menjadi kuadrat sebuah fungsi trigonometri.</p>
-<div class="scroll"><table><thead><tr><th>Bentuk dalam integran</th><th>Substitusi</th><th>Identitas yang dipakai</th><th>Batas <span class="math inline">\(\theta\)</span></th></tr></thead><tbody><tr><td><span class="math inline">\(\sqrt{a^2-x^2}\)</span></td><td><span class="math inline">\(x=a\sin\theta\)</span></td><td><span class="math inline">\(1-\sin^2\theta=\cos^2\theta\)</span></td><td><span class="math inline">\(-\frac\pi2\le\theta\le\frac\pi2\)</span></td></tr><tr><td><span class="math inline">\(\sqrt{a^2+x^2}\)</span></td><td><span class="math inline">\(x=a\tan\theta\)</span></td><td><span class="math inline">\(1+\tan^2\theta=\sec^2\theta\)</span></td><td><span class="math inline">\(-\frac\pi2\lt\theta\lt\frac\pi2\)</span></td></tr><tr><td><span class="math inline">\(\sqrt{x^2-a^2}\)</span></td><td><span class="math inline">\(x=a\sec\theta\)</span></td><td><span class="math inline">\(\sec^2\theta-1=\tan^2\theta\)</span></td><td><span class="math inline">\(0\le\theta\lt\frac\pi2\)</span> untuk <span class="math inline">\(x\ge a\)</span>; <span class="math inline">\(\frac\pi2\lt\theta\le\pi\)</span> untuk <span class="math inline">\(x\le-a\)</span></td></tr></tbody></table></div>
-<p>Batas <span class="math inline">\(\theta\)</span> dipilih agar substitusinya dapat dibalik, yaitu <span class="math inline">\(\theta=\sin^{-1}(x/a)\)</span>, <span class="math inline">\(\theta=\tan^{-1}(x/a)\)</span>, atau <span class="math inline">\(\theta=\sec^{-1}(x/a)\)</span>, dan agar tanda akar dapat ditentukan. Misalnya, dengan <span class="math inline">\(x=a\sin\theta\)</span> dan <span class="math inline">\(-\frac\pi2\le\theta\le\frac\pi2\)</span>,
-<span class="math display">\[\sqrt{a^2-x^2}=\sqrt{a^2\cos^2\theta}=a\lvert\cos\theta\rvert=a\cos\theta,\]</span>
-karena <span class="math inline">\(\cos\theta\ge0\)</span> pada interval tersebut.</p>
-<p>Langkah-langkah substitusi trigonometri adalah sebagai berikut:</p><ol><li>pilih substitusi sesuai bentuk akar dan tuliskan <span class="math inline">\(dx\)</span> dalam <span class="math inline">\(d\theta\)</span>;</li><li>sederhanakan akar dengan identitas Pythagoras;</li><li>hitung integral trigonometri yang dihasilkan dengan teknik pada <a class="xr" href="#ki-trigonometri" title="Kalkulus Integral, Bab 16: Integral Fungsi Trigonometri">bab sebelumnya</a>;</li><li>kembalikan hasilnya ke variabel <span class="math inline">\(x\)</span> dengan <b>segitiga acuan</b>, yaitu segitiga siku-siku yang sisi-sisinya dibaca dari persamaan substitusi.</li></ol>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki17-1.svg" alt="Tiga segitiga acuan untuk substitusi x = a sin θ, x = a tan θ, dan x = a sec θ, masing-masing dengan panjang sisi yang sesuai"><figcaption>Segitiga acuan untuk ketiga substitusi. Misalnya, dari <span class="math inline">\(x=a\sin\theta\)</span> diperoleh sisi depan <span class="math inline">\(x\)</span>, sisi miring <span class="math inline">\(a\)</span>, dan sisi samping <span class="math inline">\(\sqrt{a^2-x^2}\)</span>.</figcaption></figure>
-<h2>Bentuk Akar a² − x²</h2>
-<p class="lead">Substitusi sinus menghilangkan akar yang muncul dari persamaan lingkaran, sehingga sangat berguna untuk menghitung luas daerah yang dibatasi lingkaran atau elips.</p>
-<div class="box ex"><p class="lb" id="contoh-17-1">Contoh 17.1</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{dx}{x^2\sqrt{9-x^2}}\)</span>.</p>
+<h2>Tiga Substitusi Trigonometri Dasar</h2>
+<h3>Gagasan Substitusi Trigonometri</h3>
+<p>Akar <span class="math inline">\(\sqrt{a^2+x^2}\)</span>, <span class="math inline">\(\sqrt{a^2-x^2}\)</span>, dan <span class="math inline">\(\sqrt{x^2-a^2}\)</span> dalam integran dapat dihilangkan dengan mengganti <span class="math inline">\(x\)</span> dengan fungsi trigonometri dan memakai identitas Pythagoras.</p>
+<figure class="tzf"><img class="tz" width="580" src="fig/pki08-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Pilih segitiga yang salah satu sisinya adalah akar dalam integran. Dua sisi lainnya <span class="math inline">\(a\)</span> dan <span class="math inline">\(x\)</span>.</p></li>
+<li><p>Segitiga itu juga dipakai untuk mengembalikan jawaban dari <span class="math inline">\(\theta\)</span> ke <span class="math inline">\(x\)</span>.</p></li>
+</ul>
+<h3>Akar yang Hilang</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Substitusi</strong></th>
+<th style="text-align: left;"><strong>Penyederhanaan</strong></th>
+<th style="text-align: left;"><strong>Batas <span class="math inline">\(\theta\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x=a\tan\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a^2+x^2=a^2(1+\tan^2\theta)=a^2\sec^2\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\frac\pi2&lt;\theta&lt;\frac\pi2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x=a\sin\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a^2-x^2=a^2(1-\sin^2\theta)=a^2\cos^2\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\frac\pi2\leq\theta\leq\frac\pi2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x=a\sec\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x^2-a^2=a^2(\sec^2\theta-1)=a^2\tan^2\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\leq\theta&lt;\frac\pi2\)</span> jika <span class="math inline">\(x\geq a\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\frac\pi2&lt;\theta\leq\pi\)</span> jika <span class="math inline">\(x\leq-a\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Batas <span class="math inline">\(\theta\)</span> dipilih agar substitusinya dapat <strong>dibalik</strong>, yaitu <span class="math inline">\(\theta=\arctan\frac xa\)</span>, <span class="math inline">\(\arcsin\frac xa\)</span>, atau <span class="math inline">\(\operatorname{arcsec}\frac xa\)</span>.</p></li>
+<li><p>Pada batas itu, <span class="math inline">\(\sqrt{\sec^2\theta}=\sec\theta\)</span> dan <span class="math inline">\(\sqrt{\cos^2\theta}=\cos\theta\)</span>, karena keduanya positif. Untuk <span class="math inline">\(x\geq a\)</span>, <span class="math inline">\(\sqrt{\tan^2\theta}=\tan\theta\)</span>.</p></li>
+</ul>
+<h3>Langkah-Langkah Substitusi Trigonometri</h3>
+<div class="box blk">
+<p><strong>Prosedur</strong></p>
+<ol>
+<li><p>Tuliskan substitusi untuk <span class="math inline">\(x\)</span>, hitung <span class="math inline">\(dx\)</span>, dan tetapkan batas nilai <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p>Substitusikan ke dalam integran, lalu sederhanakan akarnya.</p></li>
+<li><p>Hitung integral trigonometrinya, dengan memperhatikan batas <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p>Gambar segitiga acuan untuk mengembalikan hasilnya ke peubah <span class="math inline">\(x\)</span>.</p></li>
+</ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p><p>Contoh pembacaan segitiga: jika <span class="math inline">\(x=3\sin\theta\)</span>, maka <span class="math inline">\(\sin\theta=\frac x3\)</span>. Sisi depan <span class="math inline">\(x\)</span>, sisi miring <span class="math inline">\(3\)</span>, dan sisi samping <span class="math inline">\(\sqrt{9-x^2}\)</span>. Jadi, <span class="math inline">\(\cos\theta=\frac{\sqrt{9-x^2}}3\)</span> dan <span class="math inline">\(\tan\theta=\frac x{\sqrt{9-x^2}}\)</span>.</p>
+</div>
+<p>Periksa dahulu apakah substitusi biasa sudah cukup. Misalnya, <span class="math inline">\(\int x\sqrt{9-x^2}\,dx\)</span> cukup dengan <span class="math inline">\(u=9-x^2\)</span>.</p>
+<h2>Contoh-Contoh</h2>
+<h3>Bentuk <span class="math inline">\(\sqrt{a^2+x^2}\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{4+x^2}}\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ambil <span class="math inline">\(x=3\sin\theta\)</span>, sehingga <span class="math inline">\(dx=3\cos\theta\,d\theta\)</span> dan <span class="math inline">\(\sqrt{9-x^2}=3\cos\theta\)</span>. Maka
-<span class="math display">\[\int\frac{3\cos\theta\,d\theta}{9\sin^2\theta\cdot3\cos\theta}=\frac19\int\csc^2\theta\,d\theta=-\frac19\cot\theta+C.\]</span>
-Dari segitiga acuan dengan sisi depan <span class="math inline">\(x\)</span>, sisi miring <span class="math inline">\(3\)</span>, dan sisi samping <span class="math inline">\(\sqrt{9-x^2}\)</span>, diperoleh <span class="math inline">\(\cot\theta=\sqrt{9-x^2}/x\)</span>. Jadi
-<span class="math display">\[\int\frac{dx}{x^2\sqrt{9-x^2}}=-\frac{\sqrt{9-x^2}}{9x}+C.\]</span></p>
+<p>Ambil <span class="math inline">\(x=2\tan\theta\)</span>, <span class="math inline">\(dx=2\sec^2\theta\,d\theta\)</span>, <span class="math inline">\(-\frac\pi2&lt;\theta&lt;\frac\pi2\)</span>. Maka <span class="math inline">\(4+x^2=4\sec^2\theta\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+                \int\frac{dx}{\sqrt{4+x^2}}&amp;=\int\frac{2\sec^2\theta\,d\theta}{2\sec\theta}=\int\sec\theta\,d\theta\\
+                &amp;=\ln|\sec\theta+\tan\theta|+C\\
+                &amp;=\ln\left|\frac{\sqrt{4+x^2}}2+\frac x2\right|+C
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="140" src="fig/pki08-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Dapat juga ditulis <span class="math inline">\(\ln\left|\sqrt{4+x^2}+x\right|+C&#39;\)</span>. Faktor <span class="math inline">\(\frac12\)</span> hanya mengubah konstantanya.</p>
 </details>
+<h3>Invers Sinus Hiperbolik sebagai Logaritma</h3>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p><p>Nyatakan <span class="math inline">\(\sinh^{-1}x\)</span> dengan logaritma natural.</p>
 </div>
-<p class="lead">Integral <span class="math inline">\(\sqrt{a^2-x^2}\)</span> itu sendiri muncul sangat sering, sehingga rumusnya layak diturunkan sekali untuk selamanya.</p>
-<div class="box ex"><p class="lb" id="contoh-17-2">Contoh 17.2</p>
-<p>Tunjukkan bahwa
-<span class="math display">\[\int\sqrt{a^2-x^2}\,dx=\frac x2\sqrt{a^2-x^2}+\frac{a^2}{2}\sin^{-1}\frac xa+C.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dengan <span class="math inline">\(x=a\sin\theta\)</span>, integralnya menjadi
-<span class="math display">\[\int a\cos\theta\cdot a\cos\theta\,d\theta=a^2\int\cos^2\theta\,d\theta=\frac{a^2}{2}\left(\theta+\sin\theta\cos\theta\right)+C.\]</span>
-Kembalikan ke <span class="math inline">\(x\)</span> dengan <span class="math inline">\(\sin\theta=x/a\)</span>, <span class="math inline">\(\cos\theta=\sqrt{a^2-x^2}/a\)</span>, dan <span class="math inline">\(\theta=\sin^{-1}(x/a)\)</span>. Hasilnya adalah rumus yang diminta.</p>
+<p>Seperti contoh sebelumnya, dengan <span class="math inline">\(a\)</span> sebarang positif, <span class="math display">\[\int\frac{dx}{\sqrt{a^2+x^2}}=\ln\left|\frac{\sqrt{a^2+x^2}}a+\frac xa\right|+C.\]</span> Integral yang sama juga sama dengan <span class="math inline">\(\sinh^{-1}\frac xa+C\)</span>. Jadi, keduanya hanya berbeda konstanta: <span class="math display">\[\sinh^{-1}\frac xa=\ln\left(\frac{\sqrt{a^2+x^2}}a+\frac xa\right)+C.\]</span> Dari <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(C=0\)</span>. Dengan <span class="math inline">\(a=1\)</span>, <span class="math inline">\(\;\sinh^{-1}x=\ln\left(x+\sqrt{x^2+1}\right)\)</span>.</p>
 </details>
+<h3>Bentuk <span class="math inline">\(\sqrt{a^2-x^2}\)</span> (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{x^2\,dx}{\sqrt{9-x^2}}\)</span>.</p>
 </div>
-<p class="lead">Rumus tersebut langsung memberikan luas elips.</p>
-<div class="box ex"><p class="lb" id="contoh-17-3">Contoh 17.3</p>
-<p>Tentukan luas daerah yang dibatasi elips <span class="math inline">\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Karena elips simetris terhadap kedua sumbu, luasnya empat kali luas di kuadran pertama:
-<span class="math display">\[A=4\int_0^a\frac ba\sqrt{a^2-x^2}\,dx.\]</span>
-Dengan rumus pada contoh sebelumnya, <span class="math inline">\(\int_0^a\sqrt{a^2-x^2}\,dx=\frac{a^2}{2}\cdot\frac\pi2=\frac{\pi a^2}{4}\)</span>. Jadi <span class="math inline">\(A=4\cdot\frac ba\cdot\frac{\pi a^2}{4}=\pi ab\)</span>. Untuk <span class="math inline">\(a=b=r\)</span> diperoleh luas lingkaran <span class="math inline">\(\pi r^2\)</span>.</p>
+<p>Ambil <span class="math inline">\(x=3\sin\theta\)</span>, <span class="math inline">\(dx=3\cos\theta\,d\theta\)</span>, <span class="math inline">\(-\frac\pi2&lt;\theta&lt;\frac\pi2\)</span>. Maka <span class="math display">\[9-x^2=9(1-\sin^2\theta)=9\cos^2\theta\qquad\text{dan}\qquad\sqrt{9-x^2}=3\cos\theta.\]</span> Integralnya menjadi <span class="math display">\[\begin{aligned}
+        \int\frac{x^2\,dx}{\sqrt{9-x^2}}&amp;=\int\frac{9\sin^2\theta\cdot3\cos\theta\,d\theta}{3\cos\theta}=9\int\sin^2\theta\,d\theta=9\int\frac{1-\cos2\theta}2\,d\theta\\
+        &amp;=\frac92\left(\theta-\frac{\sin2\theta}2\right)+C=\frac92(\theta-\sin\theta\cos\theta)+C.
+    
+\end{aligned}\]</span></p>
 </details>
+<h3>Bentuk <span class="math inline">\(\sqrt{a^2-x^2}\)</span> (2/2)</h3>
+<p>Kembalikan ke peubah <span class="math inline">\(x\)</span> dengan segitiga acuan dari <span class="math inline">\(\sin\theta=\frac x3\)</span>.</p>
+<figure class="tzf"><img class="tz" width="146" src="fig/pki08-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\theta=\arcsin\frac x3,\qquad\sin\theta=\frac x3,\qquad\cos\theta=\frac{\sqrt{9-x^2}}3\]</span></p>
+<p>Jadi, <span class="math display">\[\begin{aligned}
+        \int\frac{x^2\,dx}{\sqrt{9-x^2}}&amp;=\frac92\left(\arcsin\frac x3-\frac x3\cdot\frac{\sqrt{9-x^2}}3\right)+C\\
+        &amp;=\frac92\arcsin\frac x3-\frac x2\sqrt{9-x^2}+C.
+    
+\end{aligned}\]</span></p>
+<h3>Bentuk <span class="math inline">\(\sqrt{x^2-a^2}\)</span> (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{25x^2-4}}\)</span> untuk <span class="math inline">\(x&gt;\dfrac25\)</span>.</p>
 </div>
-<h2>Bentuk Akar a² + x²</h2>
-<p class="lead">Substitusi tangen dipakai untuk akar <span class="math inline">\(\sqrt{a^2+x^2}\)</span> dan juga untuk pangkat dari <span class="math inline">\(a^2+x^2\)</span> tanpa akar.</p>
-<div class="box ex"><p class="lb" id="contoh-17-4">Contoh 17.4</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{4+x^2}}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ambil <span class="math inline">\(x=2\tan\theta\)</span>, sehingga <span class="math inline">\(dx=2\sec^2\theta\,d\theta\)</span> dan <span class="math inline">\(\sqrt{4+x^2}=2\sec\theta\)</span>. Maka
-<span class="math display">\[\int\frac{2\sec^2\theta}{2\sec\theta}\,d\theta=\int\sec\theta\,d\theta=\ln\lvert\sec\theta+\tan\theta\rvert+C.\]</span>
-Dari segitiga acuan, <span class="math inline">\(\tan\theta=x/2\)</span> dan <span class="math inline">\(\sec\theta=\sqrt{4+x^2}/2\)</span>. Jadi
-<span class="math display">\[\int\frac{dx}{\sqrt{4+x^2}}=\ln\left(x+\sqrt{4+x^2}\right)+C',\]</span>
-dengan konstanta <span class="math inline">\(-\ln2\)</span> digabung ke dalam <span class="math inline">\(C'\)</span>.</p>
+<p>Keluarkan dahulu faktor <span class="math inline">\(25\)</span> dari akar: <span class="math display">\[\sqrt{25x^2-4}=\sqrt{25\left(x^2-\tfrac4{25}\right)}=5\sqrt{x^2-\left(\tfrac25\right)^2},\qquad\text{jadi }a=\tfrac25.\]</span> Ambil <span class="math inline">\(x=\frac25\sec\theta\)</span>, <span class="math inline">\(dx=\frac25\sec\theta\tan\theta\,d\theta\)</span>, <span class="math inline">\(0&lt;\theta&lt;\frac\pi2\)</span>. Maka <span class="math display">\[x^2-\left(\tfrac25\right)^2=\tfrac4{25}(\sec^2\theta-1)=\tfrac4{25}\tan^2\theta\qquad\text{dan}\qquad\sqrt{x^2-\left(\tfrac25\right)^2}=\tfrac25\tan\theta.\]</span></p>
 </details>
+<h3>Bentuk <span class="math inline">\(\sqrt{x^2-a^2}\)</span> (2/2)</h3>
+<p><span class="math display">\[\begin{aligned}
+        \int\frac{dx}{\sqrt{25x^2-4}}&amp;=\int\frac{dx}{5\sqrt{x^2-(4/25)}}=\int\frac{\frac25\sec\theta\tan\theta\,d\theta}{5\cdot\frac25\tan\theta}\\
+        &amp;=\frac15\int\sec\theta\,d\theta=\frac15\ln|\sec\theta+\tan\theta|+C
+    
+\end{aligned}\]</span></p>
+<p>Dari <span class="math inline">\(\sec\theta=\frac{5x}2\)</span>, segitiga acuannya memberikan <span class="math inline">\(\tan\theta=\dfrac{\sqrt{25x^2-4}}2\)</span>. Jadi, <span class="math display">\[\int\frac{dx}{\sqrt{25x^2-4}}=\frac15\ln\left|\frac{5x}2+\frac{\sqrt{25x^2-4}}2\right|+C.\]</span></p>
+<figure class="tzf"><img class="tz" width="186" src="fig/pki08-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Penerapan pada Volume Benda Putar</h3>
+<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p><p>Daerah yang dibatasi kurva <span class="math inline">\(y=\dfrac4{x^2+4}\)</span>, sumbu-<span class="math inline">\(x\)</span>, garis <span class="math inline">\(x=0\)</span>, dan <span class="math inline">\(x=2\)</span> diputar terhadap sumbu-<span class="math inline">\(x\)</span>. Tentukan volumenya.</p>
 </div>
-<p class="lead">Contoh berikut memperlihatkan substitusi tangen untuk integran tanpa akar.</p>
-<div class="box ex"><p class="lb" id="contoh-17-5">Contoh 17.5</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{dx}{\left(1+x^2\right)^2}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ambil <span class="math inline">\(x=\tan\theta\)</span>. Maka <span class="math inline">\(dx=\sec^2\theta\,d\theta\)</span> dan <span class="math inline">\(\left(1+x^2\right)^2=\sec^4\theta\)</span>, sehingga
-<span class="math display">\[\int\frac{\sec^2\theta}{\sec^4\theta}\,d\theta=\int\cos^2\theta\,d\theta=\frac{\theta}{2}+\frac{\sin\theta\cos\theta}{2}+C.\]</span>
-Dari segitiga acuan, <span class="math inline">\(\sin\theta\cos\theta=\dfrac{x}{1+x^2}\)</span>. Jadi
-<span class="math display">\[\int\frac{dx}{\left(1+x^2\right)^2}=\frac12\tan^{-1}x+\frac{x}{2\left(1+x^2\right)}+C.\]</span></p>
+<p>Penampangnya lingkaran berjari-jari <span class="math inline">\(y\)</span>, jadi <span class="math inline">\(V=\int_0^2\pi y^2\,dx=16\pi\int_0^2\frac{dx}{(x^2+4)^2}\)</span>. Dengan <span class="math inline">\(x=2\tan\theta\)</span>, batasnya menjadi <span class="math inline">\(0\)</span> dan <span class="math inline">\(\frac\pi4\)</span>: <span class="math display">\[\begin{aligned}
+                V&amp;=16\pi\int_0^{\pi/4}\frac{2\sec^2\theta\,d\theta}{16\sec^4\theta}=2\pi\int_0^{\pi/4}\cos^2\theta\,d\theta\\
+                &amp;=\pi\left[\,\theta+\tfrac12\sin2\theta\,\right]_{0}^{\pi/4}=\pi\left(\frac\pi4+\frac12\right)\approx4{,}04.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="191" src="fig/pki08-005.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Luas Daerah Elips</h3>
+<div class="box ex"><p class="lb" id="contoh-8-7">Contoh 8.7</p><p>Tentukan luas daerah di dalam elips <span class="math inline">\(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)</span>.</p>
 </div>
-<h2>Bentuk Akar x² − a²</h2>
-<p class="lead">Substitusi secan dipakai untuk akar <span class="math inline">\(\sqrt{x^2-a^2}\)</span>. Pada bagian ini kita mengandaikan <span class="math inline">\(x\ge a\)</span>, sehingga <span class="math inline">\(0\le\theta\lt\pi/2\)</span> dan <span class="math inline">\(\tan\theta\ge0\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-17-6">Contoh 17.6</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{x^2-25}}\)</span> untuk <span class="math inline">\(x&gt;5\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ambil <span class="math inline">\(x=5\sec\theta\)</span>, sehingga <span class="math inline">\(dx=5\sec\theta\tan\theta\,d\theta\)</span> dan <span class="math inline">\(\sqrt{x^2-25}=5\tan\theta\)</span>. Maka
-<span class="math display">\[\int\frac{5\sec\theta\tan\theta}{5\tan\theta}\,d\theta=\int\sec\theta\,d\theta=\ln\lvert\sec\theta+\tan\theta\rvert+C.\]</span>
-Dengan <span class="math inline">\(\sec\theta=x/5\)</span> dan <span class="math inline">\(\tan\theta=\sqrt{x^2-25}/5\)</span>,
-<span class="math display">\[\int\frac{dx}{\sqrt{x^2-25}}=\ln\left(x+\sqrt{x^2-25}\right)+C'.\]</span></p>
+<p>Menurut kesimetrian, <span class="math inline">\(A=\displaystyle4\int_0^a\frac ba\sqrt{a^2-x^2}\,dx\)</span>. Ambil <span class="math inline">\(x=a\sin\theta\)</span>, <span class="math inline">\(0\leq\theta\leq\frac\pi2\)</span>: <span class="math display">\[\begin{aligned}
+                A&amp;=\frac{4b}a\int_0^{\pi/2}a\cos\theta\cdot a\cos\theta\,d\theta\\&amp;=4ab\int_0^{\pi/2}\cos^2\theta\,d\theta\\
+                &amp;=2ab\left[\,\theta+\tfrac12\sin2\theta\,\right]_{0}^{\pi/2}=\pi ab.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="251" src="fig/pki08-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Untuk <span class="math inline">\(a=b=r\)</span>, diperoleh luas lingkaran <span class="math inline">\(\pi r^2\)</span>.</p>
 </details>
+<h3>Melengkapkan Kuadrat Lebih Dahulu</h3>
+<div class="box ex"><p class="lb" id="contoh-8-8">Contoh 8.8</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{dx}{(x^2-2x+5)^{3/2}}\)</span>.</p>
 </div>
-<p class="lead">Kadang integral trigonometri yang dihasilkan memerlukan identitas tambahan sebelum dapat dihitung.</p>
-<div class="box ex"><p class="lb" id="contoh-17-7">Contoh 17.7</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{\sqrt{x^2-4}}{x}\,dx\)</span> untuk <span class="math inline">\(x\ge2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ambil <span class="math inline">\(x=2\sec\theta\)</span>, sehingga <span class="math inline">\(dx=2\sec\theta\tan\theta\,d\theta\)</span> dan <span class="math inline">\(\sqrt{x^2-4}=2\tan\theta\)</span>. Maka
-<span class="math display">\[\int\frac{2\tan\theta}{2\sec\theta}\cdot2\sec\theta\tan\theta\,d\theta=2\int\tan^2\theta\,d\theta=2\int\left(\sec^2\theta-1\right)d\theta=2\tan\theta-2\theta+C.\]</span>
-Kembali ke <span class="math inline">\(x\)</span>:
-<span class="math display">\[\int\frac{\sqrt{x^2-4}}{x}\,dx=\sqrt{x^2-4}-2\sec^{-1}\frac x2+C.\]</span></p>
+<p><span class="math inline">\(x^2-2x+5=(x-1)^2+4\)</span>. Ambil <span class="math inline">\(x-1=2\tan\theta\)</span>, <span class="math inline">\(dx=2\sec^2\theta\,d\theta\)</span>. Maka <span class="math inline">\(x^2-2x+5=4\sec^2\theta\)</span> dan <span class="math display">\[\begin{aligned}
+        \int\frac{dx}{(x^2-2x+5)^{3/2}}&amp;=\int\frac{2\sec^2\theta\,d\theta}{8\sec^3\theta}=\frac14\int\cos\theta\,d\theta\\
+        &amp;=\frac14\sin\theta+C=\frac{x-1}{4\sqrt{x^2-2x+5}}+C.
+    
+\end{aligned}\]</span> Dari <span class="math inline">\(\tan\theta=\frac{x-1}2\)</span>, sisi miring segitiga acuannya <span class="math inline">\(\sqrt{(x-1)^2+4}\)</span>.</p>
 </details>
-</div>
-<h2>Bentuk Kuadrat Umum</h2>
-<p class="lead">Bentuk kuadrat <span class="math inline">\(px^2+qx+r\)</span> di bawah akar atau di penyebut dapat diubah menjadi salah satu dari ketiga bentuk di atas dengan melengkapkan kuadrat.</p>
-<div class="box ex"><p class="lb" id="contoh-17-8">Contoh 17.8</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int\frac{dx}{\left(x^2-4x+13\right)^{3/2}}\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Lengkapkan kuadrat: <span class="math inline">\(x^2-4x+13=(x-2)^2+9\)</span>. Ambil <span class="math inline">\(x-2=3\tan\theta\)</span>, sehingga <span class="math inline">\(dx=3\sec^2\theta\,d\theta\)</span> dan <span class="math inline">\(\left((x-2)^2+9\right)^{3/2}=27\sec^3\theta\)</span>. Maka
-<span class="math display">\[\int\frac{3\sec^2\theta}{27\sec^3\theta}\,d\theta=\frac19\int\cos\theta\,d\theta=\frac19\sin\theta+C.\]</span>
-Dari segitiga acuan dengan sisi depan <span class="math inline">\(x-2\)</span> dan sisi samping 3, sisi miringnya <span class="math inline">\(\sqrt{x^2-4x+13}\)</span>. Jadi
-<span class="math display">\[\int\frac{dx}{\left(x^2-4x+13\right)^{3/2}}=\frac{x-2}{9\sqrt{x^2-4x+13}}+C.\]</span></p>
-</details>
-</div>
-<div class="box blk"><p><strong>Kapan substitusi trigonometri tidak diperlukan</strong></p>
-<p>Sebelum memakai substitusi trigonometri, periksa apakah substitusi biasa sudah cukup. Misalnya, <span class="math inline">\(\int\frac{x}{\sqrt{9-x^2}}\,dx\)</span> langsung selesai dengan <span class="math inline">\(u=9-x^2\)</span>, menghasilkan <span class="math inline">\(-\sqrt{9-x^2}+C\)</span>. Substitusi trigonometri baru diperlukan jika faktor <span class="math inline">\(x\)</span> yang menjadi turunan bentuk di bawah akar tidak tersedia.</p>
-</div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
-<div class="box soal"><p class="lb">Soal 1–5: Substitusi x = a sin θ</p><ol start="1"><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{16-x^2}}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x^2}{\sqrt{1-x^2}}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{\sqrt{4-x^2}}{x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{3/2}\frac{dx}{\left(9-x^2\right)^{3/2}}\)</span></li><li>Tentukan luas daerah di dalam lingkaran <span class="math inline">\(x^2+y^2=25\)</span> dan di sebelah kanan garis <span class="math inline">\(x=3\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 6–10: Substitusi x = a tan θ</p><ol start="6"><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{9+x^2}}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{x^2\sqrt{1+x^2}}\)</span></li><li><span class="math inline">\(\displaystyle\int\sqrt{1+x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^2\frac{dx}{\left(4+x^2\right)^{2}}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x^3}{\sqrt{x^2+4}}\,dx\)</span> (bandingkan dengan substitusi <span class="math inline">\(u=x^2+4\)</span>)</li></ol></div>
-<div class="box soal"><p class="lb">Soal 11–15: Substitusi x = a sec θ</p><ol start="11"><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{x^2-9}}\)</span>, untuk <span class="math inline">\(x&gt;3\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{x^2\sqrt{x^2-1}}\)</span>, untuk <span class="math inline">\(x&gt;1\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{\sqrt{x^2-16}}{x}\,dx\)</span>, untuk <span class="math inline">\(x&gt;4\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{\left(x^2-1\right)^{3/2}}\)</span>, untuk <span class="math inline">\(x&gt;1\)</span></li><li><span class="math inline">\(\displaystyle\int_{2\sqrt2}^{4}\frac{dx}{x\sqrt{x^2-4}}\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 16–20: Melengkapkan kuadrat dan penerapan</p><ol start="16"><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{x^2+2x+5}}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{6x-x^2}}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{\left(x^2+4x+8\right)^{3/2}}\)</span></li><li>Tentukan panjang kurva <span class="math inline">\(y=\tfrac12x^2\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=1\)</span>.</li><li>Tentukan volume benda yang terbentuk dengan memutar daerah di bawah <span class="math inline">\(y=\dfrac{1}{\sqrt{1+x^2}}\)</span>, <span class="math inline">\(0\le x\le1\)</span>, mengelilingi sumbu <span class="math inline">\(y\)</span> dengan <a class="xr" href="#ki-volume-kulit/teorema-9-1" title="Teorema 9.1, Kalkulus Integral, Bab 9: Volume dengan Kulit Tabung">metode kulit tabung</a>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 8.4.</p>
+<div class="box soal"><p class="lb">Soal 1: Menghitung Integral</p>
+<ol start="1">
+<li><p>Hitunglah integral berikut. Pada (d), (e), (f), dan (j), anggap peubahnya positif dan integrannya terdefinisi.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{9+x^2}}\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int_{-2}^2\frac{dx}{4+x^2}\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int\sqrt{25-t^2}\,dt\)</span><br />
+(d) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{4x^2-49}}\)</span></p>
+<p>(e) <span class="math inline">\(\displaystyle\int\frac{\sqrt{y^2-49}}y\,dy\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{dx}{x^2\sqrt{x^2-1}}\)</span><br />
+(g) <span class="math inline">\(\displaystyle\int\frac{x^3\,dx}{\sqrt{x^2+4}}\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int\frac{8\,dw}{w^2\sqrt{4-w^2}}\)</span></p>
+<p>(i) <span class="math inline">\(\displaystyle\int_0^{\sqrt3/2}\frac{4x^2\,dx}{(1-x^2)^{3/2}}\)</span><br />
+(j) <span class="math inline">\(\displaystyle\int\frac{dx}{(x^2-1)^{3/2}}\)</span><br />
+(k) <span class="math inline">\(\displaystyle\int\frac{(1-x^2)^{3/2}}{x^6}\,dx\)</span><br />
+(l) <span class="math inline">\(\displaystyle\int\frac{8\,dx}{(4x^2+1)^2}\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 2–5: Substitusi Bertahap dan Penerapan</p>
+<ol start="2">
+<li><p>Gunakan substitusi biasa, lalu substitusi trigonometri:<br />
+(a) <span class="math inline">\(\displaystyle\int_0^{\ln4}\frac{e^t\,dt}{\sqrt{e^{2t}+9}}\)</span>     (b) <span class="math inline">\(\displaystyle\int\frac{dx}{x\sqrt{x^2-1}}\)</span></p></li>
+<li><p>Hitunglah dengan melengkapkan kuadrat.<br />
+(a) <span class="math inline">\(\displaystyle\int\sqrt{8-2x-x^2}\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{x^2-2x+5}}\)</span></p></li>
+<li><p>Tentukan luas daerah di kuadran pertama yang dibatasi sumbu-sumbu koordinat dan kurva <span class="math inline">\(y=\dfrac{\sqrt{9-x^2}}3\)</span>.</p></li>
+<li><p>Selesaikan <span class="math inline">\(x\dfrac{dy}{dx}=\sqrt{x^2-4}\)</span>, <span class="math inline">\(x\geq2\)</span>, dengan <span class="math inline">\(y(2)=0\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 6–8: Pembuktian dan Benar atau Salah</p>
+<ol start="6">
+<li><p>Dengan substitusi <span class="math inline">\(x=a\sin\theta\)</span>, tunjukkan <span class="math inline">\(\displaystyle\int\sqrt{a^2-x^2}\,dx=\frac x2\sqrt{a^2-x^2}+\frac{a^2}2\arcsin\frac xa+C\)</span>.</p></li>
+<li><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{x\,dx}{\sqrt{x^2+4}}\)</span> dengan <span class="math inline">\(x=2\tan\theta\)</span> dan dengan <span class="math inline">\(u=x^2+4\)</span>. Mana yang lebih singkat?</p></li>
+<li><p>Tentukan apakah pernyataan berikut benar atau salah.</p>
+<ol>
+<li><p>Untuk <span class="math inline">\(\sqrt{16-x^2}\)</span>, substitusi yang sesuai adalah <span class="math inline">\(x=16\sin\theta\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(x=5\sec\theta\)</span> dan <span class="math inline">\(0&lt;\theta&lt;\frac\pi2\)</span>, maka <span class="math inline">\(\sqrt{x^2-25}=5\tan\theta\)</span>.</p></li>
+<li><p>Setelah substitusi <span class="math inline">\(x=3\tan\theta\)</span>, batas <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=3\)</span> menjadi <span class="math inline">\(\theta=0\)</span> dan <span class="math inline">\(\theta=\frac\pi4\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{dx}{1+x^2}\)</span> harus dihitung dengan substitusi trigonometri.</p></li>
+</ol></li>
+</ol>
+</div>

@@ -1,105 +1,239 @@
-<p class="intro">Definisi integral tertentu mensyaratkan interval yang terbatas dan integran yang terbatas. Dalam banyak penerapan, misalnya peluang, fisika, dan deret tak hingga, kita perlu mengintegralkan pada interval yang tak terbatas atau mengintegralkan fungsi yang menuju tak hingga di dalam interval. Integral semacam ini disebut integral tak wajar dan didefinisikan sebagai limit integral biasa. Bab terakhir ini membahas kedua jenisnya, beserta uji perbandingan untuk menentukan kekonvergenan tanpa menghitung integralnya.</p>
-<h2>Integral pada Interval Tak Terbatas</h2>
-<p class="lead">Integral tak wajar jenis pertama memiliki batas integrasi tak hingga. Integral tersebut didefinisikan dengan memotong interval pada batas yang berhingga, lalu mengambil limit.</p>
-<div class="box def"><p class="lb" id="definisi-19-1">Definisi 19.1 (Integral tak wajar jenis pertama)</p>
-<ol><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,\infty)\)</span>, maka <span class="math inline">\(\displaystyle\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((-\infty,b]\)</span>, maka <span class="math inline">\(\displaystyle\int_{-\infty}^bf(x)\,dx=\lim_{a\to-\infty}\int_a^bf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((-\infty,\infty)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-\infty}^\infty f(x)\,dx=\int_{-\infty}^cf(x)\,dx+\int_c^\infty f(x)\,dx\)</span> untuk sembarang bilangan real <span class="math inline">\(c\)</span>.</li></ol>
-<p>Integral tak wajar disebut <b>konvergen</b> jika limitnya ada dan berhingga, dan <b>divergen</b> jika tidak. Pada butir 3, integral di ruas kiri konvergen hanya jika kedua integral di ruas kanan konvergen.</p>
+<p class="intro">Definisi integral tertentu mensyaratkan interval yang terbatas dan integran yang terbatas. Dalam banyak penerapan, misalnya peluang, fisika, dan deret tak hingga, kita perlu mengintegralkan pada interval yang tak terbatas atau mengintegralkan fungsi yang menuju tak hingga di dalam interval. Integral semacam ini disebut integral tak wajar dan didefinisikan sebagai limit integral biasa. Bab ini membahas kedua jenisnya, beserta uji perbandingan untuk menentukan kekonvergenan tanpa menghitung integralnya.</p>
+<h2>Batas Integral Tak Hingga</h2>
+<h3>Daerah yang Memanjang Tak Hingga</h3>
+<p>Integral tentu mensyaratkan interval <span class="math inline">\([a,b]\)</span> <strong>berhingga</strong> dan integran yang <strong>terbatas</strong>. Bagaimana jika salah satunya tidak dipenuhi?</p>
+<p><strong>Contoh</strong>: daerah di bawah <span class="math inline">\(y=e^{-x/2}\)</span> di kuadran pertama memanjang tanpa batas ke kanan. Luas bagiannya sampai <span class="math inline">\(x=b\)</span> adalah <span class="math display">\[A(b)=\int_0^be^{-x/2}\,dx=2-2e^{-b/2}.\]</span> Jika <span class="math inline">\(b\to\infty\)</span>, <span class="math inline">\(A(b)\to2\)</span>. Jadi, luas daerah yang tak hingga panjang itu didefinisikan sebagai <span class="math inline">\(2\)</span>.</p>
+<figure class="tzf"><img class="tz" width="250" src="fig/pki10-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Integral Tak Wajar Jenis I</h3>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Integral Tak Wajar Jenis I)</p><p>Integral dengan batas tak hingga disebut <em>integral tak wajar jenis I</em>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,\infty)\)</span>, maka <span class="math inline">\(\displaystyle\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((-\infty,b]\)</span>, maka <span class="math inline">\(\displaystyle\int_{-\infty}^bf(x)\,dx=\lim_{a\to-\infty}\int_a^bf(x)\,dx\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((-\infty,\infty)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-\infty}^\infty f(x)\,dx=\int_{-\infty}^cf(x)\,dx+\int_c^\infty f(x)\,dx\)</span> dengan <span class="math inline">\(c\)</span> bilangan real sebarang.</p></li>
+</ol>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki19-1.svg" alt="Daerah di bawah y = 1/x² untuk x ≥ 1 yang memanjang tanpa batas ke kanan tetapi luasnya berhingga, dibandingkan dengan grafik y = 1/x"><figcaption>Daerah di bawah <span class="math inline">\(y=1/x^2\)</span> untuk <span class="math inline">\(x\ge1\)</span> memanjang tanpa batas, tetapi luasnya berhingga, yaitu 1. Daerah di bawah <span class="math inline">\(y=1/x\)</span> luasnya tak hingga.</figcaption></figure>
-<p class="lead">Dua contoh pertama memperlihatkan bahwa grafik yang tampak mirip dapat menghasilkan perilaku yang sangat berbeda.</p>
-<div class="box ex"><p class="lb" id="contoh-19-1">Contoh 19.1</p>
-<p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^2}\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x}\)</span>.</p>
+<p>Jika limitnya ada dan berhingga, integralnya <em>konvergen</em> dan limit itu nilainya. Jika tidak, integralnya <em>divergen</em>. Pada (c), <strong>kedua</strong> integral harus konvergen.</p>
+<h3>Luas di Bawah Kurva pada <span class="math inline">\([1,\infty)\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p><p>Apakah luas daerah di bawah kurva <span class="math inline">\(y=\frac{\ln x}{x^2}\)</span> dari <span class="math inline">\(x=1\)</span> sampai <span class="math inline">\(x=\infty\)</span> berhingga? Jika ya, berapa?</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Untuk integral pertama,
-<span class="math display">\[\int_1^b\frac{dx}{x^2}=\left[-\frac1x\right]_1^b=1-\frac1b\longrightarrow1\quad(b\to\infty),\]</span>
-sehingga integralnya konvergen ke 1. Untuk integral kedua,
-<span class="math display">\[\int_1^b\frac{dx}{x}=\ln b\longrightarrow\infty\quad(b\to\infty),\]</span>
-sehingga integralnya divergen. Meskipun kedua fungsi menuju nol, <span class="math inline">\(1/x\)</span> menuju nol terlalu lambat.</p>
+<p>Hitung <span class="math inline">\(\displaystyle\int_1^b\frac{\ln x}{x^2}\,dx\)</span> dengan integral parsial, <span class="math inline">\(u=\ln x\)</span>, <span class="math inline">\(dv=\frac{dx}{x^2}\)</span>, <span class="math inline">\(v=-\frac1x\)</span>: <span class="math display">\[\int_1^b\frac{\ln x}{x^2}\,dx=\left[\,(\ln x)\left(-\frac1x\right)\,\right]_{1}^{b}+\int_1^b\frac{dx}{x^2}=-\frac{\ln b}b+\left[\,-\frac1x\,\right]_{1}^{b}=-\frac{\ln b}b-\frac1b+1.\]</span> Ambil limitnya. Menurut aturan L’Hôpital, <span class="math inline">\(\displaystyle\lim_{b\to\infty}\frac{\ln b}b=\lim_{b\to\infty}\frac{1/b}1=0\)</span>. Jadi, <span class="math display">\[\int_1^\infty\frac{\ln x}{x^2}\,dx=\lim_{b\to\infty}\left(-\frac{\ln b}b-\frac1b+1\right)=1.\]</span> Jadi, luas daerahnya <span class="math inline">\(1\)</span>.</p>
 </details>
+<h3>Kedua Batasnya Tak Hingga</h3>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p><p>Hitunglah <span class="math inline">\(\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}\)</span>.</p>
 </div>
-<p>Perhitungan yang sama untuk sembarang pangkat <span class="math inline">\(p\)</span> menghasilkan teorema berikut, yang sering dipakai sebagai pembanding.</p>
-<div class="box thm"><p class="lb" id="teorema-19-1">Teorema 19.1 (Integral-p jenis pertama)</p>
-<p><span class="math display">\[\int_1^\infty\frac{dx}{x^p}\quad\text{konvergen ke }\frac{1}{p-1}\text{ jika }p&gt;1,\quad\text{dan divergen jika }p\le1.\]</span></p>
-</div>
-<p class="lead">Contoh berikut memakai fungsi eksponen dan fungsi arctan, yang limitnya di tak hingga sudah dikenal.</p>
-<div class="box ex"><p class="lb" id="contoh-19-2">Contoh 19.2</p>
-<p>Hitung
-<span class="math display">\[\text{(a)}\ \int_0^\infty e^{-2x}\,dx,\qquad\text{(b)}\ \int_{-\infty}^{\infty}\frac{dx}{1+x^2}.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) <span class="math inline">\(\displaystyle\int_0^be^{-2x}\,dx=\frac12\left(1-e^{-2b}\right)\longrightarrow\frac12\)</span>. Integralnya konvergen ke <span class="math inline">\(\tfrac12\)</span>.</p>
-<p>(b) Pecah di <span class="math inline">\(c=0\)</span>. Karena <span class="math inline">\(\tan^{-1}b\to\pi/2\)</span> ketika <span class="math inline">\(b\to\infty\)</span>,
-<span class="math display">\[\int_0^\infty\frac{dx}{1+x^2}=\lim_{b\to\infty}\tan^{-1}b=\frac\pi2,\]</span>
-dan dengan alasan simetri, <span class="math inline">\(\int_{-\infty}^0\frac{dx}{1+x^2}=\frac\pi2\)</span>. Jadi integralnya konvergen ke <span class="math inline">\(\pi\)</span>.</p>
+<p>Ambil <span class="math inline">\(c=0\)</span>: <span class="math display">\[\begin{aligned}
+        \int_{-\infty}^0\frac{dx}{1+x^2}&amp;=\lim_{a\to-\infty}\left[\,\arctan x\,\right]_{a}^{0}=0-\left(-\frac\pi2\right)=\frac\pi2,\\
+        \int_0^\infty\frac{dx}{1+x^2}&amp;=\lim_{b\to\infty}\left[\,\arctan x\,\right]_{0}^{b}=\frac\pi2.
+    
+\end{aligned}\]</span></p>
+<p>Jadi, <span class="math inline">\(\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi\)</span>. Ini adalah luas daerah di bawah kurva.</p>
+<figure class="tzf"><img class="tz" width="278" src="fig/pki10-002.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Integral <span class="math inline">\(1/x^p\)</span> pada <span class="math inline">\([1,\infty)\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p><p>Untuk nilai <span class="math inline">\(p\)</span> berapa <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^p}\)</span> konvergen? Berapa nilainya?</p>
 </div>
-<p class="lead">Teknik integrasi pada bab-bab sebelumnya tetap dapat dipakai sebelum mengambil limit.</p>
-<div class="box ex"><p class="lb" id="contoh-19-3">Contoh 19.3</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int_0^\infty x\,e^{-x}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dengan integral parsial, <span class="math inline">\(\int x\,e^{-x}\,dx=-x\,e^{-x}-e^{-x}+C\)</span>. Maka
-<span class="math display">\[\int_0^bx\,e^{-x}\,dx=1-(b+1)\,e^{-b}.\]</span>
-Karena fungsi eksponen tumbuh jauh lebih cepat daripada polinomial, <span class="math inline">\((b+1)e^{-b}\to0\)</span> ketika <span class="math inline">\(b\to\infty\)</span>. Jadi integralnya konvergen ke 1.</p>
+<p>Untuk <span class="math inline">\(p\neq1\)</span>, <span class="math display">\[\int_1^\infty\frac{dx}{x^p}=\lim_{b\to\infty}\left[\,\frac{x^{-p+1}}{-p+1}\,\right]_{1}^{b}=\lim_{b\to\infty}\frac1{1-p}\left(\frac1{b^{p-1}}-1\right)=\begin{cases}\dfrac1{p-1},&amp;p&gt;1,\\[4pt]\infty,&amp;p&lt;1.\end{cases}\]</span> Untuk <span class="math inline">\(p=1\)</span>, <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}x=\lim_{b\to\infty}\ln b=\infty\)</span>. Jadi, integral ini <strong>konvergen ke <span class="math inline">\(\frac1{p-1}\)</span> jika <span class="math inline">\(p&gt;1\)</span></strong> dan <strong>divergen jika <span class="math inline">\(p\leq1\)</span></strong>.</p>
 </details>
+<h2>Integran yang Tidak Terbatas</h2>
+<h3>Integran dengan Asimtot Tegak</h3>
+<p>Daerah di bawah <span class="math inline">\(y=\dfrac1{\sqrt x}\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=1\)</span> memanjang tanpa batas ke atas. Luas bagiannya dari <span class="math inline">\(a\)</span> sampai <span class="math inline">\(1\)</span> adalah <span class="math display">\[\int_a^1\frac{dx}{\sqrt x}=\left[\,2\sqrt x\,\right]_{a}^{1}=2-2\sqrt a.\]</span> Jika <span class="math inline">\(a\to0^+\)</span>, nilainya menuju <span class="math inline">\(2\)</span>. Jadi, <span class="math display">\[\int_0^1\frac{dx}{\sqrt x}=\lim_{a\to0^+}\int_a^1\frac{dx}{\sqrt x}=2.\]</span> Luasnya berhingga walaupun daerahnya tidak terbatas.</p>
+<figure class="tzf"><img class="tz" width="168" src="fig/pki10-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Integral Tak Wajar Jenis II</h3>
+<div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2 (Integral Tak Wajar Jenis II)</p><p>Integral fungsi yang menuju tak hingga di suatu titik dalam interval integrasi disebut <em>integral tak wajar jenis II</em>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((a,b]\)</span> dan tak kontinu di <span class="math inline">\(a\)</span>: <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\lim_{c\to a^+}\int_c^bf(x)\,dx\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b)\)</span> dan tak kontinu di <span class="math inline">\(b\)</span>: <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\lim_{c\to b^-}\int_a^cf(x)\,dx\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> tak kontinu di <span class="math inline">\(c\)</span>, <span class="math inline">\(a&lt;c&lt;b\)</span>, dan kontinu di titik lain: <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx\)</span>.</p></li>
+</ol>
 </div>
-<h2>Integran yang Tak Terbatas</h2>
-<p class="lead">Integral tak wajar jenis kedua memiliki integran yang menuju tak hingga di suatu titik pada interval integrasi. Titik tersebut dihindari dengan limit.</p>
-<div class="box def"><p class="lb" id="definisi-19-2">Definisi 19.2 (Integral tak wajar jenis kedua)</p>
-<ol><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\((a,b]\)</span> dan tak terbatas di dekat <span class="math inline">\(a\)</span>, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\lim_{c\to a^+}\int_c^bf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b)\)</span> dan tak terbatas di dekat <span class="math inline">\(b\)</span>, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\lim_{c\to b^-}\int_a^cf(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> tak terbatas di dekat titik <span class="math inline">\(c\in(a,b)\)</span> dan kontinu di titik lainnya, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx\)</span>, dan integral ini konvergen hanya jika kedua integral di ruas kanan konvergen.</li></ol>
+<p>Istilah konvergen dan divergen berlaku seperti pada jenis I. Pada (c), kedua integral harus konvergen.</p>
+<h3>Titik Ketakkontinuan di Ujung Interval</h3>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p><p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{1-x}\)</span>.</p>
 </div>
-<p class="lead">Seperti pada jenis pertama, perilaku integral jenis kedua bergantung pada seberapa cepat integran menuju tak hingga.</p>
-<div class="box ex"><p class="lb" id="contoh-19-4">Contoh 19.4</p>
-<p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{\sqrt x}\)</span> dan <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{x}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Untuk integral pertama,
-<span class="math display">\[\int_c^1x^{-1/2}\,dx=2-2\sqrt c\longrightarrow2\quad(c\to0^+),\]</span>
-sehingga integralnya konvergen ke 2. Untuk integral kedua, <span class="math inline">\(\int_c^1\frac{dx}{x}=-\ln c\to\infty\)</span>, sehingga integralnya divergen.</p>
+<p>Integran <span class="math inline">\(f(x)=\frac1{1-x}\)</span> kontinu pada <span class="math inline">\([0,1)\)</span> dan menuju <span class="math inline">\(\infty\)</span> jika <span class="math inline">\(x\to1^-\)</span>. Jadi, <span class="math display">\[\begin{aligned}
+                \int_0^1\frac{dx}{1-x}&amp;=\lim_{b\to1^-}\int_0^b\frac{dx}{1-x}=\lim_{b\to1^-}\left[\,-\ln|1-x|\,\right]_{0}^{b}\\
+                &amp;=\lim_{b\to1^-}\bigl[-\ln(1-b)+0\bigr]=\infty.
+            
+\end{aligned}\]</span> Limitnya tak hingga, jadi integralnya <strong>divergen</strong>.</p>
+<figure class="tzf"><img class="tz" width="173" src="fig/pki10-004.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Titik Ketakkontinuan di Dalam Interval</h3>
+<div class="box ex"><p class="lb" id="contoh-10-5">Contoh 10.5</p><p>Hitunglah <span class="math inline">\(\displaystyle\int_0^3\frac{dx}{(x-1)^{2/3}}\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-19-2">Teorema 19.2 (Integral-p jenis kedua)</p>
-<p><span class="math display">\[\int_0^1\frac{dx}{x^p}\quad\text{konvergen ke }\frac{1}{1-p}\text{ jika }p\lt1,\quad\text{dan divergen jika }p\ge1.\]</span></p>
-</div>
-<p class="lead">Jika titik tak terbatasnya berada di dalam interval, integral harus dipecah di titik tersebut. Mengabaikan titik ini dapat menghasilkan jawaban yang salah.</p>
-<div class="box ex"><p class="lb" id="contoh-19-5">Contoh 19.5</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int_{-1}^{2}\frac{dx}{x^{2/3}}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Integran tak terbatas di <span class="math inline">\(x=0\)</span>. Antiturunannya <span class="math inline">\(3x^{1/3}\)</span>, sehingga
-<span class="math display">\[\int_{-1}^{0}\frac{dx}{x^{2/3}}=\lim_{c\to0^-}\left(3c^{1/3}+3\right)=3,\qquad\int_0^2\frac{dx}{x^{2/3}}=\lim_{c\to0^+}\left(3\sqrt[3]{2}-3c^{1/3}\right)=3\sqrt[3]2.\]</span>
-Kedua bagian konvergen, sehingga integralnya bernilai <span class="math inline">\(3+3\sqrt[3]2\approx6{,}78\)</span>.</p>
+<p>Integran tak kontinu di <span class="math inline">\(x=1\)</span>, yang berada di <strong>dalam</strong> <span class="math inline">\([0,3]\)</span>. Pecah di titik itu: <span class="math display">\[\begin{aligned}
+        \int_0^1\frac{dx}{(x-1)^{2/3}}&amp;=\lim_{b\to1^-}\left[\,3(x-1)^{1/3}\,\right]_{0}^{b}=\lim_{b\to1^-}\left[3(b-1)^{1/3}+3\right]=3,\\
+        \int_1^3\frac{dx}{(x-1)^{2/3}}&amp;=\lim_{c\to1^+}\left[\,3(x-1)^{1/3}\,\right]_{c}^{3}=\lim_{c\to1^+}\left[3\sqrt[3]2-3(c-1)^{1/3}\right]=3\sqrt[3]2.
+    
+\end{aligned}\]</span> Titik seperti ini mudah terlewat, jadi selalu periksa kekontinuan di <strong>seluruh</strong> interval. Karena keduanya konvergen, <span class="math inline">\(\displaystyle\int_0^3\frac{dx}{(x-1)^{2/3}}=3+3\sqrt[3]2\)</span>.</p>
 </details>
+<h3>Integral Tak Wajar dan Volume</h3>
+<div class="box ex"><p class="lb" id="contoh-10-6">Contoh 10.6</p><p>Penampang sebuah benda berbentuk terompet yang tegak lurus sumbu-<span class="math inline">\(x\)</span> adalah lingkaran dengan diameter dari sumbu-<span class="math inline">\(x\)</span> ke kurva <span class="math inline">\(y=e^x\)</span>, <span class="math inline">\(-\infty&lt;x\leq\ln2\)</span>. Tentukan volumenya.</p>
 </div>
-<div class="box blk"><p><strong>Peringatan</strong></p>
-<p>Jika titik tak terbatas di dalam interval diabaikan, Teorema Fundamental Kalkulus dapat memberikan hasil yang keliru. Misalnya, perhitungan <span class="math inline">\(\int_{-1}^{1}\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^{1}=-2\)</span> jelas salah, karena integran positif tidak mungkin menghasilkan integral negatif. Teorema tersebut tidak berlaku karena <span class="math inline">\(1/x^2\)</span> tidak kontinu di <span class="math inline">\(x=0\)</span>. Pemecahan di <span class="math inline">\(x=0\)</span> menunjukkan bahwa integral ini divergen.</p>
-</div>
-<h2>Uji Perbandingan</h2>
-<p class="lead">Sering kali kita hanya perlu mengetahui apakah sebuah integral tak wajar konvergen, tanpa menghitung nilainya. Hal ini dapat diputuskan dengan membandingkan integran dengan fungsi yang perilakunya sudah diketahui.</p>
-<div class="box thm"><p class="lb" id="teorema-19-3">Teorema 19.3 (Uji perbandingan langsung)</p>
-<p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu pada <span class="math inline">\([a,\infty)\)</span> dengan <span class="math inline">\(0\le f(x)\le g(x)\)</span> untuk setiap <span class="math inline">\(x\ge a\)</span>.</p><ol><li>Jika <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> konvergen, maka <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> juga konvergen.</li><li>Jika <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> divergen, maka <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> juga divergen.</li></ol>
-</div>
-<p class="lead">Contoh berikut memakai uji ini untuk integral yang antiturunannya tidak dapat dinyatakan dengan fungsi elementer.</p>
-<div class="box ex"><p class="lb" id="contoh-19-6">Contoh 19.6</p>
-<p>Tunjukkan bahwa <span class="math inline">\(\displaystyle\int_1^\infty e^{-x^2}\,dx\)</span> konvergen dan <span class="math inline">\(\displaystyle\int_1^\infty\frac{2+\cos x}{x}\,dx\)</span> divergen.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Untuk <span class="math inline">\(x\ge1\)</span> berlaku <span class="math inline">\(x^2\ge x\)</span>, sehingga <span class="math inline">\(0\lt e^{-x^2}\le e^{-x}\)</span>. Karena <span class="math inline">\(\int_1^\infty e^{-x}\,dx=e^{-1}\)</span> konvergen, integral pertama juga konvergen, meskipun nilainya tidak dapat dihitung dengan antiturunan elementer.</p>
-<p>Untuk integral kedua, <span class="math inline">\(2+\cos x\ge1\)</span>, sehingga <span class="math inline">\(\dfrac{2+\cos x}{x}\ge\dfrac1x\)</span>. Karena <span class="math inline">\(\int_1^\infty\frac{dx}{x}\)</span> divergen, integral kedua juga divergen.</p>
+<p>Luas penampangnya <span class="math inline">\(A(x)=\pi\left(\frac12e^x\right)^2=\frac\pi4e^{2x}\)</span>. Jadi, <span class="math display">\[\begin{aligned}
+                V&amp;=\int_{-\infty}^{\ln2}\frac\pi4e^{2x}\,dx=\lim_{b\to-\infty}\frac\pi8\left[\,e^{2x}\,\right]_{b}^{\ln2}\\
+                &amp;=\frac\pi8\left(4-\lim_{b\to-\infty}e^{2b}\right)=\frac\pi2.
+            
+\end{aligned}\]</span> Bendanya tak hingga panjang, tetapi volumenya berhingga.</p>
+<figure class="tzf"><img class="tz" width="241" src="fig/pki10-005.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h2>Uji Kekonvergenan</h2>
+<h3>Ketika Integralnya Tidak Dapat Dihitung Langsung</h3>
+<div class="box ex"><p class="lb" id="contoh-10-7">Contoh 10.7</p><p>Apakah <span class="math inline">\(\displaystyle\int_1^\infty e^{-x^2}\,dx\)</span> konvergen?</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-19-4">Teorema 19.4 (Uji perbandingan limit)</p>
-<p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> positif dan kontinu pada <span class="math inline">\([a,\infty)\)</span>, dan
-<span class="math display">\[\lim_{x\to\infty}\frac{f(x)}{g(x)}=L\quad\text{dengan}\quad0\lt L\lt\infty.\]</span>
-Maka <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> dan <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> keduanya konvergen atau keduanya divergen.</p>
-</div>
-<p class="lead">Uji perbandingan limit memungkinkan kita mengabaikan suku-suku yang tidak dominan.</p>
-<div class="box ex"><p class="lb" id="contoh-19-7">Contoh 19.7</p>
-<p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^2+3x+1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Untuk <span class="math inline">\(x\)</span> besar, suku <span class="math inline">\(x^2\)</span> mendominasi penyebut, sehingga integran berperilaku seperti <span class="math inline">\(1/x^2\)</span>. Dengan <span class="math inline">\(g(x)=1/x^2\)</span>,
-<span class="math display">\[\lim_{x\to\infty}\frac{1/(x^2+3x+1)}{1/x^2}=\lim_{x\to\infty}\frac{x^2}{x^2+3x+1}=1.\]</span>
-Karena <span class="math inline">\(\int_1^\infty\frac{dx}{x^2}\)</span> konvergen, integral yang diberikan juga konvergen.</p>
+<p>Antiturunan <span class="math inline">\(e^{-x^2}\)</span> tidak elementer. Namun, untuk <span class="math inline">\(x\geq1\)</span> berlaku <span class="math inline">\(x^2\geq x\)</span>, sehingga <span class="math inline">\(e^{-x^2}\leq e^{-x}\)</span> dan <span class="math display">\[\int_1^be^{-x^2}dx\leq e^{-1}-e^{-b}&lt;e^{-1}\approx0{,}368.\]</span> Nilai <span class="math inline">\(\int_1^be^{-x^2}\,dx\)</span> naik ketika <span class="math inline">\(b\)</span> bertambah, tetapi tidak pernah melewati <span class="math inline">\(0{,}368\)</span>. Jadi, limitnya ada dan integralnya <strong>konvergen</strong>.</p>
+<figure class="tzf"><img class="tz" width="218" src="fig/pki10-006.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Uji Perbandingan Langsung</h3>
+<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1 (Uji Perbandingan Langsung)</p><p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> kontinu pada <span class="math inline">\([a,\infty)\)</span> dengan <span class="math inline">\(0\leq f(x)\leq g(x)\)</span> untuk semua <span class="math inline">\(x\geq a\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(\displaystyle\int_a^\infty g(x)\,dx\)</span> konvergen, maka <span class="math inline">\(\displaystyle\int_a^\infty f(x)\,dx\)</span> konvergen.</p></li>
+<li><p>Jika <span class="math inline">\(\displaystyle\int_a^\infty f(x)\,dx\)</span> divergen, maka <span class="math inline">\(\displaystyle\int_a^\infty g(x)\,dx\)</span> divergen.</p></li>
+</ol>
 </div>
+<ul>
+<li><p>Secara geometris: jika daerah yang lebih besar luasnya berhingga, daerah di dalamnya juga berhingga.</p></li>
+<li><p><strong>Tidak ada kesimpulan</strong> jika fungsi yang lebih besar divergen, atau jika fungsi yang lebih kecil konvergen.</p></li>
+<li><p>Uji serupa berlaku untuk integral tak wajar jenis II.</p></li>
+</ul>
+<h3>Uji Perbandingan Langsung: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-10-8">Contoh 10.8</p><p>Selidiki kekonvergenan (a) <span class="math inline">\(\displaystyle\int_1^\infty\frac{\sin^2x}{x^2}\,dx\)</span>   (b) <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{\sqrt{x^2-0{,}1}}\)</span>   (c) <span class="math inline">\(\displaystyle\int_0^{\pi/2}\frac{\cos x}{\sqrt x}\,dx\)</span>.</p>
+</div>
+<ol>
+<li><p><strong>Konvergen</strong>, karena <span class="math inline">\(0\leq\dfrac{\sin^2x}{x^2}\leq\dfrac1{x^2}\)</span> pada <span class="math inline">\([1,\infty)\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^2}\)</span> konvergen.</p></li>
+<li><p><strong>Divergen</strong>, karena <span class="math inline">\(\dfrac1{\sqrt{x^2-0{,}1}}\geq\dfrac1x\)</span> pada <span class="math inline">\([1,\infty)\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}x\)</span> divergen.</p></li>
+<li><p><strong>Konvergen</strong>, karena <span class="math inline">\(0\leq\dfrac{\cos x}{\sqrt x}\leq\dfrac1{\sqrt x}\)</span> pada <span class="math inline">\(\left(0,\frac\pi2\right]\)</span> dan <span class="math display">\[\int_0^{\pi/2}\frac{dx}{\sqrt x}=\lim_{a\to0^+}\left[\,2\sqrt x\,\right]_{a}^{\pi/2}=2\sqrt{\frac\pi2}=\sqrt{2\pi}.\]</span></p></li>
+</ol>
+<h3>Uji Perbandingan Limit</h3>
+<div class="box thm"><p class="lb" id="teorema-10-2">Teorema 10.2 (Uji Perbandingan Limit)</p><p>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> positif dan kontinu pada <span class="math inline">\([a,\infty)\)</span>, dan <span class="math display">\[\lim_{x\to\infty}\frac{f(x)}{g(x)}=L,\qquad0&lt;L&lt;\infty,\]</span> maka <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> dan <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> keduanya konvergen atau keduanya divergen.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-10-9">Contoh 10.9</p><p>Tunjukkan bahwa <span class="math inline">\(\int_1^\infty\frac{dx}{1+x^2}\)</span> konvergen dengan membandingkannya dengan <span class="math inline">\(\int_1^\infty\frac{dx}{x^2}\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\displaystyle\lim_{x\to\infty}\frac{1/x^2}{1/(1+x^2)}=\lim_{x\to\infty}\frac{1+x^2}{x^2}=1\)</span>. Jadi, keduanya konvergen.</p>
+</details>
+<h3>Konvergen Tidak Berarti Nilainya Sama</h3>
+<p>Kedua integral pada contoh tadi konvergen, tetapi ke nilai yang berbeda: <span class="math inline">\(\int_1^\infty\frac{dx}{x^2}=1\)</span>, sedangkan <span class="math inline">\(\int_1^\infty\frac{dx}{1+x^2}=\frac\pi2-\frac\pi4=\frac\pi4\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-10-10">Contoh 10.10</p><p>Selidiki kekonvergenan <span class="math inline">\(\displaystyle\int_1^\infty\frac{1-e^{-x}}x\,dx\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(x\)</span> besar, <span class="math inline">\(e^{-x}\)</span> sangat kecil, jadi integrannya mirip <span class="math inline">\(\frac1x\)</span>. Bandingkan dengan <span class="math inline">\(g(x)=\frac1x\)</span>: <span class="math display">\[\lim_{x\to\infty}\frac{(1-e^{-x})/x}{1/x}=\lim_{x\to\infty}(1-e^{-x})=1.\]</span> Karena <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}x\)</span> divergen, integral ini juga <strong>divergen</strong>. Perbandingan langsung dengan <span class="math inline">\(\frac1x\)</span> tidak menolong, karena <span class="math inline">\(\frac{1-e^{-x}}x&lt;\frac1x\)</span>.</p>
+</details>
+<h3>Integral Tak Wajar Fungsi Rasional</h3>
+<div class="box ex"><p class="lb" id="contoh-10-11">Contoh 10.11</p><p>Hitunglah <span class="math inline">\(\displaystyle\int_2^\infty\frac{x+3}{(x-1)(x^2+1)}\,dx\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pecahan parsialnya <span class="math inline">\(\frac2{x-1}-\frac{2x+1}{x^2+1}\)</span>, sehingga antiturunannya <span class="math display">\[2\ln(x-1)-\ln(x^2+1)-\arctan x=\ln\frac{(x-1)^2}{x^2+1}-\arctan x.\]</span> Suku logaritmanya harus <strong>digabung dahulu</strong>, karena masing-masing divergen. Jadi, integralnya <span class="math display">\[\begin{aligned}
+        \lim_{b\to\infty}\left[\,\ln\frac{(x-1)^2}{x^2+1}-\arctan x\,\right]_{2}^{b}&amp;=\left(0-\frac\pi2\right)-\left(\ln\frac15-\arctan2\right)\\
+        &amp;=\ln5+\arctan2-\frac\pi2\approx1{,}1458.
+    
+\end{aligned}\]</span></p>
+</details>
+<h3>Rangkuman Integral Tak Wajar</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Jenis</strong></th>
+<th style="text-align: left;"><strong>Bentuk</strong></th>
+<th style="text-align: left;"><strong>Dihitung sebagai</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">I</td>
+<td style="text-align: left;"><span class="math inline">\(\int_a^\infty f(x)\,dx\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lim_{b\to\infty}\int_a^bf(x)\,dx\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">I</td>
+<td style="text-align: left;"><span class="math inline">\(\int_{-\infty}^bf(x)\,dx\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lim_{a\to-\infty}\int_a^bf(x)\,dx\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">I</td>
+<td style="text-align: left;"><span class="math inline">\(\int_{-\infty}^\infty f(x)\,dx\)</span></td>
+<td style="text-align: left;">pecah di sebuah titik <span class="math inline">\(c\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">II</td>
+<td style="text-align: left;">asimtot tegak di batas bawah <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lim_{c\to a^+}\int_c^bf(x)\,dx\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">II</td>
+<td style="text-align: left;">asimtot tegak di batas atas <span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lim_{c\to b^-}\int_a^cf(x)\,dx\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">II</td>
+<td style="text-align: left;">asimtot tegak di <span class="math inline">\(c\)</span>, <span class="math inline">\(a&lt;c&lt;b\)</span></td>
+<td style="text-align: left;">pecah di titik <span class="math inline">\(c\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Pembanding yang paling sering dipakai adalah <span class="math inline">\(\int_1^\infty\frac{dx}{x^p}\)</span> (konvergen untuk <span class="math inline">\(p&gt;1\)</span>) dan <span class="math inline">\(\int_0^1\frac{dx}{x^p}\)</span> (konvergen untuk <span class="math inline">\(p&lt;1\)</span>).</p>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus. Untuk setiap integral, tentukan apakah integral tersebut konvergen, dan jika konvergen, tentukan nilainya.</p>
-<div class="box soal"><p class="lb">Soal 1–7: Integral pada interval tak terbatas</p><ol start="1"><li><span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^3}\)</span></li><li><span class="math inline">\(\displaystyle\int_0^\infty e^{-3x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^2}\)</span></li><li><span class="math inline">\(\displaystyle\int_{-\infty}^{0}e^{x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^\infty\frac{dx}{x^2+4}\)</span></li><li><span class="math inline">\(\displaystyle\int_1^\infty\left(\frac1x-\frac{1}{x+1}\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int_{-\infty}^{\infty}x\,e^{-x^2}\,dx\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 8–13: Integran yang tak terbatas</p><ol start="8"><li><span class="math inline">\(\displaystyle\int_0^4\frac{dx}{\sqrt x}\)</span></li><li><span class="math inline">\(\displaystyle\int_0^1\frac{dx}{x^{1/3}}\)</span></li><li><span class="math inline">\(\displaystyle\int_0^1\ln x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^2\frac{dx}{\sqrt{4-x^2}}\)</span></li><li><span class="math inline">\(\displaystyle\int_0^3\frac{dx}{(x-1)^{2/3}}\)</span></li><li><span class="math inline">\(\displaystyle\int_{-1}^{1}\frac{dx}{x}\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–20: Uji perbandingan</p><ol start="14"><li><span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^3+1}\)</span></li><li><span class="math inline">\(\displaystyle\int_1^\infty\frac{1+\sin x}{x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_2^\infty\frac{dx}{\sqrt{x^2-1}}\)</span></li><li><span class="math inline">\(\displaystyle\int_1^\infty\frac{e^{-x}}{x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_1^\infty\frac{x+1}{x^3+2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{\sqrt x+x^2}\)</span></li><li><span class="math inline">\(\displaystyle\int_0^1\frac{e^x}{\sqrt x}\,dx\)</span></li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 8.8.</p>
+<div class="box soal"><p class="lb">Soal 1–2: Menghitung Integral Tak Wajar</p>
+<ol start="1">
+<li><p>Hitunglah integral berikut. Semuanya konvergen.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int_0^\infty\frac{dx}{x^2+1}\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^{1{,}001}}\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int_0^4\frac{dx}{\sqrt{4-x}}\)</span></p>
+<p>(d) <span class="math inline">\(\displaystyle\int_{-1}^1\frac{dx}{x^{2/3}}\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int_{-\infty}^{-2}\frac{2\,dx}{x^2-1}\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int_0^\infty\frac{dx}{(1+x)\sqrt x}\)</span></p>
+<p>(g) <span class="math inline">\(\displaystyle\int_{-\infty}^\infty\frac{2x\,dx}{(x^2+1)^2}\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int_0^\infty2e^{-\theta}\sin\theta\,d\theta\)</span><br />
+(i) <span class="math inline">\(\displaystyle\int_0^1x\ln x\,dx\)</span></p></li>
+<li><p>Untuk nilai <span class="math inline">\(p\)</span> berapa integral berikut konvergen?<br />
+(a) <span class="math inline">\(\displaystyle\int_0^1\frac{dx}{x^p}\)</span>     (b) <span class="math inline">\(\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^p}\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3–4: Menguji Kekonvergenan</p>
+<ol start="3">
+<li><p>Selidiki kekonvergenan integral berikut dengan menghitungnya, <a class="xr" href="#ki-tak-wajar/teorema-10-1" title="Teorema 10.1, Kalkulus Integral, Bab 10: Integral Tak Wajar">uji perbandingan langsung</a>, atau <a class="xr" href="#ki-tak-wajar/teorema-10-2" title="Teorema 10.2, Kalkulus Integral, Bab 10: Integral Tak Wajar">uji perbandingan limit</a>.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int_0^{\pi/2}\tan\theta\,d\theta\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int_0^\pi\frac{dt}{\sqrt t+\sin t}\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int_0^2\frac{dx}{1-x^2}\)</span></p>
+<p>(d) <span class="math inline">\(\displaystyle\int_1^\infty\frac{dx}{x^3+1}\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int_4^\infty\frac{dx}{\sqrt x-1}\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int_1^\infty\frac{\sqrt{x+1}}{x^2}\,dx\)</span></p>
+<p>(g) <span class="math inline">\(\displaystyle\int_\pi^\infty\frac{2+\cos x}x\,dx\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int_2^\infty\frac{dx}{\ln x}\)</span><br />
+(i) <span class="math inline">\(\displaystyle\int_{-\infty}^\infty\frac{dx}{e^x+e^{-x}}\)</span></p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\(\displaystyle\int_{-\infty}^\infty\frac{2x\,dx}{x^2+1}\)</span> divergen, tetapi <span class="math inline">\(\displaystyle\lim_{b\to\infty}\int_{-b}^b\frac{2x\,dx}{x^2+1}=0\)</span>. Apa kesimpulannya?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 5–7: Penerapan</p>
+<ol start="5">
+<li><p>Misalkan <span class="math inline">\(R\)</span> daerah tak terbatas di kuadran pertama di antara <span class="math inline">\(y=e^{-x}\)</span> dan sumbu-<span class="math inline">\(x\)</span>.</p>
+<ol>
+<li><p>Tentukan luas <span class="math inline">\(R\)</span>.</p></li>
+<li><p>Tentukan volume benda yang terbentuk jika <span class="math inline">\(R\)</span> diputar terhadap sumbu-<span class="math inline">\(x\)</span>, dengan <span class="math inline">\(V=\displaystyle\int_0^\infty\pi y^2\,dx\)</span>.</p></li>
+</ol></li>
+<li><p><strong>Terompet Gabriel.</strong> Kurva <span class="math inline">\(y=\frac1x\)</span>, <span class="math inline">\(x\geq1\)</span>, diputar terhadap sumbu-<span class="math inline">\(x\)</span>. Tunjukkan bahwa volumenya <span class="math inline">\(\displaystyle\int_1^\infty\pi\,\frac{dx}{x^2}=\pi\)</span>, tetapi luas permukaannya <span class="math inline">\(\displaystyle\int_1^\infty2\pi\,\frac1x\sqrt{1+\frac1{x^4}}\,dx\)</span> divergen.</p></li>
+<li><p>Tentukan luas daerah di antara <span class="math inline">\(y=\sec x\)</span> dan <span class="math inline">\(y=\tan x\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=\frac\pi2\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 8: Benar atau Salah</p>
+<ol start="8">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(\displaystyle\lim_{x\to\infty}f(x)=0\)</span>, maka <span class="math inline">\(\displaystyle\int_1^\infty f(x)\,dx\)</span> konvergen.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int_{-1}^1\frac{dx}x=0\)</span> karena integrannya ganjil.</p></li>
+<li><p>Jika <span class="math inline">\(0\leq f(x)\leq g(x)\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty g(x)\,dx\)</span> divergen, maka <span class="math inline">\(\displaystyle\int_1^\infty f(x)\,dx\)</span> divergen.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([0,\infty)\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty f(x)\,dx\)</span> konvergen, maka <span class="math inline">\(\displaystyle\int_0^\infty f(x)\,dx\)</span> konvergen.</p></li>
+<li><p>Jika <span class="math inline">\(\displaystyle\int_1^\infty f(x)\,dx\)</span> dan <span class="math inline">\(\displaystyle\int_1^\infty g(x)\,dx\)</span> konvergen, maka <span class="math inline">\(\displaystyle\int_1^\infty[f(x)+g(x)]\,dx\)</span> konvergen.</p></li>
+</ol></li>
+</ol>
+</div>

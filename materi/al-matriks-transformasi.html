@@ -1,74 +1,338 @@
-<p class="intro">Transformasi linear dari <span class="math inline">\(\mathbb R^n\)</span> ke <span class="math inline">\(\mathbb R^m\)</span> dapat diwakili oleh matriks bakunya. Dengan bantuan vektor koordinat, setiap transformasi linear antara ruang vektor berdimensi hingga, termasuk ruang polinomial dan matriks, juga dapat diwakili oleh matriks. Matriks ini bergantung pada basis yang dipilih, dan pemilihan basis yang tepat dapat membuat matriksnya sangat sederhana. Bab ini membahas matriks transformasi relatif terhadap basis, matriks komposisi dan invers, serta hubungan keserupaan antara matriks-matriks suatu operator.</p>
-<h2>Matriks Relatif terhadap Basis</h2>
-<p class="lead">Matriks transformasi memetakan vektor koordinat masukan ke vektor koordinat keluaran.</p>
-<p>Misalkan <span class="math inline">\(T:V\to W\)</span> linear, <span class="math inline">\(B=\{\mathbf u_1,\dots,\mathbf u_n\}\)</span> basis <span class="math inline">\(V\)</span>, dan <span class="math inline">\(B'\)</span> basis <span class="math inline">\(W\)</span> dengan <span class="math inline">\(\dim W=m\)</span>. Kita mencari matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> sehingga <span class="math inline">\(A[\mathbf x]_B=[T(\mathbf x)]_{B'}\)</span> untuk setiap <span class="math inline">\(\mathbf x\in V\)</span>. Mengambil <span class="math inline">\(\mathbf x=\mathbf u_j\)</span>, sehingga <span class="math inline">\([\mathbf u_j]_B=\mathbf e_j\)</span>, memperlihatkan bahwa kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(A\)</span> harus <span class="math inline">\([T(\mathbf u_j)]_{B'}\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-19-1">Definisi 19.1 (Matriks transformasi)</p>
-<p>Matriks <span class="math inline">\(T:V\to W\)</span> relatif terhadap basis <span class="math inline">\(B\)</span> dan <span class="math inline">\(B'\)</span> adalah
-<span class="math display">\[[T]_{B',B}=\bigl[\,[T(\mathbf u_1)]_{B'}\mid[T(\mathbf u_2)]_{B'}\mid\cdots\mid[T(\mathbf u_n)]_{B'}\,\bigr].\]</span>
-Matriks ini memenuhi
-<span class="math display">\[[T(\mathbf x)]_{B'}=[T]_{B',B}[\mathbf x]_B\qquad\text{untuk setiap }\mathbf x\in V.\]</span>
-Jika <span class="math inline">\(T:V\to V\)</span> operator dan <span class="math inline">\(B'=B\)</span>, matriksnya ditulis <span class="math inline">\([T]_B\)</span> dan disebut matriks <span class="math inline">\(T\)</span> relatif terhadap <span class="math inline">\(B\)</span>.</p>
+<p class="intro">Setiap transformasi linear antar ruang berdimensi hingga dapat dinyatakan sebagai matriks. Bab ini membahas transformasi matriks di <span class="math inline">\(\mathbb{R}^2\)</span>, matriks transformasi umum, dan keserupaan.</p>
+<h2>Transformasi Matriks di <span class="math inline">\(\mathbb{R}^2\)</span> dan <span class="math inline">\(\mathbb{R}^3\)</span></h2>
+<h3>Matriks Standar</h3>
+<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1</p><p>Setiap transformasi linear <span class="math inline">\(T\colon\mathbb{R}^n\to\mathbb{R}^m\)</span> adalah transformasi matriks, yaitu <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span> dengan <span class="math display">\[A=\Bigl[\,T(\mathbf{e}_1)\;\Big|\;T(\mathbf{e}_2)\;\Big|\;\cdots\;\Big|\;T(\mathbf{e}_n)\,\Bigr].\]</span> Matriks <span class="math inline">\(A\)</span> disebut <em>matriks standar</em> untuk <span class="math inline">\(T\)</span> dan ditulis <span class="math inline">\([T]\)</span>.</p>
 </div>
-<p>Untuk <span class="math inline">\(T:\mathbb R^n\to\mathbb R^m\)</span> dengan basis baku di kedua ruang, <span class="math inline">\([T]_{B',B}\)</span> adalah matriks baku <span class="math inline">\([T]\)</span>. Langkah-langkah menghitung <span class="math inline">\([T]_{B',B}\)</span>: hitung <span class="math inline">\(T(\mathbf u_j)\)</span> untuk setiap vektor basis <span class="math inline">\(B\)</span>, nyatakan hasilnya dalam basis <span class="math inline">\(B'\)</span>, lalu jadikan vektor-vektor koordinat itu kolom-kolom matriks.</p>
-<div class="box ex"><p class="lb" id="contoh-19-1">Contoh 19.1</p>
-<p>Tentukan matriks operator turunan <span class="math inline">\(D:P_3\to P_2\)</span> relatif terhadap basis baku <span class="math inline">\(B=\{1,x,x^2,x^3\}\)</span> dan <span class="math inline">\(B'=\{1,x,x^2\}\)</span>, lalu gunakan untuk menghitung turunan <span class="math inline">\(p=4-x+5x^2-2x^3\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(D(1)=0\)</span>, <span class="math inline">\(D(x)=1\)</span>, <span class="math inline">\(D(x^2)=2x\)</span>, dan <span class="math inline">\(D(x^3)=3x^2\)</span>, sehingga
-<span class="math display">\[[D]_{B',B}=\begin{pmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{pmatrix},\qquad[D]_{B',B}\begin{pmatrix}4\\-1\\5\\-2\end{pmatrix}=\begin{pmatrix}-1\\10\\-6\end{pmatrix}.\]</span>
-Jadi <span class="math inline">\(p'=-1+10x-6x^2\)</span>.</p>
-</details>
+<ul>
+<li><p>Kolom ke-<span class="math inline">\(j\)</span> matriks standar adalah <strong>bayangan <span class="math inline">\(\mathbf{e}_j\)</span></strong>.</p></li>
+<li><p>Akibatnya, transformasi linear dari <span class="math inline">\(\mathbb{R}^n\)</span> ke <span class="math inline">\(\mathbb{R}^m\)</span> tidak lain adalah perkalian dengan matriks berukuran <span class="math inline">\(m\times n\)</span>.</p></li>
+<li><p>Komposisi memenuhi <span class="math inline">\([T_2\circ T_1]=[T_2]\,[T_1]\)</span>. Jika <span class="math inline">\(T\)</span> operator yang satu-satu, <span class="math inline">\([T^{-1}]=[T]^{-1}\)</span>.</p></li>
+</ul>
+<div class="box pf-b"><p><i>Bukti.</i> Tulis <span class="math inline">\(\mathbf{x}=x_1\mathbf{e}_1+x_2\mathbf{e}_2+\dots+x_n\mathbf{e}_n\)</span>. Karena <span class="math inline">\(T\)</span> linear, <span class="math display">\[T(\mathbf{x})=x_1T(\mathbf{e}_1)+x_2T(\mathbf{e}_2)+\dots+x_nT(\mathbf{e}_n).\]</span> Ruas kanan adalah kombinasi linear kolom-kolom <span class="math inline">\(A\)</span> dengan koefisien <span class="math inline">\(x_1,\dots,x_n\)</span>, yaitu <span class="math display">\[T(\mathbf{x})=\Bigl[\,T(\mathbf{e}_1)\;\Big|\;T(\mathbf{e}_2)\;\Big|\;\cdots\;\Big|\;T(\mathbf{e}_n)\,\Bigr]\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}=A\mathbf{x}.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-19-2">Contoh 19.2</p>
-<p>Misalkan <span class="math inline">\(T:\mathbb R^2\to\mathbb R^3\)</span> dengan <span class="math inline">\(T(x,y)=(x+y,\;2x,\;x-y)\)</span>, <span class="math inline">\(B=\{(1,1),(1,-1)\}\)</span>, dan <span class="math inline">\(B'=\{(1,0,0),(1,1,0),(1,1,1)\}\)</span>. Tentukan <span class="math inline">\([T]_{B',B}\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(T(1,1)=(2,2,0)\)</span> dan <span class="math inline">\(T(1,-1)=(0,2,2)\)</span>. Vektor <span class="math inline">\((a,b,c)\)</span> dalam basis <span class="math inline">\(B'\)</span> memiliki koordinat <span class="math inline">\((a-b,\;b-c,\;c)\)</span>, karena <span class="math inline">\((a-b)(1,0,0)+(b-c)(1,1,0)+c(1,1,1)=(a,b,c)\)</span>. Jadi <span class="math inline">\([T(1,1)]_{B'}=(0,2,0)\)</span> dan <span class="math inline">\([T(1,-1)]_{B'}=(-2,0,2)\)</span>, sehingga
-<span class="math display">\[[T]_{B',B}=\begin{pmatrix}0&amp;-2\\2&amp;0\\0&amp;2\end{pmatrix}.\]</span></p>
-</details>
+<h3>Menentukan Matriks Standar</h3>
+<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p><p>Tentukan matriks standar untuk <span class="math inline">\(T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\begin{bmatrix}2x+y\\3y\end{bmatrix}\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-19-1">Teorema 19.1 (Matriks komposisi dan invers)</p>
-<p>Jika <span class="math inline">\(T_1:U\to V\)</span> dan <span class="math inline">\(T_2:V\to W\)</span> linear dengan basis <span class="math inline">\(B\)</span>, <span class="math inline">\(B''\)</span>, dan <span class="math inline">\(B'\)</span> berturut-turut untuk <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span>, dan <span class="math inline">\(W\)</span>, maka
-<span class="math display">\[[T_2\circ T_1]_{B',B}=[T_2]_{B',B''}[T_1]_{B'',B}.\]</span>
-Jika <span class="math inline">\(T:V\to V\)</span> operator yang dapat dibalik dan <span class="math inline">\(B\)</span> basis <span class="math inline">\(V\)</span>, maka <span class="math inline">\([T^{-1}]_B=[T]_B^{-1}\)</span>.</p>
+<p>Hitung bayangan vektor-vektor basis standar: <span class="math display">\[T\left(\begin{bmatrix}1\\0\end{bmatrix}\right)=\begin{bmatrix}2\\0\end{bmatrix},\qquad T\left(\begin{bmatrix}0\\1\end{bmatrix}\right)=\begin{bmatrix}1\\3\end{bmatrix}.\]</span> Kedua vektor ini adalah kolom-kolom matriks standar: <span class="math display">\[A=\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix},\qquad T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}.\]</span></p>
+<ul>
+<li><p>Matriksnya juga terbaca dari rumus: baris ke-<span class="math inline">\(i\)</span> memuat koefisien komponen ke-<span class="math inline">\(i\)</span>.</p></li>
+</ul>
+<h3>Rotasi terhadap Titik Asal</h3>
+<p>Misalkan <span class="math inline">\((x,y)\)</span> berjarak <span class="math inline">\(r\)</span> dari titik asal dan membentuk sudut <span class="math inline">\(\alpha\)</span> dengan sumbu-<span class="math inline">\(x\)</span>. Rotasi sejauh <span class="math inline">\(\theta\)</span> memetakannya ke <span class="math inline">\((x&#39;,y&#39;)\)</span> dengan <span class="math display">\[\begin{aligned}
+                x&#39;&amp;=r\cos(\alpha+\theta)\\&amp;=r\cos\alpha\cos\theta-r\sin\alpha\sin\theta=x\cos\theta-y\sin\theta,\\
+                y&#39;&amp;=r\sin(\alpha+\theta)\\&amp;=r\sin\alpha\cos\theta+r\cos\alpha\sin\theta=x\sin\theta+y\cos\theta.
+            \end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="183" src="fig/pal13-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Jadi, rotasi adalah transformasi linear dengan matriks standar <span class="math display">\[R_\theta=\left[\begin{array}{rr}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{array}\right].\]</span> Sudut <span class="math inline">\(\theta\)</span> positif untuk arah <strong>berlawanan</strong> jarum jam dan negatif untuk arah jarum jam.</p>
+<h3>Dilasi dan Kontraksi</h3>
+<p>Misalkan <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(\mathbf{x})=k\mathbf{x}\)</span> untuk <span class="math inline">\(k&gt;0\)</span>. Matriks standarnya <span class="math inline">\(\begin{bmatrix}k&amp;0\\0&amp;k\end{bmatrix}\)</span>.</p>
+<figure class="tzf"><img class="tz" width="180" src="fig/pal13-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Dilasi</strong>, <span class="math inline">\(k&gt;1\)</span><br />
+<span> titik menjauh dari titik asal</span></p>
+<figure class="tzf"><img class="tz" width="180" src="fig/pal13-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Kontraksi</strong>, <span class="math inline">\(0&lt;k&lt;1\)</span><br />
+<span> titik mendekati titik asal</span></p>
+<p>Di <span class="math inline">\(\mathbb{R}^3\)</span>, matriks standarnya <span class="math inline">\(kI_3\)</span> dan tafsirannya sama. Invers dilasi dengan faktor <span class="math inline">\(k\)</span> adalah kontraksi dengan faktor <span class="math inline">\(\frac1k\)</span>. Invers rotasi sejauh <span class="math inline">\(\theta\)</span> adalah rotasi sejauh <span class="math inline">\(-\theta\)</span>, yaitu <span class="math inline">\(R_\theta^{-1}=R_{-\theta}\)</span>.</p>
+<h3>Refleksi dan Proyeksi Ortogonal di <span class="math inline">\(\mathbb{R}^2\)</span></h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: center;"><strong>Rumus</strong></th>
+<th style="text-align: center;"><strong>Matriks standar</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">refleksi terhadap sumbu-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(x,-y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">refleksi terhadap sumbu-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(-x,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{rr}-1&amp;0\\0&amp;1\end{array}\right]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">refleksi terhadap garis <span class="math inline">\(y=x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(y,x)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">proyeksi ortogonal pada sumbu-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(x,0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">proyeksi ortogonal pada sumbu-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(0,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<h2>Keserupaan dan Perubahan Basis</h2>
-<p class="lead">Matriks-matriks suatu operator relatif terhadap basis-basis yang berbeda saling serupa.</p>
-<div class="box thm"><p class="lb" id="teorema-19-2">Teorema 19.2 (Matriks operator dan perubahan basis)</p>
-<p>Misalkan <span class="math inline">\(T:V\to V\)</span> operator linear pada ruang berdimensi hingga, <span class="math inline">\(B\)</span> dan <span class="math inline">\(B'\)</span> dua basis <span class="math inline">\(V\)</span>, dan <span class="math inline">\(P=P_{B'\to B}\)</span>. Maka
-<span class="math display">\[[T]_{B'}=P^{-1}[T]_BP.\]</span></p>
+<h3>Refleksi dan Proyeksi: Tafsiran Geometris</h3>
+<figure class="tzf"><img class="tz" width="534" src="fig/pal13-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Refleksi yang dilakukan dua kali kembali ke posisi semula: <span class="math inline">\(A^2=I\)</span>.</p></li>
+<li><p>Proyeksi yang dilakukan dua kali sama dengan sekali: <span class="math inline">\(A^2=A\)</span>. Proyeksi tidak dapat dibalik, karena informasi tentang <span class="math inline">\(y\)</span> hilang.</p></li>
+</ul>
+<h3>Ekspansi, Kompresi, dan Geseran di <span class="math inline">\(\mathbb{R}^2\)</span></h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: center;"><strong>Rumus</strong></th>
+<th style="text-align: center;"><strong>Matriks</strong></th>
+<th style="text-align: center;"><strong>Bayangan persegi satuan</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ekspansi/kompresi arah-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((kx,\,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}k&amp;0\\0&amp;1\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ekspansi/kompresi arah-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((x,\,ky)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;k\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">geseran arah-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((x+ky,\,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;k\\0&amp;1\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">geseran arah-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((x,\,y+kx)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;0\\k&amp;1\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Untuk setiap <span class="math inline">\(\mathbf x\)</span>, <span class="math inline">\([T]_BP[\mathbf x]_{B'}=[T]_B[\mathbf x]_B=[T(\mathbf x)]_B\)</span>, dan <span class="math inline">\(P^{-1}[T(\mathbf x)]_B=[T(\mathbf x)]_{B'}\)</span>. Jadi <span class="math inline">\(P^{-1}[T]_BP\)</span> memetakan <span class="math inline">\([\mathbf x]_{B'}\)</span> ke <span class="math inline">\([T(\mathbf x)]_{B'}\)</span>, sehingga sama dengan <span class="math inline">\([T]_{B'}\)</span>.</p>
+<p>Disebut <em>ekspansi</em> jika <span class="math inline">\(k&gt;1\)</span> dan <em>kompresi</em> jika <span class="math inline">\(0&lt;k&lt;1\)</span>. Luas bayangan persegi satuan sama dengan <span class="math inline">\(|\det(A)|\)</span>. Untuk geseran, luasnya tetap karena <span class="math inline">\(\det(A)=1\)</span>.</p>
+<h3>Operator Matriks di <span class="math inline">\(\mathbb{R}^3\)</span></h3>
+<p><strong>Refleksi dan proyeksi terhadap bidang koordinat</strong> <span class="math display">\[\underbrace{\left[\begin{array}{rrr}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-1\end{array}\right]}_{\text{refleksi bidang-}xy}\qquad
+    \underbrace{\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}}_{\text{proyeksi pada bidang-}xy}\qquad
+    \underbrace{\begin{bmatrix}0&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}}_{\text{proyeksi pada bidang-}yz}\]</span></p>
+<ul>
+<li><p>Refleksi mengubah tanda komponen yang tegak lurus terhadap bidang itu. Untuk bidang-<span class="math inline">\(xy\)</span>, <span class="math inline">\(T(x,y,z)=(x,y,-z)\)</span>.</p></li>
+<li><p>Proyeksi mengganti komponen yang tegak lurus itu dengan <span class="math inline">\(0\)</span>. Untuk bidang-<span class="math inline">\(xy\)</span>, <span class="math inline">\(T(x,y,z)=(x,y,0)\)</span>.</p></li>
+<li><p>Matriks untuk bidang koordinat lainnya diperoleh dengan cara yang sama.</p></li>
+</ul>
+<h3>Rotasi di <span class="math inline">\(\mathbb{R}^3\)</span></h3>
+<p><strong>Rotasi sejauh <span class="math inline">\(\theta\)</span> terhadap sumbu koordinat positif</strong> <span class="math display">\[\underbrace{\left[\begin{array}{rrr}1&amp;0&amp;0\\0&amp;\cos\theta&amp;-\sin\theta\\0&amp;\sin\theta&amp;\cos\theta\end{array}\right]}_{\text{sumbu-}x}\quad
+    \underbrace{\left[\begin{array}{rrr}\cos\theta&amp;0&amp;\sin\theta\\0&amp;1&amp;0\\-\sin\theta&amp;0&amp;\cos\theta\end{array}\right]}_{\text{sumbu-}y}\quad
+    \underbrace{\left[\begin{array}{rrr}\cos\theta&amp;-\sin\theta&amp;0\\\sin\theta&amp;\cos\theta&amp;0\\0&amp;0&amp;1\end{array}\right]}_{\text{sumbu-}z}\]</span></p>
+<ul>
+<li><p>Komponen pada sumbu rotasi tidak berubah.</p></li>
+<li><p>Arah positif mengikuti <em>aturan tangan kanan</em>: ibu jari searah sumbu, jari lain menunjukkan arah putar.</p></li>
+<li><p>Rotasi terhadap sumbu-<span class="math inline">\(z\)</span> memuat matriks <span class="math inline">\(R_\theta\)</span> dari rotasi di <span class="math inline">\(\mathbb{R}^2\)</span>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p><p>Rotasi <span class="math inline">\(90^\circ\)</span> terhadap sumbu-<span class="math inline">\(z\)</span> positif memetakan <span class="math inline">\((1,2,3)\)</span> ke <span class="math inline">\((-2,1,3)\)</span>.</p>
 </div>
-<p>Teorema ini menjelaskan arti diagonalisasi: jika <span class="math inline">\(A\)</span> matriks baku operator <span class="math inline">\(T\)</span> pada <span class="math inline">\(\mathbb R^n\)</span> dan <span class="math inline">\(B'\)</span> basis yang terdiri atas vektor-vektor eigen <span class="math inline">\(A\)</span>, maka <span class="math inline">\([T]_{B'}=P^{-1}AP\)</span> diagonal, dengan <span class="math inline">\(P\)</span> matriks yang kolomnya vektor-vektor eigen itu. Diagonalisasi adalah pencarian basis yang membuat matriks operator menjadi diagonal.</p>
-<div class="box ex"><p class="lb" id="contoh-19-3">Contoh 19.3</p>
-<p>Misalkan <span class="math inline">\(T:\mathbb R^2\to\mathbb R^2\)</span> dengan <span class="math inline">\(T(x,y)=(4x-2y,\;x+y)\)</span>. Tentukan <span class="math inline">\([T]_{B'}\)</span> untuk <span class="math inline">\(B'=\{(1,1),(2,1)\}\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Matriks bakunya <span class="math inline">\(A=\begin{pmatrix}4&amp;-2\\1&amp;1\end{pmatrix}\)</span>. Dengan <span class="math inline">\(P=P_{B'\to S}=\begin{pmatrix}1&amp;2\\1&amp;1\end{pmatrix}\)</span>,
-<span class="math display">\[[T]_{B'}=P^{-1}AP=\begin{pmatrix}-1&amp;2\\1&amp;-1\end{pmatrix}\begin{pmatrix}4&amp;-2\\1&amp;1\end{pmatrix}\begin{pmatrix}1&amp;2\\1&amp;1\end{pmatrix}=\begin{pmatrix}2&amp;0\\0&amp;3\end{pmatrix}.\]</span>
-Hasil ini dapat dibaca langsung: <span class="math inline">\(T(1,1)=(2,2)=2(1,1)\)</span> dan <span class="math inline">\(T(2,1)=(6,3)=3(2,1)\)</span>. Relatif terhadap basis ini, <span class="math inline">\(T\)</span> hanya meregangkan dengan faktor 2 dan 3 sepanjang dua arah.</p>
-</details>
+<h3>Komposisi Beberapa Operator</h3>
+<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p><p>Tentukan matriks untuk refleksi terhadap sumbu-<span class="math inline">\(x\)</span>, dilanjutkan rotasi sejauh <span class="math inline">\(\frac{\pi}{2}\)</span>, lalu dilasi dengan faktor <span class="math inline">\(3\)</span>. Tentukan bayangan titik <span class="math inline">\((4,1)\)</span>.</p>
 </div>
-<p>Karena semua matriks suatu operator saling serupa, besaran yang merupakan invarian keserupaan dapat didefinisikan untuk operator itu sendiri, tanpa bergantung pada basis: <b>determinan</b> <span class="math inline">\(\det(T)=\det([T]_B)\)</span>, <b>trace</b>, <b>rank</b>, dan <b>nilai eigen</b> <span class="math inline">\(T\)</span>. Misalnya, operator <span class="math inline">\(T\)</span> di atas memiliki determinan 6, trace 5, dan nilai eigen 2 dan 3, apa pun basis yang dipakai.</p>
-<div class="box ex"><p class="lb" id="contoh-19-4">Contoh 19.4</p>
-<p>Misalkan <span class="math inline">\(T:P_2\to P_2\)</span> dengan <span class="math inline">\(T(p(x))=p(2x+1)\)</span>. Tentukan <span class="math inline">\([T]_B\)</span> relatif terhadap <span class="math inline">\(B=\{1,x,x^2\}\)</span>, lalu tentukan nilai eigen dan determinan <span class="math inline">\(T\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(T(1)=1\)</span>, <span class="math inline">\(T(x)=1+2x\)</span>, dan <span class="math inline">\(T(x^2)=(2x+1)^2=1+4x+4x^2\)</span>. Maka
-<span class="math display">\[[T]_B=\begin{pmatrix}1&amp;1&amp;1\\0&amp;2&amp;4\\0&amp;0&amp;4\end{pmatrix}.\]</span>
-Matriks ini segitiga atas, sehingga nilai eigen <span class="math inline">\(T\)</span> adalah <span class="math inline">\(1,2,4\)</span> dan <span class="math inline">\(\det(T)=8\)</span>. Vektor eigen untuk <span class="math inline">\(\lambda=2\)</span> diperoleh dari <span class="math inline">\(([T]_B-2I)\mathbf c=\mathbf0\)</span>, yaitu <span class="math inline">\(\mathbf c=(1,1,0)\)</span>, sehingga <span class="math inline">\(p(x)=1+x\)</span>; memang <span class="math inline">\(T(1+x)=2+2x\)</span>.</p>
-</details>
+<p>Matriks ketiga operator itu berturut-turut <span class="math display">\[\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right],\qquad\left[\begin{array}{rr}\cos\frac\pi2&amp;-\sin\frac\pi2\\[2pt]\sin\frac\pi2&amp;\cos\frac\pi2\end{array}\right]=\left[\begin{array}{rr}0&amp;-1\\1&amp;0\end{array}\right],\qquad\begin{bmatrix}3&amp;0\\0&amp;3\end{bmatrix}.\]</span> Kalikan dari kanan ke kiri menurut urutan pengerjaannya: <span class="math display">\[\begin{bmatrix}3&amp;0\\0&amp;3\end{bmatrix}\left[\begin{array}{rr}0&amp;-1\\1&amp;0\end{array}\right]\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right]=\begin{bmatrix}0&amp;3\\3&amp;0\end{bmatrix},\qquad\begin{bmatrix}0&amp;3\\3&amp;0\end{bmatrix}\begin{bmatrix}4\\1\end{bmatrix}=\begin{bmatrix}3\\12\end{bmatrix}.\]</span> Jadi, bayangan <span class="math inline">\((4,1)\)</span> adalah <span class="math inline">\((3,12)\)</span>.</p>
+<h3>Bayangan Garis oleh Operator Invertible</h3>
+<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2</p><p>Jika <span class="math inline">\(T_A\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> perkalian dengan matriks invertible <span class="math inline">\(A\)</span>, maka bayangan garis adalah garis, bayangan garis yang melalui titik asal melalui titik asal, dan bayangan garis-garis sejajar tetap sejajar.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-19-5">Contoh 19.5</p>
-<p>Misalkan <span class="math inline">\(T:\mathbb R^3\to\mathbb R^3\)</span> proyeksi ortogonal pada bidang <span class="math inline">\(x+y+z=0\)</span>. Tentukan matriks <span class="math inline">\(T\)</span> relatif terhadap basis yang cocok, lalu tentukan matriks bakunya.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pilih <span class="math inline">\(B'=\{(1,-1,0),(1,0,-1),(1,1,1)\}\)</span>: dua vektor pertama terletak di bidang sehingga tidak berubah, dan vektor ketiga normal bidang sehingga dipetakan ke <span class="math inline">\(\mathbf0\)</span>. Jadi <span class="math inline">\([T]_{B'}=\operatorname{diag}(1,1,0)\)</span>. Dengan <span class="math inline">\(P=P_{B'\to S}\)</span> berkolom ketiga vektor itu, matriks bakunya
-<span class="math display">\[[T]=P[T]_{B'}P^{-1}=\frac13\begin{pmatrix}2&amp;-1&amp;-1\\-1&amp;2&amp;-1\\-1&amp;-1&amp;2\end{pmatrix}.\]</span>
-Pemeriksaan: <span class="math inline">\([T](1,1,1)^T=\mathbf0\)</span> dan <span class="math inline">\([T](1,-1,0)^T=(1,-1,0)^T\)</span>.</p>
-</details>
+<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p><p>Tentukan bayangan garis <span class="math inline">\(y=x+1\)</span> oleh perkalian dengan <span class="math inline">\(A=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix}\)</span>.</p>
+<p>Misalkan <span class="math inline">\((x&#39;,y&#39;)\)</span> bayangan <span class="math inline">\((x,y)\)</span>. Karena <span class="math display">\[A^{-1}=\left[\begin{array}{rr}1&amp;-1\\-1&amp;2\end{array}\right]\]</span>, diperoleh <span class="math inline">\(x=x&#39;-y&#39;\)</span> dan <span class="math inline">\(y=-x&#39;+2y&#39;\)</span>. Substitusikan ke <span class="math inline">\(y=x+1\)</span>, diperoleh <span class="math inline">\(-x&#39;+2y&#39;=x&#39;-y&#39;+1\)</span>. Jadi, bayangannya garis <span class="math inline">\(y&#39;=\frac23x&#39;+\frac13\)</span>.</p>
 </div>
+<div class="viz" data-v="linear"></div>
+<h2>Matriks Transformasi Linear Umum</h2>
+<h3>Matriks <span class="math inline">\(T\)</span> terhadap Sepasang Basis</h3>
+<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Matriks Transformasi)</p><p>Misalkan <span class="math inline">\(T\colon V\to W\)</span> transformasi linear, <span class="math inline">\(B=\{\mathbf{u}_1,\dots,\mathbf{u}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span>, dan <span class="math inline">\(B&#39;=\{\mathbf{w}_1,\dots,\mathbf{w}_m\}\)</span> basis untuk <span class="math inline">\(W\)</span>. <em>Matriks untuk <span class="math inline">\(T\)</span> relatif terhadap <span class="math inline">\(B\)</span> dan <span class="math inline">\(B&#39;\)</span></em> adalah <span class="math display">\[[T]_{B&#39;,B}=\Bigl[\,[T(\mathbf{u}_1)]_{B&#39;}\;\Big|\;[T(\mathbf{u}_2)]_{B&#39;}\;\Big|\;\cdots\;\Big|\;[T(\mathbf{u}_n)]_{B&#39;}\,\Bigr].\]</span> Untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di <span class="math inline">\(V\)</span> berlaku <span class="math inline">\([T(\mathbf{x})]_{B&#39;}=[T]_{B&#39;,B}\,[\mathbf{x}]_B\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" width="212" src="fig/pal13-009.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Jadi, <span class="math inline">\(T(\mathbf{x})\)</span> dapat dihitung secara tidak langsung:</p>
+<ol>
+<li><p>tentukan koordinat <span class="math inline">\([\mathbf{x}]_B\)</span>;</p></li>
+<li><p>kalikan dengan <span class="math inline">\([T]_{B&#39;,B}\)</span>;</p></li>
+<li><p>susun <span class="math inline">\(T(\mathbf{x})\)</span> dari koordinat itu.</p></li>
+</ol>
+<h3>Matriks untuk Operasi Turunan</h3>
+<div class="box ex"><p class="lb" id="contoh-13-5">Contoh 13.5</p><p>Misalkan <span class="math inline">\(D\colon P_3\to P_2\)</span> dengan <span class="math inline">\(D(p)=p&#39;\)</span>. Tentukan matriks <span class="math inline">\(D\)</span> relatif terhadap basis standar <span class="math inline">\(B=\{1,x,x^2,x^3\}\)</span> dan <span class="math inline">\(B&#39;=\{1,x,x^2\}\)</span>. Gunakan untuk menghitung <span class="math inline">\(D(5-x+4x^2+2x^3)\)</span>.</p>
+</div>
+<p>Karena <span class="math inline">\(D(1)=0\)</span>, <span class="math inline">\(D(x)=1\)</span>, <span class="math inline">\(D(x^2)=2x\)</span>, dan <span class="math inline">\(D(x^3)=3x^2\)</span>, kolom-kolom <span class="math inline">\([D]_{B&#39;,B}\)</span> adalah <span class="math inline">\((0,0,0)\)</span>, <span class="math inline">\((1,0,0)\)</span>, <span class="math inline">\((0,2,0)\)</span>, dan <span class="math inline">\((0,0,3)\)</span>. Koordinat <span class="math inline">\(5-x+4x^2+2x^3\)</span> terhadap <span class="math inline">\(B\)</span> adalah <span class="math inline">\((5,-1,4,2)\)</span>. Jadi, <span class="math display">\[\underbrace{\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}}_{[D]_{B&#39;,B}}\left[\begin{array}{r}5\\-1\\4\\2\end{array}\right]=\left[\begin{array}{r}-1\\8\\6\end{array}\right]\qquad\Rightarrow\qquad D(5-x+4x^2+2x^3)=-1+8x+6x^2.\]</span></p>
+<h3>Matriks Operator terhadap Suatu Basis</h3>
+<p>Untuk operator <span class="math inline">\(T\colon V\to V\)</span>, biasanya <span class="math inline">\(B&#39;=B\)</span>. Matriksnya ditulis <span class="math inline">\([T]_B\)</span> dan memenuhi <span class="math inline">\([T(\mathbf{x})]_B=[T]_B[\mathbf{x}]_B\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-13-6">Contoh 13.6</p><p>Misalkan <span class="math inline">\(T(x,y)=(2x+y,\;x+2y)\)</span> dan <span class="math inline">\(B=\{\mathbf{u}_1,\mathbf{u}_2\}\)</span> dengan <span class="math inline">\(\mathbf{u}_1=(1,1)\)</span> dan <span class="math inline">\(\mathbf{u}_2=(1,-1)\)</span>. Tentukan <span class="math inline">\([T]_B\)</span> dan bandingkan dengan matriks standarnya.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(T(\mathbf{u}_1)=(3,3)=3\mathbf{u}_1\)</span> dan <span class="math inline">\(T(\mathbf{u}_2)=(1,-1)=1\mathbf{u}_2\)</span>. Jadi, <span class="math display">\[[T]_B=\begin{bmatrix}3&amp;0\\0&amp;1\end{bmatrix},\qquad\text{sedangkan}\qquad[T]=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}.\]</span></p></li>
+<li><p>Operatornya sama, tetapi matriksnya <strong>jauh lebih sederhana</strong> terhadap <span class="math inline">\(B\)</span>: <span class="math inline">\(T\)</span> memperbesar <span class="math inline">\(3\)</span> kali ke arah <span class="math inline">\(\mathbf{u}_1\)</span> dan tidak mengubah arah <span class="math inline">\(\mathbf{u}_2\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbf{u}_1\)</span> dan <span class="math inline">\(\mathbf{u}_2\)</span> adalah <strong>vektor eigen</strong> dari <span class="math inline">\([T]\)</span>. Mencari basis seperti ini sama dengan mendiagonalkan <span class="math inline">\([T]\)</span>.</p></li>
+</ul>
+<h3>Matriks Komposisi dan Invers</h3>
+<div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3</p>
+<ol>
+<li><p>Jika <span class="math inline">\(T_1\colon U\to V\)</span> dan <span class="math inline">\(T_2\colon V\to W\)</span> linear, dan <span class="math inline">\(B,B&#39;&#39;,B&#39;\)</span> berturut-turut basis untuk <span class="math inline">\(U,V,W\)</span>, maka <span class="math display">\[[T_2\circ T_1]_{B&#39;,B}=[T_2]_{B&#39;,B&#39;&#39;}\,[T_1]_{B&#39;&#39;,B}.\]</span></p></li>
+<li><p>Jika <span class="math inline">\(T\colon V\to V\)</span> operator linear dan <span class="math inline">\(B\)</span> basis untuk <span class="math inline">\(V\)</span>, maka <span class="math inline">\(T\)</span> satu-satu jika dan hanya jika <span class="math inline">\([T]_B\)</span> invertible. Dalam hal ini, <span class="math inline">\([T^{-1}]_B=[T]_B^{-1}\)</span>.</p></li>
+</ol>
+</div>
+<ul>
+<li><p>Komposisi transformasi berpadanan dengan <strong>perkalian matriks</strong>.</p></li>
+<li><p>Invers transformasi berpadanan dengan <strong>invers matriks</strong>.</p></li>
+</ul>
+<h3>Matriks Komposisi: Turunan Kedua</h3>
+<div class="box ex"><p class="lb" id="contoh-13-7">Contoh 13.7</p><p>Turunan kedua <span class="math inline">\(D^2=D\circ D\)</span> dari <span class="math inline">\(P_3\)</span> ke <span class="math inline">\(P_1\)</span> relatif terhadap basis standar mempunyai matriks <span class="math display">\[\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\end{bmatrix}\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}=\begin{bmatrix}0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;6\end{bmatrix}.\]</span> Memang, <span class="math inline">\(D^2(x^2)=2\)</span> dan <span class="math inline">\(D^2(x^3)=6x\)</span>.</p>
+</div>
+<ul>
+<li><p>Kernel <span class="math inline">\(D^2\)</span> adalah <span class="math inline">\(P_1\)</span>, yaitu semua polinomial <span class="math inline">\(a+bx\)</span>. Dimensinya <span class="math inline">\(2\)</span>.</p></li>
+<li><p>Rank matriksnya <span class="math inline">\(2\)</span>. Ini sesuai dengan <a class="xr" href="#al-transformasi-linear/teorema-12-7" title="Teorema 12.7, Aljabar Linear Elementer, Bab 12: Transformasi Linear">Teorema Dimensi</a>: <span class="math inline">\(2+2=4=\dim(P_3)\)</span>.</p></li>
+</ul>
+<h2>Keserupaan dan Nilai Eigen Operator Linear</h2>
+<h3>Keserupaan dan Matriks Operator Linear</h3>
+<p>Matriks sebuah operator bergantung pada basis yang dipakai. Hubungan matriks-matriks itu adalah <em>keserupaan</em>, yang sudah dibahas pada materi Diagonalisasi.</p>
+<div class="box thm"><p class="lb" id="teorema-13-4">Teorema 13.4</p><p>Misalkan <span class="math inline">\(T\colon V\to V\)</span> operator linear pada ruang berdimensi hingga, serta <span class="math inline">\(B\)</span> dan <span class="math inline">\(B&#39;\)</span> basis untuk <span class="math inline">\(V\)</span>. Maka <span class="math display">\[[T]_{B&#39;}=P^{-1}[T]_BP,\qquad\text{dengan }P=P_{B&#39;\to B}.\]</span> Jadi, matriks-matriks operator yang sama terhadap basis yang berbeda selalu <strong>serupa</strong>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(P=P_{B&#39;\to B}\)</span> adalah matriks transisi dari <span class="math inline">\(B&#39;\)</span> ke <span class="math inline">\(B\)</span>. Kolom-kolomnya koordinat vektor-vektor <span class="math inline">\(B&#39;\)</span> terhadap <span class="math inline">\(B\)</span>.</p></li>
+<li><p>Kebalikannya juga benar: dua matriks yang serupa selalu merupakan matriks dari <strong>satu operator yang sama</strong> terhadap dua basis.</p></li>
+</ul>
+<h3>Alasan <span class="math inline">\([T]_{B&#39;}=P^{-1}[T]_BP\)</span></h3>
+<div class="box pf-b"><p><i>Bukti.</i> Untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di <span class="math inline">\(V\)</span>, <span class="math inline">\([\mathbf{x}]_B=P[\mathbf{x}]_{B&#39;}\)</span> dan <span class="math inline">\([T(\mathbf{x})]_{B&#39;}=P^{-1}[T(\mathbf{x})]_B\)</span>. Jadi, <span class="math display">\[[T(\mathbf{x})]_{B&#39;}=P^{-1}[T(\mathbf{x})]_B=P^{-1}[T]_B[\mathbf{x}]_B=\bigl(P^{-1}[T]_BP\bigr)[\mathbf{x}]_{B&#39;}.\]</span></p>
+</div>
+<figure class="tzf"><img class="tz" width="281" src="fig/pal13-010.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Dari kanan ke kiri, <span class="math inline">\(P^{-1}[T]_BP\)</span> berarti: pindah ke basis <span class="math inline">\(B\)</span>, terapkan <span class="math inline">\(T\)</span>, lalu kembali ke basis <span class="math inline">\(B&#39;\)</span>.</p>
+<h3>Mengganti Basis Operator: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-13-8">Contoh 13.8</p><p>Misalkan <span class="math inline">\(T(x,y)=(5x-2y,\;x+2y)\)</span>, <span class="math inline">\(B\)</span> basis standar <span class="math inline">\(\mathbb{R}^2\)</span>, dan <span class="math inline">\(B&#39;=\{(1,1),(1,2)\}\)</span>. Tentukan <span class="math inline">\([T]_{B&#39;}\)</span>.</p>
+</div>
+<p>Kolom-kolom <span class="math inline">\(P=P_{B&#39;\to B}\)</span> adalah vektor-vektor di <span class="math inline">\(B&#39;\)</span>. Jadi, <span class="math display">\[[T]_B=\left[\begin{array}{rr}5&amp;-2\\1&amp;2\end{array}\right],\qquad P=\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix},\qquad P^{-1}=\left[\begin{array}{rr}2&amp;-1\\-1&amp;1\end{array}\right],\]</span> <span class="math display">\[[T]_{B&#39;}=P^{-1}[T]_BP=\left[\begin{array}{rr}2&amp;-1\\-1&amp;1\end{array}\right]\left[\begin{array}{rr}5&amp;-2\\1&amp;2\end{array}\right]\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}=\left[\begin{array}{rr}3&amp;-3\\0&amp;4\end{array}\right].\]</span> <strong>Pemeriksaan</strong></p>
+<ul>
+<li><p><span class="math inline">\(T(1,1)=(3,3)=3(1,1)\)</span> dan <span class="math inline">\(T(1,2)=(1,5)=-3(1,1)+4(1,2)\)</span>, sesuai dengan kolom-kolom <span class="math inline">\([T]_{B&#39;}\)</span>.</p></li>
+<li><p>Trace kedua matriks sama, yaitu <span class="math inline">\(7\)</span>. Determinannya juga sama, yaitu <span class="math inline">\(12\)</span>.</p></li>
+</ul>
+<h3>Nilai Eigen Operator Linear</h3>
+<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Nilai Eigen Operator)</p><p>Misalkan <span class="math inline">\(T\colon V\to V\)</span> operator linear. Vektor tak nol <span class="math inline">\(\mathbf{x}\)</span> di <span class="math inline">\(V\)</span> disebut <em>vektor eigen</em> dari <span class="math inline">\(T\)</span> jika <span class="math inline">\(T(\mathbf{x})=\lambda\mathbf{x}\)</span> untuk suatu skalar <span class="math inline">\(\lambda\)</span>. Skalar <span class="math inline">\(\lambda\)</span> disebut <em>nilai eigen</em> dari <span class="math inline">\(T\)</span>.</p>
+</div>
+<p>Untuk operator matriks <span class="math inline">\(T_A\)</span> di <span class="math inline">\(\mathbb{R}^n\)</span>, nilai eigen <span class="math inline">\(T_A\)</span> sama dengan nilai eigen <span class="math inline">\(A\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-13-9">Contoh 13.9 (Turunan)</p><p>Misalkan <span class="math inline">\(D\)</span> operator turunan pada ruang fungsi yang mempunyai turunan semua tingkat. Untuk setiap bilangan real <span class="math inline">\(\lambda\)</span>, <span class="math display">\[D(e^{\lambda x})=\lambda e^{\lambda x}.\]</span> Jadi, setiap bilangan real <span class="math inline">\(\lambda\)</span> nilai eigen dari <span class="math inline">\(D\)</span>, dengan vektor eigen <span class="math inline">\(e^{\lambda x}\)</span>. Di ruang berdimensi tak hingga, nilai eigennya bisa tak hingga banyak.</p>
+</div>
+<h3>Membaca Nilai Eigen secara Geometris</h3>
+<p>Nilai eigen operator geometri di <span class="math inline">\(\mathbb{R}^2\)</span> dapat diperoleh tanpa menghitung determinan.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: left;"><strong>Nilai eigen dan ruang eigen</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">refleksi terhadap garis <span class="math inline">\(y=x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=1\)</span>: garis <span class="math inline">\(y=x\)</span>;   <span class="math inline">\(\lambda=-1\)</span>: garis <span class="math inline">\(y=-x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">proyeksi ortogonal pada sumbu-<span class="math inline">\(x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=1\)</span>: sumbu-<span class="math inline">\(x\)</span>;   <span class="math inline">\(\lambda=0\)</span>: sumbu-<span class="math inline">\(y\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dilasi dengan faktor <span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=k\)</span>: seluruh <span class="math inline">\(\mathbb{R}^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">geseran arah-<span class="math inline">\(x\)</span> dengan faktor <span class="math inline">\(k\neq0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=1\)</span>: sumbu-<span class="math inline">\(x\)</span> saja</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rotasi <span class="math inline">\(180^\circ\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=-1\)</span>: seluruh <span class="math inline">\(\mathbb{R}^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rotasi <span class="math inline">\(\theta\)</span> dengan <span class="math inline">\(0&lt;\theta&lt;180^\circ\)</span></td>
+<td style="text-align: left;">tidak ada nilai eigen real</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Caranya: cari vektor yang bayangannya terletak <strong>pada garis yang sama</strong> dengan vektor itu.</p>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
-<div class="box soal"><p class="lb">Soal 1–6: Matriks relatif terhadap basis</p><ol start="1"><li>Tentukan matriks <span class="math inline">\(T:P_2\to P_2\)</span> dengan <span class="math inline">\(T(p)=p'+2p\)</span> relatif terhadap basis <span class="math inline">\(B=\{1,x,x^2\}\)</span>, lalu gunakan untuk menghitung <span class="math inline">\(T(3-x+4x^2)\)</span>.</li><li>Tentukan matriks <span class="math inline">\(T:\mathbb R^2\to\mathbb R^2\)</span> dengan <span class="math inline">\(T(x,y)=(x+2y,\;3x)\)</span> relatif terhadap basis <span class="math inline">\(B=\{(1,1),(1,0)\}\)</span>.</li><li>Tentukan matriks <span class="math inline">\(T:\mathbb R^3\to\mathbb R^2\)</span> dengan <span class="math inline">\(T(x,y,z)=(x+y,\;y-z)\)</span> relatif terhadap basis <span class="math inline">\(B=\{(1,0,0),(1,1,0),(1,1,1)\}\)</span> dan <span class="math inline">\(B'=\{(1,1),(0,1)\}\)</span>.</li><li>Tentukan matriks transpos <span class="math inline">\(T:M_{22}\to M_{22}\)</span>, <span class="math inline">\(T(A)=A^T\)</span>, relatif terhadap basis baku <span class="math inline">\(M_{22}\)</span>.</li><li>Tentukan matriks <span class="math inline">\(T:P_1\to P_2\)</span> dengan <span class="math inline">\(T(p)=(1+x)p(x)\)</span> relatif terhadap basis baku, lalu periksa dengan menghitung <span class="math inline">\(T(2-3x)\)</span>.</li><li>Diketahui <span class="math inline">\([T]_B=\begin{pmatrix}1&amp;2\\0&amp;-1\end{pmatrix}\)</span> dengan <span class="math inline">\(B=\{(1,1),(1,-1)\}\)</span>. Tentukan <span class="math inline">\(T(3,1)\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 7–10: Matriks komposisi dan invers</p><ol start="7"><li>Tentukan matriks <span class="math inline">\(D:P_3\to P_3\)</span> (turunan) dan <span class="math inline">\(D^2\)</span> relatif terhadap basis baku, lalu periksa bahwa <span class="math inline">\([D^2]=[D]^2\)</span>.</li><li>Tentukan matriks operator <span class="math inline">\(T(p)=p(x+1)\)</span> pada <span class="math inline">\(P_2\)</span> relatif terhadap basis baku, lalu gunakan inversnya untuk menentukan <span class="math inline">\(T^{-1}(1+x+x^2)\)</span>.</li><li>Untuk <span class="math inline">\(T_1:P_1\to P_2\)</span> dengan <span class="math inline">\(T_1(p)=xp\)</span> dan <span class="math inline">\(T_2:P_2\to P_2\)</span> dengan <span class="math inline">\(T_2(p)=p'\)</span>, periksa bahwa <span class="math inline">\([T_2\circ T_1]=[T_2][T_1]\)</span> relatif terhadap basis baku.</li><li>Buktikan bahwa jika <span class="math inline">\(T\)</span> operator yang dapat dibalik pada ruang berdimensi hingga, maka <span class="math inline">\([T^{-1}]_B=[T]_B^{-1}\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 11–15: Perubahan basis dan keserupaan</p><ol start="11"><li>Untuk <span class="math inline">\(T(x,y)=(x+2y,\;3x)\)</span>, tentukan <span class="math inline">\([T]_B\)</span> relatif terhadap basis baku dan relatif terhadap <span class="math inline">\(B'=\{(1,1),(2,-3)\}\)</span>, lalu periksa bahwa keduanya serupa melalui <span class="math inline">\(P=P_{B'\to B}\)</span>.</li><li>Tentukan basis <span class="math inline">\(B'\)</span> dari <span class="math inline">\(\mathbb R^2\)</span> sehingga matriks <span class="math inline">\(T(x,y)=(3x+y,\;2y)\)</span> relatif terhadap <span class="math inline">\(B'\)</span> diagonal.</li><li>Tentukan basis <span class="math inline">\(B'\)</span> dari <span class="math inline">\(P_1\)</span> sehingga matriks operator <span class="math inline">\(T(a+bx)=(a+b)+(a+b)x\)</span> relatif terhadap <span class="math inline">\(B'\)</span> diagonal.</li><li>Gunakan basis yang cocok untuk menentukan matriks baku pencerminan <span class="math inline">\(\mathbb R^3\)</span> terhadap bidang <span class="math inline">\(x-y+2z=0\)</span>.</li><li>Tentukan determinan, trace, dan nilai eigen operator <span class="math inline">\(T(p)=p(3x)\)</span> pada <span class="math inline">\(P_2\)</span>, tanpa bergantung pada basis yang dipilih.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 16–20: Sifat-sifat matriks transformasi</p><ol start="16"><li>Buktikan bahwa <span class="math inline">\(\operatorname{rank}(T)=\operatorname{rank}([T]_{B',B})\)</span> untuk setiap transformasi linear <span class="math inline">\(T:V\to W\)</span> dan basis <span class="math inline">\(B,B'\)</span>.</li><li>Buktikan bahwa operator linear <span class="math inline">\(T\)</span> pada ruang berdimensi hingga dapat dibalik jika dan hanya jika <span class="math inline">\(\det([T]_B)\neq0\)</span> untuk suatu (dan karenanya setiap) basis <span class="math inline">\(B\)</span>.</li><li>Jelaskan mengapa <span class="math inline">\(\operatorname{tr}([T]_B)\)</span> tidak bergantung pada pilihan basis <span class="math inline">\(B\)</span>.</li><li>Misalkan <span class="math inline">\(T\)</span> operator pada <span class="math inline">\(V\)</span> berdimensi <span class="math inline">\(n\)</span> dan <span class="math inline">\(B\)</span> basis yang terdiri atas vektor-vektor eigen <span class="math inline">\(T\)</span>. Jelaskan bentuk <span class="math inline">\([T]_B\)</span>.</li><li>Berikan contoh operator linear pada <span class="math inline">\(\mathbb R^2\)</span> yang tidak memiliki basis <span class="math inline">\(B\)</span> dengan <span class="math inline">\([T]_B\)</span> diagonal.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 8.4 dan 8.5.</p>
+<div class="box soal"><p class="lb">Soal 1–3: Matriks Standar (1/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.9 dan 4.10</em></p>
+<ol start="1">
+<li><p>Tentukan matriks standar untuk <span class="math inline">\(T\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(T(x,y)=(3x-y,\;x+4y,\;2y)\)</span></p></li>
+<li><p><span class="math inline">\(T(x,y,z)=(z,\,x,\,y)\)</span></p></li>
+<li><p><span class="math inline">\(T(x_1,x_2,x_3,x_4)=(x_1-x_3,\;x_2+2x_4)\)</span></p></li>
+</ol></li>
+<li><p>Dengan matriks rotasi, tentukan bayangan<br />
+(a) <span class="math inline">\((3,-1)\)</span> oleh rotasi <span class="math inline">\(90^\circ\)</span>   (b) <span class="math inline">\((2,0)\)</span> oleh rotasi <span class="math inline">\(45^\circ\)</span>   (c) <span class="math inline">\((2,0)\)</span> oleh rotasi <span class="math inline">\(-60^\circ\)</span></p></li>
+<li><p>Jelaskan secara geometris pengaruh perkalian dengan matriks berikut.<br />
+(a) <span class="math inline">\(\begin{bmatrix}3&amp;0\\0&amp;3\end{bmatrix}\)</span>   (b) <span class="math inline">\(\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span>   (c) <span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span>   (d) <span class="math inline">\(\begin{bmatrix}\frac12&amp;0\\0&amp;1\end{bmatrix}\)</span>   (e) <span class="math inline">\(\left[\begin{array}{rr}-1&amp;0\\0&amp;-1\end{array}\right]\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4–8: Matriks Standar (2/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.9, 4.10, dan 4.11</em></p>
+<ol start="4">
+<li><p>Tentukan matriks standar untuk refleksi terhadap garis <span class="math inline">\(y=x\)</span> yang dilanjutkan dengan rotasi <span class="math inline">\(90^\circ\)</span>. Kemudian lakukan dengan urutan terbalik. Operator apa yang dihasilkan masing-masing?</p></li>
+<li><p>Di <span class="math inline">\(\mathbb{R}^3\)</span>, tentukan matriks untuk rotasi <span class="math inline">\(90^\circ\)</span> terhadap sumbu-<span class="math inline">\(z\)</span> positif, dilanjutkan proyeksi ortogonal pada bidang-<span class="math inline">\(xz\)</span>. Tentukan bayangan <span class="math inline">\((1,2,3)\)</span>.</p></li>
+<li><p>Tentukan bayangan garis <span class="math inline">\(y=2x-1\)</span> oleh geseran arah-<span class="math inline">\(x\)</span> dengan faktor <span class="math inline">\(1\)</span>.</p></li>
+<li><p>Persegi satuan dipetakan oleh <span class="math inline">\(A=\begin{bmatrix}2&amp;1\\1&amp;3\end{bmatrix}\)</span>. Gambarkan bayangannya dan tentukan luasnya.</p></li>
+<li><p>Tunjukkan bahwa rotasi sejauh <span class="math inline">\(\alpha\)</span> yang dilanjutkan rotasi sejauh <span class="math inline">\(\beta\)</span> sama dengan rotasi sejauh <span class="math inline">\(\alpha+\beta\)</span>. Gunakan perkalian matriks.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 9–12: Matriks Transformasi Umum</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.4</em></p>
+<ol start="9">
+<li><p>Misalkan <span class="math inline">\(T\colon P_1\to P_2\)</span> dengan <span class="math inline">\(T(p)=(x+1)\,p(x)\)</span>.</p>
+<ol>
+<li><p>Tentukan matriks <span class="math inline">\(T\)</span> relatif terhadap basis standar <span class="math inline">\(P_1\)</span> dan <span class="math inline">\(P_2\)</span>.</p></li>
+<li><p>Gunakan matriks itu untuk menghitung <span class="math inline">\(T(2-3x)\)</span>, lalu periksa secara langsung.</p></li>
+</ol></li>
+<li><p>Misalkan <span class="math inline">\(T(x,y)=(4x-2y,\;x+y)\)</span> dan <span class="math inline">\(B=\{(1,1),(2,1)\}\)</span>. Tentukan <span class="math inline">\([T]_B\)</span> secara langsung, lalu periksa dengan rumus <span class="math inline">\([T]_B=P^{-1}[T]P\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> mempunyai matriks <span class="math inline">\([T]_B=\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span> terhadap <span class="math inline">\(B=\{(1,1),(0,1)\}\)</span>. Hitung <span class="math inline">\(T(3,5)\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(T\colon M_{22}\to M_{22}\)</span> dengan <span class="math inline">\(T(A)=A^T\)</span>. Tentukan matriks <span class="math inline">\(T\)</span> relatif terhadap basis standar <span class="math inline">\(M_{22}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 13–16: Keserupaan dan Nilai Eigen Operator</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1 dan 8.5</em></p>
+<ol start="13">
+<li><p>Misalkan <span class="math inline">\(T(x,y)=(x+3y,\;2x+2y)\)</span>. Tentukan <span class="math inline">\([T]_{B&#39;}\)</span> untuk <span class="math inline">\(B&#39;=\{(1,0),(1,1)\}\)</span>. Periksa bahwa trace dan determinannya sama dengan trace dan determinan matriks standar <span class="math inline">\(T\)</span>.</p></li>
+<li><p>Tanpa menghitung determinan, tentukan nilai eigen dan ruang eigen dari operator berikut.</p>
+<ol>
+<li><p>refleksi terhadap sumbu-<span class="math inline">\(x\)</span> di <span class="math inline">\(\mathbb{R}^2\)</span></p></li>
+<li><p>proyeksi ortogonal pada bidang-<span class="math inline">\(xy\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span></p></li>
+</ol></li>
+<li><p>Misalkan <span class="math inline">\(T\colon P_2\to P_2\)</span> dengan <span class="math inline">\(T(p)=x\,p&#39;(x)\)</span>. Tentukan nilai eigen <span class="math inline">\(T\)</span> dan vektor eigennya.</p></li>
+<li><p>Misalkan <span class="math inline">\(T(x,y)=(x+2y,\;2x+y)\)</span>. Tentukan basis <span class="math inline">\(B\)</span> untuk <span class="math inline">\(\mathbb{R}^2\)</span> sehingga <span class="math inline">\([T]_B\)</span> matriks diagonal, lalu tuliskan <span class="math inline">\([T]_B\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 17–21: Pembuktian</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.9, 4.10, 8.4, dan 8.5</em></p>
+<ol start="17">
+<li><p>Misalkan <span class="math inline">\(T_A\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> refleksi terhadap suatu garis yang melalui titik asal. Buktikan bahwa <span class="math inline">\(A^2=I\)</span>, lalu simpulkan bahwa <span class="math inline">\(A^{-1}=A\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(I\colon V\to V\)</span> operator identitas dan <span class="math inline">\(B\)</span> basis untuk <span class="math inline">\(V\)</span>. Buktikan bahwa <span class="math inline">\([I]_B\)</span> matriks identitas. Apa yang terjadi pada <span class="math inline">\([I]_{B&#39;,B}\)</span> jika <span class="math inline">\(B&#39;\neq B\)</span>?</p></li>
+<li><p>Misalkan <span class="math inline">\(T\colon V\to V\)</span> operator linear dan <span class="math inline">\(V\)</span> berdimensi hingga. Buktikan bahwa <span class="math inline">\(\det([T]_B)\)</span> sama untuk setiap basis <span class="math inline">\(B\)</span>.</p></li>
+<li><p>Buktikan bahwa operator linear <span class="math inline">\(T\)</span> satu-satu jika dan hanya jika <span class="math inline">\(0\)</span> bukan nilai eigen dari <span class="math inline">\(T\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\lambda\)</span> nilai eigen dari <span class="math inline">\(T\)</span> dengan vektor eigen <span class="math inline">\(\mathbf{x}\)</span>. Buktikan bahwa <span class="math inline">\(\lambda^2\)</span> nilai eigen dari <span class="math inline">\(T\circ T\)</span> dengan vektor eigen yang sama.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 22: Benar atau Salah</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.9, 4.10, 8.4, dan 8.5</em></p>
+<ol start="22">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>Setiap transformasi linear dari <span class="math inline">\(\mathbb{R}^n\)</span> ke <span class="math inline">\(\mathbb{R}^m\)</span> adalah transformasi matriks.</p></li>
+<li><p>Matriks standar transformasi linear <span class="math inline">\(T\colon\mathbb{R}^3\to\mathbb{R}^2\)</span> berukuran <span class="math inline">\(3\times2\)</span>.</p></li>
+<li><p>Dua rotasi terhadap titik asal di <span class="math inline">\(\mathbb{R}^2\)</span> selalu komutatif.</p></li>
+<li><p>Dua refleksi terhadap garis yang melalui titik asal di <span class="math inline">\(\mathbb{R}^2\)</span> selalu komutatif.</p></li>
+<li><p>Matriks suatu operator terhadap dua basis yang berbeda selalu serupa.</p></li>
+<li><p>Jika <span class="math inline">\([T]_B\)</span> matriks diagonal, maka setiap vektor di <span class="math inline">\(B\)</span> adalah vektor eigen dari <span class="math inline">\(T\)</span>.</p></li>
+<li><p>Rotasi <span class="math inline">\(90^\circ\)</span> di <span class="math inline">\(\mathbb{R}^2\)</span> mempunyai nilai eigen real.</p></li>
+<li><p>Jika <span class="math inline">\([T]_B=[T]_{B&#39;}\)</span>, maka <span class="math inline">\(B=B&#39;\)</span>.</p></li>
+</ol></li>
+</ol>
+</div>

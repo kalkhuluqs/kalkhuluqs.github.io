@@ -1,92 +1,208 @@
-<p class="intro">Fungsi pembangkit adalah cara menyimpan seluruh suku sebuah barisan bilangan dalam satu objek aljabar, yaitu deret pangkat. Dengan cara ini, operasi pada barisan seperti penjumlahan, pergeseran, dan konvolusi berubah menjadi operasi aljabar biasa pada deret, sehingga persoalan pencacahan yang rumit dapat diselesaikan dengan perhitungan yang relatif mekanis. Bab ini memperkenalkan fungsi pembangkit biasa beserta operasinya, <a class="xr" href="#md-binomial/teorema-3-1" title="Teorema 3.1, Matematika Diskret, Bab 3: Koefisien Binomial">teorema binomial</a> yang diperluas, hubungan fungsi pembangkit dengan kombinasi, dan fungsi pembangkit eksponensial. Penerapan yang lebih luas dibahas pada <a class="xr" href="#md-aplikasi-fp" title="Matematika Diskret, Bab 6: Aplikasi Fungsi Pembangkit">bab berikutnya</a>.</p>
-<h2>Fungsi Pembangkit Biasa</h2>
-<p class="lead">Sebuah barisan dapat dipandang sebagai daftar koefisien suatu deret pangkat.</p>
-<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Fungsi pembangkit biasa)</p>
-<p><b>Fungsi pembangkit biasa</b> dari barisan <span class="math inline">\(a_0,a_1,a_2,\ldots\)</span> adalah deret pangkat
-<span class="math display">\[A(x)=\sum_{k=0}^{\infty}a_kx^k=a_0+a_1x+a_2x^2+\cdots.\]</span>
-Koefisien <span class="math inline">\(x^k\)</span> dari <span class="math inline">\(A(x)\)</span> ditulis <span class="math inline">\([x^k]A(x)\)</span>. Barisan berhingga <span class="math inline">\(a_0,\ldots,a_n\)</span> dipandang sebagai barisan tak hingga dengan <span class="math inline">\(a_k=0\)</span> untuk <span class="math inline">\(k&gt;n\)</span>, sehingga fungsi pembangkitnya berupa polinomial.</p>
+<p class="intro">Fungsi pembangkit adalah cara menyimpan seluruh suku sebuah barisan bilangan dalam satu objek aljabar, yaitu deret pangkat. Dengan cara ini, operasi pada barisan seperti penjumlahan, pergeseran, dan konvolusi berubah menjadi operasi aljabar biasa pada deret, sehingga persoalan pencacahan yang rumit dapat diselesaikan dengan perhitungan yang relatif mekanis. Bab ini memperkenalkan fungsi pembangkit biasa beserta operasinya, teorema binomial yang diperluas, hubungan fungsi pembangkit dengan kombinasi, dan fungsi pembangkit eksponensial. Penerapan yang lebih luas dibahas pada <a class="xr" href="#md-aplikasi-fp" title="Matematika Diskret, Bab 6: Aplikasi Fungsi Pembangkit">bab berikutnya</a>.</p>
+<h2>Fungsi Pembangkit</h2>
+<h3>Deret Kuasa Formal</h3>
+<ul>
+<li><p>Ingat kembali bahwa deret kuasa yang berpusat di <span class="math inline">\(0\)</span> memiliki bentuk umum <span class="math display">\[\tag{1}
+            a_0+a_1x+a_2x^2+\dots +a_nx^n+\dots =\sum_{n=0}^{\infty} a_nx^n.\]</span></p></li>
+<li><p>Radius konvergensi dari deret kuasa (1) adalah bilangan real positif <span class="math inline">\(R\)</span> sedemikian sehingga deret kuasa (1) konvergen untuk setiap <span class="math inline">\(x\)</span> dengan <span class="math inline">\(|x|&lt;R\)</span>.</p></li>
+<li><p>Deret Taylor dari <span class="math inline">\(f(x)\)</span> di sekitar <span class="math inline">\(x=0\)</span> (disebut juga deret MacLaurin) merupakan deret kuasa yang berbentuk <span class="math display">\[\tag{2}
+               f(x)= f(0)+f&#39;(0)x+\frac{f&#39;&#39;(0)}{2!}x^2+\frac{f&#39;&#39;&#39;(0)}{3!}x^3+\dots =\sum_{n=0}^{\infty} \frac{f^{(n)}}{n!}x^n.\]</span></p></li>
+<li><p>Dalam pembahasan fungsi pembangkit, kita hanya tertarik pada koefisien dari deret kuasa, sehingga deret kuasa <span class="math inline">\(\sum a_nx^n\)</span> disebut deret kuasa formal.</p></li>
+</ul>
+<h3>Deret Taylor</h3>
+<ol>
+<li><p>Untuk setiap bilangan real <span class="math inline">\(x\)</span> berlaku <span class="math display">\[e^x=\sum_{n=0}^{\infty} \frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots\]</span></p></li>
+<li><p>Untuk setiap bilangan real <span class="math inline">\(x\)</span> dengan <span class="math inline">\(|x|&lt;1\)</span> berlaku <span class="math display">\[\frac{1}{1-x}=\sum_{n=0}^{\infty} x^n=1+x+x^2+x^3+\dots\]</span></p></li>
+<li><p>Untuk setiap bilangan real <span class="math inline">\(x\)</span> dengan <span class="math inline">\(|x|&lt;1\)</span> berlaku <span class="math display">\[\frac{1}{(1-x)^2}=\sum_{n=1}^{\infty} nx^{n-1}=1+2x+3x^2+4x^3+\dots\]</span></p></li>
+</ol>
+<h3>Fungsi Pembangkit</h3>
+<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1</p><p>Misalkan barisan <span class="math inline">\((a_n)=(a_0,a_1,a_2,\dots)\)</span>.</p>
+<ol>
+<li><p>Fungsi pembangkit biasa (FPB) dari <span class="math inline">\((a_n)\)</span> didefinisikan sebagai <span class="math display">\[P(x)=\sum_{n=0}^{\infty} a_nx^n =a_0+a_1x+a_2x^2+a_3x^3+\dots\]</span></p></li>
+<li><p>Fungsi pembangkit eksponensial (FPE) dari <span class="math inline">\((a_n)\)</span> didefinisikan sebagai <span class="math display">\[P(x)=\sum_{n=0}^{\infty} a_n\frac{x^n}{n!} =a_0+a_1x+a_2\frac{x^2}{2!}+a_3\frac{x^3}{3!}+\dots\]</span></p></li>
+</ol>
 </div>
-<p>Dalam kombinatorika, deret pangkat diperlakukan sebagai <b>deret formal</b>: variabel <span class="math inline">\(x\)</span> hanyalah penanda posisi, dan kekonvergenan tidak dipersoalkan. Dua deret sama jika semua koefisiennya sama, dan penjumlahan serta perkalian didefinisikan koefisien demi koefisien seperti pada polinomial. Beberapa fungsi pembangkit dasar adalah sebagai berikut.</p>
-<div class="scroll"><table><thead><tr><th>Barisan <span class="math inline">\(a_k\)</span></th><th>Fungsi pembangkit <span class="math inline">\(A(x)\)</span></th></tr></thead><tbody><tr><td><span class="math inline">\(1,1,1,\ldots\)</span></td><td><span class="math inline">\(\dfrac{1}{1-x}\)</span></td></tr><tr><td><span class="math inline">\(a^k\)</span></td><td><span class="math inline">\(\dfrac{1}{1-ax}\)</span></td></tr><tr><td><span class="math inline">\(\binom nk\)</span> (untuk <span class="math inline">\(n\)</span> tetap)</td><td><span class="math inline">\((1+x)^n\)</span></td></tr><tr><td><span class="math inline">\(k+1\)</span></td><td><span class="math inline">\(\dfrac{1}{(1-x)^2}\)</span></td></tr><tr><td><span class="math inline">\(k\)</span></td><td><span class="math inline">\(\dfrac{x}{(1-x)^2}\)</span></td></tr><tr><td><span class="math inline">\(\binom{n+k-1}{k}\)</span></td><td><span class="math inline">\(\dfrac{1}{(1-x)^n}\)</span></td></tr><tr><td><span class="math inline">\(\dfrac1{k!}\)</span></td><td><span class="math inline">\(e^x\)</span></td></tr></tbody></table></div>
-<p>Identitas pertama, <span class="math inline">\(1+x+x^2+\cdots=\dfrac1{1-x}\)</span>, dibenarkan secara formal dengan memeriksa bahwa <span class="math inline">\((1-x)(1+x+x^2+\cdots)=1\)</span>: semua suku selain suku konstanta saling menghapus.</p>
-<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
-<p>Tentukan fungsi pembangkit dari barisan (a) <span class="math inline">\(1,0,1,0,1,0,\ldots\)</span>; (b) <span class="math inline">\(0,0,0,1,1,1,\ldots\)</span>; (c) <span class="math inline">\(2,-6,18,-54,\ldots\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p><p>Fungsi <span class="math display">\[P(x)=e^x=1+x+x^2+\frac{x^3}{3!}+\dots\]</span> merupakan FPB dari barisan <span class="math inline">\(\left( \frac{1}{n!}\right) =\left(1,1,\frac{1}{2!},\frac{1}{3!},\dots \right)\)</span> atau FPE dari barisan <span class="math inline">\((1)=(1,1,1,\dots)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p><p>Fungsi <span class="math display">\[P(x)=\frac{1}{1-x}=1+x+x^2+x^3+\dots, |x|&lt;1\]</span> merupakan FPB dari barisan <span class="math inline">\((1)=(1,1,1,\dots)\)</span> atau FPE dari barisan <span class="math inline">\(\left({n!}\right) =\left(1,1,{2!},{3!},\dots \right)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p><p>Fungsi pembangkit biasa dari barisan <span class="math inline">\(\left(0,0,\frac{1}{2!},\frac{1}{3!},\frac{1}{4!},\dots \right)\)</span> adalah <span class="math display">\[P(x)=\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\frac{1}{5!}x^5+\dots =e^x-x-1.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p><p>Fungsi pembangkit biasa dari barisan <span class="math inline">\((0,2,4,6,\dots,2n,\dots)\)</span> adalah <span class="math display">\[P(x)=2x+4x^2+6x^3+\dots+2nx^n+\dots=2x(1+2x+3x^2+\dots)=\frac{2x}{(1-x)^2}.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p><p>Fungsi <span class="math inline">\(P(x) = 1/(1 - ax)\)</span> adalah fungsi pembangkit dari barisan <span class="math inline">\(1, a, a^2, a^3, \dots\)</span>, karena <span class="math display">\[1/(1 - ax) = 1 + ax + a^2x^2 + \dots\]</span> ketika <span class="math inline">\(|ax| &lt; 1\)</span>, atau secara ekuivalen, untuk <span class="math inline">\(|x| &lt; 1/|a|\)</span> dengan <span class="math inline">\(a \neq 0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p><p>Fungsi pembangkit eksponensial barisan <span class="math inline">\((0,1,2,3,\dots, n,\dots)\)</span> adalah <span class="math display">\[P(x)=\sum_{n=0}^{\infty}n\frac{x^n}{n!}=x\sum_{n=1}^{\infty}n\frac{x^{n-1}}{(n-1)!n}=x\sum_{n=1}\frac{x^{n-1}}{(n-1)!}=xe^x.\]</span></p>
+</div>
+<h3>Penjumlahan Fungsi Pembangkit</h3>
+<div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2</p><p>Misalkan fungsi pembangkit dari barisan <span class="math inline">\((a_n)\)</span> dan <span class="math inline">\((b_n)\)</span> berturut-turut <span class="math inline">\(P(x)=\displaystyle\sum_{n=0}^{\infty} a_nx^n\)</span> dan <span class="math inline">\(Q(x)=\displaystyle\sum_{n=0}^{\infty} b_nx^n\)</span>. Penjumlahan/pengurangan dari dua fungsi pembangkit didefinisikan sebagai <span class="math display">\[P(x)\pm Q(x)=\sum_{n=0}^{\infty} a_nx^n\pm\sum_{n=0}^{\infty} b_nx^n=\sum_{n=0}^{\infty} (a_n\pm b_n)x^n.\]</span></p>
+</div>
+<h3>Perkalian Fungsi Pembangkit</h3>
+<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3</p><p>Misalkan fungsi pembangkit dari barisan <span class="math inline">\((a_n)\)</span> dan <span class="math inline">\((b_n)\)</span> berturut-turut <span class="math inline">\(P(x)=\displaystyle\sum_{n=0}^{\infty} a_nx^n\)</span> dan <span class="math inline">\(Q(x)=\displaystyle\sum_{n=0}^{\infty} b_nx^n\)</span>. Perkalian dari dua fungsi pembangkit didefinisikan sebagai <span class="math display">\[P(x) Q(x)=\left(\sum_{n=0}^{\infty} a_nx^n\right)\left(\sum_{n=0}^{\infty} b_nx^n\right)=\sum_{n=0}^{\infty} c_nx^n,\]</span> dengan <span class="math inline">\(c_n=\displaystyle\sum_{k=0}^n a_kb_{n-k}\)</span>. Barisan <span class="math inline">\((c_n)\)</span> disebut sebagai konvolusi dari <span class="math inline">\((a_n)\)</span> dan <span class="math inline">\((b_n)\)</span>, dinotasikan <span class="math inline">\((c_n)=(a_n)*(b_n)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p><p>Misalkan <span class="math inline">\(P(x) = 1/(1 - x)^2\)</span>. Gunakan Contoh 1 untuk mencari koefisien <span class="math inline">\(a_0, a_1, a_2, \dots\)</span> dalam ekspansi <span class="math inline">\(f(x) = \sum_{k=0}^{\infty} a_k x^k\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) <span class="math inline">\(1+x^2+x^4+\cdots=\dfrac1{1-x^2}\)</span>.</p>
-<p>(b) <span class="math inline">\(x^3+x^4+\cdots=x^3(1+x+x^2+\cdots)=\dfrac{x^3}{1-x}\)</span>.</p>
-<p>(c) Suku ke-<span class="math inline">\(k\)</span> adalah <span class="math inline">\(2(-3)^k\)</span>, sehingga fungsi pembangkitnya <span class="math inline">\(\dfrac{2}{1+3x}\)</span>.</p>
+<p>Dari Contoh 1 kita melihat bahwa <span class="math display">\[1/(1 - x) = 1 + x + x^2 + x^3 + \dots\]</span> Oleh karena itu, dari sifat perkalian, kita memperoleh <span class="math display">\[1/(1 - x)^2 = \sum_{k=0}^{\infty} \left( \sum_{j=0}^{k} 1 \right) x^k = \sum_{k=0}^{\infty} (k+1)x^k.\]</span></p>
 </details>
+<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p><p>Fungsi pembangkit biasa <span class="math inline">\(P(x)=\frac{x^5+x^6}{1-x}\)</span> dapat dituliskan sebagai <span class="math display">\[\begin{aligned}
+            P(x)&amp;=(x^5+x^6)\sum_{n=0}^{\infty} x^n =x^5+\sum_{n=6}^{\infty} x^n+\sum_{n=6}^{\infty} x^n=x^5+2\sum_{n=6}^{\infty} x^n.
+        
+\end{aligned}\]</span> Dalam hal ini, barisan <span class="math inline">\((c_n)\)</span> untuk fungsi pembangkit biasa <span class="math inline">\(P(x)\)</span> adalah <span class="math display">\[c_n=\begin{cases}
+            0, &amp; \text{jika }0\leq n\leq 4\\
+            1, &amp; \text{jika }n=5,\\
+            2, &amp; \text{jika }n\geq 6.
+        \end{cases}\]</span></p>
 </div>
-<h2>Operasi pada Fungsi Pembangkit</h2>
-<p class="lead">Setiap operasi alami pada barisan berkorespondensi dengan operasi sederhana pada fungsi pembangkitnya.</p>
-<p>Misalkan <span class="math inline">\(A(x)=\sum a_kx^k\)</span> dan <span class="math inline">\(B(x)=\sum b_kx^k\)</span>. Operasi-operasi berikut langsung mengikuti dari definisi.</p>
-<ul><li><b>Kombinasi linear:</b> <span class="math inline">\(\alpha A(x)+\beta B(x)\)</span> membangkitkan <span class="math inline">\(\alpha a_k+\beta b_k\)</span>.</li><li><b>Pergeseran:</b> <span class="math inline">\(x^mA(x)\)</span> membangkitkan barisan <span class="math inline">\(0,\ldots,0,a_0,a_1,\ldots\)</span> dengan <span class="math inline">\(m\)</span> suku nol di depan, sedangkan <span class="math inline">\(\dfrac{A(x)-a_0-\cdots-a_{m-1}x^{m-1}}{x^m}\)</span> membangkitkan <span class="math inline">\(a_m,a_{m+1},\ldots\)</span>.</li><li><b>Turunan:</b> <span class="math inline">\(xA'(x)\)</span> membangkitkan <span class="math inline">\(ka_k\)</span>.</li><li><b>Perkalian:</b> <span class="math inline">\(A(x)B(x)\)</span> membangkitkan barisan <span class="math inline">\(c_k=\sum_{i=0}^{k}a_ib_{k-i}\)</span>, yang disebut <b>konvolusi</b> dari <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</li><li><b>Jumlah parsial:</b> khususnya, <span class="math inline">\(\dfrac{A(x)}{1-x}\)</span> membangkitkan <span class="math inline">\(a_0+a_1+\cdots+a_k\)</span>.</li></ul>
-<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
-<p>Gunakan fungsi pembangkit untuk menghitung <span class="math inline">\(\displaystyle\sum_{i=0}^{n}i^2\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-9">Contoh 5.9</p><p>Fungsi pembangkit eksponensial <span class="math inline">\(P(x)=\frac{e^{3x}}{1+5x}\)</span> dapat dituliskan sebagai <span class="math display">\[\begin{aligned}
+            P(x)&amp;=e^{3x} \frac{1}{1+5x}=\left(\sum_{n=0}^{\infty} \frac{3^nx^n}{n!}\right)\left(\sum_{n=0}^{\infty} {(-5)^nx^n}\right) =\sum_{n=0}^{\infty}\left(\sum_{k=0}^{n}\frac{3^k(-5)^{n-k}}{k!} \right) x^n\\
+            &amp;=\sum_{n=0}^{\infty}\left(\sum_{k=0}^{n}\frac{3^k(-5)^{n-k}}{k!} \right)n! \frac{x^n}{n!}.
+        
+\end{aligned}\]</span> Dalam hal ini, barisan <span class="math inline">\((c_n)\)</span> untuk fungsi pembangkit eksponensial <span class="math inline">\(P(x)\)</span> adalah <span class="math display">\[c_n=\left(\sum_{k=0}^{n}\frac{3^k(-5)^{n-k}}{k!} \right)n!\]</span></p>
+</div>
+<h3>Perumuman Teorema Binomial</h3>
+<div class="box def"><p class="lb" id="definisi-5-4">Definisi 5.4</p><p>Untuk setiap bilangan real <span class="math inline">\(u\)</span>, didefinisikan <span class="math display">\[\binom{u}{k}=\begin{cases}
+        \frac{u(u-1)\dots (u-k+1)}{k!}, &amp; \text{ jika }k&gt;0,\\
+        1 &amp; \text{ jika } k=0.
+    \end{cases}\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1</p><p>Untuk bilangan real <span class="math inline">\(u\)</span>, bilangan bulat tak negatif <span class="math inline">\(k\)</span>, dan <span class="math inline">\(|x|&lt;1\)</span> berlaku <span class="math display">\[(1+x)^u=\sum_{k=0}^{\infty} \binom{u}{k}x^k,\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-10">Contoh 5.10</p><p>Tentukan nilai-nilai dari koefisien binomial diperluas <span class="math inline">\(\binom{-2}{3}\)</span> dan <span class="math inline">\(\binom{1/2}{3}\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Mulai dari <span class="math inline">\(\dfrac1{1-x}=\sum x^k\)</span>. Operasi <span class="math inline">\(x\dfrac{d}{dx}\)</span> menghasilkan <span class="math inline">\(\dfrac{x}{(1-x)^2}=\sum kx^k\)</span>, dan sekali lagi menghasilkan
-<span class="math display">\[\sum_{k\ge0}k^2x^k=\frac{x(1+x)}{(1-x)^3}.\]</span>
-Membagi dengan <span class="math inline">\(1-x\)</span> memberikan fungsi pembangkit jumlah parsial:
-<span class="math display">\[\sum_{n\ge0}\Bigl(\sum_{i=0}^{n}i^2\Bigr)x^n=\frac{x(1+x)}{(1-x)^4}=(x+x^2)\sum_{k\ge0}\binom{k+3}{3}x^k.\]</span>
-Koefisien <span class="math inline">\(x^n\)</span> adalah <span class="math inline">\(\binom{n+2}{3}+\binom{n+1}{3}\)</span>, yang setelah disederhanakan sama dengan <span class="math inline">\(\dfrac{n(n+1)(2n+1)}{6}\)</span>.</p>
+<p>Dengan mengambil <span class="math inline">\(u = -2\)</span> dan <span class="math inline">\(k = 3\)</span> pada Definisi 2, kita peroleh <span class="math display">\[\binom{-2}{3} = \frac{(-2)(-3)(-4)}{3!} = -4.\]</span></p>
+<p>Demikian pula, dengan mengambil <span class="math inline">\(u = 1/2\)</span> dan <span class="math inline">\(k = 3\)</span>, kita peroleh <span class="math display">\[\binom{1/2}{3} = \frac{(1/2)(1/2 - 1)(1/2 - 2)}{3!} = (1/2)(-1/2)(-3/2)/6 = 1/16.\]</span></p>
 </details>
+<div class="box ex"><p class="lb" id="contoh-5-11">Contoh 5.11</p><p>Ketika parameter atas adalah bilangan bulat negatif, koefisien binomial yang diperluas dapat dinyatakan dalam bentuk koefisien binomial biasa. <span class="math display">\[\begin{aligned}
+\binom{-n}{r} &amp;= \frac{(-n)(-n - 1) \cdots (-n - r + 1)}{r!} \\
+&amp;= \frac{(-1)^r n(n + 1) \cdots (n + r - 1)}{r!} \\
+&amp;= \frac{(-1)^r (n + r - 1)(n + r - 2) \cdots n}{r!}\\
+&amp;= \frac{(-1)^r (n + r - 1)!}{r!(n - 1)!} \\
+&amp;= (-1)^r \binom{n + r - 1}{r} \\
+&amp;= (-1)^r C(n + r - 1, r)
+\end{aligned}\]</span></p>
 </div>
-<h2>Teorema Binomial yang Diperluas</h2>
-<p class="lead">Agar dapat menjabarkan <span class="math inline">\((1+x)^u\)</span> untuk pangkat negatif atau pecahan, koefisien binomial perlu didefinisikan untuk sembarang bilangan real.</p>
-<div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Koefisien binomial yang diperluas)</p>
-<p>Untuk bilangan real <span class="math inline">\(u\)</span> dan bilangan bulat <span class="math inline">\(k\ge0\)</span>,
-<span class="math display">\[\binom uk=\frac{u(u-1)(u-2)\cdots(u-k+1)}{k!},\qquad\binom u0=1.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-5-12">Contoh 5.12</p><p>Tentukan fungsi pembangkit untuk <span class="math inline">\((1 + x)^{-n}\)</span> dan <span class="math inline">\((1 - x)^{-n}\)</span>, di mana <span class="math inline">\(n\)</span> adalah bilangan bulat positif.</p>
 </div>
-<p>Jika <span class="math inline">\(u\)</span> bilangan bulat taknegatif, definisi ini sama dengan koefisien binomial biasa, dan <span class="math inline">\(\binom uk=0\)</span> untuk <span class="math inline">\(k&gt;u\)</span>. Untuk bilangan bulat positif <span class="math inline">\(n\)</span>,
-<span class="math display">\[\binom{-n}{k}=\frac{(-n)(-n-1)\cdots(-n-k+1)}{k!}=(-1)^k\binom{n+k-1}{k}.\]</span></p>
-<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1</p>
-<p>Untuk setiap bilangan real <span class="math inline">\(u\)</span>, sebagai deret formal,
-<span class="math display">\[(1+x)^u=\sum_{k=0}^{\infty}\binom ukx^k.\]</span>
-Khususnya, untuk bilangan bulat positif <span class="math inline">\(n\)</span>,
-<span class="math display">\[\frac{1}{(1-x)^n}=\sum_{k=0}^{\infty}\binom{n+k-1}{k}x^k.\]</span></p>
-</div>
-<p>Rumus kedua juga mempunyai tafsiran kombinatorial yang langsung: <span class="math inline">\(\dfrac1{(1-x)^n}\)</span> adalah hasil kali <span class="math inline">\(n\)</span> faktor <span class="math inline">\((1+x+x^2+\cdots)\)</span>, dan koefisien <span class="math inline">\(x^k\)</span> menghitung banyak cara menulis <span class="math inline">\(k=e_1+\cdots+e_n\)</span> dengan <span class="math inline">\(e_i\ge0\)</span>, yaitu <span class="math inline">\(\binom{n+k-1}{k}\)</span> menurut teorema bintang dan sekat.</p>
-<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
-<p>Tentukan koefisien <span class="math inline">\(x^{10}\)</span> dari <span class="math inline">\(\dfrac{1}{(1-2x)^3}\)</span> dan dari <span class="math inline">\(\dfrac{x^2}{(1-x)^5}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dengan <span class="math inline">\(n=3\)</span> dan <span class="math inline">\(x\)</span> diganti <span class="math inline">\(2x\)</span>, koefisien <span class="math inline">\(x^{10}\)</span> adalah <span class="math inline">\(\binom{12}{10}2^{10}=66\cdot1024=67\,584\)</span>. Untuk fungsi kedua, koefisien <span class="math inline">\(x^{10}\)</span> dari <span class="math inline">\(\dfrac{x^2}{(1-x)^5}\)</span> sama dengan koefisien <span class="math inline">\(x^8\)</span> dari <span class="math inline">\(\dfrac1{(1-x)^5}\)</span>, yaitu <span class="math inline">\(\binom{12}{8}=495\)</span>.</p>
+<p>Berdasarkan teorema binomial yang diperluas, diperoleh <span class="math display">\[(1 + x)^{-n} = \sum_{k=0}^{\infty} \binom{-n}{k} x^k.\]</span> Menggunakan sifat, kita peroleh <span class="math display">\[(1 + x)^{-n} = \sum_{k=0}^{\infty} (-1)^k C(n + k - 1, k) x^k.\]</span> Dengan mengganti <span class="math inline">\(x\)</span> dengan <span class="math inline">\(-x\)</span>, kita temukan bahwa <span class="math display">\[(1 - x)^{-n} = \sum_{k=0}^{\infty} C(n + k - 1, k) x^k.\]</span></p>
 </details>
-</div>
-<h2>Fungsi Pembangkit dan Kombinasi</h2>
-<p class="lead">Mengalikan polinomial sama dengan memilih satu suku dari setiap faktor. Pilihan-pilihan itu berkorespondensi dengan cara memilih objek.</p>
-<p>Tinjau persoalan memilih <span class="math inline">\(r\)</span> objek dari <span class="math inline">\(n\)</span> jenis, dengan banyak objek jenis ke-<span class="math inline">\(i\)</span> yang boleh dipilih termuat dalam himpunan <span class="math inline">\(S_i\)</span>. Banyak caranya adalah banyak penyelesaian <span class="math inline">\(e_1+\cdots+e_n=r\)</span> dengan <span class="math inline">\(e_i\in S_i\)</span>, dan bilangan ini sama dengan koefisien <span class="math inline">\(x^r\)</span> dari
-<span class="math display">\[\prod_{i=1}^{n}\Bigl(\sum_{e\in S_i}x^e\Bigr),\]</span>
-karena setiap suku <span class="math inline">\(x^r\)</span> pada penjabaran diperoleh dengan memilih <span class="math inline">\(x^{e_i}\)</span> dari faktor ke-<span class="math inline">\(i\)</span> dengan <span class="math inline">\(e_1+\cdots+e_n=r\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
-<p>Berapa banyak cara memilih <span class="math inline">\(12\)</span> buah dari apel, jeruk, dan mangga, jika banyak apel paling banyak <span class="math inline">\(5\)</span>, banyak jeruk genap, dan banyak mangga sedikitnya <span class="math inline">\(2\)</span>?</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Fungsi pembangkitnya adalah
-<span class="math display">\[(1+x+\cdots+x^5)(1+x^2+x^4+\cdots)(x^2+x^3+\cdots)=\frac{1-x^6}{1-x}\cdot\frac{1}{1-x^2}\cdot\frac{x^2}{1-x}.\]</span>
-Kita mencari koefisien <span class="math inline">\(x^{10}\)</span> dari <span class="math inline">\(\dfrac{1-x^6}{(1-x)^2(1-x^2)}\)</span>. Cara langsung yang lebih mudah adalah menjumlahkan menurut banyak jeruk <span class="math inline">\(j\in\{0,2,\ldots,10\}\)</span>: banyak apel <span class="math inline">\(a\)</span> dan mangga <span class="math inline">\(m\)</span> memenuhi <span class="math inline">\(a+m=12-j\)</span> dengan <span class="math inline">\(0\le a\le5\)</span> dan <span class="math inline">\(m\ge2\)</span>, sehingga <span class="math inline">\(a\)</span> dapat bernilai <span class="math inline">\(0,\ldots,\min(5,10-j)\)</span>. Untuk <span class="math inline">\(j=0,2,4,6,8,10\)</span>, banyak pilihan <span class="math inline">\(a\)</span> berturut-turut <span class="math inline">\(6,6,6,5,3,1\)</span>. Jadi banyak caranya <span class="math inline">\(27\)</span>.</p>
-</details>
-</div>
-<p>Contoh ini memperlihatkan bahwa fungsi pembangkit merumuskan persoalan secara seragam; untuk menghitung koefisiennya kita kembali memakai teknik penjabaran pada bagian sebelumnya atau, untuk soal kecil, penjumlahan langsung.</p>
-<h2>Fungsi Pembangkit Eksponensial</h2>
-<p class="lead">Untuk susunan yang urutannya diperhatikan, faktor <span class="math inline">\(k!\)</span> muncul secara alami. Fungsi pembangkit eksponensial menyerap faktor tersebut.</p>
-<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Fungsi pembangkit eksponensial)</p>
-<p><b>Fungsi pembangkit eksponensial</b> dari barisan <span class="math inline">\(a_0,a_1,\ldots\)</span> adalah
-<span class="math display">\[\hat A(x)=\sum_{k=0}^{\infty}a_k\frac{x^k}{k!}.\]</span></p>
-</div>
-<p>Sebagai contoh, barisan <span class="math inline">\(1,1,1,\ldots\)</span> memiliki fungsi pembangkit eksponensial <span class="math inline">\(e^x\)</span>, barisan <span class="math inline">\(a^k\)</span> memiliki <span class="math inline">\(e^{ax}\)</span>, dan barisan <span class="math inline">\(P(n,k)=n!/(n-k)!\)</span> untuk <span class="math inline">\(n\)</span> tetap memiliki <span class="math inline">\((1+x)^n\)</span>. Hasil kali dua fungsi pembangkit eksponensial <span class="math inline">\(\hat A(x)\hat B(x)\)</span> membangkitkan <b>konvolusi binomial</b>
-<span class="math display">\[c_k=\sum_{i=0}^{k}\binom ki a_ib_{k-i},\]</span>
-karena <span class="math inline">\(\dfrac{x^i}{i!}\cdot\dfrac{x^{k-i}}{(k-i)!}=\dbinom ki\dfrac{x^k}{k!}\)</span>. Tafsiran kombinatorialnya adalah memilih <span class="math inline">\(i\)</span> dari <span class="math inline">\(k\)</span> posisi untuk objek jenis pertama, lalu mengisi posisi-posisi sisanya dengan objek jenis kedua.</p>
-<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p>
-<p>Berapa banyak untai dengan panjang <span class="math inline">\(k\)</span> atas huruf <span class="math inline">\(\{a,b,c\}\)</span> yang memuat huruf <span class="math inline">\(a\)</span> dalam jumlah genap?</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Huruf <span class="math inline">\(a\)</span> muncul sebanyak bilangan genap, sehingga faktornya adalah <span class="math inline">\(1+\dfrac{x^2}{2!}+\dfrac{x^4}{4!}+\cdots=\dfrac{e^x+e^{-x}}{2}\)</span>. Huruf <span class="math inline">\(b\)</span> dan <span class="math inline">\(c\)</span> bebas, masing-masing dengan faktor <span class="math inline">\(e^x\)</span>. Fungsi pembangkit eksponensialnya adalah
-<span class="math display">\[\frac{e^x+e^{-x}}{2}\,e^{2x}=\frac{e^{3x}+e^{x}}{2}=\sum_{k\ge0}\frac{3^k+1}{2}\cdot\frac{x^k}{k!}.\]</span>
-Jadi banyak untai yang dimaksud adalah <span class="math inline">\(\dfrac{3^k+1}{2}\)</span>. Untuk <span class="math inline">\(k=2\)</span>, misalnya, ada <span class="math inline">\(5\)</span> untai: <span class="math inline">\(aa,bb,bc,cb,cc\)</span>.</p>
-</details>
-</div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
-<div class="box soal"><p class="lb">Soal 1–5: Fungsi pembangkit biasa</p><ol start="1"><li>Tentukan fungsi pembangkit dalam bentuk tertutup dari barisan (a) <span class="math inline">\(0,0,1,1,1,\ldots\)</span>; (b) <span class="math inline">\(1,-1,1,-1,\ldots\)</span>; (c) <span class="math inline">\(0,1,0,0,1,0,0,1,\ldots\)</span>; (d) <span class="math inline">\(3,6,12,24,\ldots\)</span>.</li><li>Tentukan barisan yang dibangkitkan oleh (a) <span class="math inline">\((1+x)^5+(1-x)^5\)</span>; (b) <span class="math inline">\(\dfrac{x^4}{1-x}\)</span>; (c) <span class="math inline">\(\dfrac{1}{1-x^3}\)</span>; (d) <span class="math inline">\(\dfrac{2-3x}{1-x}\)</span>.</li><li>Tentukan fungsi pembangkit dari barisan <span class="math inline">\(a_k=k^2\)</span> dan <span class="math inline">\(a_k=k(k-1)\)</span>.</li><li>Tentukan fungsi pembangkit dari barisan <span class="math inline">\(a_k=2^k+3^k\)</span>, lalu dari jumlah parsialnya.</li><li>Buktikan secara formal bahwa <span class="math inline">\(\dfrac1{(1-x)^2}=\sum_{k\ge0}(k+1)x^k\)</span> dengan menunjukkan bahwa <span class="math inline">\((1-x)^2\sum(k+1)x^k=1\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 6–10: Operasi dan konvolusi</p><ol start="6"><li>Jika <span class="math inline">\(A(x)\)</span> membangkitkan <span class="math inline">\(a_k\)</span>, tentukan barisan yang dibangkitkan oleh <span class="math inline">\((1-x)A(x)\)</span>, <span class="math inline">\(A(x)^2\)</span>, dan <span class="math inline">\(A(-x)\)</span>.</li><li>Gunakan fungsi pembangkit untuk menghitung <span class="math inline">\(\sum_{i=0}^{n}i(i+1)\)</span>.</li><li>Tunjukkan dengan konvolusi bahwa <span class="math inline">\(\displaystyle\sum_{i=0}^{k}\binom mi\binom n{k-i}=\binom{m+n}k\)</span>.</li><li>Tentukan koefisien <span class="math inline">\(x^{k}\)</span> dari <span class="math inline">\(\dfrac{1}{(1-x)(1-2x)}\)</span> dengan dua cara: konvolusi dan pecahan parsial.</li><li>Barisan <span class="math inline">\(a_k\)</span> memiliki fungsi pembangkit <span class="math inline">\(\dfrac{1+x}{1-3x}\)</span>. Tentukan rumus eksplisit <span class="math inline">\(a_k\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 11–15: Teorema binomial yang diperluas</p><ol start="11"><li>Hitung <span class="math inline">\(\binom{-3}{4}\)</span>, <span class="math inline">\(\binom{1/2}{3}\)</span>, dan <span class="math inline">\(\binom{-1/2}{2}\)</span>.</li><li>Tentukan koefisien <span class="math inline">\(x^{8}\)</span> dari <span class="math inline">\(\dfrac1{(1+x)^4}\)</span> dan dari <span class="math inline">\(\dfrac{x^3}{(1-3x)^2}\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\binom{-1/2}{k}=\left(-\tfrac14\right)^k\binom{2k}k\)</span>, lalu simpulkan penjabaran <span class="math inline">\(\dfrac1{\sqrt{1-4x}}\)</span>.</li><li>Tentukan koefisien <span class="math inline">\(x^{15}\)</span> dari <span class="math inline">\((x^3+x^4+x^5+\cdots)^4\)</span>.</li><li>Tentukan koefisien <span class="math inline">\(x^{20}\)</span> dari <span class="math inline">\((1+x+x^2+\cdots+x^{10})^3\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 16–20: Kombinasi dan fungsi pembangkit eksponensial</p><ol start="16"><li>Tuliskan fungsi pembangkit untuk banyak cara memilih <span class="math inline">\(r\)</span> bola dari <span class="math inline">\(4\)</span> bola merah identik, <span class="math inline">\(5\)</span> bola biru identik, dan <span class="math inline">\(6\)</span> bola hijau identik, lalu hitung untuk <span class="math inline">\(r=10\)</span>.</li><li>Berapa banyak penyelesaian bilangan bulat dari <span class="math inline">\(e_1+e_2+e_3=17\)</span> dengan <span class="math inline">\(2\le e_1\le5\)</span>, <span class="math inline">\(3\le e_2\le6\)</span>, dan <span class="math inline">\(4\le e_3\le7\)</span>? Gunakan fungsi pembangkit.</li><li>Tentukan fungsi pembangkit eksponensial dari barisan <span class="math inline">\(1,2,4,8,\ldots\)</span> dan dari barisan <span class="math inline">\(0,1,0,1,\ldots\)</span>.</li><li>Berapa banyak untai dengan panjang <span class="math inline">\(k\)</span> atas huruf <span class="math inline">\(\{a,b,c,d\}\)</span> yang memuat huruf <span class="math inline">\(a\)</span> dan huruf <span class="math inline">\(b\)</span> masing-masing dalam jumlah genap?</li><li>Berapa banyak untai dengan panjang <span class="math inline">\(k\)</span> atas huruf <span class="math inline">\(\{a,b,c\}\)</span> yang memuat sedikitnya satu huruf <span class="math inline">\(a\)</span>? Jawab dengan fungsi pembangkit eksponensial lalu periksa dengan komplemen.</li></ol></div>
-<p class="note">Rujukan pada referensi utama: Rosen (2019), Subbab 8.4; Chen dan Koh (1992), Subbab 5.1 dan 5.4.</p>
+<div class="box soal"><p class="lb">Soal 1–13</p>
+<ol start="1">
+<li><p>Tentukan fungsi pembangkit biasa dari barisan berikut, dan sederhanakan (jika mungkin)</p>
+<ol type="i">
+<li><p><span class="math inline">\((0,0,0,1,1,1,\dots)\)</span></p></li>
+<li><p><span class="math inline">\((\frac{1}{3!},\frac{1}{4!},\frac{1}{5!},\dots)\)</span></p></li>
+<li><p><span class="math inline">\((C(m,0),C(m,1),C(m,2),\dots, C(m,m))\)</span> untuk setiap bilangan asli <span class="math inline">\(m\)</span>.</p></li>
+</ol></li>
+<li><p>Tentukan fungsi pembangkit eksponensial dari barisan berikut, dan sederhanakan (jika mungkin)</p>
+<ol type="i">
+<li><p><span class="math inline">\((3,3,3,3,3,\dots)\)</span></p></li>
+<li><p><span class="math inline">\((3,1,3,1,3,1,\dots)\)</span></p></li>
+<li><p><span class="math inline">\((P(m,0),P(m,1),P(m,2),\dots,P(m,m))\)</span> untuk setiap bilangan asli <span class="math inline">\(m\)</span>.</p></li>
+</ol></li>
+<li><p>Misalkan <span class="math inline">\(P(x)\)</span> adalah fungsi pembangkit biasa dari <span class="math inline">\((a_n)\)</span>. Tentukan <span class="math inline">\(a_n\)</span>!</p>
+<ol type="i">
+<li><p><span class="math inline">\(P(x) = 1 + \dfrac{1}{1-x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{x^5}{1-8x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{2}{1-x} + 3x^2 + 6x + 1\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = 2x + e^2\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{1}{1-3x} + \dfrac{4x}{1-x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \frac{1+x+x^2+x^3}{1-x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = (1+10x^2)(1+2x+3x^2+4x^3+\dots)\)</span></p></li>
+</ol></li>
+<li><p>Misalkan <span class="math inline">\(P(x)\)</span> adalah fungsi pembangkit eksponensial dari <span class="math inline">\((a_n)\)</span>. Tentukan <span class="math inline">\(a_n!\)</span></p>
+<ol type="i">
+<li><p><span class="math inline">\(P(x) = 5 + 5x + 5x^2 + 5x^3 + \dots\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = e^x + e^{4x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{1}{1-4x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{e^{5x}}{2-3x}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{1+2x+x^2}{e^{3x}}\)</span></p></li>
+<li><p><span class="math inline">\(P(x) = \dfrac{1+e^x}{(1+x-6x^2)}\)</span></p></li>
+</ol></li>
+<li><p>Cari konvolusi dari pasangan barisan berikut!</p>
+<ol type="i">
+<li><p><span class="math inline">\((1,1,1,1,\dots)\)</span> dan <span class="math inline">\((1,1,1,1,\dots)\)</span></p></li>
+<li><p><span class="math inline">\((1,1,1,1,\dots)\)</span> dan <span class="math inline">\((0,1,2,3,\dots)\)</span></p></li>
+<li><p><span class="math inline">\((1,1,1,0,0,\dots)\)</span> dan <span class="math inline">\((0,1,2,3,\dots)\)</span></p></li>
+<li><p><span class="math inline">\((0,0,0,1,0,0,\dots)\)</span> dan <span class="math inline">\((6,7,8,9,\dots)\)</span></p></li>
+</ol></li>
+<li><p>Untuk setiap fungsi pembangkit berikut, berikan rumus tertutup untuk barisan yang ditentukannya.</p>
+<ol type="a">
+<li><p><span class="math inline">\((3x - 4)^3\)</span></p></li>
+<li><p><span class="math inline">\((x^3 + 1)^3\)</span></p></li>
+<li><p><span class="math inline">\(1/(1 - 5x)\)</span></p></li>
+<li><p><span class="math inline">\(x^3/(1 + 3x)\)</span></p></li>
+<li><p><span class="math inline">\(x^2 + 3x + 7 + (1/(1 - x^2))\)</span></p></li>
+<li><p><span class="math inline">\((x^4/(1 - x^4)) - x^3 - x^2 - x - 1\)</span></p></li>
+<li><p><span class="math inline">\(x^2/(1 - x)^2\)</span></p></li>
+<li><p><span class="math inline">\(2e^{2x}\)</span></p></li>
+</ol></li>
+<li><p>Untuk setiap fungsi pembangkit berikut, berikan rumus tertutup untuk barisan yang ditentukannya.</p>
+<ol type="a">
+<li><p><span class="math inline">\((x^2 + 1)^3\)</span></p></li>
+<li><p><span class="math inline">\((3x - 1)^3\)</span></p></li>
+<li><p><span class="math inline">\(1/(1 - 2x^2)\)</span></p></li>
+<li><p><span class="math inline">\(x^2/(1 - x)^3\)</span></p></li>
+<li><p><span class="math inline">\(x - 1 + (1/(1 - 3x))\)</span></p></li>
+<li><p><span class="math inline">\((1 + x^3)/(1 + x)^3\)</span></p></li>
+<li><p><span class="math inline">\(x/(1 + x + x^2)\)</span></p></li>
+<li><p><span class="math inline">\(e^{3x^2} - 1\)</span></p></li>
+</ol></li>
+<li><p>Tentukan koefisien dari <span class="math inline">\(x^{10}\)</span> dalam deret pangkat dari masing-masing fungsi berikut.</p>
+<ol type="a">
+<li><p><span class="math inline">\((1 + x^5 + x^{10} + x^{15} + \dots)^3\)</span></p></li>
+<li><p><span class="math inline">\((x^3 + x^4 + x^5 + x^6 + x^7 + \dots)^3\)</span></p></li>
+<li><p><span class="math inline patah">\((x^4 + x^5 + x^6)(x^3 + x^4 + x^5 + x^6 + x^7)(1 + x + x^2 + x^3 + x^4 + \dots)\)</span></p></li>
+<li><p><span class="math inline patah">\((x^2 + x^4 + x^6 + x^8 + \dots)(x^3 + x^6 + x^9 + \dots)(x^4 + x^8 + x^{12} + \dots)\)</span></p></li>
+<li><p><span class="math inline patah">\((1 + x^2 + x^4 + x^6 + x^8 + \dots)(1 + x^4 + x^8 + x^{12} + \dots)(1 + x^6 + x^{12} + x^{18} + \dots)\)</span></p></li>
+</ol></li>
+<li><p>Tentukan koefisien dari <span class="math inline">\(x^9\)</span> dalam deret pangkat dari masing-masing fungsi berikut.</p>
+<ol type="a">
+<li><p><span class="math inline">\((1 + x^3 + x^6 + x^9 + \dots)^3\)</span></p></li>
+<li><p><span class="math inline">\((x^2 + x^3 + x^4 + x^5 + x^6 + \dots)^3\)</span></p></li>
+<li><p><span class="math inline">\((x^3 + x^5 + x^6)(x^3 + x^4)(x + x^2 + x^3 + x^4 + \dots)\)</span></p></li>
+<li><p><span class="math inline">\((x + x^4 + x^7 + x^{10} + \dots)(x^2 + x^4 + x^6 + x^8 + \dots)\)</span></p></li>
+<li><p><span class="math inline">\((1 + x + x^2)^3\)</span></p></li>
+</ol></li>
+<li><p>Tentukan koefisien dari <span class="math inline">\(x^{10}\)</span> dalam deret pangkat dari masing-masing fungsi berikut.</p>
+<ol type="a">
+<li><p><span class="math inline">\(1/(1 - 2x)\)</span></p></li>
+<li><p><span class="math inline">\(1/(1 + x)^2\)</span></p></li>
+<li><p><span class="math inline">\(1/(1 - x)^3\)</span></p></li>
+<li><p><span class="math inline">\(1/(1 + 2x)^4\)</span></p></li>
+<li><p><span class="math inline">\(x^4/(1 - 3x)^3\)</span></p></li>
+</ol></li>
+<li><p>Jika <span class="math inline">\(G(x)\)</span> adalah fungsi pembangkit untuk barisan <span class="math inline">\(\{a_k\}\)</span>, apa fungsi pembangkit untuk masing-masing barisan berikut?</p>
+<ol type="a">
+<li><p><span class="math inline">\(2a_0, 2a_1, 2a_2, 2a_3, \dots\)</span></p></li>
+<li><p><span class="math inline">\(0, a_0, a_1, a_2, a_3, \dots\)</span> (asumsikan suku-suku mengikuti pola dari semua suku kecuali suku pertama)</p></li>
+<li><p><span class="math inline">\(0, 0, 0, 0, a_2, a_3, \dots\)</span> (asumsikan suku-suku mengikuti pola dari semua suku kecuali empat suku pertama)</p></li>
+<li><p><span class="math inline">\(a_2, a_3, a_4, \dots\)</span></p></li>
+<li><p><span class="math inline">\(a_1, 2a_2, 3a_3, 4a_4, \dots\)</span> [<em>Petunjuk: Diperlukan kalkulus di sini.</em>]</p></li>
+<li><p><span class="math inline patah">\(a_0^2,\allowbreak  2a_0a_1,\allowbreak  a_1^2 + 2a_0a_2,\allowbreak  2a_0a_3 + 2a_1a_2,\allowbreak  2a_0a_4 + 2a_1a_3 + a_2^2,\allowbreak  \dots\)</span></p></li>
+</ol></li>
+<li><p>Tentukan barisan yang masing-masing fungsi berikut merupakan fungsi pembangkit eksponensialnya.</p>
+<ol type="a">
+<li><p><span class="math inline">\(f(x) = e^{-x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = 3x^{2x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{3x} - 3e^{2x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = (1 - x) + e^{-2x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{-2x} - (1/(1 - x))\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{-3x} - (1 + x) + (1/(1 - 2x))\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{x^2}\)</span></p></li>
+</ol></li>
+<li><p>Tentukan barisan yang masing-masing fungsi berikut merupakan fungsi pembangkit eksponensialnya.</p>
+<ol type="a">
+<li><p><span class="math inline">\(f(x) = e^{3x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = 2e^{-3x+1}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{4x} + e^{-4x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = (1 + 2x) + e^{3x}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^x - (1/(1 + x))\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = xe^x\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{x^3}\)</span></p></li>
+</ol></li>
+</ol>
+</div>

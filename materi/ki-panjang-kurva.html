@@ -1,84 +1,159 @@
 <p class="intro">Panjang ruas garis mudah dihitung dengan teorema Pythagoras, tetapi panjang lengkung kurva tidak. Bab ini mendekati kurva dengan rangkaian ruas garis pendek, menjumlahkan panjangnya, lalu mengambil limit. Hasilnya adalah rumus integral untuk panjang kurva, yang berlaku bagi semua kurva yang cukup mulus.</p>
-<h2>Rumus Panjang Kurva</h2>
-<p class="lead">Kita mulai dengan mendekati kurva oleh sebuah poligon, lalu menuliskan panjang poligon sebagai jumlah Riemann.</p>
-<p>Misalkan kurva <span class="math inline">\(y=f(x)\)</span> untuk <span class="math inline">\(a\le x\le b\)</span>. Bagi <span class="math inline">\([a,b]\)</span> dengan partisi <span class="math inline">\(a=x_0\lt x_1\lt\cdots\lt x_n=b\)</span>, lalu hubungkan titik-titik <span class="math inline">\(P_k=(x_k,f(x_k))\)</span> dengan ruas garis. Panjang ruas dari <span class="math inline">\(P_{k-1}\)</span> ke <span class="math inline">\(P_k\)</span> adalah
-<span class="math display">\[\sqrt{(\Delta x_k)^2+(\Delta y_k)^2},\qquad\Delta y_k=f(x_k)-f(x_{k-1}).\]</span></p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki11-1.svg" alt="Kurva yang didekati oleh poligon dengan lima ruas garis; satu ruas ditandai dengan Δx dan Δy"><figcaption>Panjang kurva didekati oleh panjang poligon yang menghubungkan titik-titik pada kurva.</figcaption></figure>
-<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan, Teorema Nilai Rata-Rata menjamin adanya <span class="math inline">\(c_k\in(x_{k-1},x_k)\)</span> dengan <span class="math inline">\(\Delta y_k=f'(c_k)\,\Delta x_k\)</span>. Akibatnya panjang ruas ke-<span class="math inline">\(k\)</span> sama dengan
-<span class="math display">\[\sqrt{1+\bigl[f'(c_k)\bigr]^2}\;\Delta x_k.\]</span>
-Panjang poligon adalah jumlah Riemann bagi fungsi <span class="math inline">\(\sqrt{1+(f')^2}\)</span>. Jika <span class="math inline">\(f'\)</span> kontinu, jumlah tersebut menuju integralnya ketika norma partisi menuju nol.</p>
-<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Kurva mulus)</p>
-<p>Fungsi <span class="math inline">\(f\)</span> disebut <b>mulus</b> pada <span class="math inline">\([a,b]\)</span> apabila turunannya <span class="math inline">\(f'\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>. Grafik fungsi mulus disebut kurva mulus.</p>
+<h2>Panjang Kurva <span class="math inline">\(y=f(x)\)</span></h2>
+<h3>Menghampiri Kurva dengan Garis Patah</h3>
+<p>Misalkan <span class="math inline">\(f\)</span> mempunyai turunan yang kontinu pada <span class="math inline">\([a,b]\)</span>. Akan dicari panjang kurva <span class="math inline">\(y=f(x)\)</span> dari <span class="math inline">\(x=a\)</span> sampai <span class="math inline">\(x=b\)</span>.</p>
+<ul>
+<li><p>Partisi <span class="math inline">\([a,b]\)</span> dengan <span class="math inline">\(a=x_0&lt;x_1&lt;\cdots&lt;x_n=b\)</span>. Titik <span class="math inline">\(P_k(x_k,y_k)\)</span> terletak pada kurva.</p></li>
+<li><p>Hubungkan titik-titik itu menjadi <strong>garis patah</strong>.</p></li>
+<li><p>Panjang garis patah mendekati panjang kurva jika partisinya makin halus.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="263" src="fig/pki14-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Panjang Satu Ruas</h3>
+<p>Panjang ruas dari <span class="math inline">\(P_{k-1}\)</span> ke <span class="math inline">\(P_k\)</span> adalah <span class="math display">\[L_k=\sqrt{(\Delta x_k)^2+(\Delta y_k)^2}.\]</span> Menurut <strong>Teorema Nilai Rata-Rata</strong>, terdapat <span class="math inline">\(c_k\)</span> di antara <span class="math inline">\(x_{k-1}\)</span> dan <span class="math inline">\(x_k\)</span> sehingga <span class="math inline">\(\Delta y_k=f&#39;(c_k)\,\Delta x_k\)</span>. Jadi, <span class="math display">\[\begin{aligned}
+                L_k&amp;=\sqrt{(\Delta x_k)^2+(f&#39;(c_k)\Delta x_k)^2}\\
+                &amp;=\sqrt{1+[f&#39;(c_k)]^2}\;\Delta x_k.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="189" src="fig/pki14-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Definisi Panjang Kurva</h3>
+<p>Jumlahkan semua ruas dan ambil limitnya: <span class="math display">\[\sum_{k=1}^nL_k=\sum_{k=1}^n\sqrt{1+[f&#39;(c_k)]^2}\;\Delta x_k\quad\longrightarrow\quad\int_a^b\sqrt{1+[f&#39;(x)]^2}\,dx.\]</span></p>
+<div class="box def"><p class="lb" id="definisi-14-1">Definisi 14.1 (Panjang Kurva)</p><p>Jika <span class="math inline">\(f&#39;\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka <strong>panjang kurva</strong> (panjang busur) <span class="math inline">\(y=f(x)\)</span> dari titik <span class="math inline">\(A=(a,f(a))\)</span> ke titik <span class="math inline">\(B=(b,f(b))\)</span> adalah <span class="math display">\[L=\int_a^b\sqrt{1+[f&#39;(x)]^2}\,dx=\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx.\]</span></p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1 (Panjang kurva)</p>
-<p>Jika <span class="math inline">\(f\)</span> mulus pada <span class="math inline">\([a,b]\)</span>, panjang kurva <span class="math inline">\(y=f(x)\)</span> dari <span class="math inline">\(x=a\)</span> sampai <span class="math inline">\(x=b\)</span> adalah
-<span class="math display">\[L=\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx.\]</span></p>
+<h3>Panjang Kurva: Contoh Pertama</h3>
+<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p><p>Tentukan panjang kurva <span class="math inline">\(y=\dfrac{4\sqrt2}3x^{3/2}-1\)</span>, <span class="math inline">\(0\leq x\leq1\)</span>.</p>
 </div>
-<p>Integran rumus ini memuat akar kuadrat, sehingga kebanyakan integral panjang kurva sulit dihitung secara eksak. Contoh-contoh di buku ajar biasanya dipilih agar <span class="math inline">\(1+(f')^2\)</span> menjadi bentuk yang akarnya sederhana.</p>
-<p class="lead">Contoh pertama adalah kurva yang integral panjangnya langsung dapat dihitung dengan substitusi sederhana.</p>
-<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
-<p>Tentukan panjang kurva <span class="math inline">\(y=\tfrac23x^{3/2}\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Turunannya <span class="math inline">\(y'=x^{1/2}\)</span>, sehingga <span class="math inline">\(1+(y')^2=1+x\)</span>. Maka
-<span class="math display">\[L=\int_0^3\sqrt{1+x}\,dx=\left[\frac23(1+x)^{3/2}\right]_0^3=\frac23(8-1)=\frac{14}{3}.\]</span></p>
+<p>Turunannya <span class="math inline">\(\dfrac{dy}{dx}=\dfrac{4\sqrt2}3\cdot\dfrac32x^{1/2}=2\sqrt2\,x^{1/2}\)</span>, jadi <span class="math inline">\(\left(\dfrac{dy}{dx}\right)^2=8x\)</span>.</p>
+<figure class="tzf"><img class="tz" width="214" src="fig/pki14-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\begin{aligned}
+        L&amp;=\int_0^1\sqrt{1+8x}\,dx=\left[\,\frac23\cdot\frac18(1+8x)^{3/2}\,\right]_{0}^{1}=\frac{13}6\approx2{,}17
+    
+\end{aligned}\]</span> Bandingkan dengan ruas garis <span class="math inline">\(AB\)</span>: <span class="math inline">\(\sqrt{1^2+(1{,}89)^2}\approx2{,}14\)</span>, sedikit lebih pendek.</p>
 </details>
+<h3>Panjang Kurva: Contoh Kedua (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p><p>Tentukan panjang <span class="math inline">\(f(x)=\frac{x^3}{12}+\frac1x\)</span>, <span class="math inline">\(1\leq x\leq4\)</span>.</p>
 </div>
-<p class="lead">Pada contoh berikut, <span class="math inline">\(1+(y')^2\)</span> ternyata merupakan kuadrat sempurna. Pola ini sering dimanfaatkan dalam soal panjang kurva.</p>
-<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
-<p>Tentukan panjang kurva <span class="math inline">\(y=\dfrac{x^3}{6}+\dfrac{1}{2x}\)</span> dari <span class="math inline">\(x=1\)</span> sampai <span class="math inline">\(x=2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Turunannya <span class="math inline">\(y'=\dfrac{x^2}{2}-\dfrac{1}{2x^2}\)</span>. Kuadratkan:
-<span class="math display">\[(y')^2=\frac{x^4}{4}-\frac12+\frac{1}{4x^4},\qquad 1+(y')^2=\frac{x^4}{4}+\frac12+\frac{1}{4x^4}=\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)^2.\]</span>
-Karena bentuk di dalam kurung positif, akarnya adalah bentuk itu sendiri:
-<span class="math display">\[L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx=\left[\frac{x^3}{6}-\frac{1}{2x}\right]_1^2=\left(\frac43-\frac14\right)-\left(\frac16-\frac12\right)=\frac{17}{12}.\]</span></p>
+<p>Turunannya <span class="math inline">\(f&#39;(x)=\dfrac{x^2}4-\dfrac1{x^2}\)</span>. Jadi, <span class="math display">\[\begin{aligned}
+                1+[f&#39;(x)]^2&amp;=1+\left(\frac{x^2}4-\frac1{x^2}\right)^2\\
+                &amp;=1+\left(\frac{x^4}{16}-\frac12+\frac1{x^4}\right)\\
+                &amp;=\frac{x^4}{16}+\frac12+\frac1{x^4}=\left(\frac{x^2}4+\frac1{x^2}\right)^2.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="198" src="fig/pki14-004.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Panjang Kurva: Contoh Kedua (2/2)</h3>
+<p>Karena <span class="math inline">\(1+[f&#39;(x)]^2\)</span> berupa kuadrat sempurna, akarnya langsung hilang: <span class="math display">\[\begin{aligned}
+        L&amp;=\int_1^4\sqrt{1+[f&#39;(x)]^2}\,dx=\int_1^4\left(\frac{x^2}4+\frac1{x^2}\right)dx\\
+        &amp;=\left[\,\frac{x^3}{12}-\frac1x\,\right]_{1}^{4}=\left(\frac{64}{12}-\frac14\right)-\left(\frac1{12}-1\right)=\frac{72}{12}=6.
+    
+\end{aligned}\]</span></p>
+<div class="box cat"><p class="lb">Catatan 14.1 (Pola yang sering muncul)</p><p>Jika <span class="math inline">\(f&#39;(x)=g(x)-\dfrac1{4g(x)}\)</span>, maka <span class="math inline">\(1+[f&#39;(x)]^2=\left(g(x)+\dfrac1{4g(x)}\right)^2\)</span>. Banyak soal panjang kurva dirancang dengan pola ini.</p>
 </div>
-<h2>Kurva sebagai Fungsi dari <i>y</i></h2>
-<p class="lead">Jika kurva lebih mudah dinyatakan dalam bentuk <span class="math inline">\(x=g(y)\)</span>, peran <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> cukup dipertukarkan.</p>
-<div class="box thm"><p class="lb" id="teorema-10-2">Teorema 10.2 (Panjang kurva terhadap y)</p>
-<p>Jika <span class="math inline">\(g\)</span> mulus pada <span class="math inline">\([c,d]\)</span>, panjang kurva <span class="math inline">\(x=g(y)\)</span> dari <span class="math inline">\(y=c\)</span> sampai <span class="math inline">\(y=d\)</span> adalah
-<span class="math display">\[L=\int_c^d\sqrt{1+\left(\frac{dx}{dy}\right)^2}\,dy.\]</span></p>
+<h3>Kurva dengan Fungsi Eksponensial</h3>
+<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p><p>Tentukan panjang kurva <span class="math inline">\(y=\frac12(e^x+e^{-x})\)</span>, <span class="math inline">\(0\leq x\leq2\)</span>.</p>
 </div>
-<p class="lead">Contoh berikut memakai pola kuadrat sempurna yang serupa, kali ini untuk fungsi eksponensial.</p>
-<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
-<p>Tentukan panjang kurva <span class="math inline">\(x=\tfrac12\left(e^y+e^{-y}\right)\)</span> dari <span class="math inline">\(y=0\)</span> sampai <span class="math inline">\(y=\ln2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Turunannya <span class="math inline">\(\dfrac{dx}{dy}=\tfrac12\left(e^y-e^{-y}\right)\)</span>. Maka
-<span class="math display">\[1+\left(\frac{dx}{dy}\right)^2=1+\frac{e^{2y}-2+e^{-2y}}{4}=\frac{e^{2y}+2+e^{-2y}}{4}=\left(\frac{e^y+e^{-y}}{2}\right)^2.\]</span>
-Jadi
-<span class="math display">\[L=\int_0^{\ln2}\frac{e^y+e^{-y}}{2}\,dy=\left[\frac{e^y-e^{-y}}{2}\right]_0^{\ln2}=\frac{2-\tfrac12}{2}=\frac34.\]</span></p>
+<p>Turunannya <span class="math inline">\(\dfrac{dy}{dx}=\dfrac12(e^x-e^{-x})\)</span>. Jadi, <span class="math display">\[\begin{aligned}
+                1+\left(\frac{dy}{dx}\right)^2&amp;=1+\frac14\left(e^{2x}-2+e^{-2x}\right)\\
+                &amp;=\frac14\left(e^{2x}+2+e^{-2x}\right)=\left[\frac12(e^x+e^{-x})\right]^2.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="159" src="fig/pki14-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[L=\int_0^2\frac12(e^x+e^{-x})\,dx=\frac12\left[\,e^x-e^{-x}\,\right]_{0}^{2}=\frac12(e^2-e^{-2})\approx3{,}63\]</span></p>
 </details>
+<h2>Kurva dengan <span class="math inline">\(dy/dx\)</span> Tak Kontinu</h2>
+<h3>Rumus Panjang untuk <span class="math inline">\(x=g(y)\)</span></h3>
+<p>Jika <span class="math inline">\(\dfrac{dy}{dx}\)</span> tidak ada di suatu titik pada kurva, <span class="math inline">\(\dfrac{dx}{dy}\)</span> mungkin masih ada. Nyatakan <span class="math inline">\(x\)</span> sebagai fungsi dari <span class="math inline">\(y\)</span>.</p>
+<div class="box blk">
+<p><strong>Panjang kurva <span class="math inline">\(x=g(y)\)</span>, <span class="math inline">\(c\leq y\leq d\)</span></strong></p>
+<p>Jika <span class="math inline">\(g&#39;\)</span> kontinu pada <span class="math inline">\([c,d]\)</span>, panjang kurva <span class="math inline">\(x=g(y)\)</span> dari <span class="math inline">\(A=(g(c),c)\)</span> ke <span class="math inline">\(B=(g(d),d)\)</span> adalah <span class="math display">\[L=\int_c^d\sqrt{1+\left(\frac{dx}{dy}\right)^2}\,dy=\int_c^d\sqrt{1+[g&#39;(y)]^2}\,dy.\]</span></p>
 </div>
-<p class="lead">Memandang kurva sebagai fungsi dari <span class="math inline">\(y\)</span> juga menolong ketika <span class="math inline">\(dy/dx\)</span> tidak terdefinisi di salah satu titik pada interval.</p>
-<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
-<p>Tentukan panjang kurva <span class="math inline">\(y=x^{2/3}\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=8\)</span>.</p>
+<h3>Integral terhadap <span class="math inline">\(y\)</span>: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p><p>Tentukan panjang kurva <span class="math inline">\(y=\left(\dfrac x2\right)^{2/3}\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=2\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Turunannya <span class="math inline">\(dy/dx=\tfrac23x^{-1/3}\)</span> tidak terdefinisi di <span class="math inline">\(x=0\)</span>, sehingga rumus terhadap <span class="math inline">\(x\)</span> tidak dapat langsung dipakai. Nyatakan kurva sebagai <span class="math inline">\(x=y^{3/2}\)</span> untuk <span class="math inline">\(0\le y\le4\)</span>. Maka <span class="math inline">\(dx/dy=\tfrac32y^{1/2}\)</span> kontinu, dan
-<span class="math display">\[L=\int_0^4\sqrt{1+\frac94y}\,dy=\frac{8}{27}\left[\left(1+\frac94y\right)^{3/2}\right]_0^4=\frac{8}{27}\left(10\sqrt{10}-1\right)\approx9{,}07.\]</span></p>
+<p><span class="math inline">\(\dfrac{dy}{dx}=\dfrac13\left(\dfrac2x\right)^{1/3}\)</span> <strong>tidak terdefinisi</strong> di <span class="math inline">\(x=0\)</span>. Nyatakan <span class="math inline">\(x\)</span> dalam <span class="math inline">\(y\)</span>: <span class="math inline">\(\;x=2y^{3/2}\)</span>, <span class="math inline">\(0\leq y\leq1\)</span>. Turunannya <span class="math inline">\(\dfrac{dx}{dy}=3y^{1/2}\)</span>, kontinu pada <span class="math inline">\([0,1]\)</span>.</p>
+<figure class="tzf"><img class="tz" width="225" src="fig/pki14-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[L=\int_0^1\sqrt{1+9y}\,dy=\left[\,\frac19\cdot\frac23(1+9y)^{3/2}\,\right]_{0}^{1}=\frac2{27}\left(10\sqrt{10}-1\right)\approx2{,}27\]</span></p>
 </details>
+<h2>Rumus Diferensial Panjang Busur</h2>
+<h3>Fungsi Panjang Busur</h3>
+<div class="box def"><p class="lb" id="definisi-14-2">Definisi 14.2 (Fungsi Panjang Busur)</p><p>Jika <span class="math inline">\(f&#39;\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, <strong>fungsi panjang busur</strong> mengukur panjang kurva <span class="math inline">\(y=f(x)\)</span> dari titik awal <span class="math inline">\(P_0(a,f(a))\)</span> ke titik <span class="math inline">\(Q(x,f(x))\)</span>: <span class="math display">\[s(x)=\int_a^x\sqrt{1+[f&#39;(t)]^2}\,dt.\]</span></p>
 </div>
-<h2>Fungsi Panjang Busur dan Taksiran Numerik</h2>
-<p class="lead">Jika titik akhir kurva dibiarkan berubah, rumus panjang kurva menghasilkan sebuah fungsi baru.</p>
-<div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2 (Fungsi panjang busur)</p>
-<p>Jika <span class="math inline">\(f\)</span> mulus pada <span class="math inline">\([a,b]\)</span>, <b>fungsi panjang busur</b> dengan titik pangkal <span class="math inline">\((a,f(a))\)</span> adalah
-<span class="math display">\[s(x)=\int_a^x\sqrt{1+\bigl[f'(t)\bigr]^2}\,dt,\qquad a\le x\le b.\]</span></p>
+<ul>
+<li><p>Menurut Teorema Dasar Kalkulus, <span class="math inline">\(\dfrac{ds}{dx}=\sqrt{1+[f&#39;(x)]^2}=\sqrt{1+\left(\dfrac{dy}{dx}\right)^2}\)</span>.</p></li>
+<li><p><strong>Diferensial panjang busur</strong> adalah <span class="math inline">\(ds=\sqrt{1+\left(\dfrac{dy}{dx}\right)^2}\,dx\)</span>.</p></li>
+</ul>
+<h3>Bentuk Singkat <span class="math inline">\(ds\)</span></h3>
+<p>Bentuk yang mudah diingat:</p>
+<div class="box blk">
+<p><strong>Diferensial panjang busur</strong></p>
+<p><span class="math display">\[ds=\sqrt{dx^2+dy^2},\qquad L=\int ds\]</span></p>
 </div>
-<p>Menurut Teorema Fundamental Kalkulus, <span class="math inline">\(ds/dx=\sqrt{1+(dy/dx)^2}\)</span>. Bentuk diferensialnya, <span class="math inline">\(ds=\sqrt{dx^2+dy^2}\)</span>, mudah diingat sebagai "teorema Pythagoras untuk segitiga yang sangat kecil".</p>
-<p class="lead">Untuk kurva pada contoh pertama, fungsi panjang busurnya dapat dituliskan secara eksplisit.</p>
-<div class="box ex"><p class="lb" id="contoh-10-5">Contoh 10.5</p>
-<p>Tentukan fungsi panjang busur kurva <span class="math inline">\(y=\tfrac23x^{3/2}\)</span> dengan titik pangkal di titik asal.</p>
+<p>Rumus ini mencakup kedua rumus sebelumnya:</p>
+<ul>
+<li><p>keluarkan <span class="math inline">\(dx\)</span>: <span class="math inline">\(ds=\sqrt{1+(dy/dx)^2}\,dx\)</span>;</p></li>
+<li><p>keluarkan <span class="math inline">\(dy\)</span>: <span class="math inline">\(ds=\sqrt{1+(dx/dy)^2}\,dy\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="210" src="fig/pki14-007.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Fungsi Panjang Busur: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p><p>Tentukan fungsi panjang busur kurva <span class="math inline">\(f(x)=\dfrac{x^3}{12}+\dfrac1x\)</span> dengan titik awal <span class="math inline">\(A=\left(1,\frac{13}{12}\right)\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dari contoh pertama, integrannya <span class="math inline">\(\sqrt{1+t}\)</span>. Maka
-<span class="math display">\[s(x)=\int_0^x\sqrt{1+t}\,dt=\frac23\left[(1+x)^{3/2}-1\right].\]</span>
-Sebagai pemeriksaan, <span class="math inline">\(s(3)=\tfrac23(8-1)=\tfrac{14}{3}\)</span>, sesuai dengan contoh pertama.</p>
+<p>Dari contoh sebelumnya, <span class="math inline">\(1+[f&#39;(x)]^2=\left(\dfrac{x^2}4+\dfrac1{x^2}\right)^2\)</span>. Jadi, <span class="math display">\[\begin{aligned}
+        s(x)&amp;=\int_1^x\sqrt{1+[f&#39;(t)]^2}\,dt=\int_1^x\left(\frac{t^2}4+\frac1{t^2}\right)dt\\
+        &amp;=\left[\,\frac{t^3}{12}-\frac1t\,\right]_{1}^{x}=\frac{x^3}{12}-\frac1x+\frac{11}{12}.
+    
+\end{aligned}\]</span> Panjang kurva dari <span class="math inline">\(A\)</span> sampai <span class="math inline">\(B=\left(4,\frac{67}{12}\right)\)</span> adalah <span class="math inline">\(s(4)=\frac{4^3}{12}-\frac14+\frac{11}{12}=6\)</span>, sama dengan hasil sebelumnya.</p>
 </details>
-</div>
-<div class="box blk"><p><strong>Taksiran numerik</strong></p>
-<p>Kurva yang sangat sederhana pun dapat menghasilkan integral panjang yang tidak memiliki antiturunan elementer. Misalnya, panjang satu lengkung kurva <span class="math inline">\(y=\sin x\)</span> pada <span class="math inline">\([0,\pi]\)</span> adalah <span class="math inline">\(\int_0^\pi\sqrt{1+\cos^2x}\,dx\)</span>, yang hanya dapat dihitung secara numerik, yaitu sekitar <span class="math inline">\(3{,}8202\)</span>. Untuk integral seperti ini, jumlah Riemann dengan <span class="math inline">\(n\)</span> yang besar atau metode numerik lain memberikan taksiran yang memadai.</p>
-</div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
-<div class="box soal"><p class="lb">Soal 1–10: Menghitung panjang kurva secara eksak</p><ol start="1"><li><span class="math inline">\(y=\tfrac13\left(x^2+2\right)^{3/2}\)</span>, <span class="math inline">\(0\le x\le3\)</span>.</li><li><span class="math inline">\(y=x^{3/2}\)</span>, <span class="math inline">\(0\le x\le4\)</span>.</li><li><span class="math inline">\(y=\tfrac23(x-1)^{3/2}\)</span>, <span class="math inline">\(1\le x\le4\)</span>.</li><li><span class="math inline">\(y=\dfrac{x^5}{10}+\dfrac{1}{6x^3}\)</span>, <span class="math inline">\(1\le x\le2\)</span>.</li><li><span class="math inline">\(y=\dfrac{x^3}{12}+\dfrac1x\)</span>, <span class="math inline">\(1\le x\le2\)</span>.</li><li><span class="math inline">\(y=\ln(\cos x)\)</span>, <span class="math inline">\(0\le x\le\pi/4\)</span>.</li><li><span class="math inline">\(y=\tfrac12\left(e^x+e^{-x}\right)\)</span>, <span class="math inline">\(0\le x\le1\)</span>.</li><li><span class="math inline">\(y=2x^{3/2}\)</span>, <span class="math inline">\(0\le x\le\tfrac13\)</span>.</li><li>Tunjukkan bahwa panjang busur <span class="math inline">\(y=\sqrt{r^2-x^2}\)</span> untuk <span class="math inline">\(0\le x\le r/\sqrt2\)</span> adalah <span class="math inline">\(\pi r/4\)</span>.</li><li>Tunjukkan bahwa rumus panjang kurva untuk garis <span class="math inline">\(y=mx+c\)</span> dari <span class="math inline">\(x=a\)</span> sampai <span class="math inline">\(x=b\)</span> menghasilkan rumus jarak dua titik.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 11–16: Menyusun integral panjang kurva dan menaksirnya</p><ol start="11"><li><span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(0\le x\le1\)</span>; taksir dengan <span class="math inline">\(M_4\)</span>.</li><li><span class="math inline">\(y=\sin x\)</span>, <span class="math inline">\(0\le x\le\pi/2\)</span>; taksir dengan <span class="math inline">\(M_4\)</span>.</li><li><span class="math inline">\(y=e^x\)</span>, <span class="math inline">\(0\le x\le1\)</span>; taksir dengan <span class="math inline">\(M_4\)</span>.</li><li><span class="math inline">\(y=1/x\)</span>, <span class="math inline">\(1\le x\le2\)</span>; taksir dengan <span class="math inline">\(M_4\)</span>.</li><li><span class="math inline">\(y=\ln x\)</span>, <span class="math inline">\(1\le x\le e\)</span>; taksir dengan <span class="math inline">\(M_4\)</span>.</li><li><span class="math inline">\(y=x^3\)</span>, <span class="math inline">\(0\le x\le1\)</span>; taksir dengan <span class="math inline">\(M_4\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 17–20: Teori dan fungsi panjang busur</p><ol start="17"><li>Tentukan fungsi panjang busur kurva <span class="math inline">\(y=x^{3/2}\)</span> dengan titik pangkal <span class="math inline">\((0,0)\)</span>.</li><li>Tunjukkan bahwa kurva <span class="math inline">\(y=f(x)\)</span> dan <span class="math inline">\(y=f(x)+c\)</span> pada <span class="math inline">\([a,b]\)</span> memiliki panjang yang sama.</li><li>Misalkan <span class="math inline">\(f(0)=0\)</span>, <span class="math inline">\(f'\ge0\)</span>, dan panjang kurva <span class="math inline">\(y=f(x)\)</span> dari <span class="math inline">\(0\)</span> sampai <span class="math inline">\(x\)</span> adalah <span class="math inline">\(s(x)=x^2+x\)</span>. Tentukan <span class="math inline">\(f'(x)\)</span>.</li><li>Tunjukkan bahwa panjang kurva mulus <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\([a,b]\)</span> tidak kurang dari <span class="math inline">\(b-a\)</span>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 6.3.</p>
+<div class="box soal"><p class="lb">Soal 1–3: Menghitung Panjang Kurva</p>
+<ol start="1">
+<li><p>Tentukan panjang kurva berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(y=\frac13(x^2+2)^{3/2}\)</span>, <span class="math inline">\(0\leq x\leq3\)</span><br />
+(b) <span class="math inline">\(y=x^{3/2}\)</span>, <span class="math inline">\(0\leq x\leq4\)</span><br />
+(c) <span class="math inline">\(x=\dfrac{y^3}3+\dfrac1{4y}\)</span>, <span class="math inline">\(1\leq y\leq3\)</span></p>
+<p>  </p>
+<p>(d) <span class="math inline">\(x=\dfrac{y^{3/2}}3-y^{1/2}\)</span>, <span class="math inline">\(1\leq y\leq9\)</span><br />
+(e) <span class="math inline">\(x=\dfrac{y^4}4+\dfrac1{8y^2}\)</span>, <span class="math inline">\(1\leq y\leq2\)</span><br />
+(f) <span class="math inline">\(x=\dfrac{y^3}6+\dfrac1{2y}\)</span>, <span class="math inline">\(2\leq y\leq3\)</span></p></li>
+<li><p>Tentukan panjang kurva <span class="math inline">\(y=\displaystyle\int_0^x\sqrt{\cos2t}\,dt\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=\frac\pi4\)</span>.</p></li>
+<li><p>Dengan rumus panjang kurva, tunjukkan bahwa panjang ruas garis <span class="math inline">\(y=3-2x\)</span>, <span class="math inline">\(0\leq x\leq2\)</span>, sama dengan jarak kedua ujungnya.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 4–6: Menerapkan Rumus</p>
+<ol start="4">
+<li><p>Tentukan panjang kurva berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(y=\frac34x^{4/3}-\frac38x^{2/3}+5\)</span>, <span class="math inline">\(1\leq x\leq8\)</span><br />
+(b) <span class="math inline">\(y=\dfrac{x^3}3+x^2+x+\dfrac1{4x+4}\)</span>, <span class="math inline">\(0\leq x\leq2\)</span></p>
+<p>  </p>
+<p>(c) <span class="math inline">\(y=\displaystyle\int_{-2}^x\sqrt{3t^4-1}\,dt\)</span>, <span class="math inline">\(-2\leq x\leq-1\)</span><br />
+(d) <span class="math inline">\(x=\displaystyle\int_0^y\sqrt{\sec^4t-1}\,dt\)</span>, <span class="math inline">\(-\frac\pi4\leq y\leq\frac\pi4\)</span></p></li>
+<li><p>Grafik <span class="math inline">\(x^{2/3}+y^{2/3}=1\)</span> disebut <em>astroid</em>. Tentukan panjangnya dengan menghitung panjang bagian <span class="math inline">\(y=(1-x^{2/3})^{3/2}\)</span>, <span class="math inline">\(\frac{\sqrt2}4\leq x\leq1\)</span>, lalu dikalikan <span class="math inline">\(8\)</span>.</p></li>
+<li><p>Tentukan kurva <span class="math inline">\(y=f(x)\)</span> yang melalui <span class="math inline">\((1,1)\)</span>, dengan <span class="math inline">\(f&#39;(x)&gt;0\)</span>, yang panjangnya dari <span class="math inline">\(x=1\)</span> sampai <span class="math inline">\(x=4\)</span> adalah <span class="math inline">\(\displaystyle L=\int_1^4\sqrt{1+\frac1{4x}}\,dx\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 7–11: Fungsi Panjang Busur</p>
+<ol start="7">
+<li><p>Tentukan fungsi panjang busur <span class="math inline">\(f(x)=2x^{3/2}\)</span> dengan titik awal <span class="math inline">\((0,0)\)</span>. Berapa panjang kurva dari <span class="math inline">\((0,0)\)</span> sampai <span class="math inline">\((1,2)\)</span>?</p></li>
+<li><p>Tentukan fungsi panjang busur kurva <span class="math inline">\(f(x)=\dfrac{x^3}3+x^2+x+\dfrac1{4x+4}\)</span> untuk <span class="math inline">\(x\geq0\)</span> dengan titik awal <span class="math inline">\(\left(0,\frac14\right)\)</span>. Berapa panjang kurva dari <span class="math inline">\(\left(0,\frac14\right)\)</span> sampai <span class="math inline">\(\left(1,\frac{59}{24}\right)\)</span>?</p></li>
+<li><p>Tunjukkan bahwa keliling lingkaran berjari-jari <span class="math inline">\(r\)</span> adalah <span class="math inline">\(2\pi r\)</span> dari <span class="math inline">\(y=\sqrt{r^2-x^2}\)</span>. Mulailah dari <span class="math inline">\(0\leq x\leq\frac r{\sqrt2}\)</span>.</p></li>
+<li><p>Adakah kurva mulus <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\([0,a]\)</span> yang panjangnya selalu <span class="math inline">\(\sqrt2\,a\)</span>? Berikan alasan.</p></li>
+<li><p>Selembar baja bergelombang berpenampang <span class="math inline">\(y=\sin\left(\frac{3\pi}{20}x\right)\)</span>, <span class="math inline">\(0\leq x\leq20\)</span> (inci). Tuliskan integral yang menyatakan lebar lembaran datar yang diperlukan untuk membuatnya.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 12: Benar atau Salah</p>
+<ol start="12">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan.</p>
+<ol>
+<li><p>Panjang kurva <span class="math inline">\(y=f(x)\)</span> dan <span class="math inline">\(y=f(x)+5\)</span> pada <span class="math inline">\([a,b]\)</span> selalu sama.</p></li>
+<li><p>Panjang kurva <span class="math inline">\(y=2f(x)\)</span> selalu dua kali panjang kurva <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\([a,b]\)</span>.</p></li>
+<li><p>Panjang kurva <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\([a,b]\)</span> paling sedikit <span class="math inline">\(b-a\)</span>.</p></li>
+<li><p>Rumus <span class="math inline">\(L=\int_a^b\sqrt{1+[f&#39;(x)]^2}\,dx\)</span> dapat langsung dipakai untuk <span class="math inline">\(y=x^{2/3}\)</span> pada <span class="math inline">\([-1,1]\)</span> sebagai integral biasa.</p></li>
+<li><p>Jika <span class="math inline">\(f(x)=mx+k\)</span>, fungsi panjang busurnya dari <span class="math inline">\(x=a\)</span> adalah <span class="math inline">\(s(x)=(x-a)\sqrt{1+m^2}\)</span>.</p></li>
+</ol></li>
+</ol>
+</div>

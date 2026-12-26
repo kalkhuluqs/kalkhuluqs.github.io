@@ -1,91 +1,202 @@
-<p class="intro">Gagasan memotong benda menjadi bagian-bagian tipis tidak hanya berlaku untuk luas. Sebuah benda pejal juga dapat diiris menjadi lempengan-lempengan tipis yang volumenya mudah ditaksir. Jumlah volume lempengan tersebut adalah jumlah Riemann, dan limitnya adalah integral. Bab ini membahas metode irisan melintang secara umum, lalu dua kasus khususnya untuk benda putar, yaitu <a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cakram</a> dan <a class="xr" href="#ki-volume-irisan/teorema-8-2" title="Teorema 8.2, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cincin</a>.</p>
-<h2>Volume dengan Irisan Melintang</h2>
-<p class="lead">Kita mulai dari benda yang luas irisan melintangnya diketahui di setiap posisi.</p>
-<p>Misalkan sebuah benda pejal terletak di antara bidang <span class="math inline">\(x=a\)</span> dan <span class="math inline">\(x=b\)</span>, dan irisannya dengan bidang yang tegak lurus sumbu <span class="math inline">\(x\)</span> di posisi <span class="math inline">\(x\)</span> memiliki luas <span class="math inline">\(A(x)\)</span>. Bagi <span class="math inline">\([a,b]\)</span> dengan sebuah partisi. Bagian benda di antara <span class="math inline">\(x_{k-1}\)</span> dan <span class="math inline">\(x_k\)</span> kira-kira berupa lempengan tipis dengan luas alas <span class="math inline">\(A(c_k)\)</span> dan tebal <span class="math inline">\(\Delta x_k\)</span>, sehingga volumenya kira-kira <span class="math inline">\(A(c_k)\,\Delta x_k\)</span>. Jumlah volume semua lempengan adalah jumlah Riemann bagi <span class="math inline">\(A\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Volume dengan irisan melintang)</p>
-<p>Jika luas irisan melintang <span class="math inline">\(A(x)\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, volume benda pejal di antara <span class="math inline">\(x=a\)</span> dan <span class="math inline">\(x=b\)</span> adalah
-<span class="math display">\[V=\int_a^b A(x)\,dx.\]</span></p>
+<p class="intro">Gagasan memotong benda menjadi bagian-bagian tipis tidak hanya berlaku untuk luas. Sebuah benda pejal juga dapat diiris menjadi lempengan-lempengan tipis yang volumenya mudah ditaksir. Jumlah volume lempengan tersebut adalah jumlah Riemann, dan limitnya adalah integral. Bab ini membahas metode irisan melintang secara umum, lalu dua kasus khususnya untuk benda putar, yaitu metode cakram dan metode cincin.</p>
+<h2>Volume dengan Penampang</h2>
+<h3>Penampang Benda Pejal</h3>
+<ul>
+<li><p><strong>Penampang</strong> benda pejal <span class="math inline">\(S\)</span> adalah daerah bidang yang terbentuk dari irisan <span class="math inline">\(S\)</span> dengan sebuah bidang datar.</p></li>
+<li><p><strong>Silinder</strong> dengan luas alas <span class="math inline">\(A\)</span> dan tinggi <span class="math inline">\(h\)</span> mempunyai volume <span class="math inline">\(A\cdot h\)</span>. Alasnya boleh berbentuk apa saja.</p></li>
+<li><p>Benda umum diiris tipis-tipis oleh bidang yang tegak lurus sumbu-<span class="math inline">\(x\)</span>. Setiap irisan hampir berupa silinder.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="267" src="fig/pki12-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Definisi Volume</h3>
+<p>Volume irisan ke-<span class="math inline">\(k\)</span> kira-kira <span class="math inline">\(A(x_k)\,\Delta x_k\)</span>. Jumlahkan semuanya, lalu ambil limitnya: <span class="math display">\[V\approx\sum_{k=1}^nA(x_k)\,\Delta x_k\quad\longrightarrow\quad\int_a^bA(x)\,dx.\]</span></p>
+<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Volume)</p><p>Volume benda pejal dengan luas penampang <span class="math inline">\(A(x)\)</span> yang terintegralkan dari <span class="math inline">\(x=a\)</span> sampai <span class="math inline">\(x=b\)</span> adalah <span class="math display">\[V=\int_a^bA(x)\,dx.\]</span></p>
 </div>
-<p>Langkah menghitungnya: sketsa benda dan sebuah irisan melintang yang khas, nyatakan luas irisan sebagai fungsi <span class="math inline">\(A(x)\)</span>, tentukan batas integral, lalu integralkan.</p>
-<p class="lead">Contoh pertama adalah benda yang alasnya berupa daerah datar dan irisannya berupa bangun yang sama di setiap posisi.</p>
-<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
-<p>Alas sebuah benda pejal adalah daerah yang dibatasi parabola <span class="math inline">\(y=x^2\)</span> dan garis <span class="math inline">\(y=1\)</span>. Setiap irisan yang tegak lurus sumbu <span class="math inline">\(x\)</span> berupa segitiga sama sisi yang salah satu sisinya terletak pada alas. Tentukan volume benda tersebut.</p>
+<p><strong>Langkahnya:</strong> sketsakan benda dan satu penampangnya, tuliskan <span class="math inline">\(A(x)\)</span>, tentukan batas integrasinya, lalu integralkan.</p>
+<h3>Limas dengan Alas Persegi</h3>
+<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p><p>Sebuah limas setinggi <span class="math inline">\(3\)</span> m mempunyai alas persegi dengan sisi <span class="math inline">\(3\)</span> m. Penampang yang tegak lurus garis tinggi pada jarak <span class="math inline">\(x\)</span> m di bawah puncak adalah persegi dengan sisi <span class="math inline">\(x\)</span> m. Tentukan volumenya.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada posisi <span class="math inline">\(x\in[-1,1]\)</span>, sisi segitiga terbentang dari <span class="math inline">\(y=x^2\)</span> sampai <span class="math inline">\(y=1\)</span>, sehingga panjangnya <span class="math inline">\(s=1-x^2\)</span>. Luas segitiga sama sisi bersisi <span class="math inline">\(s\)</span> adalah <span class="math inline">\(\tfrac{\sqrt3}{4}s^2\)</span>. Maka
-<span class="math display">\[V=\int_{-1}^{1}\frac{\sqrt3}{4}\left(1-x^2\right)^2dx=\frac{\sqrt3}{4}\cdot2\int_0^1\left(1-2x^2+x^4\right)dx=\frac{\sqrt3}{2}\cdot\frac{8}{15}=\frac{4\sqrt3}{15}.\]</span></p>
+<p>Letakkan puncak di titik asal dan garis tinggi pada sumbu-<span class="math inline">\(x\)</span>. Luas penampangnya <span class="math inline">\(A(x)=x^2\)</span>, dan persegi-persegi itu terletak dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=3\)</span>. <span class="math display">\[V=\int_0^3x^2\,dx=\left[\,\frac{x^3}3\,\right]_{0}^{3}=9\ \text{m}^3\]</span></p>
+<figure class="tzf"><img class="tz" width="265" src="fig/pki12-002.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Prinsip Cavalieri</h3>
+<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2 (Prinsip Cavalieri)</p><p>Dua benda pejal yang tingginya sama dan luas penampangnya sama pada setiap ketinggian mempunyai volume yang sama. Mengapa?</p>
 </div>
-<p class="lead">Alas yang berbentuk lingkaran juga sering muncul. Lebar irisan kemudian ditentukan oleh persamaan lingkaran.</p>
-<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
-<p>Alas sebuah benda pejal adalah cakram <span class="math inline">\(x^2+y^2\le9\)</span>. Setiap irisan yang tegak lurus sumbu <span class="math inline">\(x\)</span> berupa persegi. Tentukan volume benda tersebut.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada posisi <span class="math inline">\(x\)</span>, sisi persegi terbentang dari <span class="math inline">\(y=-\sqrt{9-x^2}\)</span> sampai <span class="math inline">\(y=\sqrt{9-x^2}\)</span>, sehingga panjangnya <span class="math inline">\(2\sqrt{9-x^2}\)</span> dan luasnya <span class="math inline">\(A(x)=4(9-x^2)\)</span>. Maka
-<span class="math display">\[V=\int_{-3}^{3}4\left(9-x^2\right)dx=4\left[9x-\frac{x^3}{3}\right]_{-3}^{3}=4(18+18)=144.\]</span></p>
+<p>Volume kedua benda adalah <span class="math inline">\(\displaystyle\int_a^bA(x)\,dx\)</span> dengan fungsi luas penampang <span class="math inline">\(A(x)\)</span> yang sama. Jadi, volumenya sama.</p>
+<p>Setumpuk uang logam yang digeser miring tidak berubah volumenya.</p>
+<figure class="tzf"><img class="tz" width="265" src="fig/pki12-003.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Potongan Berbentuk Baji (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p><p>Sebuah baji dipotong dari silinder berjari-jari <span class="math inline">\(3\)</span> oleh dua bidang. Bidang pertama tegak lurus sumbu silinder. Bidang kedua memotong bidang pertama dengan sudut <span class="math inline">\(45^\circ\)</span> di pusat silinder. Tentukan volume bajinya.</p>
 </div>
-<div class="box blk"><p><strong>Prinsip Cavalieri</strong></p>
-<p>Rumus <span class="math inline">\(V=\int_a^bA(x)\,dx\)</span> memperlihatkan bahwa volume hanya bergantung pada luas irisan, bukan pada bentuk irisannya. Akibatnya, dua benda yang luas irisan melintangnya sama di setiap posisi memiliki volume yang sama. Misalnya, tumpukan koin yang tegak dan tumpukan koin yang miring memiliki volume yang sama.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Penampang di <span class="math inline">\(x\)</span> berupa persegi panjang.</p>
+<ul>
+<li><p>Lebarnya <span class="math inline">\(2\sqrt{9-x^2}\)</span>, karena alasnya setengah lingkaran <span class="math inline">\(x^2+y^2=9\)</span>.</p></li>
+<li><p>Tingginya <span class="math inline">\(x\)</span>, karena sudutnya <span class="math inline">\(45^\circ\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="265" src="fig/pki12-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+<h3>Potongan Berbentuk Baji (2/2)</h3>
+<p>Persegi panjang di <span class="math inline">\(x\)</span> mempunyai luas <span class="math display">\[A(x)=(\text{tinggi})(\text{lebar})=(x)\left(2\sqrt{9-x^2}\right)=2x\sqrt{9-x^2},\qquad0\leq x\leq3.\]</span> Volumenya <span class="math display">\[V=\int_0^32x\sqrt{9-x^2}\,dx=\left[\,-\frac23(9-x^2)^{3/2}\,\right]_{0}^{3}=0+\frac23(9)^{3/2}=18.\]</span> Integralnya dihitung dengan substitusi <span class="math inline">\(u=9-x^2\)</span>, <span class="math inline">\(du=-2x\,dx\)</span>.</p>
+<div class="box cat"><p class="lb">Catatan 12.1 (Pilih arah irisan yang mudah)</p><p>Baji ini juga dapat diiris tegak lurus sumbu-<span class="math inline">\(y\)</span>. Penampangnya menjadi segitiga siku-siku sama kaki dengan luas <span class="math inline">\(\frac12(9-y^2)\)</span>, dan <span class="math inline">\(\displaystyle\int_{-3}^3\tfrac12(9-y^2)\,dy=18\)</span> juga.</p>
 </div>
 <h2>Metode Cakram</h2>
-<p class="lead">Benda yang diperoleh dengan memutar daerah datar mengelilingi sebuah garis disebut benda putar. Irisan melintangnya berupa lingkaran, sehingga luasnya mudah ditulis.</p>
-<p>Jika daerah di antara grafik <span class="math inline">\(y=R(x)\ge0\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>, irisan di posisi <span class="math inline">\(x\)</span> adalah cakram berjari-jari <span class="math inline">\(R(x)\)</span> dengan luas <span class="math inline">\(A(x)=\pi[R(x)]^2\)</span>.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki09-1.svg" alt="Benda putar hasil memutar daerah di bawah y = x² + 1 pada [0, 1] mengelilingi sumbu x, dengan sebuah cakram khas berjari-jari R(x)"><figcaption><a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">Metode cakram</a>: irisan di posisi <span class="math inline">\(x\)</span> adalah cakram berjari-jari <span class="math inline">\(R(x)\)</span>.</figcaption></figure>
-<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Metode cakram)</p>
-<p>Volume benda putar yang diperoleh dengan memutar daerah di antara <span class="math inline">\(y=R(x)\ge0\)</span> dan sumbu <span class="math inline">\(x\)</span>, untuk <span class="math inline">\(a\le x\le b\)</span>, mengelilingi sumbu <span class="math inline">\(x\)</span> adalah
-<span class="math display">\[V=\int_a^b\pi\,[R(x)]^2\,dx.\]</span>
-Jika daerah di antara <span class="math inline">\(x=R(y)\ge0\)</span> dan sumbu <span class="math inline">\(y\)</span>, untuk <span class="math inline">\(c\le y\le d\)</span>, diputar mengelilingi sumbu <span class="math inline">\(y\)</span>, volumenya <span class="math inline">\(V=\int_c^d\pi\,[R(y)]^2\,dy\)</span>.</p>
+<h3>Benda Putar</h3>
+<p>Benda pejal yang diperoleh dengan memutar daerah bidang mengelilingi suatu garis disebut <strong>benda putar</strong>.</p>
+<ul>
+<li><p>Jika daerahnya menempel pada sumbu putar, penampangnya berupa <strong>cakram</strong> dengan jari-jari <span class="math inline">\(R(x)\)</span>.</p></li>
+<li><p>Luas penampangnya <span class="math inline">\(A(x)=\pi[R(x)]^2\)</span>.</p></li>
+</ul>
+<div class="box blk">
+<p><strong>Metode cakram, diputar terhadap sumbu-<span class="math inline">\(x\)</span></strong></p>
+<p><span class="math display">\[V=\int_a^b\pi[R(x)]^2\,dx\]</span></p>
 </div>
-<p class="lead">Contoh berikut menghitung volume benda putar pada gambar di atas.</p>
-<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
-<p>Daerah di bawah kurva <span class="math inline">\(y=x^2+1\)</span> pada <span class="math inline">\([0,1]\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>. Tentukan volume benda yang terbentuk.</p>
+<figure class="tzf"><img class="tz" width="255" src="fig/pki12-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Metode Cakram: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-12-4">Contoh 12.4</p><p>Daerah di antara kurva <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(0\leq x\leq4\)</span>, dan sumbu-<span class="math inline">\(x\)</span> diputar terhadap sumbu-<span class="math inline">\(x\)</span>. Tentukan volume benda putarnya.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Jari-jari cakram pada posisi <span class="math inline">\(x\)</span> adalah <span class="math inline">\(R(x)=x^2+1\)</span>. Maka
-<span class="math display">\[V=\pi\int_0^1\left(x^2+1\right)^2dx=\pi\int_0^1\left(x^4+2x^2+1\right)dx=\pi\left(\frac15+\frac23+1\right)=\frac{28\pi}{15}.\]</span></p>
+<p>Jari-jarinya <span class="math inline">\(R(x)=\sqrt x\)</span>. <span class="math display">\[\begin{aligned}
+                V&amp;=\int_0^4\pi[R(x)]^2\,dx=\int_0^4\pi\left[\sqrt x\right]^2dx\\
+                &amp;=\pi\int_0^4x\,dx=\pi\left[\,\frac{x^2}2\,\right]_{0}^{4}=\pi\,\frac{(4)^2}2=8\pi
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="260" src="fig/pki12-006.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Volume Bola</h3>
+<div class="box ex"><p class="lb" id="contoh-12-5">Contoh 12.5</p><p>Lingkaran <span class="math inline">\(x^2+y^2=a^2\)</span> diputar terhadap sumbu-<span class="math inline">\(x\)</span> sehingga membentuk bola. Tentukan volumenya.</p>
 </div>
-<p class="lead"><a class="xr" href="#ki-volume-irisan/teorema-8-1" title="Teorema 8.1, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">Metode cakram</a> juga memberikan bukti singkat rumus volume bola.</p>
-<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
-<p>Tunjukkan bahwa volume bola berjari-jari <span class="math inline">\(r\)</span> adalah <span class="math inline">\(\tfrac43\pi r^3\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Bola diperoleh dengan memutar setengah lingkaran <span class="math inline">\(y=\sqrt{r^2-x^2}\)</span>, <span class="math inline">\(-r\le x\le r\)</span>, mengelilingi sumbu <span class="math inline">\(x\)</span>. Dengan <span class="math inline">\(R(x)^2=r^2-x^2\)</span>,
-<span class="math display">\[V=\pi\int_{-r}^{r}\left(r^2-x^2\right)dx=\pi\left[r^2x-\frac{x^3}{3}\right]_{-r}^{r}=\pi\left(\frac{2r^3}{3}+\frac{2r^3}{3}\right)=\frac43\pi r^3.\]</span></p>
+<p>Penampang yang tegak lurus sumbu-<span class="math inline">\(x\)</span> berupa cakram dengan jari-jari <span class="math inline">\(y=\sqrt{a^2-x^2}\)</span>, jadi <span class="math inline">\(A(x)=\pi(a^2-x^2)\)</span> dan <span class="math display">\[\begin{aligned}
+                V&amp;=\int_{-a}^a\pi(a^2-x^2)\,dx=\pi\left[\,a^2x-\frac{x^3}3\,\right]_{-a}^{a}\\
+                &amp;=\frac43\pi a^3.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="254" src="fig/pki12-007.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+<h3>Diputar terhadap Garis <span class="math inline">\(y=1\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-12-6">Contoh 12.6</p><p>Tentukan volume benda putar yang diperoleh jika daerah yang dibatasi <span class="math inline">\(y=\sqrt x\)</span> serta garis <span class="math inline">\(y=1\)</span> dan <span class="math inline">\(x=4\)</span> diputar terhadap garis <span class="math inline">\(y=1\)</span>.</p>
 </div>
-<p class="lead">Jika sumbu putarnya sumbu <span class="math inline">\(y\)</span>, jari-jari cakram harus dinyatakan sebagai fungsi dari <span class="math inline">\(y\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
-<p>Daerah yang dibatasi oleh kurva <span class="math inline">\(y=x^3\)</span>, garis <span class="math inline">\(y=8\)</span>, dan sumbu <span class="math inline">\(y\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>. Tentukan volumenya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Irisan yang tegak lurus sumbu <span class="math inline">\(y\)</span> di ketinggian <span class="math inline">\(y\)</span> berupa cakram berjari-jari <span class="math inline">\(R(y)=y^{1/3}\)</span>, untuk <span class="math inline">\(0\le y\le8\)</span>. Maka
-<span class="math display">\[V=\pi\int_0^8y^{2/3}\,dy=\pi\cdot\frac35\left[y^{5/3}\right]_0^8=\frac35\pi\cdot32=\frac{96\pi}{5}.\]</span></p>
+<p>Jari-jari cakram diukur dari sumbu putar <span class="math inline">\(y=1\)</span>: <span class="math inline">\(R(x)=\sqrt x-1\)</span>, untuk <span class="math inline">\(1\leq x\leq4\)</span>.</p>
+<figure class="tzf"><img class="tz" width="278" src="fig/pki12-008.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\begin{aligned}
+        V&amp;=\int_1^4\pi\left[\sqrt x-1\right]^2dx=\pi\int_1^4\left[x-2\sqrt x+1\right]dx\\
+        &amp;=\pi\left[\,\frac{x^2}2-2\cdot\frac23x^{3/2}+x\,\right]_{1}^{4}=\frac{7\pi}6
+    
+\end{aligned}\]</span></p>
 </details>
+<h3>Diputar terhadap Sumbu-<span class="math inline">\(y\)</span></h3>
+<p>Penampangnya tegak lurus sumbu-<span class="math inline">\(y\)</span>, jadi <span class="math inline">\(V=\displaystyle\int_c^d\pi[R(y)]^2\,dy\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-12-7">Contoh 12.7</p><p>Tentukan volume benda putar jika daerah di antara sumbu-<span class="math inline">\(y\)</span> dan kurva <span class="math inline">\(x=2/y\)</span>, <span class="math inline">\(1\leq y\leq4\)</span>, diputar terhadap sumbu-<span class="math inline">\(y\)</span>.</p>
 </div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+                V&amp;=\int_1^4\pi\left(\frac2y\right)^2dy=\pi\int_1^4\frac4{y^2}\,dy\\
+                &amp;=4\pi\left[\,-\frac1y\,\right]_{1}^{4}=4\pi\cdot\frac34=3\pi
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="194" src="fig/pki12-009.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+<h3>Diputar terhadap Garis <span class="math inline">\(x=3\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-12-8">Contoh 12.8</p><p>Tentukan volume benda putar jika daerah di antara parabola <span class="math inline">\(x=y^2+1\)</span> dan garis <span class="math inline">\(x=3\)</span> diputar terhadap garis <span class="math inline">\(x=3\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Batasnya dari <span class="math inline">\(y^2+1=3\)</span>, yaitu <span class="math inline">\(y=\pm\sqrt2\)</span>. Jari-jari: <span class="math inline">\(R(y)=3-(y^2+1)=2-y^2\)</span>.</p>
+<figure class="tzf"><img class="tz" width="276" src="fig/pki12-010.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\begin{aligned}
+        V&amp;=\int_{-\sqrt2}^{\sqrt2}\pi(2-y^2)^2\,dy=\pi\int_{-\sqrt2}^{\sqrt2}(4-4y^2+y^4)\,dy\\
+        &amp;=\pi\left[\,4y-\frac43y^3+\frac{y^5}5\,\right]_{-\sqrt2}^{\sqrt2}=\frac{64\pi\sqrt2}{15}
+    
+\end{aligned}\]</span></p>
+</details>
 <h2>Metode Cincin</h2>
-<p class="lead">Jika daerah yang diputar tidak menempel pada sumbu putar, irisannya berupa cincin, yaitu cakram besar yang dilubangi cakram kecil.</p>
-<p>Misalkan daerah di antara <span class="math inline">\(y=R(x)\)</span> dan <span class="math inline">\(y=r(x)\)</span> dengan <span class="math inline">\(R(x)\ge r(x)\ge0\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>. Irisan di posisi <span class="math inline">\(x\)</span> adalah cincin dengan jari-jari luar <span class="math inline">\(R(x)\)</span> dan jari-jari dalam <span class="math inline">\(r(x)\)</span>, sehingga luasnya <span class="math inline">\(\pi[R(x)]^2-\pi[r(x)]^2\)</span>.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki09-2.svg" alt="Daerah di antara y = x dan y = x² beserta cincin hasil pemutaran pita tegak mengelilingi sumbu x, dengan jari-jari luar R dan jari-jari dalam r"><figcaption><a class="xr" href="#ki-volume-irisan/teorema-8-2" title="Teorema 8.2, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">Metode cincin</a>: irisan berupa cincin dengan jari-jari luar <span class="math inline">\(R(x)\)</span> dan jari-jari dalam <span class="math inline">\(r(x)\)</span>.</figcaption></figure>
-<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Metode cincin)</p>
-<p><span class="math display">\[V=\int_a^b\pi\left([R(x)]^2-[r(x)]^2\right)dx.\]</span></p>
+<h3>Benda Putar yang Berlubang</h3>
+<p>Jika daerahnya <strong>tidak menempel</strong> pada sumbu putar, bendanya berlubang. Penampangnya berupa <strong>cincin</strong> dengan jari-jari luar <span class="math inline">\(R(x)\)</span> dan jari-jari dalam <span class="math inline">\(r(x)\)</span>.</p>
+<div class="box blk">
+<p><strong>Metode cincin</strong></p>
+<p><span class="math display">\[V=\int_a^b\pi\left([R(x)]^2-[r(x)]^2\right)dx\]</span></p>
 </div>
-<p>Perhatikan bahwa integrannya adalah <span class="math inline">\(\pi(R^2-r^2)\)</span>, bukan <span class="math inline">\(\pi(R-r)^2\)</span>.</p>
-<p class="lead">Contoh berikut memakai daerah yang dibatasi dua kurva yang berpotongan di titik asal dan di titik <span class="math inline">\((1,1)\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p>
-<p>Daerah yang dibatasi oleh <span class="math inline">\(y=x\)</span> dan <span class="math inline">\(y=x^2\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>. Tentukan volumenya.</p>
+<p>Perhatikan bahwa <span class="math inline">\(R^2-r^2\)</span> <strong>bukan</strong> <span class="math inline">\((R-r)^2\)</span>.</p>
+<figure class="tzf"><img class="tz" width="159" src="fig/pki12-011.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Metode Cincin terhadap Sumbu-<span class="math inline">\(x\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-12-9">Contoh 12.9</p><p>Daerah yang dibatasi kurva <span class="math inline">\(y=x^2+1\)</span> dan garis <span class="math inline">\(y=-x+3\)</span> diputar terhadap sumbu-<span class="math inline">\(x\)</span>. Tentukan volume bendanya.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Kedua kurva berpotongan di <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=1\)</span>. Pada <span class="math inline">\([0,1]\)</span>, garis berada di atas parabola, sehingga <span class="math inline">\(R(x)=x\)</span> dan <span class="math inline">\(r(x)=x^2\)</span>. Maka
-<span class="math display">\[V=\pi\int_0^1\left(x^2-x^4\right)dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}.\]</span></p>
+<p>Titik potongnya <span class="math inline">\(x=-2\)</span> dan <span class="math inline">\(x=1\)</span>. Jari-jari luar <span class="math inline">\(R(x)=-x+3\)</span>, jari-jari dalam <span class="math inline">\(r(x)=x^2+1\)</span>.</p>
+<figure class="tzf"><img class="tz" width="230" src="fig/pki12-012.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\begin{aligned}
+        V&amp;=\int_{-2}^1\pi\left[(-x+3)^2-(x^2+1)^2\right]dx=\pi\int_{-2}^1(8-6x-x^2-x^4)\,dx\\
+        &amp;=\pi\left[\,8x-3x^2-\frac{x^3}3-\frac{x^5}5\,\right]_{-2}^{1}=\frac{117\pi}5
+    
+\end{aligned}\]</span></p>
 </details>
+<h3>Metode Cincin terhadap Sumbu-<span class="math inline">\(y\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-12-10">Contoh 12.10</p><p>Daerah di kuadran pertama yang dibatasi parabola <span class="math inline">\(y=x^2\)</span> dan garis <span class="math inline">\(y=2x\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>. Tentukan volume bendanya.</p>
 </div>
-<p class="lead">Jika sumbu putarnya bukan sumbu koordinat, jari-jari diukur dari sumbu putar tersebut.</p>
-<div class="box ex"><p class="lb" id="contoh-8-7">Contoh 8.7</p>
-<p>Daerah pada contoh sebelumnya diputar mengelilingi garis <span class="math inline">\(y=-1\)</span>. Tentukan volumenya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Jarak dari garis <span class="math inline">\(y=-1\)</span> ke kurva <span class="math inline">\(y=x\)</span> adalah <span class="math inline">\(x+1\)</span>, dan ke kurva <span class="math inline">\(y=x^2\)</span> adalah <span class="math inline">\(x^2+1\)</span>. Jadi <span class="math inline">\(R(x)=x+1\)</span> dan <span class="math inline">\(r(x)=x^2+1\)</span>, sehingga
-<span class="math display">\[V=\pi\int_0^1\left[(x+1)^2-(x^2+1)^2\right]dx=\pi\int_0^1\left(2x-x^2-x^4\right)dx=\pi\left(1-\frac13-\frac15\right)=\frac{7\pi}{15}.\]</span></p>
+<p>Kedua kurva bertemu di <span class="math inline">\(y=0\)</span> dan <span class="math inline">\(y=4\)</span>. Jari-jarinya diukur <strong>mendatar</strong> dari sumbu-<span class="math inline">\(y\)</span>: <span class="math inline">\(R(y)=\sqrt y\)</span> dan <span class="math inline">\(r(y)=\frac y2\)</span>. <span class="math display">\[\begin{aligned}
+                V&amp;=\int_0^4\pi\left(\left[\sqrt y\right]^2-\left[\frac y2\right]^2\right)dy\\
+                &amp;=\pi\left[\,\frac{y^2}2-\frac{y^3}{12}\,\right]_{0}^{4}=\frac83\pi
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="172" src="fig/pki12-013.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
-</div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus. Sketsa benda dan sebuah irisan khasnya sebelum menyusun integral.</p>
-<div class="box soal"><p class="lb">Soal 1–6: Volume dengan irisan melintang</p><ol start="1"><li>Alas sebuah benda adalah daerah yang dibatasi oleh <span class="math inline">\(y=2-x^2\)</span> dan <span class="math inline">\(y=0\)</span>. Irisan yang tegak lurus sumbu <span class="math inline">\(x\)</span> berupa persegi. Tentukan volumenya.</li><li>Alas sebuah benda adalah segitiga dengan titik sudut <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((4,0)\)</span>, dan <span class="math inline">\((0,4)\)</span>. Irisan yang tegak lurus sumbu <span class="math inline">\(x\)</span> berupa setengah lingkaran yang diameternya terletak pada alas. Tentukan volumenya.</li><li>Alas sebuah benda adalah cakram <span class="math inline">\(x^2+y^2\le4\)</span>. Irisan yang tegak lurus sumbu <span class="math inline">\(x\)</span> berupa segitiga sama sisi. Tentukan volumenya.</li><li>Alas sebuah benda adalah daerah di bawah <span class="math inline">\(y=\sin x\)</span> pada <span class="math inline">\([0,\pi]\)</span>. Irisan yang tegak lurus sumbu <span class="math inline">\(x\)</span> berupa persegi. Tentukan volumenya.</li><li>Dengan metode irisan, buktikan bahwa volume limas beralas persegi bersisi <span class="math inline">\(a\)</span> dan bertinggi <span class="math inline">\(h\)</span> adalah <span class="math inline">\(\tfrac13a^2h\)</span>.</li><li>Jelaskan mengapa dua benda yang luas irisan melintangnya sama di setiap ketinggian memiliki volume yang sama (prinsip Cavalieri).</li></ol></div>
-<div class="box soal"><p class="lb">Soal 7–13: Metode cakram</p><ol start="7"><li>Daerah di bawah <span class="math inline">\(y=2x\)</span>, <span class="math inline">\(0\le x\le3\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(0\le x\le2\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=e^x\)</span>, <span class="math inline">\(0\le x\le1\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\sec x\)</span>, <span class="math inline">\(-\pi/4\le x\le\pi/4\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=1/\sqrt x\)</span>, <span class="math inline">\(1\le x\le4\)</span>, diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di antara <span class="math inline">\(x=\sqrt y\)</span> dan sumbu <span class="math inline">\(y\)</span>, <span class="math inline">\(0\le y\le4\)</span>, diputar mengelilingi sumbu <span class="math inline">\(y\)</span>.</li><li>Daerah di antara <span class="math inline">\(x=\dfrac{2}{y+1}\)</span> dan sumbu <span class="math inline">\(y\)</span>, <span class="math inline">\(0\le y\le3\)</span>, diputar mengelilingi sumbu <span class="math inline">\(y\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–20: Metode cincin</p><ol start="14"><li>Daerah di antara <span class="math inline">\(y=\sqrt x\)</span> dan <span class="math inline">\(y=x^2\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=4-x^2\)</span> dan <span class="math inline">\(y=3\)</span> diputar mengelilingi sumbu <span class="math inline">\(x\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=2x\)</span> diputar mengelilingi sumbu <span class="math inline">\(y\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=1\)</span> diputar mengelilingi garis <span class="math inline">\(y=-1\)</span>.</li><li>Daerah yang dibatasi oleh <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=4\)</span> diputar mengelilingi garis <span class="math inline">\(x=6\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\sin x\)</span>, <span class="math inline">\(0\le x\le\pi\)</span>, diputar mengelilingi garis <span class="math inline">\(y=-1\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=x\)</span> dan <span class="math inline">\(y=x^2\)</span> diputar mengelilingi garis <span class="math inline">\(x=-1\)</span>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 6.1.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Volume dengan Penampang</p>
+<ol start="1">
+<li><p>Tentukan volume benda pejal yang terletak di antara bidang <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=4\)</span>. Penampang tegak lurus sumbu-<span class="math inline">\(x\)</span> adalah persegi dengan diagonal dari <span class="math inline">\(y=-\sqrt x\)</span> sampai <span class="math inline">\(y=\sqrt x\)</span>.</p></li>
+<li><p>Alas sebuah benda adalah daerah di antara <span class="math inline">\(y=2\sqrt{\sin x}\)</span> dan interval <span class="math inline">\([0,\pi]\)</span>. Tentukan volumenya jika penampang tegak lurus sumbu-<span class="math inline">\(x\)</span> berupa (a) segitiga sama sisi, (b) persegi.</p></li>
+<li><p>Alas sebuah benda adalah cakram <span class="math inline">\(x^2+y^2\leq1\)</span>. Penampang yang tegak lurus sumbu-<span class="math inline">\(y\)</span> di antara <span class="math inline">\(y=-1\)</span> dan <span class="math inline">\(y=1\)</span> adalah segitiga siku-siku sama kaki dengan salah satu kaki pada cakram. Tentukan volumenya.</p></li>
+<li><p>Persegi bersisi <span class="math inline">\(s\)</span> terletak pada bidang yang tegak lurus garis <span class="math inline">\(L\)</span>, dengan satu titik sudut pada <span class="math inline">\(L\)</span>. Persegi itu bergerak sejauh <span class="math inline">\(h\)</span> sambil berputar satu kali mengelilingi <span class="math inline">\(L\)</span>. Tentukan volumenya. Bagaimana jika berputar dua kali?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 5–6: Metode Cakram</p>
+<ol start="5">
+<li><p>Tentukan volume benda putar jika daerah yang dibatasi oleh kurva berikut diputar terhadap sumbu-<span class="math inline">\(x\)</span>.<br />
+</p>
+<p>(a) <span class="math inline">\(y=x^2\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(x=2\)</span><br />
+(b) <span class="math inline">\(y=x^3\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(x=2\)</span><br />
+(c) <span class="math inline">\(y=\sqrt{9-x^2}\)</span>, <span class="math inline">\(y=0\)</span></p>
+<p>  </p>
+<p>(d) <span class="math inline">\(y=x-x^2\)</span>, <span class="math inline">\(y=0\)</span><br />
+(e) <span class="math inline">\(y=\sqrt{\cos x}\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(0\leq x\leq\frac\pi2\)</span><br />
+(f) <span class="math inline">\(y=e^{-x}\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(x=0\)</span>, <span class="math inline">\(x=1\)</span></p></li>
+<li><p>Tentukan volume benda putar jika daerah yang dibatasi oleh kurva berikut diputar terhadap sumbu-<span class="math inline">\(y\)</span>.<br />
+</p>
+<p>(a) <span class="math inline">\(x=\sqrt5\,y^2\)</span>, <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=-1\)</span>, <span class="math inline">\(y=1\)</span><br />
+(b) <span class="math inline">\(x=y^{3/2}\)</span>, <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=2\)</span></p>
+<p>  </p>
+<p>(c) <span class="math inline">\(x=\sqrt{2\sin2y}\)</span>, <span class="math inline">\(0\leq y\leq\frac\pi2\)</span>, <span class="math inline">\(x=0\)</span><br />
+(d) <span class="math inline">\(x=\dfrac2{y+1}\)</span>, <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=0\)</span>, <span class="math inline">\(y=3\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 7–10: Metode Cincin</p>
+<ol start="7">
+<li><p>Tentukan volume benda putar jika daerah yang dibatasi oleh kurva berikut diputar terhadap sumbu-<span class="math inline">\(x\)</span>.<br />
+</p>
+<p>(a) <span class="math inline">\(y=x\)</span>, <span class="math inline">\(y=1\)</span>, <span class="math inline">\(x=0\)</span><br />
+(b) <span class="math inline">\(y=2\sqrt x\)</span>, <span class="math inline">\(y=2\)</span>, <span class="math inline">\(x=0\)</span></p>
+<p>  </p>
+<p>(c) <span class="math inline">\(y=x^2+1\)</span>, <span class="math inline">\(y=x+3\)</span><br />
+(d) <span class="math inline">\(y=4-x^2\)</span>, <span class="math inline">\(y=2-x\)</span></p></li>
+<li><p>Daerah di kuadran pertama yang dibatasi di atas oleh <span class="math inline">\(y=\sqrt2\)</span>, di bawah oleh <span class="math inline">\(y=\sec x\tan x\)</span>, dan di kiri oleh sumbu-<span class="math inline">\(y\)</span> diputar terhadap garis <span class="math inline">\(y=\sqrt2\)</span>. Tentukan volumenya.</p></li>
+<li><p>Daerah di kuadran pertama yang dibatasi <span class="math inline">\(y=x^2\)</span>, sumbu-<span class="math inline">\(x\)</span>, dan garis <span class="math inline">\(x=2\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>. Tentukan volumenya.</p></li>
+<li><p>Daerah yang dibatasi <span class="math inline">\(y=\sqrt x\)</span> dan garis <span class="math inline">\(y=2\)</span> dan <span class="math inline">\(x=0\)</span> diputar terhadap (a) sumbu-<span class="math inline">\(x\)</span>, (b) sumbu-<span class="math inline">\(y\)</span>, (c) garis <span class="math inline">\(y=2\)</span>, (d) garis <span class="math inline">\(x=4\)</span>. Tentukan volumenya.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 11–13: Penerapan dan Benar atau Salah</p>
+<ol start="11">
+<li><p>Tunjukkan bahwa volume kerucut dengan jari-jari alas <span class="math inline">\(r\)</span> dan tinggi <span class="math inline">\(h\)</span> adalah <span class="math inline">\(\frac13\pi r^2h\)</span> dengan metode cakram.</p></li>
+<li><p>Mangkuk berbentuk setengah bola berjari-jari <span class="math inline">\(a\)</span> diisi air sedalam <span class="math inline">\(h\)</span>. Tentukan volume airnya.</p></li>
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan.</p>
+<ol>
+<li><p><span class="math inline">\(\pi\int_a^b(R-r)^2\,dx\)</span> adalah volume dengan metode cincin.</p></li>
+<li><p>Dua benda dengan tinggi dan volume yang sama selalu mempunyai luas penampang yang sama pada setiap ketinggian.</p></li>
+<li><p>Untuk benda putar terhadap sumbu-<span class="math inline">\(y\)</span>, metode cakram memakai integral terhadap <span class="math inline">\(y\)</span>.</p></li>
+<li><p>Volume benda putar dari daerah <span class="math inline">\(D\)</span> tidak bergantung pada letak sumbu putarnya.</p></li>
+</ol></li>
+</ol>
+</div>

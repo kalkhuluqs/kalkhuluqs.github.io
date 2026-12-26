@@ -1,137 +1,321 @@
 <p class="intro">Sebuah papan sirkuit elektronik tidak boleh memiliki jalur konduktor yang saling bersilangan, dan peta jalan yang baik berusaha menghindari terlalu banyak jembatan layang. Kedua persoalan itu menanyakan hal yang sama: dapatkah sebuah graf digambar pada bidang tanpa ada sisi yang berpotongan? Bab ini mempelajari graf planar, rumus Euler yang menghubungkan banyak titik, sisi, dan daerah, akibat-akibatnya untuk membuktikan ketakplanaran, penerapannya pada polihedron beraturan, teorema Kuratowski, dan graf dual.</p>
 <h2>Graf Planar dan Graf Bidang</h2>
-<p class="lead">Sebuah teka-teki lama menanyakan apakah tiga rumah dapat dihubungkan dengan tiga sumber utilitas, yaitu gas, air, dan listrik, tanpa ada saluran yang bersilangan.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-001.svg" alt="Tiga rumah dan tiga sumber utilitas yang akan dihubungkan"><figcaption>Teka-teki tiga utilitas.</figcaption></figure>
-<p>Jika setiap rumah dan setiap sumber utilitas diwakili titik, teka-teki ini menanyakan apakah <span class="math inline">\(K_{3,3}\)</span> dapat digambar pada bidang tanpa perpotongan sisi. Untuk menjawabnya kita memerlukan pengertian yang tepat.</p>
-<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Graf planar)</p>
-<p>Graf <span class="math inline">\(G\)</span> disebut <b>planar</b> jika <span class="math inline">\(G\)</span> dapat digambar pada bidang sehingga dua sisi hanya bertemu pada titik ujung persekutuannya. Gambar seperti itu disebut <b>penyajian bidang</b> dari <span class="math inline">\(G\)</span>, dan graf yang sudah digambar dengan cara demikian disebut <b>graf bidang</b>. Graf yang tidak planar disebut <b>takplanar</b>.</p>
+<h3>Teka-teki Tiga Utilitas</h3>
+<p>Tiga utilitas, yaitu <strong>gas, air, dan listrik</strong>, perlu dihubungkan ke masing-masing dari tiga rumah melalui jaringan pipa atau kabel.</p>
+<figure class="tzf"><img class="tz" width="272" src="fig/ptg06-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Dapatkah semua sambungan dibuat tanpa saling berpotongan?</p>
+<h3>Graf Planar dan Graf Bidang</h3>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1</p><p>Graf <span class="math inline">\(G\)</span> disebut <strong>planar</strong> jika terdapat gambar <span class="math inline">\(G\)</span> pada bidang yang tidak memiliki perpotongan antarsisi selain pada titik ujung bersama. Graf yang tidak planar disebut <strong>nonplanar</strong>.</p>
 </div>
-<p>Keplanaran adalah sifat graf, sedangkan graf bidang adalah sebuah gambar tertentu. Sebuah graf planar tetap planar walaupun digambar dengan sisi yang bersilangan; yang penting adalah ada <i>suatu</i> gambar tanpa persilangan.</p>
-<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
-<p>Graf pada gambar (a) digambar dengan sisi-sisi yang bersilangan. Apakah graf ini planar?</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-002.svg" alt="Graf planar yang digambar dengan persilangan dan penyajian bidangnya"><figcaption>(a) Gambar dengan persilangan dan (b) penyajian bidang dari graf yang sama.</figcaption></figure>
+<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2</p><p>Graf bidang adalah graf yang <strong>sudah digambar</strong> pada bidang tanpa perpotongan antarsisi selain pada titik ujung bersama.</p>
+</div>
+<ul>
+<li><p>Keplanaran merupakan sifat graf. Istilah graf bidang merujuk pada suatu gambar atau penanaman tertentu.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="174" src="fig/ptg06-021.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(a) Gambar awal <span class="math inline">\(G\)</span>.</p>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="227" src="fig/ptg06-022.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(b) Gambar ulang <span class="math inline">\(G\)</span>.</p>
+</div>
+<p>Graf <span class="math inline">\(G\)</span> pada Gambar (a) tetap planar, tetapi gambar tersebut belum merupakan gambar graf bidang. Gambar (b) merupakan graf bidang.</p>
+<p>Beberapa kelas graf yang telah dikenal bersifat planar:</p>
+<div class="center">
+<figure class="tzf"><img class="tz" width="439" src="fig/ptg06-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="144" src="fig/ptg06-023.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(a) Gambar graf <span class="math inline">\(H\)</span>.</p>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="243" src="fig/ptg06-024.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(b) Gambar bidang dari graf <span class="math inline">\(H\)</span>.</p>
+</div>
+<h3>Daerah dan Batas</h3>
+<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3</p><p>Gambar suatu graf bidang membagi bidang menjadi bagian-bagian terhubung yang disebut <strong>daerah</strong> atau <em>regions</em>.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-6-4">Definisi 6.4</p><p>Batas daerah <span class="math inline">\(R\)</span> adalah subgraf yang terdiri atas titik dan sisi yang bersisian dengan daerah <span class="math inline">\(R\)</span>.</p>
+</div>
+<ul>
+<li><p>Selalu terdapat tepat satu daerah yang tidak terbatas, yaitu <strong>daerah luar</strong> atau <em>exterior region</em>.</p></li>
+<li><p>Secara umum, jembatan berada pada batas tepat satu daerah. Daerah tersebut tidak selalu merupakan daerah luar.</p></li>
+<li><p>Sisi yang bukan jembatan berada pada batas dua daerah berbeda.</p></li>
+</ul>
+<div class="center">
+<figure class="tzf"><img class="tz" width="257" src="fig/ptg06-025.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Graf <span class="math inline">\(H\)</span> memiliki enam daerah: <span class="math inline">\(R_1,\ldots,R_6\)</span>.</p></li>
+<li><p>Daerah <span class="math inline">\(R_6\)</span> merupakan daerah luar.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="540" src="fig/ptg06-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\begin{aligned}
+ \partial R_1&amp;: r,s,u,t,r, &amp;\partial R_2&amp;:w,v,y,w,\\
+ \partial R_3&amp;:v,y,z,v, &amp;\partial R_4&amp;:v,z,x,v.
+ \end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="225" src="fig/ptg06-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="215" src="fig/ptg06-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[\partial R_5:w,y,z,x,w.\]</span> <span class="math display">\[\partial R_6:r,s,u,v,w,x,v,u,t,r.\]</span></p>
+<h3>Teorema Kurva Jordan</h3>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Kurva Jordan)</p><p>Kurva tertutup sederhana <span class="math inline">\(J\)</span> membagi bidang menjadi interior yang terbatas dan eksterior yang tidak terbatas, dengan batas bersama <span class="math inline">\(J\)</span>. Setiap kurva yang menghubungkan titik interior dengan titik eksterior harus bertemu <span class="math inline">\(J\)</span>.</p>
+</div>
+<ul>
+<li><p>Dalam gambar bidang, setiap siklus sederhana membentuk kurva Jordan.</p></li>
+<li><p>Interior dan eksterior selalu dinyatakan terhadap kurva yang sedang ditinjau.</p></li>
+</ul>
+<h3>Nonkeplanaran Dua Graf Dasar</h3>
+<div class="box thm"><p class="lb" id="lemma-6-1">Lemma 6.1</p><p>Graf lengkap <span class="math inline">\(K_5\)</span> dan graf bipartit lengkap <span class="math inline">\(K_{3,3}\)</span> adalah graf nonplanar.</p>
+</div>
+<ul>
+<li><p>Andaikan terdapat gambar bidang, lalu pilih sebuah siklus <span class="math inline">\(C\)</span>.</p></li>
+<li><p>Gunakan posisi sisi terhadap interior dan eksterior <span class="math inline">\(C\)</span> untuk memperoleh siklus pemisah <span class="math inline">\(C_1\)</span>.</p></li>
+<li><p>Jika dua titik terletak pada sisi berbeda dari <span class="math inline">\(C_1\)</span>, sisi yang menghubungkannya harus memotong <span class="math inline">\(C_1\)</span>.</p></li>
+</ul>
+<h3>Graf <span class="math inline">\(K_{3,3}\)</span></h3>
+<ul>
+<li><p>Misalkan partisinya adalah <span class="math inline">\(\{a_1,a_2,a_3\}\)</span> dan <span class="math inline">\(\{b_1,b_2,b_3\}\)</span>.</p></li>
+<li><p>Andaikan terdapat gambar bidang. Pilih siklus <span class="math inline">\(C=(a_1b_1a_2b_2a_3b_3a_1)\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="151" src="fig/ptg06-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="159" src="fig/ptg06-007.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Tiga sisi yang tidak termasuk dalam <span class="math inline">\(E(C)\)</span> adalah <span class="math inline">\(a_1b_2\)</span>, <span class="math inline">\(a_3b_1\)</span>, dan <span class="math inline">\(a_2b_3\)</span>.</p></li>
+</ul>
+<h3>Graf <span class="math inline">\(G=K_{3,3}-a_2b_3\)</span></h3>
+<ul>
+<li><p>Pilih daerah luar sehingga <span class="math inline">\(a_1b_2\)</span> berada di interior <span class="math inline">\(C\)</span>.</p></li>
+<li><p>Ujung <span class="math inline">\(a_1b_2\)</span> dan <span class="math inline">\(a_3b_1\)</span> berselang-seling pada <span class="math inline">\(C\)</span>. Maka <span class="math inline">\(a_3b_1\)</span> harus berada di eksterior <span class="math inline">\(C\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="242" src="fig/ptg06-008.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Kurva Pemisah pada Graf <span class="math inline">\(G\)</span></h3>
+<ul>
+<li><p>Tinjau siklus <span class="math inline">\(C_1=(a_1b_2a_3b_1a_1)\)</span>. Daerah diarsir adalah interior <span class="math inline">\(C_1\)</span>.</p></li>
+<li><p>Lintasan <span class="math inline">\(b_1a_2b_2\)</span> dan <span class="math inline">\(a_1b_3a_3\)</span> mempunyai ujung berselang-seling pada <span class="math inline">\(C_1\)</span>. Jadi, keduanya berada pada sisi berbeda dari <span class="math inline">\(C_1\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="242" src="fig/ptg06-009.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Kontradiksi: Sisi <span class="math inline">\(a_2b_3\)</span> Tidak Dapat Ditambahkan</h3>
+<ul>
+<li><p>Pada susunan ini, <span class="math inline">\(a_2\in\operatorname{Int}(C_1)\)</span> dan <span class="math inline">\(b_3\in\operatorname{Ext}(C_1)\)</span>.</p></li>
+<li><p>Menurut Teorema <a class="xr" href="#tg-keplanaran/teorema-6-1" title="Teorema 6.1, Teori Graf, Bab 6: Graf Planar dan Graf Bidang">Kurva Jordan</a>, setiap kurva dari <span class="math inline">\(a_2\)</span> ke <span class="math inline">\(b_3\)</span> harus bertemu <span class="math inline">\(C_1\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="231" src="fig/ptg06-010.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Kedua ujungnya bukan titik pada <span class="math inline">\(C_1\)</span>. Jadi sisi <span class="math inline">\(a_2b_3\)</span> memotong sisi <span class="math inline">\(C_1\)</span>, bertentangan dengan gambar bidang. Maka <span class="math inline">\(K_{3,3}\)</span> nonplanar.</p></li>
+</ul>
+<h3>Graf <span class="math inline">\(K_5\)</span></h3>
+<ul>
+<li><p>Andaikan <span class="math inline">\(K_5\)</span> mempunyai gambar bidang. Pilih siklus <span class="math inline">\(C=(v_1v_2v_3v_4v_5v_1)\)</span>.</p></li>
+<li><p>Lima sisi lainnya adalah <span class="math inline">\(v_1v_3\)</span>, <span class="math inline">\(v_1v_4\)</span>, <span class="math inline">\(v_2v_4\)</span>, <span class="math inline">\(v_2v_5\)</span>, dan <span class="math inline">\(v_3v_5\)</span>.</p></li>
+<li><p>Sedikitnya tiga sisi berada pada sisi yang sama dari <span class="math inline">\(C\)</span>. Di antara tiga sisi tersebut, ada dua yang bertemu pada satu titik, sebab hanya ada lima titik.</p></li>
+<li><p>Dengan penamaan ulang secara siklik, kedua sisi itu dapat dinamai <span class="math inline">\(v_2v_4\)</span> dan <span class="math inline">\(v_2v_5\)</span>. Pilih daerah luar sehingga keduanya berada di interior <span class="math inline">\(C\)</span>.</p></li>
+</ul>
+<h3>Graf <span class="math inline">\(H=K_5-v_3v_5\)</span></h3>
+<ul>
+<li><p>Ujung <span class="math inline">\(v_1v_4\)</span> berselang-seling dengan ujung <span class="math inline">\(v_2v_5\)</span>, sedangkan ujung <span class="math inline">\(v_1v_3\)</span> berselang-seling dengan ujung <span class="math inline">\(v_2v_4\)</span>.</p></li>
+<li><p>Jadi, <span class="math inline">\(v_1v_4\)</span> dan <span class="math inline">\(v_1v_3\)</span> harus digambar di eksterior <span class="math inline">\(C\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="165" src="fig/ptg06-011.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="191" src="fig/ptg06-012.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Kurva Pemisah pada Graf <span class="math inline">\(H\)</span></h3>
+<ul>
+<li><p>Pilih siklus <span class="math inline">\(C_1=(v_1v_2v_4v_1)\)</span>. Daerah diarsir adalah interior <span class="math inline">\(C_1\)</span>.</p></li>
+<li><p>Lintasan <span class="math inline">\(v_1v_5v_4\)</span> dan lintasan <span class="math inline">\(v_2v_3v_4\)</span> berada pada sisi berbeda dari <span class="math inline">\(C_1\)</span>. Dalam gambar ini, <span class="math inline">\(v_5\)</span> berada di interior dan <span class="math inline">\(v_3\)</span> di eksterior.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="202" src="fig/ptg06-013.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Kontradiksi: Sisi <span class="math inline">\(v_3v_5\)</span> Tidak Dapat Ditambahkan</h3>
+<ul>
+<li><p>Sisi <span class="math inline">\(v_3v_5\)</span> harus menghubungkan interior <span class="math inline">\(C_1\)</span> dengan eksterior <span class="math inline">\(C_1\)</span>. Menurut Teorema Kurva Jordan, sisi ini harus bertemu <span class="math inline">\(C_1\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="181" src="fig/ptg06-014.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Titik <span class="math inline">\(v_3\)</span> dan <span class="math inline">\(v_5\)</span> bukan titik pada <span class="math inline">\(C_1\)</span>, sehingga terjadi perpotongan yang tidak diperbolehkan. Jadi, <span class="math inline">\(K_5\)</span> nonplanar.</p></li>
+</ul>
+<h3>Identitas Euler</h3>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2</p><p>Jika <span class="math inline">\(G\)</span> adalah graf bidang terhubung dengan orde <span class="math inline">\(n\)</span>, ukuran <span class="math inline">\(m\)</span>, dan <span class="math inline">\(r\)</span> daerah, maka <span class="math display">\[{n-m+r=2.}\]</span></p>
+</div>
+<figure class="tzf"><img class="tz" width="461" src="fig/ptg06-015.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Setiap gambar memiliki <span class="math inline">\(n=7\)</span> dan <span class="math inline">\(m=9\)</span>. Karena <span class="math inline">\(7-9+r=2\)</span>, maka <span class="math inline">\({r=4}\)</span>, banyak daerah selalu sama, meskipun bentuk gambarnya berbeda.</p>
+<div class="box thm"><p class="lb" id="akibat-6-1">Akibat 6.1</p><p>Jika <span class="math inline">\(G\)</span> adalah <strong>graf planar sederhana</strong> berorde <span class="math inline">\(n\geq3\)</span> dan berukuran <span class="math inline">\(m\)</span>, maka <span class="math display">\[{m\leq3n-6.}\]</span></p>
+</div>
+<ul>
+<li><p>Ketaksamaan ini memberikan syarat perlu bagi keplanaran. Jika <span class="math inline">\(m&gt;3n-6\)</span>, maka graf pasti nonplanar.</p></li>
+</ul>
+<div class="box thm"><p class="lb" id="akibat-6-2">Akibat 6.2</p><p>Graf lengkap <span class="math inline">\(K_5\)</span> adalah graf nonplanar.</p>
+</div>
+<p><strong>Bukti.</strong> Graf <span class="math inline">\(K_5\)</span> mempunyai <span class="math inline">\(n=5\)</span>, <span class="math inline">\(m=10\)</span>. Karena <span class="math inline">\(m=10&gt;9=3n-6\)</span>, maka <span class="math inline">\(K_5\)</span> nonplanar.</p>
+<figure class="tzf"><img class="tz" width="139" src="fig/ptg06-016.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3</p><p>Graf <span class="math inline">\(K_{3,3}\)</span> adalah graf nonplanar.</p>
+</div>
+<p><strong>Bukti.</strong> Andaikan <span class="math inline">\(K_{3,3}\)</span> planar dan gambarkan sebagai graf bidang. Identitas Euler memberikan <span class="math display">\[6-9+r=2\qquad\Longrightarrow\qquad r=5.\]</span> Misalkan daerah-daerahnya <span class="math inline">\(R_1,\ldots,R_5\)</span>. Karena tidak ada segitiga, batas setiap daerah mempunyai setidaknya empat sisi: <span class="math inline">\(m_i\geq4\)</span>. Karena tidak ada jembatan, <span class="math display">\[2m=\sum_{i=1}^{5}m_i\geq5\cdot4=20.\]</span> Diperoleh <span class="math inline">\(m\geq10\)</span>, bertentangan dengan <span class="math inline">\(m=9\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p><p>Terdapat graf berorde <span class="math inline">\(n\geq3\)</span> dan berukuran <span class="math inline">\(m&gt;3n-6\)</span> yang tidak mengandung <span class="math inline">\(K_5\)</span> maupun <span class="math inline">\(K_{3,3}\)</span> sebagai subgraf.</p>
+</div>
+<p>Graf <span class="math inline">\(G\)</span> memiliki <span class="math inline">\(n=7,m=16\)</span>. Karena <span class="math inline">\(16&gt;15=3(7)-6\)</span>, graf ini nonplanar.</p>
+<figure class="tzf"><img class="tz" width="223" src="fig/ptg06-026.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Subdivisi graf <span class="math inline">\(G\)</span></h3>
+<div class="box def"><p class="lb" id="definisi-6-5">Definisi 6.5</p><p>Graf <span class="math inline">\(G&#39;\)</span> disebut subdivisi dari <span class="math inline">\(G\)</span> jika <span class="math inline">\(G&#39;=G\)</span> atau <span class="math inline">\(G&#39;\)</span> diperoleh dengan menyisipkan satu atau lebih titik berderajat <span class="math inline">\(2\)</span> ke dalam satu atau lebih sisi <span class="math inline">\(G\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" width="589" src="fig/ptg06-017.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Semua graf <span class="math inline">\(G,G_1,G_2,G_3\)</span> merupakan subdivisi dari <span class="math inline">\(G\)</span>. Selain itu, <span class="math inline">\(G_2\)</span> juga merupakan subdivisi dari <span class="math inline">\(G_1\)</span>.</p>
+<h3>Subdivisi Mempertahankan Keplanaran</h3>
+<div class="box thm"><p class="lb" id="lemma-6-2">Lemma 6.2</p><p>Jika <span class="math inline">\(G&#39;\)</span> merupakan subdivisi dari <span class="math inline">\(G\)</span>, maka <span class="math display">\[{G&#39;\text{ planar}\quad\Longleftrightarrow\quad G\text{ planar}.}\]</span></p>
+</div>
+<ul>
+<li><p>Dari gambar bidang <span class="math inline">\(G\)</span>, sisipkan titik pada sisi-sisinya. Tidak ada perpotongan baru, sehingga <span class="math inline">\(G&#39;\)</span> tetap planar.</p></li>
+<li><p>Dari gambar bidang <span class="math inline">\(G&#39;\)</span>, hilangkan titik sisipan berderajat <span class="math inline">\(2\)</span> dan satukan dua ruas yang bertemu padanya. Hasilnya adalah gambar bidang <span class="math inline">\(G\)</span>.</p></li>
+</ul>
+<p>Karena itu, setiap subdivisi graf nonplanar tetap nonplanar.</p>
+<h3>Teorema Kuratowski</h3>
+<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Kuratowski)</p><p>Graf <span class="math inline">\(G\)</span> planar jika dan hanya jika <span class="math inline">\(G\)</span> tidak mengandung subdivisi dari <span class="math inline">\(K_5\)</span> maupun subdivisi dari <span class="math inline">\(K_{3,3}\)</span> sebagai subgraf.</p>
+</div>
+<h3>Mengenali Subdivisi <span class="math inline">\(K_5\)</span></h3>
+<p>Cari subgraf <span class="math inline">\(H\)</span> yang mempunyai:</p>
+<ul>
+<li><p>lima <strong>titik cabang</strong> berderajat <span class="math inline">\(4\)</span> di <span class="math inline">\(H\)</span>,</p></li>
+<li><p>lintasan penghubung untuk setiap pasangan titik cabang,</p></li>
+<li><p>titik internal berderajat <span class="math inline">\(2\)</span> di <span class="math inline">\(H\)</span>.</p></li>
+</ul>
+<p>Lintasan pengganti sisi harus saling lepas secara internal dan tidak melewati titik cabang lainnya.</p>
+<figure class="tzf"><img class="tz" width="166" src="fig/ptg06-027.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Mengenali Subdivisi <span class="math inline">\(K_{3,3}\)</span></h3>
+<p>Cari subgraf <span class="math inline">\(F\)</span> dengan enam titik cabang berderajat <span class="math inline">\(3\)</span>, yang terbagi menjadi <span class="math inline">\(V_1\)</span> dan <span class="math inline">\(V_2\)</span>, masing-masing berisi tiga titik.</p>
+<figure class="tzf"><img class="tz" width="183" src="fig/ptg06-028.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="149" src="fig/ptg06-029.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Setiap titik <span class="math inline">\(V_1\)</span> terhubung ke setiap titik <span class="math inline">\(V_2\)</span> melalui suatu lintasan. Titik internalnya berderajat <span class="math inline">\(2\)</span> dalam <span class="math inline">\(F\)</span>, dan lintasan pengganti sisi saling lepas secara internal.</p>
+<h3>Konsekuensi</h3>
+<div class="box blk">
+<p><strong>Syarat cukup bagi keplanaran</strong></p>
+<p>Graf sederhana <span class="math inline">\(G\)</span> pasti planar jika kedua kondisi berikut terpenuhi:</p>
+<ol>
+<li><p>paling banyak empat titik mempunyai derajat sekurang-kurangnya <span class="math inline">\(4\)</span>,</p></li>
+<li><p>paling banyak lima titik mempunyai derajat sekurang-kurangnya <span class="math inline">\(3\)</span>.</p></li>
+</ol>
+</div>
+<p><strong>Alasan.</strong> Subdivisi <span class="math inline">\(K_5\)</span> memerlukan lima titik cabang berderajat <span class="math inline">\(4\)</span>, sedangkan subdivisi <span class="math inline">\(K_{3,3}\)</span> memerlukan enam titik cabang berderajat <span class="math inline">\(3\)</span>.</p>
+<h3>Cara Menentukan Keplanaran suatu Graf</h3>
+<p>Untuk graf sederhana <span class="math inline">\(G\)</span> berorde <span class="math inline">\(n\geq3\)</span> dan ukuran <span class="math inline">\(m\)</span>:</p>
+<ol>
+<li><p><strong>Membuktikan planar.</strong> Tunjukkan suatu gambar bidang <span class="math inline">\(G\)</span>, yaitu gambar tanpa perpotongan sisi.</p></li>
+<li><p><strong>Memeriksa jumlah sisi.</strong> Jika <span class="math inline">\(m&gt;3n-6\)</span>, maka <span class="math inline">\(G\)</span> nonplanar. Jika <span class="math inline">\(m\leq3n-6\)</span>, pemeriksaan belum selesai.</p></li>
+<li><p><strong>Mencari subdivisi terlarang.</strong> Temukan subgraf yang merupakan subdivisi <span class="math inline">\(K_5\)</span> atau <span class="math inline">\(K_{3,3}\)</span>. Ini membuktikan nonkeplanaran.</p></li>
+</ol>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p><p>Tentukan apakah graf <span class="math inline">\(G\)</span> pada gambar berikut planar.</p>
+</div>
+<figure class="tzf"><img class="tz" width="296" src="fig/ptg06-030.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Sebagaimana tergambar, <span class="math inline">\(G\)</span> bukan graf bidang. Hal ini belum membuktikan atau menyangkal bahwa <span class="math inline">\(G\)</span> planar.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Graf tersebut planar, karena gambar (b) menyajikan graf yang sama tanpa persilangan: sisi yang bersilangan pada gambar (a) cukup dipindahkan ke luar. Jadi gambar (a) bukan graf bidang, tetapi grafnya planar.</p>
+<ul>
+<li><p>Graf <span class="math inline">\(G\)</span> mempunyai <span class="math inline">\(n=10\)</span> dan <span class="math inline">\(m=17\)</span>. Karena <span class="math display">\[m=17\leq3(10)-6=24,\]</span> <a class="xr" href="#tg-digraf/teorema-9-2" title="Teorema 9.2, Teori Graf, Bab 9: Graf Berarah (Digraf)">Teorema 9.2</a> belum dapat membuktikan nonkeplanaran graf tersebut.</p></li>
+<li><p>Meskipun bentuk gambar menyerupai <span class="math inline">\(K_5\)</span>, hanya empat titik yang berderajat sekurang-kurangnya <span class="math inline">\(4\)</span>: <span class="math display">\[v_2,\quad w_2,\quad x_2,\quad y_2.\]</span> Titik-titik tersebut berderajat <span class="math inline">\(4\)</span>. Keenam titik lainnya berderajat <span class="math inline">\(3\)</span>.</p></li>
+</ul>
 </details>
-</div>
-<p>Banyak kelas graf yang telah kita kenal bersifat planar: pohon, sikel, graf roda, <span class="math inline">\(K_4\)</span>, <span class="math inline">\(K_{2,t}\)</span>, dan kubus <span class="math inline">\(Q_3\)</span>. Sebuah graf bidang membagi bidang menjadi bagian-bagian terhubung yang disebut <b>daerah</b> (<i>region</i> atau <i>face</i>). Tepat satu daerah tidak terbatas, yaitu <b>daerah luar</b>. <b>Batas</b> sebuah daerah terdiri atas titik dan sisi yang bersentuhan dengan daerah itu. Sisi yang bukan jembatan selalu terletak pada batas dua daerah yang berbeda, sedangkan jembatan terletak pada batas satu daerah saja dan dilalui dua kali ketika kita mengelilingi batas daerah tersebut. <b>Derajat</b> daerah <span class="math inline">\(R\)</span>, ditulis <span class="math inline">\(\deg R\)</span>, adalah panjang jalan tertutup yang mengelilingi batasnya, dengan jembatan dihitung dua kali.</p>
-<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
-<p>Tentukan daerah-daerah graf bidang <span class="math inline">\(H\)</span> berikut beserta derajatnya, lalu periksa bahwa jumlah derajat daerah sama dengan dua kali ukuran graf.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-003.svg" alt="Graf bidang H dan keenam daerahnya R1 sampai R6"><img class="tz" loading="lazy" src="fig/tg06-004.svg" alt="Graf bidang H dan keenam daerahnya R1 sampai R6"><img class="tz" loading="lazy" src="fig/tg06-005.svg" alt="Graf bidang H dan keenam daerahnya R1 sampai R6"><figcaption>Graf bidang <span class="math inline">\(H\)</span> dan daerah-daerahnya.</figcaption></figure>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Graf <span class="math inline">\(H\)</span> memiliki enam daerah <span class="math inline">\(R_1,\ldots,R_6\)</span>, dengan <span class="math inline">\(R_6\)</span> sebagai daerah luar. Ketika semua daerah dikelilingi, setiap sisi dilalui tepat dua kali: sisi biasa sekali dari masing-masing daerah di kedua sisinya, dan jembatan dua kali dari daerah yang sama. Karena itu <span class="math inline">\(\sum_i\deg R_i=2m\)</span>. Identitas ini adalah <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a> versi daerah dan akan dipakai berulang kali.</p>
+<figure class="tzf"><img class="tz" width="336" src="fig/ptg06-031.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Enam titik cabangnya dapat dipartisi menjadi <span class="math display">\[V_1=\{v_2,u_1,y_2\},\qquad V_2=\{y_1,u_2,v_1\}.\]</span> Titik <span class="math inline">\(x_2,x_1,w_2,w_1\)</span> merupakan titik internal berderajat <span class="math inline">\(2\)</span> dalam <span class="math inline">\(G\)</span>. Menurut Teorema Kuratowski, <strong>graf <span class="math inline">\(G\)</span> nonplanar</strong>.</p></li>
+</ul>
 </details>
-</div>
-<p>Semua penalaran tentang graf bidang bertumpu pada fakta topologi yang tampak jelas tetapi sulit dibuktikan, yaitu <b>Teorema Kurva Jordan</b>: setiap kurva tertutup sederhana <span class="math inline">\(J\)</span> pada bidang membagi bidang menjadi dua daerah, interior yang terbatas dan eksterior yang tidak terbatas, dan setiap kurva yang menghubungkan titik di interior dengan titik di eksterior harus memotong <span class="math inline">\(J\)</span>. Pada graf bidang, setiap sikel adalah kurva Jordan.</p>
-<h2>Rumus Euler</h2>
-<p class="lead">Euler menemukan bahwa pada setiap polihedron, banyak titik sudut dikurangi banyak rusuk ditambah banyak sisi selalu sama dengan dua. Rumus yang sama berlaku untuk setiap graf bidang terhubung.</p>
-<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1</p>
-<p>Jika <span class="math inline">\(G\)</span> graf bidang terhubung berorde <span class="math inline">\(n\)</span>, berukuran <span class="math inline">\(m\)</span>, dan memiliki <span class="math inline">\(r\)</span> daerah, maka
-<span class="math display">\[n-m+r=2.\]</span></p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Gunakan induksi pada <span class="math inline">\(m\)</span>. Graf terhubung berorde <span class="math inline">\(n\)</span> berukuran sedikitnya <span class="math inline">\(n-1\)</span>. Jika <span class="math inline">\(m=n-1\)</span>, maka <span class="math inline">\(G\)</span> pohon; pohon tidak memuat sikel sehingga hanya memiliki satu daerah, dan <span class="math inline">\(n-(n-1)+1=2\)</span>. Misalkan <span class="math inline">\(m\ge n\)</span>, sehingga <span class="math inline">\(G\)</span> bukan pohon dan memuat sebuah sikel <span class="math inline">\(C\)</span>. Ambil sisi <span class="math inline">\(e\)</span> pada <span class="math inline">\(C\)</span>. Sisi <span class="math inline">\(e\)</span> bukan jembatan, sehingga <span class="math inline">\(G-e\)</span> terhubung, dan menurut Teorema Kurva Jordan kedua daerah di sisi kiri dan kanan <span class="math inline">\(e\)</span> berbeda. Menghapus <span class="math inline">\(e\)</span> menggabungkan kedua daerah tersebut, sehingga <span class="math inline">\(G-e\)</span> memiliki <span class="math inline">\(n\)</span> titik, <span class="math inline">\(m-1\)</span> sisi, dan <span class="math inline">\(r-1\)</span> daerah. Menurut hipotesis induksi <span class="math inline">\(n-(m-1)+(r-1)=2\)</span>, yaitu <span class="math inline">\(n-m+r=2\)</span>.</p>
-</div>
-<p>Rumus Euler menunjukkan bahwa banyak daerah tidak bergantung pada cara menggambar: setiap penyajian bidang dari graf planar terhubung memiliki <span class="math inline">\(r=2-n+m\)</span> daerah.</p>
-<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
-<p>Gambar berikut memperlihatkan beberapa penyajian bidang dari graf yang sama. Berapa banyak daerah pada setiap gambar?</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-015.svg" alt="Beberapa penyajian bidang dari graf yang sama dengan tujuh titik dan sembilan sisi"><figcaption>Beberapa penyajian bidang dari satu graf.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Setiap gambar memiliki <span class="math inline">\(n=7\)</span> dan <span class="math inline">\(m=9\)</span>. Menurut rumus Euler <span class="math inline">\(7-9+r=2\)</span>, sehingga <span class="math inline">\(r=4\)</span>. Bentuk daerah-daerahnya berbeda dari satu gambar ke gambar lain, tetapi banyaknya selalu empat.</p>
-</details>
-</div>
-<p>Rumus Euler menjadi sangat berguna ketika digabung dengan pengamatan bahwa pada graf sederhana setiap daerah dibatasi oleh sedikitnya tiga sisi. Hasilnya adalah batas atas ukuran graf planar.</p>
-<div class="box thm"><p class="lb" id="akibat-6-1">Akibat 6.1</p>
-<p>Jika <span class="math inline">\(G\)</span> graf planar sederhana berorde <span class="math inline">\(n\ge3\)</span> dan berukuran <span class="math inline">\(m\)</span>, maka <span class="math inline">\(m\le3n-6\)</span>. Jika <span class="math inline">\(G\)</span> juga tidak memuat segitiga, maka <span class="math inline">\(m\le2n-4\)</span>.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Cukup ditinjau graf terhubung, karena menambahkan sisi untuk menghubungkan komponen tidak merusak keplanaran. Jika <span class="math inline">\(G\)</span> sikel atau memuat sikel, setiap daerah berderajat sedikitnya <span class="math inline">\(3\)</span>, sehingga <span class="math inline">\(3r\le\sum\deg R=2m\)</span>. Substitusi <span class="math inline">\(r=2-n+m\)</span> memberikan <span class="math inline">\(3(2-n+m)\le2m\)</span>, yaitu <span class="math inline">\(m\le3n-6\)</span>. Jika <span class="math inline">\(G\)</span> pohon, <span class="math inline">\(m=n-1\le3n-6\)</span> untuk <span class="math inline">\(n\ge3\)</span>. Untuk graf tanpa segitiga, setiap daerah berderajat sedikitnya <span class="math inline">\(4\)</span>, dan perhitungan yang sama memberikan <span class="math inline">\(m\le2n-4\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2</p>
-<p>Graf <span class="math inline">\(K_5\)</span> dan <span class="math inline">\(K_{3,3}\)</span> takplanar.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Graf <span class="math inline">\(K_5\)</span> memiliki <span class="math inline">\(n=5\)</span> dan <span class="math inline">\(m=10&gt;9=3n-6\)</span>. Graf <span class="math inline">\(K_{3,3}\)</span> tidak memuat segitiga, sedangkan <span class="math inline">\(m=9&gt;8=2n-4\)</span>. Menurut [[3n-6]], keduanya takplanar.</p>
-</div>
-<p>Jadi teka-teki tiga utilitas tidak memiliki penyelesaian. Akibat lain dari [[3n-6]] adalah fakta penting berikut, yang akan menjadi kunci pembuktian teorema lima warna pada <a class="xr" href="#tg-pewarnaan" title="Teori Graf, Bab 7: Pewarnaan Graf">bab Pewarnaan Graf</a>.</p>
-<div class="box thm"><p class="lb" id="akibat-6-2">Akibat 6.2</p>
-<p>Setiap graf planar sederhana memiliki titik berderajat paling banyak <span class="math inline">\(5\)</span>.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Untuk <span class="math inline">\(n\le2\)</span> pernyataan jelas benar. Jika setiap titik berderajat sedikitnya <span class="math inline">\(6\)</span>, maka <span class="math inline">\(2m\ge6n\)</span>, yaitu <span class="math inline">\(m\ge3n&gt;3n-6\)</span>, bertentangan dengan [[3n-6]].</p>
-</div>
-<p>Ketaksamaan <span class="math inline">\(m\le3n-6\)</span> hanyalah syarat perlu. Graf dengan <span class="math inline">\(m\le3n-6\)</span> belum tentu planar; contohnya <span class="math inline">\(K_{3,3}\)</span> sendiri, yang memenuhi <span class="math inline">\(9\le12\)</span>. Sebaliknya, graf dengan <span class="math inline">\(m&gt;3n-6\)</span> pasti takplanar meskipun tidak memuat <span class="math inline">\(K_5\)</span> maupun <span class="math inline">\(K_{3,3}\)</span> sebagai subgraf.</p>
-<h2>Bukti Geometris Ketakplanaran</h2>
-<p class="lead">Bukti dengan rumus Euler sangat singkat. Bukti langsung dengan Teorema Kurva Jordan lebih panjang, tetapi memperlihatkan mengapa persilangan tidak dapat dihindari.</p>
-<p>Andaikan <span class="math inline">\(K_{3,3}\)</span> dengan partit <span class="math inline">\(\{a_1,a_2,a_3\}\)</span> dan <span class="math inline">\(\{b_1,b_2,b_3\}\)</span> memiliki penyajian bidang. Sikel <span class="math inline">\(C=(a_1,b_1,a_2,b_2,a_3,b_3,a_1)\)</span> adalah kurva Jordan, dan tiga sisi sisanya adalah <span class="math inline">\(a_1b_2\)</span>, <span class="math inline">\(a_3b_1\)</span>, dan <span class="math inline">\(a_2b_3\)</span>. Setiap sisi ini terletak seluruhnya di interior atau seluruhnya di eksterior <span class="math inline">\(C\)</span>. Ujung-ujung <span class="math inline">\(a_1b_2\)</span> dan <span class="math inline">\(a_3b_1\)</span> berselang-seling di sepanjang <span class="math inline">\(C\)</span>, sehingga keduanya tidak dapat berada pada sisi yang sama dari <span class="math inline">\(C\)</span> tanpa berpotongan; misalkan <span class="math inline">\(a_1b_2\)</span> di interior dan <span class="math inline">\(a_3b_1\)</span> di eksterior. Sekarang tinjau sikel <span class="math inline">\(C_1=(a_1,b_2,a_3,b_1,a_1)\)</span>. Lintasan <span class="math inline">\((b_1,a_2,b_2)\)</span> dan <span class="math inline">\((a_1,b_3,a_3)\)</span> memiliki ujung yang berselang-seling di sepanjang <span class="math inline">\(C_1\)</span>, sehingga keduanya berada pada sisi yang berbeda dari <span class="math inline">\(C_1\)</span>. Akibatnya titik <span class="math inline">\(a_2\)</span> dan <span class="math inline">\(b_3\)</span> berada pada sisi yang berbeda dari <span class="math inline">\(C_1\)</span>, sehingga sisi <span class="math inline">\(a_2b_3\)</span> harus memotong <span class="math inline">\(C_1\)</span> menurut Teorema Kurva Jordan. Kontradiksi ini membuktikan bahwa <span class="math inline">\(K_{3,3}\)</span> takplanar.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-006.svg" alt="Lima tahap bukti geometris bahwa K3,3 takplanar"><img class="tz" loading="lazy" src="fig/tg06-007.svg" alt="Lima tahap bukti geometris bahwa K3,3 takplanar"><img class="tz" loading="lazy" src="fig/tg06-008.svg" alt="Lima tahap bukti geometris bahwa K3,3 takplanar"><img class="tz" loading="lazy" src="fig/tg06-009.svg" alt="Lima tahap bukti geometris bahwa K3,3 takplanar"><img class="tz" loading="lazy" src="fig/tg06-010.svg" alt="Lima tahap bukti geometris bahwa K3,3 takplanar"><figcaption>Tahap-tahap bukti geometris ketakplanaran <span class="math inline">\(K_{3,3}\)</span>.</figcaption></figure>
-<p>Bukti untuk <span class="math inline">\(K_5\)</span> berjalan dengan cara yang serupa. Mulai dari sikel <span class="math inline">\(C=(v_1,v_2,v_3,v_4,v_5,v_1)\)</span>; lima sisi sisanya adalah diagonal segi lima. Sedikitnya tiga diagonal terletak pada sisi yang sama dari <span class="math inline">\(C\)</span>, dan di antara tiga diagonal segi lima selalu ada dua yang ujungnya berselang-seling, sehingga keduanya berpotongan. Gambar berikut memperlihatkan langkah-langkah rinci dengan sikel pemisah <span class="math inline">\(C_1=(v_1,v_2,v_4,v_1)\)</span>.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-011.svg" alt="Empat tahap bukti geometris bahwa K5 takplanar"><img class="tz" loading="lazy" src="fig/tg06-012.svg" alt="Empat tahap bukti geometris bahwa K5 takplanar"><img class="tz" loading="lazy" src="fig/tg06-013.svg" alt="Empat tahap bukti geometris bahwa K5 takplanar"><img class="tz" loading="lazy" src="fig/tg06-014.svg" alt="Empat tahap bukti geometris bahwa K5 takplanar"><figcaption>Tahap-tahap bukti geometris ketakplanaran <span class="math inline">\(K_5\)</span>.</figcaption></figure>
-<h2>Polihedron Beraturan</h2>
-<p class="lead">Rumus Euler pertama kali ditemukan untuk polihedron. Dengan rumus ini kita dapat membuktikan bahwa hanya ada lima benda Platonik.</p>
-<p>Kerangka sebuah polihedron konveks, yaitu titik sudut dan rusuknya, dapat dipandang sebagai graf. Jika polihedron diletakkan di dalam bola lalu diproyeksikan dari salah satu titik di dalam sebuah sisinya, diperoleh graf bidang terhubung yang daerah-daerahnya berkorespondensi dengan sisi-sisi polihedron. Jadi rumus Euler berlaku untuk polihedron: <span class="math inline">\(V-E+F=2\)</span>, dengan <span class="math inline">\(V\)</span>, <span class="math inline">\(E\)</span>, dan <span class="math inline">\(F\)</span> berturut-turut banyak titik sudut, rusuk, dan sisi.</p>
-<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3</p>
-<p>Hanya ada lima polihedron beraturan, yaitu polihedron yang setiap sisinya segi-<span class="math inline">\(p\)</span> beraturan dan setiap titik sudutnya bertemu dengan <span class="math inline">\(q\)</span> sisi, dengan <span class="math inline">\(p,q\ge3\)</span>.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Setiap rusuk terletak pada dua sisi dan bertemu dengan dua titik sudut, sehingga <span class="math inline">\(pF=2E\)</span> dan <span class="math inline">\(qV=2E\)</span>. Substitusi ke rumus Euler memberikan
-<span class="math display">\[\frac{2E}{q}-E+\frac{2E}{p}=2,\qquad\text{yaitu}\qquad\frac1p+\frac1q=\frac12+\frac1E&gt;\frac12.\]</span>
-Karena <span class="math inline">\(p,q\ge3\)</span>, satu-satunya pasangan yang memenuhi adalah <span class="math inline">\((p,q)=(3,3)\)</span>, <span class="math inline">\((3,4)\)</span>, <span class="math inline">\((4,3)\)</span>, <span class="math inline">\((3,5)\)</span>, dan <span class="math inline">\((5,3)\)</span>. Kelima pasangan ini berkorespondensi dengan tetrahedron, oktahedron, kubus, ikosahedron, dan dodekahedron.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
-<p>Tentukan banyak titik sudut, rusuk, dan sisi dodekahedron dari persamaan pada bukti di atas.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Untuk dodekahedron, <span class="math inline">\((p,q)=(5,3)\)</span>. Dari <span class="math inline">\(\frac15+\frac13=\frac12+\frac1E\)</span> diperoleh <span class="math inline">\(\frac1E=\frac{1}{30}\)</span>, sehingga <span class="math inline">\(E=30\)</span>. Selanjutnya <span class="math inline">\(F=2E/p=12\)</span> dan <span class="math inline">\(V=2E/q=20\)</span>. Periksa: <span class="math inline">\(20-30+12=2\)</span>. Graf dodekahedron inilah papan permainan Hamilton pada <a class="xr" href="#tg-ketelusuran" title="Teori Graf, Bab 5: Graf Euler dan Graf Hamilton">bab sebelumnya</a>.</p>
-</details>
-</div>
-<h2>Subdivisi dan Teorema Kuratowski</h2>
-<p class="lead">Ternyata <span class="math inline">\(K_5\)</span> dan <span class="math inline">\(K_{3,3}\)</span> bukan sekadar contoh: keduanya adalah satu-satunya "penghalang" keplanaran.</p>
-<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Subdivisi)</p>
-<p>Graf <span class="math inline">\(H\)</span> disebut <b>subdivisi</b> graf <span class="math inline">\(G\)</span> jika <span class="math inline">\(H\)</span> diperoleh dari <span class="math inline">\(G\)</span> dengan menyisipkan titik-titik berderajat <span class="math inline">\(2\)</span> pada sisi-sisinya, nol kali atau lebih.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
-<p>Gambar berikut memperlihatkan graf <span class="math inline">\(G\)</span> dan graf <span class="math inline">\(G_1\)</span>, <span class="math inline">\(G_2\)</span>, <span class="math inline">\(G_3\)</span>. Manakah yang merupakan subdivisi dari <span class="math inline">\(G\)</span>?</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-017.svg" alt="Graf G dan tiga graf G1, G2, G3"><figcaption>Graf <span class="math inline">\(G\)</span>, <span class="math inline">\(G_1\)</span>, <span class="math inline">\(G_2\)</span>, dan <span class="math inline">\(G_3\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Keempat graf adalah subdivisi <span class="math inline">\(G\)</span>: <span class="math inline">\(G\)</span> sendiri (tanpa penyisipan), dan <span class="math inline">\(G_1\)</span>, <span class="math inline">\(G_2\)</span>, <span class="math inline">\(G_3\)</span> yang diperoleh dengan menyisipkan titik berderajat <span class="math inline">\(2\)</span> pada beberapa sisi <span class="math inline">\(G\)</span>. Selain itu <span class="math inline">\(G_2\)</span> juga subdivisi dari <span class="math inline">\(G_1\)</span>, karena dapat diperoleh dari <span class="math inline">\(G_1\)</span> dengan penyisipan tambahan.</p>
-</details>
-</div>
-<p>Menyisipkan titik berderajat <span class="math inline">\(2\)</span> pada sebuah sisi tidak menciptakan persilangan baru, dan sebaliknya titik berderajat <span class="math inline">\(2\)</span> dapat dihilangkan dengan menyatukan kedua sisinya. Jadi sebuah subdivisi planar jika dan hanya jika graf asalnya planar. Akibatnya, graf yang memuat subdivisi <span class="math inline">\(K_5\)</span> atau <span class="math inline">\(K_{3,3}\)</span> pasti takplanar. Kuratowski membuktikan bahwa kebalikannya juga benar.</p>
-<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Kuratowski, 1930)</p>
-<p>Graf <span class="math inline">\(G\)</span> planar jika dan hanya jika <span class="math inline">\(G\)</span> tidak memuat subgraf yang merupakan subdivisi dari <span class="math inline">\(K_5\)</span> atau <span class="math inline">\(K_{3,3}\)</span>.</p>
-</div>
-<p>Bukti arah sebaliknya cukup panjang dan tidak dibahas di sini. Untuk memakai teorema ini dalam membuktikan ketakplanaran, carilah subgraf dengan lima <b>titik cabang</b> berderajat <span class="math inline">\(4\)</span> yang dihubungkan sepasang-sepasang oleh lintasan saling lepas internal (subdivisi <span class="math inline">\(K_5\)</span>), atau enam titik cabang berderajat <span class="math inline">\(3\)</span> yang terbagi menjadi dua kelompok tiga titik, dengan setiap titik pada satu kelompok dihubungkan ke setiap titik pada kelompok lain oleh lintasan saling lepas internal (subdivisi <span class="math inline">\(K_{3,3}\)</span>). Sebagai akibat, graf yang memiliki paling banyak empat titik berderajat sedikitnya <span class="math inline">\(4\)</span> dan paling banyak lima titik berderajat sedikitnya <span class="math inline">\(3\)</span> pasti planar.</p>
-<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
-<p>Tunjukkan bahwa graf Petersen takplanar.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Graf Petersen berorde <span class="math inline">\(10\)</span> dan berukuran <span class="math inline">\(15\)</span>, sehingga memenuhi <span class="math inline">\(15\le3\cdot10-6\)</span>; batas <span class="math inline">\(3n-6\)</span> tidak cukup. Namun graf Petersen tidak memuat sikel dengan panjang kurang dari <span class="math inline">\(5\)</span>. Jika graf ini planar, setiap daerah berderajat sedikitnya <span class="math inline">\(5\)</span>, sehingga <span class="math inline">\(5r\le2m=30\)</span>, yaitu <span class="math inline">\(r\le6\)</span>. Padahal rumus Euler mengharuskan <span class="math inline">\(r=2-10+15=7\)</span>. Kontradiksi ini menunjukkan bahwa graf Petersen takplanar.</p>
-<p>Graf Petersen juga memuat subgraf yang merupakan subdivisi <span class="math inline">\(K_{3,3}\)</span>, sesuai Teorema Kuratowski; menemukannya dijadikan latihan.</p>
-</details>
-</div>
 <h2>Graf Dual</h2>
-<p class="lead">Setiap graf bidang memiliki pasangan yang titik-titiknya mewakili daerah-daerah graf semula.</p>
-<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3 (Graf dual)</p>
-<p>Misalkan <span class="math inline">\(G\)</span> graf bidang terhubung. <b>Graf dual</b> <span class="math inline">\(G^*\)</span> dibentuk dengan meletakkan satu titik <span class="math inline">\(f^*\)</span> di dalam setiap daerah <span class="math inline">\(f\)</span> dari <span class="math inline">\(G\)</span>, termasuk daerah luar, lalu untuk setiap sisi <span class="math inline">\(e\)</span> dari <span class="math inline">\(G\)</span> menggambar satu sisi <span class="math inline">\(e^*\)</span> yang memotong <span class="math inline">\(e\)</span> dan menghubungkan titik-titik dual dari daerah di kedua sisi <span class="math inline">\(e\)</span>. Jika kedua sisi <span class="math inline">\(e\)</span> berbatasan dengan daerah yang sama, <span class="math inline">\(e^*\)</span> berupa gelung.</p>
+<div class="box def"><p class="lb" id="definisi-6-6">Definisi 6.6 (Graf Dual)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf bidang terhubung dengan himpunan daerah <span class="math inline">\(F(G)\)</span>. <strong>Graf dual</strong> <span class="math inline">\(G^*\)</span> mempunyai satu titik <span class="math inline">\(f^*\)</span> untuk setiap daerah <span class="math inline">\(f\in F(G)\)</span>, termasuk daerah luar, sehingga untuk setiap sisi <span class="math inline">\(e\in E(G)\)</span>, bentuk tepat satu sisi dual <span class="math inline">\(e^*\)</span>:</p>
+<ul>
+<li><p>jika <span class="math inline">\(e\)</span> berbatas dengan dua daerah berbeda <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span>, maka <span class="math inline">\(e^*\)</span> menghubungkan <span class="math inline">\(f^*\)</span> dan <span class="math inline">\(g^*\)</span>,</p></li>
+<li><p>jika kedua sisi <span class="math inline">\(e\)</span> berbatas dengan daerah yang sama <span class="math inline">\(f\)</span>, maka <span class="math inline">\(e^*\)</span> adalah <strong>gelang</strong> pada <span class="math inline">\(f^*\)</span>.</p></li>
+</ul>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p>
-<p>Tentukan graf dual dari sikel <span class="math inline">\(C_4\)</span>, lalu dari graf bidang pada gambar kedua.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg06-018.svg" alt="Sikel dan graf dualnya, serta graf bidang lain beserta dualnya"><img class="tz" loading="lazy" src="fig/tg06-019.svg" alt="Sikel dan graf dualnya, serta graf bidang lain beserta dualnya"><img class="tz" loading="lazy" src="fig/tg06-020.svg" alt="Sikel dan graf dualnya, serta graf bidang lain beserta dualnya"><figcaption>Graf bidang dan graf dualnya.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Sikel <span class="math inline">\(C_4\)</span> memiliki dua daerah, yaitu interior dan eksterior. Setiap sisi sikel memisahkan kedua daerah tersebut, sehingga dualnya terdiri atas dua titik yang dihubungkan oleh empat sisi rangkap. Secara umum, dual dari <span class="math inline">\(C_k\)</span> adalah dua titik dengan <span class="math inline">\(k\)</span> sisi rangkap. Untuk graf bidang yang lain, setiap daerah diberi satu titik dual, dan setiap sisi menghasilkan satu sisi dual yang memotongnya.</p>
-</details>
+<h3>Langkah membentuk graf dual</h3>
+<ol>
+<li><p>Tetapkan suatu gambar bidang dari <span class="math inline">\(G\)</span>, lalu beri nama semua daerah, termasuk daerah luar.</p></li>
+<li><p>Letakkan satu titik dual di dalam setiap daerah.</p></li>
+<li><p>Untuk setiap sisi <span class="math inline">\(e\)</span>, hubungkan titik-titik dual dari dua daerah di kedua sisinya. Jika daerahnya sama, buat sebuah gelang.</p></li>
+<li><p>Gambar <span class="math inline">\(e^*\)</span> sehingga memotong <span class="math inline">\(e\)</span> tepat sekali, tidak melalui titik dualnya, dan tidak memotong sisi dual lainnya.</p></li>
+</ol>
+<figure class="tzf"><img class="tz" width="264" src="fig/ptg06-032.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="292" src="fig/ptg06-033.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="155" src="fig/ptg06-018.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math inline">\(G=C_4\)</span>.</p>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="143" src="fig/ptg06-019.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math inline">\(G^*\)</span>: dua titik dengan empat sisi sejajar.</p>
 </div>
-<p>Dari konstruksinya, jika <span class="math inline">\(G\)</span> memiliki <span class="math inline">\(n\)</span> titik, <span class="math inline">\(m\)</span> sisi, dan <span class="math inline">\(r\)</span> daerah, maka <span class="math inline">\(G^*\)</span> memiliki <span class="math inline">\(r\)</span> titik dan <span class="math inline">\(m\)</span> sisi, dan <span class="math inline">\(G^*\)</span> sendiri adalah graf bidang terhubung dengan <span class="math inline">\(n\)</span> daerah. Derajat titik <span class="math inline">\(f^*\)</span> sama dengan derajat daerah <span class="math inline">\(f\)</span>. Jembatan di <span class="math inline">\(G\)</span> berpadanan dengan gelung di <span class="math inline">\(G^*\)</span>, dan titik berderajat <span class="math inline">\(2\)</span> di <span class="math inline">\(G\)</span> berpadanan dengan sepasang sisi rangkap di <span class="math inline">\(G^*\)</span>. Dual dari dual graf bidang terhubung adalah graf semula, <span class="math inline">\((G^*)^*\cong G\)</span>.</p>
-<p>Satu hal yang perlu diwaspadai: graf dual bergantung pada gambar, bukan hanya pada graf. Dua penyajian bidang dari graf yang sama dapat menghasilkan dual yang tidak isomorfik. Graf bidang yang isomorfik dengan dualnya disebut <b>swadual</b>. Contohnya adalah graf roda <span class="math inline">\(W_n=C_n+K_1\)</span>: daerah-daerah segitiganya membentuk sikel <span class="math inline">\(C_n\)</span>, dan daerah luarnya bertetangga dengan semuanya.</p>
-<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5</p>
-<p>Jika graf bidang <span class="math inline">\(G\)</span> berorde <span class="math inline">\(n\)</span> dan berukuran <span class="math inline">\(m\)</span> swadual, maka <span class="math inline">\(m=2n-2\)</span>.</p>
+<p>Secara umum, dual dari suatu siklus <span class="math inline">\(C_k\)</span> mempunyai dua titik yang dihubungkan oleh <span class="math inline">\(k\)</span> sisi sejajar.</p>
+<div class="center">
+<figure class="tzf"><img class="tz" width="181" src="fig/ptg06-020.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="192" src="fig/ptg06-034.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Sifat Graf Dual</h3>
+<div class="box thm"><p class="lb" id="proposisi-6-1">Proposisi 6.1</p><p>Misalkan <span class="math inline">\(G\)</span> graf bidang terhubung dengan <span class="math inline">\(n\)</span> titik, <span class="math inline">\(m\)</span> sisi, dan <span class="math inline">\(r\)</span> daerah. Untuk graf dual <span class="math inline">\(G^*\)</span> berlaku</p>
+<ul>
+<li><p><span class="math inline">\(n^*=r\)</span>.</p></li>
+<li><p><span class="math inline">\(m^*=m\)</span>.</p></li>
+<li><p><span class="math inline">\(r^*=n\)</span>,</p></li>
+<li><p><span class="math inline">\(\deg(f^*)=\text{panjang penelusuran batas daerah } f\)</span></p></li>
+<li><p>Sebuah sisi pemutus di <span class="math inline">\(G\)</span> berkorespondensi dengan sebuah gelung di <span class="math inline">\(G^*\)</span>,</p></li>
+<li><p>Sebuah titik berderajar dua <span class="math inline">\(G\)</span> berkorespondensi dengan sepasang sisi rangkap di <span class="math inline">\(G^*\)</span>.</p></li>
+</ul>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Karena <span class="math inline">\(G\cong G^*\)</span>, banyak daerah <span class="math inline">\(G\)</span> sama dengan banyak titik <span class="math inline">\(G^*\)</span>, yaitu <span class="math inline">\(r=n\)</span>. Rumus Euler memberikan <span class="math inline">\(n-m+n=2\)</span>, sehingga <span class="math inline">\(m=2n-2\)</span>.</p>
+<h3>Isomorfisme dan Dual</h3>
+<p>Dua graf berikut isomorfik.</p>
+<figure class="tzf"><img class="tz" width="230" src="fig/ptg06-035.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="177" src="fig/ptg06-036.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Akan tetapi dualnya tidak saling isomorfik.</p>
+<figure class="tzf"><img class="tz" width="161" src="fig/ptg06-037.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="192" src="fig/ptg06-038.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Graf Dual-Diri</h3>
+<div class="box def"><p class="lb" id="definisi-6-7">Definisi 6.7</p><p>Graf bidang <span class="math inline">\(G\)</span> yang memenuhi <span class="math inline">\(G^*\cong G\)</span> disebut dual-diri (<strong>self-dual</strong>).</p>
+</div>
+<figure class="tzf"><img class="tz" width="160" src="fig/ptg06-039.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<figure class="tzf"><img class="tz" width="163" src="fig/ptg06-040.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Sifat Graf Dual-Diri</h3>
+<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5</p><p>Jika <span class="math inline">\(G\)</span> merupakan graf dual diri, maka <span class="math inline">\(m=2(n-1)\)</span>.</p>
 </div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
-<div class="box soal"><p class="lb">Soal 1–5: Graf planar dan rumus Euler</p><ol start="1"><li>Tunjukkan bahwa <span class="math inline">\(K_4\)</span>, <span class="math inline">\(Q_3\)</span>, graf roda <span class="math inline">\(W_6\)</span>, dan <span class="math inline">\(K_{2,5}\)</span> planar dengan menggambar penyajian bidangnya, lalu periksa rumus Euler pada setiap gambar.</li><li>Mungkinkah ada graf planar terhubung dengan <span class="math inline">\(70\)</span> titik, <span class="math inline">\(75\)</span> sisi, dan <span class="math inline">\(6\)</span> daerah? Jelaskan.</li><li>Graf bidang sederhana <span class="math inline">\(5\)</span>-reguler memiliki <span class="math inline">\(20\)</span> daerah. Tentukan orde dan ukurannya.</li><li>Graf bidang terhubung <span class="math inline">\(k\)</span>-reguler berorde <span class="math inline">\(12\)</span> memiliki <span class="math inline">\(8\)</span> daerah. Tentukan <span class="math inline">\(k\)</span>.</li><li>Buktikan bahwa jika graf bidang <span class="math inline">\(G\)</span> memiliki <span class="math inline">\(k\)</span> komponen, maka <span class="math inline">\(n-m+r=1+k\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 6–11: Batas ukuran dan derajat</p><ol start="6"><li>Buktikan bahwa jika setiap sikel pada graf planar sederhana terhubung <span class="math inline">\(G\)</span> berpanjang sedikitnya <span class="math inline">\(g\ge3\)</span>, maka <span class="math inline">\(m\le\dfrac{g}{g-2}(n-2)\)</span>.</li><li>Buktikan bahwa setiap graf planar sederhana berorde kurang dari <span class="math inline">\(12\)</span> memiliki titik berderajat paling banyak <span class="math inline">\(4\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(G\)</span> graf planar sederhana terhubung dengan <span class="math inline">\(m\le29\)</span>, maka <span class="math inline">\(\delta(G)\le4\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(G\)</span> graf sederhana berorde sedikitnya <span class="math inline">\(11\)</span>, maka <span class="math inline">\(G\)</span> atau <span class="math inline">\(\overline G\)</span> takplanar.</li><li>Buktikan bahwa graf dengan barisan derajat <span class="math inline">\((5,5,5,5,4,4)\)</span> takplanar, demikian pula graf dengan barisan derajat <span class="math inline">\((7,7,7,6,6,6,5,5,5,4,4,4)\)</span>.</li><li>Tunjukkan bahwa ada graf planar <span class="math inline">\(4\)</span>-reguler dan graf takplanar <span class="math inline">\(4\)</span>-reguler, ada graf planar <span class="math inline">\(5\)</span>-reguler dan graf takplanar <span class="math inline">\(5\)</span>-reguler, tetapi tidak ada graf planar <span class="math inline">\(r\)</span>-reguler untuk <span class="math inline">\(r\ge6\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 12–16: Polihedron dan Kuratowski</p><ol start="12"><li>Gunakan rumus Euler untuk menentukan banyak titik sudut, rusuk, dan sisi ikosahedron dan oktahedron.</li><li>Sebuah bola sepak dijahit dari segi lima dan segi enam sehingga setiap titik sudut bertemu dengan tepat tiga sisi. Buktikan bahwa banyak segi lima selalu <span class="math inline">\(12\)</span>.</li><li>Temukan subgraf graf Petersen yang merupakan subdivisi <span class="math inline">\(K_{3,3}\)</span>.</li><li>Tentukan apakah <span class="math inline">\(K_{3,3}\)</span> yang dikurangi satu sisi planar. Bagaimana dengan <span class="math inline">\(K_5\)</span> yang dikurangi satu sisi?</li><li>Tentukan semua nilai <span class="math inline">\(n\)</span> sehingga <span class="math inline">\(\overline{C_n}\)</span> planar.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 17–20: Graf dual</p><ol start="17"><li>Gambarlah graf dual dari <span class="math inline">\(K_4\)</span>, <span class="math inline">\(Q_3\)</span>, dan prisma segitiga <span class="math inline">\(C_3\square K_2\)</span>. Graf manakah yang swadual?</li><li>Tunjukkan dengan contoh bahwa dua penyajian bidang dari graf yang sama dapat menghasilkan graf dual yang tidak isomorfik.</li><li>Buktikan bahwa graf roda <span class="math inline">\(W_n\)</span> swadual untuk setiap <span class="math inline">\(n\ge3\)</span>.</li><li>Buktikan bahwa graf bidang terhubung <span class="math inline">\(G\)</span> bipartit jika dan hanya jika setiap titik dualnya berderajat genap, yaitu <span class="math inline">\(G^*\)</span> graf Euler.</li></ol></div>
-<p class="note">Rujukan pada referensi utama: Chartrand dan Zhang (2012), Bab 9; Cioabă dan Murty (2022), Bab 10.</p>
+<div class="box soal"><p class="lb">Soal 1–17</p>
+<ol start="1">
+<li><p>Tunjukkan bahwa setiap graf pada gambar berikut merupakan graf planar dengan menggambarnya sebagai graf bidang. Periksa bahwa identitas Euler berlaku untuk setiap graf.</p>
+<figure class="tzf"><img class="tz" width="151" src="fig/ptg06-041.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(a)</p>
+<figure class="tzf"><img class="tz" width="160" src="fig/ptg06-042.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(b)</p>
+<figure class="tzf"><img class="tz" width="164" src="fig/ptg06-043.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(c)</p></li>
+<li><p>Apakah graf-graf berikut merupakan graf planar? Mengapa?</p>
+<figure class="tzf"><img class="tz" width="239" src="fig/ptg06-044.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Graf <span class="math inline">\(G\)</span></strong></p>
+<figure class="tzf"><img class="tz" width="201" src="fig/ptg06-045.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Graf <span class="math inline">\(H\)</span></strong></p></li>
+<li><p>Mungkinkah menggambar sebuah graf planar terhubung yang mempunyai <strong>70 titik</strong>, <strong>75 sisi</strong>, dan <strong>6 muka</strong>?</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> adalah graf bidang sederhana yang mempunyai <strong>20 muka</strong>. Tentukan banyaknya titik <span class="math inline">\(G\)</span> jika <span class="math inline">\(G\)</span> beraturan 5.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf planar dengan <span class="math inline">\(k\)</span> komponen, buktikan bahwa <span class="math display">\[{|V(G)|-|E(G)|+|F(G)|=1+k.}\]</span></p></li>
+<li><p>Buktikan bahwa setiap graf planar sederhana dengan titik kurang dari 12 memuat sebuah titik yang berderajat paling banyak 4.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> adalah graf terhubung, planar, dan sederhana, serta <span class="math inline">\(|E(G)|\leq 29\)</span>, maka buktikan bahwa <span class="math inline">\(\delta(G)\leq 4\)</span>.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf sederhana dengan <span class="math inline">\(|V(G)|\geq 11\)</span>, maka <span class="math inline">\(G\)</span> atau <span class="math inline">\(\overline{G}\)</span> adalah nonplanar.</p></li>
+<li><p>Diketahui <span class="math inline">\(G\)</span> adalah graf terhubung, sederhana, dan planar, serta panjang setiap sikel di <span class="math inline">\(G\)</span> paling sedikit <span class="math inline">\(k\)</span>. Buktikan bahwa <span class="math display">\[{|E(G)|\leq\frac{k}{k-2}\bigl(|V(G)|-2\bigr).}\]</span></p></li>
+<li><ol type="a">
+<li><p>Diketahui himpunan titik-titik pada ruang dimensi tiga <span class="math inline">\(A=\bigl\{(x,x^2,x^3):x\in\mathbb{R}\bigr\}.\)</span> Buktikan bahwa tidak ada empat titik berbeda di <span class="math inline">\(A\)</span> yang sebidang.</p></li>
+<li><p>Dengan menggunakan hasil bagian (a), buktikan bahwa setiap graf sederhana dapat digambar pada ruang dimensi tiga sedemikian sehingga setiap sisi digambar dengan garis lurus dan tidak ada sisi-sisi yang saling berpotongan, kecuali pada titik-titik akhir bersama dari sisi-sisi tersebut.</p></li>
+</ol></li>
+<li><p>Sebuah graf terhubung beraturan-<span class="math inline">\(k\)</span> berorde 12 ditanamkan pada bidang dan menghasilkan delapan daerah. Berapakah nilai <span class="math inline">\(k\)</span>?</p></li>
+<li><ol type="a">
+<li><p>Titik-titik suatu graf <span class="math inline">\(G\)</span> memiliki derajat <span class="math inline">\(3,4,4,5,6,6\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> nonplanar.</p></li>
+<li><p>Titik-titik suatu graf <span class="math inline">\(G\)</span> memiliki derajat <span class="math inline">\(4,4,4,5,5,5,6,6,6,7,7,7\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> nonplanar.</p></li>
+</ol></li>
+<li><p>Tunjukkan bahwa:</p>
+<ol type="a">
+<li><p>terdapat graf planar beraturan-4 dan graf nonplanar beraturan-4;</p></li>
+<li><p>terdapat graf planar beraturan-5 dan graf nonplanar beraturan-5;</p></li>
+<li><p>tidak terdapat graf planar beraturan-<span class="math inline">\(r\)</span> untuk <span class="math inline">\(r\geq 6\)</span>.</p></li>
+</ol></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\)</span> adalah graf planar berorde <span class="math inline">\(n\leq 11\)</span>, maka <span class="math inline">\(G\)</span> mempunyai titik berderajat paling banyak 4.</p></li>
+<li><p>Tentukan, disertai penjelasan, apakah graf pada gambar berikut planar.</p>
+<figure class="tzf"><img class="tz" width="188" src="fig/ptg06-046.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="312" src="fig/ptg06-047.svg" alt="Ilustrasi" loading="lazy"></figure></li>
+<li><p>Gambarkan graf dual dari graf berikut.</p>
+<figure class="tzf"><img class="tz" width="180" src="fig/ptg06-048.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="center">
+<figure class="tzf"><img class="tz" width="185" src="fig/ptg06-049.svg" alt="Ilustrasi" loading="lazy"></figure>
+</div></li>
+<li><p>Gambarkan dual dari masing-masing graf <span class="math inline">\(G\)</span> berikut. Apakah <span class="math inline">\(G\cong G^*\)</span>?</p>
+<figure class="tzf"><img class="tz" width="191" src="fig/ptg06-050.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="185" src="fig/ptg06-051.svg" alt="Ilustrasi" loading="lazy"></figure></li>
+</ol>
+</div>

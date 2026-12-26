@@ -1,98 +1,422 @@
-<p class="intro">Limit jumlah Riemann yang muncul pada <a class="xr" href="#ki-jumlah-berhingga" title="Kalkulus Integral, Bab 2: Jumlah Berhingga">bab sebelumnya</a> diberi nama khusus, yaitu integral tertentu. Bab ini merumuskan definisinya, menjelaskan hubungannya dengan luas, dan mengembangkan sifat-sifat yang memungkinkan integral dihitung dan ditaksir tanpa selalu kembali ke definisi. Bab ini juga mendefinisikan nilai rata-rata fungsi secara eksak.</p>
-<h2>Definisi Integral Tertentu</h2>
-<p class="lead">Definisi berikut menyatakan bahwa integral tertentu adalah nilai yang didekati oleh semua jumlah Riemann ketika partisinya makin halus.</p>
-<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Integral tertentu)</p>
-<p>Misalkan <span class="math inline">\(f\)</span> terdefinisi pada <span class="math inline">\([a,b]\)</span>. Fungsi <span class="math inline">\(f\)</span> disebut <b>terintegralkan</b> pada <span class="math inline">\([a,b]\)</span> jika terdapat bilangan <span class="math inline">\(J\)</span> sehingga untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\delta&gt;0\)</span> yang memenuhi
-<span class="math display">\[\left|\sum_{k=1}^{n}f(c_k)\,\Delta x_k-J\right|\lt\varepsilon\]</span>
-untuk setiap partisi <span class="math inline">\(P\)</span> dengan <span class="math inline">\(\lVert P\rVert\lt\delta\)</span> dan setiap pilihan <span class="math inline">\(c_k\in[x_{k-1},x_k]\)</span>. Bilangan <span class="math inline">\(J\)</span> disebut <b>integral tertentu</b> dari <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span> dan ditulis
-<span class="math display">\[J=\int_a^b f(x)\,dx=\lim_{\lVert P\rVert\to0}\sum_{k=1}^{n}f(c_k)\,\Delta x_k.\]</span></p>
+<p class="intro">Luas daerah di bawah kurva dapat dihampiri dengan jumlah berhingga. Limit jumlah tersebut mendefinisikan integral tentu, yang sifat-sifatnya dibahas dalam bab ini.</p>
+<h2>Luas dan Hampiran dengan Jumlah Berhingga</h2>
+<h3>Luas Daerah di Bawah Kurva</h3>
+<p>Berapa luas daerah <span class="math inline">\(R\)</span> di atas sumbu-<span class="math inline">\(x\)</span>, di bawah kurva <span class="math inline">\(y=1-x^2\)</span>, dan di antara garis <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=1\)</span>?</p>
+<ul>
+<li><p>Geometri dasar tidak menyediakan rumus luas untuk daerah dengan sisi melengkung seperti ini.</p></li>
+<li><p>Gagasannya: hampiri <span class="math inline">\(R\)</span> dengan beberapa <strong>persegi panjang</strong>, lalu jumlahkan luasnya.</p></li>
+<li><p>Semakin banyak dan semakin sempit persegi panjangnya, hampirannya semakin baik.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="211" src="fig/pki02-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Jumlah Atas dan Jumlah Bawah</h3>
+<figure class="tzf"><img class="tz" width="600" src="fig/pki02-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Dengan <span class="math inline">\(4\)</span> subinterval selebar <span class="math inline">\(\frac14\)</span>: <span class="math display">\[\begin{aligned}
+        \text{atas}&amp;:\;1\cdot\tfrac14+\tfrac{15}{16}\cdot\tfrac14+\tfrac34\cdot\tfrac14+\tfrac7{16}\cdot\tfrac14=\tfrac{25}{32}=0{,}78125,\\
+        \text{bawah}&amp;:\;\tfrac{15}{16}\cdot\tfrac14+\tfrac34\cdot\tfrac14+\tfrac7{16}\cdot\tfrac14+0\cdot\tfrac14=\tfrac{17}{32}=0{,}53125.
+    
+\end{aligned}\]</span> Jadi, <span class="math inline">\(0{,}53125&lt;\text{luas }R&lt;0{,}78125\)</span>. Jumlah titik tengahnya <span class="math inline">\(\frac{43}{64}=0{,}671875\)</span>.</p>
+<h3>Menambah Banyaknya Subinterval</h3>
+<p>Ketiga jumlah itu mendekati nilai yang sama ketika banyaknya subinterval diperbesar.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><strong>Banyak subinterval</strong></th>
+<th style="text-align: center;"><strong>Jumlah bawah</strong></th>
+<th style="text-align: center;"><strong>Titik tengah</strong></th>
+<th style="text-align: center;"><strong>Jumlah atas</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}375\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6875\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}875\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}53125\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}671875\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}78125\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}634765625\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6669921875\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}697265625\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6566\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6667\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6766\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}66165\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}666675\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}67165\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(1000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6661665\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}66666675\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6671665\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<p>Pada lambang <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, fungsi <span class="math inline">\(f\)</span> disebut <b>integran</b>, <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> berturut-turut disebut <b>batas bawah</b> dan <b>batas atas</b> integral, dan <span class="math inline">\(x\)</span> adalah <b>variabel integrasi</b>. Seperti indeks pada notasi sigma, variabel integrasi dapat diganti dengan huruf lain tanpa mengubah nilai integral:
-<span class="math display">\[\int_a^b f(x)\,dx=\int_a^b f(t)\,dt=\int_a^b f(u)\,du.\]</span></p>
-<p>Definisi di atas menuntut limit yang sama untuk semua partisi dan semua pilihan titik sampel. Untungnya, syarat tersebut dipenuhi oleh hampir semua fungsi yang kita temui.</p>
-<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Keterintegralan fungsi kontinu)</p>
-<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, atau <span class="math inline">\(f\)</span> hanya memiliki berhingga banyak titik diskontinuitas loncat pada <span class="math inline">\([a,b]\)</span>, maka <span class="math inline">\(f\)</span> terintegralkan pada <span class="math inline">\([a,b]\)</span>.</p>
+<ul>
+<li><p>Dugaan yang wajar: luas <span class="math inline">\(R\)</span> adalah <span class="math inline">\(\frac23\)</span>. Dugaan ini dibuktikan nanti dengan limit.</p></li>
+<li><p>Untuk fungsi turun seperti ini, jumlah atas memakai ujung <strong>kiri</strong> subinterval dan jumlah bawah memakai ujung <strong>kanan</strong>.</p></li>
+</ul>
+<h3>Jarak Tempuh</h3>
+<p>Misalkan kecepatan benda <span class="math inline">\(v(t)&gt;0\)</span> dan <span class="math inline">\([a,b]\)</span> dibagi menjadi <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(\Delta t\)</span>. Pada subinterval yang pendek, kecepatannya hampir konstan, sehingga <span class="math display">\[\text{jarak}\approx v(t_1)\,\Delta t+v(t_2)\,\Delta t+\dots+v(t_n)\,\Delta t,\]</span> dengan <span class="math inline">\(t_k\)</span> sebuah titik di subinterval ke-<span class="math inline">\(k\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p><p>Sebuah peluru ditembakkan lurus ke atas dengan kecepatan <span class="math inline">\(f(t)=160-9{,}8t\)</span> m/s. Taksirlah ketinggian yang dicapai selama <span class="math inline">\(3\)</span> detik pertama. Seberapa dekat hasilnya dengan nilai sebenarnya, yaitu <span class="math inline">\(435{,}9\)</span> m?</p>
 </div>
-<div class="box blk"><p><strong>Fungsi yang tidak terintegralkan</strong></p>
-<p>Tidak semua fungsi terbatas terintegralkan. Fungsi <span class="math inline">\(f\)</span> pada <span class="math inline">\([0,1]\)</span> yang bernilai 1 di setiap bilangan rasional dan 0 di setiap bilangan irasional adalah contohnya. Setiap subinterval memuat bilangan rasional dan irasional, sehingga jumlah Riemann dapat dibuat bernilai 1 maupun 0 untuk partisi sehalus apa pun. Limitnya tidak ada.</p>
-</div>
-<p>Untuk fungsi yang terintegralkan, kita boleh memilih partisi dan titik sampel yang paling mudah. Pilihan yang paling sering dipakai adalah <span class="math inline">\(n\)</span> subinterval yang sama lebar dengan titik ujung kanan:
-<span class="math display">\[\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f\!\left(a+k\,\Delta x\right)\Delta x,\qquad \Delta x=\frac{b-a}{n}.\]</span></p>
-<h2>Integral sebagai Luas Bertanda</h2>
-<p class="lead">Bagi fungsi tak negatif, integral tertentu adalah luas daerah di bawah grafik. Jika fungsi juga bernilai negatif, integral menyatakan luas bertanda.</p>
-<p>Jika <span class="math inline">\(f(x)\ge0\)</span> pada <span class="math inline">\([a,b]\)</span>, setiap suku jumlah Riemann adalah luas sebuah persegi panjang, sehingga
-<span class="math display">\[\int_a^b f(x)\,dx=\text{luas daerah di bawah grafik }f\text{ dari }a\text{ sampai }b.\]</span>
-Jika <span class="math inline">\(f\)</span> bernilai negatif pada sebagian interval, persegi panjang di bawah sumbu <span class="math inline">\(x\)</span> memberi sumbangan negatif. Akibatnya
-<span class="math display">\[\int_a^b f(x)\,dx=(\text{luas di atas sumbu }x)-(\text{luas di bawah sumbu }x).\]</span></p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki04-1.svg" alt="Grafik fungsi yang sebagian di atas dan sebagian di bawah sumbu x; daerah di atas diberi tanda plus dan daerah di bawah diberi tanda minus"><figcaption>Integral tertentu sebagai luas bertanda: daerah di atas sumbu <span class="math inline">\(x\)</span> bertanda positif dan daerah di bawahnya bertanda negatif.</figcaption></figure>
-<p class="lead">Jika daerahnya berupa bangun yang sudah dikenal, integral dapat dihitung langsung dengan rumus luas.</p>
-<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
-<p>Hitung kedua integral berikut dengan menafsirkannya sebagai luas:
-<span class="math display">\[\text{(a)}\ \int_{-2}^{2}\sqrt{4-x^2}\,dx,\qquad \text{(b)}\ \int_0^3(2x-2)\,dx.\]</span></p>
+<p>Bagi <span class="math inline">\([0,3]\)</span> menjadi beberapa subinterval, lalu hitung jumlahnya dengan titik ujung kiri, ujung kanan, atau titik tengah.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) Grafik <span class="math inline">\(y=\sqrt{4-x^2}\)</span> adalah setengah lingkaran atas berjari-jari 2 yang berpusat di titik asal. Luasnya <span class="math inline">\(\tfrac12\pi(2)^2\)</span>, sehingga integralnya <span class="math inline">\(2\pi\)</span>.</p>
-<p>(b) Garis <span class="math inline">\(y=2x-2\)</span> memotong sumbu <span class="math inline">\(x\)</span> di <span class="math inline">\(x=1\)</span>. Pada <span class="math inline">\([0,1]\)</span> terbentuk segitiga di bawah sumbu <span class="math inline">\(x\)</span> dengan alas 1 dan tinggi 2, luasnya 1. Pada <span class="math inline">\([1,3]\)</span> terbentuk segitiga di atas sumbu dengan alas 2 dan tinggi 4, luasnya 4. Jadi integralnya <span class="math inline">\(4-1=3\)</span>.</p>
+<p>Dengan tiga subinterval selebar <span class="math inline">\(\Delta t=1\)</span>:</p>
+<ol>
+<li><p><strong>Ujung kiri</strong> <span class="math inline">\(t=0,1,2\)</span> (jumlah atas): <span class="math display">\[f(0)+f(1)+f(2)=160+150{,}2+140{,}4=450{,}6.\]</span></p></li>
+<li><p><strong>Ujung kanan</strong> <span class="math inline">\(t=1,2,3\)</span> (jumlah bawah): <span class="math display">\[f(1)+f(2)+f(3)=150{,}2+140{,}4+130{,}6=421{,}2.\]</span></p></li>
+<li><p><strong>Titik tengah</strong> <span class="math inline">\(t=0{,}5;\;1{,}5;\;2{,}5\)</span>: <span class="math display">\[155{,}1+145{,}3+135{,}5=435{,}9.\]</span></p></li>
+</ol>
+<p>Titik tengah memberikan nilai yang tepat karena <span class="math inline">\(f\)</span> <strong>linear</strong>. Dengan <span class="math inline">\(6\)</span> subinterval selebar <span class="math inline">\(\frac12\)</span>, ujung kiri memberikan <span class="math inline">\(443{,}25\)</span> dan ujung kanan <span class="math inline">\(428{,}55\)</span>. Keduanya makin dekat ke <span class="math inline">\(435{,}9\)</span>.</p>
 </details>
+<h3>Perpindahan dan Jarak Tempuh Total</h3>
+<ul>
+<li><p><em>Perpindahan</em> adalah selisih posisi akhir dan posisi awal, <span class="math inline">\(s(b)-s(a)\)</span>. <em>Jarak tempuh total</em> menghitung seluruh lintasan.</p></li>
+<li><p>Jika kecepatan berganti tanda, jumlah <span class="math inline">\(\sum v(t_k)\Delta t\)</span> menaksir perpindahan, sedangkan <span class="math inline">\(\sum|v(t_k)|\Delta t\)</span> menaksir jarak tempuh.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p><p>Ledakan dinamit melontarkan sebuah batu lurus ke atas. Kecepatannya <span class="math inline">\(v(t)=160-32t\)</span> ft/s dan ketinggiannya <span class="math inline">\(s(t)=160t-16t^2\)</span> ft. Bandingkan perpindahan dan jarak tempuhnya selama <span class="math inline">\(8\)</span> detik pertama.</p>
 </div>
-<p>Luas bangun sederhana dan perhitungan limit seperti pada <a class="xr" href="#ki-jumlah-berhingga" title="Kalkulus Integral, Bab 2: Jumlah Berhingga">bab sebelumnya</a> menghasilkan tiga rumus dasar berikut, yang berlaku untuk setiap <span class="math inline">\(a\lt b\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Tiga integral dasar)</p>
-<p><span class="math display">\[\int_a^b c\,dx=c(b-a),\qquad \int_a^b x\,dx=\frac{b^2-a^2}{2},\qquad \int_a^b x^2\,dx=\frac{b^3-a^3}{3}.\]</span></p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Rumus pertama adalah luas persegi panjang bertanda. Untuk rumus ketiga, cukup dibuktikan <span class="math inline">\(\int_0^b x^2\,dx=b^3/3\)</span> untuk <span class="math inline">\(b&gt;0\)</span>, karena kasus umum diperoleh dari sifat penjumlahan interval pada bagian berikutnya. Dengan <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(b/n\)</span> dan titik ujung kanan,
-<span class="math display">\[\sum_{k=1}^{n}\left(\frac{kb}{n}\right)^2\frac{b}{n}=\frac{b^3}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}\longrightarrow\frac{b^3}{3}.\]</span>
-Rumus kedua dibuktikan dengan cara yang sama memakai <span class="math inline">\(\sum k=n(n+1)/2\)</span>.</p>
-</div>
-<h2>Sifat-Sifat Integral Tertentu</h2>
-<p class="lead">Menghitung setiap integral langsung dari definisi akan sangat melelahkan. Sifat-sifat berikut memungkinkan integral yang rumit dipecah menjadi integral yang lebih sederhana.</p>
-<p>Definisi integral mensyaratkan <span class="math inline">\(a\lt b\)</span>. Dua kesepakatan berikut memperluasnya untuk batas yang sama atau terbalik.</p>
-<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Batas sama dan batas terbalik)</p>
-<p><span class="math display">\[\int_a^a f(x)\,dx=0\qquad\text{dan}\qquad \int_b^a f(x)\,dx=-\int_a^b f(x)\,dx.\]</span></p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Sifat-sifat integral tertentu)</p>
-<p>Misalkan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> terintegralkan pada interval yang memuat <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, dan <span class="math inline">\(c\)</span>, serta <span class="math inline">\(k\)</span> sebuah konstanta. Maka</p><ol><li><span class="math inline">\(\displaystyle\int_a^b k f(x)\,dx=k\int_a^b f(x)\,dx\)</span>;</li><li><span class="math inline">\(\displaystyle\int_a^b \bigl(f(x)\pm g(x)\bigr)\,dx=\int_a^b f(x)\,dx\pm\int_a^b g(x)\,dx\)</span>;</li><li><span class="math inline">\(\displaystyle\int_a^b f(x)\,dx+\int_b^c f(x)\,dx=\int_a^c f(x)\,dx\)</span>;</li><li>jika <span class="math inline">\(m\le f(x)\le M\)</span> pada <span class="math inline">\([a,b]\)</span> dengan <span class="math inline">\(a\lt b\)</span>, maka <span class="math inline">\(\displaystyle m(b-a)\le\int_a^b f(x)\,dx\le M(b-a)\)</span>;</li><li>jika <span class="math inline">\(f(x)\ge g(x)\)</span> pada <span class="math inline">\([a,b]\)</span> dengan <span class="math inline">\(a\lt b\)</span>, maka <span class="math inline">\(\displaystyle\int_a^b f(x)\,dx\ge\int_a^b g(x)\,dx\)</span>. Khususnya, jika <span class="math inline">\(f\ge0\)</span> maka integralnya tak negatif.</li></ol>
-</div>
-<p>Sifat 1 dan 2 berasal dari <a class="xr" href="#ki-jumlah-berhingga/teorema-2-1" title="Teorema 2.1, Kalkulus Integral, Bab 2: Jumlah Berhingga">sifat aljabar notasi sigma</a>, sedangkan sifat 3 menyatakan bahwa luas bertanda pada dua interval yang bersambung dapat dijumlahkan. Sifat 4 dan 5 membandingkan jumlah Riemann suku demi suku.</p>
-<p class="lead">Contoh berikut memakai sifat-sifat tersebut tanpa mengetahui rumus fungsinya.</p>
-<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
-<p>Diketahui <span class="math inline">\(\int_1^4 f(x)\,dx=6\)</span>, <span class="math inline">\(\int_1^4 g(x)\,dx=-2\)</span>, dan <span class="math inline">\(\int_1^2 f(x)\,dx=1\)</span>. Hitung
-<span class="math display">\[\text{(a)}\ \int_1^4\bigl(3f(x)-2g(x)\bigr)dx,\qquad\text{(b)}\ \int_2^4 f(x)\,dx,\qquad\text{(c)}\ \int_4^2 f(x)\,dx.\]</span></p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) Dengan sifat 1 dan 2, hasilnya <span class="math inline">\(3(6)-2(-2)=22\)</span>.</p>
-<p>(b) Dengan sifat 3, <span class="math inline">\(\int_1^2 f+\int_2^4 f=\int_1^4 f\)</span>, sehingga <span class="math inline">\(\int_2^4 f=6-1=5\)</span>.</p>
-<p>(c) Membalik batas mengubah tanda, sehingga hasilnya <span class="math inline">\(-5\)</span>.</p>
+<p><span class="math inline">\(s(8)=1280-1024=256\)</span>, jadi perpindahannya <span class="math inline">\(256\)</span> ft. Batu berhenti sesaat ketika <span class="math inline">\(v=0\)</span>, yaitu <span class="math inline">\(t=5\)</span>, pada ketinggian <span class="math inline">\(s(5)=400\)</span> ft. Jadi, batu naik <span class="math inline">\(400\)</span> ft lalu turun <span class="math inline">\(400-256=144\)</span> ft. Jarak tempuhnya <span class="math inline">\(400+144=\textcolor{#A4161A}{544}\)</span> ft.</p>
 </details>
+<h3>Menaksir Perpindahan dan Jarak dari Kecepatan</h3>
+<p>Untuk batu tadi, ambil <span class="math inline">\(16\)</span> subinterval selebar <span class="math inline">\(\frac12\)</span> pada <span class="math inline">\([0,8]\)</span> dengan titik ujung kiri.</p>
+<ul>
+<li><p><span class="math inline">\(\displaystyle\sum v(t_k)\cdot\tfrac12=320\)</span>, menaksir perpindahan <span class="math inline">\(256\)</span> ft.</p></li>
+<li><p><span class="math inline">\(\displaystyle\sum|v(t_k)|\cdot\tfrac12=560\)</span>, menaksir jarak <span class="math inline">\(544\)</span> ft.</p></li>
+</ul>
+<p>Dengan titik tengah, hasilnya tepat: <span class="math inline">\(256\)</span> dan <span class="math inline">\(544\)</span>.</p>
+<p>Suku-suku setelah <span class="math inline">\(t=5\)</span> bernilai <strong>negatif</strong>, karena batu bergerak turun.</p>
+<figure class="tzf"><img class="tz" width="250" src="fig/pki02-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Nilai Rata-Rata Fungsi Taknegatif</h3>
+<p>Nilai rata-rata <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span> adalah tinggi persegi panjang yang luasnya sama dengan luas di bawah kurva: <span class="math display">\[\text{nilai rata-rata}=\frac{\text{luas daerah di bawah kurva}}{b-a}.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p><p>Taksirlah nilai rata-rata <span class="math inline">\(f(x)=\sin x\)</span> pada <span class="math inline">\([0,\pi]\)</span>.</p>
 </div>
-<p class="lead">Sifat 4 sangat berguna untuk menaksir integral yang tidak dapat dihitung secara langsung.</p>
-<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
-<p>Tunjukkan bahwa nilai <span class="math inline">\(\displaystyle\int_0^1\sqrt{1+x^3}\,dx\)</span> terletak di antara 1 dan <span class="math inline">\(\sqrt2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada <span class="math inline">\([0,1]\)</span> berlaku <span class="math inline">\(0\le x^3\le1\)</span>, sehingga <span class="math inline">\(1\le\sqrt{1+x^3}\le\sqrt2\)</span>. Menurut sifat 4 dengan panjang interval 1,
-<span class="math display">\[1\le\int_0^1\sqrt{1+x^3}\,dx\le\sqrt2\approx1{,}414.\]</span>
-Perhitungan numerik memberikan nilai sekitar <span class="math inline">\(1{,}1114\)</span>, sesuai dengan taksiran tersebut.</p>
+<p>Ambil <span class="math inline">\(8\)</span> persegi panjang selebar <span class="math inline">\(\frac\pi8\)</span> dengan jumlah atas: <span class="math display">\[\text{luas}\approx\left(\sin\tfrac\pi8+\sin\tfrac\pi4+\dots\right)\tfrac\pi8\approx2{,}367.\]</span> Taksiran rata-ratanya <span class="math inline">\(\frac{2{,}367}{\pi}\approx0{,}753\)</span>.</p>
+<figure class="tzf"><img class="tz" width="264" src="fig/pki02-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Nilai sebenarnya <span class="math inline">\(\frac2\pi\approx0{,}637\)</span>. Dengan <span class="math inline">\(1000\)</span> subinterval, jumlah atasnya kira-kira <span class="math inline">\(2{,}003\)</span>.</p>
 </details>
+<h2>Notasi Sigma dan Limit Jumlah Berhingga</h2>
+<h3>Notasi Sigma</h3>
+<p>Jumlah dengan banyak suku ditulis ringkas dengan huruf Yunani <span class="math inline">\(\Sigma\)</span>: <span class="math display">\[\sum_{k=1}^{n}a_k=a_1+a_2+a_3+\dots+a_n.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(k\)</span> disebut <em>indeks</em> penjumlahan, <span class="math inline">\(1\)</span> batas bawah, dan <span class="math inline">\(n\)</span> batas atas. Suku ke-<span class="math inline">\(k\)</span> adalah <span class="math inline">\(a_k\)</span>.</p></li>
+<li><p>Huruf indeks boleh diganti: <span class="math inline">\(\sum_{k=1}^3k^2=\sum_{i=1}^3i^2=14\)</span>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Sigma</strong></th>
+<th style="text-align: left;"><strong>Suku-suku</strong></th>
+<th style="text-align: left;"><strong>Nilai</strong></th>
+<th style="text-align: left;"><strong>Sigma</strong></th>
+<th style="text-align: left;"><strong>Suku-suku</strong></th>
+<th style="text-align: left;"><strong>Nilai</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^5k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1+2+3+4+5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^2\frac{k}{k+1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac12+\frac23\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac76\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^3(-1)^kk\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1+2-3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=4}^5\frac{k^2}{k-1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{16}3+\frac{25}4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{139}{12}\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<h2>Nilai Rata-Rata Fungsi</h2>
-<p class="lead">Pada bab kedua, nilai rata-rata fungsi ditaksir dengan rata-rata sejumlah sampel. Dengan integral tertentu, taksiran itu dapat diganti dengan nilai eksak.</p>
-<p>Rata-rata sampel <span class="math inline">\(\frac{1}{b-a}\sum f(c_k)\Delta x\)</span> adalah jumlah Riemann dibagi panjang interval. Ketika partisinya makin halus, nilainya menuju integral dibagi panjang interval. Hal ini mendasari definisi berikut.</p>
-<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Nilai rata-rata fungsi)</p>
-<p>Jika <span class="math inline">\(f\)</span> terintegralkan pada <span class="math inline">\([a,b]\)</span> dengan <span class="math inline">\(a\lt b\)</span>, <b>nilai rata-rata</b> <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span> adalah
-<span class="math display">\[\operatorname{rerata}(f)=\frac{1}{b-a}\int_a^b f(x)\,dx.\]</span></p>
 </div>
-<p class="lead">Jika integralnya dapat ditafsirkan sebagai luas bangun yang dikenal, nilai rata-rata dapat dihitung dengan mudah.</p>
-<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
-<p>Tentukan nilai rata-rata <span class="math inline">\(f(x)=\sqrt{9-x^2}\)</span> pada <span class="math inline">\([-3,3]\)</span>.</p>
+<h3>Batas Penjumlahan Tidak Harus Mulai dari 1</h3>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p><p>Tuliskan <span class="math inline">\(1+3+5+7+9\)</span> dengan notasi sigma.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Grafik <span class="math inline">\(f\)</span> adalah setengah lingkaran berjari-jari 3, sehingga <span class="math inline">\(\int_{-3}^{3}\sqrt{9-x^2}\,dx=\tfrac12\pi(3)^2=\tfrac{9\pi}{2}\)</span>. Panjang intervalnya 6, sehingga
-<span class="math display">\[\operatorname{rerata}(f)=\frac{1}{6}\cdot\frac{9\pi}{2}=\frac{3\pi}{4}\approx2{,}356.\]</span>
-Artinya, persegi panjang setinggi <span class="math inline">\(3\pi/4\)</span> di atas <span class="math inline">\([-3,3]\)</span> memiliki luas yang sama dengan setengah lingkaran tersebut.</p>
-</details>
+<p>Rumus suku bergantung pada indeks awalnya.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Mulai dari</strong></th>
+<th style="text-align: left;"><strong>Notasi sigma</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k=0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=0}^4(2k+1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^5(2k-1)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k=2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=2}^6(2k-3)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k=-3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=-3}^1(2k+7)\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
+<p>Semuanya bernilai <span class="math inline">\(25\)</span>. Indeks awal <span class="math inline">\(0\)</span> atau <span class="math inline">\(1\)</span> biasanya paling sederhana.</p>
+</details>
+<h3>Aturan Aljabar untuk Jumlah Berhingga</h3>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1</p><p>Misalkan <span class="math inline">\(c\)</span> konstanta.</p>
+<ol>
+<li><p><span class="math inline">\(\sum_{k=1}^n(a_k+b_k)=\sum_{k=1}^na_k+\sum_{k=1}^nb_k\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^n(a_k-b_k)=\sum_{k=1}^na_k-\sum_{k=1}^nb_k\)</span></p></li>
+</ol>
+<ol>
+<li><p><span class="math inline">\(\sum_{k=1}^nca_k=c\sum_{k=1}^na_k\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^nc=n\cdot c\)</span></p></li>
+</ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
+<ol>
+<li><p><span class="math inline">\(\sum_{k=1}^n(3k-k^2)=3\sum_{k=1}^nk-\sum_{k=1}^nk^2\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^n(-a_k)=-\sum_{k=1}^na_k\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^3(k+4)=\sum_{k=1}^3k+\sum_{k=1}^34=(1+2+3)+3\cdot4=18\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^n\frac1n=n\cdot\frac1n=1\)</span>   (<span class="math inline">\(\frac1n\)</span> konstan terhadap <span class="math inline">\(k\)</span>)</p></li>
+</ol>
+</div>
+<h3>Jumlah <span class="math inline">\(n\)</span> Bilangan Asli Pertama</h3>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p><p>Tunjukkan bahwa <span class="math inline">\(\sum_{k=1}^nk=\frac{n(n+1)}2\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tulis jumlah itu dua kali, yang kedua dengan urutan terbalik: <span class="math display">\[\begin{array}{ccccccc}
+    1&amp;{\;+\;}&amp;2&amp;{\;+\;}&amp;3&amp;{\;+\cdots+\;}&amp;n\\
+    n&amp;{\;+\;}&amp;(n-1)&amp;{\;+\;}&amp;(n-2)&amp;{\;+\cdots+\;}&amp;1
+    \end{array}\]</span> Setiap kolom berjumlah <span class="math inline">\(n+1\)</span> dan ada <span class="math inline">\(n\)</span> kolom. Jadi, dua kali jumlah itu <span class="math inline">\(n(n+1)\)</span>.</p>
+<div class="box blk">
+<p><strong>Rumus jumlah kuadrat dan pangkat tiga (dibuktikan dengan induksi)</strong></p>
+<p><span class="math display">\[\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad\qquad\sum_{k=1}^nk^3=\left(\frac{n(n+1)}2\right)^2\]</span></p>
+</div>
+</details>
+<h3>Limit Jumlah Bawah (1/2)</h3>
+<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p><p>Tentukan nilai limit jumlah bawah untuk luas daerah <span class="math inline">\(R\)</span> di bawah <span class="math inline">\(y=1-x^2\)</span> dan di atas <span class="math inline">\([0,1]\)</span>, dengan <span class="math inline">\(n\)</span> persegi panjang yang lebarnya sama dan <span class="math inline">\(n\to\infty\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bagi <span class="math inline">\([0,1]\)</span> menjadi <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(\Delta x=\frac{1-0}n=\frac1n\)</span>, yaitu <span class="math display">\[\left[0,\tfrac1n\right],\left[\tfrac1n,\tfrac2n\right],\dots,\left[\tfrac{n-1}n,1\right].\]</span> Karena <span class="math inline">\(f(x)=1-x^2\)</span> turun, nilai terkecil pada subinterval ke-<span class="math inline">\(k\)</span> terjadi di ujung kanan <span class="math inline">\(c_k=\frac kn\)</span>. Jumlah bawahnya <span class="math display">\[\begin{aligned}
+        \sum_{k=1}^nf\!\left(\frac kn\right)\frac1n&amp;=\sum_{k=1}^n\left(1-\frac{k^2}{n^2}\right)\frac1n=\sum_{k=1}^n\left(\frac1n-\frac{k^2}{n^3}\right).
+    
+\end{aligned}\]</span></p>
+</details>
+<h3>Limit Jumlah Bawah (2/2)</h3>
+<p><span class="math display">\[\begin{aligned}
+        \sum_{k=1}^n\left(\frac1n-\frac{k^2}{n^3}\right)&amp;=\sum_{k=1}^n\frac1n-\frac1{n^3}\sum_{k=1}^nk^2=1-\frac1{n^3}\cdot\frac{n(n+1)(2n+1)}6\\
+        &amp;=1-\frac{2n^3+3n^2+n}{6n^3}.
+    
+\end{aligned}\]</span> Ketika <span class="math inline">\(n\to\infty\)</span>, <span class="math display">\[\lim_{n\to\infty}\left(1-\frac{2n^3+3n^2+n}{6n^3}\right)=1-\frac26=\frac23.\]</span></p>
+<ul>
+<li><p>Limit jumlah atas juga <span class="math inline">\(\frac23\)</span>. Bahkan, untuk pilihan titik <span class="math inline">\(c_k\)</span> mana pun di setiap subinterval, limitnya sama.</p></li>
+<li><p>Karena itu, luas <span class="math inline">\(R\)</span> <em>didefinisikan</em> sebagai nilai limit bersama itu, yaitu <strong><span class="math inline">\(\frac23\)</span></strong>.</p></li>
+</ul>
+<h3>Jumlah Riemann</h3>
+<p>Misalkan <span class="math inline">\(f\)</span> fungsi sebarang pada <span class="math inline">\([a,b]\)</span>, boleh bernilai negatif. Pilih titik-titik <span class="math inline">\(a=x_0&lt;x_1&lt;\dots&lt;x_{n-1}&lt;x_n=b\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1</p>
+<ul>
+<li><p>Himpunan <span class="math inline">\(P=\{x_0,x_1,\dots,x_n\}\)</span> disebut <em>partisi</em> dari <span class="math inline">\([a,b]\)</span>. Lebar subinterval ke-<span class="math inline">\(k\)</span> adalah <span class="math inline">\(\Delta x_k=x_k-x_{k-1}\)</span>.</p></li>
+<li><p>Pilih <span class="math inline">\(c_k\)</span> di <span class="math inline">\([x_{k-1},x_k]\)</span> untuk setiap <span class="math inline">\(k\)</span>. Jumlah <span class="math display">\[S_P=\sum_{k=1}^nf(c_k)\,\Delta x_k\]</span> disebut <em>jumlah Riemann</em> untuk <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span>.</p></li>
+<li><p><em>Norma</em> partisi, <span class="math inline">\(\|P\|\)</span>, adalah lebar subinterval yang <strong>terbesar</strong>.</p></li>
+</ul>
+</div>
+<p>Jika <span class="math inline">\(\|P\|\)</span> kecil, semua subintervalnya sempit.</p>
+<h3>Tafsiran Geometris Jumlah Riemann</h3>
+<ul>
+<li><p>Jika <span class="math inline">\(f(c_k)&gt;0\)</span>, suku <span class="math inline">\(f(c_k)\Delta x_k\)</span> adalah luas persegi panjang di atas sumbu-<span class="math inline">\(x\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f(c_k)&lt;0\)</span>, suku itu <strong>negatif</strong> luas persegi panjang di bawah sumbu-<span class="math inline">\(x\)</span>.</p></li>
+<li><p>Lebar subinterval tidak harus sama.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="279" src="fig/pki02-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="box ex"><p class="lb" id="contoh-2-9">Contoh 2.9</p><p>Himpunan <span class="math inline">\(P=\{0;\,0{,}2;\,0{,}6;\,1;\,1{,}5;\,2\}\)</span> partisi dari <span class="math inline">\([0,2]\)</span> dengan lima subinterval. Lebarnya berturut-turut <span class="math inline">\(0{,}2\)</span>; <span class="math inline">\(0{,}4\)</span>; <span class="math inline">\(0{,}4\)</span>; <span class="math inline">\(0{,}5\)</span>; <span class="math inline">\(0{,}5\)</span>. Jadi, <span class="math inline">\(\|P\|=0{,}5\)</span>.</p>
+</div>
+<div class="viz" data-v="riemann"></div>
+<h2>Integral Tentu</h2>
+<h3>Definisi Integral Tentu</h3>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Integral Tentu)</p><p>Misalkan <span class="math inline">\(f\)</span> terdefinisi pada <span class="math inline">\([a,b]\)</span>. Bilangan <span class="math inline">\(J\)</span> disebut <em>integral tentu</em> dari <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span> jika untuk setiap <span class="math inline">\(\varepsilon&gt;0\)</span> ada <span class="math inline">\(\delta&gt;0\)</span> sehingga untuk setiap partisi <span class="math inline">\(P\)</span> dengan <span class="math inline">\(\|P\|&lt;\delta\)</span> dan sebarang pilihan <span class="math inline">\(c_k\)</span> di <span class="math inline">\([x_{k-1},x_k]\)</span>, <span class="math display">\[\left|\sum_{k=1}^nf(c_k)\,\Delta x_k-J\right|&lt;\varepsilon.\]</span></p>
+</div>
+<p>Jika <span class="math inline">\(J\)</span> ada, <span class="math inline">\(f\)</span> disebut <em>terintegralkan</em> pada <span class="math inline">\([a,b]\)</span> dan ditulis <span class="math display">\[\int_a^bf(x)\,dx=\lim_{\|P\|\to0}\sum_{k=1}^nf(c_k)\,\Delta x_k.\]</span></p>
+<h3>Notasi Integral Tentu</h3>
+<figure class="tzf"><img class="tz" width="437" src="fig/pki02-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Integral tentu adalah <strong>bilangan</strong>, bukan keluarga fungsi. Nilainya bergantung pada <span class="math inline">\(f\)</span>, <span class="math inline">\(a\)</span>, dan <span class="math inline">\(b\)</span>, tidak pada huruf peubahnya: <span class="math display">\[\int_a^bf(x)\,dx=\int_a^bf(t)\,dt=\int_a^bf(u)\,du.\]</span></p></li>
+<li><p>Lambang <span class="math inline">\(\int\)</span> berasal dari huruf S (<em>sum</em>). <span class="math inline">\(\sum\)</span> menjadi <span class="math inline">\(\int\)</span>, <span class="math inline">\(f(c_k)\)</span> menjadi <span class="math inline">\(f(x)\)</span>, dan <span class="math inline">\(\Delta x_k\)</span> menjadi <span class="math inline">\(dx\)</span>.</p></li>
+</ul>
+<h3>Fungsi yang Terintegralkan</h3>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2</p><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, atau <span class="math inline">\(f\)</span> mempunyai paling banyak berhingga ketakkontinuan loncat pada <span class="math inline">\([a,b]\)</span>, maka <span class="math inline">\(f\)</span> terintegralkan pada <span class="math inline">\([a,b]\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-10">Contoh 2.10</p><p>Tunjukkan bahwa fungsi berikut tidak terintegralkan pada <span class="math inline">\([0,1]\)</span>. <span class="math display">\[f(x)=\begin{cases}1,&amp;x\text{ rasional},\\0,&amp;x\text{ irasional}.\end{cases}\]</span></p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Setiap subinterval memuat bilangan rasional dan bilangan irasional.</p>
+<ul>
+<li><p>Jika semua <span class="math inline">\(c_k\)</span> rasional, jumlah Riemannnya <span class="math inline">\(\sum1\cdot\Delta x_k=1\)</span>.</p></li>
+<li><p>Jika semua <span class="math inline">\(c_k\)</span> irasional, jumlah Riemannnya <span class="math inline">\(\sum0\cdot\Delta x_k=0\)</span>.</p></li>
+</ul>
+<p>Ini berlaku sekecil apa pun <span class="math inline">\(\|P\|\)</span>. Jadi, limitnya tidak ada.</p>
+</details>
+<h3>Sifat-Sifat Integral Tentu</h3>
+<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3</p><p>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> terintegralkan pada interval yang memuat <span class="math inline">\(a,b,c\)</span>, dan <span class="math inline">\(k\)</span> konstanta, maka</p>
+<ol>
+<li><p>Urutan batas: <span class="math inline">\(\int_b^af(x)\,dx=-\int_a^bf(x)\,dx\)</span>.</p></li>
+<li><p>Interval tanpa lebar: <span class="math inline">\(\int_a^af(x)\,dx=0\)</span>.</p></li>
+<li><p>Kelipatan konstanta: <span class="math inline">\(\int_a^bkf(x)\,dx=k\int_a^bf(x)\,dx\)</span>.</p></li>
+<li><p>Jumlah dan selisih: <span class="math inline">\(\int_a^b[f(x)\pm g(x)]\,dx=\int_a^bf(x)\,dx\pm\int_a^bg(x)\,dx\)</span>.</p></li>
+<li><p>Penggabungan interval: <span class="math inline">\(\int_a^bf(x)\,dx+\int_b^cf(x)\,dx=\int_a^cf(x)\,dx\)</span>.</p></li>
+<li><p>Batas nilai: <span class="math inline">\((\min f)(b-a)\leq\int_a^bf(x)\,dx\leq(\max f)(b-a)\)</span>.</p></li>
+<li><p>Dominasi: jika <span class="math inline">\(f(x)\geq g(x)\)</span> pada <span class="math inline">\([a,b]\)</span>, maka <span class="math inline">\(\int_a^bf(x)\,dx\geq\int_a^bg(x)\,dx\)</span>.</p></li>
+</ol>
+</div>
+<h3>Menggunakan Sifat Integral Tentu</h3>
+<div class="box ex"><p class="lb" id="contoh-2-11">Contoh 2.11</p><p>Misalkan <span class="math inline">\(\displaystyle\int_{-1}^1f(x)\,dx=5\)</span>, <span class="math inline">\(\;\displaystyle\int_1^4f(x)\,dx=-2\)</span>, dan <span class="math inline">\(\displaystyle\int_{-1}^1h(x)\,dx=7\)</span>. Tentukan</p>
+<p>(a) <span class="math inline">\(\displaystyle\int_4^1f(x)\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int_{-1}^1[2f(x)+3h(x)]\,dx\)</span>     (c) <span class="math inline">\(\displaystyle\int_{-1}^4f(x)\,dx\)</span></p>
+</div>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int_4^1f(x)\,dx=-\int_1^4f(x)\,dx=-(-2)=2\)</span>   (sifat 1)</p></li>
+<li><p><span class="math inline">\(\displaystyle\int_{-1}^1[2f(x)+3h(x)]\,dx=2(5)+3(7)=31\)</span>   (sifat 3 dan 4)</p></li>
+<li><p><span class="math inline patah">\(\displaystyle\int_{-1}^4f(x)\,dx=\int_{-1}^1f(x)\,dx+\int_1^4f(x)\,dx=5+(-2)=3\)</span>   (sifat 5)</p></li>
+</ol>
+<h3>Menaksir Nilai Integral</h3>
+<div class="box ex"><p class="lb" id="contoh-2-12">Contoh 2.12</p><p>Tunjukkan bahwa nilai <span class="math inline">\(\displaystyle\int_0^1\sqrt{1+\cos x}\,dx\)</span> lebih kecil daripada atau sama dengan <span class="math inline">\(\sqrt2\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada <span class="math inline">\([0,1]\)</span>, nilai terbesar <span class="math inline">\(\cos x\)</span> adalah <span class="math inline">\(\cos0=1\)</span>. Jadi, nilai terbesar integran <span class="math inline">\(\sqrt{1+1}=\sqrt2\)</span>. Menurut sifat batas nilai, <span class="math display">\[\int_0^1\sqrt{1+\cos x}\,dx\leq\sqrt2\cdot(1-0)=\sqrt2.\]</span></p>
+<ul>
+<li><p>Sifat ini berguna untuk memeriksa kewajaran jawaban tanpa menghitung integralnya.</p></li>
+<li><p>Dengan cara serupa, nilai terkecil integran <span class="math inline">\(\sqrt{1+\cos1}\approx1{,}241\)</span>. Jadi, nilai integral ini terletak di antara <span class="math inline">\(1{,}241\)</span> dan <span class="math inline">\(1{,}415\)</span>.</p></li>
+</ul>
+</details>
+<h3>Luas sebagai Integral Tentu</h3>
+<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Luas Daerah di Bawah Kurva)</p><p>Jika <span class="math inline">\(y=f(x)\)</span> taknegatif dan terintegralkan pada <span class="math inline">\([a,b]\)</span>, maka <em>luas daerah di bawah kurva</em> <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\([a,b]\)</span> adalah <span class="math display">\[A=\int_a^bf(x)\,dx.\]</span></p>
+</div>
+<p>Karena limitnya tidak bergantung pada partisi, untuk <span class="math inline">\(f\)</span> yang terintegralkan cukup dipakai <span class="math inline">\(n\)</span> subinterval sama lebar, <span class="math inline">\(\Delta x=\dfrac{b-a}n\)</span>, dengan <span class="math inline">\(c_k\)</span> ujung kanan: <span class="math display">\[\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^nf\!\left(a+k\,\frac{b-a}n\right)\frac{b-a}n.\]</span></p>
+<h3>Luas di Bawah Garis <span class="math inline">\(y=x\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-2-13">Contoh 2.13</p><p>Hitunglah <span class="math inline">\(\displaystyle\int_0^bx\,dx\)</span> dan tentukan luas <span class="math inline">\(A\)</span> di bawah <span class="math inline">\(y=x\)</span> pada <span class="math inline">\([0,b]\)</span>, <span class="math inline">\(b&gt;0\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bagi <span class="math inline">\([0,b]\)</span> menjadi <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(\frac bn\)</span> dan ambil <span class="math inline">\(c_k=\frac{kb}n\)</span>. Jumlah Riemannnya <span class="math display">\[\sum_{k=1}^n\frac{kb}n\cdot\frac bn=\frac{b^2}{n^2}\cdot\frac{n(n+1)}2=\frac{b^2}2\left(1+\frac1n\right).\]</span> Untuk <span class="math inline">\(n\to\infty\)</span>, nilainya menuju <span class="math inline">\(\frac{b^2}2\)</span>. Jadi, <span class="math inline">\(\displaystyle\int_0^bx\,dx=\frac{b^2}2\)</span>.</p>
+<figure class="tzf"><img class="tz" width="172" src="fig/pki02-007.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Luas segitiga: <span class="math inline">\(\frac12\cdot b\cdot b=\frac{b^2}2\)</span>. Cocok.</p>
+</details>
+<h3>Tiga Integral Dasar</h3>
+<p>Dengan sifat penggabungan interval diperoleh rumus berikut untuk <span class="math inline">\(a&lt;b\)</span>.</p>
+<div class="box blk">
+<p><strong>Integral konstanta, <span class="math inline">\(x\)</span>, dan <span class="math inline">\(x^2\)</span></strong></p>
+<p><span class="math display">\[\int_a^bc\,dx=c(b-a),\quad\;\int_a^bx\,dx=\frac{b^2}2-\frac{a^2}2,\quad\;\int_a^bx^2\,dx=\frac{b^3}3-\frac{a^3}3\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-14">Contoh 2.14</p><p><span class="math inline patah">\(\displaystyle\int_1^3(x^2-2x+4)\,dx=\left(9-\tfrac13\right)-2\left(\tfrac92-\tfrac12\right)+4(2)=\tfrac{26}3-8+8=\tfrac{26}3\)</span>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\int_a^bx\,dx\)</span> adalah luas trapesium jika <span class="math inline">\(0\leq a&lt;b\)</span>.</p></li>
+<li><p><span class="math inline">\(\int_0^bx^2\,dx\)</span> diperoleh dari jumlah Riemann <span class="math inline">\(\frac{b^3}{n^3}\cdot\frac{n(n+1)(2n+1)}6\to\frac{b^3}3\)</span>.</p></li>
+</ul>
+<h3>Nilai Rata-Rata Fungsi Kontinu</h3>
+<div class="box def"><p class="lb" id="definisi-2-4">Definisi 2.4 (Nilai Rata-Rata)</p><p>Jika <span class="math inline">\(f\)</span> terintegralkan pada <span class="math inline">\([a,b]\)</span>, maka <em>nilai rata-rata</em> <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span> adalah <span class="math inline">\(\operatorname{rata}(f)=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-15">Contoh 2.15</p><p>Tentukan nilai rata-rata <span class="math inline">\(f(x)=\sqrt{4-x^2}\)</span> pada <span class="math inline">\([-2,2]\)</span>.</p>
+</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Grafiknya setengah lingkaran berjari-jari <span class="math inline">\(2\)</span>, sehingga integralnya <span class="math inline">\(\frac12\pi(2)^2=2\pi\)</span>. Jadi, <span class="math inline">\(\operatorname{rata}(f)=\frac14\cdot2\pi=\frac\pi2\approx1{,}57\)</span>.</p>
+<figure class="tzf"><img class="tz" width="227" src="fig/pki02-008.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
-<div class="box soal"><p class="lb">Soal 1–4: Limit jumlah Riemann sebagai integral</p><ol start="1"><li>Nyatakan <span class="math inline">\(\displaystyle\lim_{\lVert P\rVert\to0}\sum_{k=1}^{n}\left(c_k^2-3c_k\right)\Delta x_k\)</span> dengan <span class="math inline">\(P\)</span> partisi dari <span class="math inline">\([-7,5]\)</span> sebagai integral tertentu.</li><li>Nyatakan <span class="math inline">\(\displaystyle\lim_{\lVert P\rVert\to0}\sum_{k=1}^{n}\sqrt{4-c_k^2}\,\Delta x_k\)</span> dengan <span class="math inline">\(P\)</span> partisi dari <span class="math inline">\([0,1]\)</span> sebagai integral tertentu.</li><li>Nyatakan <span class="math inline">\(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\left(1+\frac{2k}{n}\right)^3\frac2n\)</span> sebagai integral tertentu.</li><li>Nyatakan <span class="math inline">\(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac1n\sin\frac{k\pi}{n}\)</span> sebagai integral tertentu.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 5–9: Sifat-sifat integral tertentu</p><ol start="5"><li>Diketahui <span class="math inline">\(\int_1^5f(x)\,dx=7\)</span> dan <span class="math inline">\(\int_1^5g(x)\,dx=3\)</span>. Hitung <span class="math inline">\(\int_1^5(2f-3g)\,dx\)</span>, <span class="math inline">\(\int_5^1g(x)\,dx\)</span>, dan <span class="math inline">\(\int_1^5\bigl(f(x)+4\bigr)dx\)</span>.</li><li>Diketahui <span class="math inline">\(\int_0^3f(x)\,dx=4\)</span> dan <span class="math inline">\(\int_0^7f(x)\,dx=10\)</span>. Hitung <span class="math inline">\(\int_3^7f(x)\,dx\)</span> dan <span class="math inline">\(\int_7^3f(x)\,dx\)</span>.</li><li>Tanpa menghitung, tunjukkan bahwa <span class="math inline">\(\int_0^{\pi/2}\sin x\,dx\le\int_0^{\pi/2}x\,dx\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\dfrac12\le\displaystyle\int_0^1\frac{dx}{1+x^2}\le1\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\dfrac12\le\displaystyle\int_1^2\frac{dx}{x}\le1\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 10–13: Menghitung integral dengan rumus luas bangun</p><ol start="10"><li><span class="math inline">\(\displaystyle\int_{-3}^{3}\left(3-\lvert x\rvert\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^4\sqrt{16-x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_{-1}^{2}(2x+1)\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^6\lvert x-2\rvert\,dx\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–16: Luas daerah dengan integral tertentu</p><ol start="14"><li>Gunakan rumus integral dasar untuk menentukan luas daerah di bawah <span class="math inline">\(y=x^2+2\)</span> pada <span class="math inline">\([0,3]\)</span>.</li><li>Tentukan luas daerah di bawah <span class="math inline">\(y=3x^2\)</span> pada <span class="math inline">\([1,2]\)</span>.</li><li>Tentukan luas daerah di atas sumbu <span class="math inline">\(x\)</span> dan di bawah parabola <span class="math inline">\(y=4-x^2\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 17–20: Nilai rata-rata fungsi</p><ol start="17"><li>Tentukan nilai rata-rata <span class="math inline">\(f(x)=x^2-1\)</span> pada <span class="math inline">\([0,3]\)</span>.</li><li>Tentukan nilai rata-rata <span class="math inline">\(f(x)=3x\)</span> pada <span class="math inline">\([-1,3]\)</span>.</li><li>Tentukan nilai rata-rata <span class="math inline">\(f(x)=\sqrt{4-x^2}\)</span> pada <span class="math inline">\([-2,2]\)</span>.</li><li>Tentukan nilai rata-rata <span class="math inline">\(f(x)=\lvert x\rvert\)</span> pada <span class="math inline">\([-2,4]\)</span>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 5.3.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Hampiran dengan Jumlah Berhingga</p>
+<ol start="1">
+<li><p>Taksirlah luas di bawah <span class="math inline">\(f(x)=x^2\)</span> antara <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=1\)</span> dengan jumlah atas dan jumlah bawah, memakai (a) dua dan (b) empat persegi panjang yang sama lebar.</p></li>
+<li><p>Ulangi soal sebelumnya dengan titik tengah, lalu bandingkan dengan <span class="math inline">\(\frac13\)</span>.</p></li>
+<li><p>Kecepatan sebuah model kereta dicatat setiap detik.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(t\)</span> (s)</th>
+<th style="text-align: center;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(v\)</span> (cm/s)</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Taksirlah jarak tempuhnya selama <span class="math inline">\(6\)</span> detik dengan titik ujung kiri dan dengan titik ujung kanan.</p></li>
+<li><p>Taksirlah nilai rata-rata <span class="math inline">\(f(x)=x^3\)</span> pada <span class="math inline">\([0,2]\)</span> dengan empat subinterval yang sama lebar dan titik tengah.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 5–9: Notasi Sigma dan Limit</p>
+<ol start="5">
+<li><p>Hitunglah (a) <span class="math inline">\(\displaystyle\sum_{k=1}^2\frac{6k}{k+1}\)</span>   (b) <span class="math inline">\(\displaystyle\sum_{k=1}^4\cos k\pi\)</span>   (c) <span class="math inline">\(\displaystyle\sum_{k=1}^{10}k^3\)</span>   (d) <span class="math inline">\(\displaystyle\sum_{k=1}^6(3-k^2)\)</span></p></li>
+<li><p>Tuliskan dengan notasi sigma: (a) <span class="math inline">\(2+4+6+8+10\)</span>   (b) <span class="math inline">\(1-\frac12+\frac13-\frac14+\frac15\)</span></p></li>
+<li><p>Misalkan <span class="math inline">\(\sum_{k=1}^na_k=-5\)</span> dan <span class="math inline">\(\sum_{k=1}^nb_k=6\)</span>. Tentukan <span class="math inline">\(\sum_{k=1}^n3a_k\)</span> dan <span class="math inline">\(\sum_{k=1}^n(b_k-2a_k)\)</span>.</p></li>
+<li><p>Tentukan rumus jumlah Riemann dengan <span class="math inline">\(n\)</span> subinterval sama lebar dan <span class="math inline">\(c_k\)</span> ujung kanan, lalu limitnya untuk <span class="math inline">\(n\to\infty\)</span>.<br />
+(a) <span class="math inline">\(f(x)=2x\)</span> pada <span class="math inline">\([0,3]\)</span>     (b) <span class="math inline">\(f(x)=x^2+1\)</span> pada <span class="math inline">\([0,3]\)</span>     (c) <span class="math inline">\(f(x)=x+x^2\)</span> pada <span class="math inline">\([0,1]\)</span></p></li>
+<li><p>Tentukan norma partisi <span class="math inline">\(\{-2;\,-1{,}6;\,-0{,}5;\,0;\,0{,}8;\,1\}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 10–13: Integral Tentu</p>
+<ol start="10">
+<li><p>Nyatakan <span class="math inline">\(\displaystyle\lim_{\|P\|\to0}\sum_{k=1}^n(c_k^2-3c_k)\,\Delta x_k\)</span> sebagai integral tentu, dengan <span class="math inline">\(P\)</span> partisi dari <span class="math inline">\([-7,5]\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\displaystyle\int_1^2f(x)\,dx=-4\)</span>, <span class="math inline">\(\displaystyle\int_1^5f(x)\,dx=6\)</span>, dan <span class="math inline">\(\displaystyle\int_1^5g(x)\,dx=8\)</span>. Tentukan<br />
+(a) <span class="math inline">\(\displaystyle\int_2^5f(x)\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int_5^1g(x)\,dx\)</span>     (c) <span class="math inline">\(\displaystyle\int_1^5[4f(x)-g(x)]\,dx\)</span></p></li>
+<li><p>Gunakan luas daerah untuk menghitung<br />
+(a) <span class="math inline">\(\displaystyle\int_{-2}^4\left(\frac x2+3\right)dx\)</span>     (b) <span class="math inline">\(\displaystyle\int_{-3}^3\sqrt{9-x^2}\,dx\)</span>     (c) <span class="math inline">\(\displaystyle\int_{-2}^1|x|\,dx\)</span></p></li>
+<li><p>Tentukan nilai rata-rata <span class="math inline">\(f(x)=x^2-1\)</span> pada <span class="math inline">\([0,\sqrt3]\)</span> dan <span class="math inline">\(g(x)=|x|-1\)</span> pada <span class="math inline">\([-1,3]\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 14–17: Pembuktian dan Benar atau Salah</p>
+<ol start="14">
+<li><p>Tunjukkan bahwa <span class="math inline">\(\displaystyle\int_0^1\sin(x^2)\,dx\)</span> tidak mungkin bernilai <span class="math inline">\(2\)</span>.</p></li>
+<li><p>Gunakan <span class="math inline">\(\sin x\leq x\)</span> untuk <span class="math inline">\(x\geq0\)</span> untuk menentukan batas atas <span class="math inline">\(\displaystyle\int_0^1\sin x\,dx\)</span>.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(f\)</span> terintegralkan dan <span class="math inline">\(f(x)\geq0\)</span> pada <span class="math inline">\([a,b]\)</span>, maka <span class="math inline">\(\int_a^bf(x)\,dx\geq0\)</span>.</p></li>
+<li><p>Tentukan apakah pernyataan berikut benar atau salah.</p>
+<ol>
+<li><p>Setiap fungsi yang terintegralkan pasti kontinu.</p></li>
+<li><p>Jika <span class="math inline">\(\int_a^bf(x)\,dx=0\)</span>, maka <span class="math inline">\(f(x)=0\)</span> untuk setiap <span class="math inline">\(x\)</span> di <span class="math inline">\([a,b]\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> kontinu, limit jumlah Riemannnya tidak bergantung pada pilihan <span class="math inline">\(c_k\)</span>.</p></li>
+<li><p><span class="math inline">\(\int_a^bf(x)g(x)\,dx=\int_a^bf(x)\,dx\cdot\int_a^bg(x)\,dx\)</span>.</p></li>
+</ol></li>
+</ol>
+</div>

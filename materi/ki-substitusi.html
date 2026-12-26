@@ -1,104 +1,263 @@
 <p class="intro">Tabel rumus integral dasar hanya memuat fungsi-fungsi sederhana. Integran seperti <span class="math inline">\(2x(x^2+3)^5\)</span> atau <span class="math inline">\(x^2\sqrt{x^3+1}\)</span> tidak terdapat di tabel, tetapi dapat diubah menjadi bentuk dasar dengan mengganti variabel. Teknik ini disebut metode substitusi dan merupakan kebalikan dari aturan rantai. Bab ini membahas substitusi untuk integral tak tentu dan integral tertentu, lalu memakainya untuk menyederhanakan integral fungsi genap dan fungsi ganjil.</p>
 <h2>Substitusi pada Integral Tak Tentu</h2>
-<p class="lead">Aturan rantai menyatakan bahwa <span class="math inline">\(\frac{d}{dx}F(g(x))=F'(g(x))\,g'(x)\)</span>. Jika dibaca terbalik, setiap integran yang berbentuk "fungsi dari <span class="math inline">\(g(x)\)</span> dikali <span class="math inline">\(g'(x)\)</span>" dapat diintegralkan dengan mudah.</p>
-<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Aturan substitusi)</p>
-<p>Jika <span class="math inline">\(u=g(x)\)</span> fungsi yang terdiferensialkan dengan daerah hasil pada interval <span class="math inline">\(I\)</span>, dan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(I\)</span>, maka
-<span class="math display">\[\int f\bigl(g(x)\bigr)\,g'(x)\,dx=\int f(u)\,du.\]</span></p>
+<h3>Membalik Aturan Rantai</h3>
+<p>Jika <span class="math inline">\(u\)</span> fungsi terdiferensialkan dari <span class="math inline">\(x\)</span> dan <span class="math inline">\(n\neq-1\)</span>, aturan rantai memberikan <span class="math display">\[\frac d{dx}\left(\frac{u^{n+1}}{n+1}\right)=u^n\,\frac{du}{dx}.\]</span> Dibaca dari kanan ke kiri, rumus ini menjadi rumus integral: <span class="math display">\[\int u^n\,\frac{du}{dx}\,dx=\frac{u^{n+1}}{n+1}+C.\]</span></p>
+<ul>
+<li><p>Diferensial <span class="math inline">\(u\)</span> adalah <span class="math inline">\(du=\dfrac{du}{dx}\,dx\)</span>. Dengan notasi ini, rumus di atas cukup ditulis <span class="math inline">\(\displaystyle\int u^n\,du=\frac{u^{n+1}}{n+1}+C\)</span>.</p></li>
+<li><p>Jadi, integral yang rumit sering dapat diubah menjadi integral <strong>baku</strong> dengan mengganti peubahnya.</p></li>
+</ul>
+<h3>Substitusi pada Rumus Pangkat</h3>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int(x^3+x)^5(3x^2+1)\,dx\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int\sqrt{2x+1}\,dx\)</span>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(F\)</span> antiturunan dari <span class="math inline">\(f\)</span>. Menurut aturan rantai, <span class="math inline">\(\frac{d}{dx}F(g(x))=f(g(x))\,g'(x)\)</span>. Jadi ruas kiri sama dengan <span class="math inline">\(F(g(x))+C\)</span>. Ruas kanan sama dengan <span class="math inline">\(F(u)+C\)</span>, dan dengan mengganti <span class="math inline">\(u=g(x)\)</span> kedua ruas menjadi sama.</p>
+<ol>
+<li><p>Misalkan <span class="math inline">\(u=x^3+x\)</span>, sehingga <span class="math inline">\(du=(3x^2+1)\,dx\)</span>: <span class="math display">\[\int(x^3+x)^5(3x^2+1)\,dx=\int u^5\,du=\frac{u^6}6+C=\frac{(x^3+x)^6}6+C.\]</span></p></li>
+<li><p>Misalkan <span class="math inline">\(u=2x+1\)</span>, sehingga <span class="math inline">\(du=2\,dx\)</span>. Faktor <span class="math inline">\(2\)</span> belum ada, jadi kalikan dengan <span class="math inline">\(\frac12\cdot2\)</span>: <span class="math display">\[\frac12\int\sqrt{2x+1}\cdot2\,dx=\frac12\int u^{1/2}\,du=\frac13u^{3/2}+C=\frac13(2x+1)^{3/2}+C.\]</span></p></li>
+</ol>
+<h3>Aturan Substitusi</h3>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Aturan Substitusi)</p><p>Jika <span class="math inline">\(u=g(x)\)</span> terdiferensialkan dengan daerah hasil interval <span class="math inline">\(I\)</span>, dan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\(I\)</span>, maka <span class="math display">\[\int f(g(x))\,g&#39;(x)\,dx=\int f(u)\,du.\]</span></p>
 </div>
-<p>Dalam praktik, aturan ini dijalankan dengan langkah-langkah berikut:</p><ol><li>pilih <span class="math inline">\(u=g(x)\)</span>, biasanya bagian integran yang turunannya juga muncul (mungkin dengan kelipatan konstanta);</li><li>hitung <span class="math inline">\(du=g'(x)\,dx\)</span>;</li><li>tuliskan seluruh integran dalam <span class="math inline">\(u\)</span> dan <span class="math inline">\(du\)</span>, tanpa sisa <span class="math inline">\(x\)</span>;</li><li>integralkan terhadap <span class="math inline">\(u\)</span>;</li><li>kembalikan hasilnya ke variabel <span class="math inline">\(x\)</span>.</li></ol>
-<p class="lead">Contoh pertama memperlihatkan situasi yang paling ideal: turunan fungsi di dalam pangkat muncul tepat sebagai faktor.</p>
-<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int 2x\,(x^2+3)^5\,dx\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(F\)</span> antiturunan dari <span class="math inline">\(f\)</span>. Menurut aturan rantai, <span class="math inline patah">\(\dfrac d{dx}F(g(x))=F&#39;(g(x))\,g&#39;(x)=f(g(x))\,g&#39;(x)\)</span>. Jadi, <span class="math display">\[\int f(g(x))\,g&#39;(x)\,dx=F(g(x))+C=F(u)+C=\int f(u)\,du.\]</span></p>
+</div>
+<h3>Langkah-Langkah Metode Substitusi</h3>
+<div class="box blk">
+<p><strong>Menghitung <span class="math inline">\(\displaystyle\int f(g(x))\,g&#39;(x)\,dx\)</span></strong></p>
+<ol>
+<li><p>Pilih <span class="math inline">\(u=g(x)\)</span>, biasanya bagian <strong>dalam</strong> fungsi komposisi. Hitung <span class="math inline">\(du=g&#39;(x)\,dx\)</span>.</p></li>
+<li><p>Tuliskan seluruh integral dalam <span class="math inline">\(u\)</span> dan <span class="math inline">\(du\)</span>. Peubah <span class="math inline">\(x\)</span> tidak boleh tersisa.</p></li>
+<li><p>Integralkan terhadap <span class="math inline">\(u\)</span>.</p></li>
+<li><p>Ganti kembali <span class="math inline">\(u\)</span> dengan <span class="math inline">\(g(x)\)</span>.</p></li>
+</ol>
+</div>
+<ul>
+<li><p>Faktor <strong>konstanta</strong> yang kurang boleh diseimbangkan, misalnya dengan mengalikan <span class="math inline">\(\frac1k\cdot k\)</span>. Faktor yang memuat <span class="math inline">\(x\)</span> tidak boleh.</p></li>
+<li><p>Pilihan <span class="math inline">\(u\)</span> yang baik adalah yang turunannya, atau kelipatan konstantanya, ada di dalam integran.</p></li>
+<li><p>Hasilnya dapat diperiksa dengan penurunan.</p></li>
+</ul>
+<h3>Substitusi pada Fungsi Trigonometri</h3>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int\sec^2(5x+1)\cdot5\,dx\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int\cos(7\theta+3)\,d\theta\)</span>.</p>
+</div>
+<ol>
+<li><p>Misalkan <span class="math inline">\(u=5x+1\)</span>, sehingga <span class="math inline">\(du=5\,dx\)</span>: <span class="math display">\[\int\sec^2(5x+1)\cdot5\,dx=\int\sec^2u\,du=\tan u+C=\tan(5x+1)+C.\]</span></p></li>
+<li><p>Misalkan <span class="math inline">\(u=7\theta+3\)</span>, sehingga <span class="math inline">\(du=7\,d\theta\)</span>. Seimbangkan dengan <span class="math inline">\(\frac17\)</span>: <span class="math display">\[\int\cos(7\theta+3)\,d\theta=\frac17\int\cos u\,du=\frac17\sin u+C=\frac17\sin(7\theta+3)+C.\]</span></p></li>
+</ol>
+<p>Cara lain untuk (b): dari <span class="math inline">\(du=7\,d\theta\)</span> diperoleh <span class="math inline">\(d\theta=\frac17\,du\)</span>, lalu substitusikan langsung.</p>
+<h3>Turunan Bagian Dalam Muncul sebagai Faktor</h3>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int x^2\sin(x^3)\,dx\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int x^2e^{x^3}\,dx\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pilih <span class="math inline">\(u=x^2+3\)</span>, sehingga <span class="math inline">\(du=2x\,dx\)</span>. Integralnya menjadi
-<span class="math display">\[\int u^5\,du=\frac{u^6}{6}+C=\frac{(x^2+3)^6}{6}+C.\]</span></p>
+<p>Pada keduanya, turunan <span class="math inline">\(x^3\)</span> adalah <span class="math inline">\(3x^2\)</span>, dan <span class="math inline">\(x^2\)</span> sudah ada. Misalkan <span class="math inline">\(u=x^3\)</span>, sehingga <span class="math inline">\(x^2\,dx=\frac13\,du\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int x^2\sin(x^3)\,dx=\frac13\int\sin u\,du=-\frac13\cos u+C=-\frac13\cos(x^3)+C\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int x^2e^{x^3}\,dx=\frac13\int e^u\,du=\frac13e^u+C=\frac13e^{x^3}+C\)</span>.</p></li>
+</ol>
+<p><strong>Pemeriksaan</strong> (a): <span class="math inline">\(\dfrac d{dx}\left(-\frac13\cos(x^3)\right)=\frac13\sin(x^3)\cdot3x^2=x^2\sin(x^3)\)</span>.</p>
 </details>
+<h3>Masih Ada Faktor <span class="math inline">\(x\)</span> yang Tersisa</h3>
+<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p><p>Hitunglah <span class="math inline">\(\displaystyle\int x\sqrt{2x+1}\,dx\)</span>.</p>
 </div>
-<p class="lead">Faktor konstanta yang kurang dapat disesuaikan dengan membagi atau mengalikan <span class="math inline">\(du\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int x^2\sqrt{x^3+1}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pilih <span class="math inline">\(u=x^3+1\)</span>, maka <span class="math inline">\(du=3x^2\,dx\)</span> atau <span class="math inline">\(x^2\,dx=\tfrac13\,du\)</span>. Akibatnya
-<span class="math display">\[\int x^2\sqrt{x^3+1}\,dx=\frac13\int u^{1/2}\,du=\frac13\cdot\frac23u^{3/2}+C=\frac29\left(x^3+1\right)^{3/2}+C.\]</span></p>
+<p>Dengan <span class="math inline">\(u=2x+1\)</span>, <span class="math inline">\(dx=\frac12\,du\)</span>, faktor <span class="math inline">\(x\)</span> masih tersisa. Gantilah dengan <span class="math inline">\(x=\frac{u-1}2\)</span>. <span class="math display">\[\begin{aligned}
+        \int x\sqrt{2x+1}\,dx&amp;=\int\frac{u-1}2\cdot u^{1/2}\cdot\frac12\,du=\frac14\int\left(u^{3/2}-u^{1/2}\right)du\\
+        &amp;=\frac14\left(\frac25u^{5/2}-\frac23u^{3/2}\right)+C\\
+        &amp;=\frac1{10}(2x+1)^{5/2}-\frac16(2x+1)^{3/2}+C.
+    
+\end{aligned}\]</span> Substitusi tetap dapat dipakai asalkan <strong>semua</strong> <span class="math inline">\(x\)</span> dapat diganti.</p>
 </details>
+<h3>Substitusi Tidak Selalu Berhasil</h3>
+<p>Bandingkan dua integral berikut. <span class="math display">\[\int\sin^2x\cos x\,dx\qquad\text{dan}\qquad\int\sin(x^2)\,dx\]</span></p>
+<ul>
+<li><p>Pada yang pertama, <span class="math inline">\(u=\sin x\)</span> memberikan <span class="math inline">\(\int u^2\,du=\frac13\sin^3x+C\)</span>.</p></li>
+<li><p>Pada yang kedua, <span class="math inline">\(u=x^2\)</span> memerlukan faktor <span class="math inline">\(2x\)</span> yang tidak ada dan tidak boleh ditambahkan.</p></li>
+</ul>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Integran memuat</strong></th>
+<th style="text-align: left;"><strong>Coba <span class="math inline">\(u=\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((ax+b)^n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(ax+b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x\,f(x^2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e^{g(x)}g&#39;(x)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(g(x)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\frac{g&#39;(x)}{g(x)}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(g(x)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f(\sin x)\cos x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sin x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\frac{f(\ln x)}x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln x\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<p class="lead">Substitusi juga bekerja untuk fungsi trigonometri dan fungsi yang menghasilkan logaritma.</p>
-<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
-<p>Hitung
-<span class="math display">\[\text{(a)}\ \int\cos(5x+2)\,dx,\qquad\text{(b)}\ \int\sin^3x\cos x\,dx,\qquad\text{(c)}\ \int\frac{x}{x^2+4}\,dx.\]</span></p>
+<p>Antiturunan <span class="math inline">\(\sin(x^2)\)</span> ada karena fungsinya kontinu, tetapi tidak dapat ditulis dengan fungsi elementer.</p>
+<h3>Memakai Identitas Trigonometri Dahulu</h3>
+<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int\sin^2x\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int\cos^2x\,dx\)</span>     (c) <span class="math inline">\(\displaystyle\int(1-2\sin^2x)\sin2x\,dx\)</span></p>
+</div>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int\sin^2x\,dx=\int\frac{1-\cos2x}2\,dx=\frac x2-\frac{\sin2x}4+C\)</span></p></li>
+<li><p><span class="math inline">\(\displaystyle\int\cos^2x\,dx=\int\frac{1+\cos2x}2\,dx=\frac x2+\frac{\sin2x}4+C\)</span></p></li>
+<li><p>Karena <span class="math inline">\(1-2\sin^2x=\cos2x\)</span> dan <span class="math inline">\(\cos2x\sin2x=\frac12\sin4x\)</span>, <span class="math display">\[\int(1-2\sin^2x)\sin2x\,dx=\int\frac12\sin4x\,dx=-\frac{\cos4x}8+C.\]</span></p></li>
+</ol>
+<p>Rumus (a) dan (b) sering dipakai, jadi sebaiknya diingat cara menurunkannya.</p>
+<h3>Integral <span class="math inline">\(\tan x\)</span> dan <span class="math inline">\(\sec x\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-4-6">Contoh 4.6</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int\tan x\,dx\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int\sec x\,dx\)</span>.</p>
+</div>
+<ol>
+<li><p>Misalkan <span class="math inline">\(u=\cos x\)</span>, <span class="math inline">\(du=-\sin x\,dx\)</span>: <span class="math display">\[\int\tan x\,dx=\int\frac{\sin x}{\cos x}\,dx=-\int\frac{du}u=-\ln|\cos x|+C=\ln|\sec x|+C.\]</span></p></li>
+<li><p>Kalikan dengan <span class="math inline">\(\dfrac{\sec x+\tan x}{\sec x+\tan x}\)</span>, lalu misalkan <span class="math inline">\(u=\sec x+\tan x\)</span>, <span class="math inline">\(du=(\sec x\tan x+\sec^2x)\,dx\)</span>: <span class="math display">\[\int\sec x\,dx=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}\,dx=\int\frac{du}u=\ln|\sec x+\tan x|+C.\]</span></p></li>
+</ol>
+<h3>Mengubah Bentuk Integran</h3>
+<div class="box ex"><p class="lb" id="contoh-4-7">Contoh 4.7</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{dx}{e^x+e^{-x}}\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) Dengan <span class="math inline">\(u=5x+2\)</span>, <span class="math inline">\(du=5\,dx\)</span>, diperoleh <span class="math inline">\(\tfrac15\int\cos u\,du=\tfrac15\sin(5x+2)+C\)</span>.</p>
-<p>(b) Dengan <span class="math inline">\(u=\sin x\)</span>, <span class="math inline">\(du=\cos x\,dx\)</span>, diperoleh <span class="math inline">\(\int u^3\,du=\tfrac14\sin^4x+C\)</span>.</p>
-<p>(c) Dengan <span class="math inline">\(u=x^2+4\)</span>, <span class="math inline">\(du=2x\,dx\)</span>, diperoleh
-<span class="math display">\[\frac12\int\frac{du}{u}=\frac12\ln\lvert u\rvert+C=\frac12\ln\left(x^2+4\right)+C.\]</span>
-Nilai mutlak tidak diperlukan karena <span class="math inline">\(x^2+4\)</span> selalu positif.</p>
-</details>
+<p>Kalikan pembilang dan penyebut dengan <span class="math inline">\(e^x\)</span>, lalu misalkan <span class="math inline">\(u=e^x\)</span>, <span class="math inline">\(du=e^x\,dx\)</span>: <span class="math display">\[\int\frac{dx}{e^x+e^{-x}}=\int\frac{e^x\,dx}{e^{2x}+1}=\int\frac{du}{u^2+1}=\arctan u+C=\arctan(e^x)+C.\]</span></p>
+<div class="box blk">
+<p><strong>Empat integral trigonometri yang memuat logaritma</strong></p>
+<p><span class="math display">\[\begin{array}{ll}
+        \int\tan x\,dx=\ln|\sec x|+C&amp;\int\sec x\,dx=\ln|\sec x+\tan x|+C\\[5pt]
+        \int\cot x\,dx=\ln|\sin x|+C&amp;\int\csc x\,dx=-\ln|\csc x+\cot x|+C
+        \end{array}\]</span></p>
 </div>
-<p class="lead">Kadang variabel <span class="math inline">\(x\)</span> yang tersisa harus dinyatakan dalam <span class="math inline">\(u\)</span> dengan memakai persamaan substitusinya.</p>
-<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int x\sqrt{x-1}\,dx\)</span>.</p>
+</details>
+<h3>Dua Pilihan Substitusi untuk Satu Integral</h3>
+<div class="box ex"><p class="lb" id="contoh-4-8">Contoh 4.8</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{2z\,dz}{\sqrt[3]{z^2+1}}\)</span> dengan dua cara.</p>
+</div>
+<p><strong>Cara 1</strong>: <span class="math inline">\(u=z^2+1\)</span>, <span class="math inline">\(du=2z\,dz\)</span>. <span class="math display">\[\begin{aligned}
+                \int\frac{2z\,dz}{\sqrt[3]{z^2+1}}&amp;=\int u^{-1/3}\,du\\
+                &amp;=\frac{u^{2/3}}{2/3}+C\\
+                &amp;=\frac32(z^2+1)^{2/3}+C
+            
+\end{aligned}\]</span></p>
+<p><strong>Cara 2</strong>: <span class="math inline">\(u=\sqrt[3]{z^2+1}\)</span>, jadi <span class="math inline">\(u^3=z^2+1\)</span> dan <span class="math inline">\(3u^2\,du=2z\,dz\)</span>. <span class="math display">\[\begin{aligned}
+                \int\frac{2z\,dz}{\sqrt[3]{z^2+1}}&amp;=\int\frac{3u^2}u\,du\\&amp;=\frac32u^2+C\\
+                &amp;=\frac32(z^2+1)^{2/3}+C
+            
+\end{aligned}\]</span></p>
+<p>Pilihan substitusi yang benar tidak selalu hanya satu.</p>
+<h2>Substitusi pada Integral Tentu</h2>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2</p><p>Jika <span class="math inline">\(g&#39;\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(f\)</span> kontinu pada daerah hasil <span class="math inline">\(u=g(x)\)</span>, maka <span class="math display">\[\int_a^bf(g(x))\,g&#39;(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.\]</span></p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(F\)</span> antiturunan dari <span class="math inline">\(f\)</span>. Maka <span class="math inline">\(F(g(x))\)</span> antiturunan dari <span class="math inline">\(f(g(x))\,g&#39;(x)\)</span>, dan <span class="math display">\[\int_a^bf(g(x))\,g&#39;(x)\,dx=\left[\,F(g(x))\,\right]_{a}^{b}=F(g(b))-F(g(a))=\left[\,F(u)\,\right]_{g(a)}^{g(b)}=\int_{g(a)}^{g(b)}f(u)\,du.\]</span></p>
+</div>
+<p>Batas integral ikut <strong>berubah</strong>: batas untuk <span class="math inline">\(x\)</span> diganti dengan batas untuk <span class="math inline">\(u\)</span>.</p>
+<h3>Dua Cara Menghitung Integral Tentu</h3>
+<div class="box ex"><p class="lb" id="contoh-4-9">Contoh 4.9</p><p>Hitunglah <span class="math inline">\(\displaystyle\int_{-1}^13x^2\sqrt{x^3+1}\,dx\)</span> dengan <span class="math inline">\(u=x^3+1\)</span>, <span class="math inline">\(du=3x^2\,dx\)</span>.</p>
+</div>
+<p><strong>Cara 1: ubah batasnya.</strong> Untuk <span class="math inline">\(x=-1\)</span>, <span class="math inline">\(u=0\)</span>. Untuk <span class="math inline">\(x=1\)</span>, <span class="math inline">\(u=2\)</span>. <span class="math display">\[\begin{aligned}
+                \int_{-1}^13x^2\sqrt{x^3+1}\,dx&amp;=\int_0^2\sqrt u\,du\\&amp;=\left[\,\tfrac23u^{3/2}\,\right]_{0}^{2}
+                =\frac{4\sqrt2}3
+            
+\end{aligned}\]</span></p>
+<p><strong>Cara 2: kembali ke <span class="math inline">\(x\)</span>.</strong> <span class="math display">\[\int3x^2\sqrt{x^3+1}\,dx=\tfrac23(x^3+1)^{3/2}+C\]</span> <span class="math display">\[\left[\,\tfrac23(x^3+1)^{3/2}\,\right]_{-1}^{1}=\tfrac23\left(2^{3/2}-0\right)=\frac{4\sqrt2}3\]</span></p>
+<p><strong>Jangan mencampur</strong> keduanya: batas untuk <span class="math inline">\(x\)</span> tidak boleh dipasang pada antiturunan dalam <span class="math inline">\(u\)</span>.</p>
+<h3>Mengubah Batas Integral: Contoh</h3>
+<div class="box ex"><p class="lb" id="contoh-4-10">Contoh 4.10</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int_{\pi/4}^{\pi/2}\cot\theta\csc^2\theta\,d\theta\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int_{-\pi/4}^{\pi/4}\tan x\,dx\)</span>.</p>
+</div>
+<ol>
+<li><p>Misalkan <span class="math inline">\(u=\cot\theta\)</span>, <span class="math inline">\(du=-\csc^2\theta\,d\theta\)</span>. Untuk <span class="math inline">\(\theta=\frac\pi4\)</span>, <span class="math inline">\(u=1\)</span>. Untuk <span class="math inline">\(\theta=\frac\pi2\)</span>, <span class="math inline">\(u=0\)</span>. <span class="math display">\[\int_{\pi/4}^{\pi/2}\cot\theta\csc^2\theta\,d\theta=\int_1^0u\,(-du)=-\left[\,\frac{u^2}2\,\right]_{1}^{0}=-\left(0-\frac12\right)=\frac12\]</span></p></li>
+<li><p>Misalkan <span class="math inline">\(u=\cos x\)</span>, <span class="math inline">\(du=-\sin x\,dx\)</span>. Kedua batasnya menjadi <span class="math inline">\(u=\frac{\sqrt2}2\)</span>, sehingga <span class="math display">\[\int_{-\pi/4}^{\pi/4}\tan x\,dx=-\int_{\sqrt2/2}^{\sqrt2/2}\frac{du}u=0.\]</span></p></li>
+</ol>
+<h3>Integral Fungsi Genap dan Fungsi Ganjil</h3>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3</p><p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([-a,a]\)</span>.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(f\)</span> genap, maka <span class="math inline">\(\int_{-a}^af(x)\,dx=2\int_0^af(x)\,dx\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f\)</span> ganjil, maka <span class="math inline">\(\int_{-a}^af(x)\,dx=0\)</span>.</p></li>
+</ol>
+</div>
+<figure class="tzf"><img class="tz" width="422" src="fig/pki04-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Alasan</strong> (a): substitusi <span class="math inline">\(u=-x\)</span> memberikan <span class="math inline">\(\int_{-a}^0f(x)\,dx=\int_0^af(-u)\,du=\int_0^af(u)\,du\)</span>.</p>
+<h3>Memanfaatkan Kesimetrian</h3>
+<div class="box ex"><p class="lb" id="contoh-4-11">Contoh 4.11</p><p>Hitunglah <span class="math inline">\(\displaystyle\int_{-2}^2(x^4-4x^2+6)\,dx\)</span>.</p>
+</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pilih <span class="math inline">\(u=x-1\)</span>. Maka <span class="math inline">\(du=dx\)</span> dan <span class="math inline">\(x=u+1\)</span>. Integralnya menjadi
-<span class="math display">\[\int(u+1)\,u^{1/2}\,du=\int\left(u^{3/2}+u^{1/2}\right)du=\frac25u^{5/2}+\frac23u^{3/2}+C.\]</span>
-Jadi
-<span class="math display">\[\int x\sqrt{x-1}\,dx=\frac25(x-1)^{5/2}+\frac23(x-1)^{3/2}+C.\]</span></p>
+<p><span class="math inline">\(f(x)=x^4-4x^2+6\)</span> memenuhi <span class="math inline">\(f(-x)=f(x)\)</span>, jadi <span class="math inline">\(f\)</span> genap. Integralnya <span class="math inline">\(2\int_0^2f(x)\,dx\)</span>, yaitu <span class="math display">\[2\left[\,\frac{x^5}5-\frac43x^3+6x\,\right]_{0}^{2}=2\left(\frac{32}5-\frac{32}3+12\right)=\frac{232}{15}.\]</span></p>
 </details>
-</div>
-<div class="box blk"><p><strong>Memilih substitusi</strong></p>
-<p>Tidak ada aturan baku untuk memilih <span class="math inline">\(u\)</span>. Jika pilihan pertama meninggalkan sisa <span class="math inline">\(x\)</span> yang tidak dapat dinyatakan dalam <span class="math inline">\(u\)</span>, cobalah pilihan lain. Calon yang baik biasanya adalah bagian integran yang berada di dalam pangkat, akar, atau fungsi lain, dan yang turunannya muncul sebagai faktor.</p>
-</div>
-<h2>Substitusi pada Integral Tertentu</h2>
-<p class="lead">Untuk integral tertentu, batas integral dapat ikut diubah sehingga kita tidak perlu kembali ke variabel semula.</p>
-<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Substitusi pada integral tertentu)</p>
-<p>Jika <span class="math inline">\(g'\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(f\)</span> kontinu pada daerah hasil <span class="math inline">\(g\)</span>, maka
-<span class="math display">\[\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.\]</span></p>
-</div>
-<p>Batas baru diperoleh dengan memasukkan batas lama ke dalam persamaan substitusi <span class="math inline">\(u=g(x)\)</span>. Batas bawah baru boleh lebih besar daripada batas atas baru; kesepakatan pembalikan batas tetap berlaku.</p>
-<p class="lead">Contoh berikut memperlihatkan batas yang berbalik urutan setelah substitusi.</p>
-<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int_0^1 x\,(1-x^2)^4\,dx\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pilih <span class="math inline">\(u=1-x^2\)</span>, sehingga <span class="math inline">\(du=-2x\,dx\)</span>. Untuk <span class="math inline">\(x=0\)</span> diperoleh <span class="math inline">\(u=1\)</span>, dan untuk <span class="math inline">\(x=1\)</span> diperoleh <span class="math inline">\(u=0\)</span>. Maka
-<span class="math display">\[\int_0^1 x\,(1-x^2)^4\,dx=-\frac12\int_1^0u^4\,du=\frac12\int_0^1u^4\,du=\frac12\cdot\frac15=\frac{1}{10}.\]</span></p>
-</details>
-</div>
-<p class="lead">Contoh-contoh berikut memakai substitusi trigonometri dan logaritma sederhana.</p>
-<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
-<p>Hitung
-<span class="math display">\[\text{(a)}\ \int_0^{\pi/4}\tan x\sec^2x\,dx,\qquad\text{(b)}\ \int_1^{e}\frac{(\ln x)^2}{x}\,dx.\]</span></p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>(a) Dengan <span class="math inline">\(u=\tan x\)</span>, <span class="math inline">\(du=\sec^2x\,dx\)</span>, batasnya berubah dari <span class="math inline">\(0\)</span> dan <span class="math inline">\(\pi/4\)</span> menjadi <span class="math inline">\(0\)</span> dan <span class="math inline">\(1\)</span>:
-<span class="math display">\[\int_0^1u\,du=\frac12.\]</span></p>
-<p>(b) Dengan <span class="math inline">\(u=\ln x\)</span>, <span class="math inline">\(du=dx/x\)</span>, batasnya berubah dari <span class="math inline">\(1\)</span> dan <span class="math inline">\(e\)</span> menjadi <span class="math inline">\(0\)</span> dan <span class="math inline">\(1\)</span>:
-<span class="math display">\[\int_0^1u^2\,du=\frac13.\]</span></p>
-</details>
-</div>
-<h2>Fungsi Genap dan Fungsi Ganjil</h2>
-<p class="lead">Simetri grafik dapat menghemat perhitungan integral pada interval yang simetris terhadap titik asal.</p>
-<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Integral fungsi genap dan ganjil)</p>
-<p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([-a,a]\)</span>.</p><ol><li>Jika <span class="math inline">\(f\)</span> genap, yaitu <span class="math inline">\(f(-x)=f(x)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-a}^{a}f(x)\,dx=2\int_0^af(x)\,dx\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> ganjil, yaitu <span class="math inline">\(f(-x)=-f(x)\)</span>, maka <span class="math inline">\(\displaystyle\int_{-a}^{a}f(x)\,dx=0\)</span>.</li></ol>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Pecah integralnya menjadi <span class="math inline">\(\int_{-a}^0f+\int_0^af\)</span>. Pada bagian pertama, substitusi <span class="math inline">\(x=-u\)</span> memberikan
-<span class="math display">\[\int_{-a}^{0}f(x)\,dx=\int_{a}^{0}f(-u)(-du)=\int_0^af(-u)\,du.\]</span>
-Jika <span class="math inline">\(f\)</span> genap, bagian ini sama dengan <span class="math inline">\(\int_0^af\)</span>, sehingga totalnya dua kali lipat. Jika <span class="math inline">\(f\)</span> ganjil, bagian ini sama dengan <span class="math inline">\(-\int_0^af\)</span>, sehingga totalnya nol.</p>
-</div>
-<p class="lead">Dengan teorema ini, suku yang ganjil dapat langsung diabaikan.</p>
-<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p>
-<p>Hitung <span class="math inline">\(\displaystyle\int_{-1}^{1}\left(x^3\cos x+3x^2\right)dx\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Fungsi <span class="math inline">\(x^3\cos x\)</span> ganjil karena <span class="math inline">\((-x)^3\cos(-x)=-x^3\cos x\)</span>, sehingga integralnya pada <span class="math inline">\([-1,1]\)</span> bernilai nol. Fungsi <span class="math inline">\(3x^2\)</span> genap, sehingga
-<span class="math display">\[\int_{-1}^{1}\left(x^3\cos x+3x^2\right)dx=0+2\int_0^13x^2\,dx=2.\]</span>
-Antiturunan <span class="math inline">\(x^3\cos x\)</span> tidak perlu dicari sama sekali.</p>
-</details>
+<div class="box ex"><p class="lb" id="contoh-4-12">Contoh 4.12</p><p><span class="math inline">\(\displaystyle\int_{-3}^3\frac{x^3\cos x}{1+x^4}\,dx=0\)</span>, karena <span class="math inline">\(x^3\)</span> ganjil, sedangkan <span class="math inline">\(\cos x\)</span> dan <span class="math inline">\(1+x^4\)</span> genap, sehingga integrannya ganjil.</p>
 </div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
-<div class="box soal"><p class="lb">Soal 1–5: Substitusi yang telah ditentukan</p><ol start="1"><li><span class="math inline">\(\displaystyle\int3x^2\left(x^3+1\right)^4dx\)</span> dengan <span class="math inline">\(u=x^3+1\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x}{\sqrt{x^2+9}}\,dx\)</span> dengan <span class="math inline">\(u=x^2+9\)</span></li><li><span class="math inline">\(\displaystyle\int\sin(4x-1)\,dx\)</span> dengan <span class="math inline">\(u=4x-1\)</span></li><li><span class="math inline">\(\displaystyle\int\tan^3x\sec^2x\,dx\)</span> dengan <span class="math inline">\(u=\tan x\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{e^{\sqrt x}}{\sqrt x}\,dx\)</span> dengan <span class="math inline">\(u=\sqrt x\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 6–13: Substitusi pilihan sendiri</p><ol start="6"><li><span class="math inline">\(\displaystyle\int(2x+3)^7\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x^2\cos\left(x^3\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{\ln x}{x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x\,e^{-x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{\cos x}{(1+\sin x)^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x+1}{\left(x^2+2x+5\right)^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x\sqrt{2x+1}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{x\ln x}\)</span></li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–18: Integral tertentu dengan substitusi</p><ol start="14"><li><span class="math inline">\(\displaystyle\int_0^2x\left(x^2+1\right)^3dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{\pi/2}\sin x\cos^3x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_1^4\frac{e^{\sqrt x}}{\sqrt x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^1\frac{x}{1+x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_{-2}^{2}\left(x^5-3x^3+x^2\right)dx\)</span> (petunjuk: manfaatkan sifat fungsi ganjil)</li></ol></div>
-<div class="box soal"><p class="lb">Soal 19–20: Masalah nilai awal</p><ol start="19"><li><span class="math inline">\(\dfrac{dy}{dx}=2x\sqrt{x^2+5}\)</span>, <span class="math inline">\(y(2)=10\)</span>.</li><li><span class="math inline">\(\dfrac{ds}{dt}=6\sin3t\)</span>, <span class="math inline">\(s(0)=1\)</span>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 5.5 dan 5.6.</p>
+<div class="box soal"><p class="lb">Soal 1–2: Integral Tak Tentu (1/2)</p>
+<ol start="1">
+<li><p>Hitunglah dengan substitusi yang diberikan.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int2(2x+4)^5\,dx,\;u=2x+4\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int2x(x^2+5)^{-4}\,dx,\;u=x^2+5\)</span></p>
+<p>  </p>
+<p>(c) <span class="math inline">\(\displaystyle\int\frac{4x^3}{(x^4+1)^2}\,dx,\;u=x^4+1\)</span><br />
+(d) <span class="math inline">\(\displaystyle\int\sin3x\,dx,\;u=3x\)</span></p></li>
+<li><p>Hitunglah integral berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int\sqrt{3-2s}\,ds\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int\theta\sqrt[4]{1-\theta^2}\,d\theta\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt x(1+\sqrt x)^2}\)</span></p>
+<p>  </p>
+<p>(d) <span class="math inline">\(\displaystyle\int\sec^2(3x+2)\,dx\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int\sin^5\frac x3\cos\frac x3\,dx\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{\ln\sqrt t}t\,dt\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 3–5: Integral Tak Tentu (2/2)</p>
+<ol start="3">
+<li><p>Hitunglah integral berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int x\sqrt{4-x}\,dx\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int x^3\sqrt{x^2+1}\,dx\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int\frac x{(x-4)^3}\,dx\)</span></p>
+<p>  </p>
+<p>(d) <span class="math inline">\(\displaystyle\int\frac{dx}{1+e^x}\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int\frac{e^{\arcsin x}}{\sqrt{1-x^2}}\,dx\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{dx}{x\sqrt{x^4-1}},\;x&gt;1\)</span></p></li>
+<li><p>Hitunglah <span class="math inline">\(\displaystyle\int2\sin x\cos x\,dx\)</span> dengan tiga cara: <span class="math inline">\(u=\sin x\)</span>, <span class="math inline">\(u=\cos x\)</span>, dan identitas <span class="math inline">\(2\sin x\cos x=\sin2x\)</span>. Jelaskan mengapa ketiga jawabannya benar.</p></li>
+<li><p>Selesaikan <span class="math inline">\(\dfrac{ds}{dt}=12t(3t^2-1)^3\)</span> dengan <span class="math inline">\(s(1)=3\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 6–7: Integral Tentu</p>
+<ol start="6">
+<li><p>Hitunglah dengan mengubah batas integralnya.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int_0^3\sqrt{y+1}\,dy\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int_0^{\pi/4}\tan x\sec^2x\,dx\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int_0^{\sqrt7}t(t^2+1)^{1/3}\,dt\)</span></p>
+<p>(d) <span class="math inline">\(\displaystyle\int_0^1\frac{5r}{(4+r^2)^2}\,dr\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int_1^4\frac{dy}{2\sqrt y(1+\sqrt y)^2}\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int_2^4\frac{dx}{x\ln x}\)</span></p>
+<p>(g) <span class="math inline">\(\displaystyle\int_0^{\pi/6}\cos^{-3}2\theta\sin2\theta\,d\theta\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int_0^{\pi/2}\frac{\cos x\,dx}{1+\sin^2x}\)</span><br />
+(i) <span class="math inline">\(\displaystyle\int_0^{\sqrt{\ln\pi}}2xe^{x^2}\cos(e^{x^2})\,dx\)</span></p></li>
+<li><p>Hitunglah dengan memanfaatkan kesimetrian:<br />
+(a) <span class="math inline">\(\displaystyle\int_{-1}^1(x^5+3x^2)\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int_{-\pi}^\pi x^2\sin x\,dx\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 8–10: Pembuktian</p>
+<ol start="8">
+<li><p>Misalkan <span class="math inline">\(f\)</span> kontinu. Buktikan bahwa <span class="math inline">\(\displaystyle\int_0^af(x)\,dx=\int_0^af(a-x)\,dx\)</span>. Gunakan hasil ini untuk menunjukkan <span class="math inline">\(\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx=\frac\pi4\)</span>.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(f\)</span> kontinu, maka <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=\int_{a-c}^{b-c}f(x+c)\,dx\)</span>. Tafsirkan secara geometris.</p></li>
+<li><p>Misalkan <span class="math inline">\(g\)</span> terdiferensialkan dan <span class="math inline">\(g(a)=g(b)\)</span>, dengan <span class="math inline">\(g&#39;\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>. Buktikan bahwa <span class="math inline">\(\displaystyle\int_a^bf(g(x))\,g&#39;(x)\,dx=0\)</span> untuk setiap <span class="math inline">\(f\)</span> yang kontinu.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 11: Benar atau Salah</p>
+<ol start="11">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int(x^2+1)^2\,dx=\frac{(x^2+1)^3}3+C\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{g&#39;(x)}{g(x)}\,dx=\ln|g(x)|+C\)</span> pada interval tempat <span class="math inline">\(g(x)\neq0\)</span>.</p></li>
+<li><p>Dengan <span class="math inline">\(u=x^2\)</span>, <span class="math inline">\(\displaystyle\int_{-1}^2xe^{x^2}\,dx=\frac12\int_1^4e^u\,du\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\displaystyle\int_{-a}^af(x)\,dx=0\)</span> untuk suatu <span class="math inline">\(a&gt;0\)</span>, maka <span class="math inline">\(f\)</span> ganjil.</p></li>
+</ol></li>
+</ol>
+</div>

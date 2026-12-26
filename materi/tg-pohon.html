@@ -1,169 +1,198 @@
-<p class="intro">Di antara semua graf terhubung, pohon adalah yang paling hemat: setiap titiknya dapat dicapai, tetapi tidak ada satu sisi pun yang berlebih. Kesederhanaan ini membuat pohon muncul di mana-mana, dari silsilah keluarga dan struktur direktori komputer sampai rancangan jaringan listrik termurah. Bab ini dimulai dengan sisi yang tidak terletak pada sikel, kemudian membahas karakterisasi pohon, pohon berakar, <a class="xr" href="#tg-pohon/teorema-3-3" title="Teorema 3.3, Teori Graf, Bab 3: Pohon">rumus Cayley</a> untuk banyak pohon berlabel, pohon rentang beserta cara menelusuri graf, pohon rentang minimum, teorema matriks-pohon, dan algoritma Dijkstra untuk lintasan terpendek.</p>
+<p class="intro">Di antara semua graf terhubung, pohon adalah yang paling hemat: setiap titiknya dapat dicapai, tetapi tidak ada satu sisi pun yang berlebih. Kesederhanaan ini membuat pohon muncul di mana-mana, dari silsilah keluarga dan struktur direktori komputer sampai rancangan jaringan listrik termurah. Bab ini dimulai dengan sisi yang tidak terletak pada sikel, kemudian membahas karakterisasi pohon, pohon berakar, rumus Cayley untuk banyak pohon berlabel, pohon rentang beserta cara menelusuri graf, pohon rentang minimum, teorema matriks-pohon, dan algoritma Dijkstra untuk lintasan terpendek.</p>
 <h2>Jembatan</h2>
-<p class="lead">Pohon adalah graf yang setiap sisinya "penting" bagi keterhubungan. Karena itu kita mulai dengan sisi-sisi yang penting tersebut.</p>
-<p>Ingat bahwa <span class="math inline">\(G-e\)</span> adalah graf yang diperoleh dengan menghapus sisi <span class="math inline">\(e\)</span>, sedangkan <span class="math inline">\(G-v\)</span> diperoleh dengan menghapus titik <span class="math inline">\(v\)</span> beserta semua sisi yang terkait dengannya. Gambar berikut memperlihatkan kedua operasi tersebut.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-001.svg" alt="Penghapusan sebuah sisi dan sebuah titik pada graf G"><figcaption>Penghapusan sisi dan penghapusan titik pada graf <span class="math inline">\(G\)</span>.</figcaption></figure>
-<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Jembatan)</p>
-<p>Sisi <span class="math inline">\(e\)</span> pada graf <span class="math inline">\(G\)</span> disebut <b>jembatan</b> jika <span class="math inline">\(G-e\)</span> memiliki komponen lebih banyak daripada <span class="math inline">\(G\)</span>.</p>
+<h3>Penghapusan pada Graf</h3>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Penghapusan Sisi)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf dan <span class="math inline">\(e\)</span> adalah sisi dari graf <span class="math inline">\(G\)</span>. Graf <span class="math inline">\(G - e\)</span> adalah subgraf dari <span class="math inline">\(G\)</span> yang diperoleh dengan <strong>menghapus sisi <span class="math inline">\(e\)</span></strong>, tetapi <strong>mempertahankan semua titiknya</strong>.</p>
 </div>
-<p>Menghapus sebuah sisi paling banyak menambah satu komponen, karena kedua ujung sisi tersebut tetap berada di komponen yang sama atau terpisah menjadi dua komponen. Jadi <span class="math inline">\(e=uv\)</span> adalah jembatan tepat ketika tidak ada lagi lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> di <span class="math inline">\(G-e\)</span>. Teorema berikut memberikan karakterisasi yang lebih mudah dikenali.</p>
-<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1</p>
-<p>Sisi <span class="math inline">\(e\)</span> pada graf <span class="math inline">\(G\)</span> adalah jembatan jika dan hanya jika <span class="math inline">\(e\)</span> tidak terletak pada sikel mana pun di <span class="math inline">\(G\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Penghapusan Titik)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf dan <span class="math inline">\(v\)</span> adalah titik dari graf <span class="math inline">\(G\)</span>. Graf <span class="math inline">\(G - v\)</span> adalah subgraf yang diperoleh dengan <strong>menghapus sisi <span class="math inline">\(v\)</span> beserta semua sisi yang bersisian (incident)</strong> dengan <span class="math inline">\(v\)</span>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(e=uv\)</span>. Jika <span class="math inline">\(e\)</span> terletak pada sebuah sikel <span class="math inline">\(C\)</span>, maka <span class="math inline">\(C-e\)</span> adalah lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> yang tidak memakai <span class="math inline">\(e\)</span>, sehingga <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> tetap terhubung di <span class="math inline">\(G-e\)</span> dan <span class="math inline">\(e\)</span> bukan jembatan. Sebaliknya, jika <span class="math inline">\(e\)</span> bukan jembatan, maka ada lintasan <span class="math inline">\(P\)</span> dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> di <span class="math inline">\(G-e\)</span>, dan <span class="math inline">\(P\)</span> bersama sisi <span class="math inline">\(e\)</span> membentuk sikel di <span class="math inline">\(G\)</span> yang memuat <span class="math inline">\(e\)</span>.</p>
+<figure class="tzf"><img class="tz" width="609" src="fig/ptg03-001.svg" alt="Ilustrasi" loading="lazy"><figcaption>Penghapusan sisi/titik pada graf <span class="math inline">\(G\)</span></figcaption></figure>
+<h3>Jembatan</h3>
+<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Jembatan)</p><p>Misalkan <span class="math inline">\(G\)</span> merupakan graf terhubung dan <span class="math inline">\(e\)</span> adalah sisi di <span class="math inline">\(G\)</span>. Sisi <span class="math inline">\(e\)</span> disebut jembatan jika penghapusan <span class="math inline">\(e\)</span> membuat graf <span class="math inline">\(G\)</span> menjadi tidak terhubung.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
-<p>Tentukan semua jembatan pada graf berikut.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-002.svg" alt="Graf dengan tiga komponen; empat sisi berwarna biru"><figcaption>Graf <span class="math inline">\(G\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Sisi <span class="math inline">\(u_2u_5\)</span>, <span class="math inline">\(v_3v_4\)</span>, <span class="math inline">\(v_4v_5\)</span>, dan <span class="math inline">\(w_1w_2\)</span> tidak terletak pada sikel mana pun, sehingga keempatnya jembatan (diberi warna biru). Setiap sisi lain terletak pada salah satu segitiga, sehingga bukan jembatan. Misalnya, menghapus <span class="math inline">\(v_3v_4\)</span> memisahkan segitiga <span class="math inline">\(v_1v_3v_6\)</span> dari bagian kanan graf.</p>
-</details>
+<ul>
+<li><p>Dalam hal ini, graf <span class="math inline">\(G-e\)</span> memuat sedikitnya dua komponen.</p></li>
+</ul>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1</p><p>Suatu sisi <span class="math inline">\(e\)</span> dari graf <span class="math inline">\(G\)</span> adalah jembatan jika dan hanya jika <strong><span class="math inline">\(e\)</span> tidak terletak pada siklus manapun</strong> di dalam <span class="math inline">\(G\)</span>.</p>
 </div>
-<h2>Pohon dan Hutan</h2>
-<p class="lead">Graf yang semua sisinya jembatan adalah graf tanpa sikel. Graf seperti ini memiliki struktur yang sangat kaku dan dapat dikarakterisasi dengan banyak cara.</p>
-<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Pohon dan hutan)</p>
-<p>Graf yang tidak memuat sikel disebut <b>hutan</b>. Hutan yang terhubung disebut <b>pohon</b>. Jadi setiap komponen hutan adalah pohon.</p>
+<ul>
+<li><p>Jika sebuah graf sama sekali tidak memiliki siklus (seperti pohon), maka <strong>setiap sisi di dalam graf tersebut adalah jembatan</strong>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="419" src="fig/ptg03-002.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf <span class="math inline">\(G\)</span> dengan 4 jembatan</figcaption></figure>
+<h2>Pohon</h2>
+<h3>Pohon dan Hutan</h3>
+<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Pohon)</p><p>Pohon merupakan graf tak berarah yang <strong>terhubung</strong> dan <strong>tidak memiliki siklus</strong>.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-003.svg" alt="Hutan dengan tiga komponen T1, T2, T3"><figcaption>Hutan dengan komponen <span class="math inline">\(T_1\)</span>, <span class="math inline">\(T_2\)</span>, dan <span class="math inline">\(T_3\)</span>.</figcaption></figure>
-<p>Ciri pertama pohon yang sangat berguna adalah keberadaan daun. Daun memungkinkan pembuktian dengan induksi: hapus sebuah daun, gunakan hipotesis induksi pada pohon yang lebih kecil, lalu kembalikan daun tersebut.</p>
-<div class="box thm"><p class="lb" id="lemma-3-1">Lemma 3.1</p>
-<p>Setiap pohon berorde <span class="math inline">\(n\ge2\)</span> memiliki sedikitnya dua daun.</p>
+<ul>
+<li><p>Gabungan dari beberapa pohon disebut hutan. Jadi, hutan merupakan graf tak terhubung yang komponennya merupakan pohon.</p></li>
+<li><p>Demikian pula, pohon merupakan hutan yang terdiri atas satu komponen.</p></li>
+</ul>
+<figure>
+<figure class="tzf"><img class="tz" width="424" src="fig/ptg03-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figcaption>Hutan dengan komponen <span class="math inline">\(T_1, T_2, T_3\)</span></figcaption>
+</figure>
+<h3>Sifat-Sifat Pohon</h3>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2</p><p>Graf <span class="math inline">\(G\)</span> merupakan pohon jika dan hanya jika setiap dua titik di <span class="math inline">\(G\)</span> dapat dihubungkan oleh tepat satu lintasan.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Ambil lintasan terpanjang <span class="math inline">\(P=(v_0,v_1,\ldots,v_k)\)</span> pada pohon <span class="math inline">\(T\)</span>; karena <span class="math inline">\(n\ge2\)</span>, berlaku <span class="math inline">\(k\ge1\)</span>. Jika <span class="math inline">\(v_0\)</span> memiliki tetangga <span class="math inline">\(w\)</span> selain <span class="math inline">\(v_1\)</span>, maka <span class="math inline">\(w\)</span> tidak terletak pada <span class="math inline">\(P\)</span> (sebab jika <span class="math inline">\(w=v_i\)</span>, terbentuk sikel), sehingga <span class="math inline">\((w,v_0,\ldots,v_k)\)</span> lintasan yang lebih panjang daripada <span class="math inline">\(P\)</span>, suatu kontradiksi. Jadi <span class="math inline">\(\deg v_0=1\)</span>, dan dengan alasan yang sama <span class="math inline">\(\deg v_k=1\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3</p><p>Setiap pohon tak trivial memiliki sedikitnya dua titik ujung.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2</p>
-<p>Untuk graf <span class="math inline">\(T\)</span> berorde <span class="math inline">\(n\)</span> dan berukuran <span class="math inline">\(m\)</span>, pernyataan-pernyataan berikut ekuivalen:</p><ol><li><span class="math inline">\(T\)</span> pohon;</li><li>setiap dua titik <span class="math inline">\(T\)</span> dihubungkan oleh tepat satu lintasan;</li><li><span class="math inline">\(T\)</span> terhubung dan <span class="math inline">\(m=n-1\)</span>;</li><li><span class="math inline">\(T\)</span> tidak memuat sikel dan <span class="math inline">\(m=n-1\)</span>.</li></ol>
+<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4</p><p>Setiap pohon berorde <span class="math inline">\(n\)</span> memiliki ukuran <span class="math inline">\(m\)</span> yang memenuhi <span class="math inline">\(m = n - 1.\)</span></p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> (1)<span class="math inline">\(\Rightarrow\)</span>(2): Pohon terhubung, sehingga ada lintasan di antara setiap dua titik. Jika ada dua lintasan berbeda dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, maka sebuah sisi yang dilalui lintasan pertama tetapi tidak dilalui lintasan kedua terletak pada sebuah sikel, karena kedua ujungnya tetap terhubung tanpa sisi itu; ini mustahil pada pohon.</p>
-<p>(2)<span class="math inline">\(\Rightarrow\)</span>(3): Jelas <span class="math inline">\(T\)</span> terhubung. Setiap sisi <span class="math inline">\(uv\)</span> adalah satu-satunya lintasan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, sehingga setiap sisi jembatan. Kita buktikan <span class="math inline">\(m=n-1\)</span> dengan induksi pada <span class="math inline">\(n\)</span>; kasus <span class="math inline">\(n=1\)</span> jelas. Menghapus sebuah sisi menghasilkan tepat dua komponen yang masing-masing memenuhi (2), dengan orde <span class="math inline">\(n_1+n_2=n\)</span>. Menurut hipotesis induksi, ukurannya <span class="math inline">\(n_1-1\)</span> dan <span class="math inline">\(n_2-1\)</span>, sehingga <span class="math inline">\(m=(n_1-1)+(n_2-1)+1=n-1\)</span>.</p>
-<p>(3)<span class="math inline">\(\Rightarrow\)</span>(4): Andaikan <span class="math inline">\(T\)</span> memuat sikel. Hapus sisi-sisi pada sikel satu per satu sampai tidak ada sikel; graf tetap terhubung karena sisi yang dihapus bukan jembatan. Diperoleh pohon berorde <span class="math inline">\(n\)</span> yang ukurannya kurang dari <span class="math inline">\(n-1\)</span>, bertentangan dengan (1)<span class="math inline">\(\Rightarrow\)</span>(3) yang telah dibuktikan.</p>
-<p>(4)<span class="math inline">\(\Rightarrow\)</span>(1): Misalkan <span class="math inline">\(T\)</span> memiliki <span class="math inline">\(k\)</span> komponen dengan orde <span class="math inline">\(n_1,\ldots,n_k\)</span>. Setiap komponen adalah pohon, sehingga ukurannya <span class="math inline">\(n_i-1\)</span>. Jadi <span class="math inline">\(m=n-k\)</span>, dan dari <span class="math inline">\(m=n-1\)</span> diperoleh <span class="math inline">\(k=1\)</span>.</p>
+<div class="box thm"><p class="lb" id="akibat-3-1">Akibat 3.1</p><p>Setiap pohon berorde <span class="math inline">\(n\)</span> dengan <span class="math inline">\(k\)</span> komponen memiliki ukuran <span class="math inline">\(m\)</span> yang memenuhi <span class="math inline">\(m = n - k.\)</span></p>
 </div>
-<p>Bukti langkah terakhir sekaligus memberikan rumus untuk hutan: hutan berorde <span class="math inline">\(n\)</span> dengan <span class="math inline">\(k\)</span> komponen berukuran tepat <span class="math inline">\(n-k\)</span>. Teorema ini juga menunjukkan bahwa pohon adalah graf terhubung yang <b>minimal</b> (setiap sisinya jembatan) dan graf tanpa sikel yang <b>maksimal</b> (menambah sisi apa pun akan menghasilkan tepat satu sikel).</p>
-<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
-<p>Sebuah pohon memiliki dua titik berderajat <span class="math inline">\(4\)</span>, satu titik berderajat <span class="math inline">\(3\)</span>, dan tiga titik berderajat <span class="math inline">\(2\)</span>; semua titik lainnya daun. Berapa banyak daunnya?</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Misalkan ada <span class="math inline">\(\ell\)</span> daun. Orde pohon adalah <span class="math inline">\(n=6+\ell\)</span>, sehingga ukurannya <span class="math inline">\(n-1=5+\ell\)</span>. Menurut <a class="xr" href="#tg-derajat/teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a>,
-<span class="math display">\[2\cdot4+3+3\cdot2+\ell=2(5+\ell),\]</span>
-yaitu <span class="math inline">\(17+\ell=10+2\ell\)</span>. Jadi pohon tersebut memiliki <span class="math inline">\(\ell=7\)</span> daun.</p>
-</details>
+<h3>Pohon Berakar</h3>
+<div class="box def"><p class="lb" id="definisi-3-5">Definisi 3.5</p><p>Pohon berakar adalah pohon yang mempunyai satu titik khusus sebagai akar.</p>
 </div>
-<h2>Pohon Berakar dan Beberapa Pohon Khusus</h2>
-<p class="lead">Dalam banyak penerapan, pohon dibaca dari sebuah titik istimewa, misalnya direktori utama pada komputer atau leluhur pada silsilah.</p>
-<p>Pohon yang salah satu titiknya dipilih sebagai <b>akar</b> disebut <b>pohon berakar</b>. Karena setiap titik <span class="math inline">\(v\)</span> dihubungkan dengan akar oleh tepat satu lintasan, titik-titik pada lintasan itu disebut <b>leluhur</b> <span class="math inline">\(v\)</span>. Tetangga <span class="math inline">\(v\)</span> yang lebih dekat ke akar disebut <b>induk</b> <span class="math inline">\(v\)</span>, sedangkan tetangga yang lebih jauh disebut <b>anak</b> <span class="math inline">\(v\)</span>. Titik tanpa anak disebut daun. <b>Kedalaman</b> sebuah titik adalah jaraknya ke akar, dan <b>tinggi</b> pohon adalah kedalaman terbesar.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-004.svg" alt="Pohon berakar dengan akar di bagian atas"><figcaption>Pohon berakar; akar digambar di atas dan anak-anak di bawah induknya.</figcaption></figure>
-<p>Pohon berakar yang setiap titiknya memiliki paling banyak dua anak disebut <b>pohon biner</b>. Pohon biner dengan tinggi <span class="math inline">\(h\)</span> memiliki paling banyak <span class="math inline">\(2^h\)</span> daun, karena banyak titik pada kedalaman <span class="math inline">\(i\)</span> paling banyak dua kali banyak titik pada kedalaman <span class="math inline">\(i-1\)</span>. Akibatnya, pohon biner dengan <span class="math inline">\(\ell\)</span> daun memiliki tinggi sedikitnya <span class="math inline">\(\lceil\log_2\ell\rceil\)</span>. Fakta ini mendasari batas bawah banyak perbandingan pada algoritma pengurutan.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-005.svg" alt="Contoh pohon biner"><figcaption>Pohon biner.</figcaption></figure>
-<p>Pohon yang menjadi sebuah lintasan setelah semua daunnya dihapus disebut <b>pohon ulat</b> (<i>caterpillar</i>). Lintasan tersebut disebut tulang punggung pohon ulat. Pohon ulat sering muncul dalam kajian pelabelan graf karena strukturnya dapat diurutkan sepanjang tulang punggungnya.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-006.svg" alt="Contoh pohon ulat"><figcaption>Pohon ulat.</figcaption></figure>
-<h2>Pohon Berlabel dan Rumus Cayley</h2>
-<p class="lead">Berapa banyak pohon yang dapat dibentuk pada himpunan titik <span class="math inline">\(\{1,2,\ldots,n\}\)</span>? Jawabannya ternyata sangat rapi.</p>
-<p>Untuk <span class="math inline">\(n=3\)</span> terdapat tiga pohon berlabel, ditentukan oleh titik yang menjadi titik tengah. Untuk <span class="math inline">\(n=4\)</span> terdapat <span class="math inline">\(16\)</span> pohon berlabel: <span class="math inline">\(12\)</span> lintasan dan <span class="math inline">\(4\)</span> bintang. Pola <span class="math inline">\(3=3^1\)</span> dan <span class="math inline">\(16=4^2\)</span> berlanjut untuk setiap <span class="math inline">\(n\)</span>. Bukti yang paling elegan memakai kode yang ditemukan oleh Heinz Prüfer, yang mengubah setiap pohon berlabel menjadi barisan dengan panjang <span class="math inline">\(n-2\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Kode Prüfer)</p>
-<p>Misalkan <span class="math inline">\(T\)</span> pohon pada <span class="math inline">\(\{1,\ldots,n\}\)</span> dengan <span class="math inline">\(n\ge3\)</span>. Hapus daun berlabel terkecil dan catat label tetangganya. Ulangi pada pohon yang tersisa sampai tinggal dua titik. Barisan <span class="math inline">\(n-2\)</span> label yang tercatat disebut <b>kode Prüfer</b> dari <span class="math inline">\(T\)</span>.</p>
+<ul>
+<li><p>Titik yang langsung berada di bawah suatu titik disebut anak.</p></li>
+<li><p>Titik yang langsung berada di atasnya disebut induk.</p></li>
+<li><p>Titik tanpa anak disebut daun.</p></li>
+<li><p>Kedalaman titik adalah jaraknya dari akar.</p></li>
+<li><p>Tinggi pohon adalah kedalaman maksimum.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="180" src="fig/ptg03-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Pohon Biner</h3>
+<div class="box def"><p class="lb" id="definisi-3-6">Definisi 3.6</p><p>Pohon biner adalah pohon berakar yang setiap titiknya mempunyai paling banyak dua anak.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
-<p>Tentukan kode Prüfer pohon berikut.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tgx-prufer.svg" alt="Pohon berlabel pada titik 1 sampai 7"><figcaption>Pohon berlabel pada <span class="math inline">\(\{1,\ldots,7\}\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Daun-daunnya adalah <span class="math inline">\(1,2,3,6,7\)</span>. Kita menghapus berturut-turut daun <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(3\)</span>, dan setiap kali mencatat tetangganya, yaitu <span class="math inline">\(4\)</span>. Sekarang titik <span class="math inline">\(4\)</span> menjadi daun terkecil; hapus dan catat <span class="math inline">\(5\)</span>. Daun terkecil berikutnya adalah <span class="math inline">\(6\)</span>; hapus dan catat <span class="math inline">\(5\)</span>. Tinggal titik <span class="math inline">\(5\)</span> dan <span class="math inline">\(7\)</span>. Jadi kode Prüfer-nya <span class="math inline">\((4,4,4,5,5)\)</span>. Perhatikan bahwa setiap titik muncul dalam kode sebanyak derajatnya dikurangi satu.</p>
-</details>
+<figure class="tzf"><img class="tz" width="190" src="fig/ptg03-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Pohon Ulat</h3>
+<div class="box def"><p class="lb" id="definisi-3-7">Definisi 3.7</p><p>Pohon ulat atau <em>caterpillar</em> adalah pohon yang berubah menjadi suatu lintasan setelah semua titik ujungnya dihapus.</p>
 </div>
-<p>Pengamatan terakhir pada contoh di atas adalah kunci untuk membalik proses: dari kode, kita mengetahui derajat setiap titik, sehingga mengetahui himpunan daun. Daun terkecil pasti dihapus pertama kali dan bertetangga dengan suku pertama kode, dan seterusnya. Dengan demikian setiap barisan dengan panjang <span class="math inline">\(n-2\)</span> yang sukunya di <span class="math inline">\(\{1,\ldots,n\}\)</span> berasal dari tepat satu pohon.</p>
-<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Rumus Cayley)</p>
-<p>Banyak pohon berlabel pada <span class="math inline">\(n\)</span> titik adalah <span class="math inline">\(n^{n-2}\)</span>.</p>
+<figure class="tzf"><img class="tz" width="186" src="fig/ptg03-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h2>Pohon Rentang</h2>
+<div class="box def"><p class="lb" id="definisi-3-8">Definisi 3.8 (Pohon Rentang)</p><p>Pohon rentang dari graf <span class="math inline">\(G\)</span> merupakan subgraf rentang dari graf terhubung <span class="math inline">\(G\)</span> yang merupakan pohon.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Pemetaan yang mengirim pohon ke kode Prüfer-nya adalah bijeksi dari himpunan pohon berlabel ke himpunan barisan dengan panjang <span class="math inline">\(n-2\)</span> atas <span class="math inline">\(\{1,\ldots,n\}\)</span>, dan banyak barisan tersebut adalah <span class="math inline">\(n^{n-2}\)</span>.</p>
+<figure class="tzf"><img class="tz" width="564" src="fig/ptg03-007.svg" alt="Ilustrasi" loading="lazy"><figcaption><span class="math inline">\(T_1\)</span> dan <span class="math inline">\(T_2\)</span> merupakan pohon rentang dari <span class="math inline">\(G\)</span></figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5</p><p>Setiap graf terhubung memuat pohon rentang.</p>
 </div>
-<h2>Pohon Rentang dan Penelusuran Graf</h2>
-<p class="lead">Setiap graf terhubung menyimpan sebuah pohon di dalamnya. Pohon ini adalah "kerangka" graf yang masih menjangkau semua titik.</p>
-<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Pohon rentang)</p>
-<p><b>Pohon rentang</b> graf <span class="math inline">\(G\)</span> adalah subgraf rentang <span class="math inline">\(G\)</span> yang merupakan pohon.</p>
+<h3>Bobot</h3>
+<div class="box def"><p class="lb" id="definisi-3-9">Definisi 3.9</p><p>Misalkan <span class="math inline">\(G\)</span> merupakan graf terhubung. Jika setiap sisinya diberikan suatu bilangan, maka bilangan tersebut dikatakan bobot dari sisi tersebut. Bobot sisi <span class="math inline">\(e\)</span> dinotasikan dengan <span class="math inline">\(w(e)\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4</p>
-<p>Graf <span class="math inline">\(G\)</span> terhubung jika dan hanya jika <span class="math inline">\(G\)</span> memiliki pohon rentang.</p>
+<ul>
+<li><p>Untuk setiap subgraf <span class="math inline">\(H\)</span> dari <span class="math inline">\(G\)</span>. Bobot dari <span class="math inline">\(H\)</span> dinotasikaan <span class="math inline">\(w(H)\)</span> didefinisikan sebagai <span class="math display">\[w(H)=\sum_{e\in E(H)} w(e).\]</span></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="215" src="fig/ptg03-008.svg" alt="Ilustrasi" loading="lazy"><figcaption>Graf Berbobot <span class="math inline">\(G\)</span></figcaption></figure>
+<h3>Pohon Rentang Minimum</h3>
+<div class="box def"><p class="lb" id="definisi-3-10">Definisi 3.10 (Pohon Rentang Minimum)</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf terhubung berbobot. Pohon rentang minimum pada <span class="math inline">\(G\)</span> merupakan pohon rentang yang memiliki <strong>jumlah bobot sisi minimum</strong>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Jika <span class="math inline">\(G\)</span> memiliki pohon rentang, setiap dua titik dihubungkan oleh lintasan pada pohon tersebut. Sebaliknya, jika <span class="math inline">\(G\)</span> terhubung, hapus sisi-sisi yang terletak pada sikel satu per satu. Setiap sisi yang dihapus bukan jembatan, sehingga graf tetap terhubung; proses berhenti dengan sebuah subgraf rentang terhubung tanpa sikel.</p>
+<h3>Algoritma Prim</h3>
+<div class="box blk">
+<p><strong>Algoritma Prim</strong></p>
+<ol>
+<li><p>Inisialisasi himpunan titik <span class="math inline">\(T = \{v\}\)</span> (pilih <span class="math inline">\(v\)</span> sembarang).</p></li>
+<li><p>Selama <span class="math inline">\(|T| \neq |V|\)</span>, pilih sisi <span class="math inline">\(uw\)</span> berbobot minimum sedemikian rupa sehingga <span class="math inline">\(u \in T\)</span> dan <span class="math inline">\(w \notin T\)</span> (tidak membentuk siklus).</p></li>
+<li><p>Masukkan titik <span class="math inline">\(w\)</span> ke dalam <span class="math inline">\(T\)</span> dan sisi <span class="math inline">\(uw\)</span> ke pohon rentang.</p></li>
+<li><p>Ulangi hingga semua titik tercakup.</p></li>
+</ol>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
-<p>Gambar berikut memperlihatkan graf <span class="math inline">\(G\)</span> dan dua pohon rentangnya. Berapa sisi yang harus dihapus dari <span class="math inline">\(G\)</span> untuk memperoleh sebuah pohon rentang?</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-007.svg" alt="Graf G dengan lima titik u, v, w, x, y dan dua pohon rentang T1 dan T2"><figcaption>Graf <span class="math inline">\(G\)</span> beserta pohon rentang <span class="math inline">\(T_1\)</span> dan <span class="math inline">\(T_2\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Graf <span class="math inline">\(G\)</span> berorde <span class="math inline">\(5\)</span>, sehingga setiap pohon rentangnya berukuran <span class="math inline">\(4\)</span>. Jika <span class="math inline">\(G\)</span> berukuran <span class="math inline">\(m\)</span>, harus dihapus tepat <span class="math inline">\(m-4\)</span> sisi, dan sisi-sisi itu harus dipilih sehingga graf yang tersisa tetap terhubung. Pohon <span class="math inline">\(T_1\)</span> dan <span class="math inline">\(T_2\)</span> adalah dua pilihan berbeda dengan banyak sisi yang sama.</p>
-</details>
+<figure class="tzf"><img class="tz" width="603" src="fig/ptg03-009.svg" alt="Ilustrasi" loading="lazy"><figcaption>Pohon Rentang Minimum dari <span class="math inline">\(G\)</span></figcaption></figure>
+<p>Pohon rentang dari <span class="math inline">\(G\)</span> adalah <span class="math inline">\(T=\{u,uv,v,ux,x,xy,y\}\)</span>. Diperoleh pohon rentang dengan bobot <span class="math display">\[w(T)=1+2+3+4=10.\]</span></p>
+<h3>Algoritma Kruskal</h3>
+<div class="box blk">
+<p><strong>Algoritma Kruskal</strong></p>
+<ol>
+<li><p>Daftar dan urutkan semua sisi <span class="math inline">\(E(G)\)</span> dari graf <span class="math inline">\(G\)</span> berdasarkan bobot menaik.</p></li>
+<li><p>Inisialisasi hutan <span class="math inline">\(T\)</span> di mana setiap titik bertindak sebagai komponen terpisah.</p></li>
+<li><p>Ambil sisi dengan bobot terkecil yang belum diperiksa.</p></li>
+<li><p>Jika penambahan sisi tersebut <strong>tidak membentuk siklus</strong>, masukkan ke dalam <span class="math inline">\(T\)</span>. Jika membentuk siklus, buang.</p></li>
+<li><p>Ulangi sampai terpilih <span class="math inline">\(n - 1\)</span> sisi.</p></li>
+</ol>
 </div>
-<p>Dalam praktik, pohon rentang tidak dicari dengan menghapus sisi, tetapi dengan menumbuhkannya dari sebuah titik. Dua cara penelusuran yang paling penting adalah sebagai berikut.</p>
-<ul><li><b>Penelusuran melebar</b> (<i>breadth-first search</i>, BFS): mulai dari akar <span class="math inline">\(r\)</span>, kunjungi semua tetangga <span class="math inline">\(r\)</span>, lalu semua tetangga mereka yang belum dikunjungi, dan seterusnya lapis demi lapis. Setiap titik baru dihubungkan dengan titik yang pertama kali menemukannya.</li><li><b>Penelusuran mendalam</b> (<i>depth-first search</i>, DFS): dari titik yang sedang dikunjungi, maju ke salah satu tetangga yang belum dikunjungi selama masih mungkin; jika buntu, mundur ke titik sebelumnya dan coba tetangga lain.</li></ul>
-<p>Kedua penelusuran menghasilkan pohon rentang ketika <span class="math inline">\(G\)</span> terhubung, dan menghasilkan pohon rentang setiap komponen jika <span class="math inline">\(G\)</span> tidak terhubung. Pohon BFS memiliki sifat istimewa: kedalaman setiap titik pada pohon sama dengan jaraknya ke akar di <span class="math inline">\(G\)</span>. Karena itu BFS dipakai untuk menghitung jarak pada graf tak berbobot dan untuk menguji keterbipartitan dengan cara yang dijelaskan pada Bab 1.</p>
-<h2>Pohon Rentang Minimum</h2>
-<p class="lead">Misalkan beberapa kota akan dihubungkan dengan kabel serat optik dan biaya pemasangan setiap ruas diketahui. Jaringan termurah yang menghubungkan semua kota pasti berupa pohon rentang.</p>
-<p>Graf yang setiap sisinya <span class="math inline">\(e\)</span> diberi bilangan real <span class="math inline">\(w(e)\)</span>, disebut <b>bobot</b>, dinamakan <b>graf berbobot</b>. Bobot sebuah subgraf adalah jumlah bobot sisi-sisinya. <b>Pohon rentang minimum</b> adalah pohon rentang dengan bobot terkecil. Banyak pohon rentang dapat sangat besar (<a class="xr" href="#tg-pohon/teorema-3-3" title="Teorema 3.3, Teori Graf, Bab 3: Pohon">rumus Cayley</a> memberikan <span class="math inline">\(n^{n-2}\)</span> untuk <span class="math inline">\(K_n\)</span>), sehingga kita memerlukan algoritma yang tidak memeriksa semuanya. Dua algoritma klasik berikut bersifat <b>rakus</b> (<i>greedy</i>): pada setiap langkah keduanya memilih sisi termurah yang diperbolehkan.</p>
-<ul><li><b>Algoritma Kruskal.</b> Urutkan sisi menurut bobotnya dari kecil ke besar. Periksa sisi satu per satu dan ambil sebuah sisi jika tidak membentuk sikel dengan sisi-sisi yang telah diambil. Berhenti setelah <span class="math inline">\(n-1\)</span> sisi terambil.</li><li><b>Algoritma Prim.</b> Mulai dari sebuah titik. Pada setiap langkah, di antara sisi yang menghubungkan pohon yang sedang tumbuh dengan titik di luarnya, ambil sisi termurah. Berhenti ketika semua titik telah tercakup.</li></ul>
-<p>Kebenaran kedua algoritma bersandar pada <a class="xr" href="#tg-pohon/teorema-3-5" title="Teorema 3.5, Teori Graf, Bab 3: Pohon">sifat potongan</a> berikut.</p>
-<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5 (Sifat potongan)</p>
-<p>Misalkan <span class="math inline">\(G\)</span> graf terhubung berbobot dan <span class="math inline">\(S\)</span> himpunan bagian sejati tak kosong dari <span class="math inline">\(V(G)\)</span>. Jika <span class="math inline">\(e\)</span> sisi berbobot terkecil di antara sisi-sisi yang menghubungkan <span class="math inline">\(S\)</span> dengan <span class="math inline">\(V(G)-S\)</span>, maka ada pohon rentang minimum yang memuat <span class="math inline">\(e\)</span>.</p>
+<figure class="tzf"><img class="tz" width="603" src="fig/ptg03-010.svg" alt="Ilustrasi" loading="lazy"><figcaption>Pohon Rentang Minimum dari <span class="math inline">\(G\)</span></figcaption></figure>
+<p>Pohon rentang dari <span class="math inline">\(G\)</span> adalah <span class="math inline">\(T=\{u,uv,v,ux,x,xy,y\}\)</span>. Diperoleh pohon rentang dengan bobot <span class="math display">\[w(T)=1+2+3+4=10.\]</span></p>
+<h3>Banyak Pohon Rentang</h3>
+<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6</p><p>Banyak pohon merentang berlabel yang berbeda dari graf lengkap <span class="math inline">\(K_n\)</span> adalah <span class="math inline">\(n^{n-2}\)</span>.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Ambil pohon rentang minimum <span class="math inline">\(T\)</span>. Jika <span class="math inline">\(e\notin T\)</span>, maka <span class="math inline">\(T+e\)</span> memuat tepat satu sikel, dan sikel itu menyeberangi potongan antara <span class="math inline">\(S\)</span> dan <span class="math inline">\(V(G)-S\)</span> melalui <span class="math inline">\(e\)</span> dan sedikitnya satu sisi lain <span class="math inline">\(f\)</span> dari <span class="math inline">\(T\)</span>. Graf <span class="math inline">\(T+e-f\)</span> adalah pohon rentang dengan bobot <span class="math inline">\(w(T)+w(e)-w(f)\le w(T)\)</span>, sehingga juga minimum dan memuat <span class="math inline">\(e\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-3-7">Teorema 3.7</p><p>Misalkan <span class="math inline">\(G\)</span> adalah graf dengan <span class="math inline">\(V(G) = \{v_1, v_2, \dots, v_n\}\)</span>, <span class="math inline">\(A = [a_{ij}]\)</span> adalah matriks ketetanggan dari <span class="math inline">\(G\)</span>, dan <span class="math inline">\(C = [c_{ij}]\)</span> adalah matriks <span class="math inline">\(n \times n\)</span> di mana: <span class="math display">\[c_{ij} = \begin{cases} \deg v_i &amp; \text{jika } i = j \\ -a_{ij} &amp; \text{jika } i \neq j \end{cases}\]</span> Maka jumlah pohon rentang dari <span class="math inline">\(G\)</span> adalah nilai dari sebarang kofaktor matriks <span class="math inline">\(C\)</span>.</p>
 </div>
-<p>Pada algoritma Prim, sisi yang dipilih adalah sisi termurah yang menyeberangi potongan antara pohon yang sedang tumbuh dan titik-titik lainnya. Pada algoritma Kruskal, sisi yang diambil adalah sisi termurah yang menyeberangi potongan antara salah satu komponen hutan yang sedang terbentuk dan titik-titik lainnya. Dengan menerapkan sifat potongan berulang kali, kedua algoritma selalu menghasilkan pohon rentang minimum.</p>
-<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
-<p>Tentukan pohon rentang minimum graf berbobot <span class="math inline">\(G\)</span> berikut dengan algoritma Prim yang dimulai dari <span class="math inline">\(u\)</span>, lalu periksa hasilnya dengan algoritma Kruskal.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-008.svg" alt="Graf berbobot G dengan titik u, v, w, x, y"><figcaption>Graf berbobot <span class="math inline">\(G\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><b>Algoritma Prim.</b> Dari <span class="math inline">\(u\)</span>, sisi termurah adalah <span class="math inline">\(uv\)</span> dengan bobot <span class="math inline">\(1\)</span>. Di antara sisi yang keluar dari <span class="math inline">\(\{u,v\}\)</span>, yang termurah adalah <span class="math inline">\(vw\)</span> dengan bobot <span class="math inline">\(3\)</span>. Dari <span class="math inline">\(\{u,v,w\}\)</span>, sisi termurah yang keluar adalah <span class="math inline">\(ux\)</span> dengan bobot <span class="math inline">\(4\)</span>. Terakhir, dari <span class="math inline">\(\{u,v,w,x\}\)</span> dipilih <span class="math inline">\(xy\)</span> dengan bobot <span class="math inline">\(2\)</span>. Keempat langkah ini diperlihatkan pada gambar berikut.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-009.svg" alt="Empat langkah algoritma Prim"><figcaption>Langkah-langkah algoritma Prim.</figcaption></figure>
-<p><b>Algoritma Kruskal.</b> Urutan sisi menurut bobot dimulai dengan <span class="math inline">\(uv\,(1)\)</span>, <span class="math inline">\(xy\,(2)\)</span>, <span class="math inline">\(vw\,(3)\)</span>, lalu <span class="math inline">\(uw\)</span> dan <span class="math inline">\(ux\)</span> yang sama-sama berbobot <span class="math inline">\(4\)</span>. Tiga sisi pertama diambil. Sisi <span class="math inline">\(uw\)</span> ditolak karena membentuk sikel <span class="math inline">\(uvwu\)</span>, sedangkan <span class="math inline">\(ux\)</span> diambil. Empat sisi telah terambil, sehingga algoritma berhenti.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-010.svg" alt="Langkah-langkah algoritma Kruskal"><figcaption>Langkah-langkah algoritma Kruskal.</figcaption></figure>
-<p>Kedua algoritma menghasilkan pohon dengan sisi <span class="math inline">\(uv\)</span>, <span class="math inline">\(vw\)</span>, <span class="math inline">\(ux\)</span>, dan <span class="math inline">\(xy\)</span>, dengan bobot <span class="math inline">\(1+3+4+2=10\)</span>.</p>
-</details>
+<figure>
+<figure class="tzf"><img class="tz" width="124" src="fig/ptg03-011.svg" alt="Ilustrasi" loading="lazy"></figure>
+</figure>
+<p>Matriks Ketetanggan <span class="math inline">\(A\)</span> dan Matriks <span class="math inline">\(C\)</span>: <span class="math display">\[A = \begin{pmatrix} 0 &amp; 1 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 \end{pmatrix}, \quad C = \begin{pmatrix} 2 &amp; -1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 &amp; 0 \\ -1 &amp; -1 &amp; 3 &amp; -1 \\ 0 &amp; 0 &amp; -1 &amp; 1 \end{pmatrix}\]</span></p>
+<p>Ekspansi kofaktor <span class="math inline">\((3,3)\)</span> dari matriks <span class="math inline">\(C\)</span> sepanjang baris ke-3:</p>
+<p><span class="math display">\[\begin{vmatrix} 
+    2 &amp; -1 &amp; 0 \\ 
+    -1 &amp; 2 &amp; 0 \\ 
+    0 &amp; 0 &amp; 1 
+    \end{vmatrix} = 0 \cdot \begin{vmatrix} -1 &amp; 0 \\ 2 &amp; 0 \end{vmatrix} - 0 \cdot \begin{vmatrix} 2 &amp; 0 \\ -1 &amp; 0 \end{vmatrix} + 1 \cdot \begin{vmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{vmatrix}= 0 - 0 + 1 \cdot (4 - 1) = 3\]</span> Graf <span class="math inline">\(G\)</span> memiliki tepat <strong>3 buah pohon rentang</strong>.</p>
+<h2>Masalah Lintasan Terpendek</h2>
+<h3>Algoritma Dijkstra</h3>
+<div class="box blk">
+<p><strong>Algoritma Dijkstra</strong></p>
+<ol>
+<li><p>Tetapkan <span class="math inline">\(\lambda(s)\gets 0\)</span>, <span class="math inline">\(\lambda(v)\gets\infty\)</span> untuk <span class="math inline">\(v\neq s\)</span>, <span class="math inline">\(\pi(v)\gets\varnothing\)</span>, dan <span class="math inline">\(\mathcal{S}\gets\varnothing\)</span>.</p></li>
+<li><p>Selama masih ada titik di <span class="math inline">\(V\setminus\mathcal{S}\)</span>:</p>
+<ol>
+<li><p>pilih <span class="math inline">\(u\in V\setminus\mathcal{S}\)</span> dengan <span class="math inline">\(\lambda(u)\)</span> minimum;</p></li>
+<li><p>jika <span class="math inline">\(\lambda(u)=\infty\)</span>, hentikan proses;</p></li>
+<li><p>tetapkan <span class="math inline">\(\mathcal{S}\gets\mathcal{S}\cup\{u\}\)</span>;</p></li>
+<li><p>untuk setiap <span class="math inline">\(v\in N(u)\setminus\mathcal{S}\)</span>, jika <span class="math display">\[\lambda(u)+w(uv)&lt;\lambda(v),\]</span> tetapkan <span class="math inline">\(\lambda(v)\gets \lambda(u)+w(uv)\)</span>.</p></li>
+</ol></li>
+</ol>
 </div>
-<h2>Menghitung Pohon Rentang</h2>
-<p class="lead"><a class="xr" href="#tg-pohon/teorema-3-3" title="Teorema 3.3, Teori Graf, Bab 3: Pohon">Rumus Cayley</a> menghitung pohon rentang graf lengkap. Untuk graf sembarang, Kirchhoff memberikan rumus yang hanya memerlukan sebuah determinan.</p>
-<p>Ingat bahwa <b>matriks Laplace</b> graf <span class="math inline">\(G\)</span> adalah <span class="math inline">\(L=D-A\)</span>, dengan <span class="math inline">\(D\)</span> matriks diagonal derajat dan <span class="math inline">\(A\)</span> matriks ketetanggaan. Jadi entri diagonal <span class="math inline">\(L\)</span> adalah derajat titik, entri <span class="math inline">\((i,j)\)</span> bernilai <span class="math inline">\(-1\)</span> jika <span class="math inline">\(v_iv_j\)</span> sisi, dan bernilai <span class="math inline">\(0\)</span> jika bukan.</p>
-<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6</p>
-<p>Banyak pohon rentang graf <span class="math inline">\(G\)</span> sama dengan setiap kofaktor matriks Laplace <span class="math inline">\(L(G)\)</span>. Secara khusus, banyaknya sama dengan determinan matriks yang diperoleh dengan menghapus baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(L(G)\)</span>, untuk sembarang <span class="math inline">\(i\)</span>.</p>
-</div>
-<p>Bukti teorema ini memakai faktorisasi <span class="math inline">\(L=NN^{\mathsf T}\)</span> dengan matriks insidensi berarah <span class="math inline">\(N\)</span> dan rumus Cauchy–Binet, sehingga tidak dibahas di sini. Sebagai uji kewajaran, untuk <span class="math inline">\(K_n\)</span> kofaktornya adalah determinan matriks berukuran <span class="math inline">\(n-1\)</span> dengan diagonal <span class="math inline">\(n-1\)</span> dan entri lain <span class="math inline">\(-1\)</span>, yang bernilai <span class="math inline">\(n^{n-2}\)</span>, sesuai dengan <a class="xr" href="#tg-pohon/teorema-3-3" title="Teorema 3.3, Teori Graf, Bab 3: Pohon">rumus Cayley</a>.</p>
-<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
-<p>Tentukan banyak pohon rentang graf <span class="math inline">\(G\)</span> berikut dengan teorema matriks-pohon.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-011.svg" alt="Graf G berupa segitiga v1 v2 v3 dengan titik v4 yang bertetangga dengan v3"><figcaption>Graf <span class="math inline">\(G\)</span>.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dengan urutan titik <span class="math inline">\(v_1,v_2,v_3,v_4\)</span>,
-<span class="math display">\[L=\begin{pmatrix}2&amp;-1&amp;-1&amp;0\\-1&amp;2&amp;-1&amp;0\\-1&amp;-1&amp;3&amp;-1\\0&amp;0&amp;-1&amp;1\end{pmatrix}.\]</span>
-Hapus baris dan kolom ketiga, lalu ekspansikan sepanjang baris terakhir:
-<span class="math display">\[\begin{vmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;0\\0&amp;0&amp;1\end{vmatrix}=1\cdot\begin{vmatrix}2&amp;-1\\-1&amp;2\end{vmatrix}=3.\]</span>
-Jadi <span class="math inline">\(G\)</span> memiliki tepat tiga pohon rentang. Hasil ini juga terlihat langsung: setiap pohon rentang harus memuat jembatan <span class="math inline">\(v_3v_4\)</span> dan tepat dua dari tiga sisi segitiga.</p>
-</details>
-</div>
-<h2>Lintasan Terpendek: Algoritma Dijkstra</h2>
-<p class="lead">Pada peta jalan, bobot sisi menyatakan jarak tempuh. Pertanyaan yang paling sering diajukan adalah rute terpendek dari satu tempat ke tempat lain.</p>
-<p>Pada graf berbobot dengan bobot taknegatif, <b>panjang</b> sebuah lintasan adalah jumlah bobot sisinya, dan jarak <span class="math inline">\(d(u,v)\)</span> adalah panjang lintasan terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>. Algoritma Dijkstra menghitung jarak dari sebuah titik awal <span class="math inline">\(s\)</span> ke semua titik lain dengan memberi setiap titik label sementara <span class="math inline">\(\lambda(v)\)</span>, yaitu panjang lintasan terpendek dari <span class="math inline">\(s\)</span> ke <span class="math inline">\(v\)</span> yang sudah ditemukan.</p>
-<ol><li>Beri label <span class="math inline">\(\lambda(s)=0\)</span> dan <span class="math inline">\(\lambda(v)=\infty\)</span> untuk titik lainnya. Semua label masih sementara.</li><li>Pilih titik <span class="math inline">\(x\)</span> berlabel sementara terkecil dan jadikan labelnya tetap.</li><li>Untuk setiap tetangga <span class="math inline">\(y\)</span> dari <span class="math inline">\(x\)</span> yang labelnya masih sementara, perbarui <span class="math inline">\(\lambda(y)\leftarrow\min\{\lambda(y),\lambda(x)+w(xy)\}\)</span>, dan catat <span class="math inline">\(x\)</span> sebagai pendahulu <span class="math inline">\(y\)</span> jika labelnya mengecil.</li><li>Ulangi langkah 2 dan 3 sampai titik tujuan (atau semua titik) berlabel tetap.</li></ol>
-<p>Algoritma ini benar karena alasan berikut: ketika <span class="math inline">\(x\)</span> dipilih, setiap lintasan lain dari <span class="math inline">\(s\)</span> ke <span class="math inline">\(x\)</span> harus meninggalkan himpunan titik berlabel tetap melalui suatu titik <span class="math inline">\(y\)</span> dengan <span class="math inline">\(\lambda(y)\ge\lambda(x)\)</span>, dan karena bobot taknegatif, sisa lintasannya tidak dapat memperpendek panjang tersebut. Pendahulu-pendahulu yang tercatat membentuk <b>pohon lintasan terpendek</b> berakar di <span class="math inline">\(s\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-3-7">Contoh 3.7</p>
-<p>Tentukan lintasan terpendek dari <span class="math inline">\(s\)</span> ke <span class="math inline">\(t\)</span> pada graf berbobot berikut.</p>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tgx-dijkstra.svg" alt="Graf berbobot dengan titik s, a, b, c, d, t"><figcaption>Graf berbobot untuk algoritma Dijkstra.</figcaption></figure>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Tabel berikut mencatat label setiap titik pada setiap iterasi. Label yang dicetak tebal adalah label yang menjadi tetap pada iterasi tersebut.</p>
-<div class="scroll"><table><thead><tr><th>Iterasi</th><th>Titik tetap</th><th><span class="math inline">\(\lambda(a)\)</span></th><th><span class="math inline">\(\lambda(b)\)</span></th><th><span class="math inline">\(\lambda(c)\)</span></th><th><span class="math inline">\(\lambda(d)\)</span></th><th><span class="math inline">\(\lambda(t)\)</span></th></tr></thead><tbody><tr><td>1</td><td><span class="math inline">\(s\)</span></td><td><span class="math inline">\(4\)</span></td><td><span class="math inline">\(2\)</span></td><td><span class="math inline">\(\infty\)</span></td><td><span class="math inline">\(\infty\)</span></td><td><span class="math inline">\(\infty\)</span></td></tr><tr><td>2</td><td><span class="math inline">\(b\)</span></td><td><span class="math inline">\(3\)</span></td><td><span class="math inline">\(\mathbf 2\)</span></td><td><span class="math inline">\(10\)</span></td><td><span class="math inline">\(12\)</span></td><td><span class="math inline">\(\infty\)</span></td></tr><tr><td>3</td><td><span class="math inline">\(a\)</span></td><td><span class="math inline">\(\mathbf 3\)</span></td><td></td><td><span class="math inline">\(8\)</span></td><td><span class="math inline">\(12\)</span></td><td><span class="math inline">\(\infty\)</span></td></tr><tr><td>4</td><td><span class="math inline">\(c\)</span></td><td></td><td></td><td><span class="math inline">\(\mathbf 8\)</span></td><td><span class="math inline">\(10\)</span></td><td><span class="math inline">\(14\)</span></td></tr><tr><td>5</td><td><span class="math inline">\(d\)</span></td><td></td><td></td><td></td><td><span class="math inline">\(\mathbf{10}\)</span></td><td><span class="math inline">\(13\)</span></td></tr><tr><td>6</td><td><span class="math inline">\(t\)</span></td><td></td><td></td><td></td><td></td><td><span class="math inline">\(\mathbf{13}\)</span></td></tr></tbody></table></div>
-<p>Pada iterasi 2, label <span class="math inline">\(a\)</span> turun dari <span class="math inline">\(4\)</span> menjadi <span class="math inline">\(\lambda(b)+w(ba)=3\)</span>. Pada iterasi 4, label <span class="math inline">\(d\)</span> turun dari <span class="math inline">\(12\)</span> menjadi <span class="math inline">\(8+2=10\)</span>, dan pada iterasi 5 label <span class="math inline">\(t\)</span> turun dari <span class="math inline">\(14\)</span> menjadi <span class="math inline">\(10+3=13\)</span>. Menelusuri pendahulu dari <span class="math inline">\(t\)</span> memberikan <span class="math inline">\(t\leftarrow d\leftarrow c\leftarrow a\leftarrow b\leftarrow s\)</span>. Jadi lintasan terpendeknya adalah <span class="math inline">\((s,b,a,c,d,t)\)</span> dengan panjang <span class="math inline">\(2+1+5+2+3=13\)</span>.</p>
-</details>
-</div>
+<p>Jika hanya jarak menuju <span class="math inline">\(t\)</span> yang dicari, proses berhenti ketika <span class="math inline">\(u=t\)</span>.</p>
+<p>Tentukan lintasan terpendek dari titik <span class="math inline">\(s\)</span> ke titik <span class="math inline">\(t\)</span>.</p>
+<figure class="tzf"><img class="tz" width="336" src="fig/ptg03-017.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h3>Iterasi 1</h3>
+<p>Beri label titik <span class="math inline">\(s\)</span> dengan label awal <span class="math inline">\(\lambda(s)=0\)</span> dan lainnya <span class="math inline">\(\infty\)</span>.</p>
+<figure class="tzf"><img class="tz" width="344" src="fig/ptg03-018.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Himpunan <span class="math inline">\(\mathcal{S}=\{s\}\)</span>. Karena <span class="math inline">\(\lambda(b)=0+4=4\)</span> dan <span class="math inline">\(\lambda(c)=0+2=2\)</span>, label sementara terkecil adalah <span class="math inline">\(\lambda(c)=2\)</span>. Jadi, titik berikutnya adalah <span class="math inline">\(c\)</span>.</p>
+<h3>Iterasi 2</h3>
+<figure class="tzf"><img class="tz" width="344" src="fig/ptg03-019.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Himpunan <span class="math inline">\(\mathcal{S}=\{s,c\}\)</span>. Karena <span class="math inline">\(\lambda(b)=\min\{4,2+1\}=3\)</span>, <span class="math inline">\(\lambda(d)=2+8=10\)</span>, dan <span class="math inline">\(\lambda(e)=2+10=12\)</span>, label terkecil berikutnya adalah <span class="math inline">\(\lambda(b)=3\)</span>.</p>
+<h3>Iterasi 3</h3>
+<figure class="tzf"><img class="tz" width="344" src="fig/ptg03-020.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Himpunan <span class="math inline">\(\mathcal{S}=\{s,c,b\}\)</span>. Tetangga <span class="math inline">\(b\)</span> yang belum tetap dan perlu diperiksa hanya <span class="math inline">\(d\)</span>, <span class="math inline">\(\lambda(d)=\min\{10,3+5\}=8\)</span>. Label terkecil berikutnya adalah <span class="math inline">\(\lambda(d)=8\)</span>.</p>
+<h3>Iterasi 4</h3>
+<figure class="tzf"><img class="tz" width="344" src="fig/ptg03-021.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Himpunan <span class="math inline">\(\mathcal{S}=\{s,c,b,d\}\)</span>. Karena <span class="math inline">\(\lambda(e)=\min\{12,8+2\}=10\)</span>, <span class="math inline">\(\lambda(t)=8+6=14\)</span>, label terkecil berikutnya adalah <span class="math inline">\(\lambda(e)=10\)</span>.</p>
+<h3>Iterasi 5</h3>
+<figure class="tzf"><img class="tz" width="344" src="fig/ptg03-022.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Himpunan <span class="math inline">\(\mathcal{S}=\{s,c,b,d,e\}\)</span>. Melalui sisi <span class="math inline">\(et\)</span>, label titik <span class="math inline">\(t\)</span> berubah <span class="math inline">\(\lambda(t)=\min\{14,10+3\}=13\)</span>. Titik berikutnya adalah <span class="math inline">\(t\)</span>.</p>
+<h3>Iterasi 6</h3>
+<figure class="tzf"><img class="tz" width="344" src="fig/ptg03-023.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Titik tujuan <span class="math inline">\(t\)</span> telah memperoleh label permanen. Algoritma dapat dihentikan. Jadi, <span class="math display">\[\delta(s,t)=\lambda(t)=13.\]</span></p>
+<h3>Rekonstruksi lintasan terpendek</h3>
+<p>Dengan menelusuri balik dari titik <span class="math inline">\(t\)</span> ke <span class="math inline">\(s\)</span>, <span class="math inline">\(t-e-d-b-c-s\)</span>, urutan baliknya memberikan lintasan <span class="math display">\[\boxed{s-c-b-d-e-t}.\]</span> Lintasan ini memiliki bobot <span class="math display">\[w(\mathcal{S})=w(ac)+w(cb)+w(bd)+w(de)+w(ez)
+      =2+1+5+2+3=13.\]</span> Hasil ini sama dengan label permanen titik <span class="math inline">\(t\)</span>, yaitu <span class="math inline">\(\lambda(t)=13\)</span>. Karena proses diteruskan sampai seluruh titik tetap, contoh juga menghasilkan pohon lintasan terpendek berakar di <span class="math inline">\(s\)</span>.</p>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
-<div class="box soal"><p class="lb">Soal 1–5: Jembatan dan sifat pohon</p><ol start="1"><li>Berikan contoh atau jelaskan mengapa tidak ada: (a) graf yang bukan pohon tetapi setiap sisinya jembatan; (b) pohon berorde <span class="math inline">\(4\)</span> yang komplemennya bukan pohon; (c) pohon dengan tepat tiga titik yang bukan daun dan bukan pohon ulat.</li><li>Buktikan bahwa sisi <span class="math inline">\(e\)</span> pada graf terhubung <span class="math inline">\(G\)</span> adalah jembatan jika dan hanya jika <span class="math inline">\(e\)</span> termuat dalam setiap pohon rentang <span class="math inline">\(G\)</span>.</li><li>Sebuah pohon berorde <span class="math inline">\(21\)</span> hanya memiliki titik berderajat <span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, dan <span class="math inline">\(6\)</span>. Jika pohon itu memiliki tepat <span class="math inline">\(15\)</span> daun dan satu titik berderajat <span class="math inline">\(6\)</span>, berapa banyak titik berderajat <span class="math inline">\(5\)</span>?</li><li>Misalkan <span class="math inline">\(n_i\)</span> banyak titik berderajat <span class="math inline">\(i\)</span> pada pohon <span class="math inline">\(T\)</span>. Buktikan bahwa <span class="math inline">\(n_1=2+n_3+2n_4+3n_5+\cdots\)</span>, lalu gunakan rumus ini untuk menghitung banyak daun pohon yang memiliki tiga titik berderajat <span class="math inline">\(2\)</span>, lima titik berderajat <span class="math inline">\(3\)</span>, dan dua titik berderajat <span class="math inline">\(4\)</span>.</li><li>Buktikan bahwa setiap pohon dengan <span class="math inline">\(\Delta(T)=k\)</span> memiliki sedikitnya <span class="math inline">\(k\)</span> daun.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 6–9: Pohon, komplemen, dan isomorfisme</p><ol start="6"><li>Berikan contoh pohon <span class="math inline">\(T\)</span> dan sisi <span class="math inline">\(e\)</span> sehingga kedua komponen <span class="math inline">\(T-e\)</span> isomorfik, lalu tunjukkan bahwa tidak ada pohon yang memiliki dua sisi berbeda dengan sifat tersebut.</li><li>Tunjukkan bahwa ukuran <span class="math inline">\(\overline T\)</span> sama dengan ukuran <span class="math inline">\(K_{n-1}\)</span> untuk setiap pohon <span class="math inline">\(T\)</span> berorde <span class="math inline">\(n\)</span>, lalu tentukan semua pohon <span class="math inline">\(T\)</span> yang komplemennya juga pohon.</li><li>Gambarlah semua pohon berorde <span class="math inline">\(6\)</span> yang tidak saling isomorfik (ada enam).</li><li>Buktikan bahwa setiap pohon memiliki pusat yang terdiri atas satu titik atau dua titik yang bertetangga. (Petunjuk: hapus semua daun dan gunakan induksi.)</li></ol></div>
-<div class="box soal"><p class="lb">Soal 10–11: Pohon berlabel</p><ol start="10"><li>Tentukan kode Prüfer dari lintasan <span class="math inline">\(P_6\)</span> dengan label <span class="math inline">\(3,1,6,2,5,4\)</span> berturut-turut, lalu tentukan pohon yang kode Prüfer-nya <span class="math inline">\((2,2,6,6,1)\)</span>.</li><li>Tentukan banyak pohon berlabel pada <span class="math inline">\(\{1,\ldots,n\}\)</span> yang titik <span class="math inline">\(1\)</span>-nya berupa daun.</li></ol></div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-012.svg" alt="Graf G dan H untuk Soal 12"><figcaption>Graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> untuk Soal 12.</figcaption></figure>
-<div class="box soal"><p class="lb">Soal 12–14: Pohon rentang dan penelusuran</p><ol start="12"><li>Tentukan semua pohon rentang dari graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> pada gambar di atas, lalu kelompokkan pohon-pohon tersebut menurut kelas isomorfismenya.</li><li>Lakukan BFS dan DFS dari titik <span class="math inline">\(u_1\)</span> pada graf Petersen, lalu bandingkan kedalaman kedua pohon yang dihasilkan.</li><li>Tunjukkan bahwa untuk setiap bilangan bulat <span class="math inline">\(k\ge2\)</span> ada graf terhubung berbobot dengan tepat <span class="math inline">\(k\)</span> pohon rentang minimum.</li></ol></div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-013.svg" alt="Dua graf berbobot untuk Soal 15"><img class="tz" loading="lazy" src="fig/tg03-014.svg" alt="Dua graf berbobot untuk Soal 15"><figcaption>Graf berbobot untuk Soal 15.</figcaption></figure>
-<div class="box soal"><p class="lb">Soal 15–17: Pohon rentang minimum dan banyak pohon rentang</p><ol start="15"><li>Terapkan algoritma Kruskal dan algoritma Prim pada kedua graf berbobot di atas. Tunjukkan setiap tahap pembentukan pohon rentang minimumnya.</li><li>Buktikan bahwa jika semua bobot sisi graf terhubung berbeda, maka pohon rentang minimumnya tunggal.</li><li>Gunakan teorema matriks-pohon untuk menghitung banyak pohon rentang <span class="math inline">\(K_4\)</span>, <span class="math inline">\(C_5\)</span>, dan <span class="math inline">\(K_{2,3}\)</span>.</li></ol></div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/tg03-015.svg" alt="Graf untuk Soal 18 dan Soal 19"><img class="tz" loading="lazy" src="fig/tg03-016.svg" alt="Graf untuk Soal 18 dan Soal 19"><figcaption>Graf <span class="math inline">\(G\)</span> untuk Soal 18 (kiri) dan graf berbobot untuk Soal 19 (kanan).</figcaption></figure>
-<div class="box soal"><p class="lb">Soal 18–20: Penerapan</p><ol start="18"><li>Tentukan banyak pohon rentang graf <span class="math inline">\(G\)</span> pada gambar kiri, lalu tentukan banyak pohon rentang graf <span class="math inline">\(G_k\)</span> untuk <span class="math inline">\(k\ge5\)</span>; graf <span class="math inline">\(G\)</span> adalah kasus <span class="math inline">\(k=4\)</span>.</li><li>Gunakan algoritma Dijkstra untuk menentukan lintasan terpendek dari <span class="math inline">\(s\)</span> ke <span class="math inline">\(t\)</span> pada graf berbobot di sebelah kanan.</li><li>Jelaskan mengapa algoritma Dijkstra dapat memberikan jawaban yang salah jika ada sisi berbobot negatif. Berikan contoh graf dengan tiga titik.</li></ol></div>
-<p class="note">Rujukan pada referensi utama: Chartrand dan Zhang (2012), Bab 4; Cioabă dan Murty (2022), Bab 5.</p>
+<div class="box soal"><p class="lb">Soal 1–15</p>
+<ol start="1">
+<li><p>Berikan sebuah contoh untuk setiap pernyataan berikut atau jelaskan mengapa contoh tersebut tidak ada.</p>
+<ol>
+<li><p>Sebuah graf yang bukan pohon, tetapi setiap sisinya merupakan jembatan.</p></li>
+<li><p>Sebuah pohon berorde <span class="math inline">\(4\)</span> yang komplemennya bukan pohon.</p></li>
+<li><p>Sebuah pohon <span class="math inline">\(T\)</span> yang memuat tepat tiga titik yang bukan titik ujung dan <span class="math inline">\(T\)</span> bukan pohon ulat (<em>caterpillar</em>).</p></li>
+</ol></li>
+<li><p>Untuk <span class="math inline">\(k=2,3,4\)</span>, berikan contoh sebuah pohon <span class="math inline">\(T_k\)</span> dengan <span class="math inline">\(\Delta(T_k)=k\)</span> sedemikian sehingga tidak ada dua titik berderajat sama yang bertetangga dengan titik yang sama.</p></li>
+<li><ol>
+<li><p>Berikan contoh sebuah pohon <span class="math inline">\(T\)</span> dan sebuah sisi <span class="math inline">\(e\in E(T)\)</span> sedemikian sehingga dua komponen dari <span class="math inline">\(T-e\)</span> saling isomorfik.</p></li>
+<li><p>Tunjukkan bahwa tidak ada pohon <span class="math inline">\(T\)</span> yang memuat dua sisi berbeda <span class="math inline">\(e_1\)</span> dan <span class="math inline">\(e_2\)</span> sedemikian sehingga dua komponen dari <span class="math inline">\(T-e_1\)</span> saling isomorfik dan dua komponen dari <span class="math inline">\(T-e_2\)</span> juga saling isomorfik.</p></li>
+</ol></li>
+<li><p>Suatu pohon <span class="math inline">\(T\)</span> berorde <span class="math inline">\(21\)</span> hanya mempunyai titik-titik berderajat <span class="math inline">\(1,3,5,\)</span> dan <span class="math inline">\(6\)</span>. Jika <span class="math inline">\(T\)</span> mempunyai tepat <span class="math inline">\(15\)</span> titik ujung dan satu titik berderajat <span class="math inline">\(6\)</span>, berapa banyak titik <span class="math inline">\(T\)</span> yang berderajat <span class="math inline">\(5\)</span>?</p></li>
+<li><p>Misalkan <span class="math inline">\(T\)</span> adalah pohon berorde <span class="math inline">\(n\)</span> dan berukuran <span class="math inline">\(m\)</span>. Untuk setiap <span class="math inline">\(i\geq 1\)</span>, misalkan <span class="math inline">\(n_i\)</span> menyatakan banyak titik berderajat <span class="math inline">\(i\)</span>.</p>
+<ol>
+<li><p>Buktikan bahwa <span class="math inline">\(n_1=2+n_3+2n_4+3n_5+4n_6+\cdots.\)</span></p></li>
+<li><p>Sebuah pohon <span class="math inline">\(T\)</span> mempunyai tiga titik berderajat <span class="math inline">\(2\)</span>, lima titik berderajat <span class="math inline">\(3\)</span>, dua titik berderajat <span class="math inline">\(4\)</span>, dan tidak mempunyai titik berderajat <span class="math inline">\(5\)</span> atau lebih. Berdasarkan rumus pada bagian (a), tentukan banyak titik ujung pada <span class="math inline">\(T\)</span>.</p></li>
+</ol></li>
+<li><p>Misalkan <span class="math inline">\(T\)</span> adalah pohon berorde <span class="math inline">\(n\)</span>. Buktikan bahwa <span class="math inline">\(T\)</span> isomorfik dengan suatu subgraf dari <span class="math inline">\(\overline{C_{n+2}}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(T\)</span> adalah pohon berorde <span class="math inline">\(n\)</span>. Tunjukkan bahwa ukuran komplemen <span class="math inline">\(\overline{T}\)</span> sama dengan ukuran <span class="math inline">\(K_{n-1}\)</span>.</p></li>
+<li><p>Tentukan semua pohon <span class="math inline">\(T\)</span> sedemikian sehingga <span class="math inline">\(\overline{T}\)</span> juga merupakan pohon.</p></li>
+<li><p>Tentukan semua pohon rentang dari graf <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> pada gambar berikut. Di antara pohon-pohon rentang tersebut, tentukan pasangan yang saling isomorfik.</p>
+<figure class="tzf"><img class="tz" width="497" src="fig/ptg03-012.svg" alt="Ilustrasi" loading="lazy"></figure></li>
+<li><p>Buktikan bahwa suatu sisi <span class="math inline">\(e\)</span> pada graf terhubung <span class="math inline">\(G\)</span> merupakan jembatan jika dan hanya jika <span class="math inline">\(e\)</span> termuat dalam setiap pohon rentang dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Tunjukkan bahwa untuk setiap bilangan bulat <span class="math inline">\(k\geq 2\)</span>, terdapat sebuah graf terhubung berbobot yang mempunyai tepat <span class="math inline">\(k\)</span> pohon rentang minimum yang berbeda.</p></li>
+<li><p>Terapkan Algoritma Kruskal dan Algoritma Prim untuk menentukan sebuah pohon rentang minimum pada graf berbobot berikut. Untuk masing-masing algoritma, tunjukkan tahapan pembentukan pohon rentang minimum tersebut.</p>
+<figure class="tzf"><img class="tz" width="332" src="fig/ptg03-013.svg" alt="Ilustrasi" loading="lazy"></figure></li>
+<li><p>Terapkan Algoritma Kruskal dan Algoritma Prim untuk menentukan sebuah pohon rentang minimum pada graf berbobot berikut. Untuk masing-masing algoritma, tunjukkan tahapan pembentukan pohon rentang minimum tersebut.</p>
+<figure class="tzf"><img class="tz" width="360" src="fig/ptg03-014.svg" alt="Ilustrasi" loading="lazy"></figure></li>
+<li><ol>
+<li><p>Tentukan banyak pohon rentang pada graf <span class="math inline">\(G\)</span> dalam gambar berikut.</p></li>
+<li><p>Tentukan banyak pohon rentang pada graf <span class="math inline">\(G_k\)</span>, untuk <span class="math inline">\(k\geq 5\)</span>. Perhatikan bahwa bagian (a) merupakan kasus <span class="math inline">\(k=4\)</span>.</p></li>
+</ol>
+<figure class="tzf"><img class="tz" width="420" src="fig/ptg03-015.svg" alt="Ilustrasi" loading="lazy"></figure></li>
+<li><p>Tentukan lintasan dari <span class="math inline">\(s\)</span> ke <span class="math inline">\(t\)</span> dengan bobot terpendek pada graf berikut menggunakan algoritma Dijkstra.</p>
+<figure>
+<figure class="tzf"><img class="tz" width="291" src="fig/ptg03-016.svg" alt="Ilustrasi" loading="lazy"></figure>
+</figure></li>
+</ol>
+</div>

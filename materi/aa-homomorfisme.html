@@ -1,90 +1,571 @@
-<p class="intro">Isomorfisme menuntut korespondensi satu-satu. Homomorfisme melonggarkan syarat itu: fungsi cukup mempertahankan operasi, sehingga boleh memetakan banyak unsur ke satu unsur. Bab ini membahas homomorfisme dan kernelnya, sifat-sifat homomorfisme terhadap unsur dan subgrup, lalu <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a>, yang menghubungkan homomorfisme, subgrup normal, dan grup faktor.</p>
-<h2>Homomorfisme</h2>
-<p class="lead">Homomorfisme adalah fungsi antara dua grup yang mempertahankan operasi.</p>
-<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Homomorfisme dan kernel)</p>
-<p><b>Homomorfisme</b> dari grup <span class="math inline">\(G\)</span> ke grup <span class="math inline">\(\overline G\)</span> adalah fungsi <span class="math inline">\(\phi\colon G\to\overline G\)</span> yang memenuhi <span class="math inline">\(\phi(ab)=\phi(a)\phi(b)\)</span> untuk semua <span class="math inline">\(a,b\in G\)</span>. <b>Kernel</b> <span class="math inline">\(\phi\)</span> adalah <span class="math inline">\(\operatorname{Ker}\phi=\{x\in G:\phi(x)=\bar e\}\)</span>.</p>
+<p class="intro">Homomorfisma adalah pemetaan antargrup yang mempertahankan operasi. Bab ini membahas sifat-sifat homomorfisma, isomorfisma sebagai homomorfisma yang bijektif, dan Teorema Cayley.</p>
+<h2>Homomorfisma Grup</h2>
+<p>Fungsi sembarang antara dua grup belum tentu berguna. Yang diperlukan adalah fungsi yang <strong>mengawetkan operasi</strong>.</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Homomorfisma Grup)</p><p><em>Homomorfisma</em> <span class="math inline">\(\phi\)</span> dari grup <span class="math inline">\(G\)</span> ke grup <span class="math inline">\(\overline G\)</span> adalah fungsi <span class="math inline">\(\phi:G\to\overline G\)</span> yang mengawetkan operasi grup, yaitu <span class="math display">\[\phi(ab)=\phi(a)\phi(b)\qquad\text{untuk setiap }a,b\in G.\]</span></p>
 </div>
-<p>Contoh-contoh homomorfisme:</p><ol><li>setiap isomorfisme adalah homomorfisme dengan kernel <span class="math inline">\(\{e\}\)</span>;</li><li><span class="math inline">\(\det\colon GL(2,\mathbb R)\to\mathbb R^{\ast}\)</span>, karena <span class="math inline">\(\det(AB)=\det A\det B\)</span>; kernelnya <span class="math inline">\(SL(2,\mathbb R)\)</span>;</li><li><span class="math inline">\(\phi\colon\mathbb Z\to\mathbb Z_n\)</span> dengan <span class="math inline">\(\phi(m)=m\bmod n\)</span>; kernelnya <span class="math inline">\(\langle n\rangle\)</span>;</li><li><span class="math inline">\(\phi\colon\mathbb R^{\ast}\to\mathbb R^{\ast}\)</span> dengan <span class="math inline">\(\phi(x)=|x|\)</span>; kernelnya <span class="math inline">\(\{1,-1\}\)</span>;</li><li><span class="math inline">\(\phi\colon\mathbb R\to\mathbb C^{\ast}\)</span> dengan <span class="math inline">\(\phi(\theta)=\cos\theta+i\sin\theta\)</span>; kernelnya <span class="math inline">\(\langle2\pi\rangle\)</span>;</li><li>fungsi <span class="math inline">\(\operatorname{sgn}\colon S_n\to\{1,-1\}\)</span> yang bernilai 1 pada permutasi genap dan <span class="math inline">\(-1\)</span> pada permutasi ganjil; kernelnya <span class="math inline">\(A_n\)</span>.</li></ol>
-<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
-<p>Tentukan semua homomorfisme dari <span class="math inline">\(\mathbb Z_{15}\)</span> ke <span class="math inline">\(\mathbb Z_{20}\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Homomorfisme <span class="math inline">\(\phi\)</span> dari grup siklik ditentukan oleh <span class="math inline">\(\phi(1)=a\)</span>, dengan <span class="math inline">\(\phi(k)=ka\)</span>. Syaratnya: <span class="math inline">\(15a\equiv0\pmod{20}\)</span>, karena <span class="math inline">\(\phi(15\cdot1)=\phi(0)=0\)</span>. Ini berarti <span class="math inline">\(|a|\)</span> membagi 15; karena <span class="math inline">\(|a|\)</span> juga membagi 20, <span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(\gcd(15,20)=5\)</span>. Unsur <span class="math inline">\(\mathbb Z_{20}\)</span> yang ordenya membagi 5 adalah unsur subgrup <span class="math inline">\(\langle4\rangle=\{0,4,8,12,16\}\)</span>. Jadi ada lima homomorfisme, <span class="math inline">\(\phi(k)=4jk\bmod20\)</span> untuk <span class="math inline">\(j=0,1,\dots,4\)</span>. Sebaliknya, setiap pilihan <span class="math inline">\(a\)</span> seperti itu memang menghasilkan homomorfisme yang terdefinisi dengan baik.</p>
-</details>
+<ul>
+<li><p>Di ruas kiri, <span class="math inline">\(ab\)</span> dihitung dengan operasi <span class="math inline">\(G\)</span>. Di ruas kanan, <span class="math inline">\(\phi(a)\phi(b)\)</span> dihitung dengan operasi <span class="math inline">\(\overline G\)</span>.</p></li>
+<li><p>Artinya, <em>operasikan lalu petakan</em> memberi hasil yang sama dengan <em>petakan lalu operasikan</em>.</p></li>
+<li><p>Kata ini berasal dari bahasa Yunani: <em>homo</em> (serupa) dan <em>morphe</em> (bentuk). Konsepnya diperkenalkan Camille Jordan pada tahun 1870.</p></li>
+</ul>
+<h3>Jenis-Jenis Homomorfisma</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nama</th>
+<th style="text-align: left;">Syarat pada homomorfisma <span class="math inline">\(\phi:G\to\overline G\)</span></th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Monomorfisma</td>
+<td style="text-align: left;">satu-satu (injektif)</td>
+<td style="text-align: left;"><span class="math inline">\(Z\to Q\)</span>, <span class="math inline">\(x\mapsto x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Epimorfisma</td>
+<td style="text-align: left;">pada (surjektif)</td>
+<td style="text-align: left;"><span class="math inline">\(Z\to Z_n\)</span>, <span class="math inline">\(x\mapsto x\bmod n\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Isomorfisma</td>
+<td style="text-align: left;">bijektif</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}\to\mathbf{R}^+\)</span>, <span class="math inline">\(x\mapsto2^x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Endomorfisma</td>
+<td style="text-align: left;"><span class="math inline">\(\overline G=G\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z\to Z\)</span>, <span class="math inline">\(x\mapsto2x\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Automorfisma</td>
+<td style="text-align: left;"><span class="math inline">\(\overline G=G\)</span> dan bijektif</td>
+<td style="text-align: left;"><span class="math inline">\(Z\to Z\)</span>, <span class="math inline">\(x\mapsto-x\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<h2>Sifat-Sifat Homomorfisme</h2>
-<p class="lead">Homomorfisme membawa subgrup ke subgrup dan subgrup normal ke subgrup normal.</p>
-<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Sifat homomorfisme terhadap unsur)</p>
-<p>Misalkan <span class="math inline">\(\phi\colon G\to\overline G\)</span> homomorfisme dan <span class="math inline">\(g\in G\)</span>. Maka</p><ol><li><span class="math inline">\(\phi(e)=\bar e\)</span> dan <span class="math inline">\(\phi(g^n)=\phi(g)^n\)</span> untuk setiap bilangan bulat <span class="math inline">\(n\)</span>;</li><li>jika <span class="math inline">\(|g|\)</span> hingga, maka <span class="math inline">\(|\phi(g)|\)</span> membagi <span class="math inline">\(|g|\)</span>;</li><li><span class="math inline">\(\operatorname{Ker}\phi\le G\)</span>;</li><li><span class="math inline">\(\phi(a)=\phi(b)\)</span> jika dan hanya jika <span class="math inline">\(a\operatorname{Ker}\phi=b\operatorname{Ker}\phi\)</span>;</li><li>jika <span class="math inline">\(\phi(g)=g'\)</span>, maka <span class="math inline">\(\phi^{-1}(g')=\{x\in G:\phi(x)=g'\}=g\operatorname{Ker}\phi\)</span>.</li></ol>
+<p>Jika ada isomorfisma dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(\overline G\)</span>, <span class="math inline">\(G\)</span> dan <span class="math inline">\(\overline G\)</span> disebut <em>isomorfik</em>, ditulis <span class="math inline">\(G\approx\overline G\)</span>. Isomorfisma dibahas setelah sifat-sifat homomorfisma, sedangkan automorfisma pada materi 08.</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p><p>Buktikan bahwa <span class="math inline">\(\phi:GL(2,\mathbf{R})\to\mathbf{R}^*\)</span> dengan <span class="math inline">\(\phi(A)=\det(A)\)</span> homomorfisma grup.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Butir 2: jika <span class="math inline">\(|g|=n\)</span>, maka <span class="math inline">\(\phi(g)^n=\phi(g^n)=\phi(e)=\bar e\)</span>, sehingga <span class="math inline">\(|\phi(g)|\)</span> membagi <span class="math inline">\(n\)</span>. Butir 4: <span class="math inline">\(\phi(a)=\phi(b)\)</span> jika dan hanya jika <span class="math inline">\(\phi(b)^{-1}\phi(a)=\phi(b^{-1}a)=\bar e\)</span>, yaitu <span class="math inline">\(b^{-1}a\in\operatorname{Ker}\phi\)</span>, yang setara dengan <span class="math inline">\(a\operatorname{Ker}\phi=b\operatorname{Ker}\phi\)</span>. Butir 5 langsung mengikuti dari butir 4.</p>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ul>
+<li><p><span class="math inline">\(\phi\)</span> fungsi ke <span class="math inline">\(\mathbf{R}^*\)</span>: determinan setiap matriks tunggal, dan <span class="math inline">\(\det(A)\ne0\)</span> untuk <span class="math inline">\(A\in GL(2,\mathbf{R})\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi\)</span> mengawetkan operasi: untuk <span class="math inline">\(A,B\in GL(2,\mathbf{R})\)</span>, <span class="math display">\[\phi(AB)=\det(AB)=\det(A)\det(B)=\phi(A)\phi(B).\]</span></p></li>
+</ul>
+
 </div>
-<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Sifat homomorfisme terhadap subgrup)</p>
-<p>Misalkan <span class="math inline">\(\phi\colon G\to\overline G\)</span> homomorfisme dan <span class="math inline">\(H\le G\)</span>. Maka</p><ol><li><span class="math inline">\(\phi(H)\le\overline G\)</span>; jika <span class="math inline">\(H\)</span> siklik atau abelian, demikian pula <span class="math inline">\(\phi(H)\)</span>;</li><li>jika <span class="math inline">\(H\trianglelefteq G\)</span>, maka <span class="math inline">\(\phi(H)\trianglelefteq\phi(G)\)</span>;</li><li>jika <span class="math inline">\(|\operatorname{Ker}\phi|=n\)</span>, maka <span class="math inline">\(\phi\)</span> adalah pemetaan <span class="math inline">\(n\)</span> ke 1 dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(\phi(G)\)</span>;</li><li>jika <span class="math inline">\(|H|=n\)</span>, maka <span class="math inline">\(|\phi(H)|\)</span> membagi <span class="math inline">\(n\)</span>;</li><li>jika <span class="math inline">\(\overline K\le\overline G\)</span>, maka <span class="math inline">\(\phi^{-1}(\overline K)\le G\)</span>, dan jika <span class="math inline">\(\overline K\trianglelefteq\overline G\)</span>, maka <span class="math inline">\(\phi^{-1}(\overline K)\trianglelefteq G\)</span>;</li><li>jika <span class="math inline">\(\phi\)</span> pada dan <span class="math inline">\(\operatorname{Ker}\phi=\{e\}\)</span>, maka <span class="math inline">\(\phi\)</span> isomorfisme.</li></ol>
+<p>Jadi, untuk membuktikan <span class="math inline">\(\phi\)</span> homomorfisma, tunjukkan dua hal:</p>
+<ol>
+<li><p><span class="math inline">\(\phi\)</span> benar-benar <strong>fungsi</strong> dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(\overline G\)</span> (terdefinisi dengan baik);</p></li>
+<li><p><span class="math inline">\(\phi(ab)=\phi(a)\phi(b)\)</span> untuk setiap <span class="math inline">\(a,b\in G\)</span>.</p></li>
+</ol>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Domain dan kodomain</th>
+<th style="text-align: left;"><span class="math inline">\(\phi\)</span></th>
+<th style="text-align: left;">Mengapa mengawetkan operasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^*\to\mathbf{R}^*\)</span>, perkalian</td>
+<td style="text-align: left;"><span class="math inline">\(\phi(x)=|x|\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(|xy|=|x||y|\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^*\to\mathbf{R}^*\)</span>, perkalian</td>
+<td style="text-align: left;"><span class="math inline">\(\phi(x)=x^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((xy)^2=x^2y^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}[x]\to\mathbf{R}[x]\)</span>, penjumlahan</td>
+<td style="text-align: left;"><span class="math inline">\(\phi(f)=f&#39;\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((f+g)&#39;=f&#39;+g&#39;\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Z\to Z_n\)</span>, penjumlahan</td>
+<td style="text-align: left;"><span class="math inline">\(\phi(m)= m\bmod n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((m+k)\bmod n=\phi(m)+\phi(k)\)</span> di <span class="math inline">\(Z_n\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Z\to\{1,-1\}\)</span>, <span class="math inline">\(+\)</span> ke <span class="math inline">\(\cdot\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi(m)=(-1)^m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-1)^{m+k}=(-1)^m(-1)^k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^+\to\mathbf{R}\)</span>, <span class="math inline">\(\cdot\)</span> ke <span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi(x)=\ln x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln(xy)=\ln x+\ln y\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<div class="box thm"><p class="lb" id="akibat-8-1">Akibat 8.1 (Keinjektifan dan kernel)</p>
-<p>Homomorfisme <span class="math inline">\(\phi\)</span> satu-satu jika dan hanya jika <span class="math inline">\(\operatorname{Ker}\phi=\{e\}\)</span>.</p>
+<p><span class="math inline">\(\mathbf{R}[x]\)</span> adalah grup semua polinomial berkoefisien real terhadap penjumlahan. Fungsi <span class="math inline">\((-1)^m\)</span> bernilai <span class="math inline">\(1\)</span> jika <span class="math inline">\(m\)</span> genap dan <span class="math inline">\(-1\)</span> jika <span class="math inline">\(m\)</span> ganjil.</p>
+<h3>Bukan Homomorfisma</h3>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p><p><span class="math inline">\(\phi:\mathbf{R}\to\mathbf{R}\)</span> dengan <span class="math inline">\(\phi(x)=x^2\)</span> terhadap <strong>penjumlahan</strong> bukan homomorfisma. <span class="math inline">\(\phi(a+b)=a^2+2ab+b^2\)</span>, sedangkan <span class="math inline">\(\phi(a)+\phi(b)=a^2+b^2\)</span>. Bandingkan: pada <span class="math inline">\(\mathbf{R}^*\)</span> dengan <strong>perkalian</strong>, rumus yang sama homomorfisma.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Jika <span class="math inline">\(\phi\)</span> satu-satu, satu-satunya unsur yang dipetakan ke <span class="math inline">\(\bar e=\phi(e)\)</span> adalah <span class="math inline">\(e\)</span>. Sebaliknya, jika <span class="math inline">\(\operatorname{Ker}\phi=\{e\}\)</span> dan <span class="math inline">\(\phi(a)=\phi(b)\)</span>, maka menurut butir 4, <span class="math inline">\(a\operatorname{Ker}\phi=b\operatorname{Ker}\phi\)</span>, yaitu <span class="math inline">\(\{a\}=\{b\}\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p><p>Aturan <span class="math inline">\(x+\langle 3\rangle\mapsto3x\)</span> dari <span class="math inline">\(Z/\langle 3\rangle\)</span> ke <span class="math inline">\(Z_6\)</span> <strong>bukan fungsi</strong>: <span class="math inline">\(0+\langle 3\rangle=3+\langle 3\rangle\)</span>, tetapi <span class="math inline">\(3\cdot0=0\)</span> dan <span class="math inline">\(3\cdot3=9\)</span>, yaitu <span class="math inline">\(3\)</span> di <span class="math inline">\(Z_6\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
-<p>Tentukan semua homomorfisme dari <span class="math inline">\(S_3\)</span> ke <span class="math inline">\(\mathbb Z_3\)</span> dan dari <span class="math inline">\(S_3\)</span> ke <span class="math inline">\(\mathbb Z_2\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Kernel homomorfisme <span class="math inline">\(\phi\)</span> dari <span class="math inline">\(S_3\)</span> adalah subgrup normal, yaitu <span class="math inline">\(\{\varepsilon\}\)</span>, <span class="math inline">\(A_3\)</span>, atau <span class="math inline">\(S_3\)</span>. Menurut <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a>, <span class="math inline">\(|\phi(S_3)|=6/|\operatorname{Ker}\phi|\in\{6,2,1\}\)</span>. Bayangan di <span class="math inline">\(\mathbb Z_3\)</span> berorde 1 atau 3, sehingga satu-satunya kemungkinan adalah orde 1: hanya ada homomorfisme trivial <span class="math inline">\(S_3\to\mathbb Z_3\)</span>. Bayangan di <span class="math inline">\(\mathbb Z_2\)</span> berorde 1 atau 2, sehingga ada dua homomorfisme: yang trivial dan <span class="math inline">\(\phi(\sigma)=0\)</span> untuk <span class="math inline">\(\sigma\)</span> genap, <span class="math inline">\(\phi(\sigma)=1\)</span> untuk <span class="math inline">\(\sigma\)</span> ganjil, dengan kernel <span class="math inline">\(A_3\)</span>.</p>
-</details>
+<div class="box cat"><p class="lb">Catatan 7.1</p><p>Jika unsur domain dapat ditulis dengan beberapa cara, misalnya koset, periksa dahulu bahwa <span class="math inline">\(\phi\)</span> <strong>terdefinisi dengan baik</strong>.</p>
 </div>
-<div class="box thm"><p class="lb" id="akibat-8-2">Akibat 8.2 (Kernel adalah subgrup normal)</p>
-<p>Kernel setiap homomorfisme grup merupakan subgrup normal.</p>
+<h3>Kernel dan Image</h3>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Kernel dan Image)</p><p>Misalkan <span class="math inline">\(\phi:G\to\overline G\)</span> homomorfisma grup dan <span class="math inline">\(\bar e\)</span> unsur identitas <span class="math inline">\(\overline G\)</span>. <em>Kernel</em> dan <em>image</em> (peta) dari <span class="math inline">\(\phi\)</span> adalah <span class="math display">\[\mathrm{Ker}\,\phi=\{x\in G\mid\phi(x)=\bar e\},\qquad\phi(G)=\{\phi(x)\mid x\in G\}.\]</span></p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> <span class="math inline">\(\operatorname{Ker}\phi=\phi^{-1}(\{\bar e\})\)</span>, dan <span class="math inline">\(\{\bar e\}\trianglelefteq\overline G\)</span>. Secara langsung: jika <span class="math inline">\(k\in\operatorname{Ker}\phi\)</span> dan <span class="math inline">\(x\in G\)</span>, maka <span class="math inline">\(\phi(xkx^{-1})=\phi(x)\bar e\phi(x)^{-1}=\bar e\)</span>.</p>
+<figure class="tzf"><img class="tz" width="435" src="fig/paa07-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math inline">\(\mathrm{Ker}\,\phi\)</span> adalah himpunan bagian <strong>domain</strong> <span class="math inline">\(G\)</span>, sedangkan <span class="math inline">\(\phi(G)\)</span> adalah himpunan bagian <strong>kodomain</strong> <span class="math inline">\(\overline G\)</span>. Keduanya ternyata subgrup.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(\phi\)</span></th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">Kernel</th>
+<th style="text-align: left;">Image</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\phi(A)=\det(A)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(GL(2,\mathbf{R})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(SL(2,\mathbf{R})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^*\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\phi(x)=|x|\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{1,-1\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^+\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\phi(x)=x^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{1,-1\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^+\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\phi(f)=f&#39;\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}[x]\)</span></td>
+<td style="text-align: left;">semua polinomial konstan</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}[x]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\phi(m)= m\bmod n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(nZ=\langle n\rangle\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z_n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\phi(m)=(-1)^m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2Z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{1,-1\}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\phi(x)=\ln x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{1\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}\)</span></td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
-<p>Misalkan <span class="math inline">\(\phi\colon\mathbb Z_{36}\to\mathbb Z_{36}\)</span> homomorfisme dengan <span class="math inline">\(\operatorname{Ker}\phi=\{0,9,18,27\}\)</span> dan <span class="math inline">\(\phi(22)=4\)</span>. Tentukan semua unsur yang dipetakan ke 4.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Menurut sifat butir 5, <span class="math inline">\(\phi^{-1}(4)=22+\operatorname{Ker}\phi=\{22,31,4,13\}\)</span>. (Sebagai pemeriksaan, homomorfisme <span class="math inline">\(\phi(x)=28x\bmod36\)</span> memenuhi kedua syarat.)</p>
-</details>
+<ul>
+<li><p>Setiap isomorfisma adalah homomorfisma, dan kernelnya <span class="math inline">\(\{e\}\)</span>.</p></li>
+<li><p>Setiap transformasi linear adalah homomorfisma grup terhadap penjumlahan vektor. Kernelnya sama dengan kernel dalam aljabar linear.</p></li>
+</ul>
+<h2>Sifat-Sifat Homomorfisma</h2>
+<h3>Sifat Unsur di Bawah Homomorfisma</h3>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p><p>Misalkan <span class="math inline">\(\phi:G\to\overline G\)</span> homomorfisma grup, <span class="math inline">\(g,h\in G\)</span>, dan <span class="math inline">\(\bar e\)</span> identitas <span class="math inline">\(\overline G\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(\phi(e)=\bar e\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi(g^n)=\phi(g)^n\)</span> untuk setiap <span class="math inline">\(n\in Z\)</span>. Khususnya, <span class="math inline">\(\phi(g^{-1})=\phi(g)^{-1}\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(|g|\)</span> berhingga, maka <span class="math inline">\(|\phi(g)|\)</span> membagi <span class="math inline">\(|g|\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathrm{Ker}\,\phi\)</span> subgrup dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi(g)=\phi(h)\)</span> jika dan hanya jika <span class="math inline">\(g\mathrm{Ker}\,\phi=h\mathrm{Ker}\,\phi\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\phi(g)=g&#39;\)</span>, maka <span class="math inline">\(\phi^{-1}(g&#39;)=\{x\in G\mid\phi(x)=g&#39;\}=g\mathrm{Ker}\,\phi\)</span>.</p></li>
+</ol>
 </div>
-<h2>Teorema Isomorfisme Pertama</h2>
-<p class="lead">Bayangan sebuah homomorfisme selalu isomorfik dengan grup faktor oleh kernelnya.</p>
-<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3 (Teorema Isomorfisme Pertama)</p>
-<p>Jika <span class="math inline">\(\phi\colon G\to\overline G\)</span> homomorfisme, maka fungsi <span class="math inline">\(\psi\colon G/\operatorname{Ker}\phi\to\phi(G)\)</span> yang didefinisikan oleh <span class="math inline">\(\psi(g\operatorname{Ker}\phi)=\phi(g)\)</span> adalah isomorfisme. Jadi
-<span class="math display">\[G/\operatorname{Ker}\phi\cong\phi(G).\]</span></p>
+<div class="box cat"><p class="lb">Catatan 7.2</p><p><span class="math inline">\(\phi^{-1}(g&#39;)\)</span> di sini adalah <em>prapeta</em> dari <span class="math inline">\(g&#39;\)</span>, yaitu sebuah himpunan. Fungsi invers <span class="math inline">\(\phi^{-1}\)</span> belum tentu ada.</p>
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Tulis <span class="math inline">\(K=\operatorname{Ker}\phi\)</span>. Menurut sifat butir 4, <span class="math inline">\(gK=hK\)</span> jika dan hanya jika <span class="math inline">\(\phi(g)=\phi(h)\)</span>. Arah "hanya jika" menunjukkan bahwa <span class="math inline">\(\psi\)</span> terdefinisi dengan baik (tidak bergantung pada wakil), dan arah "jika" menunjukkan bahwa <span class="math inline">\(\psi\)</span> satu-satu. Jelas <span class="math inline">\(\psi\)</span> pada <span class="math inline">\(\phi(G)\)</span>. Akhirnya <span class="math inline">\(\psi(gK\,hK)=\psi(ghK)=\phi(gh)=\phi(g)\phi(h)=\psi(gK)\psi(hK)\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ol>
+<li><p><span class="math inline">\(\phi(e)\phi(e)=\phi(ee)=\phi(e)=\phi(e)\bar e\)</span>. Menurut hukum kanselasi, <span class="math inline">\(\phi(e)=\bar e\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(n&gt;0\)</span>, pakai induksi: <span class="math inline">\(\phi(g^{n+1})=\phi(g^n)\phi(g)=\phi(g)^n\phi(g)=\phi(g)^{n+1}\)</span>. Untuk <span class="math inline">\(n=0\)</span>, ini sifat 1. Untuk <span class="math inline">\(n&lt;0\)</span>, <span class="math inline">\(-n&gt;0\)</span>, sehingga <span class="math display">\[\bar e=\phi(e)=\phi(g^ng^{-n})=\phi(g^n)\phi(g)^{-n}.\]</span> Kalikan dengan <span class="math inline">\(\phi(g)^n\)</span> dari kanan: <span class="math inline">\(\phi(g^n)=\phi(g)^n\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(|g|=n\)</span>. Maka <span class="math inline">\(\phi(g)^n=\phi(g^n)=\phi(e)=\bar e\)</span>. Jadi, <span class="math inline">\(|\phi(g)|\)</span> membagi <span class="math inline">\(n\)</span>.</p></li>
+<li><p>Menurut sifat 1, <span class="math inline">\(e\in\mathrm{Ker}\,\phi\)</span>. Jika <span class="math inline">\(a,b\in\mathrm{Ker}\,\phi\)</span>, maka <span class="math inline">\(\phi(ab^{-1})=\phi(a)\phi(b)^{-1}=\bar e\bar e^{-1}=\bar e\)</span>. Jadi, <span class="math inline">\(ab^{-1}\in\mathrm{Ker}\,\phi\)</span>, sehingga <span class="math inline">\(\mathrm{Ker}\,\phi\le G\)</span>.</p></li>
+</ol>
+
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/aa09-1.svg" alt="Diagram segitiga: G dipetakan ke phi(G), G dipetakan ke G/Ker phi oleh pemetaan natural, dan G/Ker phi dipetakan secara isomorfik ke phi(G)"><figcaption>Teorema Isomorfisme Pertama: <span class="math inline">\(\phi\)</span> sama dengan komposisi pemetaan natural <span class="math inline">\(g\mapsto gK\)</span> dan isomorfisme <span class="math inline">\(\psi\)</span>.</figcaption></figure>
-<div class="box thm"><p class="lb" id="akibat-8-3">Akibat 8.3 (Akibat untuk grup hingga)</p>
-<p>Jika <span class="math inline">\(\phi\)</span> homomorfisme dari grup hingga <span class="math inline">\(G\)</span> ke <span class="math inline">\(\overline G\)</span>, maka <span class="math inline">\(|\phi(G)|\)</span> membagi <span class="math inline">\(|G|\)</span> dan juga membagi <span class="math inline">\(|\overline G|\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ol>
+<li><p>Pakai sifat koset <span class="math inline">\(aH=bH\iff a^{-1}b\in H\)</span>: <span class="math display">\[\begin{aligned}
+                \phi(g)=\phi(h)&amp;\iff\phi(g)^{-1}\phi(h)=\bar e\iff\phi(g^{-1}h)=\bar e\\
+                &amp;\iff g^{-1}h\in\mathrm{Ker}\,\phi\iff g\mathrm{Ker}\,\phi=h\mathrm{Ker}\,\phi.
+            \end{aligned}\]</span></p></li>
+<li><p>Misalkan <span class="math inline">\(\phi(g)=g&#39;\)</span>. Menurut sifat 5, <span class="math display">\[x\in\phi^{-1}(g&#39;)\iff\phi(x)=\phi(g)\iff x\mathrm{Ker}\,\phi=g\mathrm{Ker}\,\phi\iff x\in g\mathrm{Ker}\,\phi.\]</span></p></li>
+</ol>
+
 </div>
-<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4 (Subgrup normal adalah kernel)</p>
-<p>Setiap subgrup normal <span class="math inline">\(N\)</span> dari <span class="math inline">\(G\)</span> adalah kernel sebuah homomorfisme, yaitu <b>homomorfisme natural</b> <span class="math inline">\(\gamma\colon G\to G/N\)</span> dengan <span class="math inline">\(\gamma(g)=gN\)</span>.</p>
+<p>Sifat 6 mirip dengan hal yang sudah dikenal di aljabar linear: himpunan solusi <span class="math inline">\(A\mathbf x=\mathbf b\)</span> adalah <span class="math inline">\(\mathbf x_0+S\)</span>, dengan <span class="math inline">\(\mathbf x_0\)</span> satu solusi khusus dan <span class="math inline">\(S\)</span> himpunan solusi SPL homogen <span class="math inline">\(A\mathbf x=\mathbf 0\)</span>. Di sini <span class="math inline">\(S\)</span> adalah kernelnya.</p>
+<h3>Sifat Subgrup di Bawah Homomorfisma</h3>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p><p>Misalkan <span class="math inline">\(\phi:G\to\overline G\)</span> homomorfisma grup, <span class="math inline">\(H\le G\)</span>, dan <span class="math inline">\(\overline K\le\overline G\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(\phi(H)=\{\phi(h)\mid h\in H\}\)</span> subgrup dari <span class="math inline">\(\overline G\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(H\)</span> siklik, maka <span class="math inline">\(\phi(H)\)</span> siklik.</p></li>
+<li><p>Jika <span class="math inline">\(H\)</span> Abelian, maka <span class="math inline">\(\phi(H)\)</span> Abelian.</p></li>
+<li><p>Jika <span class="math inline">\(H\triangleleft G\)</span>, maka <span class="math inline">\(\phi(H)\triangleleft\phi(G)\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(|\mathrm{Ker}\,\phi|=n\)</span>, maka <span class="math inline">\(\phi\)</span> pemetaan <span class="math inline">\(n\)</span> ke <span class="math inline">\(1\)</span> dari <span class="math inline">\(G\)</span> pada <span class="math inline">\(\phi(G)\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(|H|=n\)</span>, maka <span class="math inline">\(|\phi(H)|\)</span> membagi <span class="math inline">\(n\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi^{-1}(\overline K)=\{x\in G\mid\phi(x)\in\overline K\}\)</span> subgrup dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\overline K\triangleleft\overline G\)</span>, maka <span class="math inline">\(\phi^{-1}(\overline K)\triangleleft G\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi\)</span> isomorfisma jika dan hanya jika <span class="math inline">\(\phi\)</span> pada dan <span class="math inline">\(\mathrm{Ker}\,\phi=\{e\}\)</span>.</p></li>
+</ol>
 </div>
-<p>Dengan demikian, subgrup normal dan kernel homomorfisme adalah konsep yang sama, dan grup faktor <span class="math inline">\(G/N\)</span> adalah semua bayangan homomorfik <span class="math inline">\(G\)</span> yang mungkin, sampai isomorfisme.</p>
-<div class="box thm"><p class="lb" id="teorema-8-5">Teorema 8.5 (Grup faktor oleh pusat)</p>
-<p>Untuk setiap grup <span class="math inline">\(G\)</span>, <span class="math inline">\(G/Z(G)\cong\operatorname{Inn}(G)\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ol>
+<li><p><span class="math inline">\(\bar e=\phi(e)\in\phi(H)\)</span>. Untuk <span class="math inline">\(x,y\in H\)</span>, <span class="math inline">\(\phi(x)\phi(y)^{-1}=\phi(xy^{-1})\in\phi(H)\)</span> karena <span class="math inline">\(xy^{-1}\in H\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(H=\langle a\rangle\)</span>, setiap unsur <span class="math inline">\(\phi(H)\)</span> berbentuk <span class="math inline">\(\phi(a^k)=\phi(a)^k\)</span>. Jadi, <span class="math inline">\(\phi(H)=\langle \phi(a)\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi(x)\phi(y)=\phi(xy)=\phi(yx)=\phi(y)\phi(x)\)</span> untuk setiap <span class="math inline">\(x,y\in H\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(g\in G\)</span> dan <span class="math inline">\(h\in H\)</span>, <span class="math inline">\(\phi(g)\phi(h)\phi(g)^{-1}=\phi(ghg^{-1})\in\phi(H)\)</span> karena <span class="math inline">\(ghg^{-1}\in H\)</span>.</p></li>
+<li><p>Prapeta dari setiap unsur <span class="math inline">\(\phi(G)\)</span> adalah satu koset <span class="math inline">\(g\mathrm{Ker}\,\phi\)</span>, dan setiap koset memuat <span class="math inline">\(|\mathrm{Ker}\,\phi|=n\)</span> unsur.</p></li>
+<li><p>Batasi <span class="math inline">\(\phi\)</span> pada <span class="math inline">\(H\)</span> dan sebut <span class="math inline">\(\phi_H:H\to\phi(H)\)</span>. Misalkan <span class="math inline">\(|\mathrm{Ker}\,\phi_H|=t\)</span>. Menurut sifat 5, <span class="math inline">\(\phi_H\)</span> pemetaan <span class="math inline">\(t\)</span> ke <span class="math inline">\(1\)</span>. Jadi, <span class="math inline">\(|H|=t\cdot |\phi(H)|\)</span>.</p></li>
+</ol>
+
 </div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Fungsi <span class="math inline">\(T\colon G\to\operatorname{Inn}(G)\)</span> dengan <span class="math inline">\(T(g)=\phi_g\)</span> adalah homomorfisme pada, karena <span class="math inline">\(\phi_{gh}=\phi_g\phi_h\)</span>. Kernelnya adalah himpunan semua <span class="math inline">\(g\)</span> dengan <span class="math inline">\(gxg^{-1}=x\)</span> untuk setiap <span class="math inline">\(x\)</span>, yaitu <span class="math inline">\(Z(G)\)</span>. Menurut <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a>, <span class="math inline">\(G/Z(G)\cong\operatorname{Inn}(G)\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ol>
+<li><p><span class="math inline">\(\phi(e)=\bar e\in\overline K\)</span>, jadi <span class="math inline">\(e\in\phi^{-1}(\overline K)\)</span>. Jika <span class="math inline">\(x,y\in\phi^{-1}(\overline K)\)</span>, maka <span class="math inline">\(\phi(xy^{-1})=\phi(x)\phi(y)^{-1}\in\overline K\)</span>. Jadi, <span class="math inline">\(xy^{-1}\in\phi^{-1}(\overline K)\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(x\in\phi^{-1}(\overline K)\)</span> dan <span class="math inline">\(g\in G\)</span>. Karena <span class="math inline">\(\overline K\)</span> normal, <span class="math inline">\(\phi(gxg^{-1})=\phi(g)\phi(x)\phi(g)^{-1}\in\overline K\)</span>. Jadi, <span class="math inline">\(gxg^{-1}\in\phi^{-1}(\overline K)\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\phi\)</span> isomorfisma, maka <span class="math inline">\(\phi\)</span> pada. Jika <span class="math inline">\(\phi(g)=\bar e=\phi(e)\)</span>, maka <span class="math inline">\(g=e\)</span> karena <span class="math inline">\(\phi\)</span> satu-satu. Jadi, <span class="math inline">\(\mathrm{Ker}\,\phi=\{e\}\)</span>. Sebaliknya, jika <span class="math inline">\(\mathrm{Ker}\,\phi=\{e\}\)</span>, maka <span class="math inline">\(\phi\)</span> pemetaan <span class="math inline">\(1\)</span> ke <span class="math inline">\(1\)</span> menurut sifat 5. Bersama syarat pada, <span class="math inline">\(\phi\)</span> isomorfisma.</p></li>
+</ol>
+
 </div>
-<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
-<p>Gunakan <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a> untuk menunjukkan bahwa <span class="math inline">\(\mathbb Z/n\mathbb Z\cong\mathbb Z_n\)</span>, <span class="math inline">\(GL(2,\mathbb R)/SL(2,\mathbb R)\cong\mathbb R^{\ast}\)</span>, dan <span class="math inline">\(\mathbb R/\langle2\pi\rangle\)</span> isomorfik dengan grup bilangan kompleks bermodulus 1.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pemetaan <span class="math inline">\(m\mapsto m\bmod n\)</span> adalah homomorfisme pada <span class="math inline">\(\mathbb Z_n\)</span> dengan kernel <span class="math inline">\(n\mathbb Z\)</span>. Determinan adalah homomorfisme dari <span class="math inline">\(GL(2,\mathbb R)\)</span> pada <span class="math inline">\(\mathbb R^{\ast}\)</span> (karena <span class="math inline">\(\det\begin{pmatrix}r&amp;0\\0&amp;1\end{pmatrix}=r\)</span>) dengan kernel <span class="math inline">\(SL(2,\mathbb R)\)</span>. Pemetaan <span class="math inline">\(\theta\mapsto\cos\theta+i\sin\theta\)</span> adalah homomorfisme dari <span class="math inline">\(\mathbb R\)</span> pada lingkaran satuan dengan kernel <span class="math inline">\(\langle2\pi\rangle\)</span>. Ketiga kesimpulan mengikuti dari Teorema Isomorfisme Pertama.</p>
-</details>
+<div class="box thm"><p class="lb" id="akibat-7-1">Akibat 7.1</p><p>Kernel setiap homomorfisma grup <span class="math inline">\(\phi:G\to\overline G\)</span> adalah <strong>subgrup normal</strong> dari <span class="math inline">\(G\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
-<p>Misalkan <span class="math inline">\(\mathbb C^{\ast}\)</span> grup bilangan kompleks tak nol (perkalian) dan <span class="math inline">\(T=\{z\in\mathbb C:|z|=1\}\)</span>. Tunjukkan bahwa <span class="math inline">\(\mathbb C^{\ast}/T\cong\mathbb R^{+}\)</span>, lalu tentukan banyaknya homomorfisme dari <span class="math inline">\(\mathbb Z_{12}\)</span> ke <span class="math inline">\(\mathbb Z_{30}\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Fungsi <span class="math inline">\(\phi(z)=|z|\)</span> adalah homomorfisme dari <span class="math inline">\(\mathbb C^{\ast}\)</span> ke <span class="math inline">\(\mathbb R^{+}\)</span> karena <span class="math inline">\(|zw|=|z||w|\)</span>, dan pada karena <span class="math inline">\(\phi(r)=r\)</span> untuk <span class="math inline">\(r&gt;0\)</span>. Kernelnya <span class="math inline">\(\{z:|z|=1\}=T\)</span>. <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a> memberikan <span class="math inline">\(\mathbb C^{\ast}/T\cong\mathbb R^{+}\)</span>.
-Homomorfisme <span class="math inline">\(\phi\colon\mathbb Z_{12}\to\mathbb Z_{30}\)</span> ditentukan oleh <span class="math inline">\(a=\phi(1)\)</span>, dengan syarat <span class="math inline">\(|a|\)</span> membagi 12. Karena <span class="math inline">\(|a|\)</span> juga membagi 30, <span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(\gcd(12,30)=6\)</span>. Unsur <span class="math inline">\(\mathbb Z_{30}\)</span> dengan orde membagi 6 tepat kelipatan 5, yaitu <span class="math inline">\(0,5,10,15,20,25\)</span>. Jadi ada enam homomorfisme, <span class="math inline">\(\phi(x)=5kx\bmod30\)</span> untuk <span class="math inline">\(k=0,1,\dots,5\)</span>.</p>
-</details>
+<p>Akibat ini adalah sifat 8 dengan <span class="math inline">\(\overline K=\{\bar e\}\)</span>.</p>
+<h3>Gambaran Homomorfisma</h3>
+<figure class="tzf"><img class="tz" width="557" src="fig/paa07-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Semua unsur dalam satu koset kernel dipetakan ke satu unsur yang sama.</p></li>
+<li><p>Setiap unsur <span class="math inline">\(\phi(G)\)</span> <em>dikenai</em> sebanyak unsur di kernel. Jadi, untuk <span class="math inline">\(G\)</span> berhingga, <span class="math inline">\(|\phi(G)|=\frac{|G|}{|\mathrm{Ker}\,\phi|}\)</span>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p><p>Misalkan <span class="math inline">\(\phi:\mathbf{C}^*\to\mathbf{C}^*\)</span> dengan <span class="math inline">\(\phi(x)=x^4\)</span>. Tentukan kernelnya dan semua <span class="math inline">\(x\)</span> dengan <span class="math inline">\(\phi(x)=2\)</span>.</p>
 </div>
+<ul>
+<li><p><span class="math inline">\(\phi\)</span> homomorfisma, karena <span class="math inline">\((xy)^4=x^4y^4\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathrm{Ker}\,\phi=\{x\mid x^4=1\}=\{1,-1,i,-i\}\)</span>. Jadi, <span class="math inline">\(\phi\)</span> pemetaan <span class="math inline">\(4\)</span> ke <span class="math inline">\(1\)</span>.</p></li>
+<li><p>Satu solusi <span class="math inline">\(\phi(x)=2\)</span> adalah <span class="math inline">\(x=\sqrt[4]2\)</span>. Menurut sifat 6, semua solusinya adalah <span class="math display">\[\sqrt[4]2\,\mathrm{Ker}\,\phi=\{\sqrt[4]2,\;-\sqrt[4]2,\;\sqrt[4]2\,i,\;-\sqrt[4]2\,i\}.\]</span></p></li>
+</ul>
+<p><strong>Orde di bawah <span class="math inline">\(\phi\)</span>.</strong> Misalkan <span class="math inline">\(H=\langle \cos30^\circ+i\sin30^\circ\rangle\)</span>, sehingga <span class="math inline">\(|H|=12\)</span>. Maka <span class="math inline">\(\phi(H)=\langle \cos120^\circ+i\sin120^\circ\rangle\)</span> dan <span class="math inline">\(|\phi(H)|=3\)</span>, yang memang membagi <span class="math inline">\(12\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p><p>Misalkan <span class="math inline">\(\phi:Z_{12}\to Z_{12}\)</span> dengan <span class="math inline">\(\phi(x)=3x\)</span>. Periksa sifat-sifat homomorfisma pada <span class="math inline">\(\phi\)</span>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\phi\)</span> homomorfisma, karena <span class="math inline">\(3(a+b)=3a+3b\)</span> di <span class="math inline">\(Z_{12}\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathrm{Ker}\,\phi=\{0,4,8\}\)</span>. Jadi, <span class="math inline">\(\phi\)</span> pemetaan <span class="math inline">\(3\)</span> ke <span class="math inline">\(1\)</span>, dan <span class="math inline">\(\phi(Z_{12})=\{0,3,6,9\}\)</span> berorde <span class="math inline">\(\frac{12}{3}=4\)</span>.</p></li>
+<li><p>Karena <span class="math inline">\(\phi(2)=6\)</span>, prapeta dari <span class="math inline">\(6\)</span> adalah <span class="math inline">\(2+\mathrm{Ker}\,\phi=\{2,6,10\}\)</span>.</p></li>
+<li><p><span class="math inline">\(\langle 2\rangle\)</span> siklik, dan petanya <span class="math inline">\(\phi(\langle 2\rangle)=\{0,6\}\)</span> juga siklik.</p></li>
+<li><p><span class="math inline">\(|2|=6\)</span> dan <span class="math inline">\(|\phi(2)|=|6|=2\)</span>, dan <span class="math inline">\(2\)</span> membagi <span class="math inline">\(6\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(\overline K=\{0,6\}\)</span>, prapetanya <span class="math inline">\(\phi^{-1}(\overline K)=\{0,2,4,6,8,10\}\)</span>, yang merupakan subgrup <span class="math inline">\(Z_{12}\)</span>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p><p>Tentukan semua homomorfisma dari <span class="math inline">\(Z_{12}\)</span> ke <span class="math inline">\(Z_{30}\)</span>.</p>
+</div>
+<ul>
+<li><p>Karena <span class="math inline">\(Z_{12}=\langle 1\rangle\)</span>, <span class="math inline">\(\phi\)</span> ditentukan sepenuhnya oleh <span class="math inline">\(\phi(1)\)</span>. Jika <span class="math inline">\(\phi(1)=a\)</span>, maka <span class="math inline">\(\phi(x)=xa\)</span>.</p></li>
+<li><p><span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(|1|=12\)</span> (sifat 3) dan membagi <span class="math inline">\(30\)</span> (<a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>). Jadi, <span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(\gcd(12,30)=6\)</span>, yaitu <span class="math inline">\(1,2,3\)</span>, atau <span class="math inline">\(6\)</span>.</p></li>
+</ul>
+<div class="center">
+<p><span class="math display">\[\begin{array}{c|cccc}
+            |a| &amp; 1 &amp; 2 &amp; 3 &amp; 6\\\hline
+            a\in Z_{30} &amp; 0 &amp; 15 &amp; 10,20 &amp; 5,25
+        \end{array}\]</span></p>
+</div>
+<p>Keenam calon ini memang homomorfisma. Jika <span class="math inline">\(x\equiv y\pmod{12}\)</span>, maka <span class="math inline">\(30\)</span> membagi <span class="math inline">\(12a\)</span> sehingga <span class="math inline">\(xa\equiv ya\pmod{30}\)</span>. Jadi, <span class="math inline">\(\phi\)</span> terdefinisi dengan baik. Secara umum, banyaknya homomorfisma dari <span class="math inline">\(Z_m\)</span> ke <span class="math inline">\(Z_n\)</span> adalah <span class="math inline">\(\gcd(m,n)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p><p>Fungsi <span class="math inline">\(\phi:S_n\to Z_2\)</span> yang memetakan permutasi genap ke <span class="math inline">\(0\)</span> dan permutasi ganjil ke <span class="math inline">\(1\)</span> adalah homomorfisma, dengan <span class="math inline">\(\mathrm{Ker}\,\phi=A_n\)</span>.</p>
+</div>
+<p><span class="math display">\[\footnotesize
+            \begin{array}{c|ccc|ccc}
+                 &amp; \varepsilon &amp; (123) &amp; (132) &amp; (12) &amp; (23) &amp; (13)\\\hline
+                \varepsilon &amp; \varepsilon &amp; (123) &amp; (132) &amp; (12) &amp; (23) &amp; (13)\\
+                (123) &amp; (123) &amp; (132) &amp; \varepsilon &amp; (13) &amp; (12) &amp; (23)\\
+                (132) &amp; (132) &amp; \varepsilon &amp; (123) &amp; (23) &amp; (13) &amp; (12)\\\hline
+                (12) &amp; (12) &amp; (23) &amp; (13) &amp; \varepsilon &amp; (123) &amp; (132)\\
+                (23) &amp; (23) &amp; (13) &amp; (12) &amp; (132) &amp; \varepsilon &amp; (123)\\
+                (13) &amp; (13) &amp; (12) &amp; (23) &amp; (123) &amp; (132) &amp; \varepsilon
+            \end{array}\]</span></p>
+<p><span class="math display">\[\xrightarrow{\;\phi\;}\quad
+            
+            \begin{array}{c|cc}
+                 &amp; 0 &amp; 1\\\hline
+                0 &amp; 0 &amp; 1\\
+                1 &amp; 1 &amp; 0
+            \end{array}\]</span></p>
+<p>Empat kotak pada tabel <span class="math inline">\(S_3\)</span> menyusut menjadi empat isi tabel <span class="math inline">\(Z_2\)</span>. Homomorfisma, seperti grup faktor, <strong>menyederhanakan</strong> grup sambil mempertahankan sebagian strukturnya.</p>
+<h2>Isomorfisma</h2>
+<p>Orang Indonesia menghitung <em>satu, dua, tiga</em>, dan orang Inggris <em>one, two, three</em>. Yang dihitung sama, hanya istilahnya berbeda. Hal yang sama terjadi pada grup: <span class="math inline">\(D_4\)</span> dapat ditulis dengan gerakan persegi atau dengan permutasi.</p>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Isomorfisma)</p><p><em>Isomorfisma</em> dari grup <span class="math inline">\(G\)</span> ke grup <span class="math inline">\(\overline G\)</span> adalah fungsi bijektif <span class="math inline">\(\phi:G\to\overline G\)</span> yang mengawetkan operasi: <span class="math inline">\(\phi(ab)=\phi(a)\phi(b)\)</span> untuk setiap <span class="math inline">\(a,b\in G\)</span>. Jika ada isomorfisma dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(\overline G\)</span>, keduanya disebut <em>isomorfik</em>, ditulis <span class="math inline">\(G\approx\overline G\)</span>.</p>
+</div>
+<ul>
+<li><p>Kata ini berasal dari bahasa Yunani: <em>isos</em> (sama) dan <em>morphe</em> (bentuk).</p></li>
+<li><p>Jika <span class="math inline">\(G\approx\overline G\)</span>, tabel Cayley <span class="math inline">\(\overline G\)</span> diperoleh dari tabel <span class="math inline">\(G\)</span> dengan mengganti setiap <span class="math inline">\(x\)</span> dengan <span class="math inline">\(\phi(x)\)</span>. Jadi, kedua grup hanya <strong>berbeda nama unsurnya</strong>.</p></li>
+<li><p>Grup yang isomorfik pasti berorde sama.</p></li>
+</ul>
+<h3>Membuktikan <span class="math inline">\(G\approx\overline G\)</span></h3>
+<ol>
+<li><p><strong>Fungsi</strong>. Tentukan calon <span class="math inline">\(\phi:G\to\overline G\)</span> dan pastikan terdefinisi dengan baik.</p></li>
+<li><p><strong>Satu-satu</strong>. Misalkan <span class="math inline">\(\phi(a)=\phi(b)\)</span>, lalu tunjukkan <span class="math inline">\(a=b\)</span>.</p></li>
+<li><p><strong>Pada</strong>. Untuk sembarang <span class="math inline">\(\bar g\in\overline G\)</span>, temukan <span class="math inline">\(g\in G\)</span> dengan <span class="math inline">\(\phi(g)=\bar g\)</span>.</p></li>
+<li><p><strong>Mengawetkan operasi</strong>. Tunjukkan <span class="math inline">\(\phi(ab)=\phi(a)\phi(b)\)</span> untuk setiap <span class="math inline">\(a,b\in G\)</span>.</p></li>
+</ol>
+<p>Syarat keempat harus ditulis menurut operasi masing-masing grup.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Operasi di <span class="math inline">\(G\)</span></th>
+<th style="text-align: center;">Operasi di <span class="math inline">\(\overline G\)</span></th>
+<th style="text-align: left;">Yang harus ditunjukkan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\cdot\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\cdot\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi(a\cdot b)=\phi(a)\cdot\phi(b)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\cdot\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi(a\cdot b)=\phi(a)+\phi(b)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\cdot\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi(a+b)=\phi(a)\cdot\phi(b)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi(a+b)=\phi(a)+\phi(b)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p><p>Buktikan bahwa <span class="math inline">\(\mathbf{R}\)</span> dengan penjumlahan isomorfik dengan <span class="math inline">\(\mathbf{R}^+\)</span> dengan perkalian melalui <span class="math inline">\(\phi(x)=2^x\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ul>
+<li><p><em>Fungsi</em>: <span class="math inline">\(2^x\)</span> tunggal dan positif untuk setiap <span class="math inline">\(x\in\mathbf{R}\)</span>.</p></li>
+<li><p><em>Satu-satu</em>: jika <span class="math inline">\(2^x=2^y\)</span>, maka <span class="math inline">\(\log_2 2^x=\log_2 2^y\)</span>, sehingga <span class="math inline">\(x=y\)</span>.</p></li>
+<li><p><em>Pada</em>: untuk <span class="math inline">\(y\in\mathbf{R}^+\)</span>, pilih <span class="math inline">\(x=\log_2y\in\mathbf{R}\)</span>. Maka <span class="math inline">\(\phi(x)=2^{\log_2y}=y\)</span>.</p></li>
+<li><p><em>Mengawetkan operasi</em>: <span class="math inline">\(\phi(x+y)=2^{x+y}=2^x\cdot2^y=\phi(x)\cdot\phi(y)\)</span>.</p></li>
+</ul>
+
+</div>
+<p>Bilangan <span class="math inline">\(2\)</span> dapat diganti dengan bilangan positif lain selain <span class="math inline">\(1\)</span>. Jadi, isomorfisma antara dua grup <strong>tidak tunggal</strong>. Inversnya, <span class="math inline">\(\log_2\)</span>, adalah isomorfisma dari <span class="math inline">\(\mathbf{R}^+\)</span> ke <span class="math inline">\(\mathbf{R}\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-9">Contoh 7.9</p><p>Misalkan <span class="math inline">\(G=\langle a\rangle\)</span> grup siklik.</p>
+<ul>
+<li><p>Jika <span class="math inline">\(a\)</span> berorde tak berhingga, maka <span class="math inline">\(G\approx Z\)</span> melalui <span class="math inline">\(a^k\mapsto k\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(|a|=n\)</span>, maka <span class="math inline">\(G\approx Z_n\)</span> melalui <span class="math inline">\(a^k\mapsto k\bmod n\)</span>.</p></li>
+</ul>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> <span class="math inline">\(a^i=a^j\)</span> jika dan hanya jika <span class="math inline">\(i=j\)</span> (kasus pertama), atau <span class="math inline">\(n\)</span> membagi <span class="math inline">\(i-j\)</span> (kasus kedua). Jadi, kedua aturan terdefinisi dengan baik, satu-satu, dan jelas pada. Operasinya diawetkan, karena <span class="math inline">\(a^ia^j=a^{i+j}\mapsto i+j\)</span> (modulo <span class="math inline">\(n\)</span> pada kasus kedua).</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-10">Contoh 7.10</p><p><span class="math inline">\(U(10)=\langle 3\rangle\)</span> dan <span class="math inline">\(U(5)=\langle 2\rangle\)</span> siklik berorde <span class="math inline">\(4\)</span>. Jadi, <span class="math inline">\(U(10)\approx Z_4\approx U(5)\)</span>.</p>
+</div>
+<h3>Bukan Isomorfisma</h3>
+<div class="box ex"><p class="lb" id="contoh-7-11">Contoh 7.11</p><p><span class="math inline">\(\phi:\mathbf{R}\to\mathbf{R}\)</span> dengan <span class="math inline">\(\phi(x)=x^3\)</span> terhadap penjumlahan <strong>bukan</strong> isomorfisma. Fungsi ini bijektif, tetapi tidak mengawetkan operasi: <span class="math inline">\(\phi(1+1)=8\)</span>, sedangkan <span class="math inline">\(\phi(1)+\phi(1)=2\)</span>.</p>
+</div>
+<p>Contoh itu hanya menunjukkan bahwa satu fungsi gagal. Untuk menunjukkan <span class="math inline">\(G\not\approx\overline G\)</span>, harus dibuktikan bahwa <strong>tidak ada satu pun</strong> fungsi yang memenuhi.</p>
+<div class="box ex"><p class="lb" id="contoh-7-12">Contoh 7.12</p><p><span class="math inline">\(Q\)</span> dengan penjumlahan tidak isomorfik dengan <span class="math inline">\(Q^*\)</span> dengan perkalian.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Andaikan <span class="math inline">\(\phi:Q\to Q^*\)</span> isomorfisma. Karena <span class="math inline">\(\phi\)</span> pada, ada <span class="math inline">\(a\in Q\)</span> dengan <span class="math inline">\(\phi(a)=-1\)</span>. Maka <span class="math inline">\(-1=\phi(\tfrac a2+\tfrac a2)=\phi(\tfrac a2)\phi(\tfrac a2)=[\phi(\tfrac a2)]^2\)</span>. Tidak ada bilangan rasional yang kuadratnya <span class="math inline">\(-1\)</span>. Kontradiksi.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-13">Contoh 7.13</p><p>Misalkan <span class="math inline">\(G=SL(2,\mathbf{R})\)</span> dan <span class="math inline">\(M\in G\)</span>. Buktikan bahwa <span class="math inline">\(\phi_M(A)=MAM^{-1}\)</span> isomorfisma dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ul>
+<li><p><em>Fungsi dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(G\)</span></em>: <span class="math inline">\(\det(MAM^{-1})=\det(M)\det(A)\det(M)^{-1}=1\)</span>.</p></li>
+<li><p><em>Satu-satu</em>: jika <span class="math inline">\(MAM^{-1}=MBM^{-1}\)</span>, hukum kanselasi memberi <span class="math inline">\(A=B\)</span>.</p></li>
+<li><p><em>Pada</em>: untuk <span class="math inline">\(B\in G\)</span>, selesaikan <span class="math inline">\(MAM^{-1}=B\)</span>. Diperoleh <span class="math inline">\(A=M^{-1}BM\in G\)</span>, dan <span class="math inline">\(\phi_M(A)=M(M^{-1}BM)M^{-1}=B\)</span>.</p></li>
+<li><p><em>Mengawetkan operasi</em>: <span class="math display">\[\phi_M(AB)=M(AB)M^{-1}=(MAM^{-1})(MBM^{-1})=\phi_M(A)\phi_M(B).\]</span></p></li>
+</ul>
+
+</div>
+<p><span class="math inline">\(\phi_M\)</span> disebut <em>konjugasi</em> oleh <span class="math inline">\(M\)</span>.</p>
+<h2>Sifat-Sifat Isomorfisma</h2>
+<h3>Sifat Isomorfisma pada Unsur</h3>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p><p>Misalkan <span class="math inline">\(\phi:G\to\overline G\)</span> isomorfisma dan <span class="math inline">\(a,b\in G\)</span>. Maka</p>
+<ol>
+<li><p><span class="math inline">\(\phi\)</span> memetakan identitas <span class="math inline">\(G\)</span> ke identitas <span class="math inline">\(\overline G\)</span>;</p></li>
+<li><p><span class="math inline">\(\phi(a^n)=\phi(a)^n\)</span> untuk setiap <span class="math inline">\(n\in Z\)</span>;</p></li>
+<li><p><span class="math inline">\(ab=ba\)</span> jika dan hanya jika <span class="math inline">\(\phi(a)\phi(b)=\phi(b)\phi(a)\)</span>;</p></li>
+<li><p><span class="math inline">\(G=\langle a\rangle\)</span> jika dan hanya jika <span class="math inline">\(\overline G=\langle \phi(a)\rangle\)</span>;</p></li>
+<li><p><span class="math inline">\(|a|=|\phi(a)|\)</span>;</p></li>
+<li><p>untuk <span class="math inline">\(k\in Z\)</span> dan <span class="math inline">\(b\in G\)</span> tetap, persamaan <span class="math inline">\(x^k=b\)</span> di <span class="math inline">\(G\)</span> dan <span class="math inline">\(x^k=\phi(b)\)</span> di <span class="math inline">\(\overline G\)</span> mempunyai banyak solusi yang sama;</p></li>
+<li><p>jika <span class="math inline">\(G\)</span> berhingga, <span class="math inline">\(G\)</span> dan <span class="math inline">\(\overline G\)</span> mempunyai unsur yang sama banyak untuk setiap orde.</p></li>
+</ol>
+</div>
+<p>Bandingkan sifat 5 dengan homomorfisma: di sana <span class="math inline">\(|\phi(a)|\)</span> hanya <em>membagi</em> <span class="math inline">\(|a|\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i> Sifat 1 dan 2 berlaku untuk setiap homomorfisma.</p>
+<ol>
+<li><p><span class="math inline">\(ab=ba\iff\phi(ab)=\phi(ba)\iff\phi(a)\phi(b)=\phi(b)\phi(a)\)</span>. Langkah pertama memakai sifat satu-satu.</p></li>
+<li><p>Misalkan <span class="math inline">\(G=\langle a\rangle\)</span> dan <span class="math inline">\(\bar b\in\overline G\)</span>. Karena <span class="math inline">\(\phi\)</span> pada, <span class="math inline">\(\bar b=\phi(a^k)=\phi(a)^k\)</span> untuk suatu <span class="math inline">\(k\)</span>. Jadi, <span class="math inline">\(\overline G=\langle \phi(a)\rangle\)</span>. Sebaliknya, misalkan <span class="math inline">\(\overline G=\langle \phi(a)\rangle\)</span> dan <span class="math inline">\(b\in G\)</span>. Maka <span class="math inline">\(\phi(b)=\phi(a)^k=\phi(a^k)\)</span>, sehingga <span class="math inline">\(b=a^k\)</span> karena <span class="math inline">\(\phi\)</span> satu-satu. Jadi, <span class="math inline">\(G=\langle a\rangle\)</span>.</p></li>
+<li><p><span class="math inline">\(a^n=e\iff\phi(a^n)=\phi(e)\iff\phi(a)^n=\bar e\)</span>. Jadi, ordenya sama.</p></li>
+<li><p><span class="math inline">\(x^k=b\iff\phi(x)^k=\phi(b)\)</span>. Jadi, <span class="math inline">\(x\mapsto\phi(x)\)</span> memasangkan solusi kedua persamaan satu-satu.</p></li>
+<li><p>Menurut sifat 5, <span class="math inline">\(\phi\)</span> memasangkan unsur berorde <span class="math inline">\(n\)</span> di <span class="math inline">\(G\)</span> dengan unsur berorde <span class="math inline">\(n\)</span> di <span class="math inline">\(\overline G\)</span>.</p></li>
+</ol>
+
+</div>
+<h3>Sifat Isomorfisma pada Grup</h3>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4</p><p>Misalkan <span class="math inline">\(\phi:G\to\overline G\)</span> isomorfisma. Maka</p>
+<ol>
+<li><p><span class="math inline">\(\phi^{-1}\)</span> isomorfisma dari <span class="math inline">\(\overline G\)</span> ke <span class="math inline">\(G\)</span>;</p></li>
+<li><p><span class="math inline">\(G\)</span> Abelian jika dan hanya jika <span class="math inline">\(\overline G\)</span> Abelian;</p></li>
+<li><p><span class="math inline">\(G\)</span> siklik jika dan hanya jika <span class="math inline">\(\overline G\)</span> siklik;</p></li>
+<li><p>jika <span class="math inline">\(K\le G\)</span>, maka <span class="math inline">\(\phi(K)\le\overline G\)</span>; dan jika <span class="math inline">\(\overline K\le\overline G\)</span>, maka <span class="math inline">\(\phi^{-1}(\overline K)\le G\)</span>;</p></li>
+<li><p><span class="math inline">\(\phi(Z(G))=Z(\overline G)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> (1) <span class="math inline">\(\phi^{-1}\)</span> bijektif, dan <span class="math inline">\(\phi(\phi^{-1}(x)\phi^{-1}(y))=xy\)</span>, jadi <span class="math inline">\(\phi^{-1}(xy)=\phi^{-1}(x)\phi^{-1}(y)\)</span>. (2) dan (5) dari sifat 3 pada unsur, (3) dari sifat 4 pada unsur. (4) berlaku untuk setiap homomorfisma.</p>
+</div>
+<h3>Menunjukkan <span class="math inline">\(G\not\approx\overline G\)</span></h3>
+<p>Temukan satu sifat grup yang dimiliki <span class="math inline">\(G\)</span> tetapi tidak dimiliki <span class="math inline">\(\overline G\)</span>. Yang sering dipakai:</p>
+<ol>
+<li><p><span class="math inline">\(|G|\ne |\overline G|\)</span>;</p></li>
+<li><p>yang satu siklik, yang lain tidak;</p></li>
+<li><p>yang satu Abelian, yang lain tidak;</p></li>
+<li><p>orde <strong>terbesar</strong> unsurnya berbeda;</p></li>
+<li><p>banyaknya unsur dengan orde tertentu berbeda (coba dahulu orde kecil, misalnya <span class="math inline">\(2\)</span>).</p></li>
+</ol>
+<div class="box ex"><p class="lb" id="contoh-7-14">Contoh 7.14</p><p><span class="math inline">\(Z_{12}\)</span>, <span class="math inline">\(D_6\)</span>, dan <span class="math inline">\(A_4\)</span> sama-sama berorde <span class="math inline">\(12\)</span>, tetapi tidak ada dua yang isomorfik. Orde terbesar unsurnya berturut-turut <span class="math inline">\(12\)</span>, <span class="math inline">\(6\)</span>, dan <span class="math inline">\(3\)</span>. Cara lain: banyaknya unsur berorde <span class="math inline">\(2\)</span> berturut-turut <span class="math inline">\(1\)</span>, <span class="math inline">\(7\)</span>, dan <span class="math inline">\(3\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-15">Contoh 7.15</p><p><span class="math inline">\(Q\not\approx Q^*\)</span>, dengan cara lain. Di <span class="math inline">\(Q\)</span> dengan penjumlahan, setiap unsur selain <span class="math inline">\(0\)</span> berorde tak berhingga, karena <span class="math inline">\(nx=0\)</span> hanya jika <span class="math inline">\(n=0\)</span> atau <span class="math inline">\(x=0\)</span>. Di <span class="math inline">\(Q^*\)</span>, <span class="math inline">\(\lvert -1\rvert=2\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-16">Contoh 7.16</p><p><span class="math inline">\(U(10)\not\approx U(12)\)</span>, walaupun keduanya Abelian dan berorde <span class="math inline">\(4\)</span>. <span class="math inline">\(U(10)\)</span> memuat <span class="math inline">\(3\)</span> yang berorde <span class="math inline">\(4\)</span>. Di <span class="math inline">\(U(12)\)</span>, setiap unsur selain <span class="math inline">\(1\)</span> berorde <span class="math inline">\(2\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-17">Contoh 7.17</p><p><span class="math inline">\(\mathbf{R}^*\not\approx\mathbf{C}^*\)</span>. Persamaan <span class="math inline">\(x^4=1\)</span> mempunyai dua solusi di <span class="math inline">\(\mathbf{R}^*\)</span> dan empat solusi di <span class="math inline">\(\mathbf{C}^*\)</span>.</p>
+</div>
+<p>Kesamaan orde <strong>tidak cukup</strong> untuk menyimpulkan isomorfik.</p>
+<h2>Teorema Cayley</h2>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Teorema Cayley, 1854)</p><p>Setiap grup isomorfik dengan suatu grup permutasi.</p>
+</div>
+<p><strong>Gagasan.</strong> Satu-satunya bahan yang tersedia adalah <span class="math inline">\(G\)</span> sendiri. Untuk setiap <span class="math inline">\(g\in G\)</span>, pandang <em>perkalian dengan <span class="math inline">\(g\)</span> dari kiri</em> sebagai fungsi pada <span class="math inline">\(G\)</span>: <span class="math display">\[T_g:G\to G,\qquad T_g(x)=gx.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(T_g\)</span> <strong>permutasi</strong> pada himpunan <span class="math inline">\(G\)</span>. Fungsi ini satu-satu, karena <span class="math inline">\(gx=gy\)</span> mengakibatkan <span class="math inline">\(x=y\)</span>. Fungsi ini pada, karena untuk <span class="math inline">\(y\in G\)</span>, <span class="math inline">\(T_g(g^{-1}y)=y\)</span>.</p></li>
+<li><p><span class="math inline">\(T_gT_h=T_{gh}\)</span>, karena <span class="math inline">\(T_g(T_h(x))=g(hx)=(gh)x=T_{gh}(x)\)</span>.</p></li>
+</ul>
+<p>Dalam tabel Cayley, <span class="math inline">\(T_g\)</span> adalah permutasi yang membawa baris kepala ke <strong>baris <span class="math inline">\(g\)</span></strong>. Himpunan <span class="math inline">\(\overline G=\{T_g\mid g\in G\}\)</span> disebut <em>representasi reguler kiri</em> dari <span class="math inline">\(G\)</span>.</p>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(\overline G=\{T_g\mid g\in G\}\)</span> dengan <span class="math inline">\(T_g(x)=gx\)</span>.</p>
+<p><em><span class="math inline">\(\overline G\)</span> grup terhadap komposisi.</em> Dari <span class="math inline">\(T_gT_h=T_{gh}\)</span>, <span class="math inline">\(\overline G\)</span> tertutup. Komposisi fungsi asosiatif. Identitasnya <span class="math inline">\(T_e\)</span>, dan <span class="math inline">\((T_g)^{-1}=T_{g^{-1}}\)</span> karena <span class="math inline">\(T_gT_{g^{-1}}=T_e\)</span>. Jadi, <span class="math inline">\(\overline G\)</span> grup permutasi pada <span class="math inline">\(G\)</span>.</p>
+<p><em><span class="math inline">\(G\approx\overline G\)</span>.</em> Definisikan <span class="math inline">\(\phi:G\to\overline G\)</span> dengan <span class="math inline">\(\phi(g)=T_g\)</span>.</p>
+<ul>
+<li><p><em>Satu-satu</em>: jika <span class="math inline">\(T_g=T_h\)</span>, maka <span class="math inline">\(T_g(e)=T_h(e)\)</span>, yaitu <span class="math inline">\(g=h\)</span>.</p></li>
+<li><p><em>Pada</em>: jelas dari definisi <span class="math inline">\(\overline G\)</span>.</p></li>
+<li><p><em>Mengawetkan operasi</em>: <span class="math inline">\(\phi(ab)=T_{ab}=T_aT_b=\phi(a)\phi(b)\)</span>.</p></li>
+</ul>
+
+</div>
+<p>Jadi, grup abstrak dan grup permutasi pada dasarnya hal yang sama. Aksioma grup yang kita pakai memang menangkap konsep grup permutasi, yaitu konsep yang lebih dahulu ada.</p>
+<div class="box ex"><p class="lb" id="contoh-7-18">Contoh 7.18</p><p>Tentukan representasi reguler kiri dari <span class="math inline">\(U(12)=\{1,5,7,11\}\)</span>.</p>
+</div>
+<p><span class="math display">\[\footnotesize T_1=\begin{bmatrix}1&amp;5&amp;7&amp;11\\1&amp;5&amp;7&amp;11\end{bmatrix},\;\; T_5=\begin{bmatrix}1&amp;5&amp;7&amp;11\\5&amp;1&amp;11&amp;7\end{bmatrix},\;\; T_7=\begin{bmatrix}1&amp;5&amp;7&amp;11\\7&amp;11&amp;1&amp;5\end{bmatrix},\;\; T_{11}=\begin{bmatrix}1&amp;5&amp;7&amp;11\\11&amp;7&amp;5&amp;1\end{bmatrix}\]</span></p>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                U(12) &amp; 1 &amp; 5 &amp; 7 &amp; 11\\\hline
+                1 &amp; 1 &amp; 5 &amp; 7 &amp; 11\\ 5 &amp; 5 &amp; 1 &amp; 11 &amp; 7\\ 7 &amp; 7 &amp; 11 &amp; 1 &amp; 5\\ 11 &amp; 11 &amp; 7 &amp; 5 &amp; 1
+            \end{array}\]</span></p>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                 &amp; T_1 &amp; T_5 &amp; T_7 &amp; T_{11}\\\hline
+                T_1 &amp; T_1 &amp; T_5 &amp; T_7 &amp; T_{11}\\ T_5 &amp; T_5 &amp; T_1 &amp; T_{11} &amp; T_7\\ T_7 &amp; T_7 &amp; T_{11} &amp; T_1 &amp; T_5\\ T_{11} &amp; T_{11} &amp; T_7 &amp; T_5 &amp; T_1
+            \end{array}\]</span></p>
+<p>Kedua tabel hanya berbeda nama unsurnya.</p>
+<div class="box ex"><p class="lb" id="contoh-7-19">Contoh 7.19</p><p>Tuliskan <span class="math inline">\(T_{R_{270}}\)</span> dan <span class="math inline">\(T_H\)</span> dari <span class="math inline">\(D_4\)</span> dalam bentuk sikel disjoin.</p>
+</div>
+<p>Baca baris <span class="math inline">\(R_{270}\)</span> dan baris <span class="math inline">\(H\)</span> pada tabel Cayley <span class="math inline">\(D_4\)</span>:</p>
+<div class="center">
+<p><span class="math display">\[\begin{array}{c|cccccccc}
+            x &amp; R_0 &amp; R_{90} &amp; R_{180} &amp; R_{270} &amp; H &amp; V &amp; D &amp; D&#39;\\\hline
+            R_{270}x &amp; R_{270} &amp; R_0 &amp; R_{90} &amp; R_{180} &amp; D &amp; D&#39; &amp; V &amp; H\\
+            Hx &amp; H &amp; D &amp; V &amp; D&#39; &amp; R_0 &amp; R_{180} &amp; R_{90} &amp; R_{270}
+        \end{array}\]</span></p>
+</div>
+<p>Dengan menelusuri setiap unsur, diperoleh <span class="math display">\[\begin{aligned}
+        T_{R_{270}}&amp;=(R_0\;R_{270}\;R_{180}\;R_{90})(H\;D\;V\;D&#39;),\\
+        T_H&amp;=(R_0\;H)(R_{90}\;D)(R_{180}\;V)(R_{270}\;D&#39;).
+    \end{aligned}\]</span> Ordenya cocok: <span class="math inline">\(T_{R_{270}}\)</span> berorde <span class="math inline">\(4=|R_{270}|\)</span>, dan <span class="math inline">\(T_H\)</span> berorde <span class="math inline">\(2=|H|\)</span>. Jadi, <span class="math inline">\(D_4\)</span> isomorfik dengan suatu subgrup <span class="math inline">\(S_8\)</span>.</p>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
-<div class="box soal"><p class="lb">Soal 1–9: Homomorfisme dan kernel</p><ol start="1"><li>Tunjukkan bahwa <span class="math inline">\(\phi(x)=x^2\)</span> adalah homomorfisme dari <span class="math inline">\(\mathbb R^{\ast}\)</span> ke <span class="math inline">\(\mathbb R^{\ast}\)</span> dan tentukan kernelnya.</li><li>Tunjukkan bahwa <span class="math inline">\(\phi(A)=\operatorname{tr}A\)</span> (jumlah unsur diagonal) adalah homomorfisme dari <span class="math inline">\(M_2(\mathbb R)\)</span> dengan penjumlahan ke <span class="math inline">\(\mathbb R\)</span>, dan tentukan kernelnya.</li><li>Tunjukkan bahwa <span class="math inline">\(\phi\colon G\to G\)</span> dengan <span class="math inline">\(\phi(g)=g^{-1}\)</span> homomorfisme jika dan hanya jika <span class="math inline">\(G\)</span> abelian.</li><li>Tentukan semua homomorfisme dari <span class="math inline">\(\mathbb Z_{18}\)</span> ke <span class="math inline">\(\mathbb Z_{12}\)</span>.</li><li>Misalkan <span class="math inline">\(\phi\colon\mathbb Z_{40}\to\mathbb Z_{12}\)</span> homomorfisme dengan <span class="math inline">\(\phi(3)=9\)</span>. Tentukan <span class="math inline">\(\phi(x)\)</span>, bayangan <span class="math inline">\(\phi\)</span>, dan <span class="math inline">\(\operatorname{Ker}\phi\)</span>.</li><li>Tentukan semua homomorfisme dari <span class="math inline">\(\mathbb Z_{12}\)</span> ke <span class="math inline">\(\mathbb Z_{18}\)</span>.</li><li>Tunjukkan bahwa tidak ada homomorfisme pada dari <span class="math inline">\(\mathbb Z_{16}\)</span> ke <span class="math inline">\(\mathbb Z_6\)</span>.</li><li>Tentukan semua homomorfisme dari <span class="math inline">\(S_3\)</span> ke <span class="math inline">\(\mathbb Z_6\)</span>.</li><li>Misalkan <span class="math inline">\(G\)</span> abelian dan <span class="math inline">\(k\)</span> bilangan bulat. Tunjukkan bahwa <span class="math inline">\(\phi(x)=x^k\)</span> homomorfisme dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(G\)</span>, lalu tentukan kernelnya untuk <span class="math inline">\(G=U(16)\)</span> dan <span class="math inline">\(k=2\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 10–13: Sifat-sifat homomorfisme</p><ol start="10"><li>Misalkan <span class="math inline">\(\phi\)</span> homomorfisme dari grup berorde 35 ke grup berorde 12. Tunjukkan bahwa <span class="math inline">\(\phi\)</span> trivial.</li><li>Tunjukkan bahwa jika <span class="math inline">\(\phi\colon G\to\overline G\)</span> homomorfisme pada dan <span class="math inline">\(G\)</span> siklik, maka <span class="math inline">\(\overline G\)</span> siklik.</li><li>Tunjukkan bahwa komposisi dua homomorfisme adalah homomorfisme, dan <span class="math inline">\(\operatorname{Ker}\phi\subseteq\operatorname{Ker}(\psi\circ\phi)\)</span>.</li><li>Misalkan <span class="math inline">\(|\operatorname{Ker}\phi|=5\)</span> dan <span class="math inline">\(|\phi(G)|=8\)</span>. Tentukan <span class="math inline">\(|G|\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 14–20: Teorema Isomorfisme Pertama</p><ol start="14"><li>Tunjukkan bahwa <span class="math inline">\(S_n/A_n\cong\mathbb Z_2\)</span> untuk <span class="math inline">\(n\ge2\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\mathbb R^{\ast}/\{1,-1\}\cong\mathbb R^{+}\)</span>.</li><li>Tunjukkan bahwa jika <span class="math inline">\(N\trianglelefteq G\)</span> dan <span class="math inline">\(G/N\)</span> abelian, maka <span class="math inline">\(xyx^{-1}y^{-1}\in N\)</span> untuk semua <span class="math inline">\(x,y\in G\)</span>.</li><li>Gunakan <span class="math inline">\(G/Z(G)\cong\operatorname{Inn}(G)\)</span> untuk menentukan orde <span class="math inline">\(\operatorname{Inn}(D_6)\)</span> dan <span class="math inline">\(\operatorname{Inn}(S_4)\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\phi(x)=4x\)</span> adalah homomorfisme dari <span class="math inline">\(\mathbb Z_{24}\)</span> ke <span class="math inline">\(\mathbb Z_{24}\)</span>, tentukan kernel dan bayangannya, lalu periksa kesimpulan <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a>.</li><li>Misalkan <span class="math inline">\(\phi\colon\mathbb Z\to\mathbb Z_{12}\)</span> dengan <span class="math inline">\(\phi(m)=8m\bmod12\)</span>. Tentukan <span class="math inline">\(\operatorname{Ker}\phi\)</span> dan <span class="math inline">\(\phi(\mathbb Z)\)</span>, lalu simpulkan grup faktor yang isomorfik dengan <span class="math inline">\(\phi(\mathbb Z)\)</span>.</li><li>Misalkan <span class="math inline">\(N\trianglelefteq G\)</span> dan <span class="math inline">\(|G/N|=m\)</span>. Tunjukkan bahwa <span class="math inline">\(x^m\in N\)</span> untuk setiap <span class="math inline">\(x\in G\)</span>.</li></ol></div>
-<p class="note">Soal tambahan dapat ditemukan pada buku J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Bab 10.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Homomorfisma (1/4)</p>
+<ol start="1">
+<li><p>Misalkan <span class="math inline">\(r\)</span> bilangan bulat positif. Tunjukkan bahwa <span class="math inline">\(x\mapsto x^r\)</span> homomorfisma dari <span class="math inline">\(\mathbf{R}^*\)</span> ke <span class="math inline">\(\mathbf{R}^*\)</span>, lalu tentukan kernelnya. Untuk nilai <span class="math inline">\(r\)</span> berapa pemetaan ini isomorfisma?</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> grup semua polinomial berkoefisien real terhadap penjumlahan. Untuk <span class="math inline">\(f\in G\)</span>, <span class="math inline">\(\int f\)</span> menyatakan antiturunan dari <span class="math inline">\(f\)</span> yang melalui <span class="math inline">\((0,0)\)</span>. Tunjukkan bahwa <span class="math inline">\(f\mapsto\int f\)</span> homomorfisma dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(G\)</span>, lalu tentukan kernelnya. Apakah tetap homomorfisma jika antiturunannya melalui <span class="math inline">\((0,1)\)</span>?</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi:G\to H\)</span> dan <span class="math inline">\(\sigma:H\to K\)</span> homomorfisma. Tunjukkan bahwa <span class="math inline">\(\sigma\phi\)</span> homomorfisma dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(K\)</span>. Bagaimana hubungan <span class="math inline">\(\mathrm{Ker}\,\phi\)</span> dengan <span class="math inline">\(\mathrm{Ker}\,\sigma\phi\)</span>? Jika <span class="math inline">\(\phi\)</span> dan <span class="math inline">\(\sigma\)</span> pada serta <span class="math inline">\(G\)</span> berhingga, nyatakan <span class="math inline">\(|\mathrm{Ker}\,\sigma\phi:\mathrm{Ker}\,\phi|\)</span> dalam <span class="math inline">\(|H|\)</span> dan <span class="math inline">\(|K|\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\((g,h)\mapsto g\)</span> homomorfisma dari <span class="math inline">\(G\oplus H\)</span> ke <span class="math inline">\(G\)</span>. Apa kernelnya?</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(x\mapsto x^6\)</span> homomorfisma dari <span class="math inline">\(\mathbf{C}^*\)</span> ke <span class="math inline">\(\mathbf{C}^*\)</span>. Apa kernelnya?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 6–11: Homomorfisma (2/4)</p>
+<ol start="6">
+<li><p>Misalkan <span class="math inline">\(G\)</span> grup permutasi. Untuk <span class="math inline">\(\sigma\in G\)</span>, tulis <span class="math inline">\(\operatorname{sgn}(\sigma)=1\)</span> jika <span class="math inline">\(\sigma\)</span> genap dan <span class="math inline">\(\operatorname{sgn}(\sigma)=-1\)</span> jika <span class="math inline">\(\sigma\)</span> ganjil. Buktikan bahwa <span class="math inline">\(\operatorname{sgn}\)</span> homomorfisma ke <span class="math inline">\(\{1,-1\}\)</span>. Apa kernelnya? Mengapa akibatnya <span class="math inline">\(A_n\triangleleft S_n\)</span> dan berindeks <span class="math inline">\(2\)</span>?</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> subgrup suatu grup dihedral. Tetapkan <span class="math inline">\(\phi(x)=1\)</span> jika <span class="math inline">\(x\)</span> rotasi dan <span class="math inline">\(\phi(x)=-1\)</span> jika <span class="math inline">\(x\)</span> pencerminan. Buktikan bahwa <span class="math inline">\(\phi\)</span> homomorfisma ke <span class="math inline">\(\{1,-1\}\)</span>. Apa kernelnya?</p></li>
+<li><p>Jelaskan mengapa <span class="math inline">\(x\mapsto3x\)</span> dari <span class="math inline">\(Z_{12}\)</span> ke <span class="math inline">\(Z_{10}\)</span> bukan homomorfisma.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(\phi:Z\oplus Z\to Z\)</span> dengan <span class="math inline">\(\phi(a,b)=a-b\)</span> homomorfisma. Apa kernelnya? Deskripsikan <span class="math inline">\(\phi^{-1}(3)\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(f(x)\mapsto f(3)\)</span> homomorfisma dari <span class="math inline">\(Z[x]\)</span> (penjumlahan) ke <span class="math inline">\(Z\)</span>. Berikan tafsiran geometris kernelnya.</p></li>
+<li><p>Misalkan <span class="math inline">\(m,n\)</span> bilangan bulat positif. Buktikan bahwa <span class="math inline">\(\phi(x)=x\bmod n\)</span> dari <span class="math inline">\(Z_m\)</span> ke <span class="math inline">\(Z_n\)</span> homomorfisma jika dan hanya jika <span class="math inline">\(n\)</span> membagi <span class="math inline">\(m\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 12–18: Homomorfisma (3/4)</p>
+<ol start="12">
+<li><p>Misalkan <span class="math inline">\(\phi:Z_{30}\to Z_{30}\)</span> homomorfisma dengan <span class="math inline">\(\mathrm{Ker}\,\phi=\{0,10,20\}\)</span> dan <span class="math inline">\(\phi(23)=9\)</span>. Tentukan semua unsur yang dipetakan ke <span class="math inline">\(9\)</span>.</p></li>
+<li><p>Ada berapa homomorfisma dari <span class="math inline">\(Z_{20}\)</span> <strong>pada</strong> <span class="math inline">\(Z_8\)</span>? Ada berapa homomorfisma dari <span class="math inline">\(Z_{20}\)</span> <strong>ke</strong> <span class="math inline">\(Z_8\)</span>?</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> homomorfisma dari <span class="math inline">\(Z_{30}\)</span> pada grup berorde <span class="math inline">\(5\)</span>. Tentukan <span class="math inline">\(\mathrm{Ker}\,\phi\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi:Z_{50}\to Z_{15}\)</span> homomorfisma dengan <span class="math inline">\(\phi(7)=6\)</span>. Tentukan: (a) <span class="math inline">\(\phi(x)\)</span>, (b) image <span class="math inline">\(\phi\)</span>, (c) <span class="math inline">\(\mathrm{Ker}\,\phi\)</span>, (d) <span class="math inline">\(\phi^{-1}(3)\)</span>.</p></li>
+<li><p>Tentukan semua homomorfisma dari <span class="math inline">\(Z_4\)</span> ke <span class="math inline">\(Z_2\oplus Z_2\)</span>, dan dari <span class="math inline">\(Z_n\)</span> ke <span class="math inline">\(Z_n\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> homomorfisma dari <span class="math inline">\(Z\oplus Z\)</span> ke grup <span class="math inline">\(G\)</span> (penjumlahan) dengan <span class="math inline">\(\phi((3,2))=a\)</span> dan <span class="math inline">\(\phi((2,1))=b\)</span>. Nyatakan <span class="math inline">\(\phi((4,4))\)</span> dalam <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</p></li>
+<li><p>Tentukan kernel homomorfisma <span class="math inline">\(x\mapsto(x\bmod m,x\bmod n)\)</span> dari <span class="math inline">\(Z\)</span> ke <span class="math inline">\(Z_m\oplus Z_n\)</span> untuk <span class="math inline">\((m,n)=(3,4)\)</span> dan <span class="math inline">\((m,n)=(6,4)\)</span>. Perumum.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 19–24: Homomorfisma (4/4)</p>
+<ol start="19">
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> homomorfisma dari grup berhingga <span class="math inline">\(G\)</span> pada <span class="math inline">\(\overline G\)</span>, dan <span class="math inline">\(\overline G\)</span> mempunyai unsur berorde <span class="math inline">\(8\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> mempunyai unsur berorde <span class="math inline">\(8\)</span>. Perumum hasil ini.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> homomorfisma dari grup berhingga <span class="math inline">\(G\)</span> pada <span class="math inline">\(\overline G\)</span> dan <span class="math inline">\(H\le\overline G\)</span>. Nyatakan <span class="math inline">\(|\phi^{-1}(H)|\)</span> dalam <span class="math inline">\(|H|\)</span> dan <span class="math inline">\(|\mathrm{Ker}\,\phi|\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi:U(30)\to U(30)\)</span> homomorfisma dengan <span class="math inline">\(\mathrm{Ker}\,\phi=\{1,11\}\)</span> dan <span class="math inline">\(\phi(7)=7\)</span>. Tentukan semua unsur yang dipetakan ke <span class="math inline">\(7\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> homomorfisma dari <span class="math inline">\(G\)</span> pada <span class="math inline">\(H\)</span>. Buktikan bahwa <span class="math inline">\(\phi(Z(G))\le Z(H)\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> homomorfisma dari <span class="math inline">\(D_{12}\)</span> pada <span class="math inline">\(D_3\)</span>. Tentukan <span class="math inline">\(\phi(R_{180})\)</span>.</p></li>
+<li><p>Tentukan semua homomorfisma dari <span class="math inline">\(Z\)</span> pada <span class="math inline">\(S_3\)</span> dan semua homomorfisma dari <span class="math inline">\(Z\)</span> ke <span class="math inline">\(S_3\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 25–31: Isomorfisma (1/3)</p>
+<ol start="25">
+<li><p>Tentukan isomorfisma dari grup bilangan bulat ke grup bilangan genap, keduanya dengan penjumlahan.</p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\(U(8)\)</span> tidak isomorfik dengan <span class="math inline">\(U(10)\)</span>, tetapi isomorfik dengan <span class="math inline">\(U(12)\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(\approx\)</span> relasi ekuivalen: <span class="math inline">\(G\approx G\)</span>; jika <span class="math inline">\(G\approx H\)</span>, maka <span class="math inline">\(H\approx G\)</span>; jika <span class="math inline">\(G\approx H\)</span> dan <span class="math inline">\(H\approx K\)</span>, maka <span class="math inline">\(G\approx K\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(S_4\)</span> tidak isomorfik dengan <span class="math inline">\(D_{12}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> isomorfisma dari <span class="math inline">\(G\)</span> (perkalian) ke <span class="math inline">\(\overline G\)</span> (penjumlahan), <span class="math inline">\(\phi(a)=\bar a\)</span>, dan <span class="math inline">\(\phi(b)=\bar b\)</span>. Nyatakan <span class="math inline">\(\phi(a^3b^{-2})\)</span> dalam <span class="math inline">\(\bar a\)</span> dan <span class="math inline">\(\bar b\)</span>.</p></li>
+<li><p>Grup <span class="math inline">\(\left\{\begin{bmatrix}1&amp;a\\0&amp;1\end{bmatrix}\;\middle|\;a\in Z\right\}\)</span> isomorfik dengan grup apa? Bagaimana jika <span class="math inline">\(Z\)</span> diganti <span class="math inline">\(\mathbf{R}\)</span>?</p></li>
+<li><p>Apakah <span class="math inline">\(U(20)\)</span> dan <span class="math inline">\(U(24)\)</span> isomorfik?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 32–37: Isomorfisma (2/3)</p>
+<ol start="32">
+<li><p>Misalkan <span class="math inline">\(G=\{a+b\sqrt2\mid a,b\text{ rasional}\}\)</span> dan <span class="math inline">\(H=\left\{\begin{bmatrix}a&amp;2b\\b&amp;a\end{bmatrix}\;\middle|\;a,b\text{ rasional}\right\}\)</span>. Tunjukkan bahwa <span class="math inline">\(G\approx H\)</span> terhadap penjumlahan. Tunjukkan pula bahwa <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> tertutup terhadap perkalian. Apakah isomorfisma Anda juga mengawetkan perkalian?</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(Z\)</span> tidak isomorfik dengan <span class="math inline">\(Q\)</span>, keduanya dengan penjumlahan.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(\mathbf{R}\)</span> dengan penjumlahan tidak isomorfik dengan <span class="math inline">\(\mathbf{R}^*\)</span> dengan perkalian.</p></li>
+<li><p>Misalkan <span class="math inline">\(H=\{\beta\in S_5\mid\beta(1)=1\}\)</span> dan <span class="math inline">\(K=\{\beta\in S_5\mid\beta(2)=2\}\)</span>. Buktikan bahwa <span class="math inline">\(H\approx K\)</span>. Apakah hal yang sama berlaku untuk <span class="math inline">\(S_n\)</span>, <span class="math inline">\(n\ge3\)</span>?</p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\(Z\)</span> mempunyai tak berhingga banyak subgrup yang isomorfik dengan <span class="math inline">\(Z\)</span>.</p></li>
+<li><p>Jelaskan mengapa <span class="math inline">\(S_8\)</span> memuat subgrup yang isomorfik dengan <span class="math inline">\(Z_{15}\)</span>, <span class="math inline">\(U(16)\)</span>, dan <span class="math inline">\(D_8\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 38–43: Isomorfisma (3/3)</p>
+<ol start="38">
+<li><p>Tunjukkan bahwa <span class="math inline">\(a\mapsto\log_{10}a\)</span> isomorfisma dari <span class="math inline">\(\mathbf{R}^+\)</span> dengan perkalian ke <span class="math inline">\(\mathbf{R}\)</span> dengan penjumlahan.</p></li>
+<li><p>Misalkan <span class="math display">\[M=\left\{\left[\begin{array}{rr}a&amp;-b\\b&amp;a\end{array}\right]\;\middle|\;a,b\in\mathbf{R}\right\}\]</span>. Buktikan bahwa <span class="math inline">\(\mathbf{C}\approx M\)</span> terhadap penjumlahan, dan <span class="math inline">\(\mathbf{C}^*\approx M^*\)</span> terhadap perkalian, dengan <span class="math inline">\(M^*\)</span> himpunan unsur tak nol <span class="math inline">\(M\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(\phi\)</span> dan <span class="math inline">\(\gamma\)</span> isomorfisma dari <span class="math inline">\(\langle a\rangle\)</span> ke suatu grup dan <span class="math inline">\(\phi(a)=\gamma(a)\)</span>. Buktikan bahwa <span class="math inline">\(\phi=\gamma\)</span>.</p></li>
+<li><p>Berikan tiga contoh grup berorde <span class="math inline">\(120\)</span> yang tidak saling isomorfik, beserta alasannya.</p></li>
+<li><p>Tuliskan permutasi yang bersesuaian dengan <span class="math inline">\(R_{90}\)</span> pada representasi reguler kiri <span class="math inline">\(D_4\)</span> dalam bentuk sikel.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(Q^*\)</span> dengan perkalian tidak isomorfik dengan <span class="math inline">\(Q\)</span> dengan penjumlahan.</p></li>
+</ol>
+</div>
