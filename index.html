@@ -38,6 +38,9 @@ svg.kq{display:block;height:auto;color:inherit}
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-th" viewBox="0 0 24 24"><path d="M16.2 11.4c-.3-2.6-1.9-4-4.4-4-1.6 0-3 .8-3.7 2.1"/><path d="M16.3 12.5c0 3.6-2.2 4.8-4.2 4.8-1.7 0-3-1-3-2.4 0-1.6 1.5-2.5 3.6-2.5 2.6 0 5.3 1 5.3 3.3 0 2.7-2.7 5.2-6.3 5.2C7 20.9 4 17.4 4 12S7 3.1 12 3.1c3.7 0 6.3 2 7.3 5.2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
   <filter id="dkf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.1250 0.2613 -0.9676 0 0.9020 -0.2812 -0.3230 -0.2153 0 0.8863 -0.7031 0.2033 -0.3001 0 0.8627 0 0 0 1 0"/></filter>
@@ -45,7 +48,7 @@ svg.kq{display:block;height:auto;color:inherit}
 
 <style>
 .top{background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
-@media(min-width:900px){.top{position:sticky;top:0}}
+.top{position:sticky;top:0}
 .top .in{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:44px}
 .brand svg.kq{width:156px}
@@ -58,12 +61,33 @@ svg.kq{display:block;height:auto;color:inherit}
 .menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;font:600 16px/1 "Source Sans 3",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
 .menu a:hover{background:var(--tint)}
 .menu a.on{background:var(--m);color:light-dark(#fff,#000000)}
-@media(max-width:820px){.menu{margin-inline-start:0;width:calc(100% + 16px);margin-inline-end:-16px;order:2}.tools{margin-inline-start:auto;order:1}}
+.tools .mnb{display:none}
+.brand svg.kq{width:clamp(100px,33vw,156px)}
+@media(max-width:960px){
+.top .in{gap:0 12px}.tools{margin-inline-start:auto;gap:6px}.tools .mnb{display:grid}
+.menu{display:none;order:3;width:100%;margin:0;padding-block:10px 2px;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+.top.buka .menu{display:grid}
+.menu a{justify-content:center;min-height:48px;border:1px solid var(--line)}
+}
+@media(max-width:360px){.brand svg.kq{width:96px}.top .in{gap:0 4px}.brand{gap:8px}.tools{gap:4px}.thb{width:42px}}
+.cari{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-width:none;height:min(640px,calc(100dvh - 24px));max-height:none;margin:12px auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.cari[open]{display:flex;flex-direction:column}
+.cari::backdrop{background:rgba(0,0,0,.55)}
+.cari-h{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.cari-h input::-webkit-search-cancel-button{display:none}
+.cari-h input{flex:1;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--gt);color:var(--ink);font-size:17px}
+#cari-n{margin:0;padding:10px 16px 6px}
+#cari-hasil{list-style:none;margin:0;padding:0 8px 12px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+#cari-hasil a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font:17px/1.35 "Source Sans 3",sans-serif}
+#cari-hasil a:hover,#cari-hasil a.aktif{background:var(--tint)}
+#cari-hasil b{font-weight:600}
+#cari-hasil .k{font-size:12.5px;font-weight:700;color:var(--g);align-self:start;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+#cari-hasil small{grid-column:1/-1;font-size:14px;color:var(--mut)}
 </style>
 <header class="top">
   <div class="in">
     <a class="brand" href="#beranda" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a>
-    <nav class="menu scroll" aria-label="Menu utama">
+    <nav class="menu" id="menu-u" aria-label="Menu utama">
       <a href="#beranda" class="on">Beranda</a>
       <a href="#perkuliahan">Perkuliahan</a>
       <a href="#riset">Riset</a>
@@ -71,9 +95,14 @@ svg.kq{display:block;height:auto;color:inherit}
       <a href="#onmipa">ONMIPA</a>
       <a href="#template">Template</a>
     </nav>
-    <div class="tools"><button type="button" class="thb" id="thm-b" aria-pressed="false" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button></div>
+    <div class="tools"><button type="button" class="thb" id="cari-b" aria-label="Cari materi" title="Cari materi"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="thb" id="thm-b" aria-pressed="false" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button><button type="button" class="thb mnb" id="menu-b" aria-expanded="false" aria-controls="menu-u" aria-label="Buka menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
   </div>
 </header>
+<dialog class="cari" id="cari" aria-label="Cari materi">
+  <div class="cari-h"><input type="search" id="cari-q" placeholder="Cari bab, definisi, teorema…" aria-label="Kata kunci" autocomplete="off" enterkeyhint="search"><button type="button" class="thb" id="cari-x" aria-label="Tutup pencarian"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="note" id="cari-n" aria-live="polite"></p>
+  <ol id="cari-hasil"></ol>
+</dialog>
 
 <main>
 <!-- ================= BERANDA ================= -->
@@ -175,21 +204,26 @@ svg.kq{display:block;height:auto;color:inherit}
 .band p{margin:0;color:light-dark(#f6e7e4,#d9d3c9);font-size:18px;text-align:justify;hyphens:auto}
 .band .crumb{font:600 15px "Source Sans 3",sans-serif;margin:0 0 10px;color:light-dark(#f0d9a0,#d6be82)}
 .band .crumb a{color:light-dark(#f0d9a0,#d6be82)}
-.intro-k{padding-top:36px}.intro-k p{margin:0 0 12px;text-align:justify;hyphens:auto}
-.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;padding-block:24px 44px}
-.mkc p.ref{font:14.5px/1.45 "Source Sans 3",sans-serif;color:var(--mut);margin:-4px 0 14px;padding:10px 12px;border-radius:10px;background:var(--gt);border:1px solid var(--line)}
-.mkc{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
-.mkc h2{font-size:32px;margin:0 0 8px}
-.mkc>p{margin:0 0 14px;color:var(--mut);text-align:left}
-.mkc details.dl{margin:0 0 20px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
-.mkc details.dl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 15px "Source Sans 3",sans-serif;color:var(--mh)}
-.mkc details.dl[open]{padding-bottom:8px}
-.mkc .ktr{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:40px;padding:0 14px;border-radius:999px;background:var(--gt);border:1px solid var(--line);font:600 15px "Source Sans 3",sans-serif;color:var(--ink);text-decoration:none;margin-bottom:14px}
-.mkc ol{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:2px}
-.mkc li a{display:flex;gap:12px;align-items:baseline;padding:9px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font:16px/1.3 "Source Sans 3",sans-serif}
-.mkc li a b{font:700 16px Fraunces,serif;color:var(--g);width:1.6em;flex:none}
-.mkc li a:hover{background:var(--tint)}
-.mkc .btn{align-self:flex-start;margin-top:auto}
+.mkw{padding-block:12px 48px}
+.mkh{font-size:22px;margin:28px 0 12px;display:flex;align-items:center;gap:14px;color:var(--mh)}
+.mkh::after{content:"";flex:1;height:1px;background:var(--line)}
+.mkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.mkt{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .15s,border-color .15s,box-shadow .15s}
+.mkt:hover{transform:translateY(-2px);border-color:var(--mh);box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.mkt .em{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:14px;background:light-dark(#800000,#2b2311);color:light-dark(#f4db91,#e3cb8c);font-size:21px}
+.mkt .em svg{width:38px;height:38px;fill:currentColor}
+.mkt .nm{display:flex;flex-direction:column;gap:2px;flex:1}
+.mkt .nm b{font:600 19px/1.25 Fraunces,serif}
+.mkt .nm small{font-size:15px;color:var(--mut)}
+.mkt::after{content:"›";font:400 28px/1 "Source Sans 3",sans-serif;color:var(--mut)}
+.mkd{max-width:860px;padding-block:24px 48px}
+.bl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bl li+li{border-top:1px solid var(--line)}
+.bl a{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;text-decoration:none;color:var(--ink);font:17px/1.35 "Source Sans 3",sans-serif}
+.bl a:hover{background:var(--tint)}
+.bl a b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:var(--gt);color:var(--g);font:700 16px Fraunces,serif}
+.bl a span{flex:1}
+.mkd p.ref{font:15px/1.5 "Source Sans 3",sans-serif;color:var(--mut);margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--gt);border:1px solid var(--line)}
 .lab{background:var(--gt);border-block:1px solid var(--line)}
 .lab .in{padding-block:40px}
 .lab h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 6px}
@@ -205,101 +239,23 @@ svg.kq{display:block;height:auto;color:inherit}
 </style>
 <div class="band"><div class="in">
   <h1>Perkuliahan</h1>
-  <p>Halaman ini memuat materi dua belas mata kuliah, yaitu Aljabar Abstrak I, Aljabar Abstrak II, Aljabar Linear Elementer, Analisis Kompleks, Analisis Real I, Analisis Real II, Kalkulus Diferensial, Kalkulus Integral, Kalkulus Vektor, Matematika Diskret, Teori Graf, dan Topologi. Aljabar Abstrak I dan II mengkaji struktur aljabar, yaitu grup dan ring; Aljabar Linear Elementer mengkaji sistem persamaan linear, matriks, ruang vektor, dan transformasi linear; Analisis Kompleks mengkaji fungsi peubah kompleks, terutama fungsi analitik beserta integral dan deretnya; Analisis Real I dan II membangun landasan kalkulus secara teliti, mulai dari bilangan real, limit, dan kekontinuan sampai integral serta barisan dan deret fungsi; Kalkulus Diferensial dan Kalkulus Integral mengkaji besaran yang berubah secara kontinu, yaitu laju perubahannya dan akumulasinya, beserta penerapannya; Kalkulus Vektor memperluas kalkulus tersebut ke fungsi beberapa peubah dan medan vektor; Matematika Diskret dan Teori Graf mengkaji objek diskret seperti himpunan berhingga, susunan, dan jaringan; sedangkan Topologi mengkaji sifat ruang yang tidak berubah oleh deformasi kontinu.</p>
+  <p style="text-align:left">Pilih mata kuliah untuk membuka daftar babnya.</p>
 </div></div>
-<div class="in">
-  <div class="intro-k">
-    <p>Materi setiap mata kuliah disusun dalam bentuk buku ajar. Setiap bab memuat pengantar, definisi, teorema beserta buktinya, contoh dengan pembahasan, dan soal latihan. Bab-bab disusun secara berurutan sehingga konsep pada suatu bab dibangun di atas konsep pada bab-bab sebelumnya.</p>
-    <p>Referensi utama setiap mata kuliah dicantumkan pada uraian mata kuliah di bawah ini. Pada akhir setiap bab dicantumkan rujukan bab atau subbab yang bersesuaian pada referensi tersebut.</p>
-  </div>
-  <div class="mk">
-    <div class="mkc">
-      <h2>Aljabar Abstrak I</h2>
-      <p>Mata kuliah ini membahas teori grup sebagai struktur aljabar yang paling mendasar. Pembahasan dimulai dari simetri dan definisi grup, berlanjut ke subgrup, grup siklik, grup permutasi, koset dan Teorema Lagrange, subgrup normal dan grup faktor, serta isomorfisme, homomorfisme, dan Teorema Isomorfisme Pertama, lalu ditutup dengan hasil kali langsung dan Teorema Fundamental Grup Abelian Hingga.</p>
-      <p class="ref">Referensi utama: J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Cengage Learning, 2017.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#aa-grup"><b>1</b>Grup</a></li><li><a href="#aa-subgrup"><b>2</b>Grup Hingga dan Subgrup</a></li><li><a href="#aa-grup-siklik"><b>3</b>Grup Siklik</a></li><li><a href="#aa-permutasi"><b>4</b>Grup Permutasi</a></li><li><a href="#aa-koset-lagrange"><b>5</b>Koset dan Teorema Lagrange</a></li><li><a href="#aa-subgrup-normal"><b>6</b>Subgrup Normal dan Grup Faktor</a></li><li><a href="#aa-isomorfisme"><b>7</b>Isomorfisme</a></li><li><a href="#aa-homomorfisme"><b>8</b>Homomorfisme</a></li><li><a href="#aa-hasil-kali-langsung"><b>9</b>Hasil Kali Langsung</a></li><li><a href="#aa-grup-abelian-hingga"><b>10</b>Teorema Fundamental Grup Abelian Hingga</a></li></ol></details>
-      <a class="btn mr" href="#aa-grup">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Aljabar Abstrak II</h2>
-      <p>Mata kuliah ini melanjutkan Aljabar Abstrak I dengan mempelajari ring, yaitu struktur yang memiliki penjumlahan dan perkalian. Pembahasan dimulai dari definisi ring, subring, daerah integral, lapangan, dan karakteristik, berlanjut ke ideal, ring faktor, ideal prima dan maksimal, serta homomorfisme ring dan lapangan pecahan, kemudian ke ring polinomial dan uji ketaktereduksian polinomial, lalu ditutup dengan unsur prima, daerah ideal utama, daerah faktorisasi tunggal, dan daerah Euclid.</p>
-      <p class="ref">Referensi utama: J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Cengage Learning, 2017.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#ab-ring"><b>1</b>Pengantar Ring</a></li><li><a href="#ab-daerah-integral"><b>2</b>Daerah Integral</a></li><li><a href="#ab-ideal"><b>3</b>Ideal dan Ring Faktor</a></li><li><a href="#ab-ideal-prima-maksimal"><b>4</b>Ideal Prima dan Ideal Maksimal</a></li><li><a href="#ab-homomorfisme-ring"><b>5</b>Homomorfisme Ring</a></li><li><a href="#ab-ring-polinomial"><b>6</b>Ring Polinomial</a></li><li><a href="#ab-uji-ketereduksian"><b>7</b>Uji Ketereduksian Polinomial</a></li><li><a href="#ab-faktorisasi-polinomial"><b>8</b>Polinomial Tak Tereduksi dan Faktorisasi Tunggal</a></li><li><a href="#ab-unsur-prima"><b>9</b>Unsur Prima dan Daerah Ideal Utama</a></li><li><a href="#ab-daerah-euclid"><b>10</b>Daerah Faktorisasi Tunggal dan Daerah Euclid</a></li></ol></details>
-      <a class="btn mr" href="#ab-ring">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Aljabar Linear Elementer</h2>
-      <p>Mata kuliah ini membahas sistem persamaan linear dan matriks sebagai alat untuk menyelesaikannya: eliminasi Gauss–Jordan, operasi dan jenis matriks, invers, serta determinan. Pembahasan berlanjut ke ruang vektor Euclid dan ruang vektor umum, subruang, kebebasan linear, basis dan dimensi, perubahan basis, ruang-ruang yang terkait dengan matriks, serta rank dan nolitas; kemudian ke ruang hasil kali dalam, keortogonalan, dan proses Gram–Schmidt; nilai eigen, diagonalisasi, dan diagonalisasi ortogonal; lalu ditutup dengan transformasi linear, kernel dan image, serta matriks transformasi.</p>
-      <p class="ref">Referensi utama: H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Wiley, 2014.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#al-spl"><b>1</b>Sistem Persamaan Linear</a></li><li><a href="#al-matriks"><b>2</b>Matriks, Operasi Matriks, dan Jenis Matriks</a></li><li><a href="#al-invers"><b>3</b>Invers Matriks</a></li><li><a href="#al-determinan"><b>4</b>Determinan</a></li><li><a href="#al-ruang-euclid"><b>5</b>Ruang Vektor Euclid</a></li><li><a href="#al-ruang-vektor"><b>6</b>Ruang Vektor Umum dan Subruang</a></li><li><a href="#al-bebas-linear"><b>7</b>Bebas Linear dan Kombinasi Linear</a></li><li><a href="#al-basis-dimensi"><b>8</b>Basis dan Dimensi</a></li><li><a href="#al-koordinat"><b>9</b>Vektor Koordinat dan Perubahan Basis</a></li><li><a href="#al-ruang-matriks"><b>10</b>Ruang Baris, Ruang Kolom, dan Ruang Solusi</a></li><li><a href="#al-rank-nolitas"><b>11</b>Rank dan Nolitas</a></li><li><a href="#al-hasil-kali-dalam"><b>12</b>Ruang Hasil Kali Dalam</a></li><li><a href="#al-gram-schmidt"><b>13</b>Sudut dan Keortogonalan; Proses Gram–Schmidt</a></li><li><a href="#al-nilai-eigen"><b>14</b>Nilai Eigen dan Vektor Eigen</a></li><li><a href="#al-diagonalisasi"><b>15</b>Diagonalisasi</a></li><li><a href="#al-diagonalisasi-ortogonal"><b>16</b>Matriks Ortogonal dan Diagonalisasi Ortogonal</a></li><li><a href="#al-transformasi-linear"><b>17</b>Transformasi Linear</a></li><li><a href="#al-kernel-image"><b>18</b>Kernel dan Image; Invers dan Komposisi</a></li><li><a href="#al-matriks-transformasi"><b>19</b>Matriks Transformasi</a></li></ol></details>
-      <a class="btn mr" href="#al-spl">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Analisis Kompleks</h2>
-      <p>Mata kuliah ini membahas fungsi dengan peubah kompleks. Pembahasan dimulai dari sistem bilangan kompleks, bentuk polar, dan akar bilangan kompleks, berlanjut ke fungsi kompleks sebagai pemetaan, fungsi elementer, limit, turunan, persamaan Cauchy–Riemann, dan fungsi harmonik; kemudian ke integral lintasan, Teorema Cauchy–Goursat, rumus integral Cauchy, Teorema Liouville, dan prinsip modulus maksimum; lalu ke barisan dan deret, deret Taylor, dan deret Laurent, dan ditutup dengan klasifikasi titik singular, Teorema Residu beserta penerapannya pada integral real, prinsip argumen, dan Teorema Rouché.</p>
-      <p class="ref">Referensi utama: C. Karim, Marjono, R. B. E. Wibowo, D. M. Mahanani, M. H. Khuluq, dan C. Y. Halim, <i>Analisis Kompleks</i>, UB Press, 2025.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#ak-bilangan-kompleks"><b>1</b>Sistem Bilangan Kompleks</a></li><li><a href="#ak-fungsi-kompleks"><b>2</b>Fungsi Kompleks</a></li><li><a href="#ak-fungsi-elementer"><b>3</b>Fungsi Elementer</a></li><li><a href="#ak-fungsi-analitik"><b>4</b>Fungsi Analitik</a></li><li><a href="#ak-integral-kompleks"><b>5</b>Integral Fungsi Kompleks</a></li><li><a href="#ak-teorema-integral"><b>6</b>Teorema Integral Fungsi Kompleks</a></li><li><a href="#ak-barisan-deret"><b>7</b>Barisan dan Deret Kompleks</a></li><li><a href="#ak-residu"><b>8</b>Residu dan Kutub</a></li></ol></details>
-      <a class="btn mr" href="#ak-bilangan-kompleks">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Analisis Real I</h2>
-      <p>Mata kuliah ini membangun landasan kalkulus secara teliti. Pembahasan dimulai dari sifat aljabar, urutan, dan kelengkapan bilangan real beserta penerapan sifat supremum, berlanjut ke barisan dan limitnya, barisan monoton, Teorema Bolzano–Weierstrass, kriteria Cauchy, dan pengantar deret; kemudian ke limit fungsi dan fungsi kontinu, termasuk sifat fungsi kontinu pada selang tertutup, kekontinuan seragam, dan fungsi monoton; lalu ditutup dengan turunan, Teorema Nilai Rata-rata, aturan L’Hôpital, dan Teorema Taylor.</p>
-      <p class="ref">Referensi utama: R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Wiley, 2011, Bab 2–6.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#ra-sifat-aljabar-urutan"><b>1</b>Sifat Aljabar, Sifat Urutan, dan Nilai Mutlak</a></li><li><a href="#ra-sifat-kelengkapan"><b>2</b>Sifat Kelengkapan dan Penerapannya</a></li><li><a href="#ra-selang"><b>3</b>Selang</a></li><li><a href="#ra-barisan-limit"><b>4</b>Barisan dan Teorema Limit</a></li><li><a href="#ra-barisan-monoton"><b>5</b>Barisan Monoton</a></li><li><a href="#ra-subbarisan"><b>6</b>Subbarisan dan Teorema Bolzano–Weierstrass</a></li><li><a href="#ra-kriteria-cauchy"><b>7</b>Kriteria Cauchy dan Barisan Divergen Sejati</a></li><li><a href="#ra-deret-tak-hingga"><b>8</b>Pengantar Deret Tak Hingga</a></li><li><a href="#ra-limit-fungsi"><b>9</b>Limit Fungsi</a></li><li><a href="#ra-teorema-limit-fungsi"><b>10</b>Teorema Limit dan Perluasan Konsep Limit</a></li><li><a href="#ra-fungsi-kontinu"><b>11</b>Fungsi Kontinu dan Kombinasinya</a></li><li><a href="#ra-kontinu-selang"><b>12</b>Fungsi Kontinu pada Selang</a></li><li><a href="#ra-kontinu-seragam"><b>13</b>Kekontinuan Seragam dan Gauge</a></li><li><a href="#ra-fungsi-monoton"><b>14</b>Fungsi Monoton dan Fungsi Invers</a></li><li><a href="#ra-turunan"><b>15</b>Turunan</a></li><li><a href="#ra-nilai-rata-rata"><b>16</b>Teorema Nilai Rata-rata</a></li><li><a href="#ra-lhopital"><b>17</b>Aturan L&#x27;Hôpital</a></li><li><a href="#ra-taylor"><b>18</b>Teorema Taylor</a></li></ol></details>
-      <a class="btn mr" href="#ra-sifat-aljabar-urutan">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Analisis Real II</h2>
-      <p>Mata kuliah ini melanjutkan Analisis Real I. Pembahasan dimulai dari integral Riemann, kelas fungsi yang terintegralkan, dan Teorema Dasar Kalkulus, berlanjut ke barisan fungsi, kekonvergenan seragam, dan pertukaran limit, termasuk definisi teliti fungsi eksponensial, logaritma, dan trigonometri; kemudian ke deret tak hingga, uji-uji kekonvergenan, dan deret pangkat; lalu ditutup dengan sekilas topologi garis real, himpunan kompak, dan ruang metrik.</p>
-      <p class="ref">Referensi utama: R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Wiley, 2011, Bab 7–9 dan 11.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#rb-integral-riemann"><b>1</b>Integral Riemann</a></li><li><a href="#rb-terintegralkan-riemann"><b>2</b>Fungsi Terintegralkan Riemann</a></li><li><a href="#rb-teorema-dasar"><b>3</b>Teorema Dasar Kalkulus</a></li><li><a href="#rb-konvergen-seragam"><b>4</b>Kekonvergenan Titik demi Titik dan Seragam</a></li><li><a href="#rb-pertukaran-limit"><b>5</b>Pertukaran Limit</a></li><li><a href="#rb-eksponensial-logaritma"><b>6</b>Fungsi Eksponensial, Logaritma, dan Trigonometri</a></li><li><a href="#rb-konvergen-mutlak"><b>7</b>Kekonvergenan Mutlak</a></li><li><a href="#rb-uji-mutlak"><b>8</b>Uji Kekonvergenan Deret</a></li><li><a href="#rb-deret-fungsi"><b>9</b>Deret Fungsi</a></li><li><a href="#rb-himpunan-buka-tutup"><b>10</b>Himpunan Buka dan Himpunan Tutup</a></li><li><a href="#rb-himpunan-kompak"><b>11</b>Himpunan Kompak dan Fungsi Kontinu</a></li><li><a href="#rb-ruang-metrik"><b>12</b>Ruang Metrik</a></li></ol></details>
-      <a class="btn mr" href="#rb-integral-riemann">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Kalkulus Diferensial</h2>
-      <p>Mata kuliah ini membahas laju perubahan fungsi beserta penerapannya. Pembahasan dimulai dari sistem bilangan real, fungsi, limit, dan kekontinuan, berlanjut ke turunan dan aturan-aturannya, laju berkaitan, nilai ekstrem, kemonotonan, kecekungan, sketsa grafik, dan optimisasi, kemudian ke fungsi eksponensial, logaritma, hiperbolik, dan bentuk tak tentu, lalu ditutup dengan barisan, deret, uji kekonvergenan, deret pangkat, dan deret Taylor.</p>
-      <p class="ref">Referensi utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Pearson, 2018.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#kd-bilangan-real"><b>1</b>Sistem Bilangan Real dan Pertidaksamaan</a></li><li><a href="#kd-fungsi"><b>2</b>Fungsi</a></li><li><a href="#kd-transformasi"><b>3</b>Transformasi Fungsi</a></li><li><a href="#kd-limit"><b>4</b>Limit</a></li><li><a href="#kd-kekontinuan"><b>5</b>Kekontinuan</a></li><li><a href="#kd-asimtot"><b>6</b>Asimtot</a></li><li><a href="#kd-turunan"><b>7</b>Turunan</a></li><li><a href="#kd-aturan-rantai"><b>8</b>Aturan Rantai</a></li><li><a href="#kd-laju-berkaitan"><b>9</b>Laju Berkaitan</a></li><li><a href="#kd-nilai-ekstrem"><b>10</b>Nilai Ekstrem</a></li><li><a href="#kd-monoton-cekung"><b>11</b>Kemonotonan dan Kecekungan</a></li><li><a href="#kd-sketsa-optimisasi"><b>12</b>Sketsa dan Optimisasi</a></li><li><a href="#kd-eksponen-logaritma"><b>13</b>Eksponen dan Logaritma</a></li><li><a href="#kd-hiperbolik"><b>14</b>Hiperbolik</a></li><li><a href="#kd-tak-tentu"><b>15</b>Bentuk Tak Tentu</a></li><li><a href="#kd-barisan-deret"><b>16</b>Barisan dan Deret</a></li><li><a href="#kd-uji-konvergensi"><b>17</b>Uji Kekonvergenan</a></li><li><a href="#kd-deret-pangkat"><b>18</b>Deret Pangkat</a></li><li><a href="#kd-deret-taylor"><b>19</b>Deret Taylor</a></li></ol></details>
-      <a class="btn mr" href="#kd-bilangan-real">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Kalkulus Integral</h2>
-      <p>Mata kuliah ini membahas integral sebagai kebalikan diferensiasi sekaligus sebagai alat menghitung akumulasi. Pembahasan dimulai dari antiturunan dan jumlah berhingga, berlanjut ke integral tertentu dan Teorema Fundamental Kalkulus, penerapan integral untuk luas, volume, panjang kurva, luas permukaan, kerja, dan pusat massa, lalu ditutup dengan teknik integrasi, termasuk substitusi trigonometri, dan integral tak wajar.</p>
-      <p class="ref">Referensi utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Pearson, 2018.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#ki-antiturunan"><b>1</b>Antiturunan</a></li><li><a href="#ki-jumlah-berhingga"><b>2</b>Jumlah Berhingga</a></li><li><a href="#ki-integral-tentu"><b>3</b>Integral Tertentu</a></li><li><a href="#ki-tfk"><b>4</b>Teorema Fundamental Kalkulus</a></li><li><a href="#ki-integral-tak-tentu"><b>5</b>Integral Tak Tentu</a></li><li><a href="#ki-substitusi"><b>6</b>Metode Substitusi</a></li><li><a href="#ki-luas-dua-kurva"><b>7</b>Luas Daerah di antara Dua Kurva</a></li><li><a href="#ki-volume-irisan"><b>8</b>Volume dengan Irisan Melintang</a></li><li><a href="#ki-volume-kulit"><b>9</b>Volume dengan Kulit Tabung</a></li><li><a href="#ki-panjang-kurva"><b>10</b>Panjang Kurva</a></li><li><a href="#ki-luas-permukaan"><b>11</b>Luas Permukaan Benda Putar</a></li><li><a href="#ki-kerja-fluida"><b>12</b>Kerja dan Gaya Fluida</a></li><li><a href="#ki-momen"><b>13</b>Momen dan Pusat Massa</a></li><li><a href="#ki-rumus-dasar"><b>14</b>Rumus Integrasi Dasar</a></li><li><a href="#ki-parsial"><b>15</b>Integral Parsial</a></li><li><a href="#ki-trigonometri"><b>16</b>Integral Fungsi Trigonometri</a></li><li><a href="#ki-substitusi-trig"><b>17</b>Substitusi Trigonometri</a></li><li><a href="#ki-rasional"><b>18</b>Integral Fungsi Rasional</a></li><li><a href="#ki-tak-wajar"><b>19</b>Integral Tak Wajar</a></li></ol></details>
-      <a class="btn mr" href="#ki-antiturunan">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Kalkulus Vektor</h2>
-      <p>Kalkulus Vektor memperluas turunan dan integral ke fungsi beberapa peubah dan medan vektor. Pembahasan dimulai dari kurva di ruang, lalu turunan parsial, aturan rantai, gradien dan teorema Taylor, optimisasi, serta teorema fungsi implisit dan invers, berlanjut ke medan vektor dan integral lipat, kemudian integral garis dan integral permukaan, serta ditutup dengan teorema Green, Stokes, dan divergensi.</p>
-      <p class="ref">Referensi utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Pearson, 2018; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, W. H. Freeman, 2012.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#kv-kurva"><b>1</b>Kurva di Ruang, Panjang Busur, dan Kelengkungan</a></li><li><a href="#kv-fungsi-peubah"><b>2</b>Fungsi Beberapa Peubah, Limit, dan Kekontinuan</a></li><li><a href="#kv-turunan-parsial"><b>3</b>Turunan Parsial dan Keterdiferensialan</a></li><li><a href="#kv-aturan-rantai"><b>4</b>Aturan Rantai</a></li><li><a href="#kv-gradien"><b>5</b>Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor</a></li><li><a href="#kv-ekstrem"><b>6</b>Nilai Ekstrem dan Titik Pelana</a></li><li><a href="#kv-lagrange"><b>7</b>Pengali Lagrange</a></li><li><a href="#kv-implisit"><b>8</b>Teorema Fungsi Implisit dan Teorema Fungsi Invers</a></li><li><a href="#kv-medan-vektor"><b>9</b>Medan Vektor, Divergensi, dan Curl</a></li><li><a href="#kv-integral-dua"><b>10</b>Integral Lipat Dua</a></li><li><a href="#kv-integral-tiga"><b>11</b>Integral Lipat Tiga</a></li><li><a href="#kv-ganti-peubah"><b>12</b>Penggantian Peubah dalam Integral Lipat</a></li><li><a href="#kv-penerapan"><b>13</b>Penerapan Integral Lipat dan Integral Tak Wajar</a></li><li><a href="#kv-integral-garis"><b>14</b>Integral Lintasan dan Integral Garis</a></li><li><a href="#kv-permukaan"><b>15</b>Permukaan Terparameter dan Luas Permukaan</a></li><li><a href="#kv-integral-permukaan"><b>16</b>Integral Permukaan</a></li><li><a href="#kv-green"><b>17</b>Teorema Green dan Medan Konservatif</a></li><li><a href="#kv-stokes"><b>18</b>Teorema Stokes</a></li><li><a href="#kv-divergensi"><b>19</b>Teorema Divergensi dan Bentuk Diferensial</a></li></ol></details>
-      <a class="btn mr" href="#kv-kurva">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Matematika Diskret</h2>
-      <p>Mata kuliah ini membahas kombinatorika enumeratif, yaitu teknik menentukan banyak objek tanpa mendaftarkannya satu per satu. Pembahasan dimulai dari aturan perkalian dan penjumlahan, berlanjut ke permutasi, kombinasi, dan koefisien binomial, lalu ke alat yang lebih kuat: prinsip sarang merpati, fungsi pembangkit, relasi rekurensi, dan prinsip inklusi–eksklusi.</p>
-      <p class="ref">Referensi utama: K. H. Rosen, <i>Discrete Mathematics and Its Applications</i>, edisi ke-8, McGraw-Hill, 2019; C. C. Chen dan K. M. Koh, <i>Principles and Techniques in Combinatorics</i>, World Scientific, 1992.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#md-pencacahan"><b>1</b>Dasar Pencacahan</a></li><li><a href="#md-permutasi"><b>2</b>Permutasi dan Kombinasi</a></li><li><a href="#md-binomial"><b>3</b>Koefisien Binomial</a></li><li><a href="#md-sarang"><b>4</b>Prinsip Sarang Merpati</a></li><li><a href="#md-fp"><b>5</b>Fungsi Pembangkit</a></li><li><a href="#md-aplikasi-fp"><b>6</b>Aplikasi Fungsi Pembangkit</a></li><li><a href="#md-rrlh"><b>7</b>Relasi Rekurensi Linear Homogen</a></li><li><a href="#md-rrln"><b>8</b>Relasi Rekurensi Linear Nonhomogen</a></li><li><a href="#md-rrfp"><b>9</b>Relasi Rekurensi dengan Fungsi Pembangkit</a></li><li><a href="#md-srr"><b>10</b>Sistem Relasi Rekurensi</a></li><li><a href="#md-pie"><b>11</b>Prinsip Inklusi dan Eksklusi</a></li><li><a href="#md-gpie"><b>12</b>Generalisasi Prinsip Inklusi dan Eksklusi</a></li></ol></details>
-      <a class="btn mr" href="#md-pencacahan">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Teori Graf</h2>
-      <p>Graf adalah struktur yang terdiri atas titik dan sisi, model matematis untuk jaringan jalan, relasi sosial, jadwal, hingga rangkaian listrik. Mata kuliah ini membahas konsep dasar, derajat dan isomorfisme, pohon dan lintasan terpendek, konektivitas, graf Euler dan Hamilton, keplanaran, pewarnaan, penjodohan, graf berarah, serta jaringan dan aliran maksimum.</p>
-      <p class="ref">Referensi utama: G. Chartrand dan P. Zhang, <i>A First Course in Graph Theory</i>, Dover, 2012; S. M. Cioabă dan M. R. Murty, <i>A First Course in Graph Theory and Combinatorics</i>, edisi ke-2, Springer, 2022.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#tg-graf"><b>1</b>Konsep Dasar Graf</a></li><li><a href="#tg-derajat"><b>2</b>Derajat, Matriks, dan Isomorfisme</a></li><li><a href="#tg-pohon"><b>3</b>Pohon</a></li><li><a href="#tg-konektivitas"><b>4</b>Konektivitas</a></li><li><a href="#tg-ketelusuran"><b>5</b>Graf Euler dan Graf Hamilton</a></li><li><a href="#tg-keplanaran"><b>6</b>Graf Planar</a></li><li><a href="#tg-pewarnaan"><b>7</b>Pewarnaan Graf</a></li><li><a href="#tg-penjodohan"><b>8</b>Penjodohan</a></li><li><a href="#tg-digraf"><b>9</b>Graf Berarah</a></li><li><a href="#tg-jaringan"><b>10</b>Jaringan</a></li></ol></details>
-      <a class="btn mr" href="#tg-graf">Mulai dari Bab 1</a>
-    </div>
-    <div class="mkc">
-      <h2>Topologi</h2>
-      <p>Topologi mempelajari sifat ruang yang tidak berubah oleh deformasi kontinu. Pembahasan dimulai dari himpunan dan relasi, lalu ruang topologi, basis dan subbasis, topologi urutan, hasil kali, dan subruang, himpunan tutup, closure, dan titik limit, fungsi kontinu dan homeomorfisma, topologi metrik, serta ditutup dengan topologi hasil bagi.</p>
-      <p class="ref">Referensi utama: J. R. Munkres, <i>Topology</i>, edisi ke-2, Prentice Hall, 2000.</p>
-      <details class="dl"><summary>Daftar bab</summary><ol><li><a href="#tp-himpunan-relasi"><b>1</b>Himpunan dan Relasi</a></li><li><a href="#tp-ruang-topologi"><b>2</b>Ruang Topologi</a></li><li><a href="#tp-basis-subbasis"><b>3</b>Basis dan Subbasis</a></li><li><a href="#tp-urutan-hasil-kali"><b>4</b>Topologi Urutan dan Hasil Kali</a></li><li><a href="#tp-subruang"><b>5</b>Topologi Subruang</a></li><li><a href="#tp-himpunan-tutup"><b>6</b>Himpunan Tutup, Interior, dan Closure</a></li><li><a href="#tp-titik-limit"><b>7</b>Titik Limit dan Ruang Hausdorff</a></li><li><a href="#tp-fungsi-kontinu"><b>8</b>Fungsi Kontinu</a></li><li><a href="#tp-homeomorfisma"><b>9</b>Homeomorfisma</a></li><li><a href="#tp-hasil-kali"><b>10</b>Topologi Hasil Kali Umum</a></li><li><a href="#tp-metrik"><b>11</b>Topologi Metrik</a></li><li><a href="#tp-kontinu-metrik"><b>12</b>Kekontinuan di Ruang Metrik</a></li><li><a href="#tp-hasil-bagi"><b>13</b>Topologi Hasil Bagi</a></li></ol></details>
-      <a class="btn mr" href="#tp-himpunan-relasi">Mulai dari Bab 1</a>
-    </div>
-  </div>
-</div>
+<div class="in mkw"><h2 class="mkh">Kalkulus</h2><div class="mkg"><a class="mkt" href="#mk-kd"><span class="em" aria-hidden="true">$\frac{dy}{dx}$</span><span class="nm"><b>Kalkulus Diferensial</b><small>19 bab</small></span></a><a class="mkt" href="#mk-ki"><span class="em" aria-hidden="true">$\int$</span><span class="nm"><b>Kalkulus Integral</b><small>19 bab</small></span></a><a class="mkt" href="#mk-kv"><span class="em" aria-hidden="true">$\nabla$</span><span class="nm"><b>Kalkulus Vektor</b><small>19 bab</small></span></a></div><h2 class="mkh">Aljabar</h2><div class="mkg"><a class="mkt" href="#mk-al"><span class="em" aria-hidden="true">$A\mathbf{x}$</span><span class="nm"><b>Aljabar Linear Elementer</b><small>19 bab</small></span></a><a class="mkt" href="#mk-aa"><span class="em" aria-hidden="true">$G$</span><span class="nm"><b>Aljabar Abstrak I</b><small>10 bab</small></span></a><a class="mkt" href="#mk-ab"><span class="em" aria-hidden="true">$R[x]$</span><span class="nm"><b>Aljabar Abstrak II</b><small>10 bab</small></span></a></div><h2 class="mkh">Analisis dan Topologi</h2><div class="mkg"><a class="mkt" href="#mk-ra"><span class="em" aria-hidden="true">$\varepsilon$</span><span class="nm"><b>Analisis Real I</b><small>18 bab</small></span></a><a class="mkt" href="#mk-rb"><span class="em" aria-hidden="true">$\sum$</span><span class="nm"><b>Analisis Real II</b><small>12 bab</small></span></a><a class="mkt" href="#mk-ak"><span class="em" aria-hidden="true">$\mathbb{C}$</span><span class="nm"><b>Analisis Kompleks</b><small>8 bab</small></span></a><a class="mkt" href="#mk-tp"><span class="em" aria-hidden="true">$\tau$</span><span class="nm"><b>Topologi</b><small>13 bab</small></span></a></div><h2 class="mkh">Matematika Diskret dan Graf</h2><div class="mkg"><a class="mkt" href="#mk-md"><span class="em" aria-hidden="true">$\binom{n}{k}$</span><span class="nm"><b>Matematika Diskret</b><small>12 bab</small></span></a><a class="mkt" href="#mk-tg"><span class="em" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 6 30h28L20 6Zm0 0v16M6 30l14-8 14 8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="6" r="3.6"/><circle cx="6" cy="30" r="3.6"/><circle cx="34" cy="30" r="3.6"/><circle cx="20" cy="22" r="3.6"/></svg></span><span class="nm"><b>Teori Graf</b><small>10 bab</small></span></a></div></div>
 </section>
+
+<section class="page mkp" data-p="mk-kd" data-title="Kalkulus Diferensial"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Kalkulus Diferensial</h1><p>19 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#kd-bilangan-real"><b>1</b><span>Sistem Bilangan Real dan Pertidaksamaan</span></a></li><li><a href="#kd-fungsi"><b>2</b><span>Fungsi</span></a></li><li><a href="#kd-transformasi"><b>3</b><span>Transformasi Fungsi</span></a></li><li><a href="#kd-limit"><b>4</b><span>Limit</span></a></li><li><a href="#kd-kekontinuan"><b>5</b><span>Kekontinuan</span></a></li><li><a href="#kd-asimtot"><b>6</b><span>Asimtot</span></a></li><li><a href="#kd-turunan"><b>7</b><span>Turunan</span></a></li><li><a href="#kd-aturan-rantai"><b>8</b><span>Aturan Rantai</span></a></li><li><a href="#kd-laju-berkaitan"><b>9</b><span>Laju Berkaitan</span></a></li><li><a href="#kd-nilai-ekstrem"><b>10</b><span>Nilai Ekstrem</span></a></li><li><a href="#kd-monoton-cekung"><b>11</b><span>Kemonotonan dan Kecekungan</span></a></li><li><a href="#kd-sketsa-optimisasi"><b>12</b><span>Sketsa dan Optimisasi</span></a></li><li><a href="#kd-eksponen-logaritma"><b>13</b><span>Eksponen dan Logaritma</span></a></li><li><a href="#kd-hiperbolik"><b>14</b><span>Hiperbolik</span></a></li><li><a href="#kd-tak-tentu"><b>15</b><span>Bentuk Tak Tentu</span></a></li><li><a href="#kd-barisan-deret"><b>16</b><span>Barisan dan Deret</span></a></li><li><a href="#kd-uji-konvergensi"><b>17</b><span>Uji Kekonvergenan</span></a></li><li><a href="#kd-deret-pangkat"><b>18</b><span>Deret Pangkat</span></a></li><li><a href="#kd-deret-taylor"><b>19</b><span>Deret Taylor</span></a></li></ol><p class="ref"><b>Referensi utama.</b> J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Pearson, 2018.</p></div></section>
+<section class="page mkp" data-p="mk-ki" data-title="Kalkulus Integral"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Kalkulus Integral</h1><p>19 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#ki-antiturunan"><b>1</b><span>Antiturunan</span></a></li><li><a href="#ki-jumlah-berhingga"><b>2</b><span>Jumlah Berhingga</span></a></li><li><a href="#ki-integral-tentu"><b>3</b><span>Integral Tertentu</span></a></li><li><a href="#ki-tfk"><b>4</b><span>Teorema Fundamental Kalkulus</span></a></li><li><a href="#ki-integral-tak-tentu"><b>5</b><span>Integral Tak Tentu</span></a></li><li><a href="#ki-substitusi"><b>6</b><span>Metode Substitusi</span></a></li><li><a href="#ki-luas-dua-kurva"><b>7</b><span>Luas Daerah di antara Dua Kurva</span></a></li><li><a href="#ki-volume-irisan"><b>8</b><span>Volume dengan Irisan Melintang</span></a></li><li><a href="#ki-volume-kulit"><b>9</b><span>Volume dengan Kulit Tabung</span></a></li><li><a href="#ki-panjang-kurva"><b>10</b><span>Panjang Kurva</span></a></li><li><a href="#ki-luas-permukaan"><b>11</b><span>Luas Permukaan Benda Putar</span></a></li><li><a href="#ki-kerja-fluida"><b>12</b><span>Kerja dan Gaya Fluida</span></a></li><li><a href="#ki-momen"><b>13</b><span>Momen dan Pusat Massa</span></a></li><li><a href="#ki-rumus-dasar"><b>14</b><span>Rumus Integrasi Dasar</span></a></li><li><a href="#ki-parsial"><b>15</b><span>Integral Parsial</span></a></li><li><a href="#ki-trigonometri"><b>16</b><span>Integral Fungsi Trigonometri</span></a></li><li><a href="#ki-substitusi-trig"><b>17</b><span>Substitusi Trigonometri</span></a></li><li><a href="#ki-rasional"><b>18</b><span>Integral Fungsi Rasional</span></a></li><li><a href="#ki-tak-wajar"><b>19</b><span>Integral Tak Wajar</span></a></li></ol><p class="ref"><b>Referensi utama.</b> J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Pearson, 2018.</p></div></section>
+<section class="page mkp" data-p="mk-kv" data-title="Kalkulus Vektor"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Kalkulus Vektor</h1><p>19 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#kv-kurva"><b>1</b><span>Kurva di Ruang, Panjang Busur, dan Kelengkungan</span></a></li><li><a href="#kv-fungsi-peubah"><b>2</b><span>Fungsi Beberapa Peubah, Limit, dan Kekontinuan</span></a></li><li><a href="#kv-turunan-parsial"><b>3</b><span>Turunan Parsial dan Keterdiferensialan</span></a></li><li><a href="#kv-aturan-rantai"><b>4</b><span>Aturan Rantai</span></a></li><li><a href="#kv-gradien"><b>5</b><span>Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor</span></a></li><li><a href="#kv-ekstrem"><b>6</b><span>Nilai Ekstrem dan Titik Pelana</span></a></li><li><a href="#kv-lagrange"><b>7</b><span>Pengali Lagrange</span></a></li><li><a href="#kv-implisit"><b>8</b><span>Teorema Fungsi Implisit dan Teorema Fungsi Invers</span></a></li><li><a href="#kv-medan-vektor"><b>9</b><span>Medan Vektor, Divergensi, dan Curl</span></a></li><li><a href="#kv-integral-dua"><b>10</b><span>Integral Lipat Dua</span></a></li><li><a href="#kv-integral-tiga"><b>11</b><span>Integral Lipat Tiga</span></a></li><li><a href="#kv-ganti-peubah"><b>12</b><span>Penggantian Peubah dalam Integral Lipat</span></a></li><li><a href="#kv-penerapan"><b>13</b><span>Penerapan Integral Lipat dan Integral Tak Wajar</span></a></li><li><a href="#kv-integral-garis"><b>14</b><span>Integral Lintasan dan Integral Garis</span></a></li><li><a href="#kv-permukaan"><b>15</b><span>Permukaan Terparameter dan Luas Permukaan</span></a></li><li><a href="#kv-integral-permukaan"><b>16</b><span>Integral Permukaan</span></a></li><li><a href="#kv-green"><b>17</b><span>Teorema Green dan Medan Konservatif</span></a></li><li><a href="#kv-stokes"><b>18</b><span>Teorema Stokes</span></a></li><li><a href="#kv-divergensi"><b>19</b><span>Teorema Divergensi dan Bentuk Diferensial</span></a></li></ol><p class="ref"><b>Referensi utama.</b> J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Pearson, 2018; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, W. H. Freeman, 2012.</p></div></section>
+<section class="page mkp" data-p="mk-al" data-title="Aljabar Linear Elementer"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Aljabar Linear Elementer</h1><p>19 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#al-spl"><b>1</b><span>Sistem Persamaan Linear</span></a></li><li><a href="#al-matriks"><b>2</b><span>Matriks, Operasi Matriks, dan Jenis Matriks</span></a></li><li><a href="#al-invers"><b>3</b><span>Invers Matriks</span></a></li><li><a href="#al-determinan"><b>4</b><span>Determinan</span></a></li><li><a href="#al-ruang-euclid"><b>5</b><span>Ruang Vektor Euclid</span></a></li><li><a href="#al-ruang-vektor"><b>6</b><span>Ruang Vektor Umum dan Subruang</span></a></li><li><a href="#al-bebas-linear"><b>7</b><span>Bebas Linear dan Kombinasi Linear</span></a></li><li><a href="#al-basis-dimensi"><b>8</b><span>Basis dan Dimensi</span></a></li><li><a href="#al-koordinat"><b>9</b><span>Vektor Koordinat dan Perubahan Basis</span></a></li><li><a href="#al-ruang-matriks"><b>10</b><span>Ruang Baris, Ruang Kolom, dan Ruang Solusi</span></a></li><li><a href="#al-rank-nolitas"><b>11</b><span>Rank dan Nolitas</span></a></li><li><a href="#al-hasil-kali-dalam"><b>12</b><span>Ruang Hasil Kali Dalam</span></a></li><li><a href="#al-gram-schmidt"><b>13</b><span>Sudut dan Keortogonalan; Proses Gram–Schmidt</span></a></li><li><a href="#al-nilai-eigen"><b>14</b><span>Nilai Eigen dan Vektor Eigen</span></a></li><li><a href="#al-diagonalisasi"><b>15</b><span>Diagonalisasi</span></a></li><li><a href="#al-diagonalisasi-ortogonal"><b>16</b><span>Matriks Ortogonal dan Diagonalisasi Ortogonal</span></a></li><li><a href="#al-transformasi-linear"><b>17</b><span>Transformasi Linear</span></a></li><li><a href="#al-kernel-image"><b>18</b><span>Kernel dan Image; Invers dan Komposisi</span></a></li><li><a href="#al-matriks-transformasi"><b>19</b><span>Matriks Transformasi</span></a></li></ol><p class="ref"><b>Referensi utama.</b> H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Wiley, 2014.</p></div></section>
+<section class="page mkp" data-p="mk-aa" data-title="Aljabar Abstrak I"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Aljabar Abstrak I</h1><p>10 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#aa-grup"><b>1</b><span>Grup</span></a></li><li><a href="#aa-subgrup"><b>2</b><span>Grup Hingga dan Subgrup</span></a></li><li><a href="#aa-grup-siklik"><b>3</b><span>Grup Siklik</span></a></li><li><a href="#aa-permutasi"><b>4</b><span>Grup Permutasi</span></a></li><li><a href="#aa-koset-lagrange"><b>5</b><span>Koset dan Teorema Lagrange</span></a></li><li><a href="#aa-subgrup-normal"><b>6</b><span>Subgrup Normal dan Grup Faktor</span></a></li><li><a href="#aa-isomorfisme"><b>7</b><span>Isomorfisme</span></a></li><li><a href="#aa-homomorfisme"><b>8</b><span>Homomorfisme</span></a></li><li><a href="#aa-hasil-kali-langsung"><b>9</b><span>Hasil Kali Langsung</span></a></li><li><a href="#aa-grup-abelian-hingga"><b>10</b><span>Teorema Fundamental Grup Abelian Hingga</span></a></li></ol><p class="ref"><b>Referensi utama.</b> J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Cengage Learning, 2017.</p></div></section>
+<section class="page mkp" data-p="mk-ab" data-title="Aljabar Abstrak II"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Aljabar Abstrak II</h1><p>10 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#ab-ring"><b>1</b><span>Pengantar Ring</span></a></li><li><a href="#ab-daerah-integral"><b>2</b><span>Daerah Integral</span></a></li><li><a href="#ab-ideal"><b>3</b><span>Ideal dan Ring Faktor</span></a></li><li><a href="#ab-ideal-prima-maksimal"><b>4</b><span>Ideal Prima dan Ideal Maksimal</span></a></li><li><a href="#ab-homomorfisme-ring"><b>5</b><span>Homomorfisme Ring</span></a></li><li><a href="#ab-ring-polinomial"><b>6</b><span>Ring Polinomial</span></a></li><li><a href="#ab-uji-ketereduksian"><b>7</b><span>Uji Ketereduksian Polinomial</span></a></li><li><a href="#ab-faktorisasi-polinomial"><b>8</b><span>Polinomial Tak Tereduksi dan Faktorisasi Tunggal</span></a></li><li><a href="#ab-unsur-prima"><b>9</b><span>Unsur Prima dan Daerah Ideal Utama</span></a></li><li><a href="#ab-daerah-euclid"><b>10</b><span>Daerah Faktorisasi Tunggal dan Daerah Euclid</span></a></li></ol><p class="ref"><b>Referensi utama.</b> J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Cengage Learning, 2017.</p></div></section>
+<section class="page mkp" data-p="mk-ra" data-title="Analisis Real I"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Analisis Real I</h1><p>18 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#ra-sifat-aljabar-urutan"><b>1</b><span>Sifat Aljabar, Sifat Urutan, dan Nilai Mutlak</span></a></li><li><a href="#ra-sifat-kelengkapan"><b>2</b><span>Sifat Kelengkapan dan Penerapannya</span></a></li><li><a href="#ra-selang"><b>3</b><span>Selang</span></a></li><li><a href="#ra-barisan-limit"><b>4</b><span>Barisan dan Teorema Limit</span></a></li><li><a href="#ra-barisan-monoton"><b>5</b><span>Barisan Monoton</span></a></li><li><a href="#ra-subbarisan"><b>6</b><span>Subbarisan dan Teorema Bolzano–Weierstrass</span></a></li><li><a href="#ra-kriteria-cauchy"><b>7</b><span>Kriteria Cauchy dan Barisan Divergen Sejati</span></a></li><li><a href="#ra-deret-tak-hingga"><b>8</b><span>Pengantar Deret Tak Hingga</span></a></li><li><a href="#ra-limit-fungsi"><b>9</b><span>Limit Fungsi</span></a></li><li><a href="#ra-teorema-limit-fungsi"><b>10</b><span>Teorema Limit dan Perluasan Konsep Limit</span></a></li><li><a href="#ra-fungsi-kontinu"><b>11</b><span>Fungsi Kontinu dan Kombinasinya</span></a></li><li><a href="#ra-kontinu-selang"><b>12</b><span>Fungsi Kontinu pada Selang</span></a></li><li><a href="#ra-kontinu-seragam"><b>13</b><span>Kekontinuan Seragam dan Gauge</span></a></li><li><a href="#ra-fungsi-monoton"><b>14</b><span>Fungsi Monoton dan Fungsi Invers</span></a></li><li><a href="#ra-turunan"><b>15</b><span>Turunan</span></a></li><li><a href="#ra-nilai-rata-rata"><b>16</b><span>Teorema Nilai Rata-rata</span></a></li><li><a href="#ra-lhopital"><b>17</b><span>Aturan L&#x27;Hôpital</span></a></li><li><a href="#ra-taylor"><b>18</b><span>Teorema Taylor</span></a></li></ol><p class="ref"><b>Referensi utama.</b> R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Wiley, 2011, Bab 2–6.</p></div></section>
+<section class="page mkp" data-p="mk-rb" data-title="Analisis Real II"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Analisis Real II</h1><p>12 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#rb-integral-riemann"><b>1</b><span>Integral Riemann</span></a></li><li><a href="#rb-terintegralkan-riemann"><b>2</b><span>Fungsi Terintegralkan Riemann</span></a></li><li><a href="#rb-teorema-dasar"><b>3</b><span>Teorema Dasar Kalkulus</span></a></li><li><a href="#rb-konvergen-seragam"><b>4</b><span>Kekonvergenan Titik demi Titik dan Seragam</span></a></li><li><a href="#rb-pertukaran-limit"><b>5</b><span>Pertukaran Limit</span></a></li><li><a href="#rb-eksponensial-logaritma"><b>6</b><span>Fungsi Eksponensial, Logaritma, dan Trigonometri</span></a></li><li><a href="#rb-konvergen-mutlak"><b>7</b><span>Kekonvergenan Mutlak</span></a></li><li><a href="#rb-uji-mutlak"><b>8</b><span>Uji Kekonvergenan Deret</span></a></li><li><a href="#rb-deret-fungsi"><b>9</b><span>Deret Fungsi</span></a></li><li><a href="#rb-himpunan-buka-tutup"><b>10</b><span>Himpunan Buka dan Himpunan Tutup</span></a></li><li><a href="#rb-himpunan-kompak"><b>11</b><span>Himpunan Kompak dan Fungsi Kontinu</span></a></li><li><a href="#rb-ruang-metrik"><b>12</b><span>Ruang Metrik</span></a></li></ol><p class="ref"><b>Referensi utama.</b> R. G. Bartle dan D. R. Sherbert, <i>Introduction to Real Analysis</i>, edisi ke-4, Wiley, 2011, Bab 7–9 dan 11.</p></div></section>
+<section class="page mkp" data-p="mk-ak" data-title="Analisis Kompleks"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Analisis Kompleks</h1><p>8 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#ak-bilangan-kompleks"><b>1</b><span>Sistem Bilangan Kompleks</span></a></li><li><a href="#ak-fungsi-kompleks"><b>2</b><span>Fungsi Kompleks</span></a></li><li><a href="#ak-fungsi-elementer"><b>3</b><span>Fungsi Elementer</span></a></li><li><a href="#ak-fungsi-analitik"><b>4</b><span>Fungsi Analitik</span></a></li><li><a href="#ak-integral-kompleks"><b>5</b><span>Integral Fungsi Kompleks</span></a></li><li><a href="#ak-teorema-integral"><b>6</b><span>Teorema Integral Fungsi Kompleks</span></a></li><li><a href="#ak-barisan-deret"><b>7</b><span>Barisan dan Deret Kompleks</span></a></li><li><a href="#ak-residu"><b>8</b><span>Residu dan Kutub</span></a></li></ol><p class="ref"><b>Referensi utama.</b> C. Karim, Marjono, R. B. E. Wibowo, D. M. Mahanani, M. H. Khuluq, dan C. Y. Halim, <i>Analisis Kompleks</i>, UB Press, 2025.</p></div></section>
+<section class="page mkp" data-p="mk-tp" data-title="Topologi"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Topologi</h1><p>13 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#tp-himpunan-relasi"><b>1</b><span>Himpunan dan Relasi</span></a></li><li><a href="#tp-ruang-topologi"><b>2</b><span>Ruang Topologi</span></a></li><li><a href="#tp-basis-subbasis"><b>3</b><span>Basis dan Subbasis</span></a></li><li><a href="#tp-urutan-hasil-kali"><b>4</b><span>Topologi Urutan dan Hasil Kali</span></a></li><li><a href="#tp-subruang"><b>5</b><span>Topologi Subruang</span></a></li><li><a href="#tp-himpunan-tutup"><b>6</b><span>Himpunan Tutup, Interior, dan Closure</span></a></li><li><a href="#tp-titik-limit"><b>7</b><span>Titik Limit dan Ruang Hausdorff</span></a></li><li><a href="#tp-fungsi-kontinu"><b>8</b><span>Fungsi Kontinu</span></a></li><li><a href="#tp-homeomorfisma"><b>9</b><span>Homeomorfisma</span></a></li><li><a href="#tp-hasil-kali"><b>10</b><span>Topologi Hasil Kali Umum</span></a></li><li><a href="#tp-metrik"><b>11</b><span>Topologi Metrik</span></a></li><li><a href="#tp-kontinu-metrik"><b>12</b><span>Kekontinuan di Ruang Metrik</span></a></li><li><a href="#tp-hasil-bagi"><b>13</b><span>Topologi Hasil Bagi</span></a></li></ol><p class="ref"><b>Referensi utama.</b> J. R. Munkres, <i>Topology</i>, edisi ke-2, Prentice Hall, 2000.</p></div></section>
+<section class="page mkp" data-p="mk-md" data-title="Matematika Diskret"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Matematika Diskret</h1><p>12 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#md-pencacahan"><b>1</b><span>Dasar Pencacahan</span></a></li><li><a href="#md-permutasi"><b>2</b><span>Permutasi dan Kombinasi</span></a></li><li><a href="#md-binomial"><b>3</b><span>Koefisien Binomial</span></a></li><li><a href="#md-sarang"><b>4</b><span>Prinsip Sarang Merpati</span></a></li><li><a href="#md-fp"><b>5</b><span>Fungsi Pembangkit</span></a></li><li><a href="#md-aplikasi-fp"><b>6</b><span>Aplikasi Fungsi Pembangkit</span></a></li><li><a href="#md-rrlh"><b>7</b><span>Relasi Rekurensi Linear Homogen</span></a></li><li><a href="#md-rrln"><b>8</b><span>Relasi Rekurensi Linear Nonhomogen</span></a></li><li><a href="#md-rrfp"><b>9</b><span>Relasi Rekurensi dengan Fungsi Pembangkit</span></a></li><li><a href="#md-srr"><b>10</b><span>Sistem Relasi Rekurensi</span></a></li><li><a href="#md-pie"><b>11</b><span>Prinsip Inklusi dan Eksklusi</span></a></li><li><a href="#md-gpie"><b>12</b><span>Generalisasi Prinsip Inklusi dan Eksklusi</span></a></li></ol><p class="ref"><b>Referensi utama.</b> K. H. Rosen, <i>Discrete Mathematics and Its Applications</i>, edisi ke-8, McGraw-Hill, 2019; C. C. Chen dan K. M. Koh, <i>Principles and Techniques in Combinatorics</i>, World Scientific, 1992.</p></div></section>
+<section class="page mkp" data-p="mk-tg" data-title="Teori Graf"><div class="band"><div class="in"><p class="crumb"><a href="#perkuliahan">Perkuliahan</a></p><h1>Teori Graf</h1><p>10 bab</p></div></div><div class="in mkd"><ol class="bl"><li><a href="#tg-graf"><b>1</b><span>Konsep Dasar Graf</span></a></li><li><a href="#tg-derajat"><b>2</b><span>Derajat, Matriks, dan Isomorfisme</span></a></li><li><a href="#tg-pohon"><b>3</b><span>Pohon</span></a></li><li><a href="#tg-konektivitas"><b>4</b><span>Konektivitas</span></a></li><li><a href="#tg-ketelusuran"><b>5</b><span>Graf Euler dan Graf Hamilton</span></a></li><li><a href="#tg-keplanaran"><b>6</b><span>Graf Planar</span></a></li><li><a href="#tg-pewarnaan"><b>7</b><span>Pewarnaan Graf</span></a></li><li><a href="#tg-penjodohan"><b>8</b><span>Penjodohan</span></a></li><li><a href="#tg-digraf"><b>9</b><span>Graf Berarah</span></a></li><li><a href="#tg-jaringan"><b>10</b><span>Jaringan</span></a></li></ol><p class="ref"><b>Referensi utama.</b> G. Chartrand dan P. Zhang, <i>A First Course in Graph Theory</i>, Dover, 2012; S. M. Cioabă dan M. R. Murty, <i>A First Course in Graph Theory and Combinatorics</i>, edisi ke-2, Springer, 2022.</p></div></section>
 
 <!-- ================= PEMBACA BAB ================= -->
 <section class="page bab" data-p="baca" data-title="Bab">
@@ -406,13 +362,23 @@ svg.gr text.w{fill:var(--g);font-size:6.6px;font-weight:700}
 .sec{padding-block:44px}
 .sec h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 8px}
 .sec>.in>p.sub,.sec p.sub{margin:0 0 22px;color:var(--mut);text-align:justify}
-.topik{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.tp{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.tp h3{font-size:21px;margin:0}
-.tp p{margin:0;font-size:16px;color:var(--mut);text-align:justify;hyphens:auto}
-.tp .f{font-size:16px}
-.tp ul{margin:4px 0 0;padding-inline-start:1.1em;font:15px/1.4 "Source Sans 3",sans-serif}
-.tp ul li{margin:3px 0}
+.rts{display:grid;gap:16px;margin-top:18px}
+.rt{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rt figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 14px;background:var(--gt);border-inline-end:1px solid var(--line)}
+.rt figcaption{font-size:14px;line-height:1.35;color:var(--mut);text-align:center}
+.gv{width:100%;max-width:200px;height:auto}
+.gv line{stroke:var(--mut);stroke-width:2}
+.gv circle{fill:var(--m)}
+.gv rect{fill:var(--gold)}
+.gv text{font:700 13px "Source Sans 3",sans-serif;fill:light-dark(#fff,#121110);text-anchor:middle;dominant-baseline:central}
+.gv text.w{fill:var(--g);font-size:15px}
+.rb{padding:20px 24px}
+.rb h3{font-size:22px;margin:0 0 8px;color:var(--mh)}
+.rb p{margin:0 0 8px;font-size:16.5px}
+.rf{font-size:16px;margin:4px 0 8px}.rf .katex-display{margin:6px 0}
+.rb .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tags>span{font:600 13.5px/1 "Source Sans 3",sans-serif;padding:7px 11px;border-radius:999px;background:var(--gt);border:1px solid var(--line)}
+@media(max-width:680px){.rt{grid-template-columns:minmax(0,1fr)}.rt figure{border-inline-end:0;border-bottom:1px solid var(--line)}.gv{max-width:150px}.rt figure{padding:12px}.rb{padding:16px}}
 .alur{background:var(--gt);border-block:1px solid var(--line)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;counter-reset:s}
 .steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font:16px/1.35 "Source Sans 3",sans-serif}
@@ -433,24 +399,16 @@ svg.gr text.w{fill:var(--g);font-size:6.6px;font-weight:700}
 .co b{font:600 18px/1.35 Fraunces,serif;display:block;margin-bottom:4px}
 .co span{color:var(--mut);font-size:16px}
 
-.tp{gap:10px}.tp p{color:var(--ink)}
 .hb td:first-child{white-space:nowrap;font-weight:700;color:var(--g)}
 </style>
 <div class="band"><div class="in">
   <h1>Riset</h1>
-  <p>Kegiatan riset berfokus pada teori graf, khususnya pelabelan graf berdasarkan jarak, graf yang dibangun dari struktur aljabar, dan invarian graf, beserta penerapannya pada teori pengodean dan analisis jaringan.</p>
+  <p style="text-align:left">Fokus riset: teori graf dan penerapannya.</p>
 </div></div>
 
 <div class="sec"><div class="in">
   <h2>Topik riset</h2>
-  <p class="sub">Berikut adalah topik riset yang sedang dan telah dikerjakan.</p>
-  <div class="topik">
-    <div class="tp"><h3>Pelabelan berdasarkan jarak</h3><p>Pelabelan graf memberi bilangan pada titik atau sisi graf sehingga suatu syarat terpenuhi. Pada pelabelan berdasarkan jarak, bobot sebuah titik adalah jumlah label titik-titik yang jaraknya dari titik tersebut termuat dalam himpunan jarak $D$. Pelabelan disebut ajaib jika semua bobot sama dan antiajaib jika semua bobot berbeda. Topik ini menyelidiki keberadaan dan konstruksi pelabelan tersebut pada graf 2-reguler serta graf yang dibangun darinya melalui operasi $k$-split dan $k$-shadow.</p></div>
-    <div class="tp"><h3>Pelabelan grup dan graf atas ring</h3><p>Topik ini mengganti label bilangan bulat dengan unsur grup abelian $\mathcal A$, sehingga syarat ajaib dinyatakan melalui operasi grup. Kajiannya meliputi pelabelan group-vertex-magic, $\mathbb Z_k$-vertex-magic, dan $\mathcal A$-distance (anti)magic, terutama pada graf yang dibangun dari ring seperti graf prima $PG(\mathbb Z_n)$ dan graf pembagi nol. Karena ketetanggaan ditentukan oleh struktur ring, sifat pelabelan dapat dikaitkan dengan sifat aljabar ring tersebut.</p></div>
-    <div class="tp"><h3>Indeks dan energi graf</h3><p>Invarian graf adalah besaran yang tidak berubah di bawah isomorfisme. Topik ini mengkaji indeks topologi seperti indeks Wiener, yaitu jumlah jarak antara setiap pasangan titik, serta energi graf, yaitu jumlah nilai mutlak nilai eigen matriks yang mewakili graf. Objek kajiannya adalah graf atas ring serta graf hasil operasi $k$-splitting dan $k$-shadow.</p></div>
-    <div class="tp"><h3>Graf untuk pengodean dan jaringan</h3><p>Graf juga dipakai untuk menyelesaikan masalah terapan. Satu arah kajian adalah konstruksi kode linear biner dari matriks graf pembagi nol, yang menghubungkan teori graf dengan teori pengodean. Arah lainnya adalah pemodelan data nyata dengan graf heterogen, yaitu graf yang memuat lebih dari satu jenis titik dan sisi, misalnya untuk menganalisis keterkaitan kompetensi tenaga kerja.</p></div>
-    <div class="tp"><h3>Pewarnaan graf</h3><p>Pewarnaan graf memberi warna pada titik sehingga titik-titik yang bertetangga dapat dibedakan. Pada pewarnaan modular, setiap titik diberi unsur $\mathbb Z_k$ dan yang dibandingkan adalah jumlah label tetangganya; bilangan kromatik modular adalah nilai $k$ terkecil yang memungkinkan pewarnaan tersebut. Topik ini menentukan bilangan kromatik modular pada graf hasil operasi graf sapu (<i>broom graph</i>).</p></div>
-  </div>
+  <div class="rts"><article class="rt"><figure><svg class="gv" viewBox="0 0 180 150" role="img" aria-label="Graf lingkaran C4 berlabel 1, 2, 4, 3 dengan setiap bobot 5"><line x1="52" y1="37" x2="128" y2="37"/><line x1="128" y1="37" x2="128" y2="113"/><line x1="128" y1="113" x2="52" y2="113"/><line x1="52" y1="113" x2="52" y2="37"/><circle cx="52" cy="37" r="12"/><text x="52" y="37">1</text><circle cx="128" cy="37" r="12"/><text x="128" y="37">2</text><circle cx="128" cy="113" r="12"/><text x="128" y="113">4</text><circle cx="52" cy="113" r="12"/><text x="52" y="113">3</text><text class="w" x="30" y="21">5</text><text class="w" x="150" y="21">5</text><text class="w" x="150" y="131">5</text><text class="w" x="30" y="131">5</text></svg><figcaption>$C_4$ dengan $D=\{1\}$: semua bobot 5</figcaption></figure><div class="rb"><h3>Pelabelan berdasarkan jarak</h3><p>Pelabelan berdasarkan jarak-$D$ pada graf $G$ dengan $n$ titik adalah bijeksi $f:V(G)\to\{1,2,\dots,n\}$. Bobot titik $v$ adalah jumlah label titik-titik yang jaraknya dari $v$ termuat dalam himpunan $D$:</p><div class="rf">$$w(v)=\sum_{d(u,v)\in D}f(u).$$</div><p>Pelabelan disebut <b>ajaib</b> jika semua bobot sama dan <b>antiajaib</b> jika semua bobot berbeda.</p><p class="tags"><span>Graf 2-reguler</span><span>Graf $k$-split</span><span>Graf $k$-shadow</span></p></div></article><article class="rt"><figure><svg class="gv" viewBox="0 0 180 150" role="img" aria-label="Graf prima atas ring Z6"><line x1="90" y1="78" x2="90" y2="18"/><line x1="90" y1="78" x2="147" y2="59"/><line x1="90" y1="78" x2="125" y2="126"/><line x1="90" y1="78" x2="55" y2="126"/><line x1="90" y1="78" x2="33" y2="59"/><line x1="147" y1="59" x2="125" y2="126"/><line x1="125" y1="126" x2="55" y2="126"/><circle cx="90" cy="78" r="12"/><text x="90" y="78">0</text><circle cx="90" cy="18" r="12"/><text x="90" y="18">1</text><circle cx="147" cy="59" r="12"/><text x="147" y="59">2</text><circle cx="125" cy="126" r="12"/><text x="125" y="126">3</text><circle cx="55" cy="126" r="12"/><text x="55" y="126">4</text><circle cx="33" cy="59" r="12"/><text x="33" y="59">5</text></svg><figcaption>Graf prima $PG(\mathbb Z_6)$</figcaption></figure><div class="rb"><h3>Pelabelan grup dan graf atas ring</h3><p>Misalkan $\mathcal A$ grup abelian dengan identitas $0$. Pelabelan $\ell:V(G)\to\mathcal A\setminus\{0\}$ disebut <b>$\mathcal A$-vertex-magic</b> jika jumlah label tetangga setiap titik sama.</p><p>Graf yang dikaji dibangun dari ring. Pada <b>graf prima</b> $PG(R)$, titiknya adalah unsur ring $R$, dan dua titik berbeda $x,y$ bertetangga jika $xRy=0$ atau $yRx=0$.</p><p class="tags"><span>Group-vertex-magic</span><span>$\mathbb Z_k$-vertex-magic</span><span>Graf pembagi nol</span></p></div></article><article class="rt"><figure><svg class="gv" viewBox="0 0 180 150" role="img" aria-label="Graf lengkap K4"><line x1="90" y1="18" x2="150" y2="122"/><line x1="150" y1="122" x2="30" y2="122"/><line x1="30" y1="122" x2="90" y2="18"/><line x1="90" y1="18" x2="90" y2="82"/><line x1="150" y1="122" x2="90" y2="82"/><line x1="30" y1="122" x2="90" y2="82"/><circle cx="90" cy="18" r="9"/><text x="90" y="18"></text><circle cx="150" cy="122" r="9"/><text x="150" y="122"></text><circle cx="30" cy="122" r="9"/><text x="30" y="122"></text><circle cx="90" cy="82" r="9"/><text x="90" y="82"></text></svg><figcaption>$K_4$: $W=6$ dan $E=6$</figcaption></figure><div class="rb"><h3>Indeks topologi dan energi graf</h3><p><b>Indeks topologi</b> adalah bilangan yang dihitung dari struktur graf dan sama untuk graf-graf yang isomorfik, misalnya <b>indeks Wiener</b>, yaitu jumlah jarak semua pasangan titik. <b>Energi graf</b> adalah jumlah nilai mutlak nilai eigen matriks ketetanggaannya.</p><div class="rf">$$W(G)=\sum_{\{u,v\}\subseteq V(G)}d(u,v),\qquad E(G)=\sum_{i=1}^{n}|\lambda_i|.$$</div><p class="tags"><span>Indeks Wiener</span><span>Energi graf</span><span>Graf atas ring</span></p></div></article><article class="rt"><figure><svg class="gv" viewBox="0 0 180 150" role="img" aria-label="Graf heterogen dengan dua jenis titik"><line x1="40" y1="30" x2="140" y2="50"/><line x1="40" y1="75" x2="140" y2="50"/><line x1="40" y1="75" x2="140" y2="103"/><line x1="40" y1="120" x2="140" y2="103"/><line x1="40" y1="30" x2="140" y2="103"/><circle cx="40" cy="30" r="11"/><circle cx="40" cy="75" r="11"/><circle cx="40" cy="120" r="11"/><rect x="129" y="39" width="22" height="22" rx="4"/><rect x="129" y="92" width="22" height="22" rx="4"/></svg><figcaption>Graf heterogen dengan dua jenis titik</figcaption></figure><div class="rb"><h3>Graf untuk pengodean dan jaringan</h3><p><b>Kode linear biner</b> $[n,k]$ adalah subruang berdimensi $k$ dari $\mathbb F_2^{\,n}$. Kode ini dapat dibangun dari ruang baris suatu matriks graf.</p><p><b>Graf heterogen</b> adalah graf dengan lebih dari satu jenis titik atau sisi, sehingga cocok untuk memodelkan data nyata.</p><p class="tags"><span>Kode linear</span><span>Graf pembagi nol</span><span>Jaringan kompetensi</span></p></div></article><article class="rt"><figure><svg class="gv" viewBox="0 0 180 150" role="img" aria-label="Graf sapu dengan pewarnaan modular memakai dua warna"><line x1="20" y1="75" x2="68" y2="75"/><line x1="68" y1="75" x2="116" y2="75"/><line x1="116" y1="75" x2="160" y2="38"/><line x1="116" y1="75" x2="160" y2="112"/><circle cx="20" cy="75" r="12"/><text x="20" y="75">0</text><circle cx="68" cy="75" r="12"/><text x="68" y="75">1</text><circle cx="116" cy="75" r="12"/><text x="116" y="75">0</text><circle cx="160" cy="38" r="12"/><text x="160" y="38">0</text><circle cx="160" cy="112" r="12"/><text x="160" y="112">0</text><text class="w" x="20" y="102">1</text><text class="w" x="68" y="102">0</text><text class="w" x="116" y="102">1</text><text class="w" x="160" y="13">0</text><text class="w" x="160" y="138">0</text></svg><figcaption>Graf sapu, $\operatorname{mc}=2$. Dalam titik: $c$; di luar: $\sigma$</figcaption></figure><div class="rb"><h3>Pewarnaan graf</h3><p><b>Pewarnaan modular</b> memberi setiap titik warna $c(v)\in\mathbb Z_k$ sehingga jumlah warna tetangga, $\sigma(v)$, berbeda untuk setiap dua titik bertetangga:</p><div class="rf">$$\sigma(v)=\sum_{u\in N(v)}c(u)\pmod k.$$</div><p><b>Bilangan kromatik modular</b> $\operatorname{mc}(G)$ adalah nilai $k\ge 2$ terkecil yang memungkinkan pewarnaan tersebut.</p><p class="tags"><span>Graf sapu</span><span>Operasi graf</span></p></div></article></div>
 </div></div>
 
 <div class="sec alur"><div class="in">
@@ -540,9 +498,9 @@ svg.gr text.w{fill:var(--g);font-size:6.6px;font-weight:700}
   <h2>Konferensi</h2>
   <p class="sub">Presentasi oral sebagai pemakalah pada seminar dan konferensi ilmiah nasional dan internasional.</p>
   <ul class="kf">
+    <li><small>2026 · Malang, 11–12 November 2026</small><h3>The 7th International Conference on Mathematics and Its Applications (ICoMathApp)</h3><p>Konferensi internasional tahunan yang diselenggarakan oleh Departemen Matematika FMIPA Universitas Negeri Malang.</p><div class="ttl"><b>Makalah</b>On Modular Chromatic Number of Some Operations of Broom Graph</div></li>
     <li><small>2026 · Jember (daring), 14–15 September 2026</small><h3>The 10th International Conference on Combinatorics, Graph Theory, and Network Topology (ICCGANT)</h3><p>Konferensi internasional tahunan yang diselenggarakan oleh pusat kajian CGANT Universitas Jember sebagai forum ilmiah bagi peneliti kombinatorika, teori graf, dan topologi jaringan.</p><div class="ttl"><b>Makalah</b>On $D$-Distance (Anti)magic Labeling of the $m$-Splitting of 2-Regular Graphs</div></li>
     <li><small>2026 · Depok, 13–14 Juli 2026</small><h3>International Workshop on Graph Labeling (IWOGL) 2026</h3><p>Lokakarya internasional yang secara khusus membahas pelabelan graf dan mempertemukan peneliti dari berbagai negara untuk membahas hasil terbaru serta masalah terbuka. Penyelenggaraan tahun 2026 bertempat di Departemen Matematika Universitas Indonesia.</p><div class="ttl"><b>Makalah</b>On $(a,d)$-Distance Antimagic Labeling of 2-Regular Graphs Containing 6-Cycles</div></li>
-    <li><small>2026</small><h3>The 6th International Conference on Mathematics and Its Applications (ICoMathApp)</h3><p>Konferensi internasional yang mewadahi hasil riset matematika murni dan matematika terapan beserta penerapannya.</p><div class="ttl"><b>Makalah</b>On Modular Chromatic Number of Some Operations of Broom Graph</div></li>
     <li><small>2025 · Jember (daring), 10–11 September 2025</small><h3>The 9th International Conference on Combinatorics, Graph Theory, and Network Topology (ICCGANT)</h3><p>Penyelenggaraan ke-9 konferensi ICCGANT oleh pusat kajian CGANT Universitas Jember.</p><div class="ttl"><b>Makalah</b>On $D$-Distance (Anti)magic Labeling of Zero Divisor Graphs</div></li>
     <li><small>2023 · Jember (daring), 21–22 November 2023</small><h3>The 7th International Conference on Combinatorics, Graph Theory, and Network Topology (ICCGANT)</h3><p>Penyelenggaraan ke-7 konferensi ICCGANT. Makalah yang dipresentasikan diterbitkan dalam <i>AIP Conference Proceedings</i> volume 3176 (2024).</p><div class="ttl"><b>Makalah</b>Some Results on $\mathbb Z_k$-Vertex-Magic Labeling of Prime Graphs over Rings</div></li>
     <li><small>2023 · Makassar, 9–10 September 2023</small><h3>The 6th IndoMS International Conference on Mathematics and Its Applications (IICMA)</h3><p>Konferensi internasional yang diselenggarakan oleh Indonesian Mathematical Society (IndoMS) sebagai forum ilmiah bagi peneliti matematika dan penerapannya.</p><div class="ttl"><b>Makalah</b>On $\mathbb Z_k$-Vertex-Magic Labeling of Some Simple Graphs</div></li>
@@ -777,6 +735,7 @@ svg.gr text.w{fill:var(--g);font-size:6.6px;font-weight:700}
     window.kx(art);
     toc.innerHTML='';
     const hs=[...art.querySelectorAll('h2')];
+    hs.forEach((h,i)=>{if(!h.id) h.id='s-'+(i+1)});
     hs.forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=h.textContent;
       b.addEventListener('click',()=>h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));toc.appendChild(b)});
     toc.hidden=hs.length<2;
@@ -786,12 +745,13 @@ svg.gr text.w{fill:var(--g);font-size:6.6px;font-weight:700}
   const load=c=>{
     cur=c.id;
     const co=COURSE[c.c], list=CH.filter(x=>x.c===c.c), i=list.indexOf(c);
-    $('b-crumb').innerHTML=`<a href="#${co.back}">${co.bl}</a> / ${co.n}`;
+    const up=c.c==='on'?co.back:'mk-'+c.c;
+    $('b-crumb').innerHTML=c.c==='on'?`<a href="#${co.back}">${co.bl}</a> / ${co.n}`:`<a href="#perkuliahan">Perkuliahan</a> / <a href="#${up}">${co.n}</a>`;
     $('b-num').textContent=lab(c); $('b-name').textContent=c.t;
     strip.innerHTML=list.map(x=>`<a href="#${x.id}"${x===c?' class="on" aria-current="page"':''}>${x.n===0?(x.c==='on'?'Pengantar':'Kontrak perkuliahan'):x.n+'. '+x.t}</a>`).join('');
     const pr=list[i-1], nx=list[i+1];
     pn.innerHTML=(pr?`<a href="#${pr.id}"><small>Sebelumnya</small>${pr.t}</a>`:'')+
-      (nx?`<a class="nx" href="#${nx.id}"><small>Berikutnya</small>${nx.t}</a>`:`<a class="nx" href="#${co.back}"><small>Selesai</small>Kembali ke ${co.bl}</a>`);
+      (nx?`<a class="nx" href="#${nx.id}"><small>Berikutnya</small>${nx.t}</a>`:`<a class="nx" href="#${up}"><small>Selesai</small>${c.c==='on'?'Kembali ke '+co.bl:'Kembali ke daftar bab'}</a>`);
     into(strip.querySelector('a.on'),strip,true);
     if(cache.has(c.id)){fill(c,cache.get(c.id));return}
     art.innerHTML='<p class="wait">Memuat bab…</p>'; toc.innerHTML='';
@@ -814,16 +774,87 @@ svg.gr text.w{fill:var(--g);font-size:6.6px;font-weight:700}
     const c=CH.find(x=>x.id===id);
     const pg=c?pages.find(p=>p.dataset.p==='baca'):(pages.find(p=>p.dataset.p===id)||pages[0]);
     pages.forEach(p=>p.classList.toggle('on',p===pg));
-    const key=c?COURSE[c.c].back:pg.dataset.p;
+    const key=c?COURSE[c.c].back:pg.dataset.p.startsWith('mk-')?'perkuliahan':pg.dataset.p;
     navs.forEach(a=>{const on=a.getAttribute('href')==='#'+key;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     window.scrollTo(0,0);
     if(c){load(c);document.title=lab(c)+': '+c.t+' · kalkhuℓuqs'}
     else document.title=(pg.dataset.p==='beranda'?'':pg.dataset.title+' · ')+'kalkhuℓuqs';
-    const m=navs.find(a=>a.classList.contains('on')); into(m,m&&m.parentElement,false);
+    window.tutupMenu&&window.tutupMenu();
     if(pg.dataset.p==='onmipa'&&window.obInit) window.obInit();
     if(anc) requestAnimationFrame(()=>document.getElementById(anc).scrollIntoView({block:'start'}));
   };
   addEventListener('hashchange',show); show();
+
+  // ---------- Menu HP ----------
+  (()=>{
+    const top=document.querySelector('.top'), b=$('menu-b'); if(!b) return;
+    const set=o=>{top.classList.toggle('buka',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Tutup menu':'Buka menu');b.querySelector('use').setAttribute('href',o?'#i-x':'#i-menu')};
+    b.addEventListener('click',()=>set(!top.classList.contains('buka')));
+    window.tutupMenu=()=>set(false);
+    navs.forEach(a=>a.addEventListener('click',()=>set(false)));
+    addEventListener('keydown',e=>{if(e.key==='Escape') set(false)});
+    document.addEventListener('click',e=>{if(!top.contains(e.target)) set(false)});
+  })();
+
+  // ---------- Pencarian materi ----------
+  (()=>{
+    const d=$('cari'), q=$('cari-q'), L=$('cari-hasil'), N=$('cari-n'); if(!d) return;
+    const KIND=['Mata kuliah','Bab','Subbab','Definisi','Teorema'], BOBOT=[10,6,3,4,2];
+    const AWAL='Ketik kata kunci, misalnya grup siklik, turunan parsial, atau Lagrange.';
+    let D=null, busy=false;
+    const norm=s=>' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\\[a-z]+/g,' ').replace(/[^a-z0-9]+/g,' ').trim()+' ';
+    const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const cari=()=>{
+      L.innerHTML='';
+      if(!D){return}
+      const Q=norm(q.value).trim(); if(Q.length<2){N.textContent=AWAL;return}
+      const tok=Q.split(' '), hit=[];
+      for(const e of D){
+        let s=0, inti=false, ok=true;
+        for(const t of tok){
+          if(e.nt.includes(' '+t)){s+=10;inti=true}
+          else if(t.length>2&&e.nt.includes(t)){s+=5;inti=true}
+          else if(e.nx.includes(' '+t)){s+=3;inti=true}
+          else if(e.nc.includes(' '+t)) s+=1;
+          else {ok=false;break}
+        }
+        if(!ok||!inti) continue;
+        if(e.nt.trim()===Q) s+=40; else if(e.nt.includes(' '+Q)) s+=20;
+        hit.push([s+BOBOT[e.k],e]);
+      }
+      hit.sort((a,b)=>b[0]-a[0]);
+      N.textContent=hit.length?(hit.length>40?'Menampilkan 40 dari '+hit.length+' hasil.':hit.length+' hasil.'):'Tidak ada hasil. Coba kata kunci lain.';
+      L.innerHTML=hit.slice(0,40).map(([,e])=>`<li><a href="#${e.h}"><b>${esc(e.t)}</b><span class="k">${KIND[e.k]}</span><small>${esc(e.sub)}</small></a></li>`).join('');
+      window.kx(L); L.scrollTop=0;
+    };
+    const muat=()=>{
+      if(D||busy) return; busy=true; N.textContent='Memuat indeks…';
+      fetch('materi/cari.json').then(r=>{if(!r.ok) throw 0;return r.json()}).then(j=>{
+        D=j.e.map(([id,an,k,t,x,num])=>{
+          const i=j.i[id], sub=!i?'Daftar bab':k===1?i[0]+' · '+i[1]:(num?num+' · ':'')+i[0]+' · '+i[1]+': '+i[2];
+          return {h:id+(an?'/'+an:''),k,t,sub,nt:norm(t),nx:norm(x||''),nc:norm(i?i[0]+' '+i[2]:t)};
+        });
+        busy=false; cari();
+      }).catch(()=>{busy=false;N.textContent='Indeks belum dapat dimuat. Tutup lalu buka lagi.'});
+    };
+    const buka=()=>{if(d.open) return; window.tutupMenu&&window.tutupMenu(); d.showModal(); document.documentElement.style.overflow='hidden'; N.textContent=AWAL; muat(); if(D) cari(); q.focus(); q.select()};
+    d.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+    $('cari-b').addEventListener('click',buka);
+    $('cari-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d) d.close()});
+    q.addEventListener('input',cari);
+    L.addEventListener('click',e=>{const a=e.target.closest('a'); if(!a||e.metaKey||e.ctrlKey) return;
+      e.preventDefault(); d.close(); const h=a.getAttribute('href');
+      if(location.hash===h) show(); else location.hash=h});
+    q.addEventListener('keydown',e=>{
+      const as=[...L.querySelectorAll('a')]; if(!as.length) return;
+      let i=as.findIndex(a=>a.classList.contains('aktif'));
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+        i=(i+(e.key==='ArrowDown'?1:-1)+as.length)%as.length; as.forEach((a,k)=>a.classList.toggle('aktif',k===i)); as[i].scrollIntoView({block:'nearest'})}
+      else if(e.key==='Enter'){e.preventDefault(); as[Math.max(i,0)].click()}
+    });
+    addEventListener('keydown',e=>{if(e.key==='/'&&!d.open&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')){e.preventDefault();buka()}});
+  })();
 
   // ---------- Mode gelap ----------
   (()=>{
