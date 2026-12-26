@@ -1,17 +1,9 @@
-<p class="intro">Matriks adalah bahasa utama aljabar linear. Bab ini membahas jenis-jenis dan operasi matriks, invers, matriks elementer, hubungannya dengan sistem persamaan linear, serta matriks diagonal, segitiga, dan simetris.</p>
-<h2>Matriks dan Jenisnya</h2>
-<h3>Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Matriks)</p><p>Matriks adalah susunan bilangan berbentuk persegi panjang yang diatur dalam baris dan kolom. Matriks berukuran (berordo) <span class="math inline">\(m\times n\)</span> mempunyai <span class="math inline">\(m\)</span> baris dan <span class="math inline">\(n\)</span> kolom: <span class="math display">\[A=\begin{pmatrix}
-                a_{11} &amp; a_{12} &amp; \dots &amp; a_{1n}\\
-                a_{21} &amp; a_{22} &amp; \dots &amp; a_{2n}\\
-                \vdots &amp; \vdots &amp;  &amp; \vdots \\
-                a_{m1} &amp; a_{m2} &amp; \dots &amp; a_{mn}
-            \end{pmatrix}.\]</span></p>
+<p class="intro">Matriks adalah susunan bilangan berbentuk persegi panjang. Selain meringkas sistem persamaan linear, matriks memiliki aritmetikanya sendiri: penjumlahan, perkalian skalar, perkalian matriks, dan transpos. Bab ini membahas operasi-operasi tersebut, sifat-sifat aljabarnya, termasuk sifat yang berbeda dari aritmetika bilangan, serta beberapa jenis matriks khusus: matriks diagonal, segitiga, dan simetrik.</p>
+<h2>Matriks dan Operasi Matriks</h2>
+<p class="lead">Matriks dijumlahkan entri demi entri, tetapi dikalikan baris dengan kolom.</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Matriks)</p>
+<p><b>Matriks</b> adalah susunan bilangan berbentuk persegi panjang. Bilangan-bilangan di dalamnya disebut <b>entri</b>. Matriks dengan <span class="math inline">\(m\)</span> baris dan <span class="math inline">\(n\)</span> kolom disebut berukuran <span class="math inline">\(m\times n\)</span>. Entri pada baris <span class="math inline">\(i\)</span> dan kolom <span class="math inline">\(j\)</span> matriks <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(a_{ij}\)</span> atau <span class="math inline">\((A)_{ij}\)</span>, sehingga <span class="math inline">\(A=[a_{ij}]\)</span>. Matriks berukuran <span class="math inline">\(n\times n\)</span> disebut <b>matriks persegi</b> berorde <span class="math inline">\(n\)</span>, dan entri <span class="math inline">\(a_{11},a_{22},\dots,a_{nn}\)</span> membentuk <b>diagonal utama</b>.</p>
 </div>
-<ul>
-<li><p>Bilangan <span class="math inline">\(a_{ij}\)</span> disebut <em>entri</em> (elemen) matriks <span class="math inline">\(A\)</span> pada baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span>. Entri itu ditulis juga sebagai <span class="math inline">\((A)_{ij}\)</span>.</p></li>
-<li><p>Matriks <span class="math inline">\(A\)</span> dapat dituliskan secara singkat sebagai <span class="math inline">\(A=(a_{ij})\)</span> atau <span class="math inline">\(A_{m\times n}\)</span>.</p></li>
-</ul>
 <h3>Jenis Matriks: Persegi, Baris, dan Kolom</h3>
 <ul>
 <li><p><strong>Matriks persegi</strong> berordo <span class="math inline">\(n\)</span> mempunyai <span class="math inline">\(n\)</span> baris dan <span class="math inline">\(n\)</span> kolom. Entri <span class="math inline">\(a_{11},a_{22},\dots,a_{nn}\)</span> membentuk <em>diagonal utama</em>. <span class="math display">\[A=\left(\begin{array}{rrr} \textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;3\\ 0&amp;\textcolor{#A4161A}{\mathbf{-1}}&amp;3\\ 2&amp;8&amp;\textcolor{#A4161A}{\mathbf{4}}\end{array}\right)\qquad\text{\footnotesize (diagonal utama berwarna merah)}\]</span></p></li>
@@ -27,56 +19,32 @@
 <p><span class="math display">\[O=\underbrace{\begin{pmatrix} 0&amp;0&amp;0\\ 0&amp;0&amp;0\end{pmatrix}}_{\text{matriks nol } 2\times3}\qquad\quad
       D=\underbrace{\left(\begin{array}{rrr} 1&amp;0&amp;0\\ 0&amp;2&amp;0\\ 0&amp;0&amp;-1\end{array}\right)}_{\text{matriks diagonal}}\qquad\quad
       I_3=\underbrace{\begin{pmatrix} 1&amp;0&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}}_{\text{matriks identitas}}\]</span></p>
-<h3>Jenis Matriks: Segitiga, Simetris, dan Simetris Miring</h3>
-<ul>
-<li><p><strong>Segitiga atas</strong>: matriks persegi dengan <span class="math inline">\(a_{ij}=0\)</span> untuk <span class="math inline">\(i&gt;j\)</span> (di bawah diagonal utama).</p></li>
-<li><p><strong>Segitiga bawah</strong>: matriks persegi dengan <span class="math inline">\(a_{ij}=0\)</span> untuk <span class="math inline">\(i&lt;j\)</span> (di atas diagonal utama).</p></li>
-<li><p><strong>Simetris</strong>: matriks persegi dengan <span class="math inline">\(a_{ij}=a_{ji}\)</span> untuk setiap <span class="math inline">\(i,j\)</span>.</p></li>
-<li><p><strong>Simetris miring</strong> (<em>skew-symmetric</em>): matriks persegi dengan <span class="math inline">\(a_{ij}=-a_{ji}\)</span> untuk setiap <span class="math inline">\(i,j\)</span>.</p></li>
-</ul>
-<p><span class="math display">\[\underbrace{\left(\begin{array}{rrr} 2&amp;1&amp;5\\ 0&amp;3&amp;-1\\ 0&amp;0&amp;4\end{array}\right)}_{\text{segitiga atas}}\qquad
-      \underbrace{\left(\begin{array}{rrr} 2&amp;0&amp;0\\ 1&amp;3&amp;0\\ 5&amp;-1&amp;4\end{array}\right)}_{\text{segitiga bawah}}\qquad
-      \underbrace{\left(\begin{array}{rrr} 1&amp;4&amp;5\\ 4&amp;-3&amp;0\\ 5&amp;0&amp;7\end{array}\right)}_{\text{simetris}}\qquad
-      \underbrace{\left(\begin{array}{rrr} 0&amp;2&amp;-1\\ -2&amp;0&amp;3\\ 1&amp;-3&amp;0\end{array}\right)}_{\text{simetris miring}}\]</span></p>
-<p>Pada matriks simetris miring, <span class="math inline">\(a_{ii}=-a_{ii}\)</span>, sehingga semua entri diagonal utamanya <span class="math inline">\(0\)</span>.</p>
-<h3>Kesamaan Dua Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Kesamaan Matriks)</p><p>Matriks <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> dikatakan <em>sama</em>, ditulis <span class="math inline">\(A=B\)</span>, jika ukurannya sama dan <span class="math inline">\(a_{ij}=b_{ij}\)</span> untuk setiap <span class="math inline">\(i,j\)</span>.</p>
+<p>Matriks berukuran <span class="math inline">\(1\times n\)</span> disebut <b>matriks baris</b> atau vektor baris, dan matriks berukuran <span class="math inline">\(m\times1\)</span> disebut <b>matriks kolom</b> atau vektor kolom.</p>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Kesamaan, penjumlahan, dan perkalian skalar)</p>
+<p>Dua matriks <b>sama</b> jika berukuran sama dan entri-entri yang bersesuaian sama. Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> berukuran sama, <b>jumlah</b> <span class="math inline">\(A+B\)</span> dan <b>selisih</b> <span class="math inline">\(A-B\)</span> diperoleh dengan menjumlahkan atau mengurangkan entri-entri yang bersesuaian. Untuk skalar <span class="math inline">\(c\)</span>, <b>perkalian skalar</b> <span class="math inline">\(cA\)</span> diperoleh dengan mengalikan setiap entri <span class="math inline">\(A\)</span> dengan <span class="math inline">\(c\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p><p>Diketahui <span class="math inline">\(A=\begin{pmatrix} 2&amp;1\\ 3&amp;x\end{pmatrix}\)</span>, <span class="math inline">\(B=\begin{pmatrix} 2&amp;1\\ 3&amp;5\end{pmatrix}\)</span>, dan <span class="math inline">\(C=\begin{pmatrix} 2&amp;1&amp;0\\ 3&amp;4&amp;0\end{pmatrix}\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<p>Diketahui <span class="math inline">\(A=\begin{pmatrix} 2&amp;1\\ 3&amp;x\end{pmatrix}\)</span>, <span class="math inline">\(B=\begin{pmatrix} 2&amp;1\\ 3&amp;5\end{pmatrix}\)</span>, dan <span class="math inline">\(C=\begin{pmatrix} 2&amp;1&amp;0\\ 3&amp;4&amp;0\end{pmatrix}\)</span>.</p>
 <ul>
 <li><p><span class="math inline">\(A=B\)</span> jika <span class="math inline">\(x=5\)</span>. Untuk nilai <span class="math inline">\(x\)</span> lainnya, <span class="math inline">\(A\neq B\)</span>.</p></li>
 <li><p>Tidak ada nilai <span class="math inline">\(x\)</span> yang memenuhi <span class="math inline">\(A=C\)</span> karena ukuran kedua matriks itu berbeda.</p></li>
 </ul>
 </div>
-<h2>Operasi Matriks</h2>
-<h3>Penjumlahan Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Penjumlahan Matriks)</p><p>Jika <span class="math inline">\(A=(a_{ij})\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> matriks berukuran sama, maka <span class="math inline">\(A+B=(a_{ij}+b_{ij})\)</span>, yaitu entri-entri yang bersesuaian dijumlahkan. Jika ukurannya berbeda, <span class="math inline">\(A+B\)</span> tidak terdefinisi.</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<p>Diketahui <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;4&amp;7\\ 0&amp;-2&amp;3\end{array}\right)\]</span>, <span class="math display">\[B=\left(\begin{array}{rrr} 2&amp;5&amp;-6\\ -3&amp;1&amp;8\end{array}\right)\]</span>, dan <span class="math display">\[C=\left(\begin{array}{rr} -5&amp;4\\ 2&amp;7\end{array}\right)\]</span>. <span class="math display">\[A+B=\begin{pmatrix} 1+2&amp;4+5&amp;7-6\\ 0-3&amp;-2+1&amp;3+8\end{pmatrix}=\left(\begin{array}{rrr} 3&amp;9&amp;1\\ -3&amp;-1&amp;11\end{array}\right)\]</span> Karena <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2\times3\)</span> dan <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(2\times2\)</span>, maka <span class="math inline">\(A+C\)</span> tidak terdefinisi.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p><p>Diketahui <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;4&amp;7\\ 0&amp;-2&amp;3\end{array}\right)\]</span>, <span class="math display">\[B=\left(\begin{array}{rrr} 2&amp;5&amp;-6\\ -3&amp;1&amp;8\end{array}\right)\]</span>, dan <span class="math display">\[C=\left(\begin{array}{rr} -5&amp;4\\ 2&amp;7\end{array}\right)\]</span>. <span class="math display">\[A+B=\begin{pmatrix} 1+2&amp;4+5&amp;7-6\\ 0-3&amp;-2+1&amp;3+8\end{pmatrix}=\left(\begin{array}{rrr} 3&amp;9&amp;1\\ -3&amp;-1&amp;11\end{array}\right)\]</span> Karena <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2\times3\)</span> dan <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(2\times2\)</span>, maka <span class="math inline">\(A+C\)</span> tidak terdefinisi.</p>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<p>Jika <span class="math display">\[A=\left(\begin{array}{rrr} 5&amp;0&amp;-2\\ 3&amp;6&amp;-5\end{array}\right)\]</span> dan <span class="math display">\[B=\left(\begin{array}{rrr} 2&amp;8&amp;-1\\ 0&amp;4&amp;6\end{array}\right)\]</span>, maka <span class="math display">\[A-B=\begin{pmatrix} 5-2&amp;0-8&amp;-2-(-1)\\ 3-0&amp;6-4&amp;-5-6\end{pmatrix}=\left(\begin{array}{rrr} 3&amp;-8&amp;-1\\ 3&amp;2&amp;-11\end{array}\right).\]</span></p>
 </div>
-<h3>Perkalian Skalar dan Pengurangan</h3>
-<div class="box def"><p class="lb" id="definisi-2-4">Definisi 2.4 (Perkalian Skalar)</p><p>Jika <span class="math inline">\(A=(a_{ij})\)</span> matriks dan <span class="math inline">\(c\)</span> skalar, maka <span class="math inline">\(cA=(c\,a_{ij})\)</span>, yaitu setiap entri <span class="math inline">\(A\)</span> dikalikan <span class="math inline">\(c\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Perkalian matriks)</p>
+<p>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times r\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(r\times n\)</span>, maka hasil kali <span class="math inline">\(AB\)</span> adalah matriks <span class="math inline">\(m\times n\)</span> dengan entri
+<span class="math display">\[(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\dots+a_{ir}b_{rj},\]</span>
+yaitu jumlah hasil kali entri-entri baris <span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> dengan entri-entri yang bersesuaian pada kolom <span class="math inline">\(j\)</span> dari <span class="math inline">\(B\)</span>.</p>
 </div>
-<ul>
-<li><p>Contoh: <span class="math display">\[\;3\left(\begin{array}{rrr} 1&amp;-2&amp;4\\ 7&amp;-3&amp;0\end{array}\right)=\left(\begin{array}{rrr} 3&amp;-6&amp;12\\ 21&amp;-9&amp;0\end{array}\right)\]</span>.</p></li>
-<li><p>Negatif dari <span class="math inline">\(A\)</span> adalah <span class="math inline">\(-A=(-1)A\)</span>. Pengurangan: <span class="math inline">\(A-B=A+(-1)B=(a_{ij}-b_{ij})\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p><p>Jika <span class="math display">\[A=\left(\begin{array}{rrr} 5&amp;0&amp;-2\\ 3&amp;6&amp;-5\end{array}\right)\]</span> dan <span class="math display">\[B=\left(\begin{array}{rrr} 2&amp;8&amp;-1\\ 0&amp;4&amp;6\end{array}\right)\]</span>, maka <span class="math display">\[A-B=\begin{pmatrix} 5-2&amp;0-8&amp;-2-(-1)\\ 3-0&amp;6-4&amp;-5-6\end{pmatrix}=\left(\begin{array}{rrr} 3&amp;-8&amp;-1\\ 3&amp;2&amp;-11\end{array}\right).\]</span></p>
-</div>
-<h3>Perkalian Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-5">Definisi 2.5 (Perkalian Matriks)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> berukuran <span class="math inline">\(m\times r\)</span> dan <span class="math inline">\(B=(b_{ij})\)</span> berukuran <span class="math inline">\(r\times n\)</span>. Hasil kali <span class="math inline">\(AB\)</span> adalah matriks berukuran <span class="math inline">\(m\times n\)</span> yang entri baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span>-nya adalah <span class="math display">\[(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\dots+a_{ir}b_{rj}=\sum_{k=1}^{r}a_{ik}b_{kj}.\]</span></p>
-</div>
-<p>Entri <span class="math inline">\((AB)_{ij}\)</span> diperoleh dari <strong>baris ke-<span class="math inline">\(i\)</span> matriks <span class="math inline">\(A\)</span></strong> dan <strong>kolom ke-<span class="math inline">\(j\)</span> matriks <span class="math inline">\(B\)</span></strong>: <span class="math display">\[(AB)_{ij}=\begin{pmatrix} a_{i1}&amp;a_{i2}&amp;\dots&amp;a_{ir}\end{pmatrix}\begin{pmatrix} b_{1j}\\ b_{2j}\\ \vdots\\ b_{rj}\end{pmatrix}.\]</span></p>
-<h3>Syarat Ukuran pada Perkalian Matriks</h3>
-<figure class="tzf"><img class="tz" width="417" src="fig/pal02-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<ul>
-<li><p><span class="math inline">\(AB\)</span> terdefinisi hanya jika banyak kolom <span class="math inline">\(A\)</span> sama dengan banyak baris <span class="math inline">\(B\)</span>.</p></li>
-<li><p><span class="math inline">\(AB\)</span> dan <span class="math inline">\(BA\)</span> keduanya terdefinisi tepat ketika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(n\times m\)</span>. Dalam hal ini <span class="math inline">\(AB\)</span> berukuran <span class="math inline">\(m\times m\)</span> dan <span class="math inline">\(BA\)</span> berukuran <span class="math inline">\(n\times n\)</span>.</p></li>
-<li><p>Jadi, <span class="math inline">\(AB\)</span> dan <span class="math inline">\(BA\)</span> berukuran sama hanya jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi yang berordo sama.</p></li>
-</ul>
-<h3>Perkalian Matriks: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p><p>Diketahui <span class="math inline">\(A=\begin{pmatrix} 1&amp;3\\ 2&amp;0\end{pmatrix}\)</span>, <span class="math display">\[B=\left(\begin{array}{rrr} 5&amp;0&amp;1\\ 3&amp;-2&amp;6\end{array}\right)\]</span>, dan <span class="math inline">\(C=\left(\begin{array}{rrr} 6&amp;-2&amp;5\end{array}\right)\)</span>. Tentukan <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span>, dan <span class="math inline">\(AC\)</span> jika ada.</p>
-</div>
+<p>Perkalian <span class="math inline">\(AB\)</span> terdefinisi hanya jika banyak kolom <span class="math inline">\(A\)</span> sama dengan banyak baris <span class="math inline">\(B\)</span>. Kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(AB\)</span> adalah <span class="math inline">\(A\)</span> dikali kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(B\)</span>, dan baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(AB\)</span> adalah baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> dikali <span class="math inline">\(B\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
+<p>Diketahui <span class="math inline">\(A=\begin{pmatrix} 1&amp;3\\ 2&amp;0\end{pmatrix}\)</span>, <span class="math display">\[B=\left(\begin{array}{rrr} 5&amp;0&amp;1\\ 3&amp;-2&amp;6\end{array}\right)\]</span>, dan <span class="math inline">\(C=\left(\begin{array}{rrr} 6&amp;-2&amp;5\end{array}\right)\)</span>. Tentukan <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span>, dan <span class="math inline">\(AC\)</span> jika ada.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}
         AB&amp;=\begin{pmatrix} 1&amp;3\\ 2&amp;0\end{pmatrix}\left(\begin{array}{rrr} 5&amp;0&amp;1\\ 3&amp;-2&amp;6\end{array}\right)\\
           &amp;=\begin{pmatrix} (1\cdot5)+(3\cdot3)&amp;(1\cdot0)+(3\cdot(-2))&amp;(1\cdot1)+(3\cdot6)\\ (2\cdot5)+(0\cdot3)&amp;(2\cdot0)+(0\cdot(-2))&amp;(2\cdot1)+(0\cdot6)\end{pmatrix}
@@ -88,7 +56,9 @@
 <li><p><span class="math inline">\(AC\)</span> tidak ada karena <span class="math inline">\(A\)</span> mempunyai 2 kolom, sedangkan <span class="math inline">\(C\)</span> mempunyai 1 baris.</p></li>
 <li><p>Jadi, secara umum <strong><span class="math inline">\(AB\neq BA\)</span></strong>.</p></li>
 </ul>
-<h3>Menghitung Satu Baris atau Satu Kolom dari <span class="math inline">\(AB\)</span></h3>
+</details>
+</div>
+<h3>Menghitung Satu Baris atau Satu Kolom dari \(AB\)</h3>
 <p>Matriks dapat <em>dipartisi</em> menurut kolom-kolomnya atau baris-barisnya. Dengan partisi ini, <span class="math inline">\(AB\)</span> dapat dihitung kolom demi kolom atau baris demi baris:</p>
 <p><span class="math display">\[AB=A\begin{pmatrix} \mathbf{b}_1&amp;\mathbf{b}_2&amp;\cdots&amp;\mathbf{b}_n\end{pmatrix}=\begin{pmatrix} A\mathbf{b}_1&amp;A\mathbf{b}_2&amp;\cdots&amp;A\mathbf{b}_n\end{pmatrix},\quad
       AB=\begin{pmatrix} \mathbf{a}_1\\ \mathbf{a}_2\\ \vdots\\ \mathbf{a}_m\end{pmatrix}B=\begin{pmatrix} \mathbf{a}_1B\\ \mathbf{a}_2B\\ \vdots\\ \mathbf{a}_mB\end{pmatrix},\]</span> dengan <span class="math inline">\(\mathbf{b}_j\)</span> kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(B\)</span> dan <span class="math inline">\(\mathbf{a}_i\)</span> baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span>.</p>
@@ -97,16 +67,17 @@
 <p>kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(AB\)</span> <span class="math inline">\(=A\,[\,\text{kolom ke-}j\text{ dari }B\,]\)</span><br />
 baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(AB\)</span> <span class="math inline">\(=[\,\text{baris ke-}i\text{ dari }A\,]\,B\)</span></p>
 </div>
-<h3>Satu Kolom, Satu Baris, atau Satu Entri dari <span class="math inline">\(AB\)</span>: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p><p>Tentukan kolom ke-2, baris ke-1, dan entri <span class="math inline">\((AB)_{23}\)</span>, jika <span class="math display">\[A=\begin{pmatrix} 1&amp;2&amp;4\\ 2&amp;6&amp;0\end{pmatrix}\qquad\text{dan}\qquad B=\left(\begin{array}{rrrr} 4&amp;1&amp;4&amp;3\\ 0&amp;-1&amp;3&amp;1\\ 2&amp;7&amp;5&amp;2\end{array}\right).\]</span></p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
+<p>Tentukan kolom ke-2, baris ke-1, dan entri <span class="math inline">\((AB)_{23}\)</span>, jika <span class="math display">\[A=\begin{pmatrix} 1&amp;2&amp;4\\ 2&amp;6&amp;0\end{pmatrix}\qquad\text{dan}\qquad B=\left(\begin{array}{rrrr} 4&amp;1&amp;4&amp;3\\ 0&amp;-1&amp;3&amp;1\\ 2&amp;7&amp;5&amp;2\end{array}\right).\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Kolom ke-2 dari <span class="math inline">\(AB\)</span>:   <span class="math display">\[\begin{pmatrix} 1&amp;2&amp;4\\ 2&amp;6&amp;0\end{pmatrix}\left(\begin{array}{r} 1\\ -1\\ 7\end{array}\right)=\left(\begin{array}{r} 27\\ -4\end{array}\right)\]</span></p></li>
 <li><p>Baris ke-1 dari <span class="math inline">\(AB\)</span>:   <span class="math display">\[\begin{pmatrix} 1&amp;2&amp;4\end{pmatrix}\left(\begin{array}{rrrr} 4&amp;1&amp;4&amp;3\\ 0&amp;-1&amp;3&amp;1\\ 2&amp;7&amp;5&amp;2\end{array}\right)=\begin{pmatrix} 12&amp;27&amp;30&amp;13\end{pmatrix}\]</span></p></li>
 <li><p>Baris ke-2 <span class="math inline">\(A\)</span> dikali kolom ke-3 <span class="math inline">\(B\)</span>: <span class="math inline">\(\;(AB)_{23}=(2)(4)+(6)(3)+(0)(5)=26\)</span>.</p></li>
 </ul>
-<h3>Kombinasi Linear</h3>
-<div class="box def"><p class="lb" id="definisi-2-6">Definisi 2.6 (Kombinasi Linear)</p><p>Jika <span class="math inline">\(A_1,A_2,\dots,A_r\)</span> matriks berukuran sama dan <span class="math inline">\(c_1,c_2,\dots,c_r\)</span> skalar, maka <span class="math display">\[c_1A_1+c_2A_2+\dots+c_rA_r\]</span> disebut <em>kombinasi linear</em> dari <span class="math inline">\(A_1,A_2,\dots,A_r\)</span> dengan koefisien <span class="math inline">\(c_1,c_2,\dots,c_r\)</span>.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-2-4">Definisi 2.4 (Kombinasi Linear)</p><p>Jika <span class="math inline">\(A_1,A_2,\dots,A_r\)</span> matriks berukuran sama dan <span class="math inline">\(c_1,c_2,\dots,c_r\)</span> skalar, maka <span class="math display">\[c_1A_1+c_2A_2+\dots+c_rA_r\]</span> disebut <em>kombinasi linear</em> dari <span class="math inline">\(A_1,A_2,\dots,A_r\)</span> dengan koefisien <span class="math inline">\(c_1,c_2,\dots,c_r\)</span>.</p>
 </div>
 <div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span> dengan vektor kolom <span class="math inline">\(\mathbf{c}_1,\mathbf{c}_2,\dots,\mathbf{c}_n\)</span> dan <span class="math inline">\(\mathbf{x}\)</span> vektor kolom <span class="math inline">\(n\times1\)</span>, maka <span class="math display">\[A\mathbf{x}=x_1\mathbf{c}_1+x_2\mathbf{c}_2+\dots+x_n\mathbf{c}_n.\]</span></p>
 </div>
@@ -128,9 +99,25 @@ baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\
 <li><p>Matriks <span class="math inline">\(A\)</span> disebut <em>matriks koefisien</em>. Matriks yang diperluas untuk SPL tersebut adalah <span class="math inline">\((A\;|\;\mathbf{b})\)</span>.</p></li>
 <li><p>Karena <span class="math inline">\(A\mathbf{x}\)</span> adalah kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>, SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten jika dan hanya jika <span class="math inline">\(\mathbf{b}\)</span> merupakan kombinasi linear dari kolom-kolom <span class="math inline">\(A\)</span>.</p></li>
 </ul>
-<h2>Sifat-Sifat Operasi Matriks</h2>
-<h3>Sifat Matriks Nol dan Matriks Identitas</h3>
-<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2</p><p>Misalkan ukuran matriks memungkinkan operasi berikut, dan <span class="math inline">\(c\)</span> skalar.</p>
+<p>Hasil kali matriks dengan vektor kolom dapat dipandang sebagai <b>kombinasi linear kolom-kolom</b>: jika <span class="math inline">\(A\)</span> memiliki kolom <span class="math inline">\(\mathbf c_1,\dots,\mathbf c_n\)</span> dan <span class="math inline">\(\mathbf x=(x_1,\dots,x_n)^T\)</span>, maka
+<span class="math display">\[A\mathbf x=x_1\mathbf c_1+x_2\mathbf c_2+\dots+x_n\mathbf c_n.\]</span>
+Akibatnya, setiap sistem persamaan linear dapat ditulis sebagai satu persamaan matriks <span class="math inline">\(A\mathbf x=\mathbf b\)</span>, dengan <span class="math inline">\(A\)</span> <b>matriks koefisien</b>.</p>
+<div class="box def"><p class="lb" id="definisi-2-5">Definisi 2.5 (Transpos dan trace)</p>
+<p><b>Transpos</b> matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> adalah matriks <span class="math inline">\(A^T\)</span> berukuran <span class="math inline">\(n\times m\)</span> dengan <span class="math inline">\((A^T)_{ij}=(A)_{ji}\)</span>, yaitu baris-baris <span class="math inline">\(A\)</span> menjadi kolom-kolom <span class="math inline">\(A^T\)</span>. Jika <span class="math inline">\(A\)</span> persegi, <b>trace</b> <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{tr}(A)\)</span>, adalah jumlah entri diagonal utamanya.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
+<p><span class="math display">\[\begin{aligned}
+            A&amp;=\left(\begin{array}{rr} 2&amp;7\\ -8&amp;0\end{array}\right), &amp; B&amp;=\left(\begin{array}{rrr} 1&amp;2&amp;-7\\ 4&amp;5&amp;6\end{array}\right), &amp; C&amp;=\left(\begin{array}{rrr} -1&amp;3&amp;4\end{array}\right)\\
+            A^T&amp;=\left(\begin{array}{rr} 2&amp;-8\\ 7&amp;0\end{array}\right), &amp; B^T&amp;=\left(\begin{array}{rr} 1&amp;4\\ 2&amp;5\\ -7&amp;6\end{array}\right), &amp; C^T&amp;=\left(\begin{array}{r} -1\\ 3\\ 4\end{array}\right)
+        
+\end{aligned}\]</span></p>
+</div>
+<h2>Sifat-Sifat Aljabar Matriks</h2>
+<p class="lead">Sebagian besar hukum aritmetika bilangan berlaku untuk matriks, tetapi perkalian tidak komutatif.</p>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2 (Sifat-sifat aritmetika matriks)</p>
+<p>Dengan mengandaikan ukuran matriksnya sesuai sehingga operasinya terdefinisi, untuk skalar <span class="math inline">\(a,b\)</span> berlaku:</p><ol><li><span class="math inline">\(A+B=B+A\)</span> dan <span class="math inline">\(A+(B+C)=(A+B)+C\)</span>;</li><li><span class="math inline">\(A(BC)=(AB)C\)</span>;</li><li><span class="math inline">\(A(B+C)=AB+AC\)</span> dan <span class="math inline">\((B+C)A=BA+CA\)</span>;</li><li><span class="math inline">\(a(B+C)=aB+aC\)</span>, <span class="math inline">\((a+b)C=aC+bC\)</span>, <span class="math inline">\(a(bC)=(ab)C\)</span>, dan <span class="math inline">\(a(BC)=(aB)C=B(aC)\)</span>.</li></ol>
+</div>
+<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3</p><p>Misalkan ukuran matriks memungkinkan operasi berikut, dan <span class="math inline">\(c\)</span> skalar.</p>
 <ol>
 <li><p><span class="math inline">\(A+O=O+A=A\)</span>, <span class="math inline">\(\;A-O=A\)</span>, dan <span class="math inline">\(A-A=O\)</span>.</p></li>
 <li><p><span class="math inline">\(AO=O\)</span> dan <span class="math inline">\(OA=O\)</span>.</p></li>
@@ -138,291 +125,82 @@ baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\
 <li><p>Jika <span class="math inline">\(cA=O\)</span>, maka <span class="math inline">\(c=0\)</span> atau <span class="math inline">\(A=O\)</span>.</p></li>
 </ol>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p><p>Untuk <span class="math display">\[B=\left(\begin{array}{rr} 2&amp;1\\ -3&amp;4\end{array}\right)\]</span> berlaku <span class="math display">\[BO=\left(\begin{array}{rr} 2&amp;1\\ -3&amp;4\end{array}\right)\begin{pmatrix} 0&amp;0\\ 0&amp;0\end{pmatrix}=\begin{pmatrix} 0&amp;0\\ 0&amp;0\end{pmatrix}=O,\quad
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
+<p>Untuk <span class="math display">\[B=\left(\begin{array}{rr} 2&amp;1\\ -3&amp;4\end{array}\right)\]</span> berlaku <span class="math display">\[BO=\left(\begin{array}{rr} 2&amp;1\\ -3&amp;4\end{array}\right)\begin{pmatrix} 0&amp;0\\ 0&amp;0\end{pmatrix}=\begin{pmatrix} 0&amp;0\\ 0&amp;0\end{pmatrix}=O,\quad
           BI_2=\left(\begin{array}{rr} 2&amp;1\\ -3&amp;4\end{array}\right)\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}=\left(\begin{array}{rr} 2&amp;1\\ -3&amp;4\end{array}\right)=B.\]</span></p>
 </div>
-<h3>Sifat-Sifat Aljabar Operasi Matriks</h3>
-<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3</p><p>Misalkan <span class="math inline">\(a,b,c\)</span> skalar dan ukuran <span class="math inline">\(A,B,C\)</span> memungkinkan operasi berikut.</p>
-<ol>
-<li><p><span class="math inline">\(A+B=B+A\)</span></p></li>
-<li><p><span class="math inline">\(A+(B+C)=(A+B)+C\)</span></p></li>
-<li><p><span class="math inline">\(c(A+B)=cA+cB\)</span></p></li>
-<li><p><span class="math inline">\((a+b)C=aC+bC\)</span></p></li>
-<li><p><span class="math inline">\((ab)C=a(bC)\)</span></p></li>
-</ol>
-<p>  </p>
-<ol>
-<li><p><span class="math inline">\(A(BC)=(AB)C\)</span></p></li>
-<li><p><span class="math inline">\(A(B+C)=AB+AC\)</span></p></li>
-<li><p><span class="math inline">\((A+B)C=AC+BC\)</span></p></li>
-<li><p><span class="math inline">\(c(AB)=(cA)B=A(cB)\)</span></p></li>
-</ol>
-</div>
-<ul>
-<li><p>Komutatif: sifat 1. Asosiatif: sifat 2 dan 6. Distributif: sifat 3, 4, 7, dan 8.</p></li>
-<li><p><strong>Perkalian matriks tidak komutatif</strong>, sehingga urutan faktornya harus dijaga.</p></li>
-</ul>
+<p>Matriks yang semua entrinya nol disebut <b>matriks nol</b>, ditulis <span class="math inline">\(O\)</span>; berlaku <span class="math inline">\(A+O=A\)</span>, <span class="math inline">\(A-A=O\)</span>, <span class="math inline">\(OA=O\)</span>, dan <span class="math inline">\(AO=O\)</span>. Matriks persegi dengan 1 pada diagonal utama dan 0 di tempat lain disebut <b>matriks identitas</b> <span class="math inline">\(I_n\)</span>; berlaku <span class="math inline">\(AI=IA=A\)</span>.</p>
+<p>Tiga sifat aritmetika bilangan <b>tidak</b> berlaku untuk matriks:</p>
+<ol><li>perkalian tidak komutatif: secara umum <span class="math inline">\(AB\neq BA\)</span>;</li><li>hukum kanselasi tidak berlaku: <span class="math inline">\(AB=AC\)</span> dengan <span class="math inline">\(A\neq O\)</span> tidak berakibat <span class="math inline">\(B=C\)</span>;</li><li>hasil kali dua matriks tak nol dapat bernilai nol.</li></ol>
 <h3>Hukum Pembatalan Tidak Berlaku</h3>
 <p>Pada bilangan real, <span class="math inline">\(ab=ac\)</span> dan <span class="math inline">\(a\neq0\)</span> mengakibatkan <span class="math inline">\(b=c\)</span>, sedangkan <span class="math inline">\(pq=0\)</span> mengakibatkan <span class="math inline">\(p=0\)</span> atau <span class="math inline">\(q=0\)</span>. Hal serupa <strong>tidak berlaku</strong> untuk matriks.</p>
-<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
+<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p>
 <ol>
 <li><p>Misalkan <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 2&amp;4\end{pmatrix}\)</span>, <span class="math display">\[B=\left(\begin{array}{rr} -1&amp;2\\ 2&amp;1\end{array}\right)\]</span>, dan <span class="math display">\[C=\left(\begin{array}{rr} -3&amp;8\\ 3&amp;-2\end{array}\right)\]</span>. Diperoleh <span class="math display">\[AB=AC=\begin{pmatrix} 3&amp;4\\ 6&amp;8\end{pmatrix},\quad\text{tetapi } B\neq C.\]</span></p></li>
 <li><p>Misalkan <span class="math display">\[P=\left(\begin{array}{rr} 1&amp;-2\\ -2&amp;4\end{array}\right)\]</span> dan <span class="math display">\[Q=\left(\begin{array}{rr} 2&amp;-6\\ 1&amp;-3\end{array}\right)\]</span>. Diperoleh <span class="math display">\[PQ=O,\quad\text{tetapi } P\neq O \text{ dan } Q\neq O.\]</span></p></li>
 </ol>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Hukum pembatalan berlaku jika <span class="math inline">\(A\)</span> mempunyai invers (bagian berikutnya).</p>
-<h3>Pangkat Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-7">Definisi 2.7 (Pangkat Matriks)</p><p>Jika <span class="math inline">\(A\)</span> matriks persegi berordo <span class="math inline">\(n\)</span>, maka <span class="math inline">\(A^0=I_n\)</span> dan <span class="math inline">\(A^k=\underbrace{AA\cdots A}_{k\text{ faktor}}\)</span> untuk <span class="math inline">\(k\ge1\)</span>.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-2-6">Definisi 2.6 (Pangkat Matriks)</p><p>Jika <span class="math inline">\(A\)</span> matriks persegi berordo <span class="math inline">\(n\)</span>, maka <span class="math inline">\(A^0=I_n\)</span> dan <span class="math inline">\(A^k=\underbrace{AA\cdots A}_{k\text{ faktor}}\)</span> untuk <span class="math inline">\(k\ge1\)</span>.</p>
 </div>
 <p>Untuk bilangan bulat taknegatif <span class="math inline">\(r\)</span> dan <span class="math inline">\(s\)</span> berlaku <span class="math inline">\(\;A^rA^s=A^{r+s}\;\)</span> dan <span class="math inline">\(\;(A^r)^s=A^{rs}\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p><p>Tentukan <span class="math inline">\(A^4\)</span> jika <span class="math display">\[A=\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)\]</span>. <span class="math display">\[\begin{aligned}
+<div class="box ex"><p class="lb" id="contoh-2-9">Contoh 2.9</p>
+<p>Tentukan <span class="math inline">\(A^4\)</span> jika <span class="math display">\[A=\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
             A^2&amp;=\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)=\left(\begin{array}{rr} 3&amp;-2\\ -1&amp;2\end{array}\right)\\
             A^4&amp;=(A^2)^2=\left(\begin{array}{rr} 3&amp;-2\\ -1&amp;2\end{array}\right)\left(\begin{array}{rr} 3&amp;-2\\ -1&amp;2\end{array}\right)=\left(\begin{array}{rr} 11&amp;-10\\ -5&amp;6\end{array}\right)
         
 \end{aligned}\]</span></p>
+</details>
 </div>
-<h3>Polinomial Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-8">Definisi 2.8 (Polinomial Matriks)</p><p>Jika <span class="math inline">\(A\)</span> matriks persegi berordo <span class="math inline">\(n\)</span> dan <span class="math inline">\(p(x)=a_0+a_1x+a_2x^2+\dots+a_mx^m\)</span>, maka <span class="math display">\[p(A)=a_0I+a_1A+a_2A^2+\dots+a_mA^m.\]</span></p>
+<div class="box def"><p class="lb" id="definisi-2-7">Definisi 2.7 (Polinomial Matriks)</p><p>Jika <span class="math inline">\(A\)</span> matriks persegi berordo <span class="math inline">\(n\)</span> dan <span class="math inline">\(p(x)=a_0+a_1x+a_2x^2+\dots+a_mx^m\)</span>, maka <span class="math display">\[p(A)=a_0I+a_1A+a_2A^2+\dots+a_mA^m.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-9">Contoh 2.9</p><p>Tentukan <span class="math inline">\(p(A)\)</span> untuk <span class="math inline">\(p(x)=2x^2-x+3\)</span> dan <span class="math display">\[A=\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)\]</span>. <span class="math display">\[p(A)=2A^2-A+3I=\left(\begin{array}{rr} 6&amp;-4\\ -2&amp;4\end{array}\right)-\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)+\begin{pmatrix} 3&amp;0\\ 0&amp;3\end{pmatrix}=\left(\begin{array}{rr} 8&amp;-2\\ -1&amp;7\end{array}\right)\]</span></p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-2-10">Contoh 2.10</p>
+<p>Tentukan <span class="math inline">\(p(A)\)</span> untuk <span class="math inline">\(p(x)=2x^2-x+3\)</span> dan <span class="math display">\[A=\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)\]</span>. <span class="math display">\[p(A)=2A^2-A+3I=\left(\begin{array}{rr} 6&amp;-4\\ -2&amp;4\end{array}\right)-\left(\begin{array}{rr} 1&amp;-2\\ -1&amp;0\end{array}\right)+\begin{pmatrix} 3&amp;0\\ 0&amp;3\end{pmatrix}=\left(\begin{array}{rr} 8&amp;-2\\ -1&amp;7\end{array}\right)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Konstanta <span class="math inline">\(a_0\)</span> menjadi <span class="math inline">\(a_0I\)</span>, bukan <span class="math inline">\(a_0\)</span>, agar penjumlahannya terdefinisi.</p></li>
 <li><p><span class="math inline">\((A+B)^2=A^2+AB+BA+B^2\)</span>, yang belum tentu sama dengan <span class="math inline">\(A^2+2AB+B^2\)</span>.</p></li>
 </ul>
-<h3>Transpose Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-9">Definisi 2.9 (Transpose)</p><p>Transpose dari matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span>, dinotasikan <span class="math inline">\(A^T\)</span>, adalah matriks berukuran <span class="math inline">\(n\times m\)</span> yang diperoleh dengan mengubah baris-baris <span class="math inline">\(A\)</span> menjadi kolom-kolom, yaitu <span class="math inline">\((A^T)_{ij}=(A)_{ji}\)</span>.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-10">Contoh 2.10</p><p><span class="math display">\[\begin{aligned}
-            A&amp;=\left(\begin{array}{rr} 2&amp;7\\ -8&amp;0\end{array}\right), &amp; B&amp;=\left(\begin{array}{rrr} 1&amp;2&amp;-7\\ 4&amp;5&amp;6\end{array}\right), &amp; C&amp;=\left(\begin{array}{rrr} -1&amp;3&amp;4\end{array}\right)\\
-            A^T&amp;=\left(\begin{array}{rr} 2&amp;-8\\ 7&amp;0\end{array}\right), &amp; B^T&amp;=\left(\begin{array}{rr} 1&amp;4\\ 2&amp;5\\ -7&amp;6\end{array}\right), &amp; C^T&amp;=\left(\begin{array}{r} -1\\ 3\\ 4\end{array}\right)
-        
-\end{aligned}\]</span></p>
+<p>Pangkat matriks persegi didefinisikan dengan <span class="math inline">\(A^0=I\)</span> dan <span class="math inline">\(A^n=AA\cdots A\)</span> (<span class="math inline">\(n\)</span> faktor); berlaku <span class="math inline">\(A^rA^s=A^{r+s}\)</span> dan <span class="math inline">\((A^r)^s=A^{rs}\)</span>. Untuk polinomial <span class="math inline">\(p(x)=a_0+a_1x+\dots+a_mx^m\)</span>, didefinisikan <span class="math inline">\(p(A)=a_0I+a_1A+\dots+a_mA^m\)</span>. Perlu dicatat bahwa <span class="math inline">\((A+B)^2=A^2+AB+BA+B^2\)</span>, yang secara umum tidak sama dengan <span class="math inline">\(A^2+2AB+B^2\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-2-4">Teorema 2.4 (Sifat transpos)</p>
+<p>Jika ukurannya sesuai, maka <span class="math inline">\((A^T)^T=A\)</span>, <span class="math inline">\((A+B)^T=A^T+B^T\)</span>, <span class="math inline">\((kA)^T=kA^T\)</span>, dan <span class="math inline">\((AB)^T=B^TA^T\)</span>.</p>
 </div>
-<h3>Sifat Transpose</h3>
-<div class="box thm"><p class="lb" id="teorema-2-4">Teorema 2.4</p><p>Misalkan ukuran matriks memungkinkan operasi berikut, dan <span class="math inline">\(c\)</span> skalar.</p>
-<ol>
-<li><p><span class="math inline">\((A^T)^T=A\)</span>.</p></li>
-<li><p><span class="math inline">\((A+B)^T=A^T+B^T\)</span>.</p></li>
-</ol>
-<p>  </p>
-<ol>
-<li><p><span class="math inline">\((cA)^T=cA^T\)</span>.</p></li>
-<li><p><span class="math inline">\((AB)^T=B^TA^T\)</span>.</p></li>
-</ol>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk sifat terakhir, <span class="math inline">\(((AB)^T)_{ij}=(AB)_{ji}=\sum_ka_{jk}b_{ki}=\sum_k(B^T)_{ik}(A^T)_{kj}=(B^TA^T)_{ij}\)</span>.</p>
 </div>
-<div class="proof">
-<p><em>Bukti sifat 4.</em> Misalkan <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times r\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(r\times n\)</span>. Untuk setiap <span class="math inline">\(i,j\)</span>, <span class="math display">\[\big((AB)^T\big)_{ij}=(AB)_{ji}=\sum_{k=1}^{r}a_{jk}b_{ki}=\sum_{k=1}^{r}(B^T)_{ik}(A^T)_{kj}=(B^TA^T)_{ij}.\]</span></p>
+<h2>Matriks Diagonal, Segitiga, dan Simetrik</h2>
+<p class="lead">Matriks dengan pola nol tertentu memiliki aritmetika yang jauh lebih sederhana.</p>
+<div class="box def"><p class="lb" id="definisi-2-8">Definisi 2.8 (Matriks diagonal, segitiga, dan simetrik)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks persegi.</p><ol><li><span class="math inline">\(A\)</span> <b>diagonal</b> jika semua entri di luar diagonal utama nol.</li><li><span class="math inline">\(A\)</span> <b>segitiga atas</b> jika semua entri di bawah diagonal utama nol, dan <b>segitiga bawah</b> jika semua entri di atas diagonal utama nol.</li><li><span class="math inline">\(A\)</span> <b>simetrik</b> jika <span class="math inline">\(A^T=A\)</span>, yaitu <span class="math inline">\(a_{ij}=a_{ji}\)</span> untuk semua <span class="math inline">\(i,j\)</span>.</li></ol>
 </div>
-<p>Sifat 4 berlaku juga untuk lebih dari dua faktor: <span class="math inline">\((ABC)^T=C^TB^TA^T\)</span>. Urutannya dibalik.</p>
-<h3>Trace Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-2-10">Definisi 2.10 (Trace)</p><p>Trace (jejak) dari matriks persegi <span class="math inline">\(A\)</span> berordo <span class="math inline">\(n\)</span> adalah jumlah semua entri diagonal utamanya, yaitu <span class="math inline">\(\operatorname{tr}(A)=a_{11}+a_{22}+\dots+a_{nn}\)</span>.</p>
-</div>
-<p>Misalnya, <span class="math display">\[A=\left(\begin{array}{rr} 4&amp;1\\ 2&amp;-5\end{array}\right)\]</span> mempunyai <span class="math inline">\(\operatorname{tr}(A)=4+(-5)=-1\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-2-5">Teorema 2.5</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi yang berordo sama dan <span class="math inline">\(c\)</span> skalar.</p>
-<ol>
-<li><p><span class="math inline">\(\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{tr}(cA)=c\operatorname{tr}(A)\)</span>.</p></li>
-</ol>
-<p>  </p>
-<ol>
-<li><p><span class="math inline">\(\operatorname{tr}(A^T)=\operatorname{tr}(A)\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\)</span>.</p></li>
-</ol>
-</div>
-<p><strong>Alasan sifat 4</strong>: <span class="math inline patah">\(\displaystyle\operatorname{tr}(AB)=\sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}b_{ji}=\sum_{j=1}^{n}\sum_{i=1}^{n}b_{ji}a_{ij}=\operatorname{tr}(BA)\)</span>.</p>
-<h2>Invers Matriks</h2>
-<div class="box def"><p class="lb" id="definisi-2-11">Definisi 2.11 (Matriks Invertible)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(n\times n\)</span>. Jika terdapat matriks <span class="math inline">\(B\)</span> sehingga <span class="math inline">\(AB=BA=I_n\)</span>, maka <span class="math inline">\(A\)</span> disebut <em>invertible</em> (dapat dibalik) dan <span class="math inline">\(B\)</span> disebut <em>invers</em> dari <span class="math inline">\(A\)</span>. Jika matriks <span class="math inline">\(B\)</span> seperti itu tidak ada, maka <span class="math inline">\(A\)</span> disebut matriks <em>singular</em>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-2-11">Contoh 2.11</p><p>Tunjukkan bahwa <span class="math display">\[B=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\]</span> adalah invers dari <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span>. <span class="math display">\[AB=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)=\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix},\qquad
-          BA=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}=\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}\]</span> Karena <span class="math inline">\(AB=BA=I_2\)</span>, matriks <span class="math inline">\(B\)</span> adalah invers dari <span class="math inline">\(A\)</span>.</p>
-</div>
-<h3>Ketunggalan Invers</h3>
-<div class="box thm"><p class="lb" id="teorema-2-6">Teorema 2.6</p><p>Invers dari suatu matriks invertible adalah tunggal.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(B\)</span> dan <span class="math inline">\(C\)</span> keduanya invers dari <span class="math inline">\(A\)</span>, sehingga <span class="math inline">\(AB=BA=I\)</span> dan <span class="math inline">\(AC=CA=I\)</span>. Maka <span class="math display">\[B=IB=(CA)B=C(AB)=CI=C.\]</span></p>
-</div>
+<h3>Jenis Matriks: Segitiga, Simetris, dan Simetris Miring</h3>
 <ul>
-<li><p>Karena tunggal, invers dari <span class="math inline">\(A\)</span> diberi notasi khusus, yaitu <span class="math inline">\(A^{-1}\)</span>. Jadi, <span class="math inline">\(AA^{-1}=A^{-1}A=I\)</span>.</p></li>
-<li><p>Pangkat negatif didefinisikan oleh <span class="math inline">\(A^{-k}=(A^{-1})^k\)</span> untuk <span class="math inline">\(k\ge1\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(A\)</span> invertible, hukum pembatalan berlaku. Dari <span class="math inline">\(AB=AC\)</span> diperoleh <span class="math inline">\(A^{-1}AB=A^{-1}AC\)</span>, sehingga <span class="math inline">\(B=C\)</span>.</p></li>
+<li><p><strong>Segitiga atas</strong>: matriks persegi dengan <span class="math inline">\(a_{ij}=0\)</span> untuk <span class="math inline">\(i&gt;j\)</span> (di bawah diagonal utama).</p></li>
+<li><p><strong>Segitiga bawah</strong>: matriks persegi dengan <span class="math inline">\(a_{ij}=0\)</span> untuk <span class="math inline">\(i&lt;j\)</span> (di atas diagonal utama).</p></li>
+<li><p><strong>Simetris</strong>: matriks persegi dengan <span class="math inline">\(a_{ij}=a_{ji}\)</span> untuk setiap <span class="math inline">\(i,j\)</span>.</p></li>
+<li><p><strong>Simetris miring</strong> (<em>skew-symmetric</em>): matriks persegi dengan <span class="math inline">\(a_{ij}=-a_{ji}\)</span> untuk setiap <span class="math inline">\(i,j\)</span>.</p></li>
 </ul>
-<h3>Invers Matriks <span class="math inline">\(2\times2\)</span></h3>
-<div class="box thm"><p class="lb" id="teorema-2-7">Teorema 2.7</p><p>Matriks <span class="math inline">\(A=\begin{pmatrix} a&amp;b\\ c&amp;d\end{pmatrix}\)</span> invertible jika dan hanya jika <span class="math inline">\(ad-bc\neq0\)</span>. Dalam hal ini, <span class="math display">\[A^{-1}=\frac{1}{ad-bc}\left(\begin{array}{rr} d&amp;-b\\ -c&amp;a\end{array}\right).\]</span></p>
+<p><span class="math display">\[\underbrace{\left(\begin{array}{rrr} 2&amp;1&amp;5\\ 0&amp;3&amp;-1\\ 0&amp;0&amp;4\end{array}\right)}_{\text{segitiga atas}}\qquad
+      \underbrace{\left(\begin{array}{rrr} 2&amp;0&amp;0\\ 1&amp;3&amp;0\\ 5&amp;-1&amp;4\end{array}\right)}_{\text{segitiga bawah}}\qquad
+      \underbrace{\left(\begin{array}{rrr} 1&amp;4&amp;5\\ 4&amp;-3&amp;0\\ 5&amp;0&amp;7\end{array}\right)}_{\text{simetris}}\qquad
+      \underbrace{\left(\begin{array}{rrr} 0&amp;2&amp;-1\\ -2&amp;0&amp;3\\ 1&amp;-3&amp;0\end{array}\right)}_{\text{simetris miring}}\]</span></p>
+<p>Pada matriks simetris miring, <span class="math inline">\(a_{ii}=-a_{ii}\)</span>, sehingga semua entri diagonal utamanya <span class="math inline">\(0\)</span>.</p>
+<p>Untuk matriks diagonal <span class="math inline">\(D=\operatorname{diag}(d_1,\dots,d_n)\)</span>, pangkatnya <span class="math inline">\(D^k=\operatorname{diag}(d_1^k,\dots,d_n^k)\)</span>. Mengalikan <span class="math inline">\(A\)</span> dari kiri dengan <span class="math inline">\(D\)</span> mengalikan baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> dengan <span class="math inline">\(d_i\)</span>, sedangkan mengalikan dari kanan mengalikan kolom ke-<span class="math inline">\(j\)</span> dengan <span class="math inline">\(d_j\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-2-5">Teorema 2.5 (Sifat matriks segitiga)</p>
+<ol><li>Transpos matriks segitiga bawah adalah segitiga atas, dan sebaliknya.</li><li>Hasil kali dua matriks segitiga bawah adalah segitiga bawah, dan hasil kali dua matriks segitiga atas adalah segitiga atas.</li><li>Matriks segitiga dapat dibalik jika dan hanya jika semua entri diagonalnya tak nol.</li><li>Invers matriks segitiga bawah yang dapat dibalik adalah segitiga bawah, dan serupa untuk segitiga atas.</li></ol>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-12">Contoh 2.12</p>
-<ol>
-<li><p><span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span>: <span class="math inline">\(\;ad-bc=-2\)</span>, sehingga <span class="math display">\[A^{-1}=-\frac12\left(\begin{array}{rr} 4&amp;-2\\ -3&amp;1\end{array}\right)=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\]</span>.</p></li>
-<li><p><span class="math display">\[B=\left(\begin{array}{rr} -1&amp;2\\ 3&amp;-6\end{array}\right)\]</span>: <span class="math inline">\(\;ad-bc=6-6=0\)</span>, sehingga <span class="math inline">\(B\)</span> singular.</p></li>
-</ol>
+<div class="box thm"><p class="lb" id="teorema-2-6">Teorema 2.6 (Sifat matriks simetrik)</p>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> simetrik berukuran sama dan <span class="math inline">\(k\)</span> skalar, maka <span class="math inline">\(A^T\)</span>, <span class="math inline">\(A+B\)</span>, <span class="math inline">\(A-B\)</span>, dan <span class="math inline">\(kA\)</span> simetrik. Hasil kali <span class="math inline">\(AB\)</span> simetrik jika dan hanya jika <span class="math inline">\(AB=BA\)</span>. Selain itu, untuk sebarang matriks <span class="math inline">\(A\)</span>, matriks <span class="math inline">\(AA^T\)</span> dan <span class="math inline">\(A^TA\)</span> simetrik.</p>
 </div>
-<p>Bilangan <span class="math inline">\(ad-bc\)</span> disebut <em>determinan</em> dari <span class="math inline">\(A\)</span> dan dibahas pada <a class="xr" href="#al-determinan" title="Aljabar Linear Elementer, Bab 3: Determinan">bab berikutnya</a>.</p>
-<h3>Sifat Invers Matriks</h3>
-<div class="box thm"><p class="lb" id="teorema-2-8">Teorema 2.8</p><p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks invertible yang berordo sama dan <span class="math inline">\(c\neq0\)</span> skalar, maka</p>
-<ol>
-<li><p><span class="math inline">\((A^{-1})^{-1}=A\)</span>;</p></li>
-<li><p><span class="math inline">\((cA)^{-1}=\frac1cA^{-1}\)</span>;</p></li>
-<li><p><span class="math inline">\((AB)^{-1}=B^{-1}A^{-1}\)</span>;</p></li>
-<li><p><span class="math inline">\((A^k)^{-1}=(A^{-1})^k\)</span> untuk <span class="math inline">\(k=0,1,2,\dots\)</span>;</p></li>
-<li><p><span class="math inline">\((A^T)^{-1}=(A^{-1})^T\)</span>.</p></li>
-</ol>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\((AB)^T=B^TA^T=BA\)</span>, sehingga <span class="math inline">\(AB\)</span> simetrik tepat ketika <span class="math inline">\(AB=BA\)</span>. Untuk sebarang <span class="math inline">\(A\)</span>, <span class="math inline">\((AA^T)^T=(A^T)^TA^T=AA^T\)</span>, dan serupa untuk <span class="math inline">\(A^TA\)</span>.</p>
 </div>
-<ul>
-<li><p><strong>Alasan sifat 3</strong>: <span class="math inline">\((AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I\)</span>, dan <span class="math inline">\((B^{-1}A^{-1})(AB)=I\)</span>. Sifat lainnya diperiksa dengan cara yang sama.</p></li>
-<li><p>Sifat 3 berlaku juga untuk lebih dari dua faktor: <span class="math inline">\((A_1A_2\cdots A_k)^{-1}=A_k^{-1}\cdots A_2^{-1}A_1^{-1}\)</span>. Urutannya dibalik.</p></li>
-<li><p><span class="math inline">\(A+B\)</span> belum tentu invertible walaupun <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> invertible. Contohnya <span class="math inline">\(B=-A\)</span>.</p></li>
-</ul>
-<h2>Matriks Elementer</h2>
-<div class="box def"><p class="lb" id="definisi-2-12">Definisi 2.12 (Matriks Elementer)</p><p>Matriks elementer adalah matriks yang diperoleh dari matriks identitas <span class="math inline">\(I_n\)</span> melalui <strong>satu</strong> operasi baris elementer.</p>
-</div>
-<figure class="tzf"><img class="tz" width="478" src="fig/pal02-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Matriks Elementer: Contoh</h3>
-<p>Setiap matriks berikut adalah matriks elementer.</p>
-<p><span class="math inline">\(\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-3\end{array}\right)\)</span></p>
-<p>  </p>
-<p><span class="math inline">\(\begin{pmatrix} 1&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;1\\ 0&amp;0&amp;1&amp;0\\ 0&amp;1&amp;0&amp;0\end{pmatrix}\)</span></p>
-<p>  </p>
-<p><span class="math inline">\(\begin{pmatrix} 1&amp;0&amp;3\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}\)</span></p>
-<p><strong><span class="math inline">\(-3b_2\)</span></strong><br />
-baris ke-2 dari <span class="math inline">\(I_2\)</span> dikalikan <span class="math inline">\(-3\)</span></p>
-<p>  </p>
-<p><strong><span class="math inline">\(b_2\leftrightarrow b_4\)</span></strong><br />
-baris ke-2 dan ke-4 dari <span class="math inline">\(I_4\)</span> ditukar</p>
-<p>  </p>
-<p><strong><span class="math inline">\(b_1+3b_3\)</span></strong><br />
-<span class="math inline">\(3\)</span> kali baris ke-3 dari <span class="math inline">\(I_3\)</span> ditambahkan ke baris ke-1</p>
-<ul>
-<li><p><span class="math inline">\(I_n\)</span> juga matriks elementer, yaitu hasil mengalikan salah satu barisnya dengan <span class="math inline">\(1\)</span>.</p></li>
-<li><p><span class="math inline">\(\begin{pmatrix} 0&amp;1\\ 2&amp;0\end{pmatrix}\)</span> <strong>bukan</strong> matriks elementer, karena memerlukan dua OBE.</p></li>
-</ul>
-<h3>OBE sebagai Perkalian dengan Matriks Elementer</h3>
-<div class="box thm"><p class="lb" id="teorema-2-9">Teorema 2.9</p><p>Jika matriks elementer <span class="math inline">\(E\)</span> diperoleh dengan melakukan suatu OBE pada <span class="math inline">\(I_m\)</span> dan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>, maka <span class="math inline">\(EA\)</span> adalah matriks yang diperoleh dengan melakukan OBE yang sama pada <span class="math inline">\(A\)</span>.</p>
-</div>
-<p>Untuk <span class="math inline">\(A=\begin{pmatrix} a&amp;b&amp;c\\ d&amp;e&amp;f\\ g&amp;h&amp;i\end{pmatrix}\)</span> dan <span class="math inline">\(E_1,E_2,E_3\)</span> dari contoh pertama: <span> <span class="math display">\[E_1A=\begin{pmatrix} 1&amp;0&amp;0\\ 0&amp;0&amp;1\\ 0&amp;1&amp;0\end{pmatrix}A=\begin{pmatrix} a&amp;b&amp;c\\ g&amp;h&amp;i\\ d&amp;e&amp;f\end{pmatrix},\qquad
-      E_2A=\begin{pmatrix} 1&amp;0&amp;0\\ 0&amp;5&amp;0\\ 0&amp;0&amp;1\end{pmatrix}A=\begin{pmatrix} a&amp;b&amp;c\\ 5d&amp;5e&amp;5f\\ g&amp;h&amp;i\end{pmatrix},\]</span> <span class="math display">\[E_3A=\begin{pmatrix} 1&amp;0&amp;0\\ 2&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}A=\begin{pmatrix} a&amp;b&amp;c\\ d+2a&amp;e+2b&amp;f+2c\\ g&amp;h&amp;i\end{pmatrix}.\]</span></span></p>
-<h3>Invers Matriks Elementer</h3>
-<p>Setiap OBE mempunyai operasi kebalikan yang mengembalikan <span class="math inline">\(E\)</span> menjadi <span class="math inline">\(I\)</span>.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>OBE dari <span class="math inline">\(I\)</span> ke <span class="math inline">\(E\)</span></strong></th>
-<th style="text-align: left;"><strong>OBE dari <span class="math inline">\(E\)</span> ke <span class="math inline">\(I\)</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Mengalikan baris <span class="math inline">\(i\)</span> dengan <span class="math inline">\(c\neq0\)</span></td>
-<td style="text-align: left;">Mengalikan baris <span class="math inline">\(i\)</span> dengan <span class="math inline">\(1/c\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Menukar baris <span class="math inline">\(i\)</span> dan baris <span class="math inline">\(j\)</span></td>
-<td style="text-align: left;">Menukar baris <span class="math inline">\(i\)</span> dan baris <span class="math inline">\(j\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Menambahkan <span class="math inline">\(c\)</span> kali baris <span class="math inline">\(i\)</span> ke baris <span class="math inline">\(j\)</span></td>
-<td style="text-align: left;">Menambahkan <span class="math inline">\(-c\)</span> kali baris <span class="math inline">\(i\)</span> ke baris <span class="math inline">\(j\)</span></td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<div class="box thm"><p class="lb" id="teorema-2-10">Teorema 2.10</p><p>Setiap matriks elementer invertible, dan inversnya juga matriks elementer.</p>
-</div>
-<ul>
-<li><p>Contoh: <span class="math inline">\(E_1=\begin{pmatrix} 1&amp;2&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}\)</span> <span class="math inline">\((b_1+2b_2)\)</span> mempunyai invers <span class="math display">\[E_2=\left(\begin{array}{rrr} 1&amp;-2&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{array}\right)\]</span> <span class="math inline">\((b_1-2b_2)\)</span>, karena <span class="math inline">\(E_2E_1=E_1E_2=I\)</span>.</p></li>
-</ul>
-<h3>Teorema Ekuivalensi</h3>
-<div class="box thm"><p class="lb" id="teorema-2-11">Teorema 2.11 (Pernyataan yang Ekuivalen)</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>, maka pernyataan-pernyataan berikut ekuivalen, yaitu semuanya benar atau semuanya salah.</p>
-<ol>
-<li><p><span class="math inline">\(A\)</span> invertible.</p></li>
-<li><p><span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial.</p></li>
-<li><p>Bentuk eselon baris tereduksi dari <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I_n\)</span>.</p></li>
-<li><p><span class="math inline">\(A\)</span> dapat dinyatakan sebagai hasil kali matriks-matriks elementer.</p></li>
-</ol>
-</div>
-<p>Ekuivalensi ini dibuktikan melalui rantai implikasi <span class="math display">\[\text{(a)}\Rightarrow\text{(b)}\Rightarrow\text{(c)}\Rightarrow\text{(d)}\Rightarrow\text{(a)}.\]</span></p>
-<ul>
-<li><p><strong>(a)<span class="math inline">\(\,\Rightarrow\,\)</span>(b).</strong> Misalkan <span class="math inline">\(A\)</span> invertible dan <span class="math inline">\(\mathbf{x}_0\)</span> solusi dari <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>. Maka <span class="math inline">\(\mathbf{x}_0=(A^{-1}A)\mathbf{x}_0=A^{-1}(A\mathbf{x}_0)=A^{-1}\mathbf{0}=\mathbf{0}\)</span>.</p></li>
-<li><p><strong>(b)<span class="math inline">\(\,\Rightarrow\,\)</span>(c).</strong> Jika <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi <span class="math inline">\(x_1=\dots=x_n=0\)</span>, maka tidak ada peubah bebas. Jadi, bentuk eselon baris tereduksi dari <span class="math inline">\(A\)</span> mempunyai <span class="math inline">\(n\)</span> buah <span class="math inline">\(1\)</span> utama, sehingga bentuk itu adalah <span class="math inline">\(I_n\)</span>.</p></li>
-<li><p><strong>(c)<span class="math inline">\(\,\Rightarrow\,\)</span>(d).</strong> Karena <span class="math inline">\(A\)</span> dapat direduksi menjadi <span class="math inline">\(I_n\)</span> dengan sejumlah OBE, ada matriks elementer <span class="math inline">\(E_1,E_2,\dots,E_k\)</span> sehingga <span class="math display">\[\tag{1}
-            E_k\cdots E_2E_1A=I_n.\]</span> Karena setiap <span class="math inline">\(E_i\)</span> invertible, diperoleh <span class="math inline">\(A=E_1^{-1}E_2^{-1}\cdots E_k^{-1}\)</span>, dan setiap faktornya adalah matriks elementer.</p></li>
-<li><p><strong>(d)<span class="math inline">\(\,\Rightarrow\,\)</span>(a).</strong> Hasil kali matriks-matriks invertible adalah matriks invertible.</p></li>
-</ul>
-<h3>Algoritma Mencari Invers</h3>
-<ul>
-<li><p>Jika <span class="math inline">\(A\)</span> invertible, kedua ruas persamaan (1) dapat dikalikan dari kanan dengan <span class="math inline">\(A^{-1}\)</span>: <span class="math display">\[E_k\cdots E_2E_1A=I_n\quad\Rightarrow\quad A^{-1}=E_k\cdots E_2E_1I_n.\]</span></p></li>
-<li><p>Jadi, <strong>barisan OBE yang mereduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I_n\)</span> juga mengubah <span class="math inline">\(I_n\)</span> menjadi <span class="math inline">\(A^{-1}\)</span></strong>.</p></li>
-</ul>
-<div class="box blk">
-<p><strong>Algoritma invers</strong></p>
-<p>Bentuk matriks <span class="math inline">\((A\;|\;I_n)\)</span>, lalu lakukan OBE sampai ruas kirinya menjadi <span class="math inline">\(I_n\)</span>: <span class="math display">\[(A\;|\;I_n)\;\longrightarrow\;\cdots\;\longrightarrow\;(I_n\;|\;A^{-1}).\]</span> Jika pada suatu tahap muncul baris nol di ruas kiri, maka <span class="math inline">\(A\)</span> singular dan perhitungan dihentikan.</p>
-</div>
-<h3>Mencari Invers dengan OBE</h3>
-<div class="box ex"><p class="lb" id="contoh-2-13">Contoh 2.13</p><p>Tentukan invers dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;-1&amp;-2\\ 2&amp;-3&amp;-5\\ -1&amp;3&amp;5\end{array}\right)\]</span>.</p>
-</div>
-<p><span> <span class="math display">\[\begin{aligned}
-        &amp;\left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 2&amp;-3&amp;-5&amp;0&amp;1&amp;0\\ -1&amp;3&amp;5&amp;0&amp;0&amp;1\end{array}\right)
-        \;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
-        \left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 0&amp;-1&amp;-1&amp;-2&amp;1&amp;0\\ 0&amp;2&amp;3&amp;1&amp;0&amp;1\end{array}\right)\\
-        &amp;\;\xrightarrow{\substack{-b_2}}\;
-        \left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 0&amp;1&amp;1&amp;2&amp;-1&amp;0\\ 0&amp;2&amp;3&amp;1&amp;0&amp;1\end{array}\right)
-        \;\xrightarrow{\substack{b_1+b_2\\ b_3-2b_2}}\;
-        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;-1&amp;3&amp;-1&amp;0\\ 0&amp;1&amp;1&amp;2&amp;-1&amp;0\\ 0&amp;0&amp;1&amp;-3&amp;2&amp;1\end{array}\right)\\
-        &amp;\;\xrightarrow{\substack{b_1+b_3\\ b_2-b_3}}\;
-        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;0&amp;0&amp;1&amp;1\\ 0&amp;1&amp;0&amp;5&amp;-3&amp;-1\\ 0&amp;0&amp;1&amp;-3&amp;2&amp;1\end{array}\right)
-        \quad\Rightarrow\quad
-        A^{-1}=\left(\begin{array}{rrr} 0&amp;1&amp;1\\ 5&amp;-3&amp;-1\\ -3&amp;2&amp;1\end{array}\right)
-    
-\end{aligned}\]</span></span></p>
-<h3>Matriks yang Tidak Mempunyai Invers</h3>
-<div class="box ex"><p class="lb" id="contoh-2-14">Contoh 2.14</p><p>Tentukan invers dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;1&amp;5\\ 1&amp;2&amp;7\\ 2&amp;-1&amp;4\end{array}\right)\]</span>, jika ada.</p>
-</div>
-<p><span class="math display">\[\begin{aligned}
-        \left(\begin{array}{rrr|rrr} 1&amp;1&amp;5&amp;1&amp;0&amp;0\\ 1&amp;2&amp;7&amp;0&amp;1&amp;0\\ 2&amp;-1&amp;4&amp;0&amp;0&amp;1\end{array}\right)
-        &amp;\;\xrightarrow{\substack{b_2-b_1\\ b_3-2b_1}}\;
-        \left(\begin{array}{rrr|rrr} 1&amp;1&amp;5&amp;1&amp;0&amp;0\\ 0&amp;1&amp;2&amp;-1&amp;1&amp;0\\ 0&amp;-3&amp;-6&amp;-2&amp;0&amp;1\end{array}\right)\\
-        &amp;\;\xrightarrow{\substack{b_1-b_2\\ b_3+3b_2}}\;
-        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;3&amp;2&amp;-1&amp;0\\ 0&amp;1&amp;2&amp;-1&amp;1&amp;0\\ \textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;-5&amp;3&amp;1\end{array}\right)
-    
-\end{aligned}\]</span> Ruas kiri memuat baris nol, sehingga tidak mungkin direduksi menjadi <span class="math inline">\(I_3\)</span>. Jadi, <strong><span class="math inline">\(A^{-1}\)</span> tidak ada</strong> dan <span class="math inline">\(A\)</span> adalah matriks singular.</p>
-<h3>Matriks sebagai Hasil Kali Matriks Elementer</h3>
-<div class="box ex"><p class="lb" id="contoh-2-15">Contoh 2.15</p><p>Nyatakan <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span> sebagai hasil kali matriks-matriks elementer.</p>
-</div>
-<p>Reduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span> dan catat matriks elementer dari setiap OBE: <span class="math display">\[\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}
-      \;\xrightarrow{\substack{b_2-3b_1}}\;\left(\begin{array}{rr} 1&amp;2\\ 0&amp;-2\end{array}\right)
-      \;\xrightarrow{\substack{-\frac12b_2}}\;\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}
-      \;\xrightarrow{\substack{b_1-2b_2}}\;\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}\]</span> <span class="math display">\[E_1=\left(\begin{array}{rr} 1&amp;0\\ -3&amp;1\end{array}\right),\qquad E_2=\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-\frac12\end{array}\right),\qquad E_3=\left(\begin{array}{rr} 1&amp;-2\\ 0&amp;1\end{array}\right)\]</span> Karena <span class="math inline">\(E_3E_2E_1A=I\)</span>, maka <span class="math display">\[A=E_1^{-1}E_2^{-1}E_3^{-1}=\begin{pmatrix} 1&amp;0\\ 3&amp;1\end{pmatrix}\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-2\end{array}\right)\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}.\]</span></p>
-<h2>SPL dan Matriks Invertible</h2>
-<h3>Menyelesaikan SPL dengan Invers</h3>
-<div class="box thm"><p class="lb" id="teorema-2-12">Teorema 2.12</p><p>Misalkan <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> SPL dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(n\)</span> variabel. Jika <span class="math inline">\(A\)</span> invertible, maka SPL tersebut mempunyai tepat satu solusi, yaitu <span class="math inline">\(\mathbf{x}=A^{-1}\mathbf{b}\)</span>.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i></p>
-<ul>
-<li><p><span class="math inline">\(\mathbf{x}=A^{-1}\mathbf{b}\)</span> adalah solusi karena <span class="math inline">\(A(A^{-1}\mathbf{b})=(AA^{-1})\mathbf{b}=I\mathbf{b}=\mathbf{b}\)</span>.</p></li>
-<li><p>Solusinya tunggal. Jika <span class="math inline">\(\mathbf{x}_1\)</span> sebarang solusi, maka <span class="math inline">\(A\mathbf{x}_1=\mathbf{b}\)</span>. Kalikan dari kiri dengan <span class="math inline">\(A^{-1}\)</span>: <span class="math display">\[A^{-1}A\mathbf{x}_1=A^{-1}\mathbf{b}\;\Rightarrow\; I\mathbf{x}_1=A^{-1}\mathbf{b}\;\Rightarrow\;\mathbf{x}_1=A^{-1}\mathbf{b}.\]</span></p></li>
-</ul>
-
-</div>
-<p>Cara ini hanya dapat dipakai jika banyak persamaan sama dengan banyak variabel dan <span class="math inline">\(A\)</span> invertible.</p>
-<h3>Menyelesaikan SPL dengan Invers: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-2-16">Contoh 2.16</p><p>Selesaikan SPL <span class="math inline patah">\(\;x_1-x_2-2x_3=1,\allowbreak \;\; 2x_1-3x_2-5x_3=3,\allowbreak \;\; -x_1+3x_2+5x_3=-2\)</span>.</p>
-</div>
-<p>Dalam bentuk matriks, SPL tersebut adalah <span class="math display">\[\left(\begin{array}{rrr} 1&amp;-1&amp;-2\\ 2&amp;-3&amp;-5\\ -1&amp;3&amp;5\end{array}\right)\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}=\left(\begin{array}{r} 1\\ 3\\ -2\end{array}\right).\]</span> Invers matriks koefisiennya sudah dihitung pada bagian sebelumnya, sehingga <span class="math display">\[\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}=\left(\begin{array}{rrr} 0&amp;1&amp;1\\ 5&amp;-3&amp;-1\\ -3&amp;2&amp;1\end{array}\right)\left(\begin{array}{r} 1\\ 3\\ -2\end{array}\right)=\left(\begin{array}{r} 1\\ -2\\ 1\end{array}\right).\]</span> Jadi, solusinya adalah <span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_2=-2\)</span>, <span class="math inline">\(x_3=1\)</span>.</p>
-<h3>Sifat Tambahan Matriks Invertible</h3>
-<div class="box thm"><p class="lb" id="teorema-2-13">Teorema 2.13</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi yang berordo sama.</p>
-<ol>
-<li><p>Jika <span class="math inline">\(BA=I\)</span>, maka <span class="math inline">\(B=A^{-1}\)</span>. Jika <span class="math inline">\(AB=I\)</span>, maka <span class="math inline">\(B=A^{-1}\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(AB\)</span> invertible, maka <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> juga invertible.</p></li>
-</ol>
-</div>
-<p>Jadi, untuk matriks persegi cukup diperiksa salah satu dari <span class="math inline">\(AB=I\)</span> atau <span class="math inline">\(BA=I\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-2-14">Teorema 2.14 (Ekuivalensi, lanjutan)</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>, maka pernyataan (a)–(d) pada teorema ekuivalensi juga ekuivalen dengan</p>
-<ol>
-<li><p>SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf{b}\)</span> berukuran <span class="math inline">\(n\times1\)</span>;</p></li>
-<li><p>SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai tepat satu solusi untuk setiap <span class="math inline">\(\mathbf{b}\)</span> berukuran <span class="math inline">\(n\times1\)</span>.</p></li>
-</ol>
-</div>
-<h2>Matriks Diagonal, Segitiga, dan Simetris</h2>
 <h3>Matriks Diagonal</h3>
 <p>Misalkan <span class="math inline">\(D\)</span> matriks diagonal dengan entri diagonal <span class="math inline">\(d_1,d_2,\dots,d_n\)</span>.</p>
 <ul>
@@ -431,38 +209,22 @@ baris ke-2 dan ke-4 dari <span class="math inline">\(I_4\)</span> ditukar</p>
           D^{k}=\begin{pmatrix} d_1^{\,k}&amp;&amp;\\ &amp;\ddots&amp;\\ &amp;&amp;d_n^{\,k}\end{pmatrix}.\]</span></p></li>
 <li><p><span class="math inline">\(DA\)</span> mengalikan baris ke-<span class="math inline">\(i\)</span> matriks <span class="math inline">\(A\)</span> dengan <span class="math inline">\(d_i\)</span>, sedangkan <span class="math inline">\(AD\)</span> mengalikan kolom ke-<span class="math inline">\(j\)</span> matriks <span class="math inline">\(A\)</span> dengan <span class="math inline">\(d_j\)</span>.</p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-2-17">Contoh 2.17</p><p>Untuk <span class="math display">\[D=\left(\begin{array}{rrr} 2&amp;0&amp;0\\ 0&amp;-1&amp;0\\ 0&amp;0&amp;5\end{array}\right)\]</span> diperoleh <span class="math display">\[D^{-1}=\left(\begin{array}{rrr} \frac12&amp;0&amp;0\\ 0&amp;-1&amp;0\\ 0&amp;0&amp;\frac15\end{array}\right)\]</span> dan <span class="math display">\[D^{3}=\left(\begin{array}{rrr} 8&amp;0&amp;0\\ 0&amp;-1&amp;0\\ 0&amp;0&amp;125\end{array}\right)\]</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-11">Contoh 2.11</p>
+<p>Untuk <span class="math display">\[D=\left(\begin{array}{rrr} 2&amp;0&amp;0\\ 0&amp;-1&amp;0\\ 0&amp;0&amp;5\end{array}\right)\]</span> diperoleh <span class="math display">\[D^{-1}=\left(\begin{array}{rrr} \frac12&amp;0&amp;0\\ 0&amp;-1&amp;0\\ 0&amp;0&amp;\frac15\end{array}\right)\]</span> dan <span class="math display">\[D^{3}=\left(\begin{array}{rrr} 8&amp;0&amp;0\\ 0&amp;-1&amp;0\\ 0&amp;0&amp;125\end{array}\right)\]</span>.</p>
 </div>
-<h3>Matriks Segitiga</h3>
-<div class="box thm"><p class="lb" id="teorema-2-15">Teorema 2.15</p>
-<ol>
-<li><p>Transpose matriks segitiga bawah adalah segitiga atas, dan sebaliknya.</p></li>
-<li><p>Hasil kali matriks segitiga atas adalah segitiga atas. Hal serupa untuk segitiga bawah.</p></li>
-<li><p>Matriks segitiga invertible jika dan hanya jika semua entri diagonalnya tak nol.</p></li>
-<li><p>Invers matriks segitiga atas (jika ada) adalah segitiga atas. Hal serupa untuk segitiga bawah.</p></li>
-</ol>
-</div>
-<div class="box ex"><p class="lb" id="contoh-2-18">Contoh 2.18</p><p><span class="math display">\[\underbrace{A=\begin{pmatrix} 1&amp;2&amp;3\\ 0&amp;1&amp;4\\ 0&amp;0&amp;2\end{pmatrix},\quad A^{-1}=\left(\begin{array}{rrr} 1&amp;-2&amp;\frac52\\ 0&amp;1&amp;-2\\ 0&amp;0&amp;\frac12\end{array}\right)}_{\text{invertible}}\qquad\qquad
+<div class="box ex"><p class="lb" id="contoh-2-12">Contoh 2.12</p>
+<p><span class="math display">\[\underbrace{A=\begin{pmatrix} 1&amp;2&amp;3\\ 0&amp;1&amp;4\\ 0&amp;0&amp;2\end{pmatrix},\quad A^{-1}=\left(\begin{array}{rrr} 1&amp;-2&amp;\frac52\\ 0&amp;1&amp;-2\\ 0&amp;0&amp;\frac12\end{array}\right)}_{\text{invertible}}\qquad\qquad
           \underbrace{B=\left(\begin{array}{rrr} 3&amp;-1&amp;2\\ 0&amp;0&amp;1\\ 0&amp;0&amp;5\end{array}\right)}_{\text{singular, karena } b_{22}=0}\]</span></p>
 </div>
-<h3>Matriks Simetris</h3>
-<div class="box def"><p class="lb" id="definisi-2-13">Definisi 2.13</p><p>Matriks persegi <span class="math inline">\(A\)</span> disebut <em>simetris</em> jika <span class="math inline">\(A^T=A\)</span>, <em>simetris miring</em> jika <span class="math inline">\(A^T=-A\)</span>, dan <em>ortogonal</em> jika <span class="math inline">\(AA^T=A^TA=I\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-2-16">Teorema 2.16</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks simetris yang berordo sama dan <span class="math inline">\(k\)</span> skalar.</p>
-<ol>
-<li><p><span class="math inline">\(A^T\)</span>, <span class="math inline">\(A+B\)</span>, <span class="math inline">\(A-B\)</span>, dan <span class="math inline">\(kA\)</span> simetris.</p></li>
-<li><p><span class="math inline">\(AB\)</span> simetris jika dan hanya jika <span class="math inline">\(AB=BA\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A^{-1}\)</span> simetris.</p></li>
-</ol>
-</div>
-<ul>
-<li><p>Untuk <em>sebarang</em> matriks <span class="math inline">\(A\)</span>, matriks <span class="math inline">\(AA^T\)</span> dan <span class="math inline">\(A^TA\)</span> simetris, karena <span class="math inline">\((AA^T)^T=(A^T)^TA^T=AA^T\)</span>.</p></li>
-<li><p>Contoh matriks ortogonal: <span class="math inline">\(\left(\begin{smallmatrix} \cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\phantom{-}\cos\theta\end{smallmatrix}\right)\)</span>.</p></li>
-</ul>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–2: Operasi Matriks (1/2)</p>
+<p class="lead">Sebanyak 31 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–3: Ukuran dan entri matriks</p><ol start="1"><li>Untuk <span class="math inline">\(A=\begin{pmatrix}3&amp;-1&amp;0\\2&amp;5&amp;4\end{pmatrix}\)</span>, tentukan ukuran <span class="math inline">\(A\)</span>, entri <span class="math inline">\(a_{12}\)</span> dan <span class="math inline">\(a_{23}\)</span>, serta <span class="math inline">\(A^T\)</span>.</li><li>Tuliskan matriks <span class="math inline">\(3\times3\)</span> dengan <span class="math inline">\(a_{ij}=i-2j\)</span>, dan matriks <span class="math inline">\(3\times3\)</span> dengan <span class="math inline">\(a_{ij}=1\)</span> jika <span class="math inline">\(\lvert i-j\rvert\le1\)</span> dan <span class="math inline">\(0\)</span> jika tidak.</li><li>Tentukan <span class="math inline">\(a,b,c,d\)</span> jika <span class="math inline">\(\begin{pmatrix}a-b&amp;b+c\\3d+c&amp;2a-4d\end{pmatrix}=\begin{pmatrix}8&amp;1\\7&amp;6\end{pmatrix}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 4–8: Operasi matriks</p><ol start="4"><li>Untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\-1&amp;0\\3&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(B=\begin{pmatrix}0&amp;1\\2&amp;-2\\1&amp;1\end{pmatrix}\)</span>, dan <span class="math inline">\(C=\begin{pmatrix}2&amp;0&amp;1\\1&amp;-1&amp;3\end{pmatrix}\)</span>, hitung (jika terdefinisi) <span class="math inline">\(2A-B\)</span>, <span class="math inline">\(AC\)</span>, <span class="math inline">\(CA\)</span>, <span class="math inline">\(A+C\)</span>, dan <span class="math inline">\(\operatorname{tr}(AC)\)</span>.</li><li>Hitung baris kedua dan kolom ketiga dari <span class="math inline">\(AB\)</span> tanpa menghitung seluruh hasil kali, untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;0&amp;2\\3&amp;-1&amp;1\\0&amp;2&amp;4\end{pmatrix}\)</span> dan <span class="math inline">\(B=\begin{pmatrix}2&amp;1&amp;0\\-1&amp;3&amp;1\\1&amp;0&amp;5\end{pmatrix}\)</span>.</li><li>Nyatakan <span class="math inline">\(A\mathbf x\)</span> sebagai kombinasi linear kolom-kolom <span class="math inline">\(A\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}2&amp;-1&amp;0\\1&amp;3&amp;4\end{pmatrix}\)</span> dan <span class="math inline">\(\mathbf x=(3,1,-2)^T\)</span>.</li><li>Tuliskan sistem <span class="math inline">\(x_1-2x_2+x_3=4\)</span>, <span class="math inline">\(3x_1+x_3=-1\)</span>, <span class="math inline">\(x_2-x_3=2\)</span> dalam bentuk <span class="math inline">\(A\mathbf x=\mathbf b\)</span> dan dalam bentuk kombinasi linear kolom.</li><li>Tunjukkan bahwa jika <span class="math inline">\(A\)</span> memiliki baris nol, maka <span class="math inline">\(AB\)</span> juga memiliki baris nol, untuk setiap <span class="math inline">\(B\)</span> yang ukurannya sesuai.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–14: Sifat aljabar matriks</p><ol start="9"><li>Berikan contoh matriks <span class="math inline">\(2\times2\)</span> <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB\neq BA\)</span>, serta contoh <span class="math inline">\(A\neq O\)</span> dengan <span class="math inline">\(A^2=O\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\((A+B)^2=A^2+2AB+B^2\)</span> jika dan hanya jika <span class="math inline">\(AB=BA\)</span>.</li><li>Untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\)</span>, hitung <span class="math inline">\(A^2\)</span>, <span class="math inline">\(A^3\)</span>, lalu tebak dan buktikan rumus <span class="math inline">\(A^n\)</span> dengan induksi.</li><li>Untuk <span class="math inline">\(A=\begin{pmatrix}2&amp;1\\-1&amp;0\end{pmatrix}\)</span> dan <span class="math inline">\(p(x)=x^2-2x+1\)</span>, hitung <span class="math inline">\(p(A)\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\)</span> untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(n\times m\)</span>, lalu simpulkan bahwa tidak ada matriks <span class="math inline">\(A,B\)</span> dengan <span class="math inline">\(AB-BA=I\)</span>.</li><li>Buktikan bahwa <span class="math inline">\((ABC)^T=C^TB^TA^T\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Matriks diagonal, segitiga, dan simetrik</p><ol start="15"><li>Untuk <span class="math inline">\(D=\operatorname{diag}(1,-2,3)\)</span>, hitung <span class="math inline">\(D^4\)</span>, <span class="math inline">\(D^{-1}\)</span>, dan <span class="math inline">\(DAD\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan nilai <span class="math inline">\(a,b,c\)</span> sehingga <span class="math inline">\(\begin{pmatrix}2&amp;a-2b&amp;3\\4&amp;5&amp;b+c\\a+c&amp;-1&amp;7\end{pmatrix}\)</span> simetrik.</li><li>Tunjukkan bahwa untuk setiap matriks persegi <span class="math inline">\(A\)</span>, <span class="math inline">\(A+A^T\)</span> simetrik dan <span class="math inline">\(A-A^T\)</span> antisimetrik, lalu nyatakan <span class="math inline">\(A=\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span> sebagai jumlah matriks simetrik dan antisimetrik.</li><li>Periksa bahwa hasil kali dua matriks segitiga atas <span class="math inline">\(3\times3\)</span> yang Anda pilih sendiri adalah segitiga atas, dan bahwa entri diagonalnya adalah hasil kali entri-entri diagonal yang bersesuaian.</li><li>Berikan contoh dua matriks simetrik yang hasil kalinya tidak simetrik.</li><li>Tunjukkan bahwa jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>, maka <span class="math inline">\(A^TA\)</span> dan <span class="math inline">\(AA^T\)</span> terdefinisi dan simetrik, lalu hitung keduanya untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;0&amp;2\\-1&amp;3&amp;1\end{pmatrix}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–22: Operasi Matriks (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.3</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Matriks <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(3\times4\)</span>, <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(4\times2\)</span>, <span class="math inline">\(D\)</span> berukuran <span class="math inline">\(3\times2\)</span>, dan <span class="math inline">\(E\)</span> berukuran <span class="math inline">\(4\times3\)</span>. Tentukan mana yang terdefinisi beserta ukurannya.<br />
 </p>
 <p>(a) <span class="math inline">\(BA\)</span><br />
@@ -490,70 +252,27 @@ baris ke-2 dan ke-4 dari <span class="math inline">\(I_4\)</span> ditukar</p>
 (f) <span class="math inline">\(BA\)</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 3–7: Operasi Matriks (2/2)</p>
+<div class="box soal"><p class="lb">Soal 23–27: Operasi Matriks (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.3</em></p>
-<ol start="3">
-<li><p>Dengan matriks pada soal nomor 2, tentukan baris ke-2 dari <span class="math inline">\(DE\)</span> dan kolom ke-3 dari <span class="math inline">\(DE\)</span> tanpa menghitung seluruh <span class="math inline">\(DE\)</span>.</p></li>
-<li><p>Nyatakan setiap kolom dari <span class="math inline">\(AB\)</span> pada soal nomor 2 sebagai kombinasi linear dari kolom-kolom <span class="math inline">\(A\)</span>.</p></li>
+<ol start="23">
+<li><p>Dengan matriks pada soal nomor 22, tentukan baris ke-2 dari <span class="math inline">\(DE\)</span> dan kolom ke-3 dari <span class="math inline">\(DE\)</span> tanpa menghitung seluruh <span class="math inline">\(DE\)</span>.</p></li>
+<li><p>Nyatakan setiap kolom dari <span class="math inline">\(AB\)</span> pada soal nomor 22 sebagai kombinasi linear dari kolom-kolom <span class="math inline">\(A\)</span>.</p></li>
 <li><p>Tentukan <span class="math inline">\(a,b,c,d\)</span> jika <span class="math inline">\(\begin{pmatrix} a+b&amp;2c-d\\ a-b&amp;c+d\end{pmatrix}=\begin{pmatrix} 5&amp;1\\ 1&amp;5\end{pmatrix}\)</span>.</p></li>
 <li><p>Tentukan semua nilai <span class="math inline">\(k\)</span> yang memenuhi <span class="math display">\[\begin{pmatrix} k&amp;1&amp;2\end{pmatrix}\left(\begin{array}{rrr} 1&amp;1&amp;0\\ 1&amp;1&amp;1\\ 0&amp;1&amp;-2\end{array}\right)\begin{pmatrix} k\\ 1\\ 2\end{pmatrix}=0\]</span>.</p></li>
 <li><p>Tuliskan SPL berikut dalam bentuk <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span>, lalu nyatakan <span class="math inline">\(\mathbf{b}\)</span> sebagai kombinasi linear kolom-kolom <span class="math inline">\(A\)</span> dengan koefisien <span class="math inline">\(x_1,x_2,x_3\)</span>. <span class="math display">\[5x_1+x_2-3x_3=6,\qquad 2x_1-x_3=4,\qquad -x_1+4x_2=0\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 8–12: Invers dan Sifat Aljabar Matriks</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.4</em></p>
-<ol start="8">
-<li><p>Tentukan invers setiap matriks berikut, jika ada.<br />
-(a) <span class="math inline">\(\begin{pmatrix}3&amp;1\\5&amp;2\end{pmatrix}\)</span>     (b) <span class="math inline">\(\begin{pmatrix}4&amp;3\\2&amp;2\end{pmatrix}\)</span>     (c) <span class="math inline">\(\begin{pmatrix}6&amp;4\\3&amp;2\end{pmatrix}\)</span>     (d) <span class="math inline">\(\left(\begin{array}{rr}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{array}\right)\)</span></p></li>
-<li><p>Tentukan matriks <span class="math inline">\(A\)</span> jika   (a) <span class="math inline">\((3A)^{-1}=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\)</span>,     (b) <span class="math inline">\((I+2A)^{-1}=\begin{pmatrix}1&amp;2\\3&amp;5\end{pmatrix}\)</span>.</p></li>
-<li><p>Misalkan <span class="math inline">\(A=\begin{pmatrix}2&amp;1\\0&amp;1\end{pmatrix}\)</span> dan <span class="math inline">\(p(x)=x^2-3x+2\)</span>. Tunjukkan bahwa <span class="math inline">\(p(A)=O\)</span>, lalu gunakan hasil itu untuk menunjukkan bahwa <span class="math inline">\(A^{-1}=\frac12(3I-A)\)</span>.</p></li>
-<li><p>Matriks persegi <span class="math inline">\(A\)</span> disebut <em>idempoten</em> jika <span class="math inline">\(A^2=A\)</span>. Buktikan bahwa jika <span class="math inline">\(A\)</span> idempoten, maka <span class="math inline">\(I-A\)</span> juga idempoten dan <span class="math inline">\((I-2A)^{-1}=I-2A\)</span>.</p></li>
-<li><p>Sederhanakan <span class="math inline">\((A^{-1}B)^{-1}A^{-1}(BC)(AC)^{-1}\)</span> jika <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> invertible.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 13–15: Matriks Elementer dan Algoritma Invers</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.5</em></p>
-<ol start="13">
-<li><p>Manakah yang merupakan matriks elementer? Sebutkan OBE yang menghasilkannya. <span class="math display">\[\text{(a)}\left(\begin{array}{rr}1&amp;0\\-4&amp;1\end{array}\right)\quad
-          \text{(b)}\begin{pmatrix}2&amp;0\\0&amp;5\end{pmatrix}\quad
-          \text{(c)}\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}\quad
-          \text{(d)}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;7\\0&amp;0&amp;1\end{pmatrix}\]</span></p></li>
-<li><p>Tentukan invers dengan algoritma invers, jika ada. <span class="math display">\[\text{(a)}\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}\quad
-          \text{(b)}\left(\begin{array}{rrr}1&amp;-1&amp;2\\2&amp;-1&amp;3\\3&amp;-2&amp;5\end{array}\right)\quad
-          \text{(c)}\begin{pmatrix}1&amp;1&amp;1&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1\end{pmatrix}\]</span></p></li>
-<li><p>Selidiki apakah <span class="math inline">\(\begin{pmatrix}\sqrt2&amp;3\sqrt2&amp;0\\-4\sqrt2&amp;\sqrt2&amp;0\\0&amp;0&amp;1\end{pmatrix}\)</span> invertible. Jelaskan.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 16–19: Matriks Invertible dan SPL</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.5 dan 1.6</em></p>
-<ol start="16">
-<li><p>Tentukan nilai <span class="math inline">\(k\)</span> agar <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0\\k&amp;1&amp;k\\0&amp;2&amp;1\end{pmatrix}\)</span> invertible.</p></li>
-<li><p>Nyatakan <span class="math inline">\(\begin{pmatrix}2&amp;1\\4&amp;3\end{pmatrix}\)</span> dan inversnya sebagai hasil kali matriks-matriks elementer.</p></li>
-<li><p>Gunakan hasil soal nomor 14(a) untuk menyelesaikan SPL<br />
-<span class="math inline patah">\(\;x_1+2x_2=b_1,\allowbreak \;\; 2x_1+5x_2+x_3=b_2,\allowbreak \;\; x_2+2x_3=b_3\;\)</span> untuk<br />
-(a) <span class="math inline">\((b_1,b_2,b_3)=(1,3,0)\)</span>     (b) <span class="math inline">\((b_1,b_2,b_3)=(2,0,1)\)</span>.</p></li>
-<li><p>Tentukan matriks <span class="math inline">\(X\)</span> yang memenuhi <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}X=\begin{pmatrix}1&amp;2\\3&amp;1\\0&amp;4\end{pmatrix}\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 20–22: Matriks Diagonal, Segitiga, dan Simetris</p>
+<div class="box soal"><p class="lb">Soal 28–30: Matriks Diagonal, Segitiga, dan Simetris</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.7</em></p>
-<ol start="20">
+<ol start="28">
 <li><p>Tentukan <span class="math inline">\(D^2\)</span>, <span class="math inline">\(D^{-2}\)</span>, dan <span class="math inline">\(D^{-k}\)</span> untuk <span class="math display">\[D=\left(\begin{array}{rrr}2&amp;0&amp;0\\0&amp;-\frac13&amp;0\\0&amp;0&amp;5\end{array}\right)\]</span>.</p></li>
 <li><p>Tentukan <span class="math inline">\(a,b,c\)</span> agar <span class="math inline">\(\begin{pmatrix}4&amp;a+b&amp;c\\5&amp;0&amp;a-c\\2&amp;1&amp;3\end{pmatrix}\)</span> simetris.</p></li>
 <li><p>Tentukan semua nilai <span class="math inline">\(x\)</span> agar <span class="math inline">\(\begin{pmatrix}x-3&amp;0&amp;0\\x&amp;x+1&amp;0\\x^2&amp;5&amp;2x-1\end{pmatrix}\)</span> invertible.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 23–25: Pembuktian</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.4–1.7</em></p>
-<ol start="23">
-<li><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan SPL <span class="math inline">\(A^2\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial. Buktikan bahwa <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai tepat satu solusi untuk setiap <span class="math inline">\(\mathbf{b}\)</span>.</p></li>
-<li><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Buktikan bahwa <span class="math inline">\(A+A^T\)</span> simetris dan <span class="math inline">\(A-A^T\)</span> simetris miring. Kemudian, nyatakan <span class="math inline">\(\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span> sebagai jumlah matriks simetris dan matriks simetris miring.</p></li>
-<li><p>Misalkan <span class="math inline">\(A\)</span> simetris miring. Buktikan bahwa <span class="math inline">\(A^2\)</span> simetris, dan jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A^{-1}\)</span> simetris miring.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 26: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 31: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.3–1.7</em></p>
-<ol start="26">
+<ol start="31">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal. Semua matriks berordo <span class="math inline">\(n\times n\)</span>.</p>
 <ol>
 <li><p><span class="math inline">\((A+B)(A-B)=A^2-B^2\)</span>.</p></li>
@@ -567,3 +286,5 @@ baris ke-2 dan ke-4 dari <span class="math inline">\(I_4\)</span> ditukar</p>
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.3, 1.4, dan 1.7.</p>
+<!--gabung-->

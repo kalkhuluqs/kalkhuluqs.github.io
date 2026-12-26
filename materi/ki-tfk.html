@@ -1,61 +1,69 @@
 <p class="intro">Dua gagasan besar telah kita kenal secara terpisah: antiturunan yang membalik diferensiasi, dan integral tertentu yang didefinisikan sebagai limit jumlah Riemann. Teorema Fundamental Kalkulus menyatakan bahwa keduanya berkaitan erat. Akibatnya, integral tertentu dapat dihitung dengan antiturunan tanpa menghitung limit jumlah sama sekali. Bab ini membahas teorema tersebut beserta penerapannya pada luas total dan perubahan neto.</p>
 <h2>Teorema Nilai Rata-Rata untuk Integral</h2>
-<h3>Teorema Nilai Rata-Rata untuk Integral Tentu</h3>
-<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Teorema Nilai Rata-Rata untuk Integral Tentu)</p><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka ada titik <span class="math inline">\(c\)</span> di <span class="math inline">\([a,b]\)</span> sehingga <span class="math display">\[f(c)=\frac1{b-a}\int_a^bf(x)\,dx.\]</span></p>
+<p class="lead">Sebelum membuktikan Teorema Fundamental Kalkulus, kita memerlukan satu hasil pendukung tentang nilai rata-rata fungsi kontinu.</p>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Teorema Nilai Rata-Rata untuk integral)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka terdapat <span class="math inline">\(c\in[a,b]\)</span> sehingga
+<span class="math display">\[f(c)=\frac{1}{b-a}\int_a^b f(x)\,dx.\]</span></p>
 </div>
-<p>Fungsi kontinu selalu <strong>mencapai</strong> nilai rata-ratanya. Secara geometris, untuk <span class="math inline">\(f\geq0\)</span>, ada persegi panjang dengan alas <span class="math inline">\([a,b]\)</span> dan tinggi <span class="math inline">\(f(c)\)</span> yang luasnya sama dengan luas daerah di bawah kurva.</p>
-<figure class="tzf"><img class="tz" width="237" src="fig/pki03-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<div class="box pf-b"><p><i>Bukti.</i> Bagi pertidaksamaan <span class="math inline">\((\min f)(b-a)\leq\int_a^bf(x)\,dx\leq(\max f)(b-a)\)</span> dengan <span class="math inline">\(b-a\)</span>: <span class="math display">\[\min f\leq\frac1{b-a}\int_a^bf(x)\,dx\leq\max f.\]</span> Karena <span class="math inline">\(f\)</span> kontinu, menurut Teorema Nilai Antara <span class="math inline">\(f\)</span> mencapai setiap nilai di antara <span class="math inline">\(\min f\)</span> dan <span class="math inline">\(\max f\)</span>. Jadi, ada <span class="math inline">\(c\)</span> dengan <span class="math inline">\(f(c)\)</span> sama dengan nilai rata-rata itu.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Fungsi kontinu pada interval tertutup mencapai nilai minimum <span class="math inline">\(m\)</span> dan maksimum <span class="math inline">\(M\)</span>. Menurut sifat ketaksamaan integral, <span class="math inline">\(m(b-a)\le\int_a^b f(x)\,dx\le M(b-a)\)</span>, sehingga nilai rata-rata <span class="math inline">\(f\)</span> terletak di antara <span class="math inline">\(m\)</span> dan <span class="math inline">\(M\)</span>. Menurut Teorema Nilai Antara, fungsi kontinu <span class="math inline">\(f\)</span> mencapai setiap nilai di antara <span class="math inline">\(m\)</span> dan <span class="math inline">\(M\)</span>, termasuk nilai rata-rata tersebut.</p>
 </div>
-<p><strong>Kekontinuan diperlukan.</strong> Fungsi pada gambar bernilai <span class="math inline">\(0\)</span> pada <span class="math inline">\([0,1)\)</span> dan <span class="math inline">\(1\)</span> pada <span class="math inline">\([1,2]\)</span>. Nilai rata-ratanya <span class="math inline">\(\frac12\)</span>, tetapi <span class="math inline">\(f\)</span> tidak pernah bernilai <span class="math inline">\(\frac12\)</span>.</p>
-<figure class="tzf"><img class="tz" width="175" src="fig/pki03-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Menggunakan Teorema Nilai Rata-Rata</h3>
-<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p><p>Tentukan nilai rata-rata <span class="math inline">\(f(x)=4-x\)</span> pada <span class="math inline">\([0,3]\)</span> dan titik tempat <span class="math inline">\(f\)</span> mencapai nilai itu.</p>
-</div>
+<p>Secara geometris, teorema ini menyatakan bahwa untuk fungsi kontinu tak negatif selalu ada sebuah persegi panjang di atas <span class="math inline">\([a,b]\)</span> yang tingginya berupa nilai fungsi di suatu titik dan luasnya sama dengan luas daerah di bawah grafik.</p>
+<p class="lead">Contoh berikut menemukan titik <span class="math inline">\(c\)</span> yang dijamin oleh teorema tersebut.</p>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
+<p>Tentukan nilai rata-rata <span class="math inline">\(f(x)=4-x\)</span> pada <span class="math inline">\([0,3]\)</span> dan titik tempat <span class="math inline">\(f\)</span> mencapai nilai itu.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\dfrac1{3-0}\displaystyle\int_0^3(4-x)\,dx=\frac13\left(4\cdot3-\frac{3^2}2\right)=4-\frac32=\frac52\)</span>. Dari <span class="math inline">\(4-x=\frac52\)</span> diperoleh <span class="math inline">\(x=\frac32\)</span>, yang terletak di <span class="math inline">\([0,3]\)</span>.</p>
 </details>
-<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p><p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, <span class="math inline">\(a\neq b\)</span>, dan <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=0\)</span>. Tunjukkan bahwa <span class="math inline">\(f(x)=0\)</span> sedikitnya satu kali di <span class="math inline">\([a,b]\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, <span class="math inline">\(a\neq b\)</span>, dan <span class="math inline">\(\displaystyle\int_a^bf(x)\,dx=0\)</span>. Tunjukkan bahwa <span class="math inline">\(f(x)=0\)</span> sedikitnya satu kali di <span class="math inline">\([a,b]\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Nilai rata-ratanya <span class="math inline">\(\dfrac1{b-a}\cdot0=0\)</span>. Menurut Teorema Nilai Rata-Rata, <span class="math inline">\(f\)</span> mencapai nilai <span class="math inline">\(0\)</span> di suatu titik <span class="math inline">\(c\)</span> di <span class="math inline">\([a,b]\)</span>.</p>
 </details>
-<h2>Teorema Dasar Kalkulus Bagian 1</h2>
-<h3>Integral dengan Batas Atas Peubah</h3>
-<p>Misalkan <span class="math inline">\(f\)</span> kontinu pada interval <span class="math inline">\(I\)</span> dan <span class="math inline">\(a\)</span> titik tetap di <span class="math inline">\(I\)</span>. Untuk setiap <span class="math inline">\(x\)</span> di <span class="math inline">\(I\)</span>, integral <span class="math display">\[F(x)=\int_a^xf(t)\,dt\]</span> adalah sebuah bilangan. Jadi, <span class="math inline">\(F\)</span> <strong>fungsi</strong> dari <span class="math inline">\(x\)</span>.</p>
-<ul>
-<li><p>Jika <span class="math inline">\(f\geq0\)</span> dan <span class="math inline">\(x&gt;a\)</span>, <span class="math inline">\(F(x)\)</span> adalah luas di bawah grafik <span class="math inline">\(f\)</span> dari <span class="math inline">\(a\)</span> sampai <span class="math inline">\(x\)</span>.</p></li>
-<li><p>Peubah integrasinya ditulis <span class="math inline">\(t\)</span>, bukan <span class="math inline">\(x\)</span>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="243" src="fig/pki03-003.svg" alt="Ilustrasi" loading="lazy"></figure>
-<p>Luas pita sempitnya <span class="math inline">\(F(x+h)-F(x)\approx f(x)\cdot h\)</span>. Jadi, <span class="math inline">\(\frac{F(x+h)-F(x)}h\approx f(x)\)</span>.</p>
-<h3>Teorema Dasar Kalkulus, Bagian 1</h3>
-<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Teorema Dasar Kalkulus, Bagian 1)</p><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka <span class="math inline">\(F(x)=\int_a^xf(t)\,dt\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, terdiferensialkan pada <span class="math inline">\((a,b)\)</span>, dan <span class="math display">\[F&#39;(x)=\frac d{dx}\int_a^xf(t)\,dt=f(x).\]</span></p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Untuk <span class="math inline">\(x\)</span> dan <span class="math inline">\(x+h\)</span> di <span class="math inline">\((a,b)\)</span>, sifat penggabungan interval memberikan <span class="math display">\[\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)\,dt=f(c)\]</span> untuk suatu <span class="math inline">\(c\)</span> di antara <span class="math inline">\(x\)</span> dan <span class="math inline">\(x+h\)</span>. Jika <span class="math inline">\(h\to0\)</span>, maka <span class="math inline">\(c\to x\)</span> dan <span class="math inline">\(f(c)\to f(x)\)</span> karena <span class="math inline">\(f\)</span> kontinu.</p>
+<h2>Teorema Fundamental Kalkulus Bagian Pertama</h2>
+<p class="lead">Bagian pertama teorema ini memandang integral dengan batas atas yang berubah-ubah sebagai sebuah fungsi, lalu menentukan turunannya.</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>. Untuk setiap <span class="math inline">\(x\in[a,b]\)</span>, definisikan
+<span class="math display">\[F(x)=\int_a^x f(t)\,dt.\]</span>
+Untuk <span class="math inline">\(f\)</span> tak negatif, <span class="math inline">\(F(x)\)</span> adalah luas daerah di bawah grafik <span class="math inline">\(f\)</span> dari <span class="math inline">\(a\)</span> sampai <span class="math inline">\(x\)</span>. Ketika <span class="math inline">\(x\)</span> bertambah sedikit sebesar <span class="math inline">\(h\)</span>, luas tersebut bertambah kira-kira sebesar sebuah persegi panjang sempit dengan tinggi <span class="math inline">\(f(x)\)</span> dan lebar <span class="math inline">\(h\)</span>. Jadi laju perubahan <span class="math inline">\(F\)</span> terhadap <span class="math inline">\(x\)</span> semestinya sama dengan <span class="math inline">\(f(x)\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki05-1.svg" alt="Fungsi luas F(x) sebagai luas di bawah grafik f dari a sampai x, dengan pita sempit selebar h di sebelah kanan x"><figcaption>Fungsi luas <span class="math inline">\(F(x)=\int_a^x f(t)\,dt\)</span>. Pertambahan luas dari <span class="math inline">\(x\)</span> ke <span class="math inline">\(x+h\)</span> kira-kira <span class="math inline">\(f(x)\,h\)</span>.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2 (Teorema Fundamental Kalkulus, Bagian 1)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, maka fungsi <span class="math inline">\(F(x)=\int_a^x f(t)\,dt\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>, terdiferensialkan pada <span class="math inline">\((a,b)\)</span>, dan
+<span class="math display">\[\frac{d}{dx}\int_a^x f(t)\,dt=f(x).\]</span></p>
 </div>
-<h3>Menurunkan Fungsi Berbentuk Integral (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p><p>Tentukan <span class="math inline">\(\dfrac{dy}{dx}\)</span>: (a) <span class="math inline">\(y=\displaystyle\int_a^x(t^3+1)\,dt\)</span> (b) <span class="math inline">\(y=\displaystyle\int_x^53t\sin t\,dt\)</span> (c) <span class="math inline">\(y=\displaystyle\int_1^{x^2}\cos t\,dt\)</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(h\neq0\)</span> yang cukup kecil, sifat penjumlahan interval memberikan
+<span class="math display">\[\frac{F(x+h)-F(x)}{h}=\frac1h\int_x^{x+h}f(t)\,dt.\]</span>
+Ruas kanan adalah nilai rata-rata <span class="math inline">\(f\)</span> pada interval antara <span class="math inline">\(x\)</span> dan <span class="math inline">\(x+h\)</span>. Menurut <a class="xr" href="#ki-tfk/teorema-4-1" title="Teorema 4.1, Kalkulus Integral, Bab 4: Teorema Fundamental Kalkulus">Teorema Nilai Rata-Rata untuk integral</a>, nilai tersebut sama dengan <span class="math inline">\(f(c_h)\)</span> untuk suatu <span class="math inline">\(c_h\)</span> di antara <span class="math inline">\(x\)</span> dan <span class="math inline">\(x+h\)</span>. Ketika <span class="math inline">\(h\to0\)</span>, <span class="math inline">\(c_h\to x\)</span>, dan karena <span class="math inline">\(f\)</span> kontinu, <span class="math inline">\(f(c_h)\to f(x)\)</span>. Jadi <span class="math inline">\(F'(x)=f(x)\)</span>.</p>
 </div>
+<p>Teorema ini mengandung dua pesan penting. Pertama, setiap fungsi kontinu memiliki antiturunan, yaitu fungsi luasnya. Kedua, diferensiasi membatalkan integrasi.</p>
+<p class="lead">Contoh berikut menerapkan teorema tersebut, termasuk ketika batas atasnya berupa fungsi dari <span class="math inline">\(x\)</span> sehingga aturan rantai diperlukan.</p>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
+<p>Tentukan <span class="math inline">\(\dfrac{dy}{dx}\)</span>: (a) <span class="math inline">\(y=\displaystyle\int_a^x(t^3+1)\,dt\)</span> (b) <span class="math inline">\(y=\displaystyle\int_x^53t\sin t\,dt\)</span> (c) <span class="math inline">\(y=\displaystyle\int_1^{x^2}\cos t\,dt\)</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p><span class="math inline">\(\dfrac{dy}{dx}=\dfrac d{dx}\displaystyle\int_a^x(t^3+1)\,dt=x^3+1\)</span>.</p></li>
 <li><p>Peubah <span class="math inline">\(x\)</span> ada di batas bawah. Tukar dahulu batasnya: <span class="math display">\[\frac{dy}{dx}=\frac d{dx}\left(-\int_5^x3t\sin t\,dt\right)=-3x\sin x.\]</span></p></li>
 <li><p>Batas atasnya <span class="math inline">\(x^2\)</span>, bukan <span class="math inline">\(x\)</span>. Misalkan <span class="math inline">\(u=x^2\)</span> dan gunakan <strong>aturan rantai</strong>: <span class="math display">\[\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}=\left(\frac d{du}\int_1^u\cos t\,dt\right)\cdot2x=\cos u\cdot2x=2x\cos x^2.\]</span></p></li>
 </ol>
-<h3>Menurunkan Fungsi Berbentuk Integral (2/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p><p>Tentukan <span class="math inline">\(\dfrac{dy}{dx}\)</span> jika   (d) <span class="math inline">\(y=\displaystyle\int_{1+3x^2}^4\frac1{2+t}\,dt\)</span>   dan   (e) <span class="math inline">\(y=\displaystyle\int_{1+3x^2}^4\frac1{2+e^t}\,dt\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p>
+<p>Tentukan <span class="math inline">\(\dfrac{dy}{dx}\)</span> jika   (d) <span class="math inline">\(y=\displaystyle\int_{1+3x^2}^4\frac1{2+t}\,dt\)</span>   dan   (e) <span class="math inline">\(y=\displaystyle\int_{1+3x^2}^4\frac1{2+e^t}\,dt\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p><span class="math inline patah">\(\dfrac{dy}{dx}=-\dfrac d{dx}\displaystyle\int_4^{1+3x^2}\frac1{2+t}\,dt=-\frac1{2+(1+3x^2)}\cdot6x=-\frac{2x}{1+x^2}\)</span>.</p></li>
 <li><p><span class="math inline">\(\dfrac{dy}{dx}=-\dfrac1{2+e^{1+3x^2}}\cdot6x=-\dfrac{6x}{2+e^{1+3x^2}}\)</span>.</p></li>
 </ol>
+</details>
+</div>
 <div class="box blk">
 <p><strong>Rumus umum</strong></p>
 <p>Jika <span class="math inline">\(f\)</span> kontinu dan <span class="math inline">\(u(x)\)</span>, <span class="math inline">\(v(x)\)</span> terdiferensialkan, maka <span class="math display">\[\frac d{dx}\int_{u(x)}^{v(x)}f(t)\,dt=f(v(x))\,v&#39;(x)-f(u(x))\,u&#39;(x).\]</span></p>
 </div>
-<h3>Menyusun Fungsi dengan Turunan dan Nilai Tertentu</h3>
-<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p><p>Tentukan fungsi <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\(\left(-\frac\pi2,\frac\pi2\right)\)</span> yang memenuhi <span class="math inline">\(\dfrac{dy}{dx}=\tan x\)</span> dan <span class="math inline">\(f(1)=5\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p>
+<p>Tentukan fungsi <span class="math inline">\(y=f(x)\)</span> pada <span class="math inline">\(\left(-\frac\pi2,\frac\pi2\right)\)</span> yang memenuhi <span class="math inline">\(\dfrac{dy}{dx}=\tan x\)</span> dan <span class="math inline">\(f(1)=5\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Menurut Teorema Dasar Bagian 1, <span class="math inline">\(y=\displaystyle\int_1^x\tan t\,dt\)</span> mempunyai turunan <span class="math inline">\(\tan x\)</span>. Nilainya di <span class="math inline">\(x=1\)</span> adalah <span class="math inline">\(0\)</span>, sehingga cukup ditambahkan <span class="math inline">\(5\)</span>: <span class="math display">\[f(x)=\int_1^x\tan t\,dt+5.\]</span></p>
 <ul>
@@ -63,14 +71,18 @@
 <li><p>Banyak fungsi penting didefinisikan seperti ini, misalnya <span class="math inline">\(\ln x=\int_1^x\frac1t\,dt\)</span> untuk <span class="math inline">\(x&gt;0\)</span>.</p></li>
 </ul>
 </details>
-<h2>Teorema Dasar Kalkulus Bagian 2</h2>
-<h3>Teorema Dasar Kalkulus, Bagian 2</h3>
-<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Teorema Dasar Kalkulus, Bagian 2 (Teorema Evaluasi))</p><p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(F\)</span> antiturunan <strong>mana pun</strong> dari <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span>, maka <span class="math display">\[\int_a^bf(x)\,dx=F(b)-F(a).\]</span></p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Menurut Bagian 1, <span class="math inline">\(G(x)=\int_a^xf(t)\,dt\)</span> antiturunan dari <span class="math inline">\(f\)</span>. Jadi, <span class="math inline">\(F(x)=G(x)+C\)</span> untuk suatu konstanta <span class="math inline">\(C\)</span>, dan <span class="math display">\[F(b)-F(a)=\bigl[G(b)+C\bigr]-\bigl[G(a)+C\bigr]=G(b)-G(a)=\int_a^bf(t)\,dt-0.\]</span></p>
+<h2>Teorema Fundamental Kalkulus Bagian Kedua</h2>
+<p class="lead">Bagian kedua teorema ini adalah alat hitung utama dalam kalkulus integral: integral tertentu dihitung dengan mengevaluasi sebuah antiturunan di kedua batasnya.</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3 (Teorema Fundamental Kalkulus, Bagian 2)</p>
+<p>Jika <span class="math inline">\(f\)</span> kontinu pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(F\)</span> adalah sembarang antiturunan dari <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span>, maka
+<span class="math display">\[\int_a^b f(x)\,dx=F(b)-F(a).\]</span></p>
 </div>
-<p>Jadi, limit jumlah Riemann dapat diganti dengan mencari <strong>satu</strong> antiturunan.</p>
-<h3>Menghitung Integral Tentu</h3>
+<div class="box pf-b">
+<p><i>Bukti.</i> Menurut bagian pertama, <span class="math inline">\(G(x)=\int_a^x f(t)\,dt\)</span> adalah antiturunan dari <span class="math inline">\(f\)</span>. Dua antiturunan pada sebuah interval berbeda hanya pada konstanta, sehingga <span class="math inline">\(G(x)=F(x)+C\)</span> untuk setiap <span class="math inline">\(x\in[a,b]\)</span>. Karena <span class="math inline">\(G(a)=0\)</span>, diperoleh <span class="math inline">\(C=-F(a)\)</span>. Akibatnya
+<span class="math display">\[\int_a^b f(t)\,dt=G(b)=F(b)-F(a).\]</span></p>
+</div>
+<p>Selisih <span class="math inline">\(F(b)-F(a)\)</span> biasa ditulis <span class="math inline">\(\bigl[F(x)\bigr]_a^b\)</span> atau <span class="math inline">\(F(x)\big|_a^b\)</span>. Karena konstanta <span class="math inline">\(C\)</span> selalu saling menghapus dalam selisih tersebut, antiturunan mana pun boleh dipakai.</p>
 <div class="box blk">
 <p><strong>Langkah menghitung <span class="math inline">\(\int_a^bf(x)\,dx\)</span></strong></p>
 <ol>
@@ -79,14 +91,14 @@
 </ol>
 </div>
 <p>Selisih <span class="math inline">\(F(b)-F(a)\)</span> biasa ditulis <span class="math inline">\(\left[\,F(x)\,\right]_{a}^{b}\)</span> atau <span class="math inline">\(F(x)\Big|_a^b\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p class="lead">Dengan teorema ini, luas yang pada bab-bab sebelumnya dihitung melalui limit jumlah Riemann kini dapat diperoleh dalam satu baris.</p>
+<div class="box ex"><p class="lb" id="contoh-4-6">Contoh 4.6</p>
 <ol>
 <li><p><span class="math inline">\(\displaystyle\int_0^\pi\cos x\,dx=\left[\,\sin x\,\right]_{0}^{\pi}=\sin\pi-\sin0=0\)</span></p></li>
 <li><p><span class="math inline">\(\displaystyle\int_{-\pi/4}^0\sec x\tan x\,dx=\left[\,\sec x\,\right]_{-\pi/4}^{0}=\sec0-\sec\left(-\tfrac\pi4\right)=1-\sqrt2\)</span></p></li>
 </ol>
 </div>
-<h3>Menghitung Integral Tentu: Contoh Lain</h3>
-<div class="box ex"><p class="lb" id="contoh-3-7">Contoh 3.7</p>
+<div class="box ex"><p class="lb" id="contoh-4-7">Contoh 4.7</p>
 <ol>
 <li><p><span class="math inline patah">\(\displaystyle\int_1^4\left(\frac32\sqrt x-\frac4{x^2}\right)dx=\left[\,x^{3/2}+\frac4x\,\right]_{1}^{4}=\left(4^{3/2}+\frac44\right)-(1+4)=9-5=4\)</span></p></li>
 <li><p><span class="math inline">\(\displaystyle\int_0^1\frac{dx}{x+1}=\left[\,\ln|x+1|\,\right]_{0}^{1}=\ln2-\ln1=\ln2\)</span></p></li>
@@ -95,27 +107,6 @@
 </div>
 <div class="box cat"><p class="lb">Catatan 3.1 (Periksa syaratnya)</p><p>Teorema ini memerlukan <span class="math inline">\(f\)</span> <strong>kontinu</strong> pada <span class="math inline">\([a,b]\)</span>. Hasil <span class="math inline">\(\int_{-1}^1\frac{dx}{x^2}=\left[\,-\frac1x\,\right]_{-1}^{1}=-2\)</span> salah, karena <span class="math inline">\(\frac1{x^2}\)</span> tidak kontinu di <span class="math inline">\(x=0\)</span>.</p>
 </div>
-<h3>Integral dari Suatu Laju Perubahan</h3>
-<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4 (Teorema Perubahan Bersih)</p><p>Perubahan bersih fungsi <span class="math inline">\(F\)</span> pada <span class="math inline">\([a,b]\)</span> adalah integral dari laju perubahannya: <span class="math display">\[F(b)-F(a)=\int_a^bF&#39;(x)\,dx.\]</span></p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-3-8">Contoh 3.8</p>
-<ol>
-<li><p>Misalkan <span class="math inline">\(c(x)\)</span> biaya memproduksi <span class="math inline">\(x\)</span> unit, sehingga <span class="math inline">\(c&#39;(x)\)</span> biaya marginalnya. Maka <span class="math inline">\(\int_{x_1}^{x_2}c&#39;(x)\,dx=c(x_2)-c(x_1)\)</span> adalah tambahan biaya untuk menaikkan produksi dari <span class="math inline">\(x_1\)</span> menjadi <span class="math inline">\(x_2\)</span> unit.</p></li>
-<li><p>Misalkan <span class="math inline">\(s(t)\)</span> posisi benda, sehingga <span class="math inline">\(v(t)=s&#39;(t)\)</span>. Maka <span class="math inline">\(\int_{t_1}^{t_2}v(t)\,dt=s(t_2)-s(t_1)\)</span> adalah <em>perpindahan</em> benda selama <span class="math inline">\(t_1\leq t\leq t_2\)</span>.</p></li>
-</ol>
-</div>
-<h3>Perpindahan dan Jarak Tempuh dengan Integral</h3>
-<div class="box ex"><p class="lb" id="contoh-3-9">Contoh 3.9</p><p>Batu yang terlontar oleh ledakan mempunyai kecepatan <span class="math inline">\(v(t)=160-32t\)</span> ft/s. Tentukan (a) perpindahannya dan (b) jarak tempuh totalnya selama <span class="math inline">\(0\leq t\leq8\)</span>.</p>
-</div>
-<ol>
-<li><p><span class="math inline patah">\(\displaystyle\int_0^8(160-32t)\,dt=\left[\,160t-16t^2\,\right]_{0}^{8}=1280-1024=256\)</span> ft.</p></li>
-<li><p><span class="math inline">\(v(t)\geq0\)</span> pada <span class="math inline">\([0,5]\)</span> dan <span class="math inline">\(v(t)\leq0\)</span> pada <span class="math inline">\([5,8]\)</span>, sehingga <span class="math display">\[\begin{aligned}
-            \int_0^8|v(t)|\,dt&amp;=\int_0^5(160-32t)\,dt-\int_5^8(160-32t)\,dt\\
-            &amp;=\left[\,160t-16t^2\,\right]_{0}^{5}-\left[\,160t-16t^2\,\right]_{5}^{8}=400-(256-400)=544\text{ ft}.
-        
-\end{aligned}\]</span></p></li>
-</ol>
-<p>Kedua hasil ini sama dengan yang diperoleh sebelumnya dari fungsi posisi.</p>
 <h3>Hubungan Penurunan dan Pengintegralan</h3>
 <figure class="tzf"><img class="tz" width="506" src="fig/pki03-004.svg" alt="Ilustrasi" loading="lazy"></figure>
 <ul>
@@ -123,18 +114,23 @@
 <li><p>Akibat Bagian 1, setiap fungsi kontinu mempunyai antiturunan. Jadi, persamaan diferensial <span class="math inline">\(\dfrac{dy}{dx}=f(x)\)</span> selalu mempunyai solusi jika <span class="math inline">\(f\)</span> kontinu.</p></li>
 <li><p>Integral tentu didefinisikan sebagai limit jumlah, sedangkan antiturunan didefinisikan lewat turunan. Teorema Dasar Kalkulus menghubungkan kedua gagasan yang tampak berbeda ini.</p></li>
 </ul>
-<h2>Luas Daerah Total</h2>
-<h3>Integral dan Luas Tidak Selalu Sama</h3>
-<div class="box ex"><p class="lb" id="contoh-3-10">Contoh 3.10</p><p>Untuk <span class="math inline">\(f(x)=x^2-4\)</span> dan cerminannya <span class="math inline">\(g(x)=4-x^2\)</span> pada <span class="math inline">\([-2,2]\)</span>, tentukan (a) integral tentunya dan (b) luas daerah di antara grafik dan sumbu-<span class="math inline">\(x\)</span>.</p>
-</div>
+<h2>Luas Total dan Perubahan Neto</h2>
+<p class="lead">Integral tertentu menghitung luas bertanda. Untuk menghitung luas total, bagian-bagian di bawah sumbu <span class="math inline">\(x\)</span> harus dihitung terpisah dan diambil nilai mutlaknya.</p>
+<p>Langkah menghitung luas total daerah di antara grafik <span class="math inline">\(f\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span> adalah sebagai berikut:</p>
+<ol><li>tentukan titik-titik potong grafik dengan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span>;</li><li>bagi <span class="math inline">\([a,b]\)</span> menjadi subinterval sesuai titik-titik tersebut;</li><li>integralkan <span class="math inline">\(f\)</span> pada setiap subinterval;</li><li>jumlahkan nilai mutlak hasil-hasilnya.</li></ol>
+<p class="lead">Contoh berikut memperlihatkan perbedaan antara integral dan luas total.</p>
+<div class="box ex"><p class="lb" id="contoh-4-8">Contoh 4.8</p>
+<p>Untuk <span class="math inline">\(f(x)=x^2-4\)</span> dan cerminannya <span class="math inline">\(g(x)=4-x^2\)</span> pada <span class="math inline">\([-2,2]\)</span>, tentukan (a) integral tentunya dan (b) luas daerah di antara grafik dan sumbu-<span class="math inline">\(x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p><span class="math inline">\(\displaystyle\int_{-2}^2(x^2-4)\,dx=\left[\,\frac{x^3}3-4x\,\right]_{-2}^{2}=-\frac{32}3\)</span> dan <span class="math inline">\(\displaystyle\int_{-2}^2(4-x^2)\,dx=\frac{32}3\)</span>.</p></li>
 <li><p>Luas kedua daerah itu sama, yaitu <span class="math inline">\(\frac{32}3\)</span>.</p></li>
 </ol>
 <p>Integral <span class="math inline">\(f\)</span> negatif karena grafiknya di bawah sumbu-<span class="math inline">\(x\)</span>. Luas tidak pernah negatif.</p>
 <figure class="tzf"><img class="tz" width="170" src="fig/pki03-005.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Menghitung Luas Daerah Total</h3>
-<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Luas Daerah Total)</p><p>Luas daerah di antara grafik fungsi kontinu <span class="math inline">\(y=f(x)\)</span> dan sumbu-<span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span> adalah <span class="math inline">\(\displaystyle\int_a^b|f(x)|\,dx\)</span>.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Luas Daerah Total)</p><p>Luas daerah di antara grafik fungsi kontinu <span class="math inline">\(y=f(x)\)</span> dan sumbu-<span class="math inline">\(x\)</span> pada <span class="math inline">\([a,b]\)</span> adalah <span class="math inline">\(\displaystyle\int_a^b|f(x)|\,dx\)</span>.</p>
 </div>
 <div class="box blk">
 <p><strong>Langkah menghitung luas daerah total</strong></p>
@@ -145,17 +141,18 @@
 </ol>
 </div>
 <p>Jika langkah pertama dilewati, bagian positif dan bagian negatif saling mengurangi, dan yang diperoleh hanyalah integralnya, bukan luasnya.</p>
-<h3>Luas dan Integral Fungsi Sinus</h3>
-<div class="box ex"><p class="lb" id="contoh-3-11">Contoh 3.11</p><p>Untuk <span class="math inline">\(f(x)=\sin x\)</span> pada <span class="math inline">\([0,2\pi]\)</span>, hitunglah (a) integral tentunya dan (b) luas daerah di antara grafik dan sumbu-<span class="math inline">\(x\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-9">Contoh 4.9</p>
+<p>Untuk <span class="math inline">\(f(x)=\sin x\)</span> pada <span class="math inline">\([0,2\pi]\)</span>, hitunglah (a) integral tentunya dan (b) luas daerah di antara grafik dan sumbu-<span class="math inline">\(x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p><span class="math inline">\(\displaystyle\int_0^{2\pi}\sin x\,dx=\left[\,-\cos x\,\right]_{0}^{2\pi}=-(1-1)=0\)</span>.</p></li>
 <li><p>Titik nolnya <span class="math inline">\(x=0,\pi,2\pi\)</span>, dengan <span class="math display">\[\int_0^\pi\sin x\,dx=2,\quad\int_\pi^{2\pi}\sin x\,dx=-2.\]</span> Jadi, luasnya <span class="math inline">\(|2|+|-2|=4\)</span>.</p></li>
 </ol>
 <figure class="tzf"><img class="tz" width="278" src="fig/pki03-006.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Fungsi yang Berganti Tanda</h3>
-<div class="box ex"><p class="lb" id="contoh-3-12">Contoh 3.12</p><p>Tentukan luas daerah di antara sumbu-<span class="math inline">\(x\)</span> dan grafik <span class="math inline">\(f(x)=x^3-x^2-2x\)</span>, <span class="math inline">\(-1\leq x\leq2\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-10">Contoh 4.10</p>
+<p>Tentukan luas daerah di antara sumbu-<span class="math inline">\(x\)</span> dan grafik <span class="math inline">\(f(x)=x^3-x^2-2x\)</span>, <span class="math inline">\(-1\leq x\leq2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(f(x)=x(x+1)(x-2)\)</span>, jadi titik nolnya <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span>, dan <span class="math inline">\(2\)</span>. Antiturunannya <span class="math inline">\(\frac{x^4}4-\frac{x^3}3-x^2\)</span>. <span class="math display">\[\begin{aligned}
                 \int_{-1}^0f(x)\,dx&amp;=0-\left(\tfrac14+\tfrac13-1\right)=\tfrac5{12},\\
@@ -164,9 +161,41 @@
 \end{aligned}\]</span> Luas totalnya <span class="math inline">\(\frac5{12}+\left|-\frac83\right|=\frac{37}{12}\)</span>.</p>
 <figure class="tzf"><img class="tz" width="223" src="fig/pki03-007.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
+</div>
+<p>Karena <span class="math inline">\(F\)</span> adalah antiturunan dari <span class="math inline">\(F'\)</span>, bagian kedua teorema dapat dibaca sebagai berikut: integral dari laju perubahan suatu besaran sama dengan <b>perubahan neto</b> besaran tersebut,
+<span class="math display">\[\int_a^b F'(x)\,dx=F(b)-F(a).\]</span>
+Jika <span class="math inline">\(F'\)</span> adalah kecepatan, integralnya adalah perpindahan; jika <span class="math inline">\(F'\)</span> adalah laju aliran air, integralnya adalah perubahan volume air.</p>
+<p class="lead">Contoh berikut membedakan perpindahan dan jarak tempuh, kali ini secara eksak.</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4 (Teorema Perubahan Bersih)</p><p>Perubahan bersih fungsi <span class="math inline">\(F\)</span> pada <span class="math inline">\([a,b]\)</span> adalah integral dari laju perubahannya: <span class="math display">\[F(b)-F(a)=\int_a^bF&#39;(x)\,dx.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-11">Contoh 4.11</p>
+<ol>
+<li><p>Misalkan <span class="math inline">\(c(x)\)</span> biaya memproduksi <span class="math inline">\(x\)</span> unit, sehingga <span class="math inline">\(c&#39;(x)\)</span> biaya marginalnya. Maka <span class="math inline">\(\int_{x_1}^{x_2}c&#39;(x)\,dx=c(x_2)-c(x_1)\)</span> adalah tambahan biaya untuk menaikkan produksi dari <span class="math inline">\(x_1\)</span> menjadi <span class="math inline">\(x_2\)</span> unit.</p></li>
+<li><p>Misalkan <span class="math inline">\(s(t)\)</span> posisi benda, sehingga <span class="math inline">\(v(t)=s&#39;(t)\)</span>. Maka <span class="math inline">\(\int_{t_1}^{t_2}v(t)\,dt=s(t_2)-s(t_1)\)</span> adalah <em>perpindahan</em> benda selama <span class="math inline">\(t_1\leq t\leq t_2\)</span>.</p></li>
+</ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-12">Contoh 4.12</p>
+<p>Batu yang terlontar oleh ledakan mempunyai kecepatan <span class="math inline">\(v(t)=160-32t\)</span> ft/s. Tentukan (a) perpindahannya dan (b) jarak tempuh totalnya selama <span class="math inline">\(0\leq t\leq8\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline patah">\(\displaystyle\int_0^8(160-32t)\,dt=\left[\,160t-16t^2\,\right]_{0}^{8}=1280-1024=256\)</span> ft.</p></li>
+<li><p><span class="math inline">\(v(t)\geq0\)</span> pada <span class="math inline">\([0,5]\)</span> dan <span class="math inline">\(v(t)\leq0\)</span> pada <span class="math inline">\([5,8]\)</span>, sehingga <span class="math display">\[\begin{aligned}
+            \int_0^8|v(t)|\,dt&amp;=\int_0^5(160-32t)\,dt-\int_5^8(160-32t)\,dt\\
+            &amp;=\left[\,160t-16t^2\,\right]_{0}^{5}-\left[\,160t-16t^2\,\right]_{5}^{8}=400-(256-400)=544\text{ ft}.
+        
+\end{aligned}\]</span></p></li>
+</ol>
+<p>Kedua hasil ini sama dengan yang diperoleh sebelumnya dari fungsi posisi.</p>
+</details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–4: Teorema Dasar Kalkulus Bagian 1</p>
-<ol start="1">
+<p class="lead">Sebanyak 33 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Menghitung integral tertentu</p><ol start="1"><li><span class="math inline">\(\displaystyle\int_0^2\left(3x^2-4x+1\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int_1^4\left(\sqrt x-\frac{1}{\sqrt x}\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{\pi/3}\sec^2x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_{\pi/6}^{\pi/2}\cos x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_1^e\left(\frac1x+x\right)dx\)</span></li><li><span class="math inline">\(\displaystyle\int_{-1}^{1}e^{2x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^1\frac{dx}{1+x^2}\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–12: Turunan integral</p><ol start="8"><li><span class="math inline">\(\dfrac{d}{dx}\displaystyle\int_0^x\sqrt{1+t^3}\,dt\)</span></li><li><span class="math inline">\(\dfrac{d}{dx}\displaystyle\int_2^{x^3}\cos\left(t^2\right)dt\)</span></li><li><span class="math inline">\(\dfrac{d}{dx}\displaystyle\int_x^{1}e^{t^2}\,dt\)</span></li><li>Hitung <span class="math inline">\(\dfrac{d}{dx}\displaystyle\int_x^{2x}\frac{dt}{t}\)</span> untuk <span class="math inline">\(x&gt;0\)</span>, lalu jelaskan mengapa hasilnya nol.</li><li>Tentukan interval tempat <span class="math inline">\(F(x)=\int_0^x\left(t^2-4t+3\right)dt\)</span> naik dan tempat <span class="math inline">\(F\)</span> turun.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–16: Luas total</p><ol start="13"><li>Tentukan luas total daerah di antara <span class="math inline">\(y=x^2-4\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([0,3]\)</span>.</li><li>Tentukan luas total daerah di antara <span class="math inline">\(y=\sin x\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([0,2\pi]\)</span>.</li><li>Tentukan luas total daerah di antara <span class="math inline">\(y=x^3-4x\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([-2,2]\)</span>.</li><li>Tentukan luas total daerah di antara <span class="math inline">\(y=x^2-x-2\)</span> dan sumbu <span class="math inline">\(x\)</span> pada <span class="math inline">\([0,3]\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–20: Perubahan neto dan soal teori</p><ol start="17"><li>Air mengalir ke sebuah kolam dengan laju <span class="math inline">\(r(t)=200-4t\)</span> liter per menit untuk <span class="math inline">\(0\le t\le50\)</span>. Berapa liter air yang bertambah selama 50 menit?</li><li>Sebuah partikel bergerak dengan <span class="math inline">\(v(t)=t^2-2t-3\)</span> m/s untuk <span class="math inline">\(0\le t\le4\)</span>. Tentukan perpindahan dan jarak totalnya.</li><li>Nyatakan penyelesaian masalah nilai awal <span class="math inline">\(\dfrac{dy}{dx}=\sqrt{1+x^2}\)</span>, <span class="math inline">\(y(1)=2\)</span>, sebagai sebuah integral.</li><li>Misalkan <span class="math inline">\(f\)</span> kontinu dan <span class="math inline">\(\int_a^xf(t)\,dt=x^2-9\)</span> untuk setiap <span class="math inline">\(x\)</span>. Tentukan <span class="math inline">\(f\)</span> dan semua nilai <span class="math inline">\(a\)</span> yang mungkin.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–24: Teorema Dasar Kalkulus Bagian 1</p>
+<ol start="21">
 <li><p>Tentukan <span class="math inline">\(\dfrac{dy}{dx}\)</span>.<br />
 </p>
 <p>(a) <span class="math inline">\(y=\displaystyle\int_0^x\sqrt{1+t^2}\,dt\)</span><br />
@@ -179,8 +208,8 @@
 <li><p>Nyatakan solusi <span class="math inline">\(\dfrac{dy}{dx}=\sec x\)</span>, <span class="math inline">\(y(2)=3\)</span>, dalam bentuk integral.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 5–6: Teorema Dasar Kalkulus Bagian 2</p>
-<ol start="5">
+<div class="box soal"><p class="lb">Soal 25–26: Teorema Dasar Kalkulus Bagian 2</p>
+<ol start="25">
 <li><p>Hitunglah integral berikut.<br />
 </p>
 <p>(a) <span class="math inline">\(\displaystyle\int_0^2x(x-3)\,dx\)</span><br />
@@ -195,8 +224,8 @@
 <li><p>Tentukan <span class="math inline">\(c\)</span> yang dijamin oleh Teorema Nilai Rata-Rata untuk <span class="math inline">\(f(x)=x^2\)</span> pada <span class="math inline">\([0,3]\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 7–10: Luas Daerah dan Perubahan Bersih</p>
-<ol start="7">
+<div class="box soal"><p class="lb">Soal 27–30: Luas Daerah dan Perubahan Bersih</p>
+<ol start="27">
 <li><p>Tentukan luas daerah total di antara grafik dan sumbu-<span class="math inline">\(x\)</span>.<br />
 (a) <span class="math inline">\(y=-x^2-2x,\;-3\leq x\leq2\)</span>     (b) <span class="math inline">\(y=x^3-3x^2+2x,\;0\leq x\leq2\)</span><br />
 (c) <span class="math inline">\(y=x^{1/3},\;-1\leq x\leq8\)</span></p></li>
@@ -205,8 +234,8 @@
 <li><p>Sebuah tangki bocor dengan laju <span class="math inline">\(r(t)=20-4t\)</span> liter/menit untuk <span class="math inline">\(0\leq t\leq5\)</span>. Berapa banyak air yang keluar sampai kebocoran berhenti?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 11–13: Pembuktian dan Benar atau Salah</p>
-<ol start="11">
+<div class="box soal"><p class="lb">Soal 31–33: Pembuktian dan Benar atau Salah</p>
+<ol start="31">
 <li><p>Misalkan <span class="math inline">\(f\)</span> kontinu dan genap. Buktikan bahwa <span class="math inline">\(F(x)=\displaystyle\int_0^xf(t)\,dt\)</span> fungsi ganjil.</p></li>
 <li><p>Buktikan bahwa jika <span class="math inline">\(f\)</span> kontinu dan <span class="math inline">\(\displaystyle\int_a^xf(t)\,dt=0\)</span> untuk setiap <span class="math inline">\(x\)</span> di <span class="math inline">\([a,b]\)</span>, maka <span class="math inline">\(f(x)=0\)</span> untuk setiap <span class="math inline">\(x\)</span> di <span class="math inline">\([a,b]\)</span>.</p></li>
 <li><p>Tentukan apakah pernyataan berikut benar atau salah.</p>
@@ -218,3 +247,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 5.4.</p>
+<!--gabung-->

@@ -1,160 +1,37 @@
-<p class="intro">Setiap matriks memiliki ruang baris, ruang kolom, dan ruang null. Bab ini menghubungkan ketiganya melalui rank dan nolitas.</p>
-<h2>Ruang Baris, Ruang Kolom, dan Ruang Null</h2>
-<h3>Vektor Baris dan Vektor Kolom</h3>
-<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Vektor Baris dan Vektor Kolom)</p><p>Misalkan <span class="math inline">\(A=(a_{ij})\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>. Baris-baris <span class="math inline">\(A\)</span>, yaitu <span class="math display">\[\mathbf{r}_1=(a_{11}\;\;a_{12}\;\cdots\;a_{1n}),\quad\dots,\quad \mathbf{r}_m=(a_{m1}\;\;a_{m2}\;\cdots\;a_{mn}),\]</span> disebut <em>vektor baris</em> dari <span class="math inline">\(A\)</span> dan merupakan vektor di <span class="math inline">\(\mathbb{R}^n\)</span>. Kolom-kolomnya, <span class="math inline">\(\mathbf{c}_1,\mathbf{c}_2,\dots,\mathbf{c}_n\)</span>, disebut <em>vektor kolom</em> dari <span class="math inline">\(A\)</span> dan merupakan vektor di <span class="math inline">\(\mathbb{R}^m\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p><p>Untuk <span class="math display">\[A=\left(\begin{array}{rrr}2&amp;1&amp;0\\3&amp;-1&amp;4\end{array}\right)\]</span>, diperoleh <span class="math inline">\(\mathbf{r}_1=(2\;\;1\;\;0)\)</span>, <span class="math inline">\(\;\mathbf{r}_2=(3\;\,{-1}\;\;4)\)</span>, serta <span class="math display">\[\mathbf{c}_1=\begin{pmatrix}2\\3\end{pmatrix},\qquad \mathbf{c}_2=\left(\begin{array}{r}1\\-1\end{array}\right),\qquad \mathbf{c}_3=\begin{pmatrix}0\\4\end{pmatrix}.\]</span></p>
-</div>
-<h3>Tiga Ruang yang Berkaitan dengan Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Ruang Baris, Ruang Kolom, dan Ruang Null)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>.</p>
-<ul>
-<li><p>Subruang dari <span class="math inline">\(\mathbb{R}^n\)</span> yang direntang oleh vektor-vektor baris <span class="math inline">\(A\)</span> disebut <em>ruang baris</em> dari <span class="math inline">\(A\)</span>.</p></li>
-<li><p>Subruang dari <span class="math inline">\(\mathbb{R}^m\)</span> yang direntang oleh vektor-vektor kolom <span class="math inline">\(A\)</span> disebut <em>ruang kolom</em> dari <span class="math inline">\(A\)</span>.</p></li>
-<li><p>Ruang solusi SPL homogen <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>, yang merupakan subruang dari <span class="math inline">\(\mathbb{R}^n\)</span>, disebut <em>ruang null</em> dari <span class="math inline">\(A\)</span>.</p></li>
-</ul>
-</div>
-<p>Dua pertanyaan yang akan dijawab pada bagian ini:</p>
-<ol>
-<li><p>Apa hubungan solusi SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> dengan ketiga ruang itu?</p></li>
-<li><p>Bagaimana mencari basis untuk ketiganya?</p></li>
-</ol>
-<h3>Ruang Kolom dan Kekonsistenan SPL</h3>
-<p>Hasil kali <span class="math inline">\(A\mathbf{x}=x_1\mathbf{c}_1+\dots+x_n\mathbf{c}_n\)</span> adalah kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p><p>SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten jika dan hanya jika <span class="math inline">\(\mathbf{b}\)</span> berada di ruang kolom <span class="math inline">\(A\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p><p>Tunjukkan bahwa <span class="math inline">\(\mathbf{b}=(-1,2,2)\)</span> berada di ruang kolom <span class="math inline">\(A\)</span> dan nyatakan <span class="math inline">\(\mathbf{b}\)</span> sebagai kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>.</p>
-</div>
-<p><span class="math display">\[(A\,|\,\mathbf{b})=\left(\begin{array}{rrr|r}1&amp;2&amp;-1&amp;-1\\0&amp;1&amp;3&amp;2\\2&amp;3&amp;1&amp;2\end{array}\right)\;\xrightarrow{\substack{b_3-2b_1\\b_3+b_2}}\;
-    \left(\begin{array}{rrr|r}1&amp;2&amp;-1&amp;-1\\0&amp;1&amp;3&amp;2\\0&amp;0&amp;6&amp;6\end{array}\right)\;\Rightarrow\;\begin{array}{l}x_3=1\\x_2=-1\\x_1=2\end{array}\]</span> SPL konsisten, sehingga <span class="math inline">\(\mathbf{b}\)</span> berada di ruang kolom <span class="math inline">\(A\)</span> dan <span class="math inline">\(\mathbf{b}=2\mathbf{c}_1-\mathbf{c}_2+\mathbf{c}_3\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p><p>Misalkan <span class="math inline">\(\mathbf{x}_0\)</span> salah satu solusi SPL konsisten <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> dan <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_k\}\)</span> basis untuk ruang null <span class="math inline">\(A\)</span>. Maka setiap solusi <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> dapat ditulis sebagai <span class="math display">\[\mathbf{x}=\mathbf{x}_0+c_1\mathbf{v}_1+c_2\mathbf{v}_2+\dots+c_k\mathbf{v}_k,\]</span> dan setiap vektor berbentuk demikian adalah solusi <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span>.</p>
-</div>
-<ul>
-<li><p><span class="math inline">\(\mathbf{x}_0\)</span> disebut <em>solusi khusus</em> dari <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span>.</p></li>
-<li><p><span class="math inline">\(c_1\mathbf{v}_1+\dots+c_k\mathbf{v}_k\)</span> adalah solusi umum <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>.</p></li>
-<li><p>Secara geometris, himpunan solusi <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> adalah ruang null <span class="math inline">\(A\)</span> yang <strong>digeser</strong> sejauh <span class="math inline">\(\mathbf{x}_0\)</span>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="178" src="fig/pal07-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p><p>Tentukan solusi umum SPL <span class="math inline">\(\;x_1+2x_2-x_3=3,\;\; 2x_1+4x_2+2x_4=8\)</span>.</p>
-</div>
-<p><span class="math display">\[\left(\begin{array}{rrrr|r}1&amp;2&amp;-1&amp;0&amp;3\\2&amp;4&amp;0&amp;2&amp;8\end{array}\right)\;\xrightarrow{\substack{b_2-2b_1\\\frac12b_2}}\;\left(\begin{array}{rrrr|r}1&amp;2&amp;-1&amp;0&amp;3\\0&amp;0&amp;1&amp;1&amp;1\end{array}\right)\;\xrightarrow{\substack{b_1+b_2}}\;\left(\begin{array}{rrrr|r}\textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0&amp;1&amp;4\\0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;1&amp;1\end{array}\right)\]</span> Dengan <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_4=t\)</span>, diperoleh <span class="math inline">\(x_1=4-2s-t\)</span> dan <span class="math inline">\(x_3=1-t\)</span>. Jadi, <span class="math display">\[\mathbf{x}=\underbrace{\begin{pmatrix}4\\0\\1\\0\end{pmatrix}}_{\mathbf{x}_0}+\underbrace{s\left(\begin{array}{r}-2\\1\\0\\0\end{array}\right)+t\left(\begin{array}{r}-1\\0\\-1\\1\end{array}\right)}_{\text{solusi umum }A\mathbf{x}=\mathbf{0}}.\]</span></p>
-<h3>Basis untuk Ruang Null</h3>
-<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p><p>Tentukan basis untuk ruang null dari <span class="math display">\[A=\left(\begin{array}{rrrrr}2&amp;2&amp;-1&amp;0&amp;1\\-1&amp;-1&amp;2&amp;-3&amp;1\\1&amp;1&amp;-2&amp;0&amp;-1\\0&amp;0&amp;1&amp;1&amp;1\end{array}\right)\]</span>.</p>
-</div>
-<p>Ruang null <span class="math inline">\(A\)</span> adalah ruang solusi SPL homogen <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>. SPL ini sudah diselesaikan pada materi Basis dan Dimensi. Solusi umumnya <span class="math inline">\(\mathbf{x}=s\mathbf{v}_1+t\mathbf{v}_2\)</span> dengan <span class="math display">\[\mathbf{v}_1=(-1,1,0,0,0)\qquad\text{dan}\qquad \mathbf{v}_2=(-1,0,-1,0,1).\]</span> Jadi, <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> basis untuk ruang null <span class="math inline">\(A\)</span>.</p>
-<ul>
-<li><p>Ruang null <span class="math inline">\(A\)</span> adalah subruang dari <span class="math inline">\(\mathbb{R}^5\)</span>, karena <span class="math inline">\(A\)</span> mempunyai <span class="math inline">\(5\)</span> kolom.</p></li>
-<li><p>Dimensinya <span class="math inline">\(2\)</span>, sama dengan banyaknya peubah bebas.</p></li>
-</ul>
-<h3>Pengaruh OBE terhadap Ruang Null dan Ruang Baris</h3>
-<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p><p>Operasi baris elementer <strong>tidak mengubah</strong> ruang null dan <strong>tidak mengubah</strong> ruang baris suatu matriks.</p>
-</div>
-<ul>
-<li><p><strong>Ruang null</strong>: OBE tidak mengubah himpunan solusi <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>.</p></li>
-<li><p><strong>Ruang baris</strong>: baris-baris baru adalah kombinasi linear baris-baris lama. OBE dapat dibalik, sehingga baris-baris lama juga kombinasi linear baris-baris baru.</p></li>
-</ul>
-<div class="box cat"><p class="lb">Catatan 7.1</p><p>OBE <strong>dapat mengubah</strong> ruang kolom. Misalnya, <span class="math display">\[A=\begin{pmatrix}1&amp;2\\3&amp;6\end{pmatrix}\;\xrightarrow{\substack{b_2-3b_1}}\;R=\begin{pmatrix}1&amp;2\\0&amp;0\end{pmatrix}.\]</span> Ruang kolom <span class="math inline">\(A\)</span> adalah garis <span class="math inline">\(y=3x\)</span>, sedangkan ruang kolom <span class="math inline">\(R\)</span> adalah sumbu <span class="math inline">\(x\)</span>.</p>
-</div>
-<h3>Hubungan Kolom pada Matriks yang Ekuivalen Baris</h3>
-<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks yang ekuivalen baris.</p>
-<ol>
-<li><p>Sekumpulan vektor kolom <span class="math inline">\(A\)</span> bebas linear jika dan hanya jika vektor-vektor kolom <span class="math inline">\(B\)</span> yang bersesuaian bebas linear.</p></li>
-<li><p>Sekumpulan vektor kolom <span class="math inline">\(A\)</span> membentuk basis untuk ruang kolom <span class="math inline">\(A\)</span> jika dan hanya jika vektor-vektor kolom <span class="math inline">\(B\)</span> yang bersesuaian membentuk basis untuk ruang kolom <span class="math inline">\(B\)</span>.</p></li>
-</ol>
-</div>
-<div class="proof">
-<p><em>Alasan.</em> SPL <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> dan <span class="math inline">\(B\mathbf{x}=\mathbf{0}\)</span> mempunyai solusi yang sama. Jadi, <span class="math inline">\(x_1\mathbf{c}_1+\dots+x_n\mathbf{c}_n=\mathbf{0}\)</span> berlaku untuk kolom-kolom <span class="math inline">\(A\)</span> tepat ketika persamaan yang sama, dengan <strong>koefisien yang sama</strong>, berlaku untuk kolom-kolom <span class="math inline">\(B\)</span>.</p>
-</div>
-<h3>Basis dari Bentuk Eselon Baris</h3>
-<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5</p><p>Misalkan <span class="math inline">\(R\)</span> matriks berbentuk eselon baris.</p>
-<ol>
-<li><p>Vektor-vektor baris yang memuat <span class="math inline">\(1\)</span> utama membentuk basis untuk ruang baris <span class="math inline">\(R\)</span>.</p></li>
-<li><p>Vektor-vektor kolom yang memuat <span class="math inline">\(1\)</span> utama membentuk basis untuk ruang kolom <span class="math inline">\(R\)</span>.</p></li>
-</ol>
-</div>
-<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p><p><span class="math display">\[R=\left(\begin{array}{rrrrr}\textcolor{#A4161A}{\mathbf{1}}&amp;-2&amp;5&amp;0&amp;3\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;3&amp;0&amp;0\\0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span></p>
-<p>Basis ruang baris: <span class="math inline">\((1,-2,5,0,3)\)</span>, <span class="math inline">\((0,1,3,0,0)\)</span>, dan <span class="math inline">\((0,0,0,1,0)\)</span>.<br />
-Basis ruang kolom, yaitu kolom ke-<span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(4\)</span>: <span class="math inline">\((1,0,0,0)\)</span>, <span class="math inline">\((-2,1,0,0)\)</span>, dan <span class="math inline">\((0,0,1,0)\)</span>.</p>
-</div>
-<h3>Basis Ruang Baris dan Ruang Kolom (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p><p>Tentukan basis untuk ruang baris dan ruang kolom dari matriks <span class="math inline">\(A\)</span> berikut.</p>
-</div>
-<p><span class="math display">\[A=\left(\begin{array}{rrrrrr}1&amp;-3&amp;4&amp;-2&amp;5&amp;4\\2&amp;-6&amp;9&amp;-1&amp;8&amp;2\\2&amp;-6&amp;9&amp;-1&amp;9&amp;7\\-1&amp;3&amp;-4&amp;2&amp;-5&amp;-4\end{array}\right)\longrightarrow
-    R=\left(\begin{array}{rrrrrr}\textcolor{#A4161A}{\mathbf{1}}&amp;-3&amp;4&amp;-2&amp;5&amp;4\\0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;3&amp;-2&amp;-6\\0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;5\\0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span> OBE tidak mengubah ruang baris. Jadi, ruang baris <span class="math inline">\(A\)</span> sama dengan ruang baris <span class="math inline">\(R\)</span>, dan baris-baris tak nol <span class="math inline">\(R\)</span> membentuk basis untuk <strong>ruang baris</strong> <span class="math inline">\(A\)</span>: <span class="math display">\[(1,-3,4,-2,5,4),\qquad(0,0,1,3,-2,-6),\qquad(0,0,0,0,1,5).\]</span></p>
-<h3>Basis Ruang Baris dan Ruang Kolom (2/2)</h3>
-<p>Ruang kolom <span class="math inline">\(A\)</span> dan <span class="math inline">\(R\)</span> mungkin berbeda, sehingga kolom <span class="math inline">\(R\)</span> tidak boleh langsung dipakai. Namun, letak <span class="math inline">\(1\)</span> utama pada <span class="math inline">\(R\)</span> menunjukkan kolom <span class="math inline">\(A\)</span> yang harus diambil.</p>
-<p>Entri <span class="math inline">\(1\)</span> utama pada <span class="math inline">\(R\)</span> ada di kolom ke-<span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>. Jadi, basis untuk <strong>ruang kolom</strong> <span class="math inline">\(A\)</span> adalah <span class="math display">\[\mathbf{c}_1=\left(\begin{array}{r}1\\2\\2\\-1\end{array}\right),\qquad \mathbf{c}_3=\left(\begin{array}{r}4\\9\\9\\-4\end{array}\right),\qquad \mathbf{c}_5=\left(\begin{array}{r}5\\8\\9\\-5\end{array}\right).\]</span></p>
-<div class="box blk">
-<p><strong>Ringkasan</strong></p>
-<ul>
-<li><p>Basis ruang baris: ambil baris-baris tak nol dari <span class="math inline">\(R\)</span>.</p></li>
-<li><p>Basis ruang kolom: ambil kolom-kolom yang bersesuaian dari <strong><span class="math inline">\(A\)</span></strong>, bukan dari <span class="math inline">\(R\)</span>.</p></li>
-</ul>
-</div>
-<h3>Basis untuk Rentang Suatu Himpunan</h3>
-<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p><p>Tentukan basis untuk subruang dari <span class="math inline">\(\mathbb{R}^5\)</span> yang direntang oleh <span class="math display">\[\mathbf{v}_1=(1,-2,0,0,3),\; \mathbf{v}_2=(2,-5,-3,-2,6),\; \mathbf{v}_3=(0,5,15,10,0),\; \mathbf{v}_4=(2,6,18,8,6).\]</span></p>
-</div>
-<p>Subruang itu adalah ruang baris dari matriks yang baris-barisnya <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3,\mathbf{v}_4\)</span>. <span class="math display">\[\left(\begin{array}{rrrrr}1&amp;-2&amp;0&amp;0&amp;3\\2&amp;-5&amp;-3&amp;-2&amp;6\\0&amp;5&amp;15&amp;10&amp;0\\2&amp;6&amp;18&amp;8&amp;6\end{array}\right)\longrightarrow\left(\begin{array}{rrrrr}\textcolor{#A4161A}{\mathbf{1}}&amp;-2&amp;0&amp;0&amp;3\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;3&amp;2&amp;0\\0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span> Jadi, basisnya <span class="math inline">\(\mathbf{w}_1=(1,-2,0,0,3)\)</span>, <span class="math inline">\(\mathbf{w}_2=(0,1,3,2,0)\)</span>, dan <span class="math inline">\(\mathbf{w}_3=(0,0,1,1,0)\)</span>. Subruang itu berdimensi <span class="math inline">\(3\)</span>.</p>
-<h3>Basis Ruang Baris dari Baris-Baris <span class="math inline">\(A\)</span> (1/2)</h3>
-<ul>
-<li><p>Basis ruang kolom <span class="math inline">\(A\)</span> yang diperoleh sebelumnya terdiri atas kolom-kolom <span class="math inline">\(A\)</span>.</p></li>
-<li><p>Sebaliknya, basis ruang baris <span class="math inline">\(A\)</span> diperoleh dari baris-baris <span class="math inline">\(R\)</span>, yang umumnya <strong>bukan</strong> baris-baris <span class="math inline">\(A\)</span>.</p></li>
-<li><p>Jika basis ruang baris harus terdiri atas baris-baris <span class="math inline">\(A\)</span> sendiri, gunakan <strong>transpos</strong>, karena ruang baris <span class="math inline">\(A\)</span> sama dengan ruang kolom <span class="math inline">\(A^T\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p><p>Tentukan basis untuk ruang baris dari <span class="math display">\[A=\left(\begin{array}{rrrrr}1&amp;-2&amp;0&amp;0&amp;3\\2&amp;-5&amp;-3&amp;-2&amp;6\\0&amp;5&amp;15&amp;10&amp;0\\2&amp;6&amp;18&amp;8&amp;6\end{array}\right)\]</span> yang seluruhnya terdiri atas vektor baris dari <span class="math inline">\(A\)</span>.</p>
-</div>
-<h3>Basis Ruang Baris dari Baris-Baris <span class="math inline">\(A\)</span> (2/2)</h3>
-<p>Reduksi <span class="math inline">\(A^T\)</span> ke bentuk eselon baris: <span class="math display">\[A^T=\left(\begin{array}{rrrr}1&amp;2&amp;0&amp;2\\-2&amp;-5&amp;5&amp;6\\0&amp;-3&amp;15&amp;18\\0&amp;-2&amp;10&amp;8\\3&amp;6&amp;0&amp;6\end{array}\right)\longrightarrow\left(\begin{array}{rrrr}\textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0&amp;2\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;-5&amp;-10\\0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right)\]</span> Kolom ke-<span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(4\)</span> memuat <span class="math inline">\(1\)</span> utama. Jadi, kolom ke-<span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(4\)</span> dari <span class="math inline">\(A^T\)</span> membentuk basis untuk ruang kolom <span class="math inline">\(A^T\)</span>. Dalam bentuk baris, basis untuk ruang baris <span class="math inline">\(A\)</span> adalah <span class="math display">\[\mathbf{r}_1=(1,-2,0,0,3),\qquad\mathbf{r}_2=(2,-5,-3,-2,6),\qquad\mathbf{r}_4=(2,6,18,8,6).\]</span></p>
-<h3>Memilih Basis dari Himpunan Perentang</h3>
-<div class="box blk">
-<p><span>Prosedur memilih basis untuk <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_k\}\)</span></span></p>
-<ol>
-<li><p>Susun <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_k\)</span> sebagai <strong>kolom</strong> matriks <span class="math inline">\(A\)</span>.</p></li>
-<li><p>Reduksi <span class="math inline">\(A\)</span> ke bentuk eselon baris tereduksi <span class="math inline">\(R\)</span>.</p></li>
-<li><p>Vektor yang kolomnya memuat <span class="math inline">\(1\)</span> utama pada <span class="math inline">\(R\)</span> membentuk basis.</p></li>
-<li><p>Kolom lain pada <span class="math inline">\(R\)</span> langsung memberikan koefisien untuk menyatakan vektor sisanya sebagai kombinasi linear dari vektor-vektor basis itu.</p></li>
-</ol>
-</div>
-<p>Langkah terakhir berlaku karena kolom-kolom <span class="math inline">\(A\)</span> dan kolom-kolom <span class="math inline">\(R\)</span> memenuhi hubungan yang sama. Persamaan yang diperoleh disebut <em>persamaan kebergantungan</em>.</p>
-<h3>Memilih Basis dari Himpunan Perentang: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-7-9">Contoh 7.9</p><p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,1,0,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(2,2,0,4)\)</span>, <span class="math inline">\(\mathbf{v}_3=(0,1,1,1)\)</span>, <span class="math inline">\(\mathbf{v}_4=(3,5,2,8)\)</span>, dan <span class="math inline">\(\mathbf{v}_5=(1,0,1,1)\)</span>. Pilih basis untuk rentangnya dari kelima vektor itu, lalu nyatakan vektor sisanya terhadap basis itu.</p>
-</div>
-<p><span class="math display">\[A=\left(\begin{array}{rrrrr}1&amp;2&amp;0&amp;3&amp;1\\1&amp;2&amp;1&amp;5&amp;0\\0&amp;0&amp;1&amp;2&amp;1\\2&amp;4&amp;1&amp;8&amp;1\end{array}\right)\longrightarrow R=\left(\begin{array}{rrrrr}\textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0&amp;3&amp;0\\0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0\\0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span></p>
-<ul>
-<li><p>Entri <span class="math inline">\(1\)</span> utama ada pada kolom ke-<span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>. Jadi, <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_3,\mathbf{v}_5\}\)</span> basis.</p></li>
-<li><p>Kolom ke-<span class="math inline">\(2\)</span> pada <span class="math inline">\(R\)</span> memberikan <span class="math inline">\(\mathbf{v}_2=2\mathbf{v}_1\)</span>.</p></li>
-<li><p>Kolom ke-<span class="math inline">\(4\)</span> pada <span class="math inline">\(R\)</span> memberikan <span class="math inline">\(\mathbf{v}_4=3\mathbf{v}_1+2\mathbf{v}_3\)</span>.</p></li>
-</ul>
+<p class="intro">Ruang baris dan ruang kolom suatu matriks terletak di ruang yang berbeda, tetapi ternyata selalu berdimensi sama. Bilangan ini, yaitu rank, bersama dimensi ruang nol, yaitu nolitas, mengatur banyak hal tentang sistem persamaan linear: berapa parameter yang muncul dalam penyelesaian umum, kapan sistem konsisten untuk setiap ruas kanan, dan kapan penyelesaiannya tunggal. Bab ini membahas rank, nolitas, teorema dimensi, empat ruang fundamental, dan perluasan daftar pernyataan setara.</p>
 <h2>Rank dan Nolitas</h2>
-<div class="box thm"><p class="lb" id="teorema-7-6">Teorema 7.6</p><p>Ruang baris dan ruang kolom suatu matriks <span class="math inline">\(A\)</span> mempunyai dimensi yang sama.</p>
+<p class="lead">Dimensi ruang baris selalu sama dengan dimensi ruang kolom.</p>
+<div class="box thm"><p class="lb" id="teorema-11-1">Teorema 11.1 (Kesamaan dimensi ruang baris dan ruang kolom)</p>
+<p>Untuk setiap matriks <span class="math inline">\(A\)</span>, ruang baris dan ruang kolom <span class="math inline">\(A\)</span> memiliki dimensi yang sama.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(R\)</span> bentuk eselon baris dari <span class="math inline">\(A\)</span>. Dimensi ruang baris <span class="math inline">\(A\)</span> sama dengan banyaknya baris tak nol pada <span class="math inline">\(R\)</span>. Dimensi ruang kolom <span class="math inline">\(A\)</span> sama dengan banyaknya kolom yang memuat <span class="math inline">\(1\)</span> utama pada <span class="math inline">\(R\)</span>. Keduanya sama dengan banyaknya <span class="math inline">\(1\)</span> utama pada <span class="math inline">\(R\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(R\)</span> bentuk eselon baris <span class="math inline">\(A\)</span>. Menurut teorema basis dari bentuk eselon, <span class="math inline">\(\dim\operatorname{row}(A)\)</span> sama dengan banyaknya baris tak nol <span class="math inline">\(R\)</span>, dan <span class="math inline">\(\dim\operatorname{col}(A)\)</span> sama dengan banyaknya kolom <span class="math inline">\(R\)</span> yang memuat 1 utama. Setiap baris tak nol memuat tepat satu 1 utama dan setiap 1 utama berada pada kolom yang berbeda, sehingga kedua bilangan itu sama.</p>
 </div>
-<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Rank dan Nolitas)</p><p>Dimensi yang sama dari ruang baris dan ruang kolom <span class="math inline">\(A\)</span> disebut <em>rank</em> dari <span class="math inline">\(A\)</span> dan ditulis <span class="math inline">\(\operatorname{rank}(A)\)</span>. Dimensi ruang null <span class="math inline">\(A\)</span> disebut <em>nolitas</em> (<em>nullity</em>) dari <span class="math inline">\(A\)</span> dan ditulis <span class="math inline">\(\operatorname{nolitas}(A)\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-11-1">Definisi 11.1 (Rank dan nolitas)</p>
+<p>Dimensi bersama ruang baris dan ruang kolom matriks <span class="math inline">\(A\)</span> disebut <b>rank</b> <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{rank}(A)\)</span>. Dimensi ruang nol <span class="math inline">\(A\)</span> disebut <b>nolitas</b> <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{nullity}(A)\)</span>.</p>
 </div>
-<h3>Menghitung Rank dan Nolitas (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-7-10">Contoh 7.10</p><p>Tentukan rank dan nolitas dari <span class="math display">\[A=\left(\begin{array}{rrrrrr}-1&amp;2&amp;0&amp;4&amp;5&amp;-3\\3&amp;-7&amp;2&amp;0&amp;1&amp;4\\2&amp;-5&amp;2&amp;4&amp;6&amp;1\\4&amp;-9&amp;2&amp;-4&amp;-4&amp;7\end{array}\right)\]</span>.</p>
+<p>Pada contoh matriks <span class="math inline">\(4\times5\)</span> di <a class="xr" href="#al-ruang-matriks" title="Aljabar Linear Elementer, Bab 10: Ruang Baris, Ruang Kolom, dan Ruang Solusi">bab sebelumnya</a>, <span class="math inline">\(\operatorname{rank}(A)=2\)</span> dan <span class="math inline">\(\operatorname{nullity}(A)=3\)</span>. Perhatikan bahwa <span class="math inline">\(2+3=5\)</span>, banyaknya kolom.</p>
+<div class="box thm"><p class="lb" id="teorema-11-2">Teorema 11.2 (Teorema dimensi untuk matriks)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks dengan <span class="math inline">\(n\)</span> kolom, maka
+<span class="math display">\[\operatorname{rank}(A)+\operatorname{nullity}(A)=n.\]</span></p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dalam bentuk eselon baris <span class="math inline">\(A\)</span>, setiap kolom berpadanan dengan peubah utama (memuat 1 utama) atau peubah bebas. Banyaknya peubah utama adalah <span class="math inline">\(\operatorname{rank}(A)\)</span>, dan banyaknya peubah bebas adalah dimensi ruang penyelesaian <span class="math inline">\(A\mathbf x=\mathbf0\)</span>, yaitu <span class="math inline">\(\operatorname{nullity}(A)\)</span>.</p>
+</div>
+<p>Akibat-akibat langsung:</p>
+<ol><li><span class="math inline">\(\operatorname{rank}(A)=\operatorname{rank}(A^T)\)</span>, karena ruang baris <span class="math inline">\(A^T\)</span> adalah ruang kolom <span class="math inline">\(A\)</span>;</li><li>untuk matriks <span class="math inline">\(m\times n\)</span>, <span class="math inline">\(\operatorname{rank}(A)\le\min(m,n)\)</span>;</li><li>jika sistem konsisten <span class="math inline">\(A\mathbf x=\mathbf b\)</span> dengan <span class="math inline">\(n\)</span> peubah memiliki matriks koefisien berrank <span class="math inline">\(r\)</span>, maka penyelesaian umumnya memuat <span class="math inline">\(n-r\)</span> parameter.</li></ol>
+<div class="box ex"><p class="lb" id="contoh-11-1">Contoh 11.1</p>
+<p>Tentukan rank dan nolitas dari <span class="math display">\[A=\left(\begin{array}{rrrrrr}-1&amp;2&amp;0&amp;4&amp;5&amp;-3\\3&amp;-7&amp;2&amp;0&amp;1&amp;4\\2&amp;-5&amp;2&amp;4&amp;6&amp;1\\4&amp;-9&amp;2&amp;-4&amp;-4&amp;7\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Bentuk eselon baris tereduksi dari <span class="math inline">\(A\)</span> adalah <span class="math display">\[R=\left(\begin{array}{rrrrrr}\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;-4&amp;-28&amp;-37&amp;13\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;-2&amp;-12&amp;-16&amp;5\\0&amp;0&amp;0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right).\]</span></p>
 <ul>
 <li><p>Ada dua baris tak nol, sehingga ruang baris dan ruang kolom <span class="math inline">\(A\)</span> berdimensi dua.</p></li>
 <li><p>Jadi, <span class="math inline">\(\operatorname{rank}(A)=2\)</span>.</p></li>
 </ul>
-<h3>Menghitung Rank dan Nolitas (2/2)</h3>
 <p>SPL homogen <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> menjadi <span class="math display">\[\begin{array}{rcr}x_1-4x_3-28x_4-37x_5+13x_6&amp;{\;=\;}&amp;0\\x_2-2x_3-12x_4-16x_5+\phantom{1}5x_6&amp;{\;=\;}&amp;0\end{array}\]</span> Dengan <span class="math inline">\(x_3=r\)</span>, <span class="math inline">\(x_4=s\)</span>, <span class="math inline">\(x_5=t\)</span>, dan <span class="math inline">\(x_6=u\)</span>, diperoleh <span class="math display">\[\begin{pmatrix}x_1\\x_2\\x_3\\x_4\\x_5\\x_6\end{pmatrix}=r\begin{pmatrix}4\\2\\1\\0\\0\\0\end{pmatrix}+s\begin{pmatrix}28\\12\\0\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}37\\16\\0\\0\\1\\0\end{pmatrix}+u\left(\begin{array}{r}-13\\-5\\0\\0\\0\\1\end{array}\right).\]</span> Keempat vektor itu membentuk basis untuk ruang null <span class="math inline">\(A\)</span>. Jadi, <span class="math inline">\(\operatorname{nolitas}(A)=4\)</span>.</p>
-<h3>Teorema Dimensi untuk Matriks</h3>
-<div class="box thm"><p class="lb" id="teorema-7-7">Teorema 7.7</p><p>Untuk sebarang matriks <span class="math inline">\(A\)</span> berlaku <span class="math inline">\(\operatorname{rank}(A)=\operatorname{rank}(A^T)\)</span>.</p>
+</details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-7-8">Teorema 7.8 (Teorema Dimensi untuk Matriks)</p><p>Jika <span class="math inline">\(A\)</span> matriks dengan <span class="math inline">\(n\)</span> kolom, maka <span class="math inline">\(\operatorname{rank}(A)+\operatorname{nolitas}(A)=n\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-7-9">Teorema 7.9</p><p>Jika <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>, maka</p>
-<ol>
-<li><p><span class="math inline">\(\operatorname{rank}(A)\)</span> adalah banyaknya peubah utama pada solusi <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>;</p></li>
-<li><p><span class="math inline">\(\operatorname{nolitas}(A)\)</span> adalah banyaknya parameter pada solusi umum <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>.</p></li>
-</ol>
-</div>
-<p><strong>Alasan</strong>: masing-masing dari <span class="math inline">\(n\)</span> peubah merupakan peubah utama atau peubah bebas.</p>
-<h3>Menggunakan Teorema Dimensi</h3>
-<div class="box ex"><p class="lb" id="contoh-7-11">Contoh 7.11</p>
+<div class="box ex"><p class="lb" id="contoh-11-2">Contoh 11.2</p>
 <ol>
 <li><p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times6\)</span> pada contoh sebelumnya mempunyai <span class="math inline">\(6\)</span> kolom. Karena <span class="math inline">\(\operatorname{rank}(A)=2\)</span>, langsung diperoleh <span class="math inline">\(\operatorname{nolitas}(A)=6-2=4\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(5\times7\)</span> dengan rank <span class="math inline">\(3\)</span>. Banyaknya parameter pada solusi umum <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> adalah <span class="math inline">\(\operatorname{nolitas}(A)=7-3=4\)</span>.</p></li>
@@ -162,168 +39,63 @@ Basis ruang kolom, yaitu kolom ke-<span class="math inline">\(1\)</span>, <span 
 </div>
 <div class="box cat"><p class="lb">Catatan 7.2 (Rank maksimum)</p><p>Ruang baris <span class="math inline">\(A\)</span> subruang dari <span class="math inline">\(\mathbb{R}^n\)</span> dan ruang kolomnya subruang dari <span class="math inline">\(\mathbb{R}^m\)</span>. Jadi, untuk <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> berlaku <span class="math display">\[\operatorname{rank}(A)\leq\min(m,n).\]</span> Misalnya, matriks <span class="math inline">\(5\times7\)</span> mempunyai rank paling besar <span class="math inline">\(5\)</span>. Akibatnya, nolitasnya paling kecil <span class="math inline">\(2\)</span>, dan ketujuh kolomnya pasti bergantung linear.</p>
 </div>
-<h3>Empat Ruang Fundamental Matriks</h3>
-<p>Transpos menukar baris dengan kolom. Jadi, dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(A^T\)</span> hanya ada empat ruang yang berbeda. Keempatnya disebut <em>ruang-ruang fundamental</em> dari <span class="math inline">\(A\)</span>.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Ruang fundamental</strong></th>
-<th style="text-align: center;"><strong>Subruang dari</strong></th>
-<th style="text-align: center;"><strong>Dimensi</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">ruang baris <span class="math inline">\(A\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbb{R}^n\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(r\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">ruang kolom <span class="math inline">\(A\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbb{R}^m\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(r\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">ruang null <span class="math inline">\(A\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbb{R}^n\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(n-r\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">ruang null <span class="math inline">\(A^T\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbb{R}^m\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(m-r\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<h2>Konsistensi dan Sistem yang Tidak Seimbang</h2>
+<p class="lead">Rank menentukan kapan sistem konsisten dan berapa banyak kebebasan dalam penyelesaiannya.</p>
+<div class="box thm"><p class="lb" id="teorema-11-3">Teorema 11.3 (Teorema konsistensi)</p>
+<p>Untuk sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> dengan <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span>, pernyataan berikut setara:</p><ol><li>sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> konsisten;</li><li><span class="math inline">\(\mathbf b\in\operatorname{col}(A)\)</span>;</li><li>matriks koefisien <span class="math inline">\(A\)</span> dan matriks yang diperbesar <span class="math inline">\([A\mid\mathbf b]\)</span> memiliki rank yang sama.</li></ol>
 </div>
-<p>Di sini <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(r=\operatorname{rank}(A)\)</span>.</p>
-<ul>
-<li><p>Baris terakhir diperoleh karena <span class="math inline">\(\operatorname{rank}(A^T)=r\)</span> dan <span class="math inline">\(A^T\)</span> mempunyai <span class="math inline">\(m\)</span> kolom.</p></li>
-<li><p>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times6\)</span> dan <span class="math inline">\(r=2\)</span>, dimensinya <span class="math inline">\(2\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>, dan <span class="math inline">\(2\)</span>.</p></li>
-</ul>
-<h3>Ruang Baris Tegak Lurus Ruang Null</h3>
-<div class="box thm"><p class="lb" id="teorema-7-10">Teorema 7.10</p><p>Jika <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(m\times n\)</span>, maka ruang null <span class="math inline">\(A\)</span> terdiri atas semua vektor di <span class="math inline">\(\mathbb{R}^n\)</span> yang tegak lurus terhadap setiap vektor di ruang baris <span class="math inline">\(A\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-11-4">Teorema 11.4 (Sistem dengan banyak persamaan dan peubah berbeda)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>.</p><ol><li>Jika <span class="math inline">\(m&gt;n\)</span> (lebih banyak persamaan daripada peubah, disebut <b>terlalu ditentukan</b>), maka ada <span class="math inline">\(\mathbf b\)</span> sehingga <span class="math inline">\(A\mathbf x=\mathbf b\)</span> tidak konsisten.</li><li>Jika <span class="math inline">\(m&lt;n\)</span> (lebih sedikit persamaan daripada peubah, disebut <b>kurang ditentukan</b>), maka untuk setiap <span class="math inline">\(\mathbf b\)</span>, sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> tidak konsisten atau memiliki tak hingga banyak penyelesaian.</li></ol>
 </div>
-<p><strong>Alasan</strong>: <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> berarti <span class="math inline">\(\mathbf{r}_1\cdot\mathbf{x}=0\)</span>, <span class="math inline">\(\mathbf{r}_2\cdot\mathbf{x}=0\)</span>, …, <span class="math inline">\(\mathbf{r}_m\cdot\mathbf{x}=0\)</span>. Jika <span class="math inline">\(\mathbf{x}\)</span> tegak lurus terhadap setiap vektor baris, <span class="math inline">\(\mathbf{x}\)</span> tegak lurus terhadap semua kombinasi linearnya.</p>
-<div class="box ex"><p class="lb" id="contoh-7-12">Contoh 7.12</p><p>Untuk <span class="math display">\[A=\left(\begin{array}{rrr}1&amp;1&amp;-1\\0&amp;1&amp;1\end{array}\right)\]</span>, ruang null-nya garis yang direntang oleh <span class="math inline">\((2,-1,1)\)</span>.<br />
-Ruang barisnya bidang <span class="math inline">\(2x-y+z=0\)</span>. Garis itu tegak lurus terhadap bidang ini.</p>
-<figure class="tzf"><img class="tz" width="149" src="fig/pal07-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk butir 1, <span class="math inline">\(\dim\operatorname{col}(A)=\operatorname{rank}(A)\le n&lt;m\)</span>, sehingga <span class="math inline">\(\operatorname{col}(A)\neq\mathbb R^m\)</span>. Untuk butir 2, <span class="math inline">\(\operatorname{nullity}(A)=n-\operatorname{rank}(A)\ge n-m&gt;0\)</span>, sehingga setiap sistem yang konsisten memiliki paling sedikit satu parameter.</p>
 </div>
-<h3>Teorema Kekonsistenan</h3>
-<div class="box thm"><p class="lb" id="teorema-7-11">Teorema 7.11 (Teorema Kekonsistenan)</p><p>Untuk SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> dengan <span class="math inline">\(m\)</span> persamaan dan <span class="math inline">\(n\)</span> peubah, pernyataan berikut ekuivalen.</p>
-<ol>
-<li><p><span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten.</p></li>
-<li><p><span class="math inline">\(\mathbf{b}\)</span> berada di ruang kolom <span class="math inline">\(A\)</span>.</p></li>
-<li><p><span class="math inline">\(A\)</span> dan matriks yang diperluas <span class="math inline">\((A\,|\,\mathbf{b})\)</span> mempunyai rank yang sama.</p></li>
-</ol>
-</div>
-<div class="box thm"><p class="lb" id="teorema-7-12">Teorema 7.12</p><p>Untuk <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span>, pernyataan berikut ekuivalen.</p>
-<ol>
-<li><p><span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten untuk <strong>setiap</strong> <span class="math inline">\(\mathbf{b}\)</span> berukuran <span class="math inline">\(m\times1\)</span>.</p></li>
-<li><p>Vektor-vektor kolom <span class="math inline">\(A\)</span> merentang <span class="math inline">\(\mathbb{R}^m\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{rank}(A)=m\)</span>.</p></li>
-</ol>
-</div>
-<h3>SPL Lebih Tertentu dan Kurang Tertentu</h3>
-<p>Misalkan <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai <span class="math inline">\(m\)</span> persamaan dan <span class="math inline">\(n\)</span> peubah.</p>
-<ul>
-<li><p>SPL itu disebut <em>lebih tertentu</em> (<em>overdetermined</em>) jika <span class="math inline">\(m&gt;n\)</span>.</p></li>
-<li><p>SPL itu disebut <em>kurang tertentu</em> (<em>underdetermined</em>) jika <span class="math inline">\(m&lt;n\)</span>.</p></li>
-</ul>
-<div class="box thm"><p class="lb" id="teorema-7-13">Teorema 7.13</p>
-<ol>
-<li><p>Jika <span class="math inline">\(m&gt;n\)</span>, SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> tidak konsisten untuk sedikitnya satu <span class="math inline">\(\mathbf{b}\)</span> di <span class="math inline">\(\mathbb{R}^m\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(m&lt;n\)</span>, maka untuk setiap <span class="math inline">\(\mathbf{b}\)</span> di <span class="math inline">\(\mathbb{R}^m\)</span>, SPL <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> tidak konsisten atau mempunyai tak hingga banyak solusi.</p></li>
-</ol>
-</div>
-<p><strong>Alasan</strong></p>
-<ol>
-<li><p><span class="math inline">\(\operatorname{rank}(A)\leq n&lt;m\)</span>, sehingga kolom-kolom <span class="math inline">\(A\)</span> tidak merentang <span class="math inline">\(\mathbb{R}^m\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{nolitas}(A)=n-\operatorname{rank}(A)\geq n-m&gt;0\)</span>, sehingga solusi umum SPL yang konsisten memuat sedikitnya satu parameter.</p></li>
-</ol>
-<h3>SPL Lebih Tertentu: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-7-13">Contoh 7.13</p><p>Tentukan syarat untuk <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL lebih tertentu berikut konsisten. <span class="math display">\[x_1+x_2=b_1,\qquad x_1-x_2=b_2,\qquad x_1+3x_2=b_3\]</span></p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-11-3">Contoh 11.3</p>
+<p>Tentukan syarat untuk <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL lebih tertentu berikut konsisten. <span class="math display">\[x_1+x_2=b_1,\qquad x_1-x_2=b_2,\qquad x_1+3x_2=b_3\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\left(\begin{array}{rr|c}1&amp;1&amp;b_1\\1&amp;-1&amp;b_2\\1&amp;3&amp;b_3\end{array}\right)\;\xrightarrow{\substack{b_2-b_1\\b_3-b_1}}\;\left(\begin{array}{rr|c}1&amp;1&amp;b_1\\0&amp;-2&amp;b_2-b_1\\0&amp;2&amp;b_3-b_1\end{array}\right)\;\xrightarrow{\substack{b_3+b_2}}\;\left(\begin{array}{rr|c}1&amp;1&amp;b_1\\0&amp;-2&amp;b_2-b_1\\0&amp;0&amp;b_3+b_2-2b_1\end{array}\right)\]</span></p>
 <ul>
 <li><p>SPL ini konsisten jika dan hanya jika <span class="math inline">\(b_3=2b_1-b_2\)</span>.</p></li>
 <li><p>Misalnya, <span class="math inline">\(\mathbf{b}=(3,1,5)\)</span> memenuhi syarat itu dan solusinya <span class="math inline">\(x_1=2\)</span>, <span class="math inline">\(x_2=1\)</span>.</p></li>
 <li><p>Untuk <span class="math inline">\(\mathbf{b}=(3,1,4)\)</span>, SPL tidak konsisten.</p></li>
 </ul>
-<h3>Pernyataan yang Ekuivalen (1/2)</h3>
-<div class="box thm"><p class="lb" id="teorema-7-14">Teorema 7.14</p><p>Misalkan <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(n\times n\)</span>. Pernyataan (a)–(o) berikut ekuivalen.</p>
-<ol>
-<li><p><span class="math inline">\(A\)</span> invertible.</p></li>
-<li><p><span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial.</p></li>
-<li><p>Bentuk eselon baris tereduksi dari <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I_n\)</span>.</p></li>
-<li><p><span class="math inline">\(A\)</span> dapat ditulis sebagai hasil kali matriks-matriks elementer.</p></li>
-<li><p><span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf{b}\)</span> berukuran <span class="math inline">\(n\times1\)</span>.</p></li>
-<li><p><span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai tepat satu solusi untuk setiap <span class="math inline">\(\mathbf{b}\)</span> berukuran <span class="math inline">\(n\times1\)</span>.</p></li>
-<li><p><span class="math inline">\(\det(A)\neq0\)</span>.</p></li>
-</ol>
+</details>
 </div>
-<p>Pernyataan (a)–(g) sudah dibahas pada bab matriks dan determinan.<br />
-Pernyataan (h)–(o) ada di slide berikutnya.</p>
-<h3>Pernyataan yang Ekuivalen (2/2)</h3>
-<div class="box blk">
-<p><strong>Lanjutan: <span class="math inline">\(A\)</span> matriks berukuran <span class="math inline">\(n\times n\)</span></strong></p>
-<ol>
-<li><p>Kolom-kolom <span class="math inline">\(A\)</span> bebas linear.</p></li>
-<li><p>Baris-baris <span class="math inline">\(A\)</span> bebas linear.</p></li>
-<li><p>Kolom-kolom <span class="math inline">\(A\)</span> merentang <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-<li><p>Baris-baris <span class="math inline">\(A\)</span> merentang <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-</ol>
-<ol>
-<li><p>Kolom-kolom <span class="math inline">\(A\)</span> basis untuk <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-<li><p>Baris-baris <span class="math inline">\(A\)</span> basis untuk <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{rank}(A)=n\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{nolitas}(A)=0\)</span>.</p></li>
-</ol>
+<h2>Empat Ruang Fundamental</h2>
+<p class="lead">Ruang baris dan ruang nol saling melengkapi secara ortogonal di <span class="math inline">\(\mathbb R^n\)</span>.</p>
+<p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> memiliki empat <b>ruang fundamental</b>: <span class="math inline">\(\operatorname{row}(A)\)</span> dan <span class="math inline">\(\operatorname{null}(A)\)</span> di <span class="math inline">\(\mathbb R^n\)</span>, serta <span class="math inline">\(\operatorname{col}(A)\)</span> dan <span class="math inline">\(\operatorname{null}(A^T)\)</span> di <span class="math inline">\(\mathbb R^m\)</span>. Dimensinya berturut-turut <span class="math inline">\(r\)</span>, <span class="math inline">\(n-r\)</span>, <span class="math inline">\(r\)</span>, dan <span class="math inline">\(m-r\)</span>, dengan <span class="math inline">\(r=\operatorname{rank}(A)\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-11-2">Definisi 11.2 (Komplemen ortogonal)</p>
+<p>Jika <span class="math inline">\(W\)</span> subruang <span class="math inline">\(\mathbb R^n\)</span>, himpunan semua vektor di <span class="math inline">\(\mathbb R^n\)</span> yang ortogonal terhadap setiap vektor di <span class="math inline">\(W\)</span> disebut <b>komplemen ortogonal</b> <span class="math inline">\(W\)</span>, ditulis <span class="math inline">\(W^\perp\)</span>.</p>
 </div>
-<ul>
-<li><p>(b) <span class="math inline">\(\Leftrightarrow\)</span> (h): <span class="math inline">\(A\mathbf{x}=x_1\mathbf{c}_1+\dots+x_n\mathbf{c}_n\)</span>, sehingga <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial tepat ketika kolom-kolom <span class="math inline">\(A\)</span> bebas linear.</p></li>
-<li><p>(h) <span class="math inline">\(\Leftrightarrow\)</span> (j) <span class="math inline">\(\Leftrightarrow\)</span> (l): <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(\mathbb{R}^n\)</span> cukup diperiksa satu syarat saja.</p></li>
-<li><p>(l) <span class="math inline">\(\Leftrightarrow\)</span> (n) <span class="math inline">\(\Leftrightarrow\)</span> (o): <span class="math inline">\(\operatorname{rank}(A)=n\)</span> dan <span class="math inline">\(\operatorname{rank}(A)+\operatorname{nolitas}(A)=n\)</span>.</p></li>
-<li><p>Versi baris diperoleh dari versi kolom untuk <span class="math inline">\(A^T\)</span>, karena <span class="math inline">\(\det(A^T)=\det(A)\)</span>.</p></li>
-</ul>
+<div class="box thm"><p class="lb" id="teorema-11-5">Teorema 11.5 (Ruang fundamental dan komplemen ortogonal)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>, maka <span class="math inline">\(\operatorname{null}(A)=\operatorname{row}(A)^\perp\)</span> di <span class="math inline">\(\mathbb R^n\)</span> dan <span class="math inline">\(\operatorname{null}(A^T)=\operatorname{col}(A)^\perp\)</span> di <span class="math inline">\(\mathbb R^m\)</span>. Selain itu, untuk subruang <span class="math inline">\(W\)</span> dari <span class="math inline">\(\mathbb R^n\)</span>, <span class="math inline">\(W^\perp\)</span> subruang, <span class="math inline">\(W\cap W^\perp=\{\mathbf0\}\)</span>, <span class="math inline">\(\dim W+\dim W^\perp=n\)</span>, dan <span class="math inline">\((W^\perp)^\perp=W\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(A\mathbf x=\mathbf0\)</span> berarti hasil kali titik setiap baris <span class="math inline">\(A\)</span> dengan <span class="math inline">\(\mathbf x\)</span> nol, yaitu <span class="math inline">\(\mathbf x\)</span> ortogonal terhadap setiap baris, dan karenanya terhadap setiap kombinasi linear baris-baris. Pernyataan kedua diperoleh dengan menerapkan yang pertama pada <span class="math inline">\(A^T\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-4">Contoh 11.4</p>
+<p>Untuk <span class="math display">\[A=\left(\begin{array}{rrr}1&amp;1&amp;-1\\0&amp;1&amp;1\end{array}\right)\]</span>, ruang null-nya garis yang direntang oleh <span class="math inline">\((2,-1,1)\)</span>.<br />
+Ruang barisnya bidang <span class="math inline">\(2x-y+z=0\)</span>. Garis itu tegak lurus terhadap bidang ini.</p>
+<figure class="tzf"><img class="tz" width="149" src="fig/pal07-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-6">Teorema 11.6 (Pernyataan-pernyataan yang setara, lanjutan)</p>
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, pernyataan berikut setara dengan "<span class="math inline">\(A\)</span> dapat dibalik":</p><ol><li><span class="math inline">\(\det(A)\neq0\)</span>;</li><li>vektor-vektor kolom (atau baris) <span class="math inline">\(A\)</span> bebas linear;</li><li>vektor-vektor kolom (atau baris) <span class="math inline">\(A\)</span> merentang <span class="math inline">\(\mathbb R^n\)</span>;</li><li>vektor-vektor kolom (atau baris) <span class="math inline">\(A\)</span> membentuk basis <span class="math inline">\(\mathbb R^n\)</span>;</li><li><span class="math inline">\(\operatorname{rank}(A)=n\)</span>;</li><li><span class="math inline">\(\operatorname{nullity}(A)=0\)</span>;</li><li><span class="math inline">\(\operatorname{null}(A)^\perp=\mathbb R^n\)</span> dan <span class="math inline">\(\operatorname{row}(A)^\perp=\{\mathbf0\}\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-5">Contoh 11.5</p>
+<p>Tentukan nilai <span class="math inline">\(t\)</span> sehingga <span class="math inline">\(\operatorname{rank}\begin{pmatrix}1&amp;1&amp;t\\1&amp;t&amp;1\\t&amp;1&amp;1\end{pmatrix}\)</span> bernilai 1, 2, atau 3.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Determinannya <span class="math inline">\(-(t-1)^2(t+2)\)</span>. Jika <span class="math inline">\(t\neq1\)</span> dan <span class="math inline">\(t\neq-2\)</span>, determinan tak nol sehingga rank 3. Jika <span class="math inline">\(t=1\)</span>, semua baris <span class="math inline">\((1,1,1)\)</span>, sehingga rank 1. Jika <span class="math inline">\(t=-2\)</span>, jumlah ketiga baris adalah vektor nol, sedangkan dua baris pertama tidak sebanding, sehingga rank 2.</p>
+</details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–3: Ruang Kolom dan Solusi Umum</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.7</em></p>
-<ol start="1">
-<li><p>Misalkan <span class="math inline">\(A=\begin{pmatrix}1&amp;1&amp;2\\1&amp;0&amp;1\\2&amp;1&amp;3\end{pmatrix}\)</span>. Tentukan apakah <span class="math inline">\(\mathbf{b}\)</span> berada di ruang kolom <span class="math inline">\(A\)</span>. Jika ya, nyatakan <span class="math inline">\(\mathbf{b}\)</span> sebagai kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>.<br />
-(a) <span class="math inline">\(\mathbf{b}=(3,1,4)\)</span>          (b) <span class="math inline">\(\mathbf{b}=(1,1,1)\)</span></p></li>
-<li><p>Tentukan solusi umum SPL berikut, lalu tuliskan sebagai solusi khusus ditambah solusi umum SPL homogennya. <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr}x_1&amp;{}+2x_2&amp;&amp;{}+x_4&amp; {=} &amp;3\\2x_1&amp;{}+4x_2&amp;{}+x_3&amp;{}+4x_4&amp; {=} &amp;8\\x_1&amp;{}+2x_2&amp;{}+x_3&amp;{}+3x_4&amp; {=} &amp;5\end{array}}\]</span></p></li>
-<li><p>Misalkan <span class="math inline">\((2,-1,0,3)\)</span> solusi <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span>. Solusi umum <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> adalah <span class="math inline">\(x_1=s-2t\)</span>, <span class="math inline">\(x_2=s\)</span>, <span class="math inline">\(x_3=t\)</span>, <span class="math inline">\(x_4=-t\)</span>. Tuliskan solusi umum <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> dalam bentuk vektor.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 4–7: Basis Ruang Baris, Kolom, dan Null (1/2)</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.7</em></p>
-<ol start="4">
-<li><p>Tentukan basis untuk ruang baris, ruang kolom, dan ruang null dari setiap matriks.<br />
-</p>
-<p>(a) <span class="math display">\[\;\left(\begin{array}{rrrr}1&amp;2&amp;-1&amp;3\\2&amp;4&amp;1&amp;0\\3&amp;6&amp;0&amp;3\end{array}\right)\]</span></p>
-<p>(b) <span class="math display">\[\;\left(\begin{array}{rrrrr}1&amp;0&amp;2&amp;1&amp;0\\1&amp;1&amp;3&amp;0&amp;1\\2&amp;1&amp;5&amp;1&amp;1\\0&amp;2&amp;2&amp;-2&amp;3\end{array}\right)\]</span></p></li>
-<li><p>Untuk matriks pada soal nomor 4(a), tentukan basis ruang baris yang seluruhnya baris dari matriks itu.</p></li>
-<li><p>Tentukan matriks berukuran <span class="math inline">\(1\times3\)</span> yang ruang null-nya <span class="math inline">\(\operatorname{span}\{(1,1,0),(0,2,1)\}\)</span>.</p></li>
-<li><p>Tentukan matriks <span class="math inline">\(2\times2\)</span> yang ruang null-nya garis <span class="math inline">\(y=2x\)</span> dan ruang kolomnya garis <span class="math inline">\(y=x\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 8–10: Basis Ruang Baris, Kolom, dan Null (2/2)</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.7</em></p>
-<ol start="8">
-<li><p>Tentukan basis dan dimensi subruang dari <span class="math inline">\(\mathbb{R}^4\)</span> yang direntang oleh <span class="math display">\[(1,2,0,-1),\quad(2,5,1,0),\quad(1,1,-1,-3),\quad(0,1,1,2).\]</span></p></li>
-<li><p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,-1,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(2,-2,4)\)</span>, <span class="math inline">\(\mathbf{v}_3=(0,1,1)\)</span>, <span class="math inline">\(\mathbf{v}_4=(3,-1,8)\)</span>, dan <span class="math inline">\(\mathbf{v}_5=(1,0,0)\)</span>.</p>
-<ol>
-<li><p>Tentukan bagian dari <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_5\}\)</span> yang menjadi basis untuk rentangnya.</p></li>
-<li><p>Nyatakan vektor sisanya sebagai kombinasi linear dari basis itu.</p></li>
-</ol></li>
-<li><p>Bentuk eselon baris tereduksi matriks <span class="math inline">\(A\)</span> adalah <span class="math inline">\(\begin{pmatrix}1&amp;3&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{pmatrix}\)</span>. Kolom pertama <span class="math inline">\(A\)</span> adalah <span class="math inline">\((2,1,1)\)</span> dan kolom ketiganya <span class="math inline">\((0,1,4)\)</span>. Tentukan kolom kedua <span class="math inline">\(A\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 11–12: Rank dan Nolitas (1/2)</p>
+<p class="lead">Sebanyak 30 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Menghitung rank dan nolitas</p><ol start="1"><li>Tentukan rank dan nolitas <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;3\\2&amp;4&amp;6\\1&amp;3&amp;4\end{pmatrix}\)</span> dan periksa teorema dimensi.</li><li>Tentukan rank dan nolitas <span class="math inline">\(\begin{pmatrix}1&amp;-1&amp;0&amp;2&amp;1\\2&amp;-2&amp;1&amp;5&amp;1\\0&amp;0&amp;1&amp;1&amp;-1\\1&amp;-1&amp;1&amp;3&amp;0\end{pmatrix}\)</span>.</li><li>Tentukan rank dan nolitas matriks <span class="math inline">\(n\times n\)</span> yang semua entrinya 1.</li><li>Tentukan rank matriks <span class="math inline">\(\begin{pmatrix}1&amp;a&amp;a^2\\1&amp;b&amp;b^2\\1&amp;c&amp;c^2\end{pmatrix}\)</span> untuk semua kemungkinan nilai <span class="math inline">\(a,b,c\)</span>.</li><li>Tentukan nilai <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;k\\-1&amp;-2&amp;1\\2&amp;4&amp;2k\end{pmatrix}\)</span> memiliki rank 1, dan nilai <span class="math inline">\(k\)</span> sehingga ranknya 2.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Rank dan dimensi ruang fundamental</p><ol start="6"><li>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times6\)</span> memiliki nolitas 3. Tentukan <span class="math inline">\(\operatorname{rank}(A)\)</span>, <span class="math inline">\(\dim\operatorname{col}(A)\)</span>, <span class="math inline">\(\dim\operatorname{row}(A)\)</span>, dan <span class="math inline">\(\operatorname{nullity}(A^T)\)</span>.</li><li>Tentukan nilai terbesar yang mungkin untuk rank matriks <span class="math inline">\(5\times3\)</span> dan nilai terkecil yang mungkin untuk nolitasnya.</li><li>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(7\times5\)</span> dan sistem <span class="math inline">\(A\mathbf x=\mathbf0\)</span> hanya memiliki penyelesaian trivial, tentukan <span class="math inline">\(\operatorname{rank}(A)\)</span> dan <span class="math inline">\(\operatorname{nullity}(A^T)\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\)</span>.</li><li>Buktikan bahwa matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> memiliki rank 1 jika dan hanya jika <span class="math inline">\(A=\mathbf u\mathbf v^T\)</span> untuk suatu vektor tak nol <span class="math inline">\(\mathbf u\in\mathbb R^m\)</span> dan <span class="math inline">\(\mathbf v\in\mathbb R^n\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Konsistensi dan sistem tidak seimbang</p><ol start="11"><li>Gunakan perbandingan <span class="math inline">\(\operatorname{rank}(A)\)</span> dan <span class="math inline">\(\operatorname{rank}[A\mid\mathbf b]\)</span> untuk menentukan apakah <span class="math inline">\(x+2y=3\)</span>, <span class="math inline">\(2x-y=1\)</span>, <span class="math inline">\(x+y=2\)</span> konsisten.</li><li>Tentukan syarat pada <span class="math inline">\(\mathbf b\)</span> agar sistem terlalu ditentukan <span class="math inline">\(x_1-x_2=b_1\)</span>, <span class="math inline">\(x_1+x_2=b_2\)</span>, <span class="math inline">\(2x_1+x_2=b_3\)</span> konsisten.</li><li>Sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> terdiri atas 3 persamaan dengan 6 peubah dan <span class="math inline">\(\operatorname{rank}(A)=3\)</span>. Berapa parameter dalam penyelesaian umumnya, dan apakah sistem itu konsisten untuk setiap <span class="math inline">\(\mathbf b\)</span>?</li><li>Jelaskan mengapa sistem 5 persamaan dengan 3 peubah tidak mungkin konsisten untuk setiap <span class="math inline">\(\mathbf b\in\mathbb R^5\)</span>.</li><li>Tunjukkan bahwa jika <span class="math inline">\(A\mathbf x=\mathbf b\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf b\)</span>, maka <span class="math inline">\(A^T\mathbf y=\mathbf0\)</span> hanya memiliki penyelesaian trivial.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Komplemen ortogonal dan pernyataan setara</p><ol start="16"><li>Tentukan basis komplemen ortogonal <span class="math inline">\(\operatorname{span}\{(1,2,-1)\}\)</span> di <span class="math inline">\(\mathbb R^3\)</span> dan jelaskan bentuk geometrisnya.</li><li>Tentukan basis komplemen ortogonal <span class="math inline">\(\operatorname{span}\{(1,1,0,1),(2,1,1,0)\}\)</span> di <span class="math inline">\(\mathbb R^4\)</span>.</li><li>Untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2&amp;1\\0&amp;1&amp;1\end{pmatrix}\)</span>, tentukan basis keempat ruang fundamental dan periksa bahwa <span class="math inline">\(\operatorname{row}(A)\perp\operatorname{null}(A)\)</span> serta <span class="math inline">\(\operatorname{col}(A)\perp\operatorname{null}(A^T)\)</span>.</li><li>Gunakan daftar pernyataan setara untuk menentukan, tanpa menghitung invers, apakah <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;2\\2&amp;1&amp;3\\0&amp;1&amp;-1\end{pmatrix}\)</span> dapat dibalik.</li><li>Buktikan bahwa jika <span class="math inline">\(W\)</span> subruang <span class="math inline">\(\mathbb R^n\)</span>, maka <span class="math inline">\(W\cap W^\perp=\{\mathbf0\}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–22: Rank dan Nolitas (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.8</em></p>
-<ol start="11">
+<ol start="21">
 <li><p>Tentukan rank dan nolitas setiap matriks, lalu periksa Teorema Dimensi.<br />
 </p>
 <p>(a) <span class="math display">\[\;\left(\begin{array}{rrrr}1&amp;-2&amp;1&amp;3\\2&amp;-4&amp;3&amp;5\\-1&amp;2&amp;0&amp;-4\end{array}\right)\]</span></p>
@@ -373,29 +145,29 @@ Pernyataan (h)–(o) ada di slide berikutnya.</p>
 </table></div></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 13–16: Rank dan Nolitas (2/2)</p>
+<div class="box soal"><p class="lb">Soal 23–25: Rank dan Nolitas (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.8</em></p>
-<ol start="13">
+<ol start="23">
 <li><p>Tentukan rank terbesar dan nolitas terkecil yang mungkin untuk matriks berukuran<br />
 (a) <span class="math inline">\(4\times4\)</span>          (b) <span class="math inline">\(3\times5\)</span>          (c) <span class="math inline">\(5\times3\)</span></p></li>
 <li><p>Bagaimana rank dari <span class="math inline">\(\begin{pmatrix}1&amp;t&amp;2\\t&amp;4&amp;4\\1&amp;2&amp;t\end{pmatrix}\)</span> bergantung pada <span class="math inline">\(t\)</span>?</p></li>
 <li><p>Misalkan <span class="math display">\[A=\left(\begin{array}{rrr}1&amp;2&amp;1\\2&amp;1&amp;-1\\3&amp;3&amp;0\end{array}\right)\]</span>. Bandingkan <span class="math inline">\(\operatorname{rank}(A)\)</span> dan <span class="math inline">\(\operatorname{rank}(A\,|\,\mathbf{b})\)</span> untuk <span class="math inline">\(\mathbf{b}=(4,2,6)\)</span> dan <span class="math inline">\(\mathbf{b}=(4,2,5)\)</span>. SPL mana yang konsisten?</p></li>
-<li><p>Tentukan syarat untuk <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL lebih tertentu berikut konsisten. <span class="math display">\[x_1+x_2=b_1,\qquad x_1-x_2=b_2,\qquad 2x_1+x_2=b_3\]</span></p></li>
+
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 17–21: Pembuktian</p>
+<div class="box soal"><p class="lb">Soal 26–29: Pembuktian</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.7 dan 4.8</em></p>
-<ol start="17">
+<ol start="26">
 <li><p>Buktikan bahwa kolom-kolom matriks berukuran <span class="math inline">\(3\times5\)</span> selalu bergantung linear.</p></li>
-<li><p>Misalkan <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf{b}\)</span> berukuran <span class="math inline">\(m\times1\)</span>. Buktikan bahwa <span class="math inline">\(A^T\mathbf{y}=\mathbf{0}\)</span> hanya mempunyai solusi trivial.</p></li>
+
 <li><p>Buktikan bahwa ruang baris suatu matriks persegi <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(\mathbb{R}^n\)</span> jika dan hanya jika ruang null <span class="math inline">\(A\)</span> hanya memuat <span class="math inline">\(\mathbf{0}\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(n\times p\)</span>. Buktikan bahwa ruang kolom <span class="math inline">\(AB\)</span> termuat di ruang kolom <span class="math inline">\(A\)</span>. Simpulkan bahwa <span class="math inline">\(\operatorname{rank}(AB)\leq\operatorname{rank}(A)\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(P\)</span> matriks invertible berukuran <span class="math inline">\(m\times m\)</span>. Buktikan bahwa <span class="math inline">\(PA\)</span> dan <span class="math inline">\(A\)</span> mempunyai ruang null yang sama, sehingga <span class="math inline">\(\operatorname{rank}(PA)=\operatorname{rank}(A)\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 22: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 30: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.7 dan 4.8</em></p>
-<ol start="22">
+<ol start="30">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p>Dua matriks yang ekuivalen baris mempunyai ruang kolom yang sama.</p></li>
@@ -409,3 +181,5 @@ Pernyataan (h)–(o) ada di slide berikutnya.</p>
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 4.8.</p>
+<!--gabung-->

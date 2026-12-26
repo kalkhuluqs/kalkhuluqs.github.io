@@ -1,127 +1,86 @@
 <p class="intro">Himpunan yang merentang suatu ruang vektor menjamin bahwa setiap vektor dapat dibentuk, sedangkan himpunan bebas linear menjamin tidak ada vektor yang berlebihan. Himpunan yang memenuhi keduanya disebut basis, dan banyaknya vektor dalam basis ternyata selalu sama. Bilangan ini, yaitu dimensi, adalah ukuran paling mendasar dari sebuah ruang vektor. Bab ini membahas basis, dimensi, dan teorema-teorema yang menghubungkan keduanya.</p>
-<h2>Basis dan Koordinat</h2>
-<h3>Basis</h3>
-<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Basis)</p><p>Misalkan <span class="math inline">\(V\)</span> ruang vektor dan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> himpunan vektor-vektor di <span class="math inline">\(V\)</span>. Himpunan <span class="math inline">\(S\)</span> disebut <em>basis</em> untuk <span class="math inline">\(V\)</span> jika</p>
-<ol>
-<li><p><span class="math inline">\(S\)</span> bebas linear;</p></li>
-<li><p><span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>.</p></li>
-</ol>
+<h2>Basis</h2>
+<p class="lead">Basis adalah himpunan bebas linear yang merentang ruang vektor.</p>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Basis)</p>
+<p>Himpunan <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <b>basis</b> <span class="math inline">\(V\)</span> jika</p><ol><li><span class="math inline">\(S\)</span> bebas linear, dan</li><li><span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>.</li></ol>
 </div>
-<ul>
-<li><p>Syarat (b) menjamin vektornya <strong>cukup</strong> untuk membentuk semua vektor di <span class="math inline">\(V\)</span>.</p></li>
-<li><p>Syarat (a) menjamin tidak ada vektor yang <strong>berlebih</strong>.</p></li>
-<li><p>Basis ibarat sistem koordinat. Setiap vektor di <span class="math inline">\(V\)</span> mendapat tepat satu alamat, seperti dijamin oleh teorema berikut.</p></li>
-</ul>
-<h3>Ketunggalan Representasi terhadap Basis</h3>
-<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1</p><p>Jika <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> basis untuk ruang vektor <span class="math inline">\(V\)</span>, maka setiap vektor <span class="math inline">\(\mathbf{v}\)</span> di <span class="math inline">\(V\)</span> dapat dinyatakan dalam bentuk <span class="math inline">\(\mathbf{v}=c_1\mathbf{v}_1+c_2\mathbf{v}_2+\dots+c_n\mathbf{v}_n\)</span> dengan <strong>tepat satu</strong> cara.</p>
+<p>Basis-basis baku:</p>
+<ol><li><span class="math inline">\(\{\mathbf e_1,\dots,\mathbf e_n\}\)</span> adalah <b>basis baku</b> <span class="math inline">\(\mathbb R^n\)</span>;</li><li><span class="math inline">\(\{1,x,x^2,\dots,x^n\}\)</span> adalah basis baku <span class="math inline">\(P_n\)</span>;</li><li>matriks <span class="math inline">\(E_{ij}\)</span> (entri <span class="math inline">\((i,j)\)</span> bernilai 1, entri lain 0), untuk <span class="math inline">\(1\le i\le m\)</span> dan <span class="math inline">\(1\le j\le n\)</span>, membentuk basis baku <span class="math inline">\(M_{mn}\)</span>.</li></ol>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Ketunggalan representasi)</p>
+<p>Jika <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis ruang vektor <span class="math inline">\(V\)</span>, maka setiap <span class="math inline">\(\mathbf v\in V\)</span> dapat dinyatakan sebagai <span class="math inline">\(\mathbf v=c_1\mathbf v_1+\dots+c_n\mathbf v_n\)</span> dengan <b>tepat satu</b> cara.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Karena <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>, sedikitnya ada satu cara. Misalkan ada dua cara, yaitu <span class="math display">\[\mathbf{v}=c_1\mathbf{v}_1+\dots+c_n\mathbf{v}_n\qquad\text{dan}\qquad \mathbf{v}=k_1\mathbf{v}_1+\dots+k_n\mathbf{v}_n.\]</span> Kurangkan kedua persamaan itu: <span class="math display">\[\mathbf{0}=(c_1-k_1)\mathbf{v}_1+(c_2-k_2)\mathbf{v}_2+\dots+(c_n-k_n)\mathbf{v}_n.\]</span> Karena <span class="math inline">\(S\)</span> bebas linear, <span class="math inline">\(c_i-k_i=0\)</span> untuk setiap <span class="math inline">\(i\)</span>. Jadi, <span class="math inline">\(c_i=k_i\)</span> dan kedua cara itu sama.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Keberadaannya dijamin karena <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>. Jika <span class="math inline">\(\mathbf v=\sum c_i\mathbf v_i=\sum k_i\mathbf v_i\)</span>, maka <span class="math inline">\(\sum(c_i-k_i)\mathbf v_i=\mathbf0\)</span>, sehingga <span class="math inline">\(c_i=k_i\)</span> karena <span class="math inline">\(S\)</span> bebas linear.</p>
 </div>
-<h3>Basis Standar untuk <span class="math inline">\(\mathbb{R}^3\)</span> dan <span class="math inline">\(\mathbb{R}^n\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p><p>Misalkan <span class="math inline">\(\mathbf{i}=(1,0,0)\)</span>, <span class="math inline">\(\mathbf{j}=(0,1,0)\)</span>, dan <span class="math inline">\(\mathbf{k}=(0,0,1)\)</span>. Himpunan <span class="math inline">\(S=\{\mathbf{i},\mathbf{j},\mathbf{k}\}\)</span> bebas linear. Himpunan ini juga merentang <span class="math inline">\(\mathbb{R}^3\)</span>, karena setiap <span class="math inline">\(\mathbf{v}=(a,b,c)\)</span> dapat ditulis sebagai <span class="math display">\[\mathbf{v}=a(1,0,0)+b(0,1,0)+c(0,0,1)=a\mathbf{i}+b\mathbf{j}+c\mathbf{k}.\]</span> Jadi, <span class="math inline">\(S\)</span> basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>. Basis ini disebut <em>basis standar</em> untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Misalkan <span class="math inline">\(\mathbf{i}=(1,0,0)\)</span>, <span class="math inline">\(\mathbf{j}=(0,1,0)\)</span>, dan <span class="math inline">\(\mathbf{k}=(0,0,1)\)</span>. Himpunan <span class="math inline">\(S=\{\mathbf{i},\mathbf{j},\mathbf{k}\}\)</span> bebas linear. Himpunan ini juga merentang <span class="math inline">\(\mathbb{R}^3\)</span>, karena setiap <span class="math inline">\(\mathbf{v}=(a,b,c)\)</span> dapat ditulis sebagai <span class="math display">\[\mathbf{v}=a(1,0,0)+b(0,1,0)+c(0,0,1)=a\mathbf{i}+b\mathbf{j}+c\mathbf{k}.\]</span> Jadi, <span class="math inline">\(S\)</span> basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>. Basis ini disebut <em>basis standar</em> untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan cara yang sama, <em>basis standar</em> untuk <span class="math inline">\(\mathbb{R}^n\)</span> adalah <span class="math inline">\(S=\{\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_n\}\)</span> dengan <span class="math display">\[\mathbf{e}_1=(1,0,0,\dots,0),\quad \mathbf{e}_2=(0,1,0,\dots,0),\quad\dots,\quad \mathbf{e}_n=(0,0,0,\dots,1),\]</span> karena <span class="math inline">\(S\)</span> bebas linear dan <span class="math inline">\((v_1,v_2,\dots,v_n)=v_1\mathbf{e}_1+v_2\mathbf{e}_2+\dots+v_n\mathbf{e}_n\)</span>.</p>
-<h3>Memeriksa Basis untuk <span class="math inline">\(\mathbb{R}^3\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p><p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,2,1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(2,9,0)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(3,3,4)\)</span>. Tunjukkan bahwa <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,2,1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(2,9,0)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(3,3,4)\)</span>. Tunjukkan bahwa <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><strong>Merentang</strong>: SPL <span class="math inline">\(c_1\mathbf{v}_1+c_2\mathbf{v}_2+c_3\mathbf{v}_3=\mathbf{b}\)</span> harus konsisten untuk setiap <span class="math inline">\(\mathbf{b}\)</span>.</p></li>
 <li><p><strong>Bebas linear</strong>: SPL <span class="math inline">\(c_1\mathbf{v}_1+c_2\mathbf{v}_2+c_3\mathbf{v}_3=\mathbf{0}\)</span> harus hanya mempunyai solusi trivial.</p></li>
 </ul>
 <p>Kedua SPL mempunyai matriks koefisien yang sama, sehingga keduanya diperiksa sekaligus: <span class="math display">\[A=\begin{pmatrix} 1&amp;2&amp;3\\ 2&amp;9&amp;3\\ 1&amp;0&amp;4\end{pmatrix},\qquad \det(A)=1(36-0)-2(8-3)+3(0-9)=-1\neq0.\]</span> Jadi, kedua syarat terpenuhi dan <span class="math inline">\(S\)</span> <strong>basis</strong> untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
-<h3>Basis Standar untuk <span class="math inline">\(P_n\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p><p>Tunjukkan bahwa <span class="math inline">\(S=\{1,x,x^2,\dots,x^n\}\)</span> basis untuk ruang vektor <span class="math inline">\(P_n\)</span>, yaitu himpunan semua polinomial berbentuk <span class="math inline">\(a_0+a_1x+\dots+a_nx^n\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<p>Tunjukkan bahwa <span class="math inline">\(S=\{1,x,x^2,\dots,x^n\}\)</span> basis untuk ruang vektor <span class="math inline">\(P_n\)</span>, yaitu himpunan semua polinomial berbentuk <span class="math inline">\(a_0+a_1x+\dots+a_nx^n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><strong>Merentang</strong>: setiap polinomial <span class="math inline">\(\mathbf{p}=a_0+a_1x+\dots+a_nx^n\)</span> sudah berupa kombinasi linear dari <span class="math inline">\(1,x,x^2,\dots,x^n\)</span>.</p></li>
 <li><p><strong>Bebas linear</strong>: jika <span class="math inline">\(a_0+a_1x+\dots+a_nx^n=0\)</span> untuk setiap <span class="math inline">\(x\)</span>, semua koefisiennya harus nol. Alasannya, polinomial tak nol berderajat paling tinggi <span class="math inline">\(n\)</span> hanya mempunyai paling banyak <span class="math inline">\(n\)</span> akar.</p></li>
 </ul>
 <p>Jadi, <span class="math inline">\(S\)</span> basis untuk <span class="math inline">\(P_n\)</span>. Basis ini disebut <em>basis standar</em> untuk <span class="math inline">\(P_n\)</span>. Misalnya, basis standar untuk <span class="math inline">\(P_2\)</span> adalah <span class="math inline">\(\{1,x,x^2\}\)</span>.</p>
-<h3>Basis Standar untuk <span class="math inline">\(M_{mn}\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p><p>Tunjukkan bahwa keempat matriks berikut membentuk basis untuk <span class="math inline">\(M_{22}\)</span>. <span class="math display">\[M_1=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},\quad M_2=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},\quad M_3=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix},\quad M_4=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\]</span></p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
+<p>Tunjukkan bahwa keempat matriks berikut membentuk basis untuk <span class="math inline">\(M_{22}\)</span>. <span class="math display">\[M_1=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},\quad M_2=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},\quad M_3=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix},\quad M_4=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk sebarang <span class="math inline">\(a,b,c,d\)</span> berlaku <span class="math inline">\(\;aM_1+bM_2+cM_3+dM_4=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span>.</p>
 <ul>
 <li><p><strong>Merentang</strong>: setiap matriks di <span class="math inline">\(M_{22}\)</span> terbentuk dengan cara ini.</p></li>
 <li><p><strong>Bebas linear</strong>: hasilnya matriks nol hanya jika <span class="math inline">\(a=b=c=d=0\)</span>.</p></li>
 </ul>
 <p>Secara umum, <em>basis standar</em> untuk <span class="math inline">\(M_{mn}\)</span> memuat <span class="math inline">\(mn\)</span> matriks. Setiap matriks itu mempunyai tepat satu entri <span class="math inline">\(1\)</span>, dan entri lainnya <span class="math inline">\(0\)</span>.</p>
-<h3>Vektor Koordinat</h3>
-<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Vektor Koordinat)</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> basis terurut untuk <span class="math inline">\(V\)</span> dan <span class="math display">\[\mathbf{v}=c_1\mathbf{v}_1+c_2\mathbf{v}_2+\dots+c_n\mathbf{v}_n.\]</span> Skalar <span class="math inline">\(c_1,c_2,\dots,c_n\)</span> disebut <em>koordinat</em> <span class="math inline">\(\mathbf{v}\)</span> terhadap <span class="math inline">\(S\)</span>. Vektor <span class="math inline">\((\mathbf{v})_S=(c_1,c_2,\dots,c_n)\)</span> di <span class="math inline">\(\mathbb{R}^n\)</span> disebut <em>vektor koordinat</em> <span class="math inline">\(\mathbf{v}\)</span> terhadap <span class="math inline">\(S\)</span>.</p>
+</details>
 </div>
-<ul>
-<li><p>Urutan vektor di dalam basis <strong>berpengaruh</strong>. Jika urutannya ditukar, urutan koordinatnya juga tertukar.</p></li>
-<li><p>Terhadap basis standar <span class="math inline">\(\mathbb{R}^n\)</span>, vektor koordinat <span class="math inline">\(\mathbf{v}\)</span> adalah <span class="math inline">\(\mathbf{v}\)</span> sendiri.</p></li>
-<li><p>Terhadap basis standar <span class="math inline">\(P_2\)</span>, polinomial <span class="math inline">\(\mathbf{p}=4-3x+7x^2\)</span> mempunyai <span class="math inline">\((\mathbf{p})_S=(4,-3,7)\)</span>.</p></li>
-</ul>
-<h3>Menghitung Vektor Koordinat</h3>
-<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p><p>Gunakan basis <span class="math inline">\(S\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(1,2,1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(2,9,0)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(3,3,4)\)</span>.</p>
-<ol>
-<li><p>Tentukan <span class="math inline">\((\mathbf{v})_S\)</span> untuk <span class="math inline">\(\mathbf{v}=(3,-2,6)\)</span>.</p></li>
-<li><p>Tentukan <span class="math inline">\(\mathbf{w}\)</span> jika <span class="math inline">\((\mathbf{w})_S=(1,1,-1)\)</span>.</p></li>
-</ol>
-</div>
-<ol>
-<li><p>Selesaikan <span class="math inline">\(c_1\mathbf{v}_1+c_2\mathbf{v}_2+c_3\mathbf{v}_3=\mathbf{v}\)</span>: <span class="math display">\[\begin{array}{rrrcr} c_1&amp;{}+2c_2&amp;{}+3c_3&amp;{\;=\;}&amp;3\\ 2c_1&amp;{}+9c_2&amp;{}+3c_3&amp;{\;=\;}&amp;-2\\ c_1&amp;&amp;{}+4c_3&amp;{\;=\;}&amp;6\end{array}
-        \quad\Rightarrow\quad c_1=2,\;c_2=-1,\;c_3=1.\]</span> Jadi, <span class="math inline">\((\mathbf{v})_S=(2,-1,1)\)</span>.</p></li>
-<li><p><span class="math inline patah">\(\mathbf{w}=\mathbf{v}_1+\mathbf{v}_2-\mathbf{v}_3=(1,\allowbreak 2,\allowbreak 1)+(2,\allowbreak 9,\allowbreak 0)-(3,\allowbreak 3,\allowbreak 4)=(0,\allowbreak 8,\allowbreak -3)\)</span>.</p></li>
-</ol>
-<h3>Koordinat sebagai Alamat pada Kisi</h3>
-<p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(2,1)\)</span> dan <span class="math inline">\(\mathbf{v}_2=(-1,1)\)</span>.</p>
-<ul>
-<li><p>Titik <span class="math inline">\(P(1,2)\)</span> dicapai dengan satu langkah <span class="math inline">\(\mathbf{v}_1\)</span> dan satu langkah <span class="math inline">\(\mathbf{v}_2\)</span>.</p></li>
-<li><p>Jadi, untuk <span class="math inline">\(\mathbf{v}=(1,2)\)</span> berlaku <span class="math inline">\(\mathbf{v}=\mathbf{v}_1+\mathbf{v}_2\)</span> dan <span class="math inline">\((\mathbf{v})_S=(1,1)\)</span>.</p></li>
-<li><p>Titiknya <strong>tetap sama</strong>. Yang berubah hanya kisi yang dipakai untuk membacanya.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="162" src="fig/pal06-001.svg" alt="Ilustrasi" loading="lazy">    <img class="tz" width="142" src="fig/pal06-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h2>Dimensi</h2>
-<h3>Ruang Vektor Berdimensi Hingga</h3>
-<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3 (Dimensi Hingga dan Tak Hingga)</p><p>Ruang vektor tak nol <span class="math inline">\(V\)</span> disebut <em>berdimensi hingga</em> jika <span class="math inline">\(V\)</span> memuat himpunan berhingga <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> yang membentuk basis. Jika tidak ada himpunan seperti itu, <span class="math inline">\(V\)</span> disebut <em>berdimensi tak hingga</em>. Ruang vektor nol dianggap berdimensi hingga.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
+<p>Ruang vektor disebut <b>berdimensi hingga</b> jika memiliki basis yang terdiri atas berhingga banyak vektor, atau jika ruang itu ruang nol. Ruang <span class="math inline">\(\mathbb R^n\)</span>, <span class="math inline">\(P_n\)</span>, dan <span class="math inline">\(M_{mn}\)</span> berdimensi hingga, sedangkan <span class="math inline">\(P\)</span>, <span class="math inline">\(C(-\infty,\infty)\)</span>, <span class="math inline">\(F(-\infty,\infty)\)</span>, dan <span class="math inline">\(\mathbb R^\infty\)</span> berdimensi tak hingga: misalnya, <span class="math inline">\(P\)</span> memuat himpunan bebas linear <span class="math inline">\(\{1,x,\dots,x^m\}\)</span> untuk setiap <span class="math inline">\(m\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
 <ul>
 <li><p><span class="math inline">\(\mathbb{R}^n\)</span>, <span class="math inline">\(P_n\)</span>, dan <span class="math inline">\(M_{mn}\)</span> berdimensi hingga, karena basis standarnya berhingga.</p></li>
 <li><p><span class="math inline">\(F(-\infty,\infty)\)</span> berdimensi tak hingga. Demikian pula ruang <span class="math inline">\(P_\infty\)</span> dari semua polinomial.</p></li>
 </ul>
 <p>Untuk <span class="math inline">\(P_\infty\)</span>, misalkan ada himpunan perentang berhingga dan <span class="math inline">\(m\)</span> derajat tertinggi di dalamnya. Kombinasi linearnya paling tinggi berderajat <span class="math inline">\(m\)</span>, sehingga <span class="math inline">\(x^{m+1}\)</span> tidak terbentuk.</p>
 </div>
-<h3>Banyaknya Vektor di Dalam Basis</h3>
-<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2</p><p>Misalkan <span class="math inline">\(V\)</span> ruang vektor berdimensi hingga dan <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> sebarang basis untuk <span class="math inline">\(V\)</span>.</p>
-<ol>
-<li><p>Himpunan di <span class="math inline">\(V\)</span> yang memuat lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</p></li>
-<li><p>Himpunan di <span class="math inline">\(V\)</span> yang memuat kurang dari <span class="math inline">\(n\)</span> vektor tidak merentang <span class="math inline">\(V\)</span>.</p></li>
-</ol>
+<h2>Dimensi</h2>
+<p class="lead">Semua basis dari ruang vektor berdimensi hingga memuat banyak vektor yang sama.</p>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Banyak vektor dalam basis)</p>
+<p>Misalkan <span class="math inline">\(V\)</span> ruang vektor berdimensi hingga dan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> sebarang basis <span class="math inline">\(V\)</span>.</p><ol><li>Setiap himpunan di <span class="math inline">\(V\)</span> yang memuat lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</li><li>Setiap himpunan di <span class="math inline">\(V\)</span> yang memuat kurang dari <span class="math inline">\(n\)</span> vektor tidak merentang <span class="math inline">\(V\)</span>.</li></ol><p>Akibatnya, semua basis <span class="math inline">\(V\)</span> memuat tepat <span class="math inline">\(n\)</span> vektor.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3</p><p>Semua basis untuk ruang vektor berdimensi hingga mempunyai banyak vektor yang sama.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(S\)</span> dan <span class="math inline">\(T\)</span> basis untuk <span class="math inline">\(V\)</span>, masing-masing dengan <span class="math inline">\(n\)</span> dan <span class="math inline">\(m\)</span> vektor. Karena <span class="math inline">\(S\)</span> basis dan <span class="math inline">\(T\)</span> bebas linear, bagian (a) memberikan <span class="math inline">\(m\leq n\)</span>. Dengan menukar peran <span class="math inline">\(S\)</span> dan <span class="math inline">\(T\)</span>, diperoleh <span class="math inline">\(n\leq m\)</span>. Jadi, <span class="math inline">\(m=n\)</span>.</p>
-</div>
-<h3>Mengapa Lebih dari <span class="math inline">\(n\)</span> Vektor Pasti Bergantung Linear?</h3>
+<h3>Mengapa Lebih dari \(n\) Vektor Pasti Bergantung Linear?</h3>
 <div class="proof">
 <p><em>Bukti (a).</em> Misalkan <span class="math inline">\(S&#39;=\{\mathbf{w}_1,\mathbf{w}_2,\dots,\mathbf{w}_m\}\)</span> dengan <span class="math inline">\(m&gt;n\)</span>. Karena <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span> basis, setiap <span class="math inline">\(\mathbf{w}_j\)</span> dapat ditulis sebagai <span class="math display">\[\mathbf{w}_j=a_{1j}\mathbf{v}_1+a_{2j}\mathbf{v}_2+\dots+a_{nj}\mathbf{v}_n.\]</span> Persamaan <span class="math inline">\(k_1\mathbf{w}_1+k_2\mathbf{w}_2+\dots+k_m\mathbf{w}_m=\mathbf{0}\)</span> dikumpulkan menurut <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_n\)</span>. Karena <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_n\)</span> bebas linear, semua koefisiennya nol: <span class="math display">\[a_{i1}k_1+a_{i2}k_2+\dots+a_{im}k_m=0,\qquad i=1,2,\dots,n.\]</span> Ini SPL homogen dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(m\)</span> variabel. Karena <span class="math inline">\(m&gt;n\)</span>, ada solusi tak trivial. Jadi, <span class="math inline">\(S&#39;\)</span> bergantung linear.</p>
 </div>
 <p>Teorema ini memperluas hasil sebelumnya bahwa lebih dari <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(\mathbb{R}^n\)</span> bergantung linear. Sekarang hasil itu berlaku di <strong>setiap</strong> ruang vektor berdimensi hingga.</p>
-<h3>Dimensi</h3>
-<div class="box def"><p class="lb" id="definisi-6-4">Definisi 6.4 (Dimensi)</p><p><em>Dimensi</em> ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>, ditulis <span class="math inline">\(\dim(V)\)</span>, adalah banyaknya vektor di dalam suatu basis untuk <span class="math inline">\(V\)</span>. Dimensi ruang vektor nol didefinisikan sama dengan nol.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk butir 1, misalkan <span class="math inline">\(\mathbf w_1,\dots,\mathbf w_m\)</span> dengan <span class="math inline">\(m&gt;n\)</span>. Tulis <span class="math inline">\(\mathbf w_j=\sum_ia_{ij}\mathbf v_i\)</span>. Persamaan <span class="math inline">\(\sum_jk_j\mathbf w_j=\mathbf0\)</span> menjadi <span class="math inline">\(\sum_i\bigl(\sum_ja_{ij}k_j\bigr)\mathbf v_i=\mathbf0\)</span>, yang dipenuhi jika <span class="math inline">\(\sum_ja_{ij}k_j=0\)</span> untuk setiap <span class="math inline">\(i\)</span>. Ini sistem homogen <span class="math inline">\(n\)</span> persamaan dengan <span class="math inline">\(m&gt;n\)</span> peubah, sehingga memiliki penyelesaian tak trivial. Butir 2 dibuktikan serupa: jika <span class="math inline">\(m&lt;n\)</span> vektor merentang <span class="math inline">\(V\)</span>, maka menurut argumen yang sama himpunan basis berisi <span class="math inline">\(n\)</span> vektor akan bergantung linear, kontradiksi.</p>
 </div>
-<ul>
-<li><p><span class="math inline">\(\dim(\mathbb{R}^n)=n\)</span></p></li>
-<li><p><span class="math inline">\(\dim(P_n)=n+1\)</span></p></li>
-<li><p><span class="math inline">\(\dim(M_{mn})=mn\)</span></p></li>
-</ul>
-<ul>
-<li><p><span class="math inline">\(\dim(\mathbb{R}^4)=4\)</span></p></li>
-<li><p><span class="math inline">\(\dim(P_3)=4\)</span>, bukan <span class="math inline">\(3\)</span></p></li>
-<li><p><span class="math inline">\(\dim(M_{23})=6\)</span></p></li>
-</ul>
-<div class="box cat"><p class="lb">Catatan 6.1</p><p>Jika <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span> bebas linear, himpunan itu basis untuk rentangnya sendiri. Jadi, <span class="math inline">\(\dim\bigl(\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\bigr)=r\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (Dimensi)</p>
+<p><b>Dimensi</b> ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>, ditulis <span class="math inline">\(\dim(V)\)</span>, adalah banyaknya vektor dalam sebarang basis <span class="math inline">\(V\)</span>. Ruang nol didefinisikan berdimensi nol.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p><p>Tentukan basis dan dimensi ruang solusi dari SPL homogen <span class="math display">\[\begin{array}{rrrrrcr}
+<p>Jadi <span class="math inline">\(\dim(\mathbb R^n)=n\)</span>, <span class="math inline">\(\dim(P_n)=n+1\)</span>, dan <span class="math inline">\(\dim(M_{mn})=mn\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p>
+<p>Tentukan basis dan dimensi ruang solusi dari SPL homogen <span class="math display">\[\begin{array}{rrrrrcr}
             2x_1&amp;{}+2x_2&amp;{}-x_3&amp;&amp;{}+x_5&amp;{\;=\;}&amp;0\\ -x_1&amp;{}-x_2&amp;{}+2x_3&amp;{}-3x_4&amp;{}+x_5&amp;{\;=\;}&amp;0\\ x_1&amp;{}+x_2&amp;{}-2x_3&amp;&amp;{}-x_5&amp;{\;=\;}&amp;0\\ &amp;&amp;x_3&amp;{}+x_4&amp;{}+x_5&amp;{\;=\;}&amp;0\end{array}\]</span></p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Reduksi matriks koefisiennya: <span class="math display">\[\left(\begin{array}{rrrrr} 2&amp;2&amp;-1&amp;0&amp;1\\ -1&amp;-1&amp;2&amp;-3&amp;1\\ 1&amp;1&amp;-2&amp;0&amp;-1\\ 0&amp;0&amp;1&amp;1&amp;1\end{array}\right)\longrightarrow
     \left(\begin{array}{rrrrr} \textcolor{#A4161A}{\mathbf{1}}&amp;1&amp;0&amp;0&amp;1\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;1\\ 0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span> Peubah bebasnya <span class="math inline">\(x_2\)</span> dan <span class="math inline">\(x_5\)</span>. Misalkan <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_5=t\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
+
 <p>Dalam bentuk vektor, solusi umumnya adalah <span class="math display">\[\begin{pmatrix} x_1\\x_2\\x_3\\x_4\\x_5\end{pmatrix}=\begin{pmatrix} -s-t\\s\\-t\\0\\t\end{pmatrix}
     =s\left(\begin{array}{r} -1\\1\\0\\0\\0\end{array}\right)+t\left(\begin{array}{r} -1\\0\\-1\\0\\1\end{array}\right).\]</span></p>
 <ul>
@@ -131,125 +90,79 @@
 </ul>
 <p>Vektor-vektor yang diperoleh dengan cara ini <strong>selalu</strong> bebas linear. Jadi, dimensi ruang solusi sama dengan banyaknya parameter.</p>
 </details>
-<h3>Basis Subruang yang Ditentukan oleh Syarat</h3>
-<div class="box ex"><p class="lb" id="contoh-6-8">Contoh 6.8</p><p>Tentukan basis dan dimensi subruang berikut.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-7">Contoh 8.7</p>
+<p>Tentukan basis dan dimensi subruang berikut.</p>
 <ol>
 <li><p><span class="math inline">\(W=\{(a,b,c)\in\mathbb{R}^3 : a=b+2c\}\)</span></p></li>
 <li><p>himpunan semua matriks simetris berukuran <span class="math inline">\(2\times2\)</span></p></li>
 </ol>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p>Setiap vektor di <span class="math inline">\(W\)</span> berbentuk <span class="math inline">\((b+2c,b,c)=b(1,1,0)+c(2,0,1)\)</span>. Himpunan <span class="math inline">\(\{(1,1,0),(2,0,1)\}\)</span> merentang <span class="math inline">\(W\)</span> dan bebas linear. Jadi, <span class="math inline">\(\dim(W)=2\)</span>.</p></li>
 <li><p>Setiap matriks simetris <span class="math inline">\(2\times2\)</span> berbentuk <span class="math display">\[\begin{pmatrix} a&amp;b\\ b&amp;c\end{pmatrix}=a\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}+b\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}+c\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}.\]</span> Ketiga matriks di ruas kanan membentuk basis, sehingga dimensinya <span class="math inline">\(3\)</span>.</p></li>
 </ol>
-<h3>Menambah dan Membuang Vektor</h3>
-<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4</p><p>Misalkan <span class="math inline">\(S\)</span> himpunan tak kosong vektor-vektor di ruang vektor <span class="math inline">\(V\)</span>.</p>
-<ol>
-<li><p>Jika <span class="math inline">\(S\)</span> bebas linear dan <span class="math inline">\(\mathbf{v}\)</span> di <span class="math inline">\(V\)</span> tidak berada di <span class="math inline">\(\operatorname{span}(S)\)</span>, maka <span class="math inline">\(S\cup\{\mathbf{v}\}\)</span> tetap bebas linear.</p></li>
-<li><p>Jika <span class="math inline">\(\mathbf{v}\)</span> di <span class="math inline">\(S\)</span> merupakan kombinasi linear dari vektor-vektor lain di <span class="math inline">\(S\)</span>, maka <span class="math inline">\(\operatorname{span}(S-\{\mathbf{v}\})=\operatorname{span}(S)\)</span>.</p></li>
-</ol>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-9">Contoh 6.9</p>
+<p>Secara umum, vektor-vektor yang diperoleh dari parameter peubah bebas selalu bebas linear, sehingga dimensi ruang penyelesaian <span class="math inline">\(A\mathbf x=\mathbf0\)</span> sama dengan banyaknya peubah bebas.</p>
+<h2>Teorema-Teorema Dimensi</h2>
+<p class="lead">Dalam ruang berdimensi <span class="math inline">\(n\)</span>, himpunan <span class="math inline">\(n\)</span> vektor cukup diperiksa salah satu syarat basisnya.</p>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3 (Teorema tambah-kurang)</p>
+<p>Misalkan <span class="math inline">\(S\)</span> himpunan tak kosong di ruang vektor <span class="math inline">\(V\)</span>.</p><ol><li>Jika <span class="math inline">\(S\)</span> bebas linear dan <span class="math inline">\(\mathbf v\in V\)</span> tidak termuat di <span class="math inline">\(\operatorname{span}(S)\)</span>, maka <span class="math inline">\(S\cup\{\mathbf v\}\)</span> tetap bebas linear.</li><li>Jika <span class="math inline">\(\mathbf v\in S\)</span> kombinasi linear vektor-vektor lain di <span class="math inline">\(S\)</span>, maka <span class="math inline">\(S\setminus\{\mathbf v\}\)</span> merentang ruang yang sama dengan <span class="math inline">\(S\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-8">Contoh 8.8</p>
 <ul>
 <li><p><span class="math inline">\(\{(1,0,1),(0,1,1)\}\)</span> bebas linear dan merentang bidang <span class="math inline">\(z=x+y\)</span>. Vektor <span class="math inline">\((0,0,1)\)</span> tidak terletak pada bidang itu. Jadi, <span class="math inline">\(\{(1,0,1),(0,1,1),(0,0,1)\}\)</span> bebas linear.</p></li>
 <li><p><span class="math inline">\((1,1,2)=(1,0,1)+(0,1,1)\)</span>. Jadi, <span class="math inline">\(\{(1,0,1),(0,1,1),(1,1,2)\}\)</span> dan <span class="math inline">\(\{(1,0,1),(0,1,1)\}\)</span> mempunyai rentang yang sama.</p></li>
 </ul>
 </div>
-<h3>Cukup Memeriksa Satu Syarat</h3>
-<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5</p><p>Misalkan <span class="math inline">\(\dim(V)=n\)</span> dan <span class="math inline">\(S\)</span> himpunan yang memuat <strong>tepat</strong> <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(V\)</span>. Maka <span class="math inline">\(S\)</span> basis untuk <span class="math inline">\(V\)</span> jika dan hanya jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> atau <span class="math inline">\(S\)</span> bebas linear.</p>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4 (Cukup satu syarat)</p>
+<p>Misalkan <span class="math inline">\(\dim(V)=n\)</span> dan <span class="math inline">\(S\)</span> himpunan di <span class="math inline">\(V\)</span> yang memuat tepat <span class="math inline">\(n\)</span> vektor. Maka <span class="math inline">\(S\)</span> basis <span class="math inline">\(V\)</span> jika <span class="math inline">\(S\)</span> bebas linear, atau jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-10">Contoh 6.10</p>
+<div class="box ex"><p class="lb" id="contoh-8-9">Contoh 8.9</p>
 <ol>
 <li><p>Vektor <span class="math inline">\((2,5)\)</span> dan <span class="math inline">\((4,-1)\)</span> bebas linear karena bukan kelipatan satu sama lain. Karena <span class="math inline">\(\dim(\mathbb{R}^2)=2\)</span>, keduanya membentuk basis untuk <span class="math inline">\(\mathbb{R}^2\)</span>.</p></li>
 <li><p>Vektor <span class="math inline">\((1,0,2)\)</span> dan <span class="math inline">\((0,1,3)\)</span> bebas linear dan terletak pada bidang <span class="math inline">\(z=2x+3y\)</span>. Vektor <span class="math inline">\((1,1,0)\)</span> tidak terletak pada bidang itu, sehingga ketiganya bebas linear. Karena <span class="math inline">\(\dim(\mathbb{R}^3)=3\)</span>, ketiganya membentuk basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p></li>
 </ol>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Teorema ini hanya berlaku jika banyak vektornya <strong>sama dengan</strong> dimensi <span class="math inline">\(V\)</span>.</p>
-<h3>Memperkecil dan Memperluas Menjadi Basis</h3>
-<div class="box thm"><p class="lb" id="teorema-6-6">Teorema 6.6</p><p>Misalkan <span class="math inline">\(S\)</span> himpunan berhingga vektor-vektor di ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>.</p>
-<ol>
-<li><p>Jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> tetapi bukan basis, <span class="math inline">\(S\)</span> dapat <strong>diperkecil</strong> menjadi basis dengan membuang vektor yang sesuai.</p></li>
-<li><p>Jika <span class="math inline">\(S\)</span> bebas linear tetapi bukan basis, <span class="math inline">\(S\)</span> dapat <strong>diperluas</strong> menjadi basis dengan menambahkan vektor yang sesuai.</p></li>
-</ol>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-11">Contoh 6.11</p><p>Himpunan <span class="math inline">\(\{(1,1,0),(0,1,1)\}\)</span> bebas linear di <span class="math inline">\(\mathbb{R}^3\)</span>. Rentangnya bidang <span class="math inline">\(x-y+z=0\)</span>. Vektor <span class="math inline">\(\mathbf{e}_1=(1,0,0)\)</span> tidak terletak pada bidang itu, karena <span class="math inline">\(1-0+0\neq0\)</span>. Jadi, <span class="math inline">\(\{(1,1,0),(0,1,1),(1,0,0)\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(S\)</span> bebas linear tetapi tidak merentang <span class="math inline">\(V\)</span>, maka menurut <a class="xr" href="#al-basis-dimensi/teorema-8-3" title="Teorema 8.3, Aljabar Linear Elementer, Bab 8: Basis dan Dimensi">teorema tambah-kurang</a> ada <span class="math inline">\(\mathbf v\)</span> sehingga <span class="math inline">\(S\cup\{\mathbf v\}\)</span> bebas linear dengan <span class="math inline">\(n+1\)</span> vektor, bertentangan dengan teorema banyak vektor dalam basis. Jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> tetapi bergantung linear, hapus vektor yang berlebihan; diperoleh himpunan <span class="math inline">\(n-1\)</span> vektor yang merentang <span class="math inline">\(V\)</span>, juga kontradiksi.</p>
 </div>
-<h3>Dimensi Subruang</h3>
-<div class="box thm"><p class="lb" id="teorema-6-7">Teorema 6.7</p><p>Misalkan <span class="math inline">\(W\)</span> subruang dari ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>.</p>
-<ol>
-<li><p><span class="math inline">\(W\)</span> berdimensi hingga dan <span class="math inline">\(\dim(W)\leq\dim(V)\)</span>.</p></li>
-<li><p><span class="math inline">\(W=V\)</span> jika dan hanya jika <span class="math inline">\(\dim(W)=\dim(V)\)</span>.</p></li>
-</ol>
+<div class="box thm"><p class="lb" id="teorema-8-5">Teorema 8.5 (Memperluas dan memangkas)</p>
+<p>Misalkan <span class="math inline">\(V\)</span> berdimensi hingga.</p><ol><li>Jika <span class="math inline">\(S\)</span> merentang <span class="math inline">\(V\)</span> tetapi bukan basis, maka <span class="math inline">\(S\)</span> dapat dipangkas menjadi basis dengan membuang vektor-vektor yang sesuai.</li><li>Jika <span class="math inline">\(S\)</span> bebas linear tetapi bukan basis, maka <span class="math inline">\(S\)</span> dapat diperluas menjadi basis dengan menambahkan vektor-vektor yang sesuai.</li></ol>
 </div>
-<p>Akibatnya, setiap subruang dari <span class="math inline">\(\mathbb{R}^3\)</span> termasuk salah satu dari empat jenis berikut.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;"><strong>Dimensi</strong></th>
-<th style="text-align: left;"><strong>Subruang dari <span class="math inline">\(\mathbb{R}^3\)</span></strong></th>
-<th style="text-align: left;"><strong>Contoh</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: left;">titik asal</td>
-<td style="text-align: left;"><span class="math inline">\(\{\mathbf{0}\}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
-<td style="text-align: left;">garis yang melalui titik asal</td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{span}\{(1,2,3)\}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: left;">bidang yang melalui titik asal</td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{span}\{(1,0,1),(0,1,1)\}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
-<td style="text-align: left;">seluruh <span class="math inline">\(\mathbb{R}^3\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{span}\{\mathbf{i},\mathbf{j},\mathbf{k}\}\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<div class="box ex"><p class="lb" id="contoh-8-10">Contoh 8.10</p>
+<p>Himpunan <span class="math inline">\(\{(1,1,0),(0,1,1)\}\)</span> bebas linear di <span class="math inline">\(\mathbb{R}^3\)</span>. Rentangnya bidang <span class="math inline">\(x-y+z=0\)</span>. Vektor <span class="math inline">\(\mathbf{e}_1=(1,0,0)\)</span> tidak terletak pada bidang itu, karena <span class="math inline">\(1-0+0\neq0\)</span>. Jadi, <span class="math inline">\(\{(1,1,0),(0,1,1),(1,0,0)\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
 </div>
-<h2>Perubahan Basis</h2>
-<h3>Matriks Transisi</h3>
-<p>Tulis vektor koordinat sebagai matriks kolom <span class="math inline">\([\mathbf{v}]_B\)</span>. Jika basis diganti dari <span class="math inline">\(B\)</span> ke <span class="math inline">\(B&#39;\)</span>, bagaimana hubungan <span class="math inline">\([\mathbf{v}]_B\)</span> dan <span class="math inline">\([\mathbf{v}]_{B&#39;}\)</span>?</p>
-<div class="box def"><p class="lb" id="definisi-6-5">Definisi 6.5 (Matriks Transisi)</p><p>Misalkan <span class="math inline">\(B=\{\mathbf{u}_1,\mathbf{u}_2,\dots,\mathbf{u}_n\}\)</span> dan <span class="math inline">\(B&#39;=\{\mathbf{u}_1&#39;,\mathbf{u}_2&#39;,\dots,\mathbf{u}_n&#39;\}\)</span> basis untuk <span class="math inline">\(V\)</span>. <em>Matriks transisi</em> dari <span class="math inline">\(B\)</span> ke <span class="math inline">\(B&#39;\)</span> adalah <span class="math display">\[P_{B\to B&#39;}=\Bigl(\,[\mathbf{u}_1]_{B&#39;}\;\Big|\;[\mathbf{u}_2]_{B&#39;}\;\Big|\;\cdots\;\Big|\;[\mathbf{u}_n]_{B&#39;}\,\Bigr).\]</span> Kolom-kolomnya adalah koordinat vektor-vektor basis <strong>lama</strong> terhadap basis <strong>baru</strong>.</p>
+<div class="box thm"><p class="lb" id="teorema-8-6">Teorema 8.6 (Dimensi subruang)</p>
+<p>Jika <span class="math inline">\(W\)</span> subruang ruang vektor berdimensi hingga <span class="math inline">\(V\)</span>, maka <span class="math inline">\(W\)</span> berdimensi hingga, <span class="math inline">\(\dim(W)\le\dim(V)\)</span>, dan <span class="math inline">\(\dim(W)=\dim(V)\)</span> jika dan hanya jika <span class="math inline">\(W=V\)</span>.</p>
 </div>
-<p>Untuk setiap <span class="math inline">\(\mathbf{v}\)</span> di <span class="math inline">\(V\)</span> berlaku <span class="math display">\[[\mathbf{v}]_{B&#39;}=P_{B\to B&#39;}\,[\mathbf{v}]_B.\]</span></p>
-<h3>Menentukan Matriks Transisi</h3>
-<div class="box ex"><p class="lb" id="contoh-6-12">Contoh 6.12</p><p>Misalkan <span class="math inline">\(B=\{\mathbf{u}_1,\mathbf{u}_2\}\)</span> dan <span class="math inline">\(B&#39;=\{\mathbf{u}_1&#39;,\mathbf{u}_2&#39;\}\)</span> dengan <span class="math inline">\(\mathbf{u}_1=(1,1)\)</span>, <span class="math inline">\(\mathbf{u}_2=(1,2)\)</span>, <span class="math inline">\(\mathbf{u}_1&#39;=(1,0)\)</span>, dan <span class="math inline">\(\mathbf{u}_2&#39;=(1,1)\)</span>. Tentukan <span class="math inline">\(P_{B\to B&#39;}\)</span>, lalu tentukan <span class="math inline">\([\mathbf{v}]_{B&#39;}\)</span> jika <span class="math inline">\([\mathbf{v}]_B=\left(\begin{array}{r}3\\-1\end{array}\right)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-8-11">Contoh 8.11</p>
+<p>Perluas himpunan <span class="math inline">\(S=\{(1,1,0,0),(0,1,1,0)\}\)</span> menjadi basis <span class="math inline">\(\mathbb R^4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tambahkan vektor baku satu per satu dan pertahankan yang tidak termuat di rentang sebelumnya. Vektor <span class="math inline">\(\mathbf e_1=(1,0,0,0)\)</span> tidak termuat di <span class="math inline">\(\operatorname{span}(S)\)</span>, karena setiap kombinasi <span class="math inline">\(a(1,1,0,0)+b(0,1,1,0)\)</span> dengan komponen ketiga nol harus memiliki <span class="math inline">\(b=0\)</span>, lalu komponen kedua sama dengan komponen pertama. Vektor <span class="math inline">\(\mathbf e_4=(0,0,0,1)\)</span> tidak termuat di rentang tiga vektor pertama karena semuanya berkomponen keempat nol. Jadi
+<span class="math display">\[\{(1,1,0,0),(0,1,1,0),(1,0,0,0),(0,0,0,1)\}\]</span>
+bebas linear dengan 4 vektor, sehingga merupakan basis <span class="math inline">\(\mathbb R^4\)</span>. Pemeriksaan dengan determinan matriks berkolom keempat vektor itu memberikan nilai <span class="math inline">\(1\neq0\)</span>.</p>
+</details>
 </div>
-<p>Nyatakan vektor-vektor di <span class="math inline">\(B\)</span> terhadap <span class="math inline">\(B&#39;\)</span>: <span class="math display">\[\mathbf{u}_1=0\mathbf{u}_1&#39;+1\mathbf{u}_2&#39;,\qquad \mathbf{u}_2=-1\mathbf{u}_1&#39;+2\mathbf{u}_2&#39;\qquad\Rightarrow\qquad P_{B\to B&#39;}=\left(\begin{array}{rr}0&amp;-1\\1&amp;2\end{array}\right).\]</span> Jadi, <span class="math display">\[[\mathbf{v}]_{B&#39;}=\left(\begin{array}{rr}0&amp;-1\\1&amp;2\end{array}\right)\left(\begin{array}{r}3\\-1\end{array}\right)=\begin{pmatrix}1\\1\end{pmatrix}.\]</span> <strong>Pemeriksaan</strong>: <span class="math inline">\(\mathbf{v}=3\mathbf{u}_1-\mathbf{u}_2=(2,1)\)</span> dan <span class="math inline">\(\mathbf{u}_1&#39;+\mathbf{u}_2&#39;=(2,1)\)</span>. Keduanya sama.</p>
-<h3>Invers Matriks Transisi dan Prosedur Cepat</h3>
-<div class="box thm"><p class="lb" id="teorema-6-8">Teorema 6.8</p><p>Matriks transisi <span class="math inline">\(P_{B\to B&#39;}\)</span> selalu mempunyai invers, dan <span class="math inline">\(\bigl(P_{B\to B&#39;}\bigr)^{-1}=P_{B&#39;\to B}\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-8-12">Contoh 8.12</p>
+<p>Tentukan dimensi subruang <span class="math inline">\(W=\{A\in M_{22}:A^T=A\}\)</span> dan subruang <span class="math inline">\(U=\{p\in P_3:p(1)=0\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Matriks simetrik <span class="math inline">\(2\times2\)</span> berbentuk <span class="math inline">\(\begin{pmatrix}a&amp;b\\b&amp;c\end{pmatrix}=a\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}+b\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}+c\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\)</span>; ketiga matriks ini bebas linear, jadi <span class="math inline">\(\dim(W)=3\)</span>. Untuk <span class="math inline">\(U\)</span>, polinomial <span class="math inline">\(x-1\)</span>, <span class="math inline">\(x^2-1\)</span>, <span class="math inline">\(x^3-1\)</span> termuat di <span class="math inline">\(U\)</span> dan bebas linear (derajatnya berbeda). Karena <span class="math inline">\(U\neq P_3\)</span> (misalnya <span class="math inline">\(1\notin U\)</span>), <span class="math inline">\(\dim(U)&lt;4\)</span>, sehingga <span class="math inline">\(\dim(U)=3\)</span>.</p>
+</details>
 </div>
-<div class="box blk">
-<p><strong>Prosedur menghitung <span class="math inline">\(P_{B\to B&#39;}\)</span> untuk basis di <span class="math inline">\(\mathbb{R}^n\)</span></strong></p>
-<ol>
-<li><p>Bentuk matriks <span class="math inline">\((\,B&#39;\;|\;B\,)\)</span>, dengan vektor-vektor basis ditulis sebagai kolom.</p></li>
-<li><p>Lakukan OBE sampai ruas kirinya menjadi <span class="math inline">\(I\)</span>.</p></li>
-<li><p>Ruas kanannya adalah <span class="math inline">\(P_{B\to B&#39;}\)</span>, yaitu <span class="math display">\[(\,\text{basis baru}\;|\;\text{basis lama}\,)\longrightarrow(\,I\;|\;\text{transisi dari lama ke baru}\,).\]</span></p></li>
-</ol>
-</div>
-<p>Khusus untuk basis standar <span class="math inline">\(S\)</span>, matriks <span class="math inline">\(P_{B\to S}\)</span> adalah matriks yang kolom-kolomnya vektor-vektor di <span class="math inline">\(B\)</span>.</p>
-<h3>Prosedur Cepat: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-6-13">Contoh 6.13</p><p>Untuk <span class="math inline">\(B=\{(1,1),(1,2)\}\)</span> dan <span class="math inline">\(B&#39;=\{(1,0),(1,1)\}\)</span>, tentukan <span class="math inline">\(P_{B\to B&#39;}\)</span> dan <span class="math inline">\(P_{B&#39;\to B}\)</span> dengan OBE.</p>
-</div>
-<p><span class="math display">\[\begin{aligned}
-        (\,B&#39;\;|\;B\,)&amp;=\left(\begin{array}{rr|rr}1&amp;1&amp;1&amp;1\\0&amp;1&amp;1&amp;2\end{array}\right)\;\xrightarrow{\substack{b_1-b_2}}\;\left(\begin{array}{rr|rr}1&amp;0&amp;0&amp;-1\\0&amp;1&amp;1&amp;2\end{array}\right)\\[4pt]
-        (\,B\;|\;B&#39;\,)&amp;=\left(\begin{array}{rr|rr}1&amp;1&amp;1&amp;1\\1&amp;2&amp;0&amp;1\end{array}\right)\;\xrightarrow{\substack{b_2-b_1}}\;\left(\begin{array}{rr|rr}1&amp;1&amp;1&amp;1\\0&amp;1&amp;-1&amp;0\end{array}\right)\;\xrightarrow{\substack{b_1-b_2}}\;\left(\begin{array}{rr|rr}1&amp;0&amp;2&amp;1\\0&amp;1&amp;-1&amp;0\end{array}\right)
-    
-\end{aligned}\]</span> Jadi, <span class="math display">\[P_{B\to B&#39;}=\left(\begin{array}{rr}0&amp;-1\\1&amp;2\end{array}\right)\]</span> dan <span class="math display">\[P_{B&#39;\to B}=\left(\begin{array}{rr}2&amp;1\\-1&amp;0\end{array}\right)\]</span>.</p>
-<p><strong>Pemeriksaan</strong>: <span class="math display">\[\left(\begin{array}{rr}0&amp;-1\\1&amp;2\end{array}\right)\left(\begin{array}{rr}2&amp;1\\-1&amp;0\end{array}\right)=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\]</span>.</p>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–4: Basis</p>
+<p class="lead">Sebanyak 34 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Memeriksa basis</p><ol start="1"><li>Tentukan apakah himpunan berikut basis <span class="math inline">\(\mathbb R^3\)</span>: (a) <span class="math inline">\(\{(1,0,0),(1,1,0),(1,1,1)\}\)</span>; (b) <span class="math inline">\(\{(1,2,3),(0,1,2),(1,3,5)\}\)</span>; (c) <span class="math inline">\(\{(2,1,0),(0,1,3)\}\)</span>.</li><li>Tentukan apakah <span class="math inline">\(\{1-x,\;1+x,\;x^2-1\}\)</span> basis <span class="math inline">\(P_2\)</span>.</li><li>Tentukan apakah <span class="math inline">\(\left\{\begin{pmatrix}1&amp;1\\0&amp;0\end{pmatrix},\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\begin{pmatrix}0&amp;0\\1&amp;1\end{pmatrix},\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\right\}\)</span> basis <span class="math inline">\(M_{22}\)</span>.</li><li>Tentukan semua nilai <span class="math inline">\(a\)</span> sehingga <span class="math inline">\(\{(1,a,0),(0,1,a),(a,0,1)\}\)</span> basis <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Jelaskan mengapa <span class="math inline">\(\{(1,2),(3,4),(5,6)\}\)</span> bukan basis <span class="math inline">\(\mathbb R^2\)</span> walaupun merentang <span class="math inline">\(\mathbb R^2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Basis dan dimensi ruang penyelesaian</p><ol start="6"><li>Tentukan basis dan dimensi ruang penyelesaian <span class="math inline">\(x_1-x_2+2x_3=0\)</span>, <span class="math inline">\(2x_1-2x_2+4x_3=0\)</span>.</li><li>Tentukan basis dan dimensi ruang penyelesaian <span class="math inline">\(x_1+x_2-x_3+2x_4=0\)</span>, <span class="math inline">\(x_1+2x_2+x_4=0\)</span>, <span class="math inline">\(x_2+x_3-x_4=0\)</span>.</li><li>Tentukan basis dan dimensi bidang <span class="math inline">\(2x-3y+z=0\)</span> di <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Tentukan basis dan dimensi subruang <span class="math inline">\(\{(a,b,c,d):a=b+c,\;d=2c\}\)</span> dari <span class="math inline">\(\mathbb R^4\)</span>.</li><li>Tentukan dimensi ruang matriks segitiga atas <span class="math inline">\(n\times n\)</span> dan ruang matriks simetrik <span class="math inline">\(n\times n\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Teorema dimensi</p><ol start="11"><li>Tanpa perhitungan, jelaskan mengapa <span class="math inline">\(\{(1,2,3),(4,5,6)\}\)</span> tidak merentang <span class="math inline">\(\mathbb R^3\)</span> dan mengapa <span class="math inline">\(\{1,x,x^2,x+1,x^2-x\}\)</span> tidak bebas linear di <span class="math inline">\(P_2\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\{(1,1,2),(2,0,1),(1,3,1)\}\)</span> bebas linear, lalu simpulkan tanpa perhitungan lebih lanjut bahwa himpunan itu merentang <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Misalkan <span class="math inline">\(W\)</span> subruang <span class="math inline">\(\mathbb R^5\)</span> dengan <span class="math inline">\(\dim W=5\)</span>. Apa yang dapat disimpulkan tentang <span class="math inline">\(W\)</span>?</li><li>Buktikan bahwa setiap subruang <span class="math inline">\(\mathbb R^2\)</span> adalah <span class="math inline">\(\{\mathbf0\}\)</span>, garis melalui titik asal, atau <span class="math inline">\(\mathbb R^2\)</span>, dengan memakai konsep dimensi.</li><li>Buktikan bahwa jika <span class="math inline">\(W_1\subseteq W_2\)</span> subruang ruang berdimensi hingga dan <span class="math inline">\(\dim W_1=\dim W_2\)</span>, maka <span class="math inline">\(W_1=W_2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Memperluas dan memangkas himpunan</p><ol start="16"><li>Perluas <span class="math inline">\(\{(1,0,1),(0,1,1)\}\)</span> menjadi basis <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Perluas <span class="math inline">\(\{1+x^2,\;x-x^2\}\)</span> menjadi basis <span class="math inline">\(P_2\)</span>.</li><li>Pangkas <span class="math inline">\(\{(1,1,0),(2,2,0),(0,1,1),(1,2,1),(0,0,1)\}\)</span> menjadi basis <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Pangkas <span class="math inline">\(\{1,\;x+1,\;x^2,\;x^2+x,\;x^2+2x+1\}\)</span> menjadi basis <span class="math inline">\(P_2\)</span>.</li><li>Misalkan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis <span class="math inline">\(V\)</span>. Tunjukkan bahwa <span class="math inline">\(\{\mathbf v_1,\;\mathbf v_1+\mathbf v_2,\;\dots,\;\mathbf v_1+\mathbf v_2+\dots+\mathbf v_n\}\)</span> juga basis <span class="math inline">\(V\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–24: Basis</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.4</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Jelaskan tanpa perhitungan panjang mengapa himpunan berikut bukan basis.<br />
 </p>
 <p>(a) <span class="math inline">\(\{(1,3),(2,6)\}\)</span> untuk <span class="math inline">\(\mathbb{R}^2\)</span><br />
@@ -265,23 +178,9 @@
 <li><p>Tunjukkan bahwa keempat matriks berikut <strong>bukan</strong> basis untuk <span class="math inline">\(M_{22}\)</span>. <span class="math display">\[\begin{pmatrix}1&amp;1\\0&amp;0\end{pmatrix},\quad\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad\begin{pmatrix}0&amp;0\\1&amp;1\end{pmatrix},\quad\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 5–8: Vektor Koordinat</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.4</em></p>
-<ol start="5">
-<li><p>Tentukan vektor koordinat <span class="math inline">\(\mathbf{v}=(5,9)\)</span> terhadap basis <span class="math inline">\(\{(1,2),(3,5)\}\)</span> untuk <span class="math inline">\(\mathbb{R}^2\)</span>.</p></li>
-<li><p>Tentukan vektor koordinat <span class="math inline">\(\mathbf{p}=5+3x+4x^2\)</span> terhadap basis <span class="math inline">\(\{1+x,\;1+x^2,\;x+x^2\}\)</span> untuk <span class="math inline">\(P_2\)</span>.</p></li>
-<li><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(1,0,0)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,1,0)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(1,1,1)\)</span>.</p>
-<ol>
-<li><p>Tentukan <span class="math inline">\((\mathbf{v})_S\)</span> untuk <span class="math inline">\(\mathbf{v}=(4,1,-2)\)</span>.</p></li>
-<li><p>Tentukan <span class="math inline">\(\mathbf{w}\)</span> jika <span class="math inline">\((\mathbf{w})_S=(2,-1,3)\)</span>.</p></li>
-<li><p>Tentukan <span class="math inline">\((a,b,c)_S\)</span> untuk sebarang <span class="math inline">\(a,b,c\)</span>.</p></li>
-</ol></li>
-<li><p>Tentukan vektor koordinat <span class="math display">\[A=\left(\begin{array}{rr}2&amp;-1\\3&amp;5\end{array}\right)\]</span> terhadap basis standar <span class="math inline">\(M_{22}\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 9–10: Dimensi (1/2)</p>
+<div class="box soal"><p class="lb">Soal 25–26: Dimensi (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.5</em></p>
-<ol start="9">
+<ol start="25">
 <li><p>Tentukan basis dan dimensi ruang solusi setiap SPL homogen berikut.<br />
 </p>
 <p>(a) <span class="math display">\[\;{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr}3x_1&amp;{}+x_2&amp;{}+x_3&amp;{}+x_4&amp; {=} &amp;0\\5x_1&amp;{}-x_2&amp;{}+x_3&amp;{}-x_4&amp; {=} &amp;0\end{array}}\]</span><br />
@@ -295,9 +194,9 @@
 </ol></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 11–14: Dimensi (2/2)</p>
+<div class="box soal"><p class="lb">Soal 27–30: Dimensi (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.5</em></p>
-<ol start="11">
+<ol start="27">
 <li><p>Tentukan dimensi setiap ruang vektor berikut.</p>
 <ol>
 <li><p>semua matriks simetris berukuran <span class="math inline">\(3\times3\)</span></p></li>
@@ -309,36 +208,19 @@
 <li><p>Buang vektor yang berlebih agar <span class="math inline">\(\{(1,2),(2,4),(3,1),(0,5)\}\)</span> menjadi basis untuk <span class="math inline">\(\mathbb{R}^2\)</span>. Berapa banyak basis berbeda yang dapat diperoleh dengan cara ini?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 15–17: Perubahan Basis</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.6</em></p>
-<ol start="15">
-<li><p>Misalkan <span class="math inline">\(B=\{(1,2),(1,3)\}\)</span> dan <span class="math inline">\(B&#39;=\{(1,0),(2,1)\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^2\)</span>.</p>
-<ol>
-<li><p>Tentukan <span class="math inline">\(P_{B\to B&#39;}\)</span> dan <span class="math inline">\(P_{B&#39;\to B}\)</span>.</p></li>
-<li><p>Hitung <span class="math inline">\([\mathbf{v}]_B\)</span> untuk <span class="math inline">\(\mathbf{v}=(1,1)\)</span>, lalu gunakan (a) untuk memperoleh <span class="math inline">\([\mathbf{v}]_{B&#39;}\)</span>.</p></li>
-<li><p>Periksa jawaban (b) dengan menghitung <span class="math inline">\([\mathbf{v}]_{B&#39;}\)</span> secara langsung.</p></li>
-</ol></li>
-<li><p>Misalkan <span class="math inline">\(S\)</span> basis standar <span class="math inline">\(\mathbb{R}^3\)</span> dan <span class="math inline">\(B=\{(1,1,0),(0,1,1),(1,0,1)\}\)</span>.</p>
-<ol>
-<li><p>Tentukan <span class="math inline">\(P_{B\to S}\)</span> dan <span class="math inline">\(P_{S\to B}\)</span>.</p></li>
-<li><p>Tentukan vektor koordinat <span class="math inline">\(\mathbf{w}=(2,4,6)\)</span> terhadap <span class="math inline">\(B\)</span>.</p></li>
-</ol></li>
-<li><p>Misalkan <span class="math inline">\(P\)</span> matriks transisi dari <span class="math inline">\(B\)</span> ke <span class="math inline">\(B&#39;\)</span> dan <span class="math inline">\(Q\)</span> matriks transisi dari <span class="math inline">\(B&#39;\)</span> ke <span class="math inline">\(C\)</span>. Nyatakan matriks transisi dari <span class="math inline">\(B\)</span> ke <span class="math inline">\(C\)</span> dan dari <span class="math inline">\(C\)</span> ke <span class="math inline">\(B\)</span> dalam <span class="math inline">\(P\)</span> dan <span class="math inline">\(Q\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 18–22: Pembuktian</p>
+<div class="box soal"><p class="lb">Soal 31–33: Pembuktian</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.4 dan 4.5</em></p>
-<ol start="18">
-<li><p>Misalkan <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> basis untuk <span class="math inline">\(V\)</span>. Buktikan bahwa <span class="math inline">\(\{\mathbf{v}_1,\;\mathbf{v}_1+\mathbf{v}_2,\;\mathbf{v}_1+\mathbf{v}_2+\mathbf{v}_3\}\)</span> juga basis untuk <span class="math inline">\(V\)</span>.</p></li>
-<li><p>Misalkan <span class="math inline">\(W\)</span> subruang dari ruang berdimensi hingga <span class="math inline">\(V\)</span>. Buktikan bahwa jika <span class="math inline">\(\dim(W)=\dim(V)\)</span>, maka <span class="math inline">\(W=V\)</span>.</p></li>
+<ol start="31">
+
+
 <li><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span> dan <span class="math inline">\(k\neq0\)</span>. Buktikan bahwa <span class="math inline">\(\{k\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> juga basis untuk <span class="math inline">\(V\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(U\)</span> dan <span class="math inline">\(W\)</span> subruang dari ruang vektor <span class="math inline">\(V\)</span> yang berdimensi <span class="math inline">\(n\)</span>. Buktikan bahwa jika <span class="math inline">\(\dim(U)+\dim(W)&gt;n\)</span>, maka <span class="math inline">\(U\cap W\neq\{\mathbf{0}\}\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(A\)</span> matriks invertible berukuran <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^n\)</span>, dengan vektor ditulis sebagai kolom. Buktikan bahwa <span class="math inline">\(\{A\mathbf{v}_1,\dots,A\mathbf{v}_n\}\)</span> juga basis untuk <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 23: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 34: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.4 sampai 4.6</em></p>
-<ol start="23">
+<ol start="34">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p>Jika <span class="math inline">\(V=\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span>, maka <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span>.</p></li>
@@ -352,3 +234,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 4.4 dan 4.5.</p>
+<!--gabung-->

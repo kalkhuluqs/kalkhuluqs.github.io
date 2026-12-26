@@ -1,4 +1,4 @@
-<p class="intro">Determinan adalah bilangan yang dikaitkan dengan setiap matriks persegi. Nilainya memberi tahu apakah matriks dapat dibalik, menyatakan faktor perubahan luas atau volume oleh transformasi linear, dan menghasilkan rumus eksplisit untuk invers dan penyelesaian sistem linear. Bab ini membahas definisi determinan melalui <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a>, perhitungan dengan reduksi baris, sifat-sifat determinan, serta adjoin dan <a class="xr" href="#al-determinan/teorema-3-11" title="Teorema 3.11, Aljabar Linear Elementer, Bab 3: Determinan">aturan Cramer</a>.</p>
+<p class="intro">Determinan adalah bilangan yang dikaitkan dengan setiap matriks persegi. Nilainya memberi tahu apakah matriks dapat dibalik, menyatakan faktor perubahan luas atau volume oleh transformasi linear, dan menghasilkan rumus eksplisit untuk invers dan penyelesaian sistem linear. Bab ini membahas definisi determinan melalui ekspansi kofaktor, perhitungan dengan reduksi baris, sifat-sifat determinan, serta adjoin dan <a class="xr" href="#al-determinan/teorema-4-11" title="Teorema 4.11, Aljabar Linear Elementer, Bab 4: Determinan">aturan Cramer</a>.</p>
 <h2>Fungsi Determinan</h2>
 <h3>Motivasi</h3>
 <ul>
@@ -13,31 +13,34 @@
 \end{aligned}\]</span></p></li>
 <li><p>Bagaimana pola suku dan tandanya, dan bagaimana untuk <span class="math inline">\(n\times n\)</span>?</p></li>
 </ul>
-<h3>Permutasi</h3>
-<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Permutasi)</p><p>Permutasi dari himpunan <span class="math inline">\(\{1,2,\dots,n\}\)</span> adalah susunan semua bilangan tersebut dalam urutan tertentu, tanpa ada yang dihilangkan maupun diulang.</p>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Permutasi)</p><p>Permutasi dari himpunan <span class="math inline">\(\{1,2,\dots,n\}\)</span> adalah susunan semua bilangan tersebut dalam urutan tertentu, tanpa ada yang dihilangkan maupun diulang.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
 <ul>
 <li><p>Permutasi dari <span class="math inline">\(\{1,2\}\)</span> ada dua, yaitu <span class="math inline">\((1,2)\)</span> dan <span class="math inline">\((2,1)\)</span>.</p></li>
 <li><p>Permutasi dari <span class="math inline">\(\{1,2,3\}\)</span> ada enam, yaitu <span class="math display">\[(1,2,3),\quad(1,3,2),\quad(2,1,3),\quad(2,3,1),\quad(3,1,2),\quad(3,2,1).\]</span></p></li>
 </ul>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Permutasi sebarang ditulis <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span>, dengan <span class="math inline">\(j_1\)</span> bilangan pertama, <span class="math inline">\(j_2\)</span> bilangan kedua, dan seterusnya.</p></li>
 <li><p>Banyaknya permutasi dari <span class="math inline">\(\{1,2,\dots,n\}\)</span> adalah <span class="math inline">\(n!=n(n-1)\cdots2\cdot1\)</span>.</p></li>
 </ul>
-<h3>Mendaftar Permutasi dengan Diagram Pohon</h3>
-<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p><p>Daftarkan semua permutasi dari <span class="math inline">\(\{1,2,3,4\}\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
+<p>Daftarkan semua permutasi dari <span class="math inline">\(\{1,2,3,4\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Setiap jalur dari atas ke bawah menyatakan satu permutasi.</p>
 <figure class="tzf"><img class="tz" width="142" src="fig/pal03-004.svg" alt="Ilustrasi" loading="lazy">    <img class="tz" width="142" src="fig/pal03-005.svg" alt="Ilustrasi" loading="lazy">    <img class="tz" width="142" src="fig/pal03-006.svg" alt="Ilustrasi" loading="lazy">    <img class="tz" width="142" src="fig/pal03-007.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>Ada <span class="math inline">\(4\)</span> pilihan untuk posisi pertama, lalu <span class="math inline">\(3\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(1\)</span> pilihan untuk posisi berikutnya. Jadi, banyaknya permutasi adalah <span class="math inline">\(4\cdot3\cdot2\cdot1=4!=24\)</span>.</p>
-<h3>Inversi</h3>
-<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Inversi)</p><p>Pada permutasi <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span> dikatakan terjadi satu <em>inversi</em> setiap kali bilangan yang lebih besar mendahului bilangan yang lebih kecil.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Inversi)</p><p>Pada permutasi <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span> dikatakan terjadi satu <em>inversi</em> setiap kali bilangan yang lebih besar mendahului bilangan yang lebih kecil.</p>
 </div>
 <p>Jumlahkan banyaknya bilangan <strong>lebih kecil di sebelah kanan</strong> setiap bilangan.</p>
-<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p><p>Tentukan banyaknya inversi dari (a) <span class="math inline">\((3,1,4,2)\)</span>, (b) <span class="math inline">\((6,1,3,4,5,2)\)</span>, (c) <span class="math inline">\((1,2,3,4)\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
+<p>Tentukan banyaknya inversi dari (a) <span class="math inline">\((3,1,4,2)\)</span>, (b) <span class="math inline">\((6,1,3,4,5,2)\)</span>, (c) <span class="math inline">\((1,2,3,4)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><span class="math display">\[\begin{array}{lll}
             (\textcolor{#A4161A}{\mathbf{3}},1,4,2)&amp;\text{$1$ dan $2$ lebih kecil dari $3$}&amp;2\text{ inversi}\\
@@ -46,11 +49,13 @@
         \end{array}\]</span></p></li>
 <li><p>Ada <span class="math inline">\(5+0+1+1+1=8\)</span> inversi.     (c) Tidak ada inversi.</p></li>
 </ul>
-<h3>Permutasi Genap dan Ganjil</h3>
-<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Permutasi Genap dan Ganjil)</p><p>Suatu permutasi disebut <em>genap</em> jika banyaknya inversi adalah bilangan genap, dan disebut <em>ganjil</em> jika banyaknya inversi adalah bilangan ganjil.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p><p>Klasifikasikan semua permutasi dari <span class="math inline">\(\{1,2,3\}\)</span> sebagai genap atau ganjil.</p>
+<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Permutasi Genap dan Ganjil)</p><p>Suatu permutasi disebut <em>genap</em> jika banyaknya inversi adalah bilangan genap, dan disebut <em>ganjil</em> jika banyaknya inversi adalah bilangan ganjil.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p>
+<p>Klasifikasikan semua permutasi dari <span class="math inline">\(\{1,2,3\}\)</span> sebagai genap atau ganjil.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
@@ -89,10 +94,11 @@
 </tr>
 </tbody>
 </table></div>
-<h3>Hasil Kali Elementer</h3>
-<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Hasil Kali Elementer)</p><p>Hasil kali elementer dari matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> adalah hasil kali <span class="math inline">\(n\)</span> entri <span class="math inline">\(A\)</span> yang baris dan kolomnya semua berbeda.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
+<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Hasil Kali Elementer)</p><p>Hasil kali elementer dari matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> adalah hasil kali <span class="math inline">\(n\)</span> entri <span class="math inline">\(A\)</span> yang baris dan kolomnya semua berbeda.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p>
 <ol>
 <li><p>Matriks <span class="math inline">\(2\times2\)</span>: bentuknya <span class="math inline">\(a_{1*}a_{2*}\)</span>, yaitu <span class="math inline">\(a_{11}a_{22}\)</span> dan <span class="math inline">\(a_{12}a_{21}\)</span>.</p></li>
 <li><p>Matriks <span class="math inline">\(3\times3\)</span>: bentuknya <span class="math inline">\(a_{1*}a_{2*}a_{3*}\)</span>, yaitu <span class="math display">\[\begin{array}{ccc}
@@ -100,13 +106,14 @@
                 a_{11}a_{23}a_{32}&amp;a_{12}a_{23}a_{31}&amp;a_{13}a_{22}a_{31}
             \end{array}\]</span></p></li>
 </ol>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Nomor kolom pada tanda <span class="math inline">\(*\)</span> selalu membentuk permutasi <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span>.</p></li>
 <li><p>Jadi, matriks <span class="math inline">\(n\times n\)</span> mempunyai <span class="math inline">\(n!\)</span> hasil kali elementer <span class="math inline">\(a_{1j_1}a_{2j_2}\cdots a_{nj_n}\)</span>.</p></li>
 </ul>
-<h3>Hasil Kali Elementer Bertanda</h3>
-<div class="box def"><p class="lb" id="definisi-3-5">Definisi 3.5 (Hasil Kali Elementer Bertanda)</p><p>Hasil kali elementer bertanda dari <span class="math inline">\(A\)</span> adalah hasil kali elementer <span class="math inline">\(a_{1j_1}a_{2j_2}\cdots a_{nj_n}\)</span> yang dikalikan dengan <span class="math inline">\(+1\)</span> jika <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span> permutasi genap, dan dikalikan dengan <span class="math inline">\(-1\)</span> jika <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span> permutasi ganjil: <span class="math display">\[\begin{cases}
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-4-5">Definisi 4.5 (Hasil Kali Elementer Bertanda)</p><p>Hasil kali elementer bertanda dari <span class="math inline">\(A\)</span> adalah hasil kali elementer <span class="math inline">\(a_{1j_1}a_{2j_2}\cdots a_{nj_n}\)</span> yang dikalikan dengan <span class="math inline">\(+1\)</span> jika <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span> permutasi genap, dan dikalikan dengan <span class="math inline">\(-1\)</span> jika <span class="math inline">\((j_1,j_2,\dots,j_n)\)</span> permutasi ganjil: <span class="math display">\[\begin{cases}
             \phantom{-}a_{1j_1}a_{2j_2}\cdots a_{nj_n},&amp;\text{jika }(j_1,j_2,\dots,j_n)\text{ permutasi genap},\\
             -a_{1j_1}a_{2j_2}\cdots a_{nj_n},&amp;\text{jika }(j_1,j_2,\dots,j_n)\text{ permutasi ganjil}.
         \end{cases}\]</span></p>
@@ -114,9 +121,9 @@
 <ul>
 <li><p>Contoh: pada matriks <span class="math inline">\(4\times4\)</span>, hasil kali <span class="math inline">\(a_{13}a_{21}a_{34}a_{42}\)</span> bersesuaian dengan permutasi <span class="math inline">\((3,1,4,2)\)</span> yang mempunyai 3 inversi. Jadi, hasil kali elementer bertandanya adalah <span class="math inline">\(-a_{13}a_{21}a_{34}a_{42}\)</span>.</p></li>
 </ul>
-<h3>Hasil Kali Elementer Bertanda: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p><p>Daftarkan semua hasil kali elementer bertanda dari matriks <span class="math inline">\(2\times2\)</span> dan <span class="math inline">\(3\times3\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-6">Contoh 4.6</p>
+<p>Daftarkan semua hasil kali elementer bertanda dari matriks <span class="math inline">\(2\times2\)</span> dan <span class="math inline">\(3\times3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
@@ -186,14 +193,15 @@
 </tr>
 </tbody>
 </table></div>
-<h3>Fungsi Determinan</h3>
-<div class="box def"><p class="lb" id="definisi-3-6">Definisi 3.6 (Determinan)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi berordo <span class="math inline">\(n\)</span>. <em>Determinan</em> dari <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(\det(A)\)</span>, adalah jumlah semua hasil kali elementer bertanda dari <span class="math inline">\(A\)</span>: <span class="math display">\[\det(A)=\sum_{p\in S_n}\sigma(p)\,a_{1p_1}a_{2p_2}\cdots a_{np_n},\]</span> dengan <span class="math inline">\(S_n\)</span> himpunan semua permutasi <span class="math inline">\(p=(p_1,p_2,\dots,p_n)\)</span> dari <span class="math inline">\(\{1,2,\dots,n\}\)</span>, <span class="math inline">\(\sigma(p)=1\)</span> jika <span class="math inline">\(p\)</span> genap, dan <span class="math inline">\(\sigma(p)=-1\)</span> jika <span class="math inline">\(p\)</span> ganjil.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-4-6">Definisi 4.6 (Determinan)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi berordo <span class="math inline">\(n\)</span>. <em>Determinan</em> dari <span class="math inline">\(A\)</span>, dinotasikan <span class="math inline">\(\det(A)\)</span>, adalah jumlah semua hasil kali elementer bertanda dari <span class="math inline">\(A\)</span>: <span class="math display">\[\det(A)=\sum_{p\in S_n}\sigma(p)\,a_{1p_1}a_{2p_2}\cdots a_{np_n},\]</span> dengan <span class="math inline">\(S_n\)</span> himpunan semua permutasi <span class="math inline">\(p=(p_1,p_2,\dots,p_n)\)</span> dari <span class="math inline">\(\{1,2,\dots,n\}\)</span>, <span class="math inline">\(\sigma(p)=1\)</span> jika <span class="math inline">\(p\)</span> genap, dan <span class="math inline">\(\sigma(p)=-1\)</span> jika <span class="math inline">\(p\)</span> ganjil.</p>
 </div>
 <ul>
 <li><p>Notasi lain untuk <span class="math inline">\(\det(A)\)</span> adalah <span class="math inline">\(|A|\)</span>. Misalnya, <span class="math display">\[\det\begin{pmatrix} a_{11}&amp;a_{12}\\ a_{21}&amp;a_{22}\end{pmatrix}\quad\text{ditulis juga}\quad\begin{vmatrix} a_{11}&amp;a_{12}\\ a_{21}&amp;a_{22}\end{vmatrix}.\]</span></p></li>
 <li><p>Garis tegak pada <span class="math inline">\(|A|\)</span> bukan nilai mutlak. Determinan dapat bernilai negatif.</p></li>
 </ul>
-<h3>Teknik Panah untuk Matriks <span class="math inline">\(2\times2\)</span> dan <span class="math inline">\(3\times3\)</span></h3>
+<h3>Teknik Panah untuk Matriks \(2\times2\) dan \(3\times3\)</h3>
 <p>Hasil kali pada <span class="hl"><strong>panah ke kanan</strong></span> dijumlahkan, pada <span class="hl"><strong>panah ke kiri</strong></span> dikurangkan.</p>
 <figure class="tzf"><img class="tz" width="138" src="fig/pal03-001.svg" alt="Ilustrasi" loading="lazy"></figure>
 <figure class="tzf"><img class="tz" width="294" src="fig/pal03-002.svg" alt="Ilustrasi" loading="lazy"></figure>
@@ -201,9 +209,9 @@
 <li><p>Untuk matriks <span class="math inline">\(3\times3\)</span>, salin dua kolom pertama di sebelah kanan matriks.</p></li>
 <li><p><strong>Teknik panah tidak berlaku untuk matriks <span class="math inline">\(4\times4\)</span> atau yang lebih besar.</strong> Matriks <span class="math inline">\(4\times4\)</span> mempunyai <span class="math inline">\(4!=24\)</span> hasil kali elementer, sedangkan panahnya hanya 8.</p></li>
 </ul>
-<h3>Teknik Panah: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-7">Contoh 3.7</p><p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rr} 3&amp;1\\ 4&amp;-2\end{array}\right)\]</span> dan <span class="math display">\[B=\left(\begin{array}{rrr} 3&amp;5&amp;4\\ -2&amp;-1&amp;8\\ -11&amp;1&amp;7\end{array}\right)\]</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-7">Contoh 4.7</p>
+<p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rr} 3&amp;1\\ 4&amp;-2\end{array}\right)\]</span> dan <span class="math display">\[B=\left(\begin{array}{rrr} 3&amp;5&amp;4\\ -2&amp;-1&amp;8\\ -11&amp;1&amp;7\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><span class="math inline">\(\det(A)=(3)(-2)-(1)(4)=-10\)</span>.</p></li>
 <li><p>Untuk <span class="math inline">\(B\)</span>, salin kolom pertama dan kolom kedua di sebelah kanan matriks:</p></li>
@@ -216,120 +224,62 @@
                        &amp;=-467
             
 \end{aligned}\]</span></p>
+</details>
+</div>
 <h2>Ekspansi Kofaktor</h2>
-<h3>Dari Rumus <span class="math inline">\(3\times3\)</span> ke Minor</h3>
-<ul>
-<li><p>Determinan matriks <span class="math inline">\(A=(a_{ij})\)</span> berukuran <span class="math inline">\(3\times3\)</span> adalah <span class="math display">\[\begin{aligned}
-            \det(A)&amp;=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}\nonumber\\
-                   &amp;\quad{}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32}.\tag{1}
-        
-\end{aligned}\]</span></p></li>
-<li><p>Kelompokkan suku-sukunya menurut entri baris pertama: <span class="math display">\[\tag{2}
-            \det(A)=a_{11}(a_{22}a_{33}-a_{23}a_{32})-a_{12}(a_{21}a_{33}-a_{23}a_{31})+a_{13}(a_{21}a_{32}-a_{22}a_{31}).\]</span></p></li>
-<li><p>Setiap bentuk di dalam kurung adalah determinan matriks <span class="math inline">\(2\times2\)</span>: <span class="math display">\[M_{11}=\begin{vmatrix} a_{22}&amp;a_{23}\\ a_{32}&amp;a_{33}\end{vmatrix},\qquad
-          M_{12}=\begin{vmatrix} a_{21}&amp;a_{23}\\ a_{31}&amp;a_{33}\end{vmatrix},\qquad
-          M_{13}=\begin{vmatrix} a_{21}&amp;a_{22}\\ a_{31}&amp;a_{32}\end{vmatrix}.\]</span></p></li>
-<li><p>Jadi, determinan <span class="math inline">\(3\times3\)</span> dapat dihitung melalui determinan <span class="math inline">\(2\times2\)</span>.</p></li>
-</ul>
-<h3>Minor dan Kofaktor</h3>
-<div class="box def"><p class="lb" id="definisi-3-7">Definisi 3.7 (Minor dan Kofaktor)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi.</p>
-<ul>
-<li><p><em>Minor</em> dari entri <span class="math inline">\(a_{ij}\)</span>, dinotasikan <span class="math inline">\(M_{ij}\)</span>, adalah determinan dari submatriks yang tersisa setelah baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span> dihapus dari <span class="math inline">\(A\)</span>.</p></li>
-<li><p><em>Kofaktor</em> dari entri <span class="math inline">\(a_{ij}\)</span>, dinotasikan <span class="math inline">\(C_{ij}\)</span>, adalah bilangan <span class="math inline">\(C_{ij}=(-1)^{i+j}M_{ij}\)</span>.</p></li>
-</ul>
+<p class="lead">Determinan didefinisikan secara rekursif: determinan <span class="math inline">\(n\times n\)</span> dinyatakan dengan determinan <span class="math inline">\((n-1)\times(n-1)\)</span>.</p>
+<p>Untuk matriks <span class="math inline">\(2\times2\)</span>, <span class="math inline">\(\det\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=ad-bc\)</span>. Untuk ukuran yang lebih besar diperlukan konsep minor dan kofaktor.</p>
+<div class="box def"><p class="lb" id="definisi-4-7">Definisi 4.7 (Minor dan kofaktor)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. <b>Minor</b> entri <span class="math inline">\(a_{ij}\)</span>, ditulis <span class="math inline">\(M_{ij}\)</span>, adalah determinan submatriks yang tersisa setelah baris <span class="math inline">\(i\)</span> dan kolom <span class="math inline">\(j\)</span> dihapus. Bilangan <span class="math inline">\(C_{ij}=(-1)^{i+j}M_{ij}\)</span> disebut <b>kofaktor</b> entri <span class="math inline">\(a_{ij}\)</span>.</p>
 </div>
-<p>Kofaktor dan minor hanya mungkin berbeda tanda, yaitu <span class="math inline">\(C_{ij}=\pm M_{ij}\)</span>. Tandanya mengikuti pola papan catur: <span class="math display">\[\begin{pmatrix}
-        +&amp;-&amp;+&amp;-&amp;\cdots\\
-        -&amp;+&amp;-&amp;+&amp;\cdots\\
-        +&amp;-&amp;+&amp;-&amp;\cdots\\
-        \vdots&amp;\vdots&amp;\vdots&amp;\vdots&amp;
-    \end{pmatrix}\qquad\text{misalnya } C_{11}=M_{11},\quad C_{21}=-M_{21},\quad C_{22}=M_{22}.\]</span></p>
-<h3>Minor dan Kofaktor: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-8">Contoh 3.8</p><p>Tentukan minor dan kofaktor dari <span class="math inline">\(a_{11}\)</span> dan <span class="math inline">\(a_{32}\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 3&amp;1&amp;-4\\ 2&amp;5&amp;6\\ 1&amp;4&amp;8\end{array}\right)\]</span>.</p>
+<p>Tanda <span class="math inline">\((-1)^{i+j}\)</span> mengikuti pola papan catur yang dimulai dengan <span class="math inline">\(+\)</span> di pojok kiri atas:
+<span class="math display">\[\begin{pmatrix}+&amp;-&amp;+&amp;\cdots\\-&amp;+&amp;-&amp;\cdots\\+&amp;-&amp;+&amp;\cdots\\\vdots&amp;\vdots&amp;\vdots&amp;\ddots\end{pmatrix}.\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Ekspansi kofaktor)</p>
+<p>Determinan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> dapat dihitung dengan mengalikan entri-entri pada sebarang baris (atau kolom) dengan kofaktornya lalu menjumlahkan:
+<span class="math display">\[\det(A)=a_{i1}C_{i1}+a_{i2}C_{i2}+\dots+a_{in}C_{in}=a_{1j}C_{1j}+a_{2j}C_{2j}+\dots+a_{nj}C_{nj}.\]</span>
+Hasilnya tidak bergantung pada baris atau kolom yang dipilih.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-8">Contoh 4.8</p>
+<p>Tentukan minor dan kofaktor dari <span class="math inline">\(a_{11}\)</span> dan <span class="math inline">\(a_{32}\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 3&amp;1&amp;-4\\ 2&amp;5&amp;6\\ 1&amp;4&amp;8\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><strong>Entri <span class="math inline">\(a_{11}\)</span>:</strong> hapus baris 1 dan kolom 1. <span class="math display">\[M_{11}= <img class="tz" width="119" src="fig/pal03-008.svg" alt="Ilustrasi" loading="lazy"> =\begin{vmatrix} 5&amp;6\\ 4&amp;8\end{vmatrix}=16\]</span> <span class="math display">\[C_{11}=(-1)^{1+1}M_{11}=M_{11}=16\]</span></p>
 <div style="color:#9C7A1C">
 <hr />
 </div>
 <p><strong>Entri <span class="math inline">\(a_{32}\)</span>:</strong> hapus baris 3 dan kolom 2. <span class="math display">\[M_{32}= <img class="tz" width="119" src="fig/pal03-009.svg" alt="Ilustrasi" loading="lazy"> =\left|\begin{array}{rr} 3&amp;-4\\ 2&amp;6\end{array}\right|=26\]</span> <span class="math display">\[C_{32}=(-1)^{3+2}M_{32}=-M_{32}=-26\]</span></p>
-<h3>Ekspansi Kofaktor Sepanjang Baris Pertama</h3>
-<ul>
-<li><p>Dengan minor dan kofaktor, persamaan (2) menjadi <span class="math display">\[\tag{3}
-            \det(A)=a_{11}M_{11}+a_{12}(-M_{12})+a_{13}M_{13}=a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}.\]</span></p></li>
-<li><p>Cara ini disebut <em><a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a> sepanjang baris pertama</em> matriks <span class="math inline">\(A\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-3-9">Contoh 3.9</p><p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;-2&amp;-2\\ 5&amp;1&amp;3\\ 8&amp;0&amp;4\end{array}\right)\]</span>. <span class="math display">\[\begin{aligned}
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-9">Contoh 4.9</p>
+<p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;-2&amp;-2\\ 5&amp;1&amp;3\\ 8&amp;0&amp;4\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
             \det(A)&amp;=\textcolor{#A4161A}{\mathbf{1}}\begin{vmatrix} 1&amp;3\\ 0&amp;4\end{vmatrix}-(\textcolor{#A4161A}{\mathbf{-2}})\begin{vmatrix} 5&amp;3\\ 8&amp;4\end{vmatrix}+(\textcolor{#A4161A}{\mathbf{-2}})\begin{vmatrix} 5&amp;1\\ 8&amp;0\end{vmatrix}\\
                    &amp;=1(4-0)+2(20-24)-2(0-8)=4-8+16=12
         
 \end{aligned}\]</span></p>
+</details>
 </div>
-<h3>Teorema Ekspansi Kofaktor</h3>
-<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Ekspansi Kofaktor)</p><p>Determinan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> dapat dihitung dengan mengalikan entri-entri pada sebarang baris atau kolom dengan kofaktornya, lalu menjumlahkan hasil kalinya. Jadi, untuk setiap <span class="math inline">\(1\le i\le n\)</span> dan <span class="math inline">\(1\le j\le n\)</span> berlaku <span class="math display">\[\begin{aligned}
-            \det(A)&amp;=a_{i1}C_{i1}+a_{i2}C_{i2}+\dots+a_{in}C_{in}&amp;&amp;\text{ (ekspansi kofaktor sepanjang baris ke-$i$)}\\
-            \det(A)&amp;=a_{1j}C_{1j}+a_{2j}C_{2j}+\dots+a_{nj}C_{nj}&amp;&amp;\text{ (ekspansi kofaktor sepanjang kolom ke-$j$)}
-        
-\end{aligned}\]</span></p>
-</div>
-<ul>
-<li><p>Kofaktor matriks <span class="math inline">\(n\times n\)</span> memuat determinan berordo <span class="math inline">\(n-1\)</span>. Jadi, determinan berordo berapa pun dapat dihitung secara bertahap sampai diperoleh determinan <span class="math inline">\(2\times2\)</span>.</p></li>
-<li><p><strong>Pilih baris atau kolom yang paling banyak memuat nol</strong>, karena suku dengan entri nol tidak perlu dihitung kofaktornya.</p></li>
-</ul>
-<h3>Ekspansi Kofaktor: Contoh Matriks <span class="math inline">\(3\times3\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-3-10">Contoh 3.10</p><p>Hitunglah <span class="math inline">\(\det(A)\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 3&amp;1&amp;0\\ -2&amp;-4&amp;3\\ 5&amp;4&amp;-2\end{array}\right)\]</span> dengan ekspansi sepanjang baris pertama dan sepanjang kolom pertama.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-10">Contoh 4.10</p>
+<p>Hitunglah <span class="math inline">\(\det(A)\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 3&amp;1&amp;0\\ -2&amp;-4&amp;3\\ 5&amp;4&amp;-2\end{array}\right)\]</span> dengan ekspansi sepanjang baris pertama dan sepanjang kolom pertama.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Sepanjang baris pertama: <span class="math display">\[\det(A)=3\left|\begin{array}{rr} -4&amp;3\\ 4&amp;-2\end{array}\right|-1\left|\begin{array}{rr} -2&amp;3\\ 5&amp;-2\end{array}\right|+0\left|\begin{array}{rr} -2&amp;-4\\ 5&amp;4\end{array}\right|=3(-4)-1(-11)+0=-1\]</span></p></li>
 <li><p>Sepanjang kolom pertama: <span class="math display">\[\det(A)=3\left|\begin{array}{rr} -4&amp;3\\ 4&amp;-2\end{array}\right|-(-2)\left|\begin{array}{rr} 1&amp;0\\ 4&amp;-2\end{array}\right|+5\left|\begin{array}{rr} 1&amp;0\\ -4&amp;3\end{array}\right|=3(-4)+2(-2)+5(3)=-1\]</span></p></li>
 </ul>
-<h3>Ekspansi Kofaktor: Contoh Matriks <span class="math inline">\(4\times4\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-3-11">Contoh 3.11</p><p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rrrr} 4&amp;-1&amp;1&amp;6\\ 0&amp;0&amp;-3&amp;3\\ 4&amp;1&amp;0&amp;14\\ 4&amp;1&amp;3&amp;2\end{array}\right)\]</span> dengan <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-11">Contoh 4.11</p>
+<p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rrrr} 4&amp;-1&amp;1&amp;6\\ 0&amp;0&amp;-3&amp;3\\ 4&amp;1&amp;0&amp;14\\ 4&amp;1&amp;3&amp;2\end{array}\right)\]</span> dengan ekspansi kofaktor.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Baris ke-2 memuat dua nol, sehingga dipilih ekspansi sepanjang baris ke-2: <span class="math display">\[\det(A)=0\,C_{21}+0\,C_{22}+(-3)C_{23}+3\,C_{24}.\]</span></p>
 <p><span class="math display">\[C_{23}=(-1)^{2+3}\left|\begin{array}{rrr} 4&amp;-1&amp;6\\ 4&amp;1&amp;14\\ 4&amp;1&amp;2\end{array}\right|=-(-96)=96,\qquad
       C_{24}=(-1)^{2+4}\left|\begin{array}{rrr} 4&amp;-1&amp;1\\ 4&amp;1&amp;0\\ 4&amp;1&amp;3\end{array}\right|=24\]</span> Jadi, <span class="math inline">\(\det(A)=(-3)(96)+(3)(24)=-216\)</span>.</p>
-<h2>Sifat-Sifat Determinan</h2>
-<h3>Determinan Perkalian Skalar dan Penjumlahan</h3>
-<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(k\)</span> skalar, maka <span class="math inline">\(\det(kA)=k^n\det(A)\)</span>.</p>
+</details>
 </div>
-<ul>
-<li><p><strong>Alasan:</strong> setiap hasil kali elementer dari <span class="math inline">\(kA\)</span> memuat <span class="math inline">\(n\)</span> faktor <span class="math inline">\(k\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3\times3\)</span> dan <span class="math inline">\(\det(A)=5\)</span>, maka <span class="math inline">\(\det(2A)=2^3\cdot5=40\)</span>, bukan <span class="math inline">\(10\)</span>.</p></li>
-<li><p>Untuk penjumlahan, secara umum <strong><span class="math inline">\(\det(A+B)\neq\det(A)+\det(B)\)</span></strong>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-3-12">Contoh 3.12</p><p>Untuk <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 2&amp;5\end{pmatrix}\)</span> dan <span class="math inline">\(B=\begin{pmatrix} 3&amp;1\\ 1&amp;3\end{pmatrix}\)</span> diperoleh <span class="math inline">\(\det(A)=1\)</span> dan <span class="math inline">\(\det(B)=8\)</span>, tetapi <span class="math display">\[\det(A+B)=\begin{vmatrix} 4&amp;3\\ 3&amp;8\end{vmatrix}=23\neq9=\det(A)+\det(B).\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2 (Determinan matriks segitiga)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks segitiga (atas, bawah, atau diagonal), maka <span class="math inline">\(\det(A)\)</span> sama dengan hasil kali entri-entri diagonal utamanya.</p>
 </div>
-<h3>Penjumlahan pada Satu Baris atau Satu Kolom</h3>
-<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3</p><p>Misalkan <span class="math inline">\(A,B,C\)</span> matriks <span class="math inline">\(n\times n\)</span> yang hanya berbeda pada baris ke-<span class="math inline">\(i\)</span>, dan baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(C\)</span> adalah jumlah baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>. Maka <span class="math inline">\(\det(C)=\det(A)+\det(B)\)</span>.</p>
-</div>
-<p><span class="math display">\[\begin{vmatrix} a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ \textcolor{#A4161A}{\mathbf{a_{i1}+b_{i1}}}&amp;\cdots&amp;\textcolor{#A4161A}{\mathbf{a_{in}+b_{in}}}\\ \vdots&amp;&amp;\vdots\\ a_{n1}&amp;\cdots&amp;a_{nn}\end{vmatrix}
-      =\begin{vmatrix} a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ \textcolor{#A4161A}{\mathbf{a_{i1}}}&amp;\cdots&amp;\textcolor{#A4161A}{\mathbf{a_{in}}}\\ \vdots&amp;&amp;\vdots\\ a_{n1}&amp;\cdots&amp;a_{nn}\end{vmatrix}
-      +\begin{vmatrix} a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ \textcolor{#A4161A}{\mathbf{b_{i1}}}&amp;\cdots&amp;\textcolor{#A4161A}{\mathbf{b_{in}}}\\ \vdots&amp;&amp;\vdots\\ a_{n1}&amp;\cdots&amp;a_{nn}\end{vmatrix}\]</span> <strong>Alasan:</strong> kofaktor sepanjang baris ke-<span class="math inline">\(i\)</span> ketiga matriks itu sama, sehingga <span class="math display">\[\det(C)=\sum_{j=1}^{n}(a_{ij}+b_{ij})C_{ij}=\sum_{j=1}^{n}a_{ij}C_{ij}+\sum_{j=1}^{n}b_{ij}C_{ij}=\det(A)+\det(B).\]</span></p>
-<h3>Penjumlahan pada Satu Baris: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-13">Contoh 3.13</p><p><span class="math display">\[\det\begin{pmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1+0&amp;4+1&amp;7+(-1)\end{pmatrix}
-          =\det\begin{pmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1&amp;4&amp;7\end{pmatrix}
-          +\det\left(\begin{array}{rrr} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 0&amp;1&amp;-1\end{array}\right)\]</span></p>
-</div>
-<p>Periksa dengan menghitung setiap determinan: <span class="math display">\[\underbrace{\begin{vmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1&amp;5&amp;6\end{vmatrix}}_{-28}
-      =\underbrace{\begin{vmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1&amp;4&amp;7\end{vmatrix}}_{-49}
-      +\underbrace{\left|\begin{array}{rrr} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 0&amp;1&amp;-1\end{array}\right|}_{21}\]</span></p>
-<ul>
-<li><p>Sifat ini hanya berlaku jika matriksnya berbeda pada <strong>satu</strong> baris saja.</p></li>
-<li><p>Hal serupa berlaku untuk matriks yang hanya berbeda pada satu kolom.</p></li>
-</ul>
-<h3>Determinan Hasil Kali Matriks</h3>
-<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4</p><p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi yang berordo sama, maka <span class="math inline">\(\det(AB)=\det(A)\det(B)\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-3-14">Contoh 3.14</p><p>Misalkan <span class="math inline">\(A=\begin{pmatrix} 3&amp;1\\ 2&amp;1\end{pmatrix}\)</span> dan <span class="math display">\[B=\left(\begin{array}{rr} -1&amp;3\\ 5&amp;8\end{array}\right)\]</span>, sehingga <span class="math inline">\(AB=\begin{pmatrix} 2&amp;17\\ 3&amp;14\end{pmatrix}\)</span>. Diperoleh <span class="math display">\[\det(A)=1,\qquad \det(B)=-23,\qquad \det(AB)=28-51=-23=\det(A)\det(B).\]</span></p>
-</div>
-<ul>
-<li><p>Meskipun <span class="math inline">\(AB\neq BA\)</span>, selalu berlaku <span class="math inline">\(\det(AB)=\det(BA)\)</span>.</p></li>
-<li><p>Akibatnya, <span class="math inline">\(\det(A^k)=\det(A)^k\)</span> untuk setiap bilangan bulat <span class="math inline">\(k\ge1\)</span>.</p></li>
-<li><p>Bukti teorema ini memerlukan matriks elementer dan diberikan pada bagian selanjutnya.</p></li>
-</ul>
-<h2>Menghitung Determinan dengan Reduksi Baris</h2>
-<h3>Determinan yang Langsung Diketahui</h3>
-<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5</p><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi.</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3</p><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi.</p>
 <ol>
 <li><p>Jika <span class="math inline">\(A\)</span> mempunyai baris nol atau kolom nol, maka <span class="math inline">\(\det(A)=0\)</span>.</p></li>
 <li><p><span class="math inline">\(\det(A)=\det(A^T)\)</span>.</p></li>
@@ -338,34 +288,24 @@
 </div>
 <p><strong>Alasan:</strong></p>
 <ol>
-<li><p>Pada <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a> sepanjang baris atau kolom nol, semua sukunya nol.</p></li>
+<li><p>Pada ekspansi kofaktor sepanjang baris atau kolom nol, semua sukunya nol.</p></li>
 <li><p>Ekspansi baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> sama dengan ekspansi kolom ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A^T\)</span>.</p></li>
 <li><p>Dengan OBE, baris yang proporsional dapat diubah menjadi baris nol.</p></li>
 </ol>
 <p>Karena sifat 2, <strong>setiap sifat determinan untuk baris juga berlaku untuk kolom</strong>.</p>
-<h3>Determinan Matriks Segitiga</h3>
-<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6</p><p>Jika <span class="math inline">\(A\)</span> matriks segitiga (segitiga atas, segitiga bawah, atau diagonal) berukuran <span class="math inline">\(n\times n\)</span>, maka determinannya adalah hasil kali entri diagonal utamanya, yaitu <span class="math inline">\(\det(A)=a_{11}a_{22}\cdots a_{nn}\)</span>.</p>
-</div>
-<p><strong>Alasan.</strong> Untuk segitiga bawah, lakukan ekspansi berulang sepanjang baris pertama: <span class="math display">\[\begin{aligned}
-                \begin{vmatrix} a_{11}&amp;0&amp;0\\ a_{21}&amp;a_{22}&amp;0\\ a_{31}&amp;a_{32}&amp;a_{33}\end{vmatrix}
-                &amp;=a_{11}\begin{vmatrix} a_{22}&amp;0\\ a_{32}&amp;a_{33}\end{vmatrix}\\
-                &amp;=a_{11}a_{22}a_{33}.
-            
-\end{aligned}\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-3-15">Contoh 3.15</p><p><span class="math display">\[\left|\begin{array}{rrrrr} 2&amp;7&amp;-3&amp;8&amp;3\\ 0&amp;-3&amp;7&amp;5&amp;1\\ 0&amp;0&amp;6&amp;7&amp;6\\ 0&amp;0&amp;0&amp;9&amp;8\\ 0&amp;0&amp;0&amp;0&amp;4\end{array}\right|
+<div class="box ex"><p class="lb" id="contoh-4-12">Contoh 4.12</p>
+<p><span class="math display">\[\left|\begin{array}{rrrrr} 2&amp;7&amp;-3&amp;8&amp;3\\ 0&amp;-3&amp;7&amp;5&amp;1\\ 0&amp;0&amp;6&amp;7&amp;6\\ 0&amp;0&amp;0&amp;9&amp;8\\ 0&amp;0&amp;0&amp;0&amp;4\end{array}\right|
                   \begin{aligned}&amp;=(2)(-3)(6)(9)(4)\\ &amp;=-1296\end{aligned}\]</span></p>
 </div>
-<h3>Pengaruh OBE terhadap Determinan</h3>
-<div class="box thm"><p class="lb" id="teorema-3-7">Teorema 3.7</p><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>.</p>
-<ol>
-<li><p>Jika <span class="math inline">\(B\)</span> diperoleh dengan mengalikan satu baris atau satu kolom dari <span class="math inline">\(A\)</span> dengan skalar <span class="math inline">\(k\)</span>, maka <span class="math inline">\(\det(B)=k\det(A)\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(B\)</span> diperoleh dengan menukar dua baris atau dua kolom dari <span class="math inline">\(A\)</span>, maka <span class="math inline">\(\det(B)=-\det(A)\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(B\)</span> diperoleh dengan menambahkan kelipatan satu baris ke baris lain, atau kelipatan satu kolom ke kolom lain, maka <span class="math inline">\(\det(B)=\det(A)\)</span>.</p></li>
-</ol>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ekspansikan berulang kali sepanjang kolom pertama (untuk segitiga atas) atau baris pertama (untuk segitiga bawah); setiap langkah hanya menyisakan entri diagonal kali determinan matriks segitiga yang lebih kecil.</p>
 </div>
-<ul>
-<li><p>Sifat 1 sering dipakai dari kanan ke kiri: <strong>faktor bersama suatu baris dapat dikeluarkan</strong> dari determinan.</p></li>
-</ul>
+<p>Untuk matriks <span class="math inline">\(3\times3\)</span> tersedia juga cara diagram: salin dua kolom pertama di sebelah kanan matriks, jumlahkan hasil kali tiga diagonal ke kanan bawah, lalu kurangkan hasil kali tiga diagonal ke kiri bawah. Cara ini <b>tidak</b> berlaku untuk matriks <span class="math inline">\(4\times4\)</span> atau lebih besar.</p>
+<h2>Determinan dan Reduksi Baris</h2>
+<p class="lead">Operasi baris mengubah determinan dengan cara yang dapat diprediksi, sehingga determinan dapat dihitung dengan membawa matriks ke bentuk segitiga.</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4 (Pengaruh operasi baris)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks persegi.</p><ol><li>Jika <span class="math inline">\(B\)</span> diperoleh dengan mengalikan satu baris <span class="math inline">\(A\)</span> dengan skalar <span class="math inline">\(k\)</span>, maka <span class="math inline">\(\det(B)=k\det(A)\)</span>.</li><li>Jika <span class="math inline">\(B\)</span> diperoleh dengan menukar dua baris <span class="math inline">\(A\)</span>, maka <span class="math inline">\(\det(B)=-\det(A)\)</span>.</li><li>Jika <span class="math inline">\(B\)</span> diperoleh dengan menambahkan kelipatan satu baris ke baris lain, maka <span class="math inline">\(\det(B)=\det(A)\)</span>.</li></ol><p>Pernyataan yang sama berlaku untuk operasi kolom.</p>
+</div>
 <h3>Pengaruh OBE: Ilustrasi</h3>
 <div class="scroll"><table>
 <thead>
@@ -393,58 +333,25 @@
 </tr>
 </tbody>
 </table></div>
-<h3>Baris atau Kolom yang Proporsional</h3>
-<div class="box ex"><p class="lb" id="contoh-3-16">Contoh 3.16</p><p>Baris ke-2 adalah <span class="math inline">\(2\)</span> kali baris ke-1. Operasi <span class="math inline">\(b_2-2b_1\)</span> menghasilkan baris nol: <span class="math display">\[\left|\begin{array}{rrrr} 1&amp;3&amp;-2&amp;4\\ 2&amp;6&amp;-4&amp;8\\ 3&amp;9&amp;1&amp;5\\ 1&amp;1&amp;4&amp;8\end{array}\right|
-          =\left|\begin{array}{rrrr} 1&amp;3&amp;-2&amp;4\\ \textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 3&amp;9&amp;1&amp;5\\ 1&amp;1&amp;4&amp;8\end{array}\right|=0.\]</span></p>
-</div>
-<p>Matriks berikut juga berdeterminan nol karena dua baris atau dua kolomnya proporsional. Di sini <span class="math inline">\(b_i\)</span> menyatakan baris ke-<span class="math inline">\(i\)</span> dan <span class="math inline">\(k_j\)</span> menyatakan kolom ke-<span class="math inline">\(j\)</span>. <span class="math display">\[\underbrace{\left(\begin{array}{rr} -1&amp;4\\ -2&amp;8\end{array}\right)}_{\text{$b_2=2b_1$}}\qquad
-      \underbrace{\left(\begin{array}{rrr} 1&amp;-2&amp;7\\ -4&amp;8&amp;5\\ 1&amp;-2&amp;4\end{array}\right)}_{\text{$k_2=-2k_1$}}\qquad
-      \underbrace{\left(\begin{array}{rrrr} 3&amp;-1&amp;4&amp;-5\\ 6&amp;-2&amp;5&amp;2\\ 5&amp;8&amp;1&amp;4\\ -9&amp;3&amp;-12&amp;15\end{array}\right)}_{\text{$b_4=-3b_1$}}\]</span></p>
 <h3>Strategi Reduksi Baris</h3>
 <ul>
-<li><p><a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">Ekspansi kofaktor</a> matriks <span class="math inline">\(n\times n\)</span> memerlukan sekitar <span class="math inline">\(n!\)</span> perkalian, sehingga tidak praktis untuk matriks besar.</p></li>
+<li><p>Ekspansi kofaktor matriks <span class="math inline">\(n\times n\)</span> memerlukan sekitar <span class="math inline">\(n!\)</span> perkalian, sehingga tidak praktis untuk matriks besar.</p></li>
 <li><p>Reduksi baris memerlukan perhitungan yang jauh lebih sedikit.</p></li>
 </ul>
 <div class="box blk">
 <p><strong>Langkah menghitung determinan dengan reduksi baris</strong></p>
 <ol>
 <li><p>Reduksi matriks ke bentuk segitiga atas dengan OBE.</p></li>
-<li><p>Catat perubahan determinan pada setiap OBE (<a class="xr" href="#al-determinan/teorema-3-7" title="Teorema 3.7, Aljabar Linear Elementer, Bab 3: Determinan">Teorema 3.7</a>).</p></li>
-<li><p>Kalikan entri diagonal matriks segitiga yang diperoleh (<a class="xr" href="#al-determinan/teorema-3-6" title="Teorema 3.6, Aljabar Linear Elementer, Bab 3: Determinan">Teorema 3.6</a>).</p></li>
+<li><p>Catat perubahan determinan pada setiap OBE (Teorema 4.4).</p></li>
+<li><p>Kalikan entri diagonal matriks segitiga yang diperoleh (<a class="xr" href="#al-determinan/teorema-4-2" title="Teorema 4.2, Aljabar Linear Elementer, Bab 4: Determinan">Teorema 4.2</a>).</p></li>
 </ol>
 </div>
 <ul>
 <li><p>Operasi kolom elementer (OKE) juga boleh dipakai untuk menghitung determinan.</p></li>
 <li><p>Reduksi baris atau kolom dapat digabung dengan ekspansi kofaktor.</p></li>
 </ul>
-<h3>Reduksi Baris: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-17">Contoh 3.17</p><p>Hitunglah <span class="math inline">\(\det(A)\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 0&amp;1&amp;5\\ 3&amp;-6&amp;9\\ 2&amp;6&amp;1\end{array}\right)\]</span> dengan reduksi baris.</p>
-</div>
-<p><span class="math display">\[\begin{aligned}
-        \det(A)&amp;\overset{b_1\leftrightarrow b_2}{=}-\left|\begin{array}{rrr} 3&amp;-6&amp;9\\ 0&amp;1&amp;5\\ 2&amp;6&amp;1\end{array}\right|
-                \overset{\text{keluarkan }3}{=}-3\left|\begin{array}{rrr} 1&amp;-2&amp;3\\ 0&amp;1&amp;5\\ 2&amp;6&amp;1\end{array}\right|\\[2pt]
-               &amp;\overset{b_3-2b_1}{=}-3\left|\begin{array}{rrr} 1&amp;-2&amp;3\\ 0&amp;1&amp;5\\ 0&amp;10&amp;-5\end{array}\right|
-                \overset{b_3-10b_2}{=}-3\left|\begin{array}{rrr} 1&amp;-2&amp;3\\ 0&amp;1&amp;5\\ 0&amp;0&amp;-55\end{array}\right|=(-3)(-55)=165
-    
-\end{aligned}\]</span> Setiap faktor dan perubahan tanda harus dibawa sampai akhir perhitungan.</p>
-<h3>Operasi Kolom: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-18">Contoh 3.18</p><p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rrrr} 1&amp;0&amp;0&amp;3\\ 2&amp;7&amp;0&amp;6\\ 0&amp;6&amp;3&amp;0\\ 7&amp;3&amp;1&amp;-5\end{array}\right)\]</span>.</p>
-</div>
-<p>Tambahkan <span class="math inline">\(-3\)</span> kali kolom pertama ke kolom keempat. Operasi ini tidak mengubah determinan dan langsung menghasilkan matriks segitiga bawah: <span class="math display">\[\det(A)=\left|\begin{array}{rrrr} 1&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 2&amp;7&amp;0&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 0&amp;6&amp;3&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 7&amp;3&amp;1&amp;\textcolor{#A4161A}{\mathbf{-26}}\end{array}\right|=(1)(7)(3)(-26)=-546.\]</span> Sebelum mereduksi baris, periksa dahulu apakah operasi kolom memberikan jalan yang lebih pendek.</p>
-<h3>Menggabungkan Reduksi Baris dan Ekspansi Kofaktor</h3>
-<div class="box ex"><p class="lb" id="contoh-3-19">Contoh 3.19</p><p>Hitunglah determinan matriks <span class="math inline">\(4\times4\)</span> berikut. <span class="math display">\[\left|\begin{array}{rrrr} 3&amp;5&amp;-2&amp;6\\ 1&amp;2&amp;-1&amp;1\\ 2&amp;4&amp;1&amp;5\\ 3&amp;7&amp;5&amp;3\end{array}\right|
-          \;\overset{\substack{b_1-3b_2\\ b_3-2b_2\\ b_4-3b_2}}{=}\;
-          \left|\begin{array}{rrrr} \textcolor{#A4161A}{\mathbf{0}}&amp;-1&amp;1&amp;3\\ 1&amp;2&amp;-1&amp;1\\ \textcolor{#A4161A}{\mathbf{0}}&amp;0&amp;3&amp;3\\ \textcolor{#A4161A}{\mathbf{0}}&amp;1&amp;8&amp;0\end{array}\right|\]</span></p>
-</div>
-<ul>
-<li><p>Kolom ke-1 kini hanya memuat satu entri tak nol, yaitu <span class="math inline">\(a_{21}=1\)</span>. Lakukan <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a> sepanjang kolom ke-1, lalu lanjutkan dengan <span class="math inline">\(b_3+b_1\)</span>: <span class="math display">\[-\left|\begin{array}{rrr} -1&amp;1&amp;3\\ 0&amp;3&amp;3\\ 1&amp;8&amp;0\end{array}\right|
-          \;\overset{b_3+b_1}{=}\;
-          -\left|\begin{array}{rrr} -1&amp;1&amp;3\\ \textcolor{#A4161A}{\mathbf{0}}&amp;3&amp;3\\ \textcolor{#A4161A}{\mathbf{0}}&amp;9&amp;3\end{array}\right|
-          =-(-1)\begin{vmatrix} 3&amp;3\\ 9&amp;3\end{vmatrix}=9-27=-18.\]</span></p></li>
-</ul>
-<h2>Determinan, Invers, dan Aturan Cramer</h2>
 <h3>Determinan Matriks Elementer</h3>
-<p>Karena <span class="math inline">\(\det(I_n)=1\)</span>, determinan matriks elementer <span class="math inline">\(E\)</span> diperoleh dari <a class="xr" href="#al-determinan/teorema-3-7" title="Teorema 3.7, Aljabar Linear Elementer, Bab 3: Determinan">Teorema 3.7</a>:</p>
+<p>Karena <span class="math inline">\(\det(I_n)=1\)</span>, determinan matriks elementer <span class="math inline">\(E\)</span> diperoleh dari Teorema 4.4:</p>
 <div class="center">
 <div class="scroll"><table>
 <thead>
@@ -473,35 +380,71 @@
 </tbody>
 </table></div>
 </div>
-<div class="box thm"><p class="lb" id="lemma-3-1">Lemma 3.1</p><p>Jika <span class="math inline">\(B\)</span> matriks <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(E\)</span> matriks elementer <span class="math inline">\(n\times n\)</span>, maka <span class="math inline">\(\det(EB)=\det(E)\det(B)\)</span>.</p>
+<div class="box thm"><p class="lb" id="lemma-4-1">Lemma 4.1</p><p>Jika <span class="math inline">\(B\)</span> matriks <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(E\)</span> matriks elementer <span class="math inline">\(n\times n\)</span>, maka <span class="math inline">\(\det(EB)=\det(E)\det(B)\)</span>.</p>
 </div>
 <p><strong>Alasan:</strong> <span class="math inline">\(EB\)</span> adalah hasil OBE yang bersesuaian pada <span class="math inline">\(B\)</span>, sehingga <span class="math inline">\(\det(EB)\)</span> adalah <span class="math inline">\(\det(B)\)</span> yang dikalikan dengan <span class="math inline">\(k\)</span>, <span class="math inline">\(-1\)</span>, atau <span class="math inline">\(1\)</span>, yaitu dengan <span class="math inline">\(\det(E)\)</span>.</p>
-<h3>Uji Determinan untuk Keterbalikan</h3>
-<div class="box thm"><p class="lb" id="teorema-3-8">Teorema 3.8</p><p>Matriks persegi <span class="math inline">\(A\)</span> invertible jika dan hanya jika <span class="math inline">\(\det(A)\neq0\)</span>.</p>
+<p>Akibat langsungnya: jika <span class="math inline">\(A\)</span> memiliki baris atau kolom nol, atau dua baris (kolom) yang sebanding, maka <span class="math inline">\(\det(A)=0\)</span>. Selain itu, <span class="math inline">\(\det(A^T)=\det(A)\)</span>, karena ekspansi sepanjang baris <span class="math inline">\(A\)</span> sama dengan ekspansi sepanjang kolom <span class="math inline">\(A^T\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-4-13">Contoh 4.13</p>
+<p>Baris ke-2 adalah <span class="math inline">\(2\)</span> kali baris ke-1. Operasi <span class="math inline">\(b_2-2b_1\)</span> menghasilkan baris nol: <span class="math display">\[\left|\begin{array}{rrrr} 1&amp;3&amp;-2&amp;4\\ 2&amp;6&amp;-4&amp;8\\ 3&amp;9&amp;1&amp;5\\ 1&amp;1&amp;4&amp;8\end{array}\right|
+          =\left|\begin{array}{rrrr} 1&amp;3&amp;-2&amp;4\\ \textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 3&amp;9&amp;1&amp;5\\ 1&amp;1&amp;4&amp;8\end{array}\right|=0.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Matriks berikut juga berdeterminan nol karena dua baris atau dua kolomnya proporsional. Di sini <span class="math inline">\(b_i\)</span> menyatakan baris ke-<span class="math inline">\(i\)</span> dan <span class="math inline">\(k_j\)</span> menyatakan kolom ke-<span class="math inline">\(j\)</span>. <span class="math display">\[\underbrace{\left(\begin{array}{rr} -1&amp;4\\ -2&amp;8\end{array}\right)}_{\text{$b_2=2b_1$}}\qquad
+      \underbrace{\left(\begin{array}{rrr} 1&amp;-2&amp;7\\ -4&amp;8&amp;5\\ 1&amp;-2&amp;4\end{array}\right)}_{\text{$k_2=-2k_1$}}\qquad
+      \underbrace{\left(\begin{array}{rrrr} 3&amp;-1&amp;4&amp;-5\\ 6&amp;-2&amp;5&amp;2\\ 5&amp;8&amp;1&amp;4\\ -9&amp;3&amp;-12&amp;15\end{array}\right)}_{\text{$b_4=-3b_1$}}\]</span></p>
+</details>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(R=E_r\cdots E_2E_1A\)</span> bentuk eselon baris tereduksi dari <span class="math inline">\(A\)</span>. Menurut <a class="xr" href="#al-determinan/lemma-3-1" title="Lemma 3.1, Aljabar Linear Elementer, Bab 3: Determinan">Lemma 3.1</a>, <span class="math display">\[\det(R)=\det(E_r)\cdots\det(E_2)\det(E_1)\det(A).\]</span> Karena <span class="math inline">\(\det(E_i)\neq0\)</span> untuk setiap <span class="math inline">\(i\)</span>, maka <span class="math inline">\(\det(A)\neq0\)</span> jika dan hanya jika <span class="math inline">\(\det(R)\neq0\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-4-14">Contoh 4.14</p>
+<p>Hitunglah <span class="math inline">\(\det(A)\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 0&amp;1&amp;5\\ 3&amp;-6&amp;9\\ 2&amp;6&amp;1\end{array}\right)\]</span> dengan reduksi baris.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+        \det(A)&amp;\overset{b_1\leftrightarrow b_2}{=}-\left|\begin{array}{rrr} 3&amp;-6&amp;9\\ 0&amp;1&amp;5\\ 2&amp;6&amp;1\end{array}\right|
+                \overset{\text{keluarkan }3}{=}-3\left|\begin{array}{rrr} 1&amp;-2&amp;3\\ 0&amp;1&amp;5\\ 2&amp;6&amp;1\end{array}\right|\\[2pt]
+               &amp;\overset{b_3-2b_1}{=}-3\left|\begin{array}{rrr} 1&amp;-2&amp;3\\ 0&amp;1&amp;5\\ 0&amp;10&amp;-5\end{array}\right|
+                \overset{b_3-10b_2}{=}-3\left|\begin{array}{rrr} 1&amp;-2&amp;3\\ 0&amp;1&amp;5\\ 0&amp;0&amp;-55\end{array}\right|=(-3)(-55)=165
+    
+\end{aligned}\]</span> Setiap faktor dan perubahan tanda harus dibawa sampai akhir perhitungan.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-15">Contoh 4.15</p>
+<p>Hitunglah determinan dari <span class="math display">\[A=\left(\begin{array}{rrrr} 1&amp;0&amp;0&amp;3\\ 2&amp;7&amp;0&amp;6\\ 0&amp;6&amp;3&amp;0\\ 7&amp;3&amp;1&amp;-5\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tambahkan <span class="math inline">\(-3\)</span> kali kolom pertama ke kolom keempat. Operasi ini tidak mengubah determinan dan langsung menghasilkan matriks segitiga bawah: <span class="math display">\[\det(A)=\left|\begin{array}{rrrr} 1&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 2&amp;7&amp;0&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 0&amp;6&amp;3&amp;\textcolor{#A4161A}{\mathbf{0}}\\ 7&amp;3&amp;1&amp;\textcolor{#A4161A}{\mathbf{-26}}\end{array}\right|=(1)(7)(3)(-26)=-546.\]</span> Sebelum mereduksi baris, periksa dahulu apakah operasi kolom memberikan jalan yang lebih pendek.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-16">Contoh 4.16</p>
+<p>Hitunglah determinan matriks <span class="math inline">\(4\times4\)</span> berikut. <span class="math display">\[\left|\begin{array}{rrrr} 3&amp;5&amp;-2&amp;6\\ 1&amp;2&amp;-1&amp;1\\ 2&amp;4&amp;1&amp;5\\ 3&amp;7&amp;5&amp;3\end{array}\right|
+          \;\overset{\substack{b_1-3b_2\\ b_3-2b_2\\ b_4-3b_2}}{=}\;
+          \left|\begin{array}{rrrr} \textcolor{#A4161A}{\mathbf{0}}&amp;-1&amp;1&amp;3\\ 1&amp;2&amp;-1&amp;1\\ \textcolor{#A4161A}{\mathbf{0}}&amp;0&amp;3&amp;3\\ \textcolor{#A4161A}{\mathbf{0}}&amp;1&amp;8&amp;0\end{array}\right|\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
-<li><p>Jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(R=I\)</span> dan <span class="math inline">\(\det(R)=1\neq0\)</span>. Jadi, <span class="math inline">\(\det(A)\neq0\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(\det(A)\neq0\)</span>, maka <span class="math inline">\(\det(R)\neq0\)</span>, sehingga <span class="math inline">\(R\)</span> tidak memuat baris nol. Akibatnya, <span class="math inline">\(R=I\)</span> dan <span class="math inline">\(A\)</span> invertible.</p></li>
+<li><p>Kolom ke-1 kini hanya memuat satu entri tak nol, yaitu <span class="math inline">\(a_{21}=1\)</span>. Lakukan ekspansi kofaktor sepanjang kolom ke-1, lalu lanjutkan dengan <span class="math inline">\(b_3+b_1\)</span>: <span class="math display">\[-\left|\begin{array}{rrr} -1&amp;1&amp;3\\ 0&amp;3&amp;3\\ 1&amp;8&amp;0\end{array}\right|
+          \;\overset{b_3+b_1}{=}\;
+          -\left|\begin{array}{rrr} -1&amp;1&amp;3\\ \textcolor{#A4161A}{\mathbf{0}}&amp;3&amp;3\\ \textcolor{#A4161A}{\mathbf{0}}&amp;9&amp;3\end{array}\right|
+          =-(-1)\begin{vmatrix} 3&amp;3\\ 9&amp;3\end{vmatrix}=9-27=-18.\]</span></p></li>
 </ul>
-
+</details>
 </div>
-<h3>Uji Determinan untuk Keterbalikan: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-20">Contoh 3.20</p>
+<p>Untuk matriks elementer berlaku: <span class="math inline">\(\det(E)=k\)</span> jika <span class="math inline">\(E\)</span> mengalikan satu baris dengan <span class="math inline">\(k\neq0\)</span>, <span class="math inline">\(\det(E)=-1\)</span> jika <span class="math inline">\(E\)</span> menukar dua baris, dan <span class="math inline">\(\det(E)=1\)</span> jika <span class="math inline">\(E\)</span> menambahkan kelipatan satu baris ke baris lain. Dengan demikian <span class="math inline">\(\det(EA)=\det(E)\det(A)\)</span> untuk setiap matriks elementer <span class="math inline">\(E\)</span>.</p>
+<h2>Sifat-Sifat Determinan</h2>
+<p class="lead">Determinan bersifat multiplikatif dan menjadi ujian keterbalikan matriks.</p>
+<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5 (Uji keterbalikan)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> dapat dibalik jika dan hanya jika <span class="math inline">\(\det(A)\neq0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-17">Contoh 4.17</p>
 <ol>
 <li><p>Apakah <span class="math inline">\(A=\begin{pmatrix} 1&amp;2&amp;3\\ 4&amp;0&amp;1\\ 2&amp;4&amp;6\end{pmatrix}\)</span> invertible?</p></li>
 <li><p>Tentukan semua nilai <span class="math inline">\(k\)</span> agar <span class="math inline">\(B=\begin{pmatrix} 1&amp;2&amp;0\\ k&amp;1&amp;1\\ 0&amp;3&amp;1\end{pmatrix}\)</span> invertible.</p></li>
 </ol>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p>Baris ke-3 dari <span class="math inline">\(A\)</span> adalah <span class="math inline">\(2\)</span> kali baris ke-1, sehingga <span class="math inline">\(\det(A)=0\)</span>. Jadi, <span class="math inline">\(A\)</span> singular.</p></li>
-<li><p><a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">Ekspansi kofaktor</a> sepanjang baris ke-1 memberikan <span class="math display">\[\det(B)=1\begin{vmatrix} 1&amp;1\\ 3&amp;1\end{vmatrix}-2\begin{vmatrix} k&amp;1\\ 0&amp;1\end{vmatrix}=-2-2k.\]</span> Jadi, <span class="math inline">\(B\)</span> invertible jika dan hanya jika <span class="math inline">\(-2-2k\neq0\)</span>, yaitu <span class="math inline">\(k\neq-1\)</span>.</p></li>
+<li><p>Ekspansi kofaktor sepanjang baris ke-1 memberikan <span class="math display">\[\det(B)=1\begin{vmatrix} 1&amp;1\\ 3&amp;1\end{vmatrix}-2\begin{vmatrix} k&amp;1\\ 0&amp;1\end{vmatrix}=-2-2k.\]</span> Jadi, <span class="math inline">\(B\)</span> invertible jika dan hanya jika <span class="math inline">\(-2-2k\neq0\)</span>, yaitu <span class="math inline">\(k\neq-1\)</span>.</p></li>
 </ol>
 <div class="proof">
-<p><em>Bukti <a class="xr" href="#al-determinan/teorema-3-4" title="Teorema 3.4, Aljabar Linear Elementer, Bab 3: Determinan">Teorema 3.4</a>.</em></p>
+<p><em>Bukti <a class="xr" href="#al-determinan/teorema-4-6" title="Teorema 4.6, Aljabar Linear Elementer, Bab 4: Determinan">Teorema 4.6</a>.</em></p>
 <ul>
-<li><p><strong>Kasus <span class="math inline">\(A\)</span> singular.</strong> Matriks <span class="math inline">\(AB\)</span> juga singular, karena jika <span class="math inline">\(AB\)</span> invertible, maka <span class="math inline">\(A\)</span> juga invertible. Menurut <a class="xr" href="#al-determinan/teorema-3-8" title="Teorema 3.8, Aljabar Linear Elementer, Bab 3: Determinan">Teorema 3.8</a>, <span class="math inline">\(\det(AB)=0\)</span> dan <span class="math inline">\(\det(A)=0\)</span>. Jadi, <span class="math inline">\(\det(AB)=0=\det(A)\det(B)\)</span>.</p></li>
-<li><p><strong>Kasus <span class="math inline">\(A\)</span> invertible.</strong> Matriks <span class="math inline">\(A\)</span> dapat dinyatakan sebagai hasil kali matriks elementer, yaitu <span class="math inline">\(A=E_1E_2\cdots E_r\)</span>. Dengan menerapkan <a class="xr" href="#al-determinan/lemma-3-1" title="Lemma 3.1, Aljabar Linear Elementer, Bab 3: Determinan">Lemma 3.1</a> berulang kali diperoleh <span class="math display">\[\begin{aligned}
+<li><p><strong>Kasus <span class="math inline">\(A\)</span> singular.</strong> Matriks <span class="math inline">\(AB\)</span> juga singular, karena jika <span class="math inline">\(AB\)</span> invertible, maka <span class="math inline">\(A\)</span> juga invertible. Menurut <a class="xr" href="#al-determinan/teorema-4-5" title="Teorema 4.5, Aljabar Linear Elementer, Bab 4: Determinan">Teorema 4.5</a>, <span class="math inline">\(\det(AB)=0\)</span> dan <span class="math inline">\(\det(A)=0\)</span>. Jadi, <span class="math inline">\(\det(AB)=0=\det(A)\det(B)\)</span>.</p></li>
+<li><p><strong>Kasus <span class="math inline">\(A\)</span> invertible.</strong> Matriks <span class="math inline">\(A\)</span> dapat dinyatakan sebagai hasil kali matriks elementer, yaitu <span class="math inline">\(A=E_1E_2\cdots E_r\)</span>. Dengan menerapkan <a class="xr" href="#al-determinan/lemma-4-1" title="Lemma 4.1, Aljabar Linear Elementer, Bab 4: Determinan">Lemma 4.1</a> berulang kali diperoleh <span class="math display">\[\begin{aligned}
                 \det(AB)&amp;=\det(E_1E_2\cdots E_rB)\\
                         &amp;=\det(E_1)\det(E_2)\cdots\det(E_r)\det(B)\\
                         &amp;=\det(E_1E_2\cdots E_r)\det(B)=\det(A)\det(B).
@@ -510,61 +453,99 @@
 </ul>
 
 </div>
-<h3>Determinan dari Invers</h3>
-<div class="box thm"><p class="lb" id="teorema-3-9">Teorema 3.9</p><p>Jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(\det(A^{-1})=\dfrac{1}{\det(A)}\)</span>.</p>
+</details>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(R\)</span> bentuk eselon baris tereduksi <span class="math inline">\(A\)</span>, sehingga <span class="math inline">\(R=E_k\cdots E_1A\)</span> dan <span class="math inline">\(\det(R)=\det(E_k)\cdots\det(E_1)\det(A)\)</span>, dengan semua <span class="math inline">\(\det(E_i)\neq0\)</span>. Jika <span class="math inline">\(A\)</span> dapat dibalik, <span class="math inline">\(R=I\)</span> dan <span class="math inline">\(\det(A)\neq0\)</span>. Jika <span class="math inline">\(A\)</span> tidak dapat dibalik, <span class="math inline">\(R\)</span> memiliki baris nol sehingga <span class="math inline">\(\det(R)=0\)</span> dan <span class="math inline">\(\det(A)=0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-6">Teorema 4.6 (Sifat multiplikatif)</p>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi berukuran sama, maka <span class="math inline">\(\det(AB)=\det(A)\det(B)\)</span>. Akibatnya, jika <span class="math inline">\(A\)</span> dapat dibalik, maka <span class="math inline">\(\det(A^{-1})=\dfrac{1}{\det(A)}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-7">Teorema 4.7</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(k\)</span> skalar, maka <span class="math inline">\(\det(kA)=k^n\det(A)\)</span>.</p>
+</div>
+<ul>
+<li><p><strong>Alasan:</strong> setiap hasil kali elementer dari <span class="math inline">\(kA\)</span> memuat <span class="math inline">\(n\)</span> faktor <span class="math inline">\(k\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3\times3\)</span> dan <span class="math inline">\(\det(A)=5\)</span>, maka <span class="math inline">\(\det(2A)=2^3\cdot5=40\)</span>, bukan <span class="math inline">\(10\)</span>.</p></li>
+<li><p>Untuk penjumlahan, secara umum <strong><span class="math inline">\(\det(A+B)\neq\det(A)+\det(B)\)</span></strong>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-4-18">Contoh 4.18</p>
+<p>Untuk <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 2&amp;5\end{pmatrix}\)</span> dan <span class="math inline">\(B=\begin{pmatrix} 3&amp;1\\ 1&amp;3\end{pmatrix}\)</span> diperoleh <span class="math inline">\(\det(A)=1\)</span> dan <span class="math inline">\(\det(B)=8\)</span>, tetapi <span class="math display">\[\det(A+B)=\begin{vmatrix} 4&amp;3\\ 3&amp;8\end{vmatrix}=23\neq9=\det(A)+\det(B).\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-8">Teorema 4.8</p><p>Misalkan <span class="math inline">\(A,B,C\)</span> matriks <span class="math inline">\(n\times n\)</span> yang hanya berbeda pada baris ke-<span class="math inline">\(i\)</span>, dan baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(C\)</span> adalah jumlah baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>. Maka <span class="math inline">\(\det(C)=\det(A)+\det(B)\)</span>.</p>
+</div>
+<p><span class="math display">\[\begin{vmatrix} a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ \textcolor{#A4161A}{\mathbf{a_{i1}+b_{i1}}}&amp;\cdots&amp;\textcolor{#A4161A}{\mathbf{a_{in}+b_{in}}}\\ \vdots&amp;&amp;\vdots\\ a_{n1}&amp;\cdots&amp;a_{nn}\end{vmatrix}
+      =\begin{vmatrix} a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ \textcolor{#A4161A}{\mathbf{a_{i1}}}&amp;\cdots&amp;\textcolor{#A4161A}{\mathbf{a_{in}}}\\ \vdots&amp;&amp;\vdots\\ a_{n1}&amp;\cdots&amp;a_{nn}\end{vmatrix}
+      +\begin{vmatrix} a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ \textcolor{#A4161A}{\mathbf{b_{i1}}}&amp;\cdots&amp;\textcolor{#A4161A}{\mathbf{b_{in}}}\\ \vdots&amp;&amp;\vdots\\ a_{n1}&amp;\cdots&amp;a_{nn}\end{vmatrix}\]</span> <strong>Alasan:</strong> kofaktor sepanjang baris ke-<span class="math inline">\(i\)</span> ketiga matriks itu sama, sehingga <span class="math display">\[\det(C)=\sum_{j=1}^{n}(a_{ij}+b_{ij})C_{ij}=\sum_{j=1}^{n}a_{ij}C_{ij}+\sum_{j=1}^{n}b_{ij}C_{ij}=\det(A)+\det(B).\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-4-19">Contoh 4.19</p>
+<p><span class="math display">\[\det\begin{pmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1+0&amp;4+1&amp;7+(-1)\end{pmatrix}
+          =\det\begin{pmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1&amp;4&amp;7\end{pmatrix}
+          +\det\left(\begin{array}{rrr} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 0&amp;1&amp;-1\end{array}\right)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Periksa dengan menghitung setiap determinan: <span class="math display">\[\underbrace{\begin{vmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1&amp;5&amp;6\end{vmatrix}}_{-28}
+      =\underbrace{\begin{vmatrix} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 1&amp;4&amp;7\end{vmatrix}}_{-49}
+      +\underbrace{\left|\begin{array}{rrr} 1&amp;7&amp;5\\ 2&amp;0&amp;3\\ 0&amp;1&amp;-1\end{array}\right|}_{21}\]</span></p>
+<ul>
+<li><p>Sifat ini hanya berlaku jika matriksnya berbeda pada <strong>satu</strong> baris saja.</p></li>
+<li><p>Hal serupa berlaku untuk matriks yang hanya berbeda pada satu kolom.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-20">Contoh 4.20</p>
+<p>Misalkan <span class="math inline">\(A=\begin{pmatrix} 3&amp;1\\ 2&amp;1\end{pmatrix}\)</span> dan <span class="math display">\[B=\left(\begin{array}{rr} -1&amp;3\\ 5&amp;8\end{array}\right)\]</span>, sehingga <span class="math inline">\(AB=\begin{pmatrix} 2&amp;17\\ 3&amp;14\end{pmatrix}\)</span>. Diperoleh <span class="math display">\[\det(A)=1,\qquad \det(B)=-23,\qquad \det(AB)=28-51=-23=\det(A)\det(B).\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Meskipun <span class="math inline">\(AB\neq BA\)</span>, selalu berlaku <span class="math inline">\(\det(AB)=\det(BA)\)</span>.</p></li>
+<li><p>Akibatnya, <span class="math inline">\(\det(A^k)=\det(A)^k\)</span> untuk setiap bilangan bulat <span class="math inline">\(k\ge1\)</span>.</p></li>
+<li><p>Bukti teorema ini memerlukan matriks elementer dan diberikan pada bagian selanjutnya.</p></li>
+</ul>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-9">Teorema 4.9</p><p>Jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(\det(A^{-1})=\dfrac{1}{\det(A)}\)</span>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Dari <span class="math inline">\(A^{-1}A=I\)</span> diperoleh <span class="math inline">\(\det(A^{-1})\det(A)=\det(I)=1\)</span>. Bagi kedua ruas dengan <span class="math inline">\(\det(A)\neq0\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-21">Contoh 3.21</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks <span class="math inline">\(3\times3\)</span> dengan <span class="math inline">\(\det(A)=4\)</span> dan <span class="math inline">\(\det(B)=-3\)</span>. Maka <span class="math display">\[\begin{aligned}
+<div class="box ex"><p class="lb" id="contoh-4-21">Contoh 4.21</p>
+<p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks <span class="math inline">\(3\times3\)</span> dengan <span class="math inline">\(\det(A)=4\)</span> dan <span class="math inline">\(\det(B)=-3\)</span>. Maka <span class="math display">\[\begin{aligned}
             \det(A^{-1}B)&amp;=\tfrac14\cdot(-3)=-\tfrac34, &amp; \det(2A^{-1})&amp;=2^3\cdot\tfrac14=2,\\
             \det\big((2A)^{-1}\big)&amp;=(2^3\cdot4)^{-1}=\tfrac1{32}, &amp; \det(A^TB^2)&amp;=4\cdot(-3)^2=36.
         
 \end{aligned}\]</span></p>
 </div>
-<h3>Adjoin Matriks</h3>
-<div class="box def"><p class="lb" id="definisi-3-8">Definisi 3.8 (Adjoin)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(C_{ij}\)</span> kofaktor dari <span class="math inline">\(a_{ij}\)</span>. Matriks <span class="math display">\[\begin{pmatrix} C_{11}&amp;C_{12}&amp;\cdots&amp;C_{1n}\\ C_{21}&amp;C_{22}&amp;\cdots&amp;C_{2n}\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ C_{n1}&amp;C_{n2}&amp;\cdots&amp;C_{nn}\end{pmatrix}\]</span> disebut <em>matriks kofaktor</em> dari <span class="math inline">\(A\)</span>. Transpose dari matriks kofaktor disebut <em>adjoin</em> dari <span class="math inline">\(A\)</span> dan dinotasikan <span class="math inline">\(\operatorname{adj}(A)\)</span>.</p>
+<p>Perlu dicatat bahwa <span class="math inline">\(\det(kA)=k^n\det(A)\)</span> untuk matriks <span class="math inline">\(n\times n\)</span>, dan secara umum <span class="math inline">\(\det(A+B)\neq\det(A)+\det(B)\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-4-8">Definisi 4.8 (Matriks kofaktor dan adjoin)</p>
+<p>Jika <span class="math inline">\(C_{ij}\)</span> kofaktor dari <span class="math inline">\(a_{ij}\)</span>, matriks <span class="math inline">\([C_{ij}]\)</span> disebut <b>matriks kofaktor</b> <span class="math inline">\(A\)</span>, dan transposnya disebut <b>adjoin</b> <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{adj}(A)\)</span>.</p>
 </div>
-<ul>
-<li><p>Entri <span class="math inline">\(\operatorname{adj}(A)\)</span> pada baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span> adalah <span class="math inline">\(C_{ji}\)</span>, bukan <span class="math inline">\(C_{ij}\)</span>.</p></li>
-<li><p>Untuk matriks <span class="math inline">\(2\times2\)</span>: <span class="math display">\[\;\operatorname{adj}\begin{pmatrix} a&amp;b\\ c&amp;d\end{pmatrix}=\left(\begin{array}{rr} d&amp;-b\\ -c&amp;a\end{array}\right)\]</span>.</p></li>
-</ul>
-<h3>Invers Matriks dengan Adjoin</h3>
-<div class="box thm"><p class="lb" id="teorema-3-10">Teorema 3.10</p><p>Jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A^{-1}=\dfrac{1}{\det(A)}\operatorname{adj}(A)\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-4-10">Teorema 4.10 (Invers dengan adjoin)</p>
+<p>Jika <span class="math inline">\(A\)</span> dapat dibalik, maka
+<span class="math display">\[A^{-1}=\frac{1}{\det(A)}\operatorname{adj}(A).\]</span></p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Entri baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(A\operatorname{adj}(A)\)</span> adalah <span class="math inline">\(a_{i1}C_{j1}+a_{i2}C_{j2}+\dots+a_{in}C_{jn}\)</span>.</p>
-<ul>
-<li><p>Jika <span class="math inline">\(i=j\)</span>, jumlah ini adalah <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a> sepanjang baris ke-<span class="math inline">\(i\)</span>, yaitu <span class="math inline">\(\det(A)\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(i\neq j\)</span>, jumlah ini adalah ekspansi sepanjang baris ke-<span class="math inline">\(j\)</span> dari matriks <span class="math inline">\(A\)</span> yang baris ke-<span class="math inline">\(j\)</span>-nya diganti dengan baris ke-<span class="math inline">\(i\)</span>. Matriks itu mempunyai dua baris sama, sehingga jumlahnya <span class="math inline">\(0\)</span>.</p></li>
-</ul>
-<p>Jadi, <span class="math inline">\(A\operatorname{adj}(A)=\det(A)\,I\)</span>. Karena <span class="math inline">\(\det(A)\neq0\)</span>, diperoleh <span class="math inline">\(A\left(\frac{1}{\det(A)}\operatorname{adj}(A)\right)=I\)</span>.</p>
-</div>
-<h3>Invers Matriks dengan Adjoin: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-22">Contoh 3.22</p><p>Tentukan <span class="math inline">\(\operatorname{adj}(A)\)</span> dan <span class="math inline">\(A^{-1}\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 3&amp;2&amp;-1\\ 1&amp;6&amp;3\\ 2&amp;-4&amp;0\end{array}\right)\]</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-22">Contoh 4.22</p>
+<p>Tentukan <span class="math inline">\(\operatorname{adj}(A)\)</span> dan <span class="math inline">\(A^{-1}\)</span> untuk <span class="math display">\[A=\left(\begin{array}{rrr} 3&amp;2&amp;-1\\ 1&amp;6&amp;3\\ 2&amp;-4&amp;0\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Hitung kesembilan kofaktor, misalnya <span class="math display">\[C_{11}=\left|\begin{array}{rr} 6&amp;3\\ -4&amp;0\end{array}\right|=12\]</span> dan <span class="math inline">\(C_{12}=-\begin{vmatrix} 1&amp;3\\ 2&amp;0\end{vmatrix}=6\)</span>. Matriks kofaktor dan adjoinnya adalah <span class="math display">\[\left(\begin{array}{rrr} 12&amp;6&amp;-16\\ 4&amp;2&amp;16\\ 12&amp;-10&amp;16\end{array}\right)
       \quad\xrightarrow{\text{transpose}}\quad
       \operatorname{adj}(A)=\left(\begin{array}{rrr} 12&amp;4&amp;12\\ 6&amp;2&amp;-10\\ -16&amp;16&amp;16\end{array}\right).\]</span> Karena <span class="math inline">\(\det(A)=36+12+16=64\)</span>, diperoleh <span class="math display">\[A^{-1}=\dfrac{1}{64}\left(\begin{array}{rrr} 12&amp;4&amp;12\\ 6&amp;2&amp;-10\\ -16&amp;16&amp;16\end{array}\right)\]</span>.</p>
-<h3>Aturan Cramer</h3>
-<div class="box thm"><p class="lb" id="teorema-3-11">Teorema 3.11 (Aturan Cramer)</p><p>Jika <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> SPL dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(n\)</span> variabel dan <span class="math inline">\(\det(A)\neq0\)</span>, maka SPL tersebut mempunyai solusi tunggal, yaitu <span class="math display">\[x_1=\frac{\det(A_1)}{\det(A)},\quad x_2=\frac{\det(A_2)}{\det(A)},\quad\dots,\quad x_n=\frac{\det(A_n)}{\det(A)},\]</span> dengan <span class="math inline">\(A_j\)</span> matriks yang diperoleh dari <span class="math inline">\(A\)</span> dengan mengganti kolom ke-<span class="math inline">\(j\)</span> dengan <span class="math inline">\(\mathbf{b}\)</span>.</p>
+</details>
 </div>
-<ul>
-<li><p>Aturan ini tidak dapat dipakai jika <span class="math inline">\(\det(A)=0\)</span> atau jika <span class="math inline">\(A\)</span> bukan matriks persegi.</p></li>
-<li><p>Aturan ini berguna untuk mencari nilai satu variabel saja.</p></li>
-<li><p>Untuk SPL besar, eliminasi Gauss jauh lebih hemat perhitungan.</p></li>
-</ul>
-<div class="box pf-b"><p><i>Bukti.</i> Karena <span class="math inline">\(\det(A)\neq0\)</span>, matriks <span class="math inline">\(A\)</span> invertible dan solusinya tunggal, yaitu <span class="math display">\[\mathbf{x}=A^{-1}\mathbf{b}=\frac{1}{\det(A)}\operatorname{adj}(A)\,\mathbf{b},\qquad\text{sehingga}\qquad
-          x_j=\frac{b_1C_{1j}+b_2C_{2j}+\dots+b_nC_{nj}}{\det(A)}.\]</span> Matriks <span class="math inline">\(A_j\)</span> dan <span class="math inline">\(A\)</span> hanya berbeda pada kolom ke-<span class="math inline">\(j\)</span>, sehingga kofaktor sepanjang kolom ke-<span class="math inline">\(j\)</span> keduanya sama. Jadi, <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a> sepanjang kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(A_j\)</span> adalah <span class="math display">\[\det(A_j)=b_1C_{1j}+b_2C_{2j}+\dots+b_nC_{nj},\]</span> dan diperoleh <span class="math inline">\(x_j=\det(A_j)/\det(A)\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Entri <span class="math inline">\((i,j)\)</span> dari <span class="math inline">\(A\operatorname{adj}(A)\)</span> adalah <span class="math inline">\(a_{i1}C_{j1}+\dots+a_{in}C_{jn}\)</span>. Untuk <span class="math inline">\(i=j\)</span> ini ekspansi kofaktor sepanjang baris <span class="math inline">\(i\)</span>, yaitu <span class="math inline">\(\det(A)\)</span>. Untuk <span class="math inline">\(i\neq j\)</span> ini adalah determinan matriks yang baris ke-<span class="math inline">\(j\)</span>-nya diganti baris ke-<span class="math inline">\(i\)</span>; matriks itu memiliki dua baris sama, sehingga determinannya nol. Jadi <span class="math inline">\(A\operatorname{adj}(A)=\det(A)I\)</span>.</p>
 </div>
-<h3>Aturan Cramer: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-3-23">Contoh 3.23</p><p>Selesaikan SPL <span class="math inline patah">\(\;x_1+2x_3=6,\allowbreak \;\;-3x_1+4x_2+6x_3=30,\allowbreak \;\;-x_1-2x_2+3x_3=8\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-4-11">Teorema 4.11 (Aturan Cramer)</p>
+<p>Jika <span class="math inline">\(A\mathbf x=\mathbf b\)</span> sistem <span class="math inline">\(n\)</span> persamaan dengan <span class="math inline">\(n\)</span> peubah dan <span class="math inline">\(\det(A)\neq0\)</span>, maka penyelesaian tunggalnya adalah
+<span class="math display">\[x_j=\frac{\det(A_j)}{\det(A)},\qquad j=1,\dots,n,\]</span>
+dengan <span class="math inline">\(A_j\)</span> matriks yang diperoleh dari <span class="math inline">\(A\)</span> dengan mengganti kolom ke-<span class="math inline">\(j\)</span> oleh <span class="math inline">\(\mathbf b\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-23">Contoh 4.23</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1+2x_3=6,\allowbreak \;\;-3x_1+4x_2+6x_3=30,\allowbreak \;\;-x_1-2x_2+3x_3=8\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}
         A&amp;=\left(\begin{array}{rrr} 1&amp;0&amp;2\\ -3&amp;4&amp;6\\ -1&amp;-2&amp;3\end{array}\right), &amp; A_1&amp;=\left(\begin{array}{rrr} \textcolor{#A4161A}{\mathbf{6}}&amp;0&amp;2\\ \textcolor{#A4161A}{\mathbf{30}}&amp;4&amp;6\\ \textcolor{#A4161A}{\mathbf{8}}&amp;-2&amp;3\end{array}\right),\\
         A_2&amp;=\left(\begin{array}{rrr} 1&amp;\textcolor{#A4161A}{\mathbf{6}}&amp;2\\ -3&amp;\textcolor{#A4161A}{\mathbf{30}}&amp;6\\ -1&amp;\textcolor{#A4161A}{\mathbf{8}}&amp;3\end{array}\right), &amp; A_3&amp;=\left(\begin{array}{rrr} 1&amp;0&amp;\textcolor{#A4161A}{\mathbf{6}}\\ -3&amp;4&amp;\textcolor{#A4161A}{\mathbf{30}}\\ -1&amp;-2&amp;\textcolor{#A4161A}{\mathbf{8}}\end{array}\right)
     
 \end{aligned}\]</span> Determinannya berturut-turut adalah <span class="math inline">\(44\)</span>, <span class="math inline">\(-40\)</span>, <span class="math inline">\(72\)</span>, dan <span class="math inline">\(152\)</span>. Jadi, <span class="math display">\[x_1=\frac{-40}{44}=-\frac{10}{11},\qquad x_2=\frac{72}{44}=\frac{18}{11},\qquad x_3=\frac{152}{44}=\frac{38}{11}.\]</span></p>
-<h3>Teorema Ekuivalensi</h3>
-<div class="box thm"><p class="lb" id="teorema-3-12">Teorema 3.12 (Pernyataan yang Ekuivalen)</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>, maka pernyataan-pernyataan berikut ekuivalen.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-12">Teorema 4.12 (Pernyataan yang Ekuivalen)</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>, maka pernyataan-pernyataan berikut ekuivalen.</p>
 <ol>
 <li><p><span class="math inline">\(A\)</span> invertible.</p></li>
 <li><p><span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial.</p></li>
@@ -576,10 +557,16 @@
 </ol>
 </div>
 <p>Jadi, <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span> mempunyai solusi tak trivial jika dan hanya jika <span class="math inline">\(\det(A)=0\)</span>.</p>
+<p><a class="xr" href="#al-determinan/teorema-4-5" title="Teorema 4.5, Aljabar Linear Elementer, Bab 4: Determinan">Uji keterbalikan</a> menambahkan satu pernyataan lagi ke daftar pernyataan setara: untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, <span class="math inline">\(A\)</span> dapat dibalik jika dan hanya jika <span class="math inline">\(\det(A)\neq0\)</span>.</p>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–3: Permutasi dan Hasil Kali Elementer</p>
+<p class="lead">Sebanyak 45 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Minor, kofaktor, dan ekspansi</p><ol start="1"><li>Untuk <span class="math inline">\(A=\begin{pmatrix}2&amp;-1&amp;3\\0&amp;4&amp;1\\5&amp;2&amp;-2\end{pmatrix}\)</span>, hitung <span class="math inline">\(M_{12}\)</span>, <span class="math inline">\(C_{12}\)</span>, <span class="math inline">\(M_{33}\)</span>, dan <span class="math inline">\(C_{33}\)</span>.</li><li>Hitung determinan matriks pada soal sebelumnya dengan ekspansi sepanjang baris 2 dan sepanjang kolom 1, lalu bandingkan.</li><li>Hitung <span class="math inline">\(\det\begin{pmatrix}1&amp;0&amp;2&amp;0\\3&amp;-1&amp;0&amp;1\\0&amp;2&amp;1&amp;0\\1&amp;0&amp;0&amp;4\end{pmatrix}\)</span> dengan memilih baris atau kolom yang paling banyak memuat nol.</li><li>Tentukan semua <span class="math inline">\(\lambda\)</span> sehingga <span class="math inline">\(\det\begin{pmatrix}\lambda-1&amp;2\\3&amp;\lambda-2\end{pmatrix}=0\)</span>.</li><li>Hitung determinan matriks segitiga <span class="math inline">\(\begin{pmatrix}3&amp;7&amp;-1&amp;4\\0&amp;-2&amp;5&amp;8\\0&amp;0&amp;1&amp;6\\0&amp;0&amp;0&amp;5\end{pmatrix}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Determinan dengan reduksi baris</p><ol start="6"><li>Hitung <span class="math inline">\(\det\begin{pmatrix}2&amp;4&amp;-2\\1&amp;3&amp;5\\3&amp;1&amp;4\end{pmatrix}\)</span> dengan mereduksinya ke bentuk segitiga.</li><li>Jika <span class="math inline">\(\det\begin{pmatrix}a&amp;b&amp;c\\d&amp;e&amp;f\\g&amp;h&amp;i\end{pmatrix}=-4\)</span>, hitung <span class="math inline">\(\det\begin{pmatrix}d&amp;e&amp;f\\a&amp;b&amp;c\\g&amp;h&amp;i\end{pmatrix}\)</span>, <span class="math inline">\(\det\begin{pmatrix}2a&amp;2b&amp;2c\\d&amp;e&amp;f\\g-3a&amp;h-3b&amp;i-3c\end{pmatrix}\)</span>, dan <span class="math inline">\(\det\begin{pmatrix}a&amp;d&amp;g\\b&amp;e&amp;h\\c&amp;f&amp;i\end{pmatrix}\)</span>.</li><li>Tanpa menghitung secara langsung, tunjukkan bahwa <span class="math inline">\(\det\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;9\end{pmatrix}=0\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\det\begin{pmatrix}1&amp;1&amp;1\\a&amp;b&amp;c\\a^2&amp;b^2&amp;c^2\end{pmatrix}=(b-a)(c-a)(c-b)\)</span>. Gunakan reduksi baris.</li><li>Hitung <span class="math inline">\(\det\begin{pmatrix}1&amp;1&amp;1&amp;1\\1&amp;2&amp;2&amp;2\\1&amp;2&amp;3&amp;3\\1&amp;2&amp;3&amp;4\end{pmatrix}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Sifat-sifat determinan</p><ol start="11"><li>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks <span class="math inline">\(3\times3\)</span> dengan <span class="math inline">\(\det(A)=2\)</span> dan <span class="math inline">\(\det(B)=-5\)</span>, hitung <span class="math inline">\(\det(AB)\)</span>, <span class="math inline">\(\det(A^{-1}B^T)\)</span>, <span class="math inline">\(\det(3A)\)</span>, dan <span class="math inline">\(\det(A^4)\)</span>.</li><li>Tunjukkan dengan contoh bahwa <span class="math inline">\(\det(A+B)\neq\det(A)+\det(B)\)</span> secara umum.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> matriks antisimetrik <span class="math inline">\(n\times n\)</span> dengan <span class="math inline">\(n\)</span> ganjil, maka <span class="math inline">\(\det(A)=0\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(A^2=A\)</span>, maka <span class="math inline">\(\det(A)\)</span> bernilai 0 atau 1.</li><li>Tentukan semua nilai <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(\begin{pmatrix}k&amp;1&amp;0\\1&amp;k&amp;1\\0&amp;1&amp;k\end{pmatrix}\)</span> tidak dapat dibalik.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Adjoin dan aturan Cramer</p><ol start="16"><li>Tentukan <span class="math inline">\(\operatorname{adj}(A)\)</span> dan <span class="math inline">\(A^{-1}\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2&amp;0\\0&amp;1&amp;3\\2&amp;0&amp;1\end{pmatrix}\)</span>.</li><li>Selesaikan dengan <a class="xr" href="#al-determinan/teorema-4-11" title="Teorema 4.11, Aljabar Linear Elementer, Bab 4: Determinan">aturan Cramer</a>: <span class="math inline">\(3x_1-x_2=5\)</span>, <span class="math inline">\(2x_1+4x_2=-6\)</span>.</li><li>Selesaikan dengan aturan Cramer: <span class="math inline">\(x_1+x_2+x_3=6\)</span>, <span class="math inline">\(2x_1-x_2+x_3=3\)</span>, <span class="math inline">\(x_1+2x_2-x_3=2\)</span>.</li><li>Gunakan aturan Cramer untuk menentukan <span class="math inline">\(x_3\)</span> saja dari sistem <span class="math inline">\(x_1+2x_3=1\)</span>, <span class="math inline">\(x_2-x_3+x_4=0\)</span>, <span class="math inline">\(x_1+x_2=2\)</span>, <span class="math inline">\(x_3+2x_4=3\)</span>.</li><li>Tunjukkan bahwa jika semua entri <span class="math inline">\(A\)</span> bilangan bulat dan <span class="math inline">\(\det(A)=\pm1\)</span>, maka semua entri <span class="math inline">\(A^{-1}\)</span> juga bilangan bulat.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Permutasi dan Hasil Kali Elementer</p>
 <p><em>Tipe soal: Anton &amp; Rorres, pendekatan kombinatorial untuk determinan</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Tentukan banyaknya inversi, lalu klasifikasikan permutasi berikut sebagai genap atau ganjil.<br />
 </p>
 <p>(a) <span class="math inline">\((4,1,3,5,2)\)</span><br />
@@ -597,9 +584,9 @@
           \text{(b)}\left|\begin{array}{rrrr}0&amp;4&amp;0&amp;0\\0&amp;0&amp;0&amp;2\\0&amp;0&amp;3&amp;0\\5&amp;0&amp;0&amp;0\end{array}\right|\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 4–6: Determinan Matriks <span class="math inline">\(2\times2\)</span> dan <span class="math inline">\(3\times3\)</span></p>
+<div class="box soal"><p class="lb">Soal 24–26: Determinan Matriks <span class="math inline">\(2\times2\)</span> dan <span class="math inline">\(3\times3\)</span></p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.1</em></p>
-<ol start="4">
+<ol start="24">
 <li><p>Hitunglah determinannya. Jika matriksnya invertible, tentukan inversnya. <span class="math display">\[\text{(a)}\left(\begin{array}{rr}3&amp;5\\-2&amp;4\end{array}\right)\qquad
           \text{(b)}\left(\begin{array}{rr}4&amp;-6\\-2&amp;3\end{array}\right)\qquad
           \text{(c)}\begin{pmatrix}\sqrt2&amp;\sqrt6\\4&amp;\sqrt3\end{pmatrix}\]</span></p></li>
@@ -610,19 +597,19 @@
           \text{(b)}\;A=\begin{pmatrix}\lambda-2&amp;0&amp;0\\0&amp;\lambda&amp;3\\0&amp;2&amp;\lambda-1\end{pmatrix}\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 7–9: Minor, Kofaktor, dan Ekspansi Kofaktor</p>
+<div class="box soal"><p class="lb">Soal 27–29: Minor, Kofaktor, dan Ekspansi Kofaktor</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.1</em></p>
-<ol start="7">
+<ol start="27">
 <li><p>Tentukan semua minor dan kofaktor dari <span class="math display">\[A=\left(\begin{array}{rrr}2&amp;-1&amp;3\\4&amp;0&amp;5\\-2&amp;1&amp;6\end{array}\right)\]</span>.</p></li>
-<li><p>Hitunglah <span class="math inline">\(\det(A)\)</span> pada soal nomor 7 dengan <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a> sepanjang<br />
+<li><p>Hitunglah <span class="math inline">\(\det(A)\)</span> pada soal nomor 27 dengan ekspansi kofaktor sepanjang<br />
 (a) baris pertama     (b) baris kedua     (c) kolom kedua     (d) kolom ketiga</p></li>
 <li><p>Hitunglah dengan ekspansi kofaktor sepanjang baris atau kolom yang paling menguntungkan. <span class="math display">\[\text{(a)}\left|\begin{array}{rrr}3&amp;0&amp;7\\1&amp;0&amp;-2\\4&amp;5&amp;6\end{array}\right|\qquad\qquad
           \text{(b)}\left|\begin{array}{rrrr}2&amp;0&amp;0&amp;1\\3&amp;-1&amp;0&amp;4\\0&amp;5&amp;3&amp;2\\1&amp;0&amp;0&amp;6\end{array}\right|\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 10–12: Sifat-Sifat Determinan</p>
+<div class="box soal"><p class="lb">Soal 30–32: Sifat-Sifat Determinan</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.1–2.3</em></p>
-<ol start="10">
+<ol start="30">
 <li><p>Tentukan determinannya dengan memakai sifat-sifat determinan.</p>
 <p><span class="math display">\[\text{(a)}\left|\begin{array}{rrr}-2&amp;7&amp;1\\0&amp;5&amp;8\\0&amp;0&amp;3\end{array}\right|\quad
           \text{(b)}\left|\begin{array}{rrr}1&amp;4&amp;-2\\3&amp;0&amp;5\\-2&amp;-8&amp;4\end{array}\right|\quad
@@ -636,21 +623,21 @@
 (a) <span class="math inline">\(\det(3A)\)</span>   (b) <span class="math inline">\(\det(A^{-1})\)</span>   (c) <span class="math inline">\(\det(A^2B)\)</span>   (d) <span class="math inline">\(\det(2A^{-1}B^T)\)</span>   (e) <span class="math inline">\(\det((2A)^{-1})\)</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 13–14: Menghitung Determinan dengan Reduksi Baris</p>
+<div class="box soal"><p class="lb">Soal 33: Menghitung Determinan dengan Reduksi Baris</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.2</em></p>
-<ol start="13">
-<li><p>Hitunglah determinannya dengan reduksi baris. Boleh digabung dengan <a class="xr" href="#al-determinan/teorema-3-1" title="Teorema 3.1, Aljabar Linear Elementer, Bab 3: Determinan">ekspansi kofaktor</a>.</p>
+<ol start="33">
+<li><p>Hitunglah determinannya dengan reduksi baris. Boleh digabung dengan ekspansi kofaktor.</p>
 <p>(a) <span class="math display">\[\left|\begin{array}{rrr}0&amp;2&amp;1\\1&amp;-3&amp;4\\2&amp;-4&amp;7\end{array}\right|\]</span><br />
 (b) <span class="math display">\[\left|\begin{array}{rrr}2&amp;4&amp;-6\\1&amp;5&amp;0\\3&amp;1&amp;2\end{array}\right|\]</span></p>
 <p>  </p>
 <p>(c) <span class="math display">\[\left|\begin{array}{rrrr}1&amp;2&amp;-1&amp;3\\2&amp;5&amp;1&amp;4\\-1&amp;0&amp;3&amp;2\\3&amp;4&amp;-2&amp;1\end{array}\right|\]</span><br />
 (d) <span class="math display">\[\left|\begin{array}{rrrr}1&amp;-2&amp;3&amp;1\\2&amp;-4&amp;7&amp;5\\3&amp;-5&amp;8&amp;2\\-1&amp;4&amp;0&amp;6\end{array}\right|\]</span></p></li>
-<li><p>Gunakan reduksi baris untuk menunjukkan bahwa <span class="math inline">\(\begin{vmatrix}1&amp;1&amp;1\\a&amp;b&amp;c\\a^2&amp;b^2&amp;c^2\end{vmatrix}=(b-a)(c-a)(c-b)\)</span>.</p></li>
+
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 15–17: Determinan dan Invers</p>
+<div class="box soal"><p class="lb">Soal 34–36: Determinan dan Invers</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.3</em></p>
-<ol start="15">
+<ol start="34">
 <li><p>Tanpa menghitung inversnya, tentukan apakah matriks berikut invertible. <span class="math display">\[\text{(a)}\left(\begin{array}{rrr}2&amp;3&amp;5\\1&amp;-1&amp;0\\4&amp;1&amp;5\end{array}\right)\qquad\qquad
           \text{(b)}\left(\begin{array}{rrr}1&amp;0&amp;-2\\3&amp;1&amp;4\\2&amp;5&amp;1\end{array}\right)\]</span></p></li>
 <li><p>Tentukan semua nilai <span class="math inline">\(k\)</span> agar matriks berikut invertible. <span class="math display">\[\text{(a)}\begin{pmatrix}k-2&amp;3\\4&amp;k-6\end{pmatrix}\qquad\qquad
@@ -659,29 +646,29 @@
           \text{(b)}\begin{pmatrix}1&amp;2&amp;1\\0&amp;1&amp;3\\2&amp;5&amp;4\end{pmatrix}\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 18–20: Aturan Cramer</p>
+<div class="box soal"><p class="lb">Soal 37–39: Aturan Cramer</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.3</em></p>
-<ol start="18">
-<li><p>Selesaikan dengan <a class="xr" href="#al-determinan/teorema-3-11" title="Teorema 3.11, Aljabar Linear Elementer, Bab 3: Determinan">aturan Cramer</a>, jika aturan itu dapat dipakai.<br />
+<ol start="37">
+<li><p>Selesaikan dengan <a class="xr" href="#al-determinan/teorema-4-11" title="Teorema 4.11, Aljabar Linear Elementer, Bab 4: Determinan">aturan Cramer</a>, jika aturan itu dapat dipakai.<br />
 (a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr}3x&amp;{}-2y&amp; {=} &amp;7\\ x&amp;{}+4y&amp; {=} &amp;7\end{array}}\]</span>        (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr}2x_1&amp;{}+x_2&amp;{}-x_3&amp; {=} &amp;5\\ x_1&amp;{}-x_2&amp;{}+2x_3&amp; {=} &amp;-3\\ 3x_1&amp;{}+2x_2&amp;{}+x_3&amp; {=} &amp;6\end{array}}\]</span>        (c) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr}x&amp;{}+2y&amp;{}-z&amp; {=} &amp;1\\ 2x&amp;{}+y&amp;{}+z&amp; {=} &amp;4\\ 3x&amp;{}+3y&amp;&amp; {=} &amp;5\end{array}}\]</span></p></li>
 <li><p>Gunakan aturan Cramer untuk menentukan nilai <span class="math inline">\(z\)</span> saja. <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr}x&amp;{}+2y&amp;{}-z&amp;{}+w&amp; {=} &amp;-2\\ 2x&amp;{}-y&amp;{}+z&amp;&amp; {=} &amp;4\\ x&amp;&amp;{}+3z&amp;{}-w&amp; {=} &amp;8\\ &amp;y&amp;{}+z&amp;{}+2w&amp; {=} &amp;0\end{array}}\]</span></p></li>
 <li><p>Tentukan semua nilai <span class="math inline">\(k\)</span> agar SPL homogen berikut mempunyai solusi tak trivial. <span class="math display">\[kx+y+z=0,\qquad x+ky+z=0,\qquad x+y+kz=0\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 21–26: Pembuktian</p>
+<div class="box soal"><p class="lb">Soal 40–44: Pembuktian</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.1–2.3</em></p>
-<ol start="21">
+<ol start="40">
 <li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> matriks ortogonal (<span class="math inline">\(AA^T=I\)</span>), maka <span class="math inline">\(\det(A)=1\)</span> atau <span class="math inline">\(\det(A)=-1\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(P\)</span> matriks <span class="math inline">\(n\times n\)</span> dengan <span class="math inline">\(P\)</span> invertible. Buktikan bahwa <span class="math inline">\(\det(P^{-1}AP)=\det(A)\)</span>.</p></li>
 <li><p>Buktikan bahwa matriks persegi <span class="math inline">\(A\)</span> invertible jika dan hanya jika <span class="math inline">\(A^TA\)</span> invertible.</p></li>
-<li><p>Misalkan <span class="math inline">\(A\)</span> matriks simetris miring berordo <span class="math inline">\(n\)</span> dengan <span class="math inline">\(n\)</span> ganjil. Buktikan bahwa <span class="math inline">\(A\)</span> singular.</p></li>
+
 <li><p>Misalkan <span class="math inline">\(A\)</span> matriks invertible berukuran <span class="math inline">\(n\times n\)</span> dengan <span class="math inline">\(n\ge2\)</span>. Buktikan bahwa <span class="math inline">\(\det(\operatorname{adj}(A))=\det(A)^{n-1}\)</span>.</p></li>
 <li><p>Tanpa menghitung determinannya secara langsung, tunjukkan bahwa <span class="math inline">\(\begin{vmatrix}1&amp;a&amp;b+c\\1&amp;b&amp;c+a\\1&amp;c&amp;a+b\end{vmatrix}=0\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 27: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 45: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 2.1–2.3</em></p>
-<ol start="27">
+<ol start="45">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal. Semua matriks berordo <span class="math inline">\(n\times n\)</span> dengan <span class="math inline">\(n\ge2\)</span>.</p>
 <ol>
 <li><p><span class="math inline">\(\det(2A)=2\det(A)\)</span>.</p></li>
@@ -695,3 +682,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 2.1–2.3.</p>
+<!--gabung-->

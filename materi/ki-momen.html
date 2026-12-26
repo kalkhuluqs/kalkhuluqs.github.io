@@ -1,57 +1,32 @@
 <p class="intro">Setiap benda memiliki satu titik tempat ia dapat diseimbangkan, yaitu pusat massanya. Untuk sekumpulan titik bermassa, pusat massa dihitung dengan rata-rata berbobot. Untuk batang, kawat, dan keping tipis yang massanya tersebar secara kontinu, jumlah diganti dengan integral. Bab ini membahas kedua kasus tersebut dan ditutup dengan teorema Pappus yang menghubungkan pusat massa dengan volume benda putar.</p>
-<h2>Massa pada Garis</h2>
-<h3>Titik Keseimbangan</h3>
-<p>Banyak benda bergerak seolah-olah massanya terpusat di satu titik, yaitu <strong>pusat massa</strong>.</p>
-<ul>
-<li><p>Misalkan massa <span class="math inline">\(m_1,m_2,m_3\)</span> terletak pada sumbu-<span class="math inline">\(x\)</span> yang tak bermassa dan ditumpu di titik asal.</p></li>
-<li><p>Massa <span class="math inline">\(m_k\)</span> mendapat gaya gravitasi <span class="math inline">\(m_kg\)</span> ke bawah.</p></li>
-<li><p>Setiap gaya cenderung memutar sumbu itu. Efek putarnya disebut <strong>torsi</strong>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="272" src="fig/pki17-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<p>Torsi <span class="math inline">\(m_k\)</span> terhadap titik asal adalah <span class="math inline">\((\text{gaya})\times(\text{jarak berarah})=m_kg\,x_k\)</span>.</p>
-<h3>Pusat Massa Sistem pada Garis</h3>
-<p>Torsi sistem terhadap titik asal adalah <span class="math inline">\(g\left(m_1x_1+m_2x_2+m_3x_3\right)\)</span>. Bagian yang hanya bergantung pada sistemnya, <span class="math inline">\(M_0=\sum m_kx_k\)</span>, disebut <strong>momen</strong> sistem terhadap titik asal.</p>
-<p>Titik tumpu <span class="math inline">\(\overline x\)</span> membuat sistemnya seimbang jika torsinya terhadap <span class="math inline">\(\overline x\)</span> nol: <span class="math display">\[\sum(x_k-\overline x)\,m_kg=0\quad\Longrightarrow\quad\overline x=\frac{\sum m_kx_k}{\sum m_k}.\]</span></p>
-<div class="box def"><p class="lb" id="definisi-17-1">Definisi 17.1 (Pusat Massa pada Garis)</p><p><span class="math display">\[\overline x=\frac{\sum m_kx_k}{\sum m_k}=\frac{\text{momen sistem terhadap titik asal}}{\text{massa sistem}}\]</span></p>
+<h2>Massa pada Sebuah Garis</h2>
+<p class="lead">Kita mulai dari jungkat-jungkit: beberapa benda diletakkan di sepanjang sebuah batang, dan kita mencari titik tumpu yang membuat batang seimbang.</p>
+<p>Misalkan benda-benda bermassa <span class="math inline">\(m_1,\ldots,m_n\)</span> terletak di titik <span class="math inline">\(x_1,\ldots,x_n\)</span> pada sumbu <span class="math inline">\(x\)</span>. Kecenderungan benda ke-<span class="math inline">\(k\)</span> untuk memutar sistem terhadap titik asal diukur oleh <b>momen</b> <span class="math inline">\(m_kx_k\)</span>. Sistem seimbang pada titik <span class="math inline">\(\bar x\)</span> jika jumlah momen terhadap <span class="math inline">\(\bar x\)</span> bernilai nol, yaitu <span class="math inline">\(\sum m_k(x_k-\bar x)=0\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Momen dan pusat massa pada garis)</p>
+<p>Untuk sistem titik bermassa pada sumbu <span class="math inline">\(x\)</span>, <b>momen terhadap titik asal</b> dan <b>massa total</b> berturut-turut adalah
+<span class="math display">\[M_0=\sum_{k=1}^nm_kx_k,\qquad M=\sum_{k=1}^nm_k,\]</span>
+dan <b>pusat massa</b>nya adalah <span class="math inline">\(\bar x=M_0/M\)</span>.</p>
 </div>
-<h3>Massa Tersebar di Sepanjang Batang</h3>
-<p>Batang tipis pada interval <span class="math inline">\([a,b]\)</span> dengan <strong>kerapatan</strong> <span class="math inline">\(\delta(x)\)</span> (massa per satuan panjang) dibagi menjadi potongan kecil. Massa potongan ke-<span class="math inline">\(k\)</span> adalah <span class="math inline">\(\Delta m_k\approx\delta(c_k)\,\Delta x_k\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-17-2">Definisi 17.2 (Momen, Massa, dan Pusat Massa Batang)</p><p><span class="math display">\[M_0=\int_a^bx\,\delta(x)\,dx,\qquad M=\int_a^b\delta(x)\,dx,\qquad\overline x=\frac{M_0}M.\]</span></p>
-</div>
-<div class="box cat"><p class="lb">Catatan 17.1 (Kerapatan konstan)</p><p>Jika <span class="math inline">\(\delta\)</span> konstan, <span class="math inline">\(\delta\)</span> tercoret dan <span class="math inline">\(\overline x=\dfrac{(b^2-a^2)/2}{b-a}=\dfrac{a+b}2\)</span>. Batangnya seimbang di titik tengah.</p>
-</div>
-<h3>Pusat Massa Batang: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-17-1">Contoh 17.1</p><p>Tentukan pusat massa batang yang terletak pada sumbu-<span class="math inline">\(x\)</span> dari <span class="math inline">\(x=1\)</span> sampai <span class="math inline">\(x=2\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=2+3x^2\)</span>.</p>
-</div>
+<p>Untuk batang tipis sepanjang <span class="math inline">\([a,b]\)</span> dengan <b>kerapatan</b> (massa per satuan panjang) <span class="math inline">\(\delta(x)\)</span>, potongan kecil sepanjang <span class="math inline">\(\Delta x\)</span> di sekitar <span class="math inline">\(x\)</span> bermassa kira-kira <span class="math inline">\(\delta(x)\,\Delta x\)</span>. Jumlah di atas menjadi integral:
+<span class="math display">\[M=\int_a^b\delta(x)\,dx,\qquad M_0=\int_a^bx\,\delta(x)\,dx,\qquad\bar x=\frac{M_0}{M}.\]</span></p>
+<p class="lead">Jika kerapatan batang bertambah ke salah satu ujung, pusat massanya bergeser ke arah ujung yang lebih berat.</p>
+<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p>
+<p>Tentukan pusat massa batang yang terletak pada sumbu-<span class="math inline">\(x\)</span> dari <span class="math inline">\(x=1\)</span> sampai <span class="math inline">\(x=2\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=2+3x^2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Massa batangnya <span class="math display">\[M=\int_1^2(2+3x^2)\,dx=\left[\,2x+x^3\,\right]_{1}^{2}=(4+8)-(2+1)=9.\]</span> Pusat massanya <span class="math display">\[\overline x=\frac{M_0}M=\frac{\int_1^2x(2+3x^2)\,dx}9=\frac{\left[\,x^2+\frac{3x^4}4\,\right]_{1}^{2}}9=\frac{19}{12}.\]</span> Nilai <span class="math inline">\(\frac{19}{12}\approx1{,}58\)</span> lebih dekat ke <span class="math inline">\(x=2\)</span>, karena batangnya lebih rapat di bagian kanan.</p>
 </details>
+</div>
 <h2>Massa pada Bidang</h2>
-<h3>Massa yang Tersebar di Bidang</h3>
-<p>Massa <span class="math inline">\(m_k\)</span> terletak di titik <span class="math inline">\((x_k,y_k)\)</span>. Massa sistemnya <span class="math inline">\(M=\sum m_k\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-17-3">Definisi 17.3 (Momen terhadap Sumbu)</p>
-<ul>
-<li><p>terhadap sumbu-<span class="math inline">\(x\)</span>: <span class="math inline">\(M_x=\sum m_ky_k\)</span></p></li>
-<li><p>terhadap sumbu-<span class="math inline">\(y\)</span>: <span class="math inline">\(M_y=\sum m_kx_k\)</span></p></li>
-</ul>
+<p class="lead">Untuk benda pada bidang, keseimbangan harus diperiksa terhadap dua arah, sehingga diperlukan dua momen.</p>
+<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Momen dan pusat massa pada bidang)</p>
+<p>Untuk titik-titik bermassa <span class="math inline">\(m_k\)</span> di <span class="math inline">\((x_k,y_k)\)</span>, <b>momen terhadap sumbu <span class="math inline">\(y\)</span></b> dan <b>momen terhadap sumbu <span class="math inline">\(x\)</span></b> adalah
+<span class="math display">\[M_y=\sum m_kx_k,\qquad M_x=\sum m_ky_k.\]</span>
+Pusat massanya adalah titik <span class="math inline">\((\bar x,\bar y)\)</span> dengan <span class="math inline">\(\bar x=M_y/M\)</span> dan <span class="math inline">\(\bar y=M_x/M\)</span>.</p>
 </div>
-<p>Pusat massanya <span class="math inline">\((\overline x,\overline y)\)</span> dengan <span class="math display">\[\overline x=\frac{M_y}M=\frac{\sum m_kx_k}{\sum m_k},\quad\overline y=\frac{M_x}M=\frac{\sum m_ky_k}{\sum m_k}.\]</span></p>
-<figure class="tzf"><img class="tz" width="227" src="fig/pki17-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Pelat Tipis</h3>
-<p>Pelat tipis yang menempati daerah di bidang dibagi menjadi <strong>pita-pita</strong> sejajar sumbu. Misalkan pusat massa pita adalah <span class="math inline">\((\widetilde x,\widetilde y)\)</span> dan massanya <span class="math inline">\(dm=\delta\,dA\)</span>.</p>
-<div class="box blk">
-<p><strong>Momen, massa, dan pusat massa pelat</strong></p>
-<p><span class="math display">\[\begin{aligned}
-                    M_x&amp;=\int\widetilde y\,dm,\qquad M_y=\int\widetilde x\,dm,\\
-                    M&amp;=\int dm,\qquad\overline x=\frac{M_y}M,\qquad\overline y=\frac{M_x}M.
-                
-\end{aligned}\]</span></p>
-</div>
-<p>Di sini <span class="math inline">\(\delta\)</span> adalah massa per satuan luas.</p>
-<figure class="tzf"><img class="tz" width="222" src="fig/pki17-003.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Pelat Segitiga: Pita Tegak</h3>
-<div class="box ex"><p class="lb" id="contoh-17-2">Contoh 17.2</p><p>Pelat segitiga dibatasi <span class="math inline">\(y=2x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=1\)</span> (cm), dengan kerapatan konstan <span class="math inline">\(\delta=3\)</span> g/cm<span class="math inline">\(^2\)</span>. Tentukan momen <span class="math inline">\(M_y\)</span>, massa <span class="math inline">\(M\)</span>, dan koordinat-<span class="math inline">\(x\)</span> pusat massanya.</p>
-</div>
+<p>Perhatikan bahwa momen terhadap sumbu <span class="math inline">\(y\)</span> memakai koordinat <span class="math inline">\(x\)</span>, karena koordinat <span class="math inline">\(x\)</span> menyatakan jarak ke sumbu <span class="math inline">\(y\)</span>.</p>
+<p class="lead">Contoh berikut menerapkan definisi tersebut pada tiga titik bermassa.</p>
+<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
+<p>Pelat segitiga dibatasi <span class="math inline">\(y=2x\)</span>, <span class="math inline">\(y=0\)</span>, dan <span class="math inline">\(x=1\)</span> (cm), dengan kerapatan konstan <span class="math inline">\(\delta=3\)</span> g/cm<span class="math inline">\(^2\)</span>. Tentukan momen <span class="math inline">\(M_y\)</span>, massa <span class="math inline">\(M\)</span>, dan koordinat-<span class="math inline">\(x\)</span> pusat massanya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pita tegak di <span class="math inline">\(x\)</span> mempunyai:</p>
 <ul>
@@ -64,8 +39,7 @@
         M_y&amp;=\int\widetilde x\,dm=\int_0^16x^2\,dx=2\ \text{g$\cdot$cm},\qquad M=\int_0^16x\,dx=3\ \text g,\qquad\overline x=\frac23\ \text{cm}
     
 \end{aligned}\]</span></p>
-</details>
-<h3>Pelat Segitiga: Pita Mendatar</h3>
+
 <p>Pita mendatar di ketinggian <span class="math inline">\(y\)</span> membentang dari <span class="math inline">\(x=\frac y2\)</span> sampai <span class="math inline">\(x=1\)</span>.</p>
 <ul>
 <li><p>panjangnya <span class="math inline">\(1-\frac y2=\frac{2-y}2\)</span>, lebarnya <span class="math inline">\(dy\)</span>;</p></li>
@@ -79,7 +53,30 @@
 \end{aligned}\]</span></p>
 <figure class="tzf"><img class="tz" width="181" src="fig/pki17-005.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>Hasilnya tetap <span class="math inline">\(\overline x=\frac23\)</span>. Dengan cara serupa, <span class="math inline">\(M_x=2\)</span> dan <span class="math inline">\(\overline y=\frac23\)</span>.</p>
-<h3>Langkah Menentukan Pusat Massa Pelat</h3>
+</details>
+</div>
+<h2>Keping Tipis</h2>
+<p class="lead">Untuk keping tipis, daerah dipotong menjadi pita tegak. Setiap pita dapat dianggap sebagai titik bermassa yang terletak di pusat pita tersebut.</p>
+<h3>Pelat Tipis</h3>
+<p>Pelat tipis yang menempati daerah di bidang dibagi menjadi <strong>pita-pita</strong> sejajar sumbu. Misalkan pusat massa pita adalah <span class="math inline">\((\widetilde x,\widetilde y)\)</span> dan massanya <span class="math inline">\(dm=\delta\,dA\)</span>.</p>
+<div class="box blk">
+<p><strong>Momen, massa, dan pusat massa pelat</strong></p>
+<p><span class="math display">\[\begin{aligned}
+                    M_x&amp;=\int\widetilde y\,dm,\qquad M_y=\int\widetilde x\,dm,\\
+                    M&amp;=\int dm,\qquad\overline x=\frac{M_y}M,\qquad\overline y=\frac{M_x}M.
+                
+\end{aligned}\]</span></p>
+</div>
+<p>Di sini <span class="math inline">\(\delta\)</span> adalah massa per satuan luas.</p>
+<figure class="tzf"><img class="tz" width="222" src="fig/pki17-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Misalkan keping tipis menutupi daerah di antara <span class="math inline">\(y=f(x)\)</span> dan <span class="math inline">\(y=g(x)\)</span> dengan <span class="math inline">\(f\ge g\)</span> pada <span class="math inline">\([a,b]\)</span>, dan kerapatannya (massa per satuan luas) <span class="math inline">\(\delta\)</span> bergantung hanya pada <span class="math inline">\(x\)</span>. Pita tegak pada posisi <span class="math inline">\(x\)</span> memiliki luas kira-kira <span class="math inline">\([f(x)-g(x)]\,\Delta x\)</span> dan pusatnya terletak di <span class="math inline">\(\bigl(x,\tfrac12[f(x)+g(x)]\bigr)\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki14-1.svg" alt="Keping tipis di antara y = x dan y = x² dengan pita tegak dan titik pusat massa keping yang ditandai"><figcaption>Pita tegak pada keping di antara <span class="math inline">\(y=x\)</span> dan <span class="math inline">\(y=x^2\)</span>, dengan pusat massa keping di <span class="math inline">\(\bigl(\tfrac12,\tfrac25\bigr)\)</span>.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Pusat massa keping tipis)</p>
+<p>Dengan pengandaian di atas,
+<span class="math display">\[M=\int_a^b\delta\,(f-g)\,dx,\qquad M_y=\int_a^bx\,\delta\,(f-g)\,dx,\qquad M_x=\int_a^b\frac12\,\delta\,\bigl(f^2-g^2\bigr)\,dx,\]</span>
+dan pusat massanya <span class="math inline">\(\bar x=M_y/M\)</span>, <span class="math inline">\(\bar y=M_x/M\)</span>.</p>
+</div>
+<p>Jika kerapatannya tetap, <span class="math inline">\(\delta\)</span> saling menghapus pada pembilang dan penyebut. Pusat massanya hanya bergantung pada bentuk daerah dan disebut <b>sentroid</b> daerah tersebut.</p>
 <div class="box blk">
 <p><strong>Langkah-langkah</strong></p>
 <ol>
@@ -94,57 +91,16 @@
 <li><p>Jika kerapatannya berubah, pilih pita yang membuat <span class="math inline">\(\delta\)</span> <strong>konstan</strong> di sepanjang pita.</p></li>
 <li><p>Jika bentuk dan kerapatannya simetris terhadap suatu garis, pusat massanya terletak pada garis itu.</p></li>
 </ul>
-<h3>Pelat dengan Kerapatan Berubah (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-17-3">Contoh 17.3</p><p>Tentukan pusat massa pelat tipis yang menutupi daerah yang dibatasi di atas oleh <span class="math inline">\(y=4-x^2\)</span> dan di bawah oleh sumbu-<span class="math inline">\(x\)</span>, jika kerapatan di titik <span class="math inline">\((x,y)\)</span> adalah <span class="math inline">\(\delta=2x^2\)</span>.</p>
-</div>
+<p class="lead">Contoh pertama menentukan sentroid daerah yang pada bab volume diputar menjadi benda putar.</p>
+<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p>
+<p>Tentukan sentroid daerah yang dibatasi oleh <span class="math inline">\(y=x\)</span> dan <span class="math inline">\(y=x^2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pelatnya simetris terhadap sumbu-<span class="math inline">\(y\)</span>, begitu pula kerapatannya. Jadi, <span class="math inline">\(\overline x=0\)</span>.</p>
-<p>Pita tegak di <span class="math inline">\(x\)</span> mempunyai:</p>
-<ul>
-<li><p>panjang <span class="math inline">\(4-x^2\)</span> dan luas <span class="math inline">\(dA=(4-x^2)\,dx\)</span>;</p></li>
-<li><p>massa <span class="math inline">\(dm=\delta\,dA=2x^2(4-x^2)\,dx\)</span>;</p></li>
-<li><p>pusat massa <span class="math inline">\(\left(x,\dfrac{4-x^2}2\right)\)</span>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="234" src="fig/pki17-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Ambil <span class="math inline">\(\delta=1\)</span>. Pada <span class="math inline">\([0,1]\)</span>, <span class="math inline">\(f(x)=x\)</span> dan <span class="math inline">\(g(x)=x^2\)</span>. Maka
+<span class="math display">\[M=\int_0^1(x-x^2)\,dx=\frac16,\qquad M_y=\int_0^1(x^2-x^3)\,dx=\frac1{12},\qquad M_x=\int_0^1\frac12(x^2-x^4)\,dx=\frac1{15}.\]</span>
+Jadi <span class="math inline">\(\bar x=\dfrac{1/12}{1/6}=\dfrac12\)</span> dan <span class="math inline">\(\bar y=\dfrac{1/15}{1/6}=\dfrac25\)</span>.</p>
 </details>
-<h3>Pelat dengan Kerapatan Berubah (2/2)</h3>
-<p>Massa dan momennya: <span class="math display">\[\begin{aligned}
-        M&amp;=\int_{-2}^22x^2(4-x^2)\,dx=\int_{-2}^2(8x^2-2x^4)\,dx=\frac{256}{15},\\
-        M_x&amp;=\int_{-2}^2\frac{4-x^2}2\cdot2x^2(4-x^2)\,dx=\int_{-2}^2x^2(4-x^2)^2\,dx\\
-        &amp;=\int_{-2}^2(16x^2-8x^4+x^6)\,dx=\frac{2048}{105}.
-    
-\end{aligned}\]</span> Jadi, <span class="math display">\[\overline y=\frac{M_x}M=\frac{2048}{105}\cdot\frac{15}{256}=\frac87,\qquad(\overline x,\overline y)=\left(0,\frac87\right).\]</span></p>
-<h2>Pelat di Antara Dua Kurva dan Centroid</h2>
-<h3>Pelat yang Dibatasi Dua Kurva</h3>
-<p>Pelat menempati daerah di antara <span class="math inline">\(y=f(x)\)</span> dan <span class="math inline">\(y=g(x)\)</span>, dengan <span class="math inline">\(f(x)\geq g(x)\)</span> dan <span class="math inline">\(a\leq x\leq b\)</span>. Pita tegaknya:</p>
-<ul>
-<li><p><span class="math inline">\((\widetilde x,\widetilde y)=\left(x,\frac12[f(x)+g(x)]\right)\)</span></p></li>
-<li><p><span class="math inline">\(dm=\delta\,[f(x)-g(x)]\,dx\)</span></p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="207" src="fig/pki17-007.svg" alt="Ilustrasi" loading="lazy"></figure>
-<div class="box blk">
-<p><strong>Pusat massa pelat di antara dua kurva</strong></p>
-<p><span class="math display">\[\overline x=\frac1M\int_a^b\delta x\,[f(x)-g(x)]\,dx,\qquad\overline y=\frac1M\int_a^b\frac\delta2\left[f^2(x)-g^2(x)\right]dx\]</span></p>
 </div>
-<h3>Pelat di Antara Dua Kurva: Contoh (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-17-4">Contoh 17.4</p><p>Tentukan pusat massa pelat tipis yang dibatasi <span class="math inline">\(g(x)=\dfrac x2\)</span> dan <span class="math inline">\(f(x)=\sqrt x\)</span>, <span class="math inline">\(0\leq x\leq1\)</span>, dengan kerapatan <span class="math inline">\(\delta(x)=x^2\)</span>.</p>
-</div>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Massanya <span class="math display">\[\begin{aligned}
-                M&amp;=\int_0^1x^2\left(\sqrt x-\frac x2\right)dx=\int_0^1\left(x^{5/2}-\frac{x^3}2\right)dx\\
-                &amp;=\left[\,\frac27x^{7/2}-\frac18x^4\,\right]_{0}^{1}=\frac9{56}.
-            
-\end{aligned}\]</span></p>
-<figure class="tzf"><img class="tz" width="203" src="fig/pki17-008.svg" alt="Ilustrasi" loading="lazy"></figure>
-</details>
-<h3>Pelat di Antara Dua Kurva: Contoh (2/2)</h3>
-<p>Dengan <span class="math inline">\(M=\frac9{56}\)</span>, koordinat pusat massanya <span class="math display">\[\begin{aligned}
-        \overline x&amp;=\frac{56}9\int_0^1x^2\cdot x\left(\sqrt x-\frac x2\right)dx=\frac{56}9\int_0^1\left(x^{7/2}-\frac{x^4}2\right)dx\\
-        &amp;=\frac{56}9\left[\,\frac29x^{9/2}-\frac1{10}x^5\,\right]_{0}^{1}=\frac{308}{405},\\
-        \overline y&amp;=\frac{56}9\int_0^1\frac{x^2}2\left(x-\frac{x^2}4\right)dx=\frac{28}9\int_0^1\left(x^3-\frac{x^4}4\right)dx\\
-        &amp;=\frac{28}9\left[\,\frac14x^4-\frac1{20}x^5\,\right]_{0}^{1}=\frac{252}{405}.
-    
-\end{aligned}\]</span></p>
+<p class="lead">Sentroid seperempat lingkaran adalah hasil klasik yang sering dipakai dalam statika.</p>
 <h3>Centroid</h3>
 <ul>
 <li><p>Jika kerapatannya <strong>konstan</strong>, <span class="math inline">\(\delta\)</span> tercoret dari pembilang dan penyebut rumus <span class="math inline">\(\overline x\)</span> dan <span class="math inline">\(\overline y\)</span>. Letak pusat massanya hanya bergantung pada <strong>bentuk</strong> bendanya.</p></li>
@@ -154,9 +110,8 @@
 <div class="box cat"><p class="lb">Catatan 17.2 (Centroid segitiga)</p><p>Centroid segitiga adalah titik potong ketiga garis beratnya, yang membagi setiap garis berat dengan perbandingan <span class="math inline">\(2:1\)</span> dari titik sudut. Koordinatnya rata-rata koordinat ketiga titik sudut.</p>
 </div>
 <p>Contohnya, centroid segitiga dengan titik sudut <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,0)\)</span>, <span class="math inline">\((1,2)\)</span> adalah <span class="math inline">\(\left(\frac23,\frac23\right)\)</span>. Ini cocok dengan hasil sebelumnya.</p>
-<h3>Kawat Berbentuk Setengah Lingkaran</h3>
-<div class="box ex"><p class="lb" id="contoh-17-5">Contoh 17.5</p><p>Kawat berkerapatan konstan <span class="math inline">\(\delta\)</span> berbentuk setengah lingkaran berjari-jari <span class="math inline">\(a\)</span>. Tentukan pusat massanya.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p>
+<p>Kawat berkerapatan konstan <span class="math inline">\(\delta\)</span> berbentuk setengah lingkaran berjari-jari <span class="math inline">\(a\)</span>. Tentukan pusat massanya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil <span class="math inline">\(y=\sqrt{a^2-x^2}\)</span>. Karena simetri, <span class="math inline">\(\overline x=0\)</span>.</p>
 <p>Busur kecil dengan sudut pusat <span class="math inline">\(d\theta\)</span> mempunyai:</p>
@@ -167,55 +122,105 @@
 <figure class="tzf"><img class="tz" width="227" src="fig/pki17-009.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p><span class="math display">\[\overline y=\frac{\int\widetilde y\,dm}{\int dm}=\frac{\int_0^\pi a\sin\theta\cdot\delta a\,d\theta}{\int_0^\pi\delta a\,d\theta}=\frac{\delta a^2\left[\,-\cos\theta\,\right]_{0}^{\pi}}{\delta a\pi}=\frac2\pi a\]</span></p>
 </details>
-<h2>Gaya Fluida dan Teorema Pappus</h2>
-<h3>Gaya Fluida dan Centroid</h3>
+</div>
+<p class="lead">Jika kerapatannya tidak tetap, pusat massa bergeser ke arah bagian yang lebih rapat.</p>
+<div class="box ex"><p class="lb" id="contoh-13-5">Contoh 13.5</p>
+<p>Tentukan pusat massa pelat tipis yang menutupi daerah yang dibatasi di atas oleh <span class="math inline">\(y=4-x^2\)</span> dan di bawah oleh sumbu-<span class="math inline">\(x\)</span>, jika kerapatan di titik <span class="math inline">\((x,y)\)</span> adalah <span class="math inline">\(\delta=2x^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pelatnya simetris terhadap sumbu-<span class="math inline">\(y\)</span>, begitu pula kerapatannya. Jadi, <span class="math inline">\(\overline x=0\)</span>.</p>
+<p>Pita tegak di <span class="math inline">\(x\)</span> mempunyai:</p>
+<ul>
+<li><p>panjang <span class="math inline">\(4-x^2\)</span> dan luas <span class="math inline">\(dA=(4-x^2)\,dx\)</span>;</p></li>
+<li><p>massa <span class="math inline">\(dm=\delta\,dA=2x^2(4-x^2)\,dx\)</span>;</p></li>
+<li><p>pusat massa <span class="math inline">\(\left(x,\dfrac{4-x^2}2\right)\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="234" src="fig/pki17-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+
+<p>Massa dan momennya: <span class="math display">\[\begin{aligned}
+        M&amp;=\int_{-2}^22x^2(4-x^2)\,dx=\int_{-2}^2(8x^2-2x^4)\,dx=\frac{256}{15},\\
+        M_x&amp;=\int_{-2}^2\frac{4-x^2}2\cdot2x^2(4-x^2)\,dx=\int_{-2}^2x^2(4-x^2)^2\,dx\\
+        &amp;=\int_{-2}^2(16x^2-8x^4+x^6)\,dx=\frac{2048}{105}.
+    
+\end{aligned}\]</span> Jadi, <span class="math display">\[\overline y=\frac{M_x}M=\frac{2048}{105}\cdot\frac{15}{256}=\frac87,\qquad(\overline x,\overline y)=\left(0,\frac87\right).\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-13-6">Contoh 13.6</p>
+<p>Tentukan pusat massa pelat tipis yang dibatasi <span class="math inline">\(g(x)=\dfrac x2\)</span> dan <span class="math inline">\(f(x)=\sqrt x\)</span>, <span class="math inline">\(0\leq x\leq1\)</span>, dengan kerapatan <span class="math inline">\(\delta(x)=x^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Massanya <span class="math display">\[\begin{aligned}
+                M&amp;=\int_0^1x^2\left(\sqrt x-\frac x2\right)dx=\int_0^1\left(x^{5/2}-\frac{x^3}2\right)dx\\
+                &amp;=\left[\,\frac27x^{7/2}-\frac18x^4\,\right]_{0}^{1}=\frac9{56}.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="203" src="fig/pki17-008.svg" alt="Ilustrasi" loading="lazy"></figure>
+
+<p>Dengan <span class="math inline">\(M=\frac9{56}\)</span>, koordinat pusat massanya <span class="math display">\[\begin{aligned}
+        \overline x&amp;=\frac{56}9\int_0^1x^2\cdot x\left(\sqrt x-\frac x2\right)dx=\frac{56}9\int_0^1\left(x^{7/2}-\frac{x^4}2\right)dx\\
+        &amp;=\frac{56}9\left[\,\frac29x^{9/2}-\frac1{10}x^5\,\right]_{0}^{1}=\frac{308}{405},\\
+        \overline y&amp;=\frac{56}9\int_0^1\frac{x^2}2\left(x-\frac{x^2}4\right)dx=\frac{28}9\int_0^1\left(x^3-\frac{x^4}4\right)dx\\
+        &amp;=\frac{28}9\left[\,\frac14x^4-\frac1{20}x^5\,\right]_{0}^{1}=\frac{252}{405}.
+    
+\end{aligned}\]</span></p>
+</details>
+</div>
 <div class="box blk">
 <p><strong>Gaya fluida pada pelat tegak</strong></p>
 <p>Gaya fluida dengan berat jenis <span class="math inline">\(w\)</span> pada satu sisi pelat tegak yang terbenam adalah <span class="math display">\[F=w\,\overline h\,A,\]</span> dengan <span class="math inline">\(A\)</span> luas pelat dan <span class="math inline">\(\overline h\)</span> jarak centroid pelat ke permukaan fluida.</p>
 </div>
 <p><strong>Alasannya:</strong> dengan <span class="math inline">\(h\)</span> kedalaman pita, <span class="math display">\[F=\int_a^bw\,h\,L(y)\,dy=w\int_a^bh\,L(y)\,dy=w\,\overline h\,A,\]</span> karena <span class="math inline">\(\displaystyle\int_a^bh\,L(y)\,dy\)</span> adalah momen pelat (dengan <span class="math inline">\(\delta=1\)</span>) terhadap permukaan fluida.</p>
-<h3>Gaya Fluida dengan Centroid: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-17-6">Contoh 17.6</p><p>Pelat segitiga siku-siku sama kaki dengan alas <span class="math inline">\(6\)</span> ft dan tinggi <span class="math inline">\(3\)</span> ft dibenamkan tegak, alasnya di atas, <span class="math inline">\(2\)</span> ft di bawah permukaan kolam. Tentukan gaya air pada satu sisinya dengan centroid.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-13-7">Contoh 13.7</p>
+<p>Pelat segitiga siku-siku sama kaki dengan alas <span class="math inline">\(6\)</span> ft dan tinggi <span class="math inline">\(3\)</span> ft dibenamkan tegak, alasnya di atas, <span class="math inline">\(2\)</span> ft di bawah permukaan kolam. Tentukan gaya air pada satu sisinya dengan centroid.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Centroid segitiga terletak pada sumbu-<span class="math inline">\(y\)</span>, sepertiga tinggi dari alas ke titik sudut. Jadi, <span class="math inline">\(\overline h=2+\frac13(3)=3\)</span> ft.</p>
 <p>Luas pelatnya <span class="math inline">\(A=\frac12(6)(3)=9\)</span> ft<span class="math inline">\(^2\)</span>. Maka <span class="math display">\[F=w\,\overline h\,A=(62{,}4)(3)(9)=1684{,}8\ \text{lb}.\]</span></p>
 <figure class="tzf"><img class="tz" width="243" src="fig/pki17-010.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>Hasilnya sama dengan perhitungan langsung.</p>
 </details>
-<h3>Teorema Pappus untuk Volume</h3>
-<div class="box thm"><p class="lb" id="teorema-17-1">Teorema 17.1 (Pappus untuk Volume)</p><p>Jika daerah bidang diputar satu kali mengelilingi garis pada bidang itu yang tidak memotong bagian dalam daerahnya, volume bendanya sama dengan luas daerah <span class="math inline">\(A\)</span> dikali jarak yang ditempuh centroidnya: <span class="math inline">\(V=2\pi\rho A\)</span>, dengan <span class="math inline">\(\rho\)</span> jarak dari sumbu putar ke centroid.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Ambil sumbu putar sebagai sumbu-<span class="math inline">\(x\)</span>. Misalkan <span class="math inline">\(L(y)\)</span> panjang irisan mendatar di <span class="math inline">\(y\)</span>. Dengan metode kulit, <span class="math display">\[V=\int_c^d2\pi y\,L(y)\,dy=2\pi\int_c^dy\,L(y)\,dy=2\pi\,\overline y\,A.\]</span></p>
+<h2>Teorema Pappus</h2>
+<p class="lead">Teorema berikut menghubungkan pusat massa dengan volume benda putar, sehingga salah satunya dapat dipakai untuk menghitung yang lain.</p>
+<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Teorema Pappus tentang volume)</p>
+<p>Jika daerah datar seluas <span class="math inline">\(A\)</span> diputar satu kali mengelilingi sebuah garis pada bidangnya yang tidak memotong bagian dalam daerah, volume benda putar yang terbentuk adalah
+<span class="math display">\[V=2\pi\rho A,\]</span>
+dengan <span class="math inline">\(\rho\)</span> jarak dari sentroid daerah ke sumbu putar.</p>
 </div>
-<figure class="tzf"><img class="tz" width="187" src="fig/pki17-011.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Volume Torus</h3>
-<div class="box ex"><p class="lb" id="contoh-17-7">Contoh 17.7</p><p>Cakram berjari-jari <span class="math inline">\(a\)</span> diputar mengelilingi sumbu pada bidangnya yang berjarak <span class="math inline">\(b\geq a\)</span> dari pusatnya, sehingga menghasilkan torus (donat). Tentukan volumenya.</p>
-</div>
+<p>Dengan kata lain, volume benda putar sama dengan luas daerah dikali jarak yang ditempuh sentroidnya dalam satu putaran.</p>
+<p class="lead">Contoh berikut memeriksa teorema Pappus dengan hasil yang sudah diperoleh pada bab <a class="xr" href="#ki-volume-irisan/teorema-8-2" title="Teorema 8.2, Kalkulus Integral, Bab 8: Volume dengan Irisan Melintang">metode cincin</a>.</p>
+<div class="box ex"><p class="lb" id="contoh-13-8">Contoh 13.8</p>
+<p>Cakram berjari-jari <span class="math inline">\(a\)</span> diputar mengelilingi sumbu pada bidangnya yang berjarak <span class="math inline">\(b\geq a\)</span> dari pusatnya, sehingga menghasilkan torus (donat). Tentukan volumenya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Centroid cakram adalah pusatnya. Luasnya <span class="math inline">\(A=\pi a^2\)</span>, dan jarak centroid ke sumbu putar <span class="math inline">\(\rho=b\)</span>. Jadi, <span class="math display">\[V=2\pi(b)(\pi a^2)=2\pi^2ba^2.\]</span></p>
 <figure class="tzf"><img class="tz" width="203" src="fig/pki17-012.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
-<h3>Centroid Daerah Setengah Lingkaran</h3>
-<div class="box ex"><p class="lb" id="contoh-17-8">Contoh 17.8</p><p>Tentukan centroid daerah setengah lingkaran berjari-jari <span class="math inline">\(a\)</span> dengan Teorema Pappus.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-13-9">Contoh 13.9</p>
+<p>Tentukan centroid daerah setengah lingkaran berjari-jari <span class="math inline">\(a\)</span> dengan Teorema Pappus.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil daerah di antara <span class="math inline">\(y=\sqrt{a^2-x^2}\)</span> dan sumbu-<span class="math inline">\(x\)</span>. Karena simetri, <span class="math inline">\(\overline x=0\)</span>.</p>
 <p>Putar daerah itu terhadap sumbu-<span class="math inline">\(x\)</span>. Hasilnya bola dengan volume <span class="math inline">\(V=\frac43\pi a^3\)</span>, sedangkan luas daerahnya <span class="math inline">\(A=\frac12\pi a^2\)</span>. Dari <span class="math inline">\(V=2\pi\overline yA\)</span>, <span class="math display">\[\overline y=\frac V{2\pi A}=\frac{(4/3)\pi a^3}{2\pi(1/2)\pi a^2}=\frac4{3\pi}a.\]</span></p>
 <figure class="tzf"><img class="tz" width="227" src="fig/pki17-013.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
-<h3>Teorema Pappus untuk Luas Permukaan</h3>
-<div class="box thm"><p class="lb" id="teorema-17-2">Teorema 17.2 (Pappus untuk Luas Permukaan)</p><p>Jika busur kurva mulus diputar satu kali mengelilingi garis pada bidangnya yang tidak memotong bagian dalam busur itu, maka luas permukaannya sama dengan panjang busur <span class="math inline">\(L\)</span> dikali jarak yang ditempuh centroid busur. Jika <span class="math inline">\(\rho\)</span> jarak dari sumbu putar ke centroid, maka <span class="math display">\[S=2\pi\rho L.\]</span></p>
 </div>
-<p>Buktinya serupa dengan sebelumnya: <span class="math inline">\(S=\displaystyle\int2\pi y\,ds=2\pi\,\overline y\,L\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-17-9">Contoh 17.9</p><p>Tentukan luas permukaan torus pada contoh volume torus.</p>
+<p>Teorema Pappus juga memiliki versi untuk luas permukaan.</p>
+<div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3 (Teorema Pappus tentang luas permukaan)</p>
+<p>Jika sebuah kurva datar yang mulus dengan panjang <span class="math inline">\(L\)</span> diputar satu kali mengelilingi sebuah garis pada bidangnya yang tidak memotong kurva tersebut, luas permukaan yang terbentuk adalah <span class="math inline">\(S=2\pi\rho L\)</span>, dengan <span class="math inline">\(\rho\)</span> jarak dari sentroid kurva ke sumbu putar.</p>
 </div>
+<p>Misalnya, lingkaran berjari-jari <span class="math inline">\(r\)</span> yang pusatnya berjarak <span class="math inline">\(R&gt;r\)</span> dari sumbu putar menghasilkan permukaan torus dengan luas <span class="math inline">\(S=2\pi R\cdot2\pi r=4\pi^2Rr\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-13-10">Contoh 13.10</p>
+<p>Tentukan luas permukaan torus pada contoh volume torus.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Kurvanya lingkaran berjari-jari <span class="math inline">\(a\)</span>, dengan centroid di pusatnya. Jadi, <span class="math display">\[S=2\pi(b)(2\pi a)=4\pi^2ba.\]</span></p>
 </details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–2: Batang dan Kerapatan Berubah</p>
-<ol start="1">
+<p class="lead">Sebanyak 32 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Batang dan kawat tipis</p><ol start="1"><li>Tentukan massa dan pusat massa batang <span class="math inline">\(0\le x\le3\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=2+x\)</span>.</li><li>Tentukan massa dan pusat massa batang <span class="math inline">\(0\le x\le4\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=\sqrt x\)</span>.</li><li>Tentukan massa dan pusat massa batang <span class="math inline">\(1\le x\le2\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=1/x^2\)</span>.</li><li>Tunjukkan bahwa pusat massa batang <span class="math inline">\(0\le x\le L\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=kx\)</span> (<span class="math inline">\(k&gt;0\)</span>) adalah <span class="math inline">\(\bar x=2L/3\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–6: Sistem titik bermassa</p><ol start="5"><li>Benda bermassa 3 kg, 5 kg, dan 2 kg terletak di <span class="math inline">\(x=-2\)</span>, <span class="math inline">\(x=1\)</span>, dan <span class="math inline">\(x=4\)</span>. Tentukan pusat massanya.</li><li>Benda bermassa 1 kg, 2 kg, dan 3 kg terletak di <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((2,1)\)</span>, dan <span class="math inline">\((1,3)\)</span>. Tentukan pusat massanya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–13: Sentroid keping berkerapatan tetap</p><ol start="7"><li>Daerah di bawah <span class="math inline">\(y=\sqrt x\)</span>, <span class="math inline">\(0\le x\le4\)</span>.</li><li>Segitiga dengan titik sudut <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((4,0)\)</span>, dan <span class="math inline">\((0,2)\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=x^2\)</span> dan <span class="math inline">\(y=4\)</span>.</li><li>Daerah di antara <span class="math inline">\(y=2x-x^2\)</span> dan sumbu <span class="math inline">\(x\)</span>.</li><li>Setengah cakram <span class="math inline">\(x^2+y^2\le9\)</span>, <span class="math inline">\(y\ge0\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=\sin x\)</span>, <span class="math inline">\(0\le x\le\pi\)</span>.</li><li>Daerah di bawah <span class="math inline">\(y=e^x\)</span>, <span class="math inline">\(0\le x\le1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–16: Keping dengan kerapatan yang berubah-ubah</p><ol start="14"><li>Keping persegi <span class="math inline">\(0\le x\le1\)</span>, <span class="math inline">\(0\le y\le1\)</span> dengan kerapatan <span class="math inline">\(\delta(x)=1+x\)</span>.</li><li>Keping segitiga di bawah <span class="math inline">\(y=x\)</span>, <span class="math inline">\(0\le x\le1\)</span>, dengan kerapatan <span class="math inline">\(\delta(x)=x^2\)</span>.</li><li>Keping di bawah <span class="math inline">\(y=1-x^2\)</span>, <span class="math inline">\(0\le x\le1\)</span>, dengan kerapatan <span class="math inline">\(\delta(x)=x\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–20: Teorema Pappus</p><ol start="17"><li>Gunakan teorema Pappus untuk menentukan volume torus yang diperoleh dengan memutar cakram berjari-jari 1 yang berpusat di <span class="math inline">\((3,0)\)</span> mengelilingi sumbu <span class="math inline">\(y\)</span>.</li><li>Gunakan rumus volume bola dan teorema Pappus untuk menentukan sentroid setengah cakram <span class="math inline">\(x^2+y^2\le r^2\)</span>, <span class="math inline">\(y\ge0\)</span>.</li><li>Segitiga dengan titik sudut <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((2,0)\)</span>, dan <span class="math inline">\((0,2)\)</span> diputar mengelilingi garis <span class="math inline">\(y=-1\)</span>. Gunakan teorema Pappus untuk menentukan volumenya.</li><li>Teorema Pappus untuk luas permukaan menyatakan bahwa luas permukaan yang diperoleh dengan memutar sebuah kurva sepanjang <span class="math inline">\(L\)</span> adalah <span class="math inline">\(S=2\pi\rho L\)</span>, dengan <span class="math inline">\(\rho\)</span> jarak sentroid kurva ke sumbu putar. Gunakan teorema ini untuk menentukan luas permukaan torus pada soal pertama kelompok ini.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–22: Batang dan Kerapatan Berubah</p>
+<ol start="21">
 <li><p>Tentukan massa <span class="math inline">\(M\)</span> dan pusat massa <span class="math inline">\(\overline x\)</span> batang yang terletak pada interval berikut dengan kerapatan <span class="math inline">\(\delta\)</span> yang diberikan.<br />
 </p>
 <p>(a) <span class="math inline">\(\delta(x)=4\)</span>, <span class="math inline">\(1\leq x\leq4\)</span><br />
@@ -228,8 +233,8 @@
 <li><p>Pelat menutupi daerah di antara <span class="math inline">\(y=\dfrac2{x^2}\)</span> dan sumbu-<span class="math inline">\(x\)</span> dari <span class="math inline">\(x=1\)</span> sampai <span class="math inline">\(x=2\)</span>. Kerapatannya <span class="math inline">\(\delta(x)=x^2\)</span>. Tentukan pusat massanya.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 3–5: Pelat dengan Kerapatan Konstan</p>
-<ol start="3">
+<div class="box soal"><p class="lb">Soal 23–25: Pelat dengan Kerapatan Konstan</p>
+<ol start="23">
 <li><p>Tentukan pusat massa pelat tipis dengan kerapatan konstan <span class="math inline">\(\delta\)</span> yang menutupi daerah berikut.</p>
 <ol>
 <li><p>daerah yang dibatasi parabola <span class="math inline">\(y=x^2\)</span> dan garis <span class="math inline">\(y=4\)</span></p></li>
@@ -242,17 +247,17 @@
 <li><p>Tentukan centroid daerah segitiga dengan titik sudut <span class="math inline">\((-1,0)\)</span>, <span class="math inline">\((1,0)\)</span>, dan <span class="math inline">\((0,3)\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 6–10: Kawat dan Teorema Pappus</p>
-<ol start="6">
+<div class="box soal"><p class="lb">Soal 26–30: Kawat dan Teorema Pappus</p>
+<ol start="26">
 <li><p>Kawat berkerapatan konstan berbentuk kurva <span class="math inline">\(y=\sqrt x\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=2\)</span>. Tentukan momen kawat terhadap sumbu-<span class="math inline">\(x\)</span>.</p></li>
 <li><p>Kerapatan kawat setengah lingkaran <span class="math inline">\(y=\sqrt{a^2-x^2}\)</span> adalah <span class="math inline">\(\delta=k\sin\theta\)</span>, dengan <span class="math inline">\(k\)</span> konstan. Tentukan pusat massanya.</p></li>
 <li><p>Daerah persegi dengan titik sudut <span class="math inline">\((0,2)\)</span>, <span class="math inline">\((2,0)\)</span>, <span class="math inline">\((4,2)\)</span>, dan <span class="math inline">\((2,4)\)</span> diputar terhadap sumbu-<span class="math inline">\(x\)</span>. Tentukan volume dan luas permukaannya.</p></li>
 <li><p>Tentukan volume torus yang dihasilkan jika lingkaran <span class="math inline">\((x-2)^2+y^2=1\)</span> diputar terhadap sumbu-<span class="math inline">\(y\)</span>.</p></li>
-<li><p>Dengan Teorema <a class="xr" href="#ki-momen/teorema-17-2" title="Teorema 17.2, Kalkulus Integral, Bab 17: Momen Massa dan Pusat Massa">Pappus untuk luas permukaan</a> dan luas bola <span class="math inline">\(4\pi a^2\)</span>, tentukan centroid setengah lingkaran <span class="math inline">\(y=\sqrt{a^2-x^2}\)</span>.</p></li>
+<li><p>Dengan Teorema Pappus untuk luas permukaan dan luas bola <span class="math inline">\(4\pi a^2\)</span>, tentukan centroid setengah lingkaran <span class="math inline">\(y=\sqrt{a^2-x^2}\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 11–12: Benar atau Salah</p>
-<ol start="11">
+<div class="box soal"><p class="lb">Soal 31–32: Benar atau Salah</p>
+<ol start="31">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan.</p>
 <ol>
 <li><p>Pusat massa batang dengan kerapatan konstan terletak di titik tengahnya.</p></li>
@@ -264,3 +269,5 @@
 <li><p>Daerah dengan luas <span class="math inline">\(A\)</span> diputar terhadap dua sumbu yang sejajar pada bidangnya, keduanya tidak memotong bagian dalam daerahnya dan terletak pada sisi yang sama. Tunjukkan bahwa selisih volumenya <span class="math inline">\(2\pi A\)</span> dikali jarak kedua sumbu.</p></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 6.6.</p>
+<!--gabung-->

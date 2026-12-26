@@ -1,79 +1,191 @@
-<p class="intro">Kombinatorika enumeratif mempelajari cara menentukan banyak anggota suatu himpunan berhingga tanpa mendaftarkan anggotanya satu per satu. Persoalan seperti banyak kata sandi yang mungkin, banyak cara menyusun jadwal, atau banyak lintasan pada suatu jaringan dapat diselesaikan dengan beberapa aturan dasar yang tampak sederhana tetapi sangat kuat. Bab ini membahas aturan penjumlahan, aturan perkalian, aturan pengurangan, aturan pembagian, diagram pohon, serta prinsip bijeksi dan prinsip injeksi. Seluruh teknik pada bab-bab berikutnya dibangun di atas aturan-aturan ini.</p>
-<h2>Prinsip Dasar Pencacahan</h2>
-<h3>Aturan Perkalian</h3>
-<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Pencacahan)</p><p>Pencacahan atau numerasi adalah proses menentukan banyaknya kemungkinan suatu kejadian, susunan, pilihan, atau objek yang memenuhi syarat tertentu.</p>
+<p class="intro">Kombinatorika enumeratif mempelajari cara menentukan banyak anggota suatu himpunan berhingga tanpa mendaftarkan anggotanya satu per satu. Persoalan seperti banyak kata sandi yang mungkin, banyak cara menyusun jadwal, atau banyak lintasan pada suatu jaringan dapat diselesaikan dengan beberapa aturan dasar yang tampak sederhana tetapi sangat kuat. Bab ini membahas <a class="xr" href="#md-pencacahan/teorema-1-1" title="Teorema 1.1, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan penjumlahan</a>, <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan perkalian</a>, <a class="xr" href="#md-pencacahan/teorema-1-5" title="Teorema 1.5, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan pengurangan</a>, <a class="xr" href="#md-pencacahan/teorema-1-6" title="Teorema 1.6, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan pembagian</a>, diagram pohon, serta <a class="xr" href="#md-pencacahan/teorema-1-7" title="Teorema 1.7, Matematika Diskret, Bab 1: Dasar Pencacahan">prinsip bijeksi dan prinsip injeksi</a>. Seluruh teknik pada bab-bab berikutnya dibangun di atas aturan-aturan ini.</p>
+<h2>Aturan Penjumlahan dan Aturan Perkalian</h2>
+<p class="lead">Hampir setiap persoalan pencacahan diselesaikan dengan memecahnya menjadi kasus-kasus yang terpisah atau menjadi langkah-langkah yang berurutan.</p>
+<p>Banyak anggota himpunan berhingga <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(|A|\)</span>. Dua himpunan disebut <b>saling lepas</b> jika irisannya kosong. Prinsip pertama menyatakan bahwa jika suatu pilihan dapat dilakukan dengan cara-cara dari beberapa kelompok yang tidak tumpang tindih, maka banyak caranya adalah jumlah banyak cara pada setiap kelompok.</p>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Aturan penjumlahan)</p>
+<p>Jika <span class="math inline">\(A_1,A_2,\ldots,A_k\)</span> himpunan berhingga yang saling lepas sepasang-sepasang, maka
+<span class="math display">\[|A_1\cup A_2\cup\cdots\cup A_k|=|A_1|+|A_2|+\cdots+|A_k|.\]</span>
+Dalam bahasa kejadian: jika kejadian <span class="math inline">\(E_1,\ldots,E_k\)</span> tidak dapat terjadi bersamaan dan <span class="math inline">\(E_i\)</span> dapat terjadi dengan <span class="math inline">\(n_i\)</span> cara, maka salah satu kejadian tersebut dapat terjadi dengan <span class="math inline">\(n_1+\cdots+n_k\)</span> cara.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1</p><p>Misalkan suatu kejadian dapat dipecah menjadi urutan dua kejadian. Jika ada <span class="math inline">\(n_1\)</span> cara untuk melakukan kejadian pertama dan untuk setiap cara melakukan kejadian pertama ini, ada <span class="math inline">\(n_2\)</span> cara untuk melakukan kejadian kedua, maka ada <span class="math inline">\(n_1\times n_2\)</span> cara untuk melakukan kejadian.</p>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p>Dalam percobaan melempar sebuah dadu, banyak sisi dadu bermata genap adalah <span class="math inline">\(3\)</span>, sedangkan banyak sisi dadu bermata ganjil prima adalah <span class="math inline">\(2\)</span>. Jadi, banyak sisi dadu bermata genap atau ganjil prima adalah <span class="math inline">\(3+2=5.\)</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p><p>Jika dua dadu dilempar satu kali, maka dadu pertama memiliki <span class="math inline">\(6\)</span> kemungkinan dan dadu kedua memiliki <span class="math inline">\(6\)</span> kemungkinan. Jadi, banyak kejadian yang mungkin muncul adalah <span class="math inline">\(6\times 6=36.\)</span></p>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Di atas meja terdapat 10 buku matematika berbeda dan 5 buku fisika berbeda. Banyak cara memilih satu buku matematika atau satu buku fisika adalah <span class="math inline">\(10+5=15.\)</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p><p>Dari 10 siswa SMA akan dibentuk kepengurusan yang terdiri dari satu ketua dan satu wakil ketua. Ketua dapat dipilih dalam <span class="math inline">\(10\)</span> cara, lalu wakil ketua dapat dipilih dalam <span class="math inline">\(9\)</span> cara. Jadi, banyak kepengurusan yang mungkin terbentuk adalah <span class="math inline">\(10\times 9=90.\)</span></p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p><p>Sebuah perusahaan baru memiliki dua karyawan, Sanchez dan Patel, dan menyewa satu lantai gedung yang terdiri atas 12 ruang kantor. Berapa banyak cara memberikan ruang kantor yang berbeda kepada kedua karyawan tersebut?</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Seorang anggota fakultas matematika atau seorang mahasiswa matematika akan dipilih sebagai wakil dalam sebuah komite universitas. Terdapat 37 anggota fakultas matematika dan 83 mahasiswa matematika. Tidak ada seorang pun yang sekaligus menjadi anggota fakultas dan mahasiswa.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
-<li><p>Untuk Sanchez tersedia 12 pilihan ruang kantor. Setelah satu ruang diberikan kepada Sanchez, tersisa 11 ruang yang dapat diberikan kepada Patel. Berdasarkan Aturan Perkalian, banyaknya cara penempatan kedua karyawan adalah <span class="math display">\[12\cdot11=132.\]</span> Jadi, terdapat <strong>132 cara</strong>.</p></li>
+<li><p>Pemilihan seorang anggota fakultas dapat dilakukan dalam 37 cara, sedangkan pemilihan seorang mahasiswa dapat dilakukan dalam 83 cara. Karena kedua kelompok tersebut saling terpisah, berdasarkan Aturan Penambahan diperoleh <span class="math display">\[37+83=120.\]</span></p>
+<p>Jadi, terdapat <strong>120 pilihan</strong> wakil.</p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p><p>Kursi-kursi dalam sebuah auditorium akan diberi label berupa satu huruf kapital dalam alfabet Inggris yang diikuti oleh sebuah bilangan bulat positif yang tidak lebih dari 100. Berapa banyak kursi paling banyak yang dapat diberi label berbeda?</p>
+</details>
 </div>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2</p><p>Jika kejadian pertama dapat terjadi dalam <span class="math inline">\(n_1\)</span> cara, kejadian kedua secara terpisah dalam <span class="math inline">\(n_2\)</span> cara, dan seterusnya kejadian ke-<span class="math inline">\(m\)</span> secara terpisah dalam <span class="math inline">\(n_m\)</span> cara, maka kejadian pertama, kedua, <span class="math inline">\(\ldots\)</span>, atau ke-<span class="math inline">\(m\)</span> dapat terjadi dalam <span class="math inline">\(n_1+n_2+\cdots+n_m\)</span> cara.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Seorang mahasiswa dapat memilih sebuah proyek komputer dari salah satu dari tiga daftar. Ketiga daftar tersebut masing-masing berisi 23, 15, dan 19 proyek, dan tidak ada proyek yang muncul pada lebih dari satu daftar.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
-<li><p>Terdapat 26 pilihan huruf kapital dan 100 pilihan bilangan. Setiap pilihan huruf dapat dipasangkan dengan setiap pilihan bilangan. Berdasarkan Aturan Perkalian, banyak label yang dapat dibentuk adalah <span class="math display">\[26\cdot100=2600.\]</span> Jadi, paling banyak terdapat <strong>2600 kursi</strong> yang dapat diberi label berbeda.</p></li>
+<li><p>Karena ketiga daftar saling terpisah, mahasiswa dapat memilih proyek dari daftar pertama, kedua, atau ketiga. Berdasarkan Aturan Penambahan, banyaknya pilihan proyek adalah <span class="math display">\[23+15+19=57.\]</span></p>
+<p>Jadi, terdapat <strong>57 proyek</strong> yang dapat dipilih.</p></li>
 </ul>
-<h3>Aturan Perkalian Umum</h3>
-<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2</p><p>Misalkan suatu kejadian dapat dipecah menjadi urutan <span class="math inline">\(m\)</span> kejadian. Jika kejadian pertama dapat terjadi dalam <span class="math inline">\(n_1\)</span> cara, dan setiap kejadian pertama diikuti oleh kejadian kedua yang terjadi dalam <span class="math inline">\(n_2\)</span> cara, dan seterusnya, dan setiap kejadian ke-<span class="math inline">\((m-1)\)</span> diikuti oleh kejadian ke-<span class="math inline">\(m\)</span> yang dapat terjadi dalam <span class="math inline">\(n_m\)</span> cara, maka kejadian pertama, kedua, <span class="math inline">\(\dots\)</span>, ke<span class="math inline">\(-m\)</span> secara bersama-samam terjadi dalam <span class="math inline">\(n_1n_2\dots n_m\)</span> cara.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p><p>Dari 10 mahasiswa akan dibentuk kepengurusan yang terdiri dari tiga orang berbeda, yaitu satu ketua, satu sekretaris, dan satu bendahara. Banyak kepengurusan yang mungkin terbentuk adalah <span class="math inline">\(10\times 9\times 8=720.\)</span></p>
+<p>Prinsip kedua berlaku ketika suatu pekerjaan diselesaikan melalui beberapa langkah berurutan dan banyak pilihan pada setiap langkah tidak bergantung pada pilihan di langkah sebelumnya.</p>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Aturan perkalian)</p>
+<p>Jika suatu prosedur terdiri atas <span class="math inline">\(k\)</span> langkah berurutan, dengan langkah ke-<span class="math inline">\(i\)</span> dapat dilakukan dengan <span class="math inline">\(n_i\)</span> cara untuk setiap hasil langkah-langkah sebelumnya, maka prosedur tersebut dapat dilakukan dengan <span class="math inline">\(n_1n_2\cdots n_k\)</span> cara. Secara khusus, untuk himpunan berhingga <span class="math inline">\(A_1,\ldots,A_k\)</span>,
+<span class="math display">\[|A_1\times A_2\times\cdots\times A_k|=|A_1|\,|A_2|\cdots|A_k|.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p><p>Bilangan lima-angka dibentuk dari angka <span class="math inline">\(1,2,3,4,5,6,7,8,9\)</span>. Jika angka tidak boleh berulang, maka banyak bilangan yang mungkin adalah <span class="math inline">\(9\times 8\times 7\times 6\times 5=15120\)</span>. Jika angka boleh berulang, maka banyak bilangan yang mungkin adalah <span class="math inline">\(9^5=59049\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(k=2\)</span>, himpunan <span class="math inline">\(A_1\times A_2\)</span> adalah gabungan saling lepas dari himpunan <span class="math inline">\(\{a\}\times A_2\)</span> untuk setiap <span class="math inline">\(a\in A_1\)</span>, dan setiap himpunan tersebut beranggotakan <span class="math inline">\(|A_2|\)</span> unsur. Menurut <a class="xr" href="#md-pencacahan/teorema-1-1" title="Teorema 1.1, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan penjumlahan</a>, <span class="math inline">\(|A_1\times A_2|=|A_1|\,|A_2|\)</span>. Kasus umum diperoleh dengan induksi pada <span class="math inline">\(k\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p><p>Berapa banyak fungsi yang dapat dibentuk dari suatu himpunan yang memiliki <span class="math inline">\(m\)</span> elemen ke suatu himpunan yang memiliki <span class="math inline">\(n\)</span> elemen?</p>
+<p>Perlu diperhatikan bahwa aturan perkalian hanya mensyaratkan <i>banyak</i> pilihan pada setiap langkah tetap, bukan pilihannya sendiri. Ketika memilih ketua lalu sekretaris dari sepuluh orang, himpunan calon sekretaris bergantung pada siapa yang terpilih sebagai ketua, tetapi banyaknya selalu sembilan, sehingga terdapat <span class="math inline">\(10\cdot9=90\)</span> cara.</p>
+<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
+<p>Jika dua dadu dilempar satu kali, maka dadu pertama memiliki <span class="math inline">\(6\)</span> kemungkinan dan dadu kedua memiliki <span class="math inline">\(6\)</span> kemungkinan. Jadi, banyak kejadian yang mungkin muncul adalah <span class="math inline">\(6\times 6=36.\)</span></p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p>
+<p>Dari 10 siswa SMA akan dibentuk kepengurusan yang terdiri dari satu ketua dan satu wakil ketua. Ketua dapat dipilih dalam <span class="math inline">\(10\)</span> cara, lalu wakil ketua dapat dipilih dalam <span class="math inline">\(9\)</span> cara. Jadi, banyak kepengurusan yang mungkin terbentuk adalah <span class="math inline">\(10\times 9=90.\)</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p>
+<p>Sebuah perusahaan baru memiliki dua karyawan, Sanchez dan Patel, dan menyewa satu lantai gedung yang terdiri atas 12 ruang kantor. Berapa banyak cara memberikan ruang kantor yang berbeda kepada kedua karyawan tersebut?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
-<li><p>Untuk setiap satu dari <span class="math inline">\(m\)</span> elemen domain, terdapat <span class="math inline">\(n\)</span> pilihan elemen pada kodomain sebagai hasil pemetaannya. Pilihan untuk setiap elemen domain bersifat bebas. Oleh karena itu, berdasarkan Aturan Perkalian, <span class="math display">\[\underbrace{n\cdot n\cdots n}_{m\text{ faktor}}=n^m.\]</span></p>
+<li><p>Untuk Sanchez tersedia 12 pilihan ruang kantor. Setelah satu ruang diberikan kepada Sanchez, tersisa 11 ruang yang dapat diberikan kepada Patel. Berdasarkan <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">Aturan Perkalian</a>, banyaknya cara penempatan kedua karyawan adalah <span class="math display">\[12\cdot11=132.\]</span> Jadi, terdapat <strong>132 cara</strong>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p>
+<p>Kursi-kursi dalam sebuah auditorium akan diberi label berupa satu huruf kapital dalam alfabet Inggris yang diikuti oleh sebuah bilangan bulat positif yang tidak lebih dari 100. Berapa banyak kursi paling banyak yang dapat diberi label berbeda?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Terdapat 26 pilihan huruf kapital dan 100 pilihan bilangan. Setiap pilihan huruf dapat dipasangkan dengan setiap pilihan bilangan. Berdasarkan <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">Aturan Perkalian</a>, banyak label yang dapat dibentuk adalah <span class="math display">\[26\cdot100=2600.\]</span> Jadi, paling banyak terdapat <strong>2600 kursi</strong> yang dapat diberi label berbeda.</p></li>
+</ul>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4</p><p>Misalkan suatu kejadian dapat dipecah menjadi urutan <span class="math inline">\(m\)</span> kejadian. Jika kejadian pertama dapat terjadi dalam <span class="math inline">\(n_1\)</span> cara, dan setiap kejadian pertama diikuti oleh kejadian kedua yang terjadi dalam <span class="math inline">\(n_2\)</span> cara, dan seterusnya, dan setiap kejadian ke-<span class="math inline">\((m-1)\)</span> diikuti oleh kejadian ke-<span class="math inline">\(m\)</span> yang dapat terjadi dalam <span class="math inline">\(n_m\)</span> cara, maka kejadian pertama, kedua, <span class="math inline">\(\dots\)</span>, ke<span class="math inline">\(-m\)</span> secara bersama-samam terjadi dalam <span class="math inline">\(n_1n_2\dots n_m\)</span> cara.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p>
+<p>Dari 10 mahasiswa akan dibentuk kepengurusan yang terdiri dari tiga orang berbeda, yaitu satu ketua, satu sekretaris, dan satu bendahara. Banyak kepengurusan yang mungkin terbentuk adalah <span class="math inline">\(10\times 9\times 8=720.\)</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-10">Contoh 1.10</p>
+<p>Bilangan lima-angka dibentuk dari angka <span class="math inline">\(1,2,3,4,5,6,7,8,9\)</span>. Jika angka tidak boleh berulang, maka banyak bilangan yang mungkin adalah <span class="math inline">\(9\times 8\times 7\times 6\times 5=15120\)</span>. Jika angka boleh berulang, maka banyak bilangan yang mungkin adalah <span class="math inline">\(9^5=59049\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-11">Contoh 1.11</p>
+<p>Berapa banyak fungsi yang dapat dibentuk dari suatu himpunan yang memiliki <span class="math inline">\(m\)</span> elemen ke suatu himpunan yang memiliki <span class="math inline">\(n\)</span> elemen?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Untuk setiap satu dari <span class="math inline">\(m\)</span> elemen domain, terdapat <span class="math inline">\(n\)</span> pilihan elemen pada kodomain sebagai hasil pemetaannya. Pilihan untuk setiap elemen domain bersifat bebas. Oleh karena itu, berdasarkan <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">Aturan Perkalian</a>, <span class="math display">\[\underbrace{n\cdot n\cdots n}_{m\text{ faktor}}=n^m.\]</span></p>
 <p>Jadi, banyaknya fungsi dari himpunan dengan <span class="math inline">\(m\)</span> elemen ke himpunan dengan <span class="math inline">\(n\)</span> elemen adalah <span class="math display">\[\boxed{n^m}.\]</span></p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p><p>Berapa banyak fungsi satu-satu dari suatu himpunan yang mempunyai <span class="math inline">\(m\)</span> elemen ke suatu himpunan yang mempunyai <span class="math inline">\(n\)</span> elemen?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-12">Contoh 1.12</p>
+<p>Berapa banyak fungsi satu-satu dari suatu himpunan yang mempunyai <span class="math inline">\(m\)</span> elemen ke suatu himpunan yang mempunyai <span class="math inline">\(n\)</span> elemen?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Jika <span class="math inline">\(m&gt;n\)</span>, fungsi satu-satu tidak mungkin dibentuk karena jumlah elemen domain melebihi jumlah elemen kodomain.</p></li>
-<li><p>Untuk <span class="math inline">\(m\leq n\)</span>, elemen domain pertama mempunyai <span class="math inline">\(n\)</span> pilihan. Karena fungsi harus satu-satu, elemen domain kedua hanya mempunyai <span class="math inline">\(n-1\)</span> pilihan, elemen ketiga mempunyai <span class="math inline">\(n-2\)</span> pilihan, dan seterusnya. Dengan Aturan Perkalian, <span class="math display">\[n(n-1)(n-2)\cdots(n-m+1)
+<li><p>Untuk <span class="math inline">\(m\leq n\)</span>, elemen domain pertama mempunyai <span class="math inline">\(n\)</span> pilihan. Karena fungsi harus satu-satu, elemen domain kedua hanya mempunyai <span class="math inline">\(n-1\)</span> pilihan, elemen ketiga mempunyai <span class="math inline">\(n-2\)</span> pilihan, dan seterusnya. Dengan <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">Aturan Perkalian</a>, <span class="math display">\[n(n-1)(n-2)\cdots(n-m+1)
 =
 \frac{n!}{(n-m)!}.\]</span></p>
 <p>Jadi, banyaknya fungsi satu-satu adalah <span class="math display">\[\boxed{\frac{n!}{(n-m)!}}.\]</span></p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p><p>Gunakan Aturan Perkalian untuk menentukan banyaknya subhimpunan berbeda dari suatu himpunan berhingga <span class="math inline">\(S\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-13">Contoh 1.13</p>
+<p>Gunakan <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">Aturan Perkalian</a> untuk menentukan banyaknya subhimpunan berbeda dari suatu himpunan berhingga <span class="math inline">\(S\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Misalkan <span class="math inline">\(|S|=n\)</span>. Untuk setiap elemen <span class="math inline">\(S\)</span> terdapat dua kemungkinan, yaitu elemen tersebut dipilih menjadi anggota suatu subhimpunan atau tidak dipilih. Karena terdapat <span class="math inline">\(n\)</span> elemen dan setiap elemen mempunyai dua pilihan, maka berdasarkan Aturan Perkalian terdapat <span class="math display">\[\underbrace{2\cdot2\cdots2}_{n\text{ faktor}}
 =
 2^n\]</span> subhimpunan.</p>
 <p>Karena <span class="math inline">\(n=|S|\)</span>, diperoleh <span class="math display">\[\boxed{|\mathcal{P}(S)|=2^{|S|}}.\]</span></p></li>
 </ul>
-<h2>Aturan Penjumlahan</h2>
-<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3</p><p>Jika suatu kejadian dapat diselesaikan dengan salah satu dari <span class="math inline">\(n_1\)</span> cara atau salah satu dari <span class="math inline">\(n_2\)</span> cara, di mana tidak ada satu pun dari himpunan <span class="math inline">\(n_1\)</span> cara yang sama dengan salah satu dari himpunan <span class="math inline">\(n_2\)</span> cara, maka ada <span class="math inline">\(n_1 + n_2\)</span> cara untuk melakukan kejadian tersebut.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-10">Contoh 1.10</p><p>Dalam percobaan melempar sebuah dadu, banyak sisi dadu bermata genap adalah <span class="math inline">\(3\)</span>, sedangkan banyak sisi dadu bermata ganjil prima adalah <span class="math inline">\(2\)</span>. Jadi, banyak sisi dadu bermata genap atau ganjil prima adalah <span class="math inline">\(3+2=5.\)</span></p>
+<p>Dua akibat aturan perkalian akan sering dipakai. Pertama, banyak untai biner dengan panjang <span class="math inline">\(n\)</span> adalah <span class="math inline">\(2^n\)</span>, karena setiap posisi diisi <span class="math inline">\(0\)</span> atau <span class="math inline">\(1\)</span>. Kedua, jika <span class="math inline">\(|A|=m\)</span> dan <span class="math inline">\(|B|=n\)</span>, maka banyak fungsi dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span> adalah <span class="math inline">\(n^m\)</span>, karena setiap unsur <span class="math inline">\(A\)</span> dipetakan ke salah satu dari <span class="math inline">\(n\)</span> unsur <span class="math inline">\(B\)</span>. Jika fungsinya diharuskan satu-satu, pilihan untuk unsur pertama ada <span class="math inline">\(n\)</span>, untuk unsur kedua <span class="math inline">\(n-1\)</span>, dan seterusnya, sehingga banyak fungsi satu-satu adalah
+<span class="math display">\[n(n-1)(n-2)\cdots(n-m+1)\qquad(m\le n),\]</span>
+dan tidak ada fungsi satu-satu jika <span class="math inline">\(m&gt;n\)</span>.</p>
+<h2>Aturan Pengurangan</h2>
+<p class="lead">Jika himpunan-himpunan yang digabungkan tidak saling lepas, <a class="xr" href="#md-pencacahan/teorema-1-1" title="Teorema 1.1, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan penjumlahan</a> menghitung anggota irisan lebih dari sekali dan harus dikoreksi.</p>
+<div class="box thm"><p class="lb" id="teorema-1-5">Teorema 1.5 (Aturan pengurangan)</p>
+<p>Untuk himpunan berhingga <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> berlaku
+<span class="math display">\[|A\cup B|=|A|+|B|-|A\cap B|.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-11">Contoh 1.11</p><p>Di atas meja terdapat 10 buku matematika berbeda dan 5 buku fisika berbeda. Banyak cara memilih satu buku matematika atau satu buku fisika adalah <span class="math inline">\(10+5=15.\)</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Himpunan <span class="math inline">\(A\cup B\)</span> adalah gabungan saling lepas dari <span class="math inline">\(A-B\)</span>, <span class="math inline">\(A\cap B\)</span>, dan <span class="math inline">\(B-A\)</span>. Karena <span class="math inline">\(|A|=|A-B|+|A\cap B|\)</span> dan <span class="math inline">\(|B|=|B-A|+|A\cap B|\)</span>, jumlah <span class="math inline">\(|A|+|B|\)</span> menghitung <span class="math inline">\(A\cap B\)</span> dua kali; mengurangkan <span class="math inline">\(|A\cap B|\)</span> sekali memberikan <span class="math inline">\(|A\cup B|\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-12">Contoh 1.12</p><p>Seorang anggota fakultas matematika atau seorang mahasiswa matematika akan dipilih sebagai wakil dalam sebuah komite universitas. Terdapat 37 anggota fakultas matematika dan 83 mahasiswa matematika. Tidak ada seorang pun yang sekaligus menjadi anggota fakultas dan mahasiswa.</p>
+<p>Aturan ini adalah kasus dua himpunan dari prinsip inklusi dan eksklusi, yang dibahas secara umum pada Bab 11. Bentuk lain yang sangat berguna adalah menghitung <b>komplemen</b>: jika <span class="math inline">\(A\subseteq U\)</span>, maka <span class="math inline">\(|A|=|U|-|U-A|\)</span>. Cara ini efektif untuk syarat "sedikitnya satu", karena komplemennya, yaitu "tidak ada sama sekali", biasanya mudah dihitung.</p>
+<div class="box ex"><p class="lb" id="contoh-1-14">Contoh 1.14</p>
+<p>Berapa banyak untai biner dengan panjang <span class="math inline">\(8\)</span> yang diawali <span class="math inline">\(1\)</span> atau diakhiri <span class="math inline">\(00\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(A\)</span> himpunan untai yang diawali <span class="math inline">\(1\)</span> dan <span class="math inline">\(B\)</span> himpunan untai yang diakhiri <span class="math inline">\(00\)</span>. Untai di <span class="math inline">\(A\)</span> bebas pada tujuh posisi lainnya, sehingga <span class="math inline">\(|A|=2^7=128\)</span>. Untai di <span class="math inline">\(B\)</span> bebas pada enam posisi pertama, sehingga <span class="math inline">\(|B|=2^6=64\)</span>. Untai di <span class="math inline">\(A\cap B\)</span> bebas pada lima posisi di tengah, sehingga <span class="math inline">\(|A\cap B|=2^5=32\)</span>. Jadi <span class="math inline">\(|A\cup B|=128+64-32=160\)</span>.</p>
+</details>
 </div>
-<ul>
-<li><p>Pemilihan seorang anggota fakultas dapat dilakukan dalam 37 cara, sedangkan pemilihan seorang mahasiswa dapat dilakukan dalam 83 cara. Karena kedua kelompok tersebut saling terpisah, berdasarkan Aturan Penambahan diperoleh <span class="math display">\[37+83=120.\]</span></p>
-<p>Jadi, terdapat <strong>120 pilihan</strong> wakil.</p></li>
-</ul>
-<h3>Aturan Penjumlahan Umum</h3>
-<div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4</p><p>Jika kejadian pertama dapat terjadi dalam <span class="math inline">\(n_1\)</span> cara, kejadian kedua secara terpisah dalam <span class="math inline">\(n_2\)</span> cara, dan seterusnya kejadian ke-<span class="math inline">\(m\)</span> secara terpisah dalam <span class="math inline">\(n_m\)</span> cara, maka kejadian pertama, kedua, <span class="math inline">\(\ldots\)</span>, atau ke-<span class="math inline">\(m\)</span> dapat terjadi dalam <span class="math inline">\(n_1+n_2+\cdots+n_m\)</span> cara.</p>
+<div class="box ex"><p class="lb" id="contoh-1-15">Contoh 1.15</p>
+<p>Kata sandi suatu sistem terdiri atas <span class="math inline">\(4\)</span> atau <span class="math inline">\(5\)</span> karakter. Setiap karakter adalah huruf kapital (<span class="math inline">\(26\)</span> pilihan) atau angka (<span class="math inline">\(10\)</span> pilihan), dan setiap kata sandi harus memuat sedikitnya satu angka. Berapa banyak kata sandi yang mungkin?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kata sandi dengan panjang <span class="math inline">\(4\)</span> dan panjang <span class="math inline">\(5\)</span> membentuk dua himpunan saling lepas, sehingga keduanya dapat dihitung terpisah lalu dijumlahkan. Untuk panjang <span class="math inline">\(4\)</span>, banyak untai dari <span class="math inline">\(36\)</span> karakter adalah <span class="math inline">\(36^4\)</span>, dan yang tidak memuat angka sama sekali ada <span class="math inline">\(26^4\)</span>. Jadi banyak kata sandi dengan panjang <span class="math inline">\(4\)</span> adalah
+<span class="math display">\[36^4-26^4=1\,679\,616-456\,976=1\,222\,640.\]</span>
+Dengan cara yang sama, untuk panjang <span class="math inline">\(5\)</span> terdapat <span class="math inline">\(36^5-26^5=60\,466\,176-11\,881\,376=48\,584\,800\)</span> kata sandi. Seluruhnya ada <span class="math inline">\(1\,222\,640+48\,584\,800=49\,807\,440\)</span> kata sandi.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-1-13">Contoh 1.13</p><p>Seorang mahasiswa dapat memilih sebuah proyek komputer dari salah satu dari tiga daftar. Ketiga daftar tersebut masing-masing berisi 23, 15, dan 19 proyek, dan tidak ada proyek yang muncul pada lebih dari satu daftar.</p>
+<h2>Aturan Pembagian</h2>
+<p class="lead">Kadang-kadang lebih mudah menghitung susunan yang dibedakan secara berlebihan, lalu mengoreksi pengulangan yang terjadi.</p>
+<div class="box thm"><p class="lb" id="teorema-1-6">Teorema 1.6 (Aturan pembagian)</p>
+<p>Jika himpunan berhingga <span class="math inline">\(A\)</span> dipartisi menjadi blok-blok yang masing-masing beranggotakan tepat <span class="math inline">\(d\)</span> unsur, maka banyak blok adalah <span class="math inline">\(|A|/d\)</span>. Dengan kata lain, jika suatu prosedur menghasilkan setiap hasil yang diinginkan tepat <span class="math inline">\(d\)</span> kali, maka banyak hasil yang berbeda adalah banyak keluaran prosedur dibagi <span class="math inline">\(d\)</span>.</p>
 </div>
-<ul>
-<li><p>Karena ketiga daftar saling terpisah, mahasiswa dapat memilih proyek dari daftar pertama, kedua, atau ketiga. Berdasarkan Aturan Penambahan, banyaknya pilihan proyek adalah <span class="math display">\[23+15+19=57.\]</span></p>
-<p>Jadi, terdapat <strong>57 proyek</strong> yang dapat dipilih.</p></li>
-</ul>
+<div class="box ex"><p class="lb" id="contoh-1-16">Contoh 1.16</p>
+<p>Enam orang duduk mengelilingi meja bundar. Dua susunan dianggap sama jika setiap orang memiliki tetangga kiri dan tetangga kanan yang sama. Berapa banyak susunan yang berbeda?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika kursi diberi nomor, banyak susunan adalah <span class="math inline">\(6!=720\)</span>. Setiap susunan melingkar muncul tepat <span class="math inline">\(6\)</span> kali di antara susunan bernomor tersebut, yaitu sekali untuk setiap rotasi. Menurut <a class="xr" href="#md-pencacahan/teorema-1-6" title="Teorema 1.6, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan pembagian</a>, banyak susunan melingkar adalah <span class="math inline">\(720/6=120\)</span>. <a class="xr" href="#md-permutasi" title="Matematika Diskret, Bab 2: Permutasi dan Kombinasi">Bab berikutnya</a> membahas susunan melingkar ini secara lebih umum.</p>
+</details>
+</div>
+<p>Contoh lain yang sederhana adalah banyak jabat tangan di antara <span class="math inline">\(n\)</span> orang yang masing-masing berjabat tangan satu kali dengan setiap orang lainnya. Setiap orang melakukan <span class="math inline">\(n-1\)</span> jabat tangan, sehingga hasil kali <span class="math inline">\(n(n-1)\)</span> menghitung setiap jabat tangan tepat dua kali, sekali dari setiap pihak. Jadi banyak jabat tangan adalah <span class="math inline">\(n(n-1)/2\)</span>.</p>
+<h2>Diagram Pohon</h2>
+<p class="lead">Jika banyak pilihan pada suatu langkah bergantung pada langkah sebelumnya, <a class="xr" href="#md-pencacahan/teorema-1-3" title="Teorema 1.3, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan perkalian</a> tidak dapat langsung dipakai. Diagram pohon mencatat semua kemungkinan secara sistematis.</p>
+<p>Diagram pohon dimulai dari sebuah akar. Setiap cabang dari suatu titik menyatakan satu pilihan yang mungkin pada langkah berikutnya, dan setiap lintasan dari akar ke daun menyatakan satu hasil lengkap. Banyak hasil sama dengan banyak daun.</p>
+<div class="box ex"><p class="lb" id="contoh-1-17">Contoh 1.17</p>
+<p>Berapa banyak untai biner dengan panjang <span class="math inline">\(4\)</span> yang tidak memuat dua angka <span class="math inline">\(1\)</span> berurutan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bangun pohon dengan memilih digit dari kiri ke kanan, dengan aturan bahwa setelah angka <span class="math inline">\(1\)</span> hanya boleh diikuti angka <span class="math inline">\(0\)</span>. Dari akar terdapat dua cabang, <span class="math inline">\(0\)</span> dan <span class="math inline">\(1\)</span>. Pada setiap langkah, titik berlabel <span class="math inline">\(0\)</span> bercabang dua, sedangkan titik berlabel <span class="math inline">\(1\)</span> bercabang satu. Banyak titik pada kedalaman <span class="math inline">\(1,2,3,4\)</span> adalah <span class="math inline">\(2,3,5,8\)</span>. Jadi terdapat <span class="math inline">\(8\)</span> untai, yaitu
+<span class="math display">\[0000,\ 0001,\ 0010,\ 0100,\ 0101,\ 1000,\ 1001,\ 1010.\]</span>
+Barisan <span class="math inline">\(2,3,5,8\)</span> adalah barisan Fibonacci. Pola ini akan dijelaskan dengan relasi rekurensi pada Bab 7.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-18">Contoh 1.18</p>
+<p>Dua tim bertanding dalam seri "terbaik dari lima pertandingan": tim yang pertama kali memenangkan tiga pertandingan menjadi juara, dan tidak ada hasil seri. Berapa banyak urutan hasil pertandingan yang mungkin?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hitung urutan yang dimenangkan tim <span class="math inline">\(A\)</span>; menurut simetri, banyaknya sama untuk tim <span class="math inline">\(B\)</span>. Jika <span class="math inline">\(A\)</span> juara dalam <span class="math inline">\(3\)</span> pertandingan, hanya ada urutan <span class="math inline">\(AAA\)</span>. Jika dalam <span class="math inline">\(4\)</span> pertandingan, pertandingan keempat dimenangkan <span class="math inline">\(A\)</span> dan tepat satu dari tiga pertandingan pertama dimenangkan <span class="math inline">\(B\)</span>, sehingga ada <span class="math inline">\(3\)</span> urutan. Jika dalam <span class="math inline">\(5\)</span> pertandingan, pertandingan kelima dimenangkan <span class="math inline">\(A\)</span> dan tepat dua dari empat pertandingan pertama dimenangkan <span class="math inline">\(B\)</span>, sehingga ada <span class="math inline">\(6\)</span> urutan; keenam urutan ini dapat dibaca langsung dari diagram pohon. Jadi <span class="math inline">\(A\)</span> juara dalam <span class="math inline">\(1+3+6=10\)</span> urutan, dan seluruhnya ada <span class="math inline">\(20\)</span> urutan.</p>
+</details>
+</div>
+<h2>Prinsip Bijeksi dan Prinsip Injeksi</h2>
+<p class="lead">Cara yang paling elegan untuk menghitung suatu himpunan sering kali adalah memasangkannya satu-satu dengan himpunan lain yang lebih mudah dihitung.</p>
+<div class="box thm"><p class="lb" id="teorema-1-7">Teorema 1.7 (Prinsip bijeksi dan prinsip injeksi)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> himpunan berhingga. Jika ada fungsi bijektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span>, maka <span class="math inline">\(|A|=|B|\)</span>. Jika ada fungsi injektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span>, maka <span class="math inline">\(|A|\le|B|\)</span>.</p>
+</div>
+<p>Contoh paling sederhana adalah himpunan kuasa. Setiap himpunan bagian <span class="math inline">\(S\)</span> dari <span class="math inline">\(\{1,2,\ldots,n\}\)</span> dipasangkan dengan untai biner <span class="math inline">\(b_1b_2\cdots b_n\)</span>, dengan <span class="math inline">\(b_i=1\)</span> jika <span class="math inline">\(i\in S\)</span> dan <span class="math inline">\(b_i=0\)</span> jika tidak. Pemasangan ini bijektif, sehingga himpunan dengan <span class="math inline">\(n\)</span> anggota memiliki tepat <span class="math inline">\(2^n\)</span> himpunan bagian.</p>
+<div class="box ex"><p class="lb" id="contoh-1-19">Contoh 1.19</p>
+<p>Sebuah turnamen sistem gugur diikuti <span class="math inline">\(n\)</span> tim. Pada setiap pertandingan, tim yang kalah langsung tersingkir, dan turnamen berakhir ketika tinggal satu juara. Berapa banyak pertandingan yang dimainkan?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pasangkan setiap pertandingan dengan tim yang kalah pada pertandingan tersebut. Pemasangan ini bijektif dari himpunan pertandingan ke himpunan tim yang tersingkir, karena setiap tim tersingkir tepat sekali dan setiap pertandingan menyingkirkan tepat satu tim. Semua tim kecuali juara tersingkir, sehingga banyak pertandingan adalah <span class="math inline">\(n-1\)</span>. Hasil ini tidak bergantung pada bagaimana bagan pertandingan disusun.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-20">Contoh 1.20</p>
+<p>Tunjukkan bahwa banyak himpunan bagian dari <span class="math inline">\(\{1,\ldots,n\}\)</span> yang berukuran genap sama dengan banyak himpunan bagian yang berukuran ganjil, untuk <span class="math inline">\(n\ge1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Definisikan <span class="math inline">\(f(S)=S\,\triangle\,\{1\}\)</span>, yaitu tambahkan <span class="math inline">\(1\)</span> ke <span class="math inline">\(S\)</span> jika <span class="math inline">\(1\notin S\)</span> dan buang <span class="math inline">\(1\)</span> dari <span class="math inline">\(S\)</span> jika <span class="math inline">\(1\in S\)</span>. Fungsi <span class="math inline">\(f\)</span> mengubah paritas ukuran himpunan, dan <span class="math inline">\(f(f(S))=S\)</span>, sehingga <span class="math inline">\(f\)</span> bijeksi dari himpunan bagian berukuran genap ke himpunan bagian berukuran ganjil. Menurut prinsip bijeksi keduanya sama banyak, yaitu masing-masing <span class="math inline">\(2^{n-1}\)</span>.</p>
+</details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–9</p>
-<ol start="1">
+<p class="lead">Sebanyak 28 soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Aturan penjumlahan dan aturan perkalian</p><ol start="1"><li>Sebuah menu memuat <span class="math inline">\(5\)</span> jenis makanan pembuka, <span class="math inline">\(8\)</span> makanan utama, dan <span class="math inline">\(4\)</span> hidangan penutup. Berapa banyak paket makan yang terdiri atas satu dari setiap jenis? Berapa banyak jika hidangan penutup boleh tidak dipilih?</li><li>Tentukan banyak pembagi positif dari <span class="math inline">\(10\,800\)</span>, banyak pembagi yang merupakan kuadrat sempurna, dan banyak pembagi yang habis dibagi <span class="math inline">\(6\)</span>.</li><li>Pelat nomor terdiri atas dua huruf, diikuti empat angka, diikuti satu huruf. Berapa banyak pelat nomor yang mungkin jika (a) tidak ada batasan; (b) angka-angkanya berbeda; (c) huruf-hurufnya berbeda dan angka pertama bukan <span class="math inline">\(0\)</span>?</li><li>Berapa banyak bilangan bulat di antara <span class="math inline">\(1000\)</span> dan <span class="math inline">\(9999\)</span> yang (a) semua angkanya ganjil; (b) semua angkanya berbeda; (c) habis dibagi <span class="math inline">\(5\)</span> dan semua angkanya berbeda?</li><li>Misalkan <span class="math inline">\(|A|=4\)</span> dan <span class="math inline">\(|B|=6\)</span>. Berapa banyak fungsi dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span>, fungsi satu-satu dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span>, dan fungsi dari <span class="math inline">\(B\)</span> ke <span class="math inline">\(A\)</span>?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–9: Aturan pengurangan dan komplemen</p><ol start="6"><li>Berapa banyak untai biner dengan panjang <span class="math inline">\(10\)</span> yang memuat sedikitnya satu angka <span class="math inline">\(1\)</span>? Berapa banyak yang diawali <span class="math inline">\(11\)</span> atau diakhiri <span class="math inline">\(0\)</span>?</li><li>Berapa banyak bilangan bulat positif yang kurang dari <span class="math inline">\(1000\)</span> dan habis dibagi <span class="math inline">\(7\)</span> atau <span class="math inline">\(11\)</span>?</li><li>Berapa banyak bilangan tiga angka yang memuat sedikitnya satu angka <span class="math inline">\(7\)</span>?</li><li>Kata sandi terdiri atas <span class="math inline">\(6\)</span> sampai <span class="math inline">\(8\)</span> karakter dari <span class="math inline">\(26\)</span> huruf kecil dan <span class="math inline">\(10\)</span> angka, dan harus memuat sedikitnya satu angka. Nyatakan banyak kata sandi yang mungkin dalam bentuk pangkat.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–14: Aturan pembagian dan diagram pohon</p><ol start="10"><li>Berapa banyak cara mendudukkan <span class="math inline">\(8\)</span> orang mengelilingi meja bundar jika dua susunan yang hanya berbeda rotasi dianggap sama? Berapa banyak jika dua orang tertentu harus duduk bersebelahan?</li><li>Berapa banyak cara membagi <span class="math inline">\(10\)</span> orang menjadi lima pasangan tanpa urutan? Gunakan <a class="xr" href="#md-pencacahan/teorema-1-6" title="Teorema 1.6, Matematika Diskret, Bab 1: Dasar Pencacahan">aturan pembagian</a>.</li><li>Dengan diagram pohon, tentukan banyak untai biner dengan panjang <span class="math inline">\(5\)</span> yang tidak memuat tiga angka sama yang berurutan.</li><li>Dua pemain bertanding dalam seri "terbaik dari tujuh pertandingan". Berapa banyak urutan hasil yang mungkin?</li><li>Seseorang memiliki uang Rp<span class="math inline">\(10\,000\)</span> dan setiap hari membelanjakan Rp<span class="math inline">\(2\,000\)</span>, Rp<span class="math inline">\(3\,000\)</span>, atau Rp<span class="math inline">\(5\,000\)</span> sampai uangnya habis tepat. Berapa banyak urutan pembelanjaan yang mungkin?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Prinsip bijeksi dan injeksi</p><ol start="15"><li>Buktikan dengan prinsip bijeksi bahwa banyak himpunan bagian berukuran <span class="math inline">\(k\)</span> dari himpunan berukuran <span class="math inline">\(n\)</span> sama dengan banyak himpunan bagian berukuran <span class="math inline">\(n-k\)</span>.</li><li>Tunjukkan bahwa banyak cara menulis <span class="math inline">\(n\)</span> sebagai jumlah terurut bilangan bulat positif (misalnya <span class="math inline">\(3=1+2=2+1=1+1+1=3\)</span>) adalah <span class="math inline">\(2^{n-1}\)</span>, dengan memasangkan setiap penulisan dengan sebuah himpunan bagian dari <span class="math inline">\(\{1,\ldots,n-1\}\)</span>.</li><li>Sebuah turnamen sistem gugur ganda diikuti <span class="math inline">\(n\)</span> tim: setiap tim tersingkir setelah kalah dua kali. Berapa banyak pertandingan yang paling banyak dan paling sedikit dimainkan?</li><li>Buktikan bahwa tidak ada fungsi satu-satu dari himpunan berukuran <span class="math inline">\(m\)</span> ke himpunan berukuran <span class="math inline">\(n\)</span> jika <span class="math inline">\(m&gt;n\)</span>, lalu kaitkan hasil ini dengan prinsip injeksi.</li><li>Berapa banyak relasi pada himpunan berukuran <span class="math inline">\(n\)</span>? Berapa banyak di antaranya yang refleksif? yang simetris?</li><li>Berapa banyak titik potong diagonal-diagonal sebuah segi-<span class="math inline">\(n\)</span> konveks di bagian dalamnya, jika tidak ada tiga diagonal yang berpotongan di satu titik? (Petunjuk: pasangkan setiap titik potong dengan empat titik sudut.)</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–28: Soal tambahan</p>
+<ol start="21">
 <li><p>Sebuah plat nomor mobil terdiri dari sebuah huruf, diikuti lima angka, dan diakhiri tiga huruf. Ada berapakah plat nomor mobil yang dapat dibentuk? Jika disyaratkan tidak boleh ada huruf yang sama dan tidak ada angka yang sama, ada berapakah plat nomor yang dapat dibentuk?</p></li>
 <li><p>Barisan ternair adalah barisan yang terdiri atas angka <span class="math inline">\(&quot;0,1,2&quot;\)</span>. Panjang barisan adalah banyaknya angka dalam barisan tersebut. Ada berapakah barisan ternair dengan panjang <span class="math inline">\(n\)</span>?</p></li>
 <li><p>Berapa banyak string bit berpanjang delapan yang diawali dengan bit <span class="math inline">\(1\)</span> atau diakhiri dengan dua bit <span class="math inline">\(00\)</span>?</p></li>
@@ -82,7 +194,7 @@
 <li><p>Dalam berapa cara dua perwakilan dapat dipilih sedemikian rupa sehingga satu dari jurusan matematika dan yang lainnya dari ilmu komputer?</p></li>
 <li><p>Dalam berapa cara satu perwakilan dapat dipilih yang merupakan mahasiswa jurusan matematika atau ilmu komputer?</p></li>
 </ol></li>
-<li><p>Sebuah gedung perkantoran terdiri dari <span class="math inline">\(27\)</span> lantai dan memiliki <span class="math inline">\(37\)</span> kantor di setiap lantai. Berapa banyak kantor di dalam gedung tersebut?</p></li>
+
 <li><p>Berapa banyak bilangan bulat positif kurang dari <span class="math inline">\(1000\)</span> yang:</p>
 <ol>
 <li><p>habis dibagi <span class="math inline">\(7\)</span>?</p></li>
@@ -104,3 +216,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Rujukan pada referensi utama: K. H. Rosen, <i>Discrete Mathematics and Its Applications</i>, edisi ke-8 (McGraw-Hill, 2019), Subbab 6.1; C. C. Chen dan K. M. Koh, <i>Principles and Techniques in Combinatorics</i> (World Scientific, 1992), Subbab 1.1 dan 1.5.</p>
+<!--gabung-->

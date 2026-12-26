@@ -1,56 +1,17 @@
 <p class="intro">Sistem persamaan linear muncul di hampir setiap cabang ilmu: rangkaian listrik, keseimbangan reaksi kimia, aliran lalu lintas, hingga model ekonomi. Bab ini memperkenalkan sistem persamaan linear dan cara menuliskannya sebagai matriks yang diperbesar, kemudian membahas eliminasi Gauss dan eliminasi Gauss–Jordan, yaitu metode sistematis untuk menentukan semua penyelesaiannya.</p>
-<h2>Sistem Persamaan Linear</h2>
-<h3>Persamaan Linear</h3>
-<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Persamaan Linear)</p><p>Persamaan linear dalam <span class="math inline">\(n\)</span> variabel <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> adalah persamaan yang berbentuk <span class="math display">\[\tag{1}
-            a_1x_1+a_2x_2+\dots+a_nx_n=b,\]</span> dengan <span class="math inline">\(a_1,a_2,\dots,a_n,b\)</span> konstanta dan <span class="math inline">\(a_1,a_2,\dots,a_n\)</span> tidak semuanya nol.</p>
+<h2>Pengantar Sistem Persamaan Linear</h2>
+<p class="lead">Sistem persamaan linear dapat memiliki tepat satu penyelesaian, tak hingga banyak penyelesaian, atau tidak memiliki penyelesaian.</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Persamaan dan sistem persamaan linear)</p>
+<p><b>Persamaan linear</b> dalam peubah <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> adalah persamaan berbentuk
+<span class="math display">\[a_1x_1+a_2x_2+\dots+a_nx_n=b,\]</span>
+dengan <span class="math inline">\(a_1,\dots,a_n\)</span> dan <span class="math inline">\(b\)</span> konstanta, dan <span class="math inline">\(a_i\)</span> tidak semuanya nol. Himpunan berhingga persamaan linear disebut <b>sistem persamaan linear</b> (SPL). Barisan bilangan <span class="math inline">\(s_1,\dots,s_n\)</span> disebut <b>penyelesaian</b> sistem jika substitusi <span class="math inline">\(x_i=s_i\)</span> memenuhi setiap persamaannya.</p>
 </div>
-<ul>
-<li><p>Jika <span class="math inline">\(b=0\)</span>, persamaan (1) disebut <em>persamaan linear homogen</em>.</p></li>
-<li><p><strong>Linear:</strong> <span class="math inline">\(2x-5y=1\)</span>,    <span class="math inline">\(3x_1+x_2-4x_3+2x_4=0\)</span>,    <span class="math inline">\(\frac13x+\sqrt{2}\,y-z=6\)</span>.</p></li>
-<li><p><strong>Tidak linear:</strong> <span class="math inline">\(x^2-4y=1\)</span>,    <span class="math inline">\(2x+3yz=6\)</span>,    <span class="math inline">\(x+\cos y=0\)</span>,    <span class="math inline">\(5\sqrt{x_1}-x_2=2\)</span>.</p></li>
-</ul>
-<h3>Sistem Persamaan Linear</h3>
-<ul>
-<li><p>Kumpulan berhingga persamaan linear disebut <em>sistem persamaan linear</em> (SPL).</p></li>
-<li><p>Secara umum, sistem <span class="math inline">\(m\)</span> persamaan linear dalam <span class="math inline">\(n\)</span> variabel <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> dapat dituliskan sebagai <span class="math display">\[\tag{2}
-            \begin{array}{rrcrcl}
-                a_{11}x_1&amp;{}+a_{12}x_2&amp;{}+\dots{}&amp;{}+a_{1n}x_n&amp;=&amp;b_1\\
-                a_{21}x_1&amp;{}+a_{22}x_2&amp;{}+\dots{}&amp;{}+a_{2n}x_n&amp;=&amp;b_2\\
-                \vdots\;\;&amp;\vdots\;\;&amp;&amp;\vdots\;\;&amp;&amp;\,\vdots\\
-                a_{m1}x_1&amp;{}+a_{m2}x_2&amp;{}+\dots{}&amp;{}+a_{mn}x_n&amp;=&amp;b_m
-            \end{array}\]</span></p></li>
-<li><p>Koefisien <span class="math inline">\(a_{ij}\)</span> berada pada persamaan ke-<span class="math inline">\(i\)</span> dan menjadi pengali variabel <span class="math inline">\(x_j\)</span>.</p></li>
-<li><p>SPL (2) dikatakan <em>homogen</em> apabila <span class="math inline">\(b_1=b_2=\dots=b_m=0\)</span>. Jika tidak demikian, SPL tersebut dikatakan <em>nonhomogen</em>.</p></li>
-</ul>
-<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Solusi SPL)</p><p>Barisan bilangan <span class="math inline">\(s_1,s_2,\dots,s_n\)</span> disebut <em>solusi</em> SPL (2) jika substitusi <span class="math inline">\(x_1=s_1\)</span>, <span class="math inline">\(x_2=s_2\)</span>, …, <span class="math inline">\(x_n=s_n\)</span> membuat setiap persamaan dalam SPL tersebut bernilai benar.</p>
+<p>Persamaan linear tidak memuat hasil kali atau akar peubah, dan peubahnya tidak muncul sebagai argumen fungsi trigonometri, logaritma, atau eksponensial. Jadi <span class="math inline">\(3x-2y+z=7\)</span> linear, sedangkan <span class="math inline">\(xy=1\)</span>, <span class="math inline">\(\sqrt x+y=2\)</span>, dan <span class="math inline">\(\sin x+y=0\)</span> tidak. Jika <span class="math inline">\(b=0\)</span>, persamaannya disebut <b>homogen</b>.</p>
+<p>Untuk dua persamaan dalam dua peubah, setiap persamaan menyatakan sebuah garis di bidang, dan penyelesaian sistem adalah titik potong kedua garis. Ada tepat tiga kemungkinan: kedua garis berpotongan di satu titik, sejajar dan tidak berpotongan, atau berimpit.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/al01-1.svg" alt="Tiga panel: dua garis berpotongan di satu titik, dua garis sejajar, dan dua garis berimpit"><figcaption>Tiga kemungkinan banyaknya penyelesaian sistem dua persamaan linear dua peubah.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Banyaknya penyelesaian)</p>
+<p>Setiap sistem persamaan linear memiliki tepat satu penyelesaian, tak hingga banyak penyelesaian, atau tidak memiliki penyelesaian.</p>
 </div>
-<ul>
-<li><p>Solusi SPL dalam <span class="math inline">\(n\)</span> variabel dapat dituliskan sebagai <span class="math inline">\((s_1,s_2,\dots,s_n)\)</span>.</p></li>
-<li><p>SPL yang mempunyai solusi disebut SPL yang <strong>konsisten</strong>.</p></li>
-<li><p>SPL yang tidak mempunyai solusi disebut SPL yang <strong>tidak konsisten</strong> atau <strong>inkonsisten</strong>.</p></li>
-<li><p>Contoh: <span class="math inline">\((2,1)\)</span> adalah solusi dari <span class="math inline">\(x+y=3\)</span> dan <span class="math inline">\(x-y=1\)</span>, sedangkan <span class="math inline">\((3,0)\)</span> bukan solusi karena hanya memenuhi persamaan pertama.</p></li>
-</ul>
-<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1</p><p>Setiap SPL mempunyai tepat satu dari tiga kemungkinan berikut: <strong>satu solusi</strong>, <strong>tak hingga banyak solusi</strong>, atau <strong>tidak ada solusi</strong>.</p>
-</div>
-<p>Untuk SPL dua persamaan dalam dua variabel, <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} ax &amp; {}+by &amp; {=} &amp; c\\ dx &amp; {}+ey &amp; {=} &amp; f \end{array}}\]</span> setiap persamaan menyatakan sebuah garis pada bidang, sehingga</p>
-<ul>
-<li><p>dua garis berpotongan di satu titik <span class="math inline">\(\Rightarrow\)</span> satu solusi;</p></li>
-<li><p>dua garis sejajar (dan berbeda) <span class="math inline">\(\Rightarrow\)</span> tidak ada solusi;</p></li>
-<li><p>dua garis berimpit <span class="math inline">\(\Rightarrow\)</span> tak hingga banyak solusi.</p></li>
-</ul>
-<h3>Tafsiran Geometris: Dua Variabel</h3>
-<p><strong>Satu solusi</strong><br />
-<span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} x&amp;{}+y&amp; {=} &amp;3\\ x&amp;{}-y&amp; {=} &amp;1\end{array}}\]</span><br />
-<img class="tz" width="169" src="fig/pal01-009.svg" alt="Ilustrasi" loading="lazy"><br />
-Garis berpotongan di <span class="math inline">\((2,1)\)</span></p>
-<p><strong>Tidak ada solusi</strong><br />
-<span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} x&amp;{}+y&amp; {=} &amp;1\\ 2x&amp;{}+2y&amp; {=} &amp;6\end{array}}\]</span><br />
-<img class="tz" width="169" src="fig/pal01-010.svg" alt="Ilustrasi" loading="lazy"><br />
-Garis sejajar; eliminasi memberi <span class="math inline">\(0=4\)</span></p>
-<p><strong>Tak hingga solusi</strong><br />
-<span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} x&amp;{}+y&amp; {=} &amp;2\\ 2x&amp;{}+2y&amp; {=} &amp;4\end{array}}\]</span><br />
-<img class="tz" width="169" src="fig/pal01-011.svg" alt="Ilustrasi" loading="lazy"><br />
-Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <h3>Tafsiran Geometris: Tiga Variabel</h3>
 <p>Persamaan <span class="math inline">\(ax+by+cz=d\)</span> menyatakan sebuah bidang di ruang. Kedudukan tiga bidang:</p>
 <p><img class="tz" width="105" src="fig/pal01-001.svg" alt="Ilustrasi" loading="lazy"> <strong>Tidak ada solusi</strong>: tiga bidang sejajar</p>
@@ -61,57 +22,32 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <p>   <img class="tz" width="105" src="fig/pal01-006.svg" alt="Ilustrasi" loading="lazy"> <strong>Tak hingga solusi</strong>: berpotongan di satu garis</p>
 <p>   <img class="tz" width="105" src="fig/pal01-007.svg" alt="Ilustrasi" loading="lazy"> <strong>Tak hingga solusi</strong>: ketiganya berimpit</p>
 <p>   <img class="tz" width="105" src="fig/pal01-008.svg" alt="Ilustrasi" loading="lazy"> <strong>Tak hingga solusi</strong>: dua berimpit (mendatar)</p>
-<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p><p>Tentukan semua solusi dari persamaan <span class="math inline">\(x-2y+3z=4\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p>Tentukan semua solusi dari persamaan <span class="math inline">\(x-2y+3z=4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Nyatakan <span class="math inline">\(x\)</span> dalam dua variabel lainnya: <span class="math inline">\(x=4+2y-3z\)</span>.</p></li>
 <li><p>Nilai <span class="math inline">\(y\)</span> dan <span class="math inline">\(z\)</span> boleh dipilih sebarang. Misalkan <span class="math inline">\(y=r\)</span> dan <span class="math inline">\(z=s\)</span>, dengan <span class="math inline">\(r,s\in\mathbb{R}\)</span>. Bilangan <span class="math inline">\(r\)</span> dan <span class="math inline">\(s\)</span> disebut <em>parameter</em>.</p></li>
 <li><p>Himpunan semua solusinya dinyatakan oleh <em>persamaan parametrik</em> <span class="math display">\[x=4+2r-3s,\qquad y=r,\qquad z=s.\]</span></p></li>
 <li><p>Solusi khusus diperoleh dengan memberi nilai pada parameter. Misalnya, <span class="math inline">\(r=1\)</span> dan <span class="math inline">\(s=0\)</span> memberikan solusi <span class="math inline">\((6,1,0)\)</span>.</p></li>
 </ul>
-<h2>Matriks yang Diperluas dan OBE</h2>
-<h3>Matriks yang Diperluas</h3>
-<ul>
-<li><p>SPL (2) dapat dituliskan lebih singkat dengan hanya mencatat koefisien dan konstantanya: <span class="math display">\[\tag{3}
-            \left(\begin{array}{cccc|c}
-                a_{11}&amp;a_{12}&amp;\dots&amp;a_{1n}&amp;b_1\\
-                a_{21}&amp;a_{22}&amp;\dots&amp;a_{2n}&amp;b_2\\
-                \vdots&amp;\vdots&amp;&amp;\vdots&amp;\vdots\\
-                a_{m1}&amp;a_{m2}&amp;\dots&amp;a_{mn}&amp;b_m
-            \end{array}\right).\]</span></p></li>
-<li><p>Matriks (3) disebut <em>matriks yang diperluas</em> (<em>augmented matrix</em>, matriks yang diperbesar) untuk SPL (2).</p></li>
-<li><p>Baris ke-<span class="math inline">\(i\)</span> memuat persamaan ke-<span class="math inline">\(i\)</span>, kolom ke-<span class="math inline">\(j\)</span> memuat koefisien <span class="math inline">\(x_j\)</span>, dan kolom terakhir memuat konstanta.</p></li>
-<li><p>Sebelum menyusun matriksnya, tuliskan variabel dengan urutan yang sama pada setiap persamaan. Variabel yang tidak muncul diberi koefisien <span class="math inline">\(0\)</span>.</p></li>
-</ul>
-<h3>Matriks yang Diperluas: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p><p>Tentukan matriks yang diperluas dari SPL berikut. <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ 2x_1&amp;{}+3x_2&amp;{}+x_3&amp; {=} &amp;3\\ x_1&amp;{}-x_2&amp;{}-2x_3&amp; {=} &amp;-6\end{array}}\]</span></p>
+</details>
 </div>
+<p>Sistem yang memiliki paling sedikit satu penyelesaian disebut <b>konsisten</b>, dan sistem yang tidak memiliki penyelesaian disebut <b>tak konsisten</b>. Teorema ini dibuktikan pada <a class="xr" href="#al-invers" title="Aljabar Linear Elementer, Bab 3: Invers Matriks">bab Invers Matriks</a>.</p>
+<p>Sistem <span class="math inline">\(m\)</span> persamaan dalam <span class="math inline">\(n\)</span> peubah dapat diringkas dengan <b>matriks yang diperbesar</b>, yaitu tabel koefisien dan konstanta. Sistem
+<span class="math display">\[\begin{aligned}x_1+2x_2-x_3&amp;=2\\2x_1+5x_2+x_3&amp;=15\\-x_1+x_2+4x_3&amp;=13\end{aligned}\qquad\text{ditulis}\qquad\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;2\\2&amp;5&amp;1&amp;15\\-1&amp;1&amp;4&amp;13\end{array}\right].\]</span></p>
+<p>Ada tiga <b>operasi baris elementer</b> yang tidak mengubah himpunan penyelesaian sistem:</p>
+<ol><li>mengalikan sebuah baris dengan konstanta tak nol;</li><li>menukar dua baris;</li><li>menambahkan kelipatan sebuah baris ke baris lain.</li></ol>
+<p>Ketiga operasi ini bersesuaian dengan operasi pada persamaan yang dipelajari di sekolah, dan masing-masing dapat dibalik dengan operasi sejenis.</p>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Tentukan matriks yang diperluas dari SPL berikut. <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ 2x_1&amp;{}+3x_2&amp;{}+x_3&amp; {=} &amp;3\\ x_1&amp;{}-x_2&amp;{}-2x_3&amp; {=} &amp;-6\end{array}}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Matriks yang diperluas untuk SPL tersebut adalah <span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 2&amp;3&amp;1&amp;3\\ 1&amp;-1&amp;-2&amp;-6\end{array}\right).\]</span></p>
-<h3>Operasi Baris Elementer (OBE)</h3>
-<p>Tiga operasi aljabar pada SPL bersesuaian dengan tiga operasi pada baris matriks yang diperluas.</p>
-<div class="box blk">
-<p><strong>Metode eliminasi (persamaan)</strong></p>
-<ol>
-<li><p>Menukar dua persamaan.</p></li>
-<li><p>Mengalikan suatu persamaan dengan konstanta tak nol.</p></li>
-<li><p>Menambahkan kelipatan suatu persamaan ke persamaan lain.</p></li>
-</ol>
+</details>
 </div>
-<div class="box blk">
-<p><strong>Metode OBE (baris)</strong></p>
-<ol>
-<li><p>Menukar dua baris: <span class="math inline">\(b_i\leftrightarrow b_j\)</span>.</p></li>
-<li><p>Mengalikan suatu baris dengan konstanta tak nol: <span class="math inline">\(k\,b_i\)</span>, <span class="math inline">\(k\neq0\)</span>.</p></li>
-<li><p>Menambahkan kelipatan suatu baris ke baris lain: <span class="math inline">\(b_i+k\,b_j\)</span>.</p></li>
-</ol>
-</div>
-<ul>
-<li><p>Pada notasi <span class="math inline">\(b_i+k\,b_j\)</span>, baris yang berubah adalah baris ke-<span class="math inline">\(i\)</span>.</p></li>
-<li><p>Ketiga operasi tersebut tidak mengubah himpunan solusi SPL.</p></li>
-</ul>
-<h3>Operasi Baris Elementer: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p><p>Selesaikan SPL <span class="math inline">\(\;2x+3y=4,\;\;-x+2y=6\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Selesaikan SPL <span class="math inline">\(\;2x+3y=4,\;\;-x+2y=6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><strong>Eliminasi</strong> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} 2x&amp;{}+3y&amp; {=} &amp;4\\ -x&amp;{}+2y&amp; {=} &amp;6\end{array}}\]</span> Persamaan kedua dikalikan <span class="math inline">\(2\)</span>, lalu ditambah persamaan pertama: <span class="math display">\[7y=16\;\Rightarrow\; y=\tfrac{16}{7}.\]</span> Akibatnya <span class="math inline">\(x=2y-6=-\tfrac{10}{7}\)</span>.</p>
 <p><strong>OBE</strong> <span class="math display">\[\begin{aligned}
                 \left(\begin{array}{rr|r} 2&amp;3&amp;4\\ -1&amp;2&amp;6\end{array}\right)
@@ -123,7 +59,11 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
                 \left(\begin{array}{rr|r} 1&amp;0&amp;-\frac{10}{7}\\[2pt] 0&amp;1&amp;\frac{16}{7}\end{array}\right)
             
 \end{aligned}\]</span></p>
-<h2>Metode Eliminasi Gauss dan Gauss-Jordan</h2>
+</details>
+</div>
+<h2>Eliminasi Gauss dan Gauss–Jordan</h2>
+<p class="lead">Setiap matriks dapat direduksi menjadi bentuk eselon baris, dan dari bentuk itu penyelesaian sistem langsung terbaca.</p>
+<h3>Metode Eliminasi Gauss dan Gauss-Jordan</h3>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <figure class="tzf"><img class="tz" width="652" src="fig/pal01-012.svg" alt="Ilustrasi" loading="lazy"></figure>
 <ul>
@@ -131,18 +71,11 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <li><p>Jalur bawah disebut metode <strong>eliminasi Gauss-Jordan</strong>.</p></li>
 </ul>
 </details>
-<h3>Matriks Eselon Baris dan Eselon Baris Tereduksi</h3>
-<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3</p><p>Suatu matriks berbentuk <strong>eselon baris tereduksi</strong> jika memenuhi empat sifat berikut.</p>
-<ol>
-<li><p>Jika suatu baris tidak seluruhnya nol, maka bilangan tak nol pertama pada baris itu adalah <span class="math inline">\(1\)</span>, yang disebut <em><span class="math inline">\(1\)</span> utama</em> (<em>pivot</em>).</p></li>
-<li><p>Baris-baris yang seluruhnya nol dikelompokkan di bagian bawah matriks.</p></li>
-<li><p>Pada dua baris tak nol yang berurutan, <span class="math inline">\(1\)</span> utama di baris yang lebih bawah terletak lebih ke kanan daripada <span class="math inline">\(1\)</span> utama di baris atasnya.</p></li>
-<li><p>Setiap kolom yang memuat <span class="math inline">\(1\)</span> utama mempunyai entri nol di tempat lainnya.</p></li>
-</ol>
-<p>Matriks yang memenuhi sifat 1–3 berbentuk <strong>eselon baris</strong>.</p>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Bentuk eselon baris)</p>
+<p>Matriks berada dalam <b>bentuk eselon baris</b> jika</p><ol><li>baris yang seluruhnya nol (jika ada) terletak di bagian bawah;</li><li>pada setiap baris tak nol, entri tak nol pertama adalah 1, yang disebut <b>satu utama</b>;</li><li>satu utama pada baris yang lebih bawah terletak lebih ke kanan daripada satu utama pada baris di atasnya.</li></ol>
+<p>Jika selain itu setiap kolom yang memuat satu utama bernilai nol di semua entri lainnya, matriks itu berada dalam <b>bentuk eselon baris tereduksi</b>.</p>
 </div>
-<p>Jadi, setiap matriks eselon baris tereduksi juga berbentuk eselon baris, tetapi tidak sebaliknya.</p>
-<h3>Bentuk Eselon: Contoh</h3>
+<h3>Bentuk Eselon</h3>
 <ul>
 <li><p><strong>Bentuk eselon baris tereduksi</strong> <span class="math display">\[\left(\begin{array}{rrrr} 1&amp;0&amp;0&amp;4\\ 0&amp;1&amp;0&amp;7\\ 0&amp;0&amp;1&amp;-1\end{array}\right),\quad
           \begin{pmatrix} 1&amp;0&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix},\quad
@@ -172,10 +105,11 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <li><p>Bentuk eselon baris <strong>tidak tunggal</strong>, karena bergantung pada urutan OBE yang dipakai.</p></li>
 <li><p>Semua bentuk eselon baris dari <span class="math inline">\(A\)</span> mempunyai banyak baris nol yang sama, dan <span class="math inline">\(1\)</span> utamanya selalu berada pada posisi yang sama. Posisi itu disebut <em>posisi pivot</em>, dan kolom yang memuatnya disebut <em>kolom pivot</em> dari <span class="math inline">\(A\)</span>.</p></li>
 </ol>
-<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p><p>Dua bentuk eselon baris dari <span class="math inline">\(\begin{pmatrix} 1&amp;2\\ 1&amp;3\end{pmatrix}\)</span> dengan posisi pivot yang sama: <span class="math display">\[\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}\ \text{melalui } b_2-b_1,\qquad
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Dua bentuk eselon baris dari <span class="math inline">\(\begin{pmatrix} 1&amp;2\\ 1&amp;3\end{pmatrix}\)</span> dengan posisi pivot yang sama: <span class="math display">\[\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}\ \text{melalui } b_2-b_1,\qquad
           \begin{pmatrix} 1&amp;3\\ 0&amp;1\end{pmatrix}\ \text{melalui } b_1\leftrightarrow b_2,\; b_2-b_1,\; -b_2.\]</span></p>
 </div>
-<h3>Langkah Metode Eliminasi (1/5)</h3>
+<h3>Langkah Metode Eliminasi</h3>
 <p>Langkah berikut mereduksi sebarang matriks ke bentuk eselon baris (tereduksi).</p>
 <dl>
 <dt>Langkah 1.</dt>
@@ -187,7 +121,6 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <p>Jika perlu, tukar baris paling atas dengan baris lain agar puncak kolom itu tak nol. <span class="math display">\[\;\xrightarrow{\substack{b_1\leftrightarrow b_2}}\;\left(\begin{array}{rrrrrr} 2&amp;4&amp;-10&amp;6&amp;12&amp;28\\ 0&amp;0&amp;-2&amp;0&amp;7&amp;12\\ 2&amp;4&amp;-5&amp;6&amp;-5&amp;-1\end{array}\right)\]</span></p>
 </dd>
 </dl>
-<h3>Langkah Metode Eliminasi (2/5)</h3>
 <dl>
 <dt>Langkah 3.</dt>
 <dd>
@@ -198,7 +131,6 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <p>Tambahkan kelipatan yang sesuai dari baris paling atas ke baris-baris di bawahnya sehingga semua entri di bawah <span class="math inline">\(1\)</span> utama menjadi nol. <span class="math display">\[\;\xrightarrow{\substack{b_3-2b_1}}\;\left(\begin{array}{rrrrrr} \textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;-5&amp;3&amp;6&amp;14\\ 0&amp;0&amp;-2&amp;0&amp;7&amp;12\\ 0&amp;0&amp;5&amp;0&amp;-17&amp;-29\end{array}\right)\]</span></p>
 </dd>
 </dl>
-<h3>Langkah Metode Eliminasi (3/5)</h3>
 <dl>
 <dt>Langkah 5.</dt>
 <dd>
@@ -215,7 +147,6 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
         \left(\begin{array}{rrrrrr} 1&amp;2&amp;-5&amp;3&amp;6&amp;14\\ 0&amp;0&amp;1&amp;0&amp;-\frac72&amp;-6\\ 0&amp;0&amp;0&amp;0&amp;1&amp;2\end{array}\right)
     
 \end{aligned}\]</span> Matriks terakhir sudah berbentuk <strong>eselon baris</strong>. Untuk memperoleh bentuk eselon baris tereduksi, diperlukan satu langkah tambahan.</p>
-<h3>Langkah Metode Eliminasi (4/5)</h3>
 <dl>
 <dt>Langkah 6.</dt>
 <dd>
@@ -230,22 +161,21 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
         \left(\begin{array}{rrrrrr} \textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0&amp;3&amp;0&amp;7\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;0&amp;1\\ 0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;2\end{array}\right)
     
 \end{aligned}\]</span> Matriks terakhir berbentuk <strong>eselon baris tereduksi</strong>. Posisi pivotnya ada pada kolom 1, 3, dan 5.</p>
-<h3>Langkah Metode Eliminasi (5/5)</h3>
 <ul>
 <li><p>Prosedur sampai langkah 5 menghasilkan bentuk eselon baris dan disebut <strong>metode eliminasi Gauss</strong>. Solusi SPL kemudian dicari dengan <em>substitusi balik</em>.</p></li>
 <li><p>Prosedur sampai langkah 6 menghasilkan bentuk eselon baris tereduksi dan disebut <strong>metode eliminasi Gauss-Jordan</strong>. Solusi SPL dapat dibaca langsung.</p></li>
 <li><p>Langkah 1–5 disebut <em>fase maju</em> (membuat nol di bawah <span class="math inline">\(1\)</span> utama), sedangkan langkah 6 disebut <em>fase mundur</em> (membuat nol di atas <span class="math inline">\(1\)</span> utama).</p></li>
 </ul>
-<h3>Eliminasi dan OBE Berdampingan (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p><p>Selesaikan SPL <span class="math inline patah">\(\;x_1+x_2+x_3=2,\allowbreak \;\; 2x_1+3x_2+x_3=3,\allowbreak \;\; x_1-x_2-2x_3=-6\)</span>.</p>
-</div>
+<p>Peubah yang bersesuaian dengan kolom satu utama disebut <b>peubah utama</b>, dan peubah lainnya disebut <b>peubah bebas</b>. Jika sistem konsisten, peubah bebas dapat diberi nilai sebarang (parameter), dan peubah utama dinyatakan dengan parameter tersebut.</p>
+<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1+x_2+x_3=2,\allowbreak \;\; 2x_1+3x_2+x_3=3,\allowbreak \;\; x_1-x_2-2x_3=-6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><strong>Metode eliminasi</strong> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ 2x_1&amp;{}+3x_2&amp;{}+x_3&amp; {=} &amp;3\\ x_1&amp;{}-x_2&amp;{}-2x_3&amp; {=} &amp;-6\end{array}}\]</span> <span> Pers. 2 <span class="math inline">\(-\,2\,\)</span>pers. 1  dan  pers. 3 <span class="math inline">\(-\)</span> pers. 1:</span> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ &amp;x_2&amp;{}-x_3&amp; {=} &amp;-1\\ &amp;-2x_2&amp;{}-3x_3&amp; {=} &amp;-8\end{array}}\]</span></p>
 <div style="color:#9C7A1C">
 <hr />
 </div>
 <p><strong>Metode OBE</strong> <span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 2&amp;3&amp;1&amp;3\\ 1&amp;-1&amp;-2&amp;-6\end{array}\right)\]</span></p>
 <p><span class="math display">\[\;\xrightarrow{\substack{b_2-2b_1\\ b_3-b_1}}\;\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 0&amp;1&amp;-1&amp;-1\\ 0&amp;-2&amp;-3&amp;-8\end{array}\right)\]</span></p>
-<h3>Eliminasi dan OBE Berdampingan (2/2)</h3>
 <p><strong>Metode eliminasi</strong> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;&amp;{}+2x_3&amp; {=} &amp;3\\ &amp;x_2&amp;{}-x_3&amp; {=} &amp;-1\\ &amp;&amp;-5x_3&amp; {=} &amp;-10\end{array}}\]</span></p>
 <p><span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;&amp;{}+2x_3&amp; {=} &amp;3\\ &amp;x_2&amp;{}-x_3&amp; {=} &amp;-1\\ &amp;&amp;x_3&amp; {=} &amp;2\end{array}}\]</span></p>
 <p><span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;\phantom{{}+x_2}&amp;\phantom{{}+2x_3}&amp; {=} &amp;-1\\ &amp;x_2&amp;&amp; {=} &amp;1\\ &amp;&amp;x_3&amp; {=} &amp;2\end{array}}\]</span></p>
@@ -256,9 +186,11 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
 <p><span class="math display">\[\;\xrightarrow{\substack{-\frac15 b_3}}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;2&amp;3\\ 0&amp;1&amp;-1&amp;-1\\ 0&amp;0&amp;1&amp;2\end{array}\right)\]</span></p>
 <p><span class="math display">\[\;\xrightarrow{\substack{b_1-2b_3\\ b_2+b_3}}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;-1\\ 0&amp;1&amp;0&amp;1\\ 0&amp;0&amp;1&amp;2\end{array}\right)\]</span></p>
 <p>Jadi, solusinya adalah <span class="math inline">\(x_1=-1,\; x_2=1,\; x_3=2\)</span>.</p>
-<h3>Eliminasi Gauss-Jordan: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p><p>Selesaikan SPL <span class="math inline patah">\(\;x_1-2x_2+4x_3=12,\allowbreak \;\; 2x_1-x_2+5x_3=18,\allowbreak \;\; -x_1+3x_2-3x_3=-8\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1-2x_2+4x_3=12,\allowbreak \;\; 2x_1-x_2+5x_3=18,\allowbreak \;\; -x_1+3x_2-3x_3=-8\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}
         \left(\begin{array}{rrr|r} 1&amp;-2&amp;4&amp;12\\ 2&amp;-1&amp;5&amp;18\\ -1&amp;3&amp;-3&amp;-8\end{array}\right)
         &amp;\;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
@@ -274,35 +206,49 @@ Garis berimpit; <span class="math inline">\(x=2-t,\ y=t\)</span></p>
         \quad\Rightarrow\quad x_1=2,\; x_2=1,\; x_3=3
     
 \end{aligned}\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p><p>Matriks berikut adalah hasil OBE dari matriks yang diperluas. Tentukan solusi SPL-nya. <span class="math display">\[\text{(a)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;5\\ 0&amp;1&amp;0&amp;-2\\ 0&amp;0&amp;1&amp;4\end{array}\right)\qquad\qquad
-          \text{(b)}\;\left(\begin{array}{rrrr|r} 1&amp;0&amp;0&amp;4&amp;-1\\ 0&amp;1&amp;0&amp;2&amp;6\\ 0&amp;0&amp;1&amp;3&amp;2\end{array}\right)\]</span></p>
+</details>
 </div>
+<p><b>Eliminasi Gauss</b> mereduksi matriks yang diperbesar menjadi bentuk eselon baris, lalu menyelesaikan sistem dengan substitusi mundur. <b>Eliminasi Gauss–Jordan</b> melanjutkan reduksi sampai bentuk eselon baris tereduksi, sehingga penyelesaian dapat dibaca langsung. Langkah-langkahnya:</p>
+<ol><li>tentukan kolom tak nol paling kiri;</li><li>jika perlu, tukar baris agar entri teratas kolom itu tak nol, lalu jadikan entri itu 1;</li><li>nolkan semua entri di bawahnya dengan menambahkan kelipatan baris teratas;</li><li>tutup baris teratas dan ulangi untuk submatriks yang tersisa sampai diperoleh bentuk eselon baris;</li><li>(Gauss–Jordan) mulai dari baris tak nol terbawah, nolkan entri di atas setiap satu utama.</li></ol>
+<p>Bentuk eselon baris sebuah matriks tidak tunggal, tetapi <b>bentuk eselon baris tereduksinya tunggal</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p>
+<p>Matriks berikut adalah hasil OBE dari matriks yang diperluas. Tentukan solusi SPL-nya. <span class="math display">\[\text{(a)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;5\\ 0&amp;1&amp;0&amp;-2\\ 0&amp;0&amp;1&amp;4\end{array}\right)\qquad\qquad
+          \text{(b)}\;\left(\begin{array}{rrrr|r} 1&amp;0&amp;0&amp;4&amp;-1\\ 0&amp;1&amp;0&amp;2&amp;6\\ 0&amp;0&amp;1&amp;3&amp;2\end{array}\right)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Solusinya tunggal, yaitu <span class="math inline">\(x=5\)</span>, <span class="math inline">\(y=-2\)</span>, <span class="math inline">\(z=4\)</span>.</p></li>
 <li><p>SPL-nya adalah <span class="math inline">\(x_1+4x_4=-1,\; x_2+2x_4=6,\; x_3+3x_4=2\)</span>. Variabel <span class="math inline">\(x_1,x_2,x_3\)</span> yang bersesuaian dengan <span class="math inline">\(1\)</span> utama disebut <strong>peubah utama</strong>, sedangkan <span class="math inline">\(x_4\)</span> disebut <strong>peubah bebas</strong>. Dengan <span class="math inline">\(x_4=t\)</span>, solusinya adalah <span class="math display">\[x_1=-1-4t,\quad x_2=6-2t,\quad x_3=2-3t,\quad x_4=t.\]</span></p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p><p>Tentukan solusi SPL jika hasil OBE-nya adalah <span class="math display">\[\left(\begin{array}{rrrrr|r} 1&amp;6&amp;0&amp;0&amp;4&amp;-2\\ 0&amp;0&amp;1&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;1&amp;5&amp;2\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p>
+<p>Tentukan solusi SPL jika hasil OBE-nya adalah <span class="math display">\[\left(\begin{array}{rrrrr|r} 1&amp;6&amp;0&amp;0&amp;4&amp;-2\\ 0&amp;0&amp;1&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;1&amp;5&amp;2\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Baris terakhir menyatakan <span class="math inline">\(0=0\)</span>, sehingga dapat diabaikan. SPL-nya adalah <span class="math display">\[x_1+6x_2+4x_5=-2,\qquad x_3+3x_5=1,\qquad x_4+5x_5=2.\]</span></p></li>
 <li><p>Peubah utama: <span class="math inline">\(x_1,x_3,x_4\)</span>. Peubah bebas: <span class="math inline">\(x_2,x_5\)</span>. Jadi, <span class="math display">\[x_1=-2-6x_2-4x_5,\qquad x_3=1-3x_5,\qquad x_4=2-5x_5.\]</span></p></li>
 <li><p>Dengan <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_5=t\)</span>, solusinya adalah <span class="math display">\[x_1=-2-6s-4t,\quad x_2=s,\quad x_3=1-3t,\quad x_4=2-5t,\quad x_5=t.\]</span></p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p><p><span class="math display">\[\text{(a)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;0\\ 0&amp;1&amp;2&amp;0\\ 0&amp;0&amp;0&amp;1\end{array}\right)\qquad\qquad
-          \text{(b)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;5\\ 0&amp;0&amp;1&amp;3\\ 0&amp;0&amp;0&amp;0\end{array}\right)\]</span></p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p>
+<p><span class="math display">\[\text{(a)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;0\\ 0&amp;1&amp;2&amp;0\\ 0&amp;0&amp;0&amp;1\end{array}\right)\qquad\qquad
+          \text{(b)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;5\\ 0&amp;0&amp;1&amp;3\\ 0&amp;0&amp;0&amp;0\end{array}\right)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Baris terakhir menyatakan <span class="math inline">\(0x_1+0x_2+0x_3=1\)</span>. Tidak ada <span class="math inline">\(x_1,x_2,x_3\)</span> yang memenuhi persamaan ini, sehingga SPL tersebut <strong>tidak mempunyai solusi</strong>.</p></li>
 <li><p>Kolom kedua tidak memuat <span class="math inline">\(1\)</span> utama, sehingga <span class="math inline">\(x_2\)</span> adalah peubah bebas. Solusinya adalah <span class="math inline">\(x_1=5\)</span>, <span class="math inline">\(x_2=r\)</span>, <span class="math inline">\(x_3=3\)</span>, dengan <span class="math inline">\(r\in\mathbb{R}\)</span>.</p></li>
 </ul>
+</details>
+</div>
 <div class="box blk">
 <p><strong>Tanda SPL tidak konsisten</strong></p>
 <p>SPL tidak konsisten tepat ketika bentuk eselon baris dari matriks yang diperluas memuat <span class="math inline">\(1\)</span> utama di kolom terakhir.</p>
 </div>
-<h3>Beberapa SPL dengan Koefisien Sama</h3>
-<div class="box ex"><p class="lb" id="contoh-1-10">Contoh 1.10</p><p>Selesaikan ketiga SPL <span class="math inline patah">\(\;x_1-x_2+3x_3=b_1,\allowbreak \;\; 2x_1-x_2+4x_3=b_2,\allowbreak \;\; -x_1+2x_2-4x_3=b_3\)</span><br />
+<div class="box ex"><p class="lb" id="contoh-1-10">Contoh 1.10</p>
+<p>Selesaikan ketiga SPL <span class="math inline patah">\(\;x_1-x_2+3x_3=b_1,\allowbreak \;\; 2x_1-x_2+4x_3=b_2,\allowbreak \;\; -x_1+2x_2-4x_3=b_3\)</span><br />
 untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class="math inline">\((0,1,2)\)</span>, dan <span class="math inline">\((3,3,-4)\)</span>.</p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena matriks koefisiennya sama, ketiga SPL dapat direduksi sekaligus. <span class="math display">\[\begin{aligned}
         &amp;\left(\begin{array}{rrr|r|r|r} 1&amp;-1&amp;3&amp;8&amp;0&amp;3\\ 2&amp;-1&amp;4&amp;11&amp;1&amp;3\\ -1&amp;2&amp;-4&amp;-11&amp;2&amp;-4\end{array}\right)
         \;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
@@ -313,20 +259,21 @@ untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class
         \left(\begin{array}{rrr|r|r|r} 1&amp;0&amp;0&amp;1&amp;0&amp;-2\\ 0&amp;1&amp;0&amp;-1&amp;3&amp;1\\ 0&amp;0&amp;1&amp;2&amp;1&amp;2\end{array}\right)
     
 \end{aligned}\]</span> Solusinya berturut-turut adalah <span class="math inline">\((1,-1,2)\)</span>, <span class="math inline">\((0,3,1)\)</span>, dan <span class="math inline">\((-2,1,2)\)</span>.</p>
-<h3>SPL dengan Enam Variabel</h3>
-<div class="box ex"><p class="lb" id="contoh-1-11">Contoh 1.11</p><p>Selesaikan SPL berikut. <span class="math display">\[\tag{4}
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-11">Contoh 1.11</p>
+<p>Selesaikan SPL berikut. <span class="math display">\[\tag{4}
             {\def\arraycolsep{1.5pt}\begin{array}{rrrrrrcr}
                 x_1&amp;{}+3x_2&amp;{}-2x_3&amp;&amp;{}+2x_5&amp;&amp; {=} &amp;0\\
                 2x_1&amp;{}+6x_2&amp;{}-5x_3&amp;{}-2x_4&amp;{}+4x_5&amp;{}-3x_6&amp; {=} &amp;-1\\
                 &amp;&amp;5x_3&amp;{}+10x_4&amp;&amp;{}+15x_6&amp; {=} &amp;5\\
                 2x_1&amp;{}+6x_2&amp;&amp;{}+8x_4&amp;{}+4x_5&amp;{}+18x_6&amp; {=} &amp;6
             \end{array}}\]</span></p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Matriks yang diperluas untuk SPL (4) adalah <span class="math display">\[\tag{5}
         \left(\begin{array}{rrrrrr|r}
             1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 2&amp;6&amp;-5&amp;-2&amp;4&amp;-3&amp;-1\\ 0&amp;0&amp;5&amp;10&amp;0&amp;15&amp;5\\ 2&amp;6&amp;0&amp;8&amp;4&amp;18&amp;6
         \end{array}\right).\]</span></p>
-<h3>SPL dengan Enam Variabel: Bentuk Eselon Baris</h3>
 <p><span class="math display">\[\begin{aligned}
         &amp;\left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 2&amp;6&amp;-5&amp;-2&amp;4&amp;-3&amp;-1\\ 0&amp;0&amp;5&amp;10&amp;0&amp;15&amp;5\\ 2&amp;6&amp;0&amp;8&amp;4&amp;18&amp;6\end{array}\right)
         \;\xrightarrow{\substack{b_2-2b_1\\ b_4-2b_1}}\;
@@ -340,7 +287,6 @@ untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class
         \qquad\text{ (bentuk eselon baris)}
     
 \end{aligned}\]</span></p>
-<h3>SPL dengan Enam Variabel: Substitusi Balik</h3>
 <ul>
 <li><p>SPL yang bersesuaian dengan bentuk eselon baris tersebut adalah <span class="math display">\[x_1+3x_2-2x_3+2x_5=0,\qquad x_3+2x_4+3x_6=1,\qquad x_6=\tfrac13.\]</span></p></li>
 <li><p>Nyatakan setiap peubah utama dalam variabel lainnya: <span class="math display">\[x_1=-3x_2+2x_3-2x_5,\qquad x_3=1-2x_4-3x_6,\qquad x_6=\tfrac13.\]</span></p></li>
@@ -348,51 +294,17 @@ untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class
 <li><p>Substitusikan <span class="math inline">\(x_3=-2x_4\)</span> ke persamaan pertama: <span class="math inline">\(\;x_1=-3x_2-4x_4-2x_5\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(x_2=r\)</span>, <span class="math inline">\(x_4=s\)</span>, dan <span class="math inline">\(x_5=t\)</span>, dengan <span class="math inline">\(r,s,t\in\mathbb{R}\)</span>. Solusinya adalah <span class="math display">\[x_1=-3r-4s-2t,\;\; x_2=r,\;\; x_3=-2s,\;\; x_4=s,\;\; x_5=t,\;\; x_6=\tfrac13.\]</span></p></li>
 </ul>
-<h3>SPL dengan Enam Variabel: Gauss-Jordan</h3>
 <ul>
 <li><p>Reduksi dilanjutkan sampai diperoleh bentuk eselon baris tereduksi: <span class="math display">\[\left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 0&amp;0&amp;1&amp;2&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;\frac13\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)
         \;\xrightarrow{\substack{b_2-3b_3\\ b_1+2b_2}}\;
         \left(\begin{array}{rrrrrr|r} 1&amp;3&amp;0&amp;4&amp;2&amp;0&amp;0\\ 0&amp;0&amp;1&amp;2&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;\frac13\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right).\]</span></p></li>
 <li><p>Solusi langsung terbaca tanpa substitusi balik: <span class="math display">\[x_1=-3x_2-4x_4-2x_5,\qquad x_3=-2x_4,\qquad x_6=\tfrac13,\]</span> dengan <span class="math inline">\(x_2,x_4,x_5\)</span> peubah bebas. Hasilnya sama dengan hasil eliminasi Gauss.</p></li>
 </ul>
-<h2>SPL Homogen</h2>
-<div class="box def"><p class="lb" id="definisi-1-4">Definisi 1.4 (SPL Homogen)</p><p>SPL yang semua konstantanya nol disebut <em>sistem persamaan linear homogen</em>: <span class="math display">\[\begin{array}{rrcrcl}
-            a_{11}x_1&amp;{}+a_{12}x_2&amp;{}+\dots{}&amp;{}+a_{1n}x_n&amp;=&amp;0\\
-            a_{21}x_1&amp;{}+a_{22}x_2&amp;{}+\dots{}&amp;{}+a_{2n}x_n&amp;=&amp;0\\
-            \vdots\;\;&amp;\vdots\;\;&amp;&amp;\vdots\;\;&amp;&amp;\,\vdots\\
-            a_{m1}x_1&amp;{}+a_{m2}x_2&amp;{}+\dots{}&amp;{}+a_{mn}x_n&amp;=&amp;0
-        \end{array}\]</span></p>
+</details>
 </div>
-<ul>
-<li><p>SPL homogen selalu konsisten karena <span class="math inline">\(x_1=x_2=\dots=x_n=0\)</span> pasti memenuhi semua persamaannya. Solusi ini disebut <strong>solusi trivial</strong>.</p></li>
-<li><p>Solusi selain itu, jika ada, disebut <strong>solusi tak trivial</strong>.</p></li>
-<li><p>Jadi, SPL homogen hanya mempunyai solusi trivial <strong>atau</strong> mempunyai tak hingga banyak solusi.</p></li>
-</ul>
-<h3>SPL Homogen: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-1-12">Contoh 1.12</p><p>Selesaikan SPL homogen <span class="math inline">\(\;x_1+2x_2-5x_3=0,\;\; -2x_1-3x_2+6x_3=0\)</span>.</p>
-</div>
-<p><span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;2&amp;-5&amp;0\\ -2&amp;-3&amp;6&amp;0\end{array}\right)
-      \;\xrightarrow{\substack{b_2+2b_1}}\;
-      \left(\begin{array}{rrr|r} 1&amp;2&amp;-5&amp;0\\ 0&amp;1&amp;-4&amp;0\end{array}\right)
-      \;\xrightarrow{\substack{b_1-2b_2}}\;
-      \left(\begin{array}{rrr|r} 1&amp;0&amp;3&amp;0\\ 0&amp;1&amp;-4&amp;0\end{array}\right)\]</span></p>
-<ul>
-<li><p>Peubah bebasnya adalah <span class="math inline">\(x_3\)</span>. Dengan <span class="math inline">\(x_3=r\)</span>, solusinya adalah <span class="math inline">\(x_1=-3r,\; x_2=4r,\; x_3=r\)</span>.</p></li>
-<li><p>Untuk <span class="math inline">\(r=0\)</span> diperoleh solusi trivial <span class="math inline">\((0,0,0)\)</span>. Untuk <span class="math inline">\(r\neq0\)</span> diperoleh solusi tak trivial, misalnya <span class="math inline">\((-3,4,1)\)</span> untuk <span class="math inline">\(r=1\)</span>.</p></li>
-<li><p>OBE tidak mengubah kolom nol di sebelah kanan, sehingga kolom itu boleh tidak ditulis selama perhitungan.</p></li>
-</ul>
-<h3>Banyaknya Peubah Bebas</h3>
-<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Peubah Bebas SPL Homogen)</p><p>Jika SPL homogen mempunyai <span class="math inline">\(n\)</span> variabel dan bentuk eselon baris tereduksi dari matriks yang diperluas mempunyai <span class="math inline">\(r\)</span> baris tak nol, maka SPL tersebut mempunyai <span class="math inline">\(n-r\)</span> peubah bebas.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Setiap baris tak nol memuat satu <span class="math inline">\(1\)</span> utama, sehingga ada <span class="math inline">\(r\)</span> peubah utama. Sisanya, <span class="math inline">\(n-r\)</span> variabel, adalah peubah bebas.</p>
-</div>
-<div class="box thm"><p class="lb" id="akibat-1-1">Akibat 1.1</p><p>SPL homogen yang mempunyai lebih banyak variabel daripada persamaan selalu mempunyai tak hingga banyak solusi.</p>
-</div>
-<p><strong>Alasan:</strong> untuk <span class="math inline">\(m\)</span> persamaan dengan <span class="math inline">\(m&lt;n\)</span> berlaku <span class="math inline">\(r\le m&lt;n\)</span>, sehingga <span class="math inline">\(n-r\ge1\)</span>.<br />
-Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja tidak konsisten.</p>
-<h2>Kekonsistenan dan Penerapan SPL</h2>
-<div class="box ex"><p class="lb" id="contoh-1-13">Contoh 1.13</p><p>Tentukan nilai <span class="math inline">\(a\)</span> agar SPL berikut tidak mempunyai solusi, mempunyai tepat satu solusi, dan mempunyai tak hingga banyak solusi. <span class="math display">\[x+2y-z=3,\qquad 2x+5y=7,\qquad x+3y+(a^2-3)z=a+2\]</span></p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-1-12">Contoh 1.12</p>
+<p>Tentukan nilai <span class="math inline">\(a\)</span> agar SPL berikut tidak mempunyai solusi, mempunyai tepat satu solusi, dan mempunyai tak hingga banyak solusi. <span class="math display">\[x+2y-z=3,\qquad 2x+5y=7,\qquad x+3y+(a^2-3)z=a+2\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\left(\begin{array}{ccc|c} 1&amp;2&amp;-1&amp;3\\ 2&amp;5&amp;0&amp;7\\ 1&amp;3&amp;a^2-3&amp;a+2\end{array}\right)
       \;\xrightarrow{\substack{b_2-2b_1\\ b_3-b_1}}\;
       \left(\begin{array}{ccc|c} 1&amp;2&amp;-1&amp;3\\ 0&amp;1&amp;2&amp;1\\ 0&amp;1&amp;a^2-2&amp;a-1\end{array}\right)
@@ -403,9 +315,11 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 <li><p><span class="math inline">\(a=2\)</span>: diperoleh <span class="math inline">\(0=0\)</span>, sehingga <span class="math inline">\(z\)</span> bebas dan ada <strong>tak hingga banyak solusi</strong>.</p></li>
 <li><p><span class="math inline">\(a\neq\pm2\)</span>: <span class="math inline">\(z=\frac{1}{a+2}\)</span>, sehingga ada <strong>tepat satu solusi</strong>.</p></li>
 </ul>
-<h3>Menentukan Syarat Kekonsistenan</h3>
-<div class="box ex"><p class="lb" id="contoh-1-14">Contoh 1.14</p><p>Syarat apa yang harus dipenuhi <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL berikut konsisten? <span class="math display">\[x_1+2x_2-x_3=b_1,\qquad 2x_1+3x_2+x_3=b_2,\qquad x_1+x_2+2x_3=b_3\]</span></p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-13">Contoh 1.13</p>
+<p>Syarat apa yang harus dipenuhi <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL berikut konsisten? <span class="math display">\[x_1+2x_2-x_3=b_1,\qquad 2x_1+3x_2+x_3=b_2,\qquad x_1+x_2+2x_3=b_3\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\left(\begin{array}{rrr|c} 1&amp;2&amp;-1&amp;b_1\\ 2&amp;3&amp;1&amp;b_2\\ 1&amp;1&amp;2&amp;b_3\end{array}\right)
       \longrightarrow
       \left(\begin{array}{rrr|c} 1&amp;2&amp;-1&amp;b_1\\ 0&amp;-1&amp;3&amp;b_2-2b_1\\ 0&amp;-1&amp;3&amp;b_3-b_1\end{array}\right)
@@ -415,13 +329,15 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 <li><p>SPL konsisten jika dan hanya jika <span class="math inline">\(b_1-b_2+b_3=0\)</span>, yaitu <span class="math inline">\(b_3=b_2-b_1\)</span>.</p></li>
 <li><p>Contoh: SPL konsisten untuk <span class="math inline">\((b_1,b_2,b_3)=(1,4,3)\)</span>, tetapi tidak konsisten untuk <span class="math inline">\((1,1,1)\)</span>.</p></li>
 </ul>
-<h3>Penerapan: Interpolasi Polinomial</h3>
-<div class="box ex"><p class="lb" id="contoh-1-15">Contoh 1.15</p><p>Tentukan polinomial <span class="math inline">\(p(x)=a_0+a_1x+a_2x^2\)</span> yang grafiknya melalui titik <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,3)\)</span>, dan <span class="math inline">\((3,6)\)</span>.</p>
+</details>
 </div>
+<h3>Penerapan SPL</h3>
+<div class="box ex"><p class="lb" id="contoh-1-14">Contoh 1.14</p>
+<p>Tentukan polinomial <span class="math inline">\(p(x)=a_0+a_1x+a_2x^2\)</span> yang grafiknya melalui titik <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,3)\)</span>, dan <span class="math inline">\((3,6)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Substitusi ketiga titik menghasilkan SPL dalam <span class="math inline">\(a_0,a_1,a_2\)</span>: <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} a_0&amp;{}+a_1&amp;{}+a_2&amp; {=} &amp;2\\ a_0&amp;{}+2a_1&amp;{}+4a_2&amp; {=} &amp;3\\ a_0&amp;{}+3a_1&amp;{}+9a_2&amp; {=} &amp;6\end{array}}\]</span> <span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 1&amp;2&amp;4&amp;3\\ 1&amp;3&amp;9&amp;6\end{array}\right)\longrightarrow
               \left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;3\\ 0&amp;1&amp;0&amp;-2\\ 0&amp;0&amp;1&amp;1\end{array}\right)\]</span> Jadi, <span class="math inline">\(p(x)=3-2x+x^2\)</span>.</p>
 <figure class="tzf"><img class="tz" width="197" src="fig/pal01-013.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Penerapan: Arus Lalu Lintas</h3>
 <figure class="tzf"><img class="tz" width="203" src="fig/pal01-014.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>(kendaraan per jam)</p>
 <p>Di setiap simpang, arus masuk sama dengan arus keluar: <span class="math display">\[\begin{array}{llll}
@@ -429,9 +345,11 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
                 \text{C:}&amp; x_2=x_3+400 &amp; \text{D:}&amp; x_3+350=x_4
             \end{array}\]</span> Dengan peubah bebas <span class="math inline">\(x_4=t\)</span>, solusinya adalah <span class="math display">\[x_1=t+300,\quad x_2=t+50,\quad x_3=t-350.\]</span> Arus tidak boleh negatif, sehingga <span class="math inline">\(t\ge350\)</span>.</p>
 <p>Jadi, arus terkecil di ruas <span class="math inline">\(D\to A\)</span> adalah <span class="math inline">\(350\)</span>. Pada saat itu <span class="math inline">\(x_3=0\)</span>, sehingga ruas <span class="math inline">\(C\to D\)</span> dapat ditutup.</p>
-<h3>Penerapan: Penyetaraan Reaksi Kimia</h3>
-<div class="box ex"><p class="lb" id="contoh-1-16">Contoh 1.16</p><p>Setarakan reaksi pembakaran propana <span class="math inline">\(\;x_1\,\mathrm{C_3H_8}+x_2\,\mathrm{O_2}\longrightarrow x_3\,\mathrm{CO_2}+x_4\,\mathrm{H_2O}\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-15">Contoh 1.15</p>
+<p>Setarakan reaksi pembakaran propana <span class="math inline">\(\;x_1\,\mathrm{C_3H_8}+x_2\,\mathrm{O_2}\longrightarrow x_3\,\mathrm{CO_2}+x_4\,\mathrm{H_2O}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Banyaknya atom setiap unsur di kedua ruas harus sama. Diperoleh SPL homogen: <span class="math display">\[\begin{array}{lll}
         \text{C:}&amp;3x_1=x_3&amp;3x_1-x_3=0\\
         \text{H:}&amp;8x_1=2x_4&amp;8x_1-2x_4=0\\
@@ -441,10 +359,44 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 <li><p>Ada 4 variabel dan 3 persamaan, sehingga pasti ada solusi tak trivial. Dengan <span class="math inline">\(x_4=t\)</span> diperoleh <span class="math display">\[x_1=\tfrac14t,\qquad x_2=\tfrac54t,\qquad x_3=\tfrac34t,\qquad x_4=t.\]</span></p></li>
 <li><p>Bilangan bulat positif terkecil diperoleh untuk <span class="math inline">\(t=4\)</span>: <span class="math display">\[\mathrm{C_3H_8}+5\,\mathrm{O_2}\longrightarrow 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}.\]</span></p></li>
 </ul>
+</details>
+</div>
+<h2>Sistem Homogen</h2>
+<p class="lead">Sistem homogen selalu konsisten, dan memiliki penyelesaian tak trivial jika peubahnya lebih banyak daripada persamaannya.</p>
+<p>Sistem homogen selalu memiliki <b>penyelesaian trivial</b> <span class="math inline">\(x_1=\dots=x_n=0\)</span>. Penyelesaian lain disebut <b>tak trivial</b>.</p>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Teorema peubah bebas sistem homogen)</p>
+<p>Jika sistem homogen dengan <span class="math inline">\(n\)</span> peubah memiliki bentuk eselon baris tereduksi dengan <span class="math inline">\(r\)</span> baris tak nol, maka sistem itu memiliki <span class="math inline">\(n-r\)</span> peubah bebas.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Sistem homogen dengan lebih banyak peubah)</p>
+<p>Sistem homogen yang banyak peubahnya lebih besar daripada banyak persamaannya memiliki tak hingga banyak penyelesaian.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bentuk eselon baris tereduksinya memiliki paling banyak <span class="math inline">\(m\)</span> baris tak nol, dengan <span class="math inline">\(m&lt;n\)</span> banyak persamaan. Menurut teorema sebelumnya, ada paling sedikit <span class="math inline">\(n-m\ge1\)</span> peubah bebas, sehingga ada penyelesaian tak trivial, bahkan tak hingga banyak.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-16">Contoh 1.16</p>
+<p>Selesaikan SPL homogen <span class="math inline">\(\;x_1+2x_2-5x_3=0,\;\; -2x_1-3x_2+6x_3=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;2&amp;-5&amp;0\\ -2&amp;-3&amp;6&amp;0\end{array}\right)
+      \;\xrightarrow{\substack{b_2+2b_1}}\;
+      \left(\begin{array}{rrr|r} 1&amp;2&amp;-5&amp;0\\ 0&amp;1&amp;-4&amp;0\end{array}\right)
+      \;\xrightarrow{\substack{b_1-2b_2}}\;
+      \left(\begin{array}{rrr|r} 1&amp;0&amp;3&amp;0\\ 0&amp;1&amp;-4&amp;0\end{array}\right)\]</span></p>
+<ul>
+<li><p>Peubah bebasnya adalah <span class="math inline">\(x_3\)</span>. Dengan <span class="math inline">\(x_3=r\)</span>, solusinya adalah <span class="math inline">\(x_1=-3r,\; x_2=4r,\; x_3=r\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(r=0\)</span> diperoleh solusi trivial <span class="math inline">\((0,0,0)\)</span>. Untuk <span class="math inline">\(r\neq0\)</span> diperoleh solusi tak trivial, misalnya <span class="math inline">\((-3,4,1)\)</span> untuk <span class="math inline">\(r=1\)</span>.</p></li>
+<li><p>OBE tidak mengubah kolom nol di sebelah kanan, sehingga kolom itu boleh tidak ditulis selama perhitungan.</p></li>
+</ul>
+</details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–4: Persamaan Linear dan Solusinya</p>
+<p class="lead">Sebanyak 41 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Persamaan linear dan matriks yang diperbesar</p><ol start="1"><li>Tentukan apakah persamaan berikut linear dalam <span class="math inline">\(x,y,z\)</span>: (a) <span class="math inline">\(3x-\sqrt2\,y+z=7\)</span>; (b) <span class="math inline">\(x+yz=1\)</span>; (c) <span class="math inline">\(x^{-1}+y=2\)</span>; (d) <span class="math inline">\(\pi x-z=e\)</span>.</li><li>Tuliskan matriks yang diperbesar dari sistem <span class="math inline">\(2x_1-x_3=4\)</span>, <span class="math inline">\(x_1+x_2+5x_3=0\)</span>, <span class="math inline">\(3x_2-x_3=-2\)</span>.</li><li>Tuliskan sistem persamaan linear yang matriks diperbesarnya <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;0&amp;-2&amp;3&amp;1\\0&amp;2&amp;1&amp;0&amp;-1\\4&amp;-1&amp;0&amp;1&amp;5\end{array}\right]\)</span>.</li><li>Tentukan semua nilai <span class="math inline">\(k\)</span> sehingga sistem <span class="math inline">\(x+ky=2\)</span>, <span class="math inline">\(3x+6y=5\)</span> memiliki tepat satu penyelesaian, tidak memiliki penyelesaian, atau tak hingga banyak penyelesaian, lalu tafsirkan secara geometris.</li><li>Tentukan parabola <span class="math inline">\(y=ax^2+bx+c\)</span> yang melalui titik <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,7)\)</span>, dan <span class="math inline">\((-1,4)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–8: Bentuk eselon</p><ol start="6"><li>Tentukan apakah matriks berikut berbentuk eselon baris, eselon baris tereduksi, atau bukan keduanya: <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;3\\0&amp;1&amp;2\\0&amp;0&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;4&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}0&amp;1&amp;5&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;3\\0&amp;0&amp;2\end{pmatrix}\)</span>.</li><li>Sistem dengan matriks diperbesar <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;-3&amp;0&amp;2&amp;4\\0&amp;0&amp;1&amp;-1&amp;3\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\)</span> sudah tereduksi. Tuliskan penyelesaian umumnya dalam parameter.</li><li>Tuliskan semua kemungkinan bentuk eselon baris tereduksi matriks <span class="math inline">\(2\times2\)</span> (dengan <span class="math inline">\(\ast\)</span> menyatakan sebarang bilangan).</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–14: Eliminasi Gauss dan Gauss–Jordan</p><ol start="9"><li>Selesaikan dengan eliminasi Gauss–Jordan: <span class="math inline">\(x_1-x_2+2x_3=5\)</span>, <span class="math inline">\(2x_1+x_2-x_3=1\)</span>, <span class="math inline">\(x_1+2x_2+x_3=8\)</span>.</li><li>Selesaikan dengan eliminasi Gauss dan substitusi mundur: <span class="math inline">\(2x+4y-2z=6\)</span>, <span class="math inline">\(x+3y+z=7\)</span>, <span class="math inline">\(3x+5y-7z=5\)</span>.</li><li>Selesaikan: <span class="math inline">\(x_1+2x_2-x_3+x_4=3\)</span>, <span class="math inline">\(2x_1+4x_2-x_3+3x_4=7\)</span>, <span class="math inline">\(-x_1-2x_2+2x_3=-2\)</span>.</li><li>Tunjukkan bahwa sistem <span class="math inline">\(x+y-z=2\)</span>, <span class="math inline">\(2x-y+z=1\)</span>, <span class="math inline">\(4x+y-z=6\)</span> tidak konsisten.</li><li>Tentukan nilai <span class="math inline">\(a\)</span> sehingga sistem <span class="math inline">\(x+y+z=1\)</span>, <span class="math inline">\(x+2y+az=3\)</span>, <span class="math inline">\(x+ay+4z=a+1\)</span> tidak memiliki penyelesaian, memiliki tepat satu penyelesaian, atau tak hingga banyak penyelesaian.</li><li>Selesaikan sistem nonlinear <span class="math inline">\(\dfrac2x+\dfrac3y=1\)</span>, <span class="math inline">\(\dfrac4x-\dfrac1y=9\)</span> dengan substitusi <span class="math inline">\(u=1/x\)</span>, <span class="math inline">\(v=1/y\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Sistem homogen</p><ol start="15"><li>Tanpa menghitung, jelaskan mengapa sistem homogen 3 persamaan dengan 5 peubah pasti memiliki penyelesaian tak trivial.</li><li>Selesaikan sistem homogen <span class="math inline">\(x_1+x_2-2x_3=0\)</span>, <span class="math inline">\(2x_1-x_2+x_3=0\)</span>, <span class="math inline">\(x_1-2x_2+3x_3=0\)</span>.</li><li>Tentukan nilai <span class="math inline">\(\lambda\)</span> sehingga sistem <span class="math inline">\((\lambda-3)x+y=0\)</span>, <span class="math inline">\(x+(\lambda-3)y=0\)</span> memiliki penyelesaian tak trivial.</li><li>Buktikan bahwa jika <span class="math inline">\(\mathbf x_1\)</span> dan <span class="math inline">\(\mathbf x_2\)</span> penyelesaian sistem homogen, maka <span class="math inline">\(\mathbf x_1+\mathbf x_2\)</span> dan <span class="math inline">\(k\mathbf x_1\)</span> juga penyelesaian.</li><li>Seimbangkan reaksi kimia <span class="math inline">\(\mathrm{C_3H_8}+\mathrm{O_2}\to\mathrm{CO_2}+\mathrm{H_2O}\)</span> dengan menyusun sistem homogen untuk koefisien-koefisiennya.</li><li>Sebuah jaringan jalan satu arah memiliki tiga simpang dengan aliran masuk dan keluar; jika aliran pada simpang A memenuhi <span class="math inline">\(x_1+x_3=500\)</span>, simpang B <span class="math inline">\(x_1-x_2=100\)</span>, dan simpang C <span class="math inline">\(x_2+x_3=400\)</span>, tentukan semua kemungkinan aliran nonnegatif.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–24: Persamaan Linear dan Solusinya</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.1</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Manakah persamaan berikut yang linear dalam <span class="math inline">\(x_1,x_2,x_3\)</span>?</p>
 <p>(a) <span class="math inline">\(2x_1-\sqrt3\,x_2+x_3=4\)</span><br />
 (b) <span class="math inline">\(x_1+x_2x_3=6\)</span></p>
@@ -461,9 +413,9 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 <li><p>Tentukan persamaan parametrik untuk semua solusi <span class="math inline">\(\;4x_1-2x_2+3x_3-x_4=8\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 5–7: Matriks yang Diperluas dan Bentuk Eselon</p>
+<div class="box soal"><p class="lb">Soal 25–27: Matriks yang Diperluas dan Bentuk Eselon</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.1 dan 1.2</em></p>
-<ol start="5">
+<ol start="25">
 <li><p>Tuliskan matriks yang diperluas dari <span class="math inline">\(\;4x_1-x_3=2,\;\; x_2+3x_3-x_4=5,\;\; x_1+x_4=0\)</span>.</p></li>
 <li><p>Tuliskan SPL yang matriks diperluasnya adalah <span class="math display">\[\text{(a)}\left(\begin{array}{rrr|r} 1&amp;0&amp;3&amp;-2\\ 0&amp;2&amp;-1&amp;4\\ 5&amp;0&amp;0&amp;1\end{array}\right)\qquad\qquad
           \text{(b)}\left(\begin{array}{rrrr|r} 2&amp;0&amp;1&amp;-4&amp;0\\ 0&amp;1&amp;0&amp;7&amp;3\end{array}\right)\]</span></p></li>
@@ -475,18 +427,18 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
           \text{(e)}\begin{pmatrix}1&amp;5\\0&amp;2\end{pmatrix}\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 8–9: Membaca Solusi</p>
+<div class="box soal"><p class="lb">Soal 28–29: Membaca Solusi</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2</em></p>
-<ol start="8">
+<ol start="28">
 <li><p>Matriks berikut adalah hasil OBE dari matriks yang diperluas suatu SPL. Selesaikan SPL-nya. <span class="math display">\[\text{(a)}\left(\begin{array}{rrr|r}1&amp;-2&amp;3&amp;4\\0&amp;1&amp;5&amp;1\\0&amp;0&amp;1&amp;2\end{array}\right)\qquad
           \text{(b)}\left(\begin{array}{rrrr|r}1&amp;0&amp;2&amp;-1&amp;3\\0&amp;1&amp;-4&amp;0&amp;6\end{array}\right)\]</span> <span class="math display">\[\text{(c)}\left(\begin{array}{rrrrr|r}1&amp;4&amp;0&amp;0&amp;2&amp;-1\\0&amp;0&amp;1&amp;0&amp;3&amp;5\\0&amp;0&amp;0&amp;1&amp;-1&amp;7\\0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\qquad
           \text{(d)}\left(\begin{array}{rrr|r}1&amp;2&amp;-1&amp;0\\0&amp;1&amp;3&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right)\]</span></p></li>
-<li><p>Untuk setiap SPL pada soal nomor 8, sebutkan peubah utama dan peubah bebasnya.</p></li>
+<li><p>Untuk setiap SPL pada soal nomor 28, sebutkan peubah utama dan peubah bebasnya.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 10–11: Eliminasi Gauss dan Gauss-Jordan</p>
+<div class="box soal"><p class="lb">Soal 30–31: Eliminasi Gauss dan Gauss-Jordan</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2</em></p>
-<ol start="10">
+<ol start="30">
 <li><p>Selesaikan SPL berikut dengan eliminasi Gauss, lalu periksa hasilnya dengan eliminasi Gauss-Jordan.</p>
 <p>(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr} x&amp;{}-y&amp;{}+2z&amp;{}-w&amp; {=} &amp;-1\\ 2x&amp;{}+y&amp;{}-2z&amp;{}-2w&amp; {=} &amp;-2\\ -x&amp;{}+2y&amp;{}-4z&amp;{}+w&amp; {=} &amp;1\\ 3x&amp;&amp;&amp;{}-3w&amp; {=} &amp;-3\end{array}}\]</span><br />
 (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+2x_3&amp; {=} &amp;6\\ 2x_1&amp;{}-x_2&amp;{}+3x_3&amp; {=} &amp;13\\ -x_1&amp;{}+4x_2&amp;{}+x_3&amp; {=} &amp;-5\end{array}}\]</span></p>
@@ -496,39 +448,39 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 <li><p>Selesaikan ketiga SPL <span class="math inline">\(\;x+2y=b_1,\; 3x+5y=b_2\;\)</span> sekaligus untuk <span class="math inline">\((b_1,b_2)=(1,2),\;(0,-1),\;(4,11)\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 12–13: SPL Homogen</p>
+<div class="box soal"><p class="lb">Soal 32–33: SPL Homogen</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2</em></p>
-<ol start="12">
+<ol start="32">
 <li><p>Selesaikan SPL homogen berikut.</p>
 <p>(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} 2x_1&amp;{}+x_2&amp;{}+3x_3&amp; {=} &amp;0\\ x_1&amp;{}+2x_2&amp;&amp; {=} &amp;0\\ &amp;x_2&amp;{}+x_3&amp; {=} &amp;0\end{array}}\]</span><br />
 (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x&amp;{}+6y&amp;{}-2z&amp; {=} &amp;0\\ 2x&amp;{}-4y&amp;{}+z&amp; {=} &amp;0\end{array}}\]</span></p>
 <p>  </p>
 <p>(c) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x&amp;{}-2y&amp;{}+3z&amp; {=} &amp;0\\ 3x&amp;{}-4y&amp;{}+6z&amp; {=} &amp;0\\ 3x&amp;{}-6y&amp;{}+9z&amp; {=} &amp;0\end{array}}\]</span><br />
 (d) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr} x_1&amp;{}+2x_2&amp;{}-x_3&amp;{}+3x_4&amp; {=} &amp;0\\ 2x_1&amp;{}+4x_2&amp;{}+x_3&amp;&amp; {=} &amp;0\end{array}}\]</span></p></li>
-<li><p>Tanpa menghitung, SPL homogen manakah pada soal nomor 12 yang pasti mempunyai solusi tak trivial? Jelaskan.</p></li>
+<li><p>Tanpa menghitung, SPL homogen manakah pada soal nomor 32 yang pasti mempunyai solusi tak trivial? Jelaskan.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 14–15: Parameter dan Kekonsistenan</p>
+<div class="box soal"><p class="lb">Soal 34–35: Parameter dan Kekonsistenan</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2 dan 1.6</em></p>
-<ol start="14">
+<ol start="34">
 <li><p>Tentukan nilai <span class="math inline">\(a\)</span> agar SPL berikut tidak mempunyai solusi, mempunyai tepat satu solusi, dan mempunyai tak hingga banyak solusi.<br />
 (a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x&amp;{}-y&amp;{}+2z&amp; {=} &amp;3\\ 2x&amp;{}-y&amp;{}+5z&amp; {=} &amp;8\\ x&amp;&amp;{}+(a^2-6)z&amp; {=} &amp;a+2\end{array}}\]</span>          (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} x&amp;{}+ay&amp; {=} &amp;4\\ ax&amp;{}+9y&amp; {=} &amp;12\end{array}}\]</span></p></li>
 <li><p>Tentukan syarat untuk <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL berikut konsisten.<br />
 (a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} 3x_1&amp;{}-6x_2&amp; {=} &amp;b_1\\ -2x_1&amp;{}+4x_2&amp; {=} &amp;b_2\end{array}}\]</span>          (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}-x_3&amp; {=} &amp;b_1\\ 2x_1&amp;{}+x_2&amp;{}+3x_3&amp; {=} &amp;b_2\\ x_1&amp;{}+2x_2&amp;{}-6x_3&amp; {=} &amp;b_3\end{array}}\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 16–18: Sistem Taklinear dan Pencocokan Kurva</p>
+<div class="box soal"><p class="lb">Soal 36–38: Sistem Taklinear dan Pencocokan Kurva</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2 dan 1.9</em></p>
-<ol start="16">
+<ol start="36">
 <li><p>Selesaikan sistem berikut dengan terlebih dahulu mengubahnya menjadi SPL melalui permisalan.<br />
 (a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x^2&amp;{}+y^2&amp;{}+z^2&amp; {=} &amp;14\\ 2x^2&amp;{}-y^2&amp;{}+z^2&amp; {=} &amp;7\\ x^2&amp;{}+2y^2&amp;{}-z^2&amp; {=} &amp;0\end{array}}\]</span>          (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} \frac1x&amp;{}+\frac1y&amp; {=} &amp;5\\ \frac2x&amp;{}-\frac1y&amp; {=} &amp;1\end{array}}\]</span></p></li>
 <li><p>Tentukan polinomial berderajat tiga yang grafiknya melalui <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,0)\)</span>, <span class="math inline">\((2,1)\)</span>, dan <span class="math inline">\((3,10)\)</span>.</p></li>
 <li><p>Tentukan persamaan lingkaran <span class="math inline">\(x^2+y^2+ax+by+c=0\)</span> yang melalui <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((4,0)\)</span>, dan <span class="math inline">\((0,2)\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 19–20: Penerapan SPL</p>
+<div class="box soal"><p class="lb">Soal 39–40: Penerapan SPL</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.9</em></p>
-<ol start="19">
+<ol start="39">
 <li><p>Setarakan reaksi berikut.<br />
 (a) <span class="math inline">\(\mathrm{C_2H_6O}+\mathrm{O_2}\longrightarrow\mathrm{CO_2}+\mathrm{H_2O}\)</span>     (b) <span class="math inline">\(\mathrm{Fe_2O_3}+\mathrm{C}\longrightarrow\mathrm{Fe}+\mathrm{CO_2}\)</span></p></li>
 <li><p>Perhatikan jaringan jalan satu arah berikut (kendaraan per jam).</p>
@@ -538,9 +490,9 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 (b) Tentukan arus terbesar yang mungkin melalui ruas <span class="math inline">\(A\to C\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 21: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 41: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.1 dan 1.2</em></p>
-<ol start="21">
+<ol start="41">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p>SPL homogen selalu konsisten.</p></li>
@@ -552,3 +504,5 @@ Akibat ini <strong>tidak</strong> berlaku untuk SPL nonhomogen, yang dapat saja 
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.1 dan 1.2.</p>
+<!--gabung-->

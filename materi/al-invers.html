@@ -1,0 +1,227 @@
+<p class="intro">Bilangan tak nol memiliki kebalikan, sehingga persamaan <span class="math inline">\(ax=b\)</span> dapat diselesaikan dengan <span class="math inline">\(x=a^{-1}b\)</span>. Untuk matriks, peran ini dimainkan oleh invers matriks, tetapi tidak setiap matriks tak nol memilikinya. Bab ini membahas invers matriks dan sifat-sifatnya, matriks elementer dan cara praktis menghitung invers dengan reduksi baris, serta hubungan antara keterbalikan matriks dan penyelesaian sistem persamaan linear.</p>
+<h2>Invers dan Sifat-Sifatnya</h2>
+<p class="lead">Matriks persegi <span class="math inline">\(A\)</span> dapat dibalik jika ada matriks <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB=BA=I\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Invers matriks)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> disebut <b>dapat dibalik</b> (invertibel atau nonsingular) jika ada matriks <span class="math inline">\(B\)</span> berukuran sama dengan <span class="math inline">\(AB=BA=I\)</span>. Matriks <span class="math inline">\(B\)</span> disebut <b>invers</b> <span class="math inline">\(A\)</span>. Matriks yang tidak memiliki invers disebut <b>singular</b>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<p>Tunjukkan bahwa <span class="math display">\[B=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\]</span> adalah invers dari <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[AB=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)=\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix},\qquad
+          BA=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}=\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}\]</span> Karena <span class="math inline">\(AB=BA=I_2\)</span>, matriks <span class="math inline">\(B\)</span> adalah invers dari <span class="math inline">\(A\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Ketunggalan invers)</p>
+<p>Jika <span class="math inline">\(B\)</span> dan <span class="math inline">\(C\)</span> keduanya invers <span class="math inline">\(A\)</span>, maka <span class="math inline">\(B=C\)</span>. Invers <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(A^{-1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(B=BI=B(AC)=(BA)C=IC=C\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Invers matriks <span class="math inline">\(2\times2\)</span>)</p>
+<p>Matriks <span class="math inline">\(A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span> dapat dibalik jika dan hanya jika <span class="math inline">\(ad-bc\neq0\)</span>, dan dalam hal itu
+<span class="math display">\[A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Sifat-sifat invers)</p>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dapat dibalik dan berukuran sama, maka</p><ol><li><span class="math inline">\(AB\)</span> dapat dibalik dan <span class="math inline">\((AB)^{-1}=B^{-1}A^{-1}\)</span>;</li><li><span class="math inline">\((A^{-1})^{-1}=A\)</span>, dan <span class="math inline">\(A^n\)</span> dapat dibalik dengan <span class="math inline">\((A^n)^{-1}=(A^{-1})^n\)</span>;</li><li>untuk skalar <span class="math inline">\(k\neq0\)</span>, <span class="math inline">\((kA)^{-1}=k^{-1}A^{-1}\)</span>;</li><li><span class="math inline">\(A^T\)</span> dapat dibalik dan <span class="math inline">\((A^T)^{-1}=(A^{-1})^T\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk butir 1, <span class="math inline">\((AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I\)</span>, dan serupa dari sisi lain. Untuk butir 4, <span class="math inline">\(A^T(A^{-1})^T=(A^{-1}A)^T=I^T=I\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
+<ol>
+<li><p><span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span>: <span class="math inline">\(\;ad-bc=-2\)</span>, sehingga <span class="math display">\[A^{-1}=-\frac12\left(\begin{array}{rr} 4&amp;-2\\ -3&amp;1\end{array}\right)=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\]</span>.</p></li>
+<li><p><span class="math display">\[B=\left(\begin{array}{rr} -1&amp;2\\ 3&amp;-6\end{array}\right)\]</span>: <span class="math inline">\(\;ad-bc=6-6=0\)</span>, sehingga <span class="math inline">\(B\)</span> singular.</p></li>
+</ol>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bilangan <span class="math inline">\(ad-bc\)</span> disebut <em>determinan</em> dari <span class="math inline">\(A\)</span> dan dibahas pada <a class="xr" href="#al-determinan" title="Aljabar Linear Elementer, Bab 4: Determinan">bab berikutnya</a>.</p>
+</details>
+</div>
+<h2>Matriks Elementer dan Metode Mencari Invers</h2>
+<p class="lead">Operasi baris elementer dapat diwujudkan sebagai perkalian dengan matriks elementer.</p>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Matriks elementer)</p>
+<p>Matriks <span class="math inline">\(n\times n\)</span> yang diperoleh dari <span class="math inline">\(I_n\)</span> dengan <b>satu</b> operasi baris elementer disebut <b>matriks elementer</b>.</p>
+</div>
+<h3>Matriks Elementer</h3>
+<p>Setiap matriks berikut adalah matriks elementer.</p>
+<p><span class="math inline">\(\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-3\end{array}\right)\)</span></p>
+<p>  </p>
+<p><span class="math inline">\(\begin{pmatrix} 1&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;1\\ 0&amp;0&amp;1&amp;0\\ 0&amp;1&amp;0&amp;0\end{pmatrix}\)</span></p>
+<p>  </p>
+<p><span class="math inline">\(\begin{pmatrix} 1&amp;0&amp;3\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}\)</span></p>
+<p><strong><span class="math inline">\(-3b_2\)</span></strong><br />
+baris ke-2 dari <span class="math inline">\(I_2\)</span> dikalikan <span class="math inline">\(-3\)</span></p>
+<p>  </p>
+<p><strong><span class="math inline">\(b_2\leftrightarrow b_4\)</span></strong><br />
+baris ke-2 dan ke-4 dari <span class="math inline">\(I_4\)</span> ditukar</p>
+<p>  </p>
+<p><strong><span class="math inline">\(b_1+3b_3\)</span></strong><br />
+<span class="math inline">\(3\)</span> kali baris ke-3 dari <span class="math inline">\(I_3\)</span> ditambahkan ke baris ke-1</p>
+<ul>
+<li><p><span class="math inline">\(I_n\)</span> juga matriks elementer, yaitu hasil mengalikan salah satu barisnya dengan <span class="math inline">\(1\)</span>.</p></li>
+<li><p><span class="math inline">\(\begin{pmatrix} 0&amp;1\\ 2&amp;0\end{pmatrix}\)</span> <strong>bukan</strong> matriks elementer, karena memerlukan dua OBE.</p></li>
+</ul>
+<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4 (Operasi baris sebagai perkalian)</p>
+<p>Jika <span class="math inline">\(E\)</span> matriks elementer yang diperoleh dari <span class="math inline">\(I_m\)</span> dengan suatu operasi baris, dan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>, maka <span class="math inline">\(EA\)</span> adalah matriks yang diperoleh dengan menerapkan operasi baris yang sama pada <span class="math inline">\(A\)</span>.</p>
+</div>
+<h3>Invers Matriks Elementer</h3>
+<p>Setiap OBE mempunyai operasi kebalikan yang mengembalikan <span class="math inline">\(E\)</span> menjadi <span class="math inline">\(I\)</span>.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>OBE dari <span class="math inline">\(I\)</span> ke <span class="math inline">\(E\)</span></strong></th>
+<th style="text-align: left;"><strong>OBE dari <span class="math inline">\(E\)</span> ke <span class="math inline">\(I\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mengalikan baris <span class="math inline">\(i\)</span> dengan <span class="math inline">\(c\neq0\)</span></td>
+<td style="text-align: left;">Mengalikan baris <span class="math inline">\(i\)</span> dengan <span class="math inline">\(1/c\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Menukar baris <span class="math inline">\(i\)</span> dan baris <span class="math inline">\(j\)</span></td>
+<td style="text-align: left;">Menukar baris <span class="math inline">\(i\)</span> dan baris <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Menambahkan <span class="math inline">\(c\)</span> kali baris <span class="math inline">\(i\)</span> ke baris <span class="math inline">\(j\)</span></td>
+<td style="text-align: left;">Menambahkan <span class="math inline">\(-c\)</span> kali baris <span class="math inline">\(i\)</span> ke baris <span class="math inline">\(j\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5</p><p>Setiap matriks elementer invertible, dan inversnya juga matriks elementer.</p>
+</div>
+<ul>
+<li><p>Contoh: <span class="math inline">\(E_1=\begin{pmatrix} 1&amp;2&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}\)</span> <span class="math inline">\((b_1+2b_2)\)</span> mempunyai invers <span class="math display">\[E_2=\left(\begin{array}{rrr} 1&amp;-2&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{array}\right)\]</span> <span class="math inline">\((b_1-2b_2)\)</span>, karena <span class="math inline">\(E_2E_1=E_1E_2=I\)</span>.</p></li>
+</ul>
+<p>Setiap matriks elementer dapat dibalik, dan inversnya adalah matriks elementer yang bersesuaian dengan operasi kebalikannya. Misalnya, kebalikan "tambahkan 3 kali baris 1 ke baris 2" adalah "kurangkan 3 kali baris 1 dari baris 2".</p>
+<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6 (Pernyataan-pernyataan yang setara)</p>
+<p>Untuk matriks persegi <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, pernyataan berikut setara:</p><ol><li><span class="math inline">\(A\)</span> dapat dibalik;</li><li><span class="math inline">\(A\mathbf x=\mathbf 0\)</span> hanya memiliki penyelesaian trivial;</li><li>bentuk eselon baris tereduksi <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I_n\)</span>;</li><li><span class="math inline">\(A\)</span> dapat dinyatakan sebagai hasil kali matriks-matriks elementer.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> (1)⇒(2): jika <span class="math inline">\(A\mathbf x=\mathbf0\)</span>, maka <span class="math inline">\(\mathbf x=A^{-1}A\mathbf x=\mathbf0\)</span>. (2)⇒(3): jika bentuk eselon baris tereduksi <span class="math inline">\(A\)</span> bukan <span class="math inline">\(I_n\)</span>, ia memiliki baris nol, sehingga ada peubah bebas dan penyelesaian tak trivial. (3)⇒(4): ada matriks elementer dengan <span class="math inline">\(E_k\cdots E_1A=I\)</span>, sehingga <span class="math inline">\(A=E_1^{-1}\cdots E_k^{-1}\)</span>, hasil kali matriks elementer. (4)⇒(1): hasil kali matriks yang dapat dibalik dapat dibalik.</p>
+</div>
+<p>Bukti ini memberikan metode praktis: jika operasi baris <span class="math inline">\(E_k\cdots E_1\)</span> mereduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span>, maka <span class="math inline">\(A^{-1}=E_k\cdots E_1=E_k\cdots E_1I\)</span>. Jadi <b>operasi baris yang sama mengubah <span class="math inline">\(I\)</span> menjadi <span class="math inline">\(A^{-1}\)</span></b>. Dalam praktik, reduksi baris dikerjakan pada matriks yang diperbesar <span class="math inline">\([A\mid I]\)</span> sampai berbentuk <span class="math inline">\([I\mid A^{-1}]\)</span>. Jika di tengah proses muncul baris nol di bagian kiri, <span class="math inline">\(A\)</span> tidak dapat dibalik.</p>
+<h3>Algoritma Mencari Invers</h3>
+<ul>
+<li><p>Jika <span class="math inline">\(A\)</span> invertible, kedua ruas persamaan (1) dapat dikalikan dari kanan dengan <span class="math inline">\(A^{-1}\)</span>: <span class="math display">\[E_k\cdots E_2E_1A=I_n\quad\Rightarrow\quad A^{-1}=E_k\cdots E_2E_1I_n.\]</span></p></li>
+<li><p>Jadi, <strong>barisan OBE yang mereduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I_n\)</span> juga mengubah <span class="math inline">\(I_n\)</span> menjadi <span class="math inline">\(A^{-1}\)</span></strong>.</p></li>
+</ul>
+<div class="box blk">
+<p><strong>Algoritma invers</strong></p>
+<p>Bentuk matriks <span class="math inline">\((A\;|\;I_n)\)</span>, lalu lakukan OBE sampai ruas kirinya menjadi <span class="math inline">\(I_n\)</span>: <span class="math display">\[(A\;|\;I_n)\;\longrightarrow\;\cdots\;\longrightarrow\;(I_n\;|\;A^{-1}).\]</span> Jika pada suatu tahap muncul baris nol di ruas kiri, maka <span class="math inline">\(A\)</span> singular dan perhitungan dihentikan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<p>Tentukan invers dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;-1&amp;-2\\ 2&amp;-3&amp;-5\\ -1&amp;3&amp;5\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span> <span class="math display">\[\begin{aligned}
+        &amp;\left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 2&amp;-3&amp;-5&amp;0&amp;1&amp;0\\ -1&amp;3&amp;5&amp;0&amp;0&amp;1\end{array}\right)
+        \;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 0&amp;-1&amp;-1&amp;-2&amp;1&amp;0\\ 0&amp;2&amp;3&amp;1&amp;0&amp;1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{-b_2}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 0&amp;1&amp;1&amp;2&amp;-1&amp;0\\ 0&amp;2&amp;3&amp;1&amp;0&amp;1\end{array}\right)
+        \;\xrightarrow{\substack{b_1+b_2\\ b_3-2b_2}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;-1&amp;3&amp;-1&amp;0\\ 0&amp;1&amp;1&amp;2&amp;-1&amp;0\\ 0&amp;0&amp;1&amp;-3&amp;2&amp;1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1+b_3\\ b_2-b_3}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;0&amp;0&amp;1&amp;1\\ 0&amp;1&amp;0&amp;5&amp;-3&amp;-1\\ 0&amp;0&amp;1&amp;-3&amp;2&amp;1\end{array}\right)
+        \quad\Rightarrow\quad
+        A^{-1}=\left(\begin{array}{rrr} 0&amp;1&amp;1\\ 5&amp;-3&amp;-1\\ -3&amp;2&amp;1\end{array}\right)
+    
+\end{aligned}\]</span></span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
+<p>Tentukan invers dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;1&amp;5\\ 1&amp;2&amp;7\\ 2&amp;-1&amp;4\end{array}\right)\]</span>, jika ada.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+        \left(\begin{array}{rrr|rrr} 1&amp;1&amp;5&amp;1&amp;0&amp;0\\ 1&amp;2&amp;7&amp;0&amp;1&amp;0\\ 2&amp;-1&amp;4&amp;0&amp;0&amp;1\end{array}\right)
+        &amp;\;\xrightarrow{\substack{b_2-b_1\\ b_3-2b_1}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;1&amp;5&amp;1&amp;0&amp;0\\ 0&amp;1&amp;2&amp;-1&amp;1&amp;0\\ 0&amp;-3&amp;-6&amp;-2&amp;0&amp;1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1-b_2\\ b_3+3b_2}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;3&amp;2&amp;-1&amp;0\\ 0&amp;1&amp;2&amp;-1&amp;1&amp;0\\ \textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;-5&amp;3&amp;1\end{array}\right)
+    
+\end{aligned}\]</span> Ruas kiri memuat baris nol, sehingga tidak mungkin direduksi menjadi <span class="math inline">\(I_3\)</span>. Jadi, <strong><span class="math inline">\(A^{-1}\)</span> tidak ada</strong> dan <span class="math inline">\(A\)</span> adalah matriks singular.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
+<p>Nyatakan <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span> sebagai hasil kali matriks-matriks elementer.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Reduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span> dan catat matriks elementer dari setiap OBE: <span class="math display">\[\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}
+      \;\xrightarrow{\substack{b_2-3b_1}}\;\left(\begin{array}{rr} 1&amp;2\\ 0&amp;-2\end{array}\right)
+      \;\xrightarrow{\substack{-\frac12b_2}}\;\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}
+      \;\xrightarrow{\substack{b_1-2b_2}}\;\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}\]</span> <span class="math display">\[E_1=\left(\begin{array}{rr} 1&amp;0\\ -3&amp;1\end{array}\right),\qquad E_2=\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-\frac12\end{array}\right),\qquad E_3=\left(\begin{array}{rr} 1&amp;-2\\ 0&amp;1\end{array}\right)\]</span> Karena <span class="math inline">\(E_3E_2E_1A=I\)</span>, maka <span class="math display">\[A=E_1^{-1}E_2^{-1}E_3^{-1}=\begin{pmatrix} 1&amp;0\\ 3&amp;1\end{pmatrix}\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-2\end{array}\right)\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}.\]</span></p>
+</details>
+</div>
+<h2>Sistem Linear dan Matriks yang Dapat Dibalik</h2>
+<p class="lead">Jika <span class="math inline">\(A\)</span> dapat dibalik, sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki tepat satu penyelesaian, yaitu <span class="math inline">\(\mathbf x=A^{-1}\mathbf b\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-3-7">Teorema 3.7 (Penyelesaian tunggal)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> yang dapat dibalik, maka untuk setiap <span class="math inline">\(\mathbf b\)</span> di <span class="math inline">\(\mathbb R^n\)</span>, sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki tepat satu penyelesaian, yaitu <span class="math inline">\(\mathbf x=A^{-1}\mathbf b\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(A(A^{-1}\mathbf b)=\mathbf b\)</span>, sehingga <span class="math inline">\(A^{-1}\mathbf b\)</span> penyelesaian. Jika <span class="math inline">\(\mathbf x_0\)</span> penyelesaian sebarang, maka <span class="math inline">\(\mathbf x_0=A^{-1}A\mathbf x_0=A^{-1}\mathbf b\)</span>.</p>
+</div>
+<p>Teorema ini juga melengkapi bukti bahwa setiap sistem linear memiliki nol, satu, atau tak hingga banyak penyelesaian: jika <span class="math inline">\(\mathbf x_1\neq\mathbf x_2\)</span> keduanya penyelesaian <span class="math inline">\(A\mathbf x=\mathbf b\)</span>, maka <span class="math inline">\(\mathbf x_1+k(\mathbf x_1-\mathbf x_2)\)</span> juga penyelesaian untuk setiap skalar <span class="math inline">\(k\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-3-8">Teorema 3.8 (Cukup satu sisi)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Jika ada <span class="math inline">\(B\)</span> dengan <span class="math inline">\(BA=I\)</span>, atau ada <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB=I\)</span>, maka <span class="math inline">\(A\)</span> dapat dibalik dan <span class="math inline">\(B=A^{-1}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-9">Teorema 3.9 (Pernyataan-pernyataan yang setara, lanjutan)</p>
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, pernyataan berikut setara: (1) <span class="math inline">\(A\)</span> dapat dibalik; (2) <span class="math inline">\(A\mathbf x=\mathbf0\)</span> hanya memiliki penyelesaian trivial; (3) bentuk eselon baris tereduksi <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I_n\)</span>; (4) <span class="math inline">\(A\)</span> hasil kali matriks elementer; (5) <span class="math inline">\(A\mathbf x=\mathbf b\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf b\)</span>; (6) <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki tepat satu penyelesaian untuk setiap <span class="math inline">\(\mathbf b\)</span>.</p>
+</div>
+<p>Daftar pernyataan setara ini akan terus diperpanjang pada bab-bab berikutnya, dengan menambahkan syarat determinan, ruang kolom, rank, nilai eigen, dan transformasi linear.</p>
+<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1-x_2-2x_3=1,\allowbreak \;\; 2x_1-3x_2-5x_3=3,\allowbreak \;\; -x_1+3x_2+5x_3=-2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dalam bentuk matriks, SPL tersebut adalah <span class="math display">\[\left(\begin{array}{rrr} 1&amp;-1&amp;-2\\ 2&amp;-3&amp;-5\\ -1&amp;3&amp;5\end{array}\right)\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}=\left(\begin{array}{r} 1\\ 3\\ -2\end{array}\right).\]</span> Invers matriks koefisiennya sudah dihitung pada bagian sebelumnya, sehingga <span class="math display">\[\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}=\left(\begin{array}{rrr} 0&amp;1&amp;1\\ 5&amp;-3&amp;-1\\ -3&amp;2&amp;1\end{array}\right)\left(\begin{array}{r} 1\\ 3\\ -2\end{array}\right)=\left(\begin{array}{r} 1\\ -2\\ 1\end{array}\right).\]</span> Jadi, solusinya adalah <span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_2=-2\)</span>, <span class="math inline">\(x_3=1\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Sebanyak 35 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Invers dan sifat-sifatnya</p><ol start="1"><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}3&amp;5\\1&amp;2\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}2&amp;-4\\-1&amp;3\end{pmatrix}\)</span>, dan <span class="math inline">\(\begin{pmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{pmatrix}\)</span>.</li><li>Tentukan nilai <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(\begin{pmatrix}k&amp;4\\1&amp;k\end{pmatrix}\)</span> tidak dapat dibalik.</li><li>Untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)</span>, hitung <span class="math inline">\((A^T)^{-1}\)</span>, <span class="math inline">\((A^{-1})^T\)</span>, <span class="math inline">\((2A)^{-1}\)</span>, dan <span class="math inline">\((A^2)^{-1}\)</span>.</li><li>Tentukan matriks <span class="math inline">\(A\)</span> jika <span class="math inline">\((3A)^{-1}=\begin{pmatrix}2&amp;1\\5&amp;3\end{pmatrix}\)</span>, dan matriks <span class="math inline">\(B\)</span> jika <span class="math inline">\((I+2B)^{-1}=\begin{pmatrix}1&amp;-1\\0&amp;2\end{pmatrix}\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat dibalik dan <span class="math inline">\(AB=AC\)</span>, maka <span class="math inline">\(B=C\)</span>.</li><li>Misalkan <span class="math inline">\(A^2-3A+2I=O\)</span>. Tunjukkan bahwa <span class="math inline">\(A\)</span> dapat dibalik dan <span class="math inline">\(A^{-1}=\tfrac12(3I-A)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–9: Matriks elementer</p><ol start="7"><li>Tentukan apakah matriks berikut elementer: <span class="math inline">\(\begin{pmatrix}1&amp;0\\-5&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;3\\0&amp;0&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan matriks elementer <span class="math inline">\(E\)</span> sehingga <span class="math inline">\(EA=B\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)</span> dan <span class="math inline">\(B=\begin{pmatrix}1&amp;2\\0&amp;-2\end{pmatrix}\)</span>, lalu tentukan <span class="math inline">\(E^{-1}\)</span>.</li><li>Nyatakan <span class="math inline">\(A=\begin{pmatrix}1&amp;3\\2&amp;7\end{pmatrix}\)</span> dan <span class="math inline">\(A^{-1}\)</span> sebagai hasil kali matriks-matriks elementer.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–13: Menghitung invers dengan reduksi baris</p><ol start="10"><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;1\\2&amp;1&amp;0\\0&amp;1&amp;3\end{pmatrix}\)</span> dengan reduksi baris <span class="math inline">\([A\mid I]\)</span>.</li><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;0&amp;0\\1&amp;1&amp;0&amp;0\\0&amp;0&amp;3&amp;1\\0&amp;0&amp;5&amp;2\end{pmatrix}\)</span>.</li><li>Gunakan reduksi baris untuk menunjukkan bahwa <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;3\\2&amp;5&amp;7\\1&amp;3&amp;4\end{pmatrix}\)</span> tidak dapat dibalik.</li><li>Tentukan nilai <span class="math inline">\(c\)</span> sehingga <span class="math inline">\(\begin{pmatrix}1&amp;1&amp;1\\1&amp;c&amp;1\\1&amp;1&amp;c\end{pmatrix}\)</span> dapat dibalik, lalu tentukan inversnya untuk <span class="math inline">\(c=2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Sistem linear dan keterbalikan</p><ol start="14"><li>Selesaikan sistem <span class="math inline">\(x_1+x_3=2\)</span>, <span class="math inline">\(2x_1+x_2=1\)</span>, <span class="math inline">\(x_2+3x_3=-1\)</span> dengan memakai invers matriks dari soal sebelumnya.</li><li>Selesaikan sekaligus <span class="math inline">\(A\mathbf x=\mathbf b_1\)</span> dan <span class="math inline">\(A\mathbf x=\mathbf b_2\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\3&amp;5\end{pmatrix}\)</span>, <span class="math inline">\(\mathbf b_1=(1,0)^T\)</span>, <span class="math inline">\(\mathbf b_2=(4,9)^T\)</span>, dengan mereduksi satu matriks yang diperbesar.</li><li>Tentukan syarat pada <span class="math inline">\(b_1,b_2,b_3\)</span> agar sistem <span class="math inline">\(x_1-x_2+3x_3=b_1\)</span>, <span class="math inline">\(2x_1+x_2+x_3=b_2\)</span>, <span class="math inline">\(x_1+2x_2-2x_3=b_3\)</span> konsisten.</li><li>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> sehingga <span class="math inline">\(A\mathbf x=\mathbf0\)</span> hanya memiliki penyelesaian trivial. Tunjukkan bahwa <span class="math inline">\(A^k\mathbf x=\mathbf0\)</span> juga hanya memiliki penyelesaian trivial untuk setiap <span class="math inline">\(k\ge1\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi dengan <span class="math inline">\(AB\)</span> dapat dibalik, maka <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> keduanya dapat dibalik.</li><li>Tunjukkan bahwa matriks segitiga atas dengan semua entri diagonal tak nol dapat dibalik dengan menunjukkan bahwa bentuk eselon baris tereduksinya <span class="math inline">\(I\)</span>.</li><li>Berikan contoh matriks tak persegi <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB=I\)</span> tetapi <span class="math inline">\(BA\neq I\)</span>, lalu jelaskan mengapa hal ini tidak bertentangan dengan teorema "cukup satu sisi".</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–25: Invers dan Sifat Aljabar Matriks</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.4</em></p>
+<ol start="21">
+<li><p>Tentukan invers setiap matriks berikut, jika ada.<br />
+(a) <span class="math inline">\(\begin{pmatrix}3&amp;1\\5&amp;2\end{pmatrix}\)</span>     (b) <span class="math inline">\(\begin{pmatrix}4&amp;3\\2&amp;2\end{pmatrix}\)</span>     (c) <span class="math inline">\(\begin{pmatrix}6&amp;4\\3&amp;2\end{pmatrix}\)</span>     (d) <span class="math inline">\(\left(\begin{array}{rr}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{array}\right)\)</span></p></li>
+<li><p>Tentukan matriks <span class="math inline">\(A\)</span> jika   (a) <span class="math inline">\((3A)^{-1}=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\)</span>,     (b) <span class="math inline">\((I+2A)^{-1}=\begin{pmatrix}1&amp;2\\3&amp;5\end{pmatrix}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(A=\begin{pmatrix}2&amp;1\\0&amp;1\end{pmatrix}\)</span> dan <span class="math inline">\(p(x)=x^2-3x+2\)</span>. Tunjukkan bahwa <span class="math inline">\(p(A)=O\)</span>, lalu gunakan hasil itu untuk menunjukkan bahwa <span class="math inline">\(A^{-1}=\frac12(3I-A)\)</span>.</p></li>
+<li><p>Matriks persegi <span class="math inline">\(A\)</span> disebut <em>idempoten</em> jika <span class="math inline">\(A^2=A\)</span>. Buktikan bahwa jika <span class="math inline">\(A\)</span> idempoten, maka <span class="math inline">\(I-A\)</span> juga idempoten dan <span class="math inline">\((I-2A)^{-1}=I-2A\)</span>.</p></li>
+<li><p>Sederhanakan <span class="math inline">\((A^{-1}B)^{-1}A^{-1}(BC)(AC)^{-1}\)</span> jika <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> invertible.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 26–28: Matriks Elementer dan Algoritma Invers</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.5</em></p>
+<ol start="26">
+<li><p>Manakah yang merupakan matriks elementer? Sebutkan OBE yang menghasilkannya. <span class="math display">\[\text{(a)}\left(\begin{array}{rr}1&amp;0\\-4&amp;1\end{array}\right)\quad
+          \text{(b)}\begin{pmatrix}2&amp;0\\0&amp;5\end{pmatrix}\quad
+          \text{(c)}\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}\quad
+          \text{(d)}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;7\\0&amp;0&amp;1\end{pmatrix}\]</span></p></li>
+<li><p>Tentukan invers dengan algoritma invers, jika ada. <span class="math display">\[\text{(a)}\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}\quad
+          \text{(b)}\left(\begin{array}{rrr}1&amp;-1&amp;2\\2&amp;-1&amp;3\\3&amp;-2&amp;5\end{array}\right)\quad
+          \text{(c)}\begin{pmatrix}1&amp;1&amp;1&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1\end{pmatrix}\]</span></p></li>
+<li><p>Selidiki apakah <span class="math inline">\(\begin{pmatrix}\sqrt2&amp;3\sqrt2&amp;0\\-4\sqrt2&amp;\sqrt2&amp;0\\0&amp;0&amp;1\end{pmatrix}\)</span> invertible. Jelaskan.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 29–32: Matriks Invertible dan SPL</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.5 dan 1.6</em></p>
+<ol start="29">
+<li><p>Tentukan nilai <span class="math inline">\(k\)</span> agar <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0\\k&amp;1&amp;k\\0&amp;2&amp;1\end{pmatrix}\)</span> invertible.</p></li>
+<li><p>Nyatakan <span class="math inline">\(\begin{pmatrix}2&amp;1\\4&amp;3\end{pmatrix}\)</span> dan inversnya sebagai hasil kali matriks-matriks elementer.</p></li>
+<li><p>Gunakan hasil soal nomor 27(a) untuk menyelesaikan SPL<br />
+<span class="math inline patah">\(\;x_1+2x_2=b_1,\allowbreak \;\; 2x_1+5x_2+x_3=b_2,\allowbreak \;\; x_2+2x_3=b_3\;\)</span> untuk<br />
+(a) <span class="math inline">\((b_1,b_2,b_3)=(1,3,0)\)</span>     (b) <span class="math inline">\((b_1,b_2,b_3)=(2,0,1)\)</span>.</p></li>
+<li><p>Tentukan matriks <span class="math inline">\(X\)</span> yang memenuhi <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}X=\begin{pmatrix}1&amp;2\\3&amp;1\\0&amp;4\end{pmatrix}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 33–35: Pembuktian</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.4–1.7</em></p>
+<ol start="33">
+<li><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan SPL <span class="math inline">\(A^2\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial. Buktikan bahwa <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai tepat satu solusi untuk setiap <span class="math inline">\(\mathbf{b}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Buktikan bahwa <span class="math inline">\(A+A^T\)</span> simetris dan <span class="math inline">\(A-A^T\)</span> simetris miring. Kemudian, nyatakan <span class="math inline">\(\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span> sebagai jumlah matriks simetris dan matriks simetris miring.</p></li>
+<li><p>Misalkan <span class="math inline">\(A\)</span> simetris miring. Buktikan bahwa <span class="math inline">\(A^2\)</span> simetris, dan jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A^{-1}\)</span> simetris miring.</p></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.4–1.6.</p>
+<!--gabung-->

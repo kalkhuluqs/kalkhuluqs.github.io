@@ -1,8 +1,8 @@
-<p class="intro">Permutasi adalah cara menyusun ulang unsur-unsur sebuah himpunan. Himpunan semua permutasi dengan operasi komposisi membentuk grup yang sangat penting, karena menurut Teorema Cayley (<a class="xr" href="#aa-homomorfisme" title="Aljabar Abstrak I, Bab 7: Homomorfisma dan Isomorfisma">bab Homomorfisma dan Isomorfisma</a>) setiap grup dapat dipandang sebagai grup permutasi. Bab ini membahas definisi dan notasi grup permutasi, notasi siklus, cara menghitung orde permutasi, serta permutasi genap dan ganjil yang membentuk grup alternating.</p>
-<h2>Permutasi dan Grup Simetri</h2>
-<h3>Permutasi</h3>
-<p>Pada awal hingga pertengahan abad ke-19, grup permutasi adalah satu-satunya grup yang diteliti. Gagasan grup abstrak baru diperkenalkan Cayley sekitar tahun 1850.</p>
-<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Permutasi)</p><p><em>Permutasi</em> pada himpunan <span class="math inline">\(A\)</span> adalah fungsi <strong>bijektif</strong> (satu-satu dan pada) dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(A\)</span>.</p>
+<p class="intro">Permutasi adalah cara menyusun ulang unsur-unsur sebuah himpunan. Himpunan semua permutasi dengan operasi komposisi membentuk grup yang sangat penting, karena menurut Teorema Cayley (<a class="xr" href="#aa-isomorfisme" title="Aljabar Abstrak I, Bab 7: Isomorfisme">bab Isomorfisme</a>) setiap grup dapat dipandang sebagai grup permutasi. Bab ini membahas definisi dan notasi grup permutasi, notasi siklus, cara menghitung orde permutasi, serta permutasi genap dan ganjil yang membentuk grup alternating.</p>
+<h2>Definisi dan Notasi</h2>
+<p class="lead">Permutasi sebuah himpunan adalah fungsi bijektif dari himpunan itu ke dirinya sendiri.</p>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Permutasi dan grup permutasi)</p>
+<p><b>Permutasi</b> himpunan <span class="math inline">\(A\)</span> adalah fungsi bijektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(A\)</span>. <b>Grup permutasi</b> pada <span class="math inline">\(A\)</span> adalah himpunan permutasi <span class="math inline">\(A\)</span> yang membentuk grup terhadap komposisi fungsi.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
 <ul>
@@ -11,44 +11,46 @@
 <li><p><span class="math inline">\(f:Z\to Z\)</span>, <span class="math inline">\(f(x)=2x+5\)</span>, <strong>bukan</strong> permutasi pada <span class="math inline">\(Z\)</span>. Nilainya selalu ganjil, jadi tidak pada.</p></li>
 </ul>
 </div>
+<p>Untuk <span class="math inline">\(A=\{1,2,\dots,n\}\)</span>, himpunan semua permutasi <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(S_n\)</span> dan disebut <b>grup simetrik</b> berderajat <span class="math inline">\(n\)</span>. Grup ini berorde <span class="math inline">\(n!\)</span>. Sebuah permutasi dapat ditulis dalam notasi dua baris, misalnya
+<span class="math display">\[\alpha=\begin{pmatrix}1&amp;2&amp;3&amp;4\\3&amp;1&amp;4&amp;2\end{pmatrix},\]</span>
+yang berarti <span class="math inline">\(\alpha(1)=3\)</span>, <span class="math inline">\(\alpha(2)=1\)</span>, <span class="math inline">\(\alpha(3)=4\)</span>, dan <span class="math inline">\(\alpha(4)=2\)</span>. Komposisi <span class="math inline">\(\alpha\beta\)</span> berarti lakukan <span class="math inline">\(\beta\)</span> terlebih dahulu, kemudian <span class="math inline">\(\alpha\)</span>, sebagaimana komposisi fungsi.</p>
 <h3>Notasi Array</h3>
 <p>Permutasi pada himpunan berhingga ditulis dengan mendaftar nilai fungsinya. Nilai <span class="math inline">\(\alpha(j)\)</span> diletakkan tepat <strong>di bawah</strong> <span class="math inline">\(j\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p><p>Pada <span class="math inline">\(A=\{1,2,3,4\}\)</span>, permutasi <span class="math inline">\(\alpha\)</span> dengan <span class="math display">\[\alpha(1)=2,\quad\alpha(2)=3,\quad\alpha(3)=1,\quad\alpha(4)=4\qquad\text{ditulis}\qquad\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4\\2&amp;3&amp;1&amp;4\end{bmatrix}.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
+<p>Pada <span class="math inline">\(A=\{1,2,3,4\}\)</span>, permutasi <span class="math inline">\(\alpha\)</span> dengan <span class="math display">\[\alpha(1)=2,\quad\alpha(2)=3,\quad\alpha(3)=1,\quad\alpha(4)=4\qquad\text{ditulis}\qquad\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4\\2&amp;3&amp;1&amp;4\end{bmatrix}.\]</span></p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p><p>Pada <span class="math inline">\(A=\{1,2,3,4,5,6\}\)</span>, permutasi <span class="math inline">\(\beta\)</span> dengan <span class="math inline">\(\beta(1)=5\)</span>, <span class="math inline">\(\beta(2)=3\)</span>, <span class="math inline">\(\beta(3)=1\)</span>, <span class="math inline">\(\beta(4)=6\)</span>, <span class="math inline">\(\beta(5)=2\)</span>, dan <span class="math inline">\(\beta(6)=4\)</span> ditulis <span class="math display">\[\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;3&amp;1&amp;6&amp;2&amp;4\end{bmatrix}.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
+<p>Pada <span class="math inline">\(A=\{1,2,3,4,5,6\}\)</span>, permutasi <span class="math inline">\(\beta\)</span> dengan <span class="math inline">\(\beta(1)=5\)</span>, <span class="math inline">\(\beta(2)=3\)</span>, <span class="math inline">\(\beta(3)=1\)</span>, <span class="math inline">\(\beta(4)=6\)</span>, <span class="math inline">\(\beta(5)=2\)</span>, dan <span class="math inline">\(\beta(6)=4\)</span> ditulis <span class="math display">\[\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;3&amp;1&amp;6&amp;2&amp;4\end{bmatrix}.\]</span></p>
 </div>
 <h3>Komposisi Permutasi</h3>
 <p><span class="math inline">\(\alpha\beta\)</span> berarti <span class="math inline">\(\alpha\circ\beta\)</span>, yaitu <span class="math inline">\((\alpha\beta)(x)=\alpha(\beta(x))\)</span>. Jadi, <strong>permutasi di kanan dikerjakan dahulu</strong>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p><p>Misalkan <span class="math inline">\(\sigma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\2&amp;4&amp;3&amp;5&amp;1\end{bmatrix}\)</span> dan <span class="math inline">\(\gamma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\5&amp;4&amp;1&amp;2&amp;3\end{bmatrix}\)</span>. Tentukan <span class="math inline">\(\sigma\gamma\)</span> dan <span class="math inline">\(\gamma\sigma\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p>
+<p>Misalkan <span class="math inline">\(\sigma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\2&amp;4&amp;3&amp;5&amp;1\end{bmatrix}\)</span> dan <span class="math inline">\(\gamma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\5&amp;4&amp;1&amp;2&amp;3\end{bmatrix}\)</span>. Tentukan <span class="math inline">\(\sigma\gamma\)</span> dan <span class="math inline">\(\gamma\sigma\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><span class="math inline">\((\sigma\gamma)(1)=\sigma(5)=1\)</span>, <span class="math inline">\(\;(\sigma\gamma)(2)=\sigma(4)=5\)</span>, <span class="math inline">\(\;(\sigma\gamma)(3)=\sigma(1)=2\)</span>, <span class="math inline">\(\;(\sigma\gamma)(4)=\sigma(2)=4\)</span>, dan <span class="math inline">\((\sigma\gamma)(5)=\sigma(3)=3\)</span>.</p></li>
 <li><p>Dengan cara yang sama untuk <span class="math inline">\(\gamma\sigma\)</span>, diperoleh <span class="math display">\[\sigma\gamma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\1&amp;5&amp;2&amp;4&amp;3\end{bmatrix},\qquad \gamma\sigma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\4&amp;2&amp;1&amp;3&amp;5\end{bmatrix}.\]</span></p></li>
 </ul>
 <p>Karena <span class="math inline">\(\sigma\gamma\ne\gamma\sigma\)</span>, komposisi permutasi umumnya tidak komutatif.</p>
+</details>
+</div>
 <h3>Identitas dan Invers</h3>
 <ul>
 <li><p><em>Permutasi identitas</em> adalah <span class="math inline">\(\varepsilon\)</span> dengan <span class="math inline">\(\varepsilon(i)=i\)</span> untuk setiap <span class="math inline">\(i\in A\)</span>.</p></li>
 <li><p>Invers dari <span class="math inline">\(\gamma\)</span> adalah <span class="math inline">\(\gamma^{-1}\)</span> dengan <span class="math inline">\(\gamma^{-1}(i)=j\)</span> jika <span class="math inline">\(\gamma(j)=i\)</span>. Dalam bentuk array: <strong>tukar kedua baris</strong>, lalu urutkan kembali kolomnya.</p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p><p>Untuk <span class="math inline">\(\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;3&amp;1&amp;6&amp;2&amp;4\end{bmatrix}\)</span> diperoleh <span class="math display">\[\beta^{-1}=\begin{bmatrix}5&amp;3&amp;1&amp;6&amp;2&amp;4\\1&amp;2&amp;3&amp;4&amp;5&amp;6\end{bmatrix}=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\3&amp;5&amp;2&amp;6&amp;1&amp;4\end{bmatrix}.\]</span> Periksa: <span class="math inline">\(\beta(\beta^{-1}(1))=\beta(3)=1\)</span> dan <span class="math inline">\(\beta(\beta^{-1}(5))=\beta(1)=5\)</span>. Jadi, <span class="math inline">\(\beta\beta^{-1}=\varepsilon=\beta^{-1}\beta\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-4-5">Contoh 4.5</p>
+<p>Untuk <span class="math inline">\(\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;3&amp;1&amp;6&amp;2&amp;4\end{bmatrix}\)</span> diperoleh <span class="math display">\[\beta^{-1}=\begin{bmatrix}5&amp;3&amp;1&amp;6&amp;2&amp;4\\1&amp;2&amp;3&amp;4&amp;5&amp;6\end{bmatrix}=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\3&amp;5&amp;2&amp;6&amp;1&amp;4\end{bmatrix}.\]</span> Periksa: <span class="math inline">\(\beta(\beta^{-1}(1))=\beta(3)=1\)</span> dan <span class="math inline">\(\beta(\beta^{-1}(5))=\beta(1)=5\)</span>. Jadi, <span class="math inline">\(\beta\beta^{-1}=\varepsilon=\beta^{-1}\beta\)</span>.</p>
 </div>
-<h3>Grup Permutasi dan Grup Simetri</h3>
-<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Grup Permutasi)</p><p><em>Grup permutasi</em> pada himpunan <span class="math inline">\(A\)</span> adalah himpunan permutasi pada <span class="math inline">\(A\)</span> yang membentuk grup terhadap operasi komposisi.</p>
-</div>
-<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Grup Simetri)</p><p>Misalkan <span class="math inline">\(A=\{1,2,\dots,n\}\)</span>. Himpunan <strong>semua</strong> permutasi pada <span class="math inline">\(A\)</span> membentuk grup terhadap komposisi. Grup ini disebut <em>grup simetri berderajat <span class="math inline">\(n\)</span></em>, ditulis <span class="math inline">\(S_n\)</span>.</p>
-</div>
-<ul>
-<li><p><span class="math inline">\(S_n\)</span> memang grup: komposisi dua fungsi bijektif juga bijektif, komposisi fungsi asosiatif, identitasnya <span class="math inline">\(\varepsilon\)</span>, dan setiap fungsi bijektif mempunyai invers.</p></li>
-<li><p>Setiap grup permutasi pada <span class="math inline">\(\{1,\dots,n\}\)</span> adalah <strong>subgrup</strong> dari <span class="math inline">\(S_n\)</span>, tetapi tidak harus sama dengan <span class="math inline">\(S_n\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-4-6">Contoh 4.6</p><p><span class="math inline">\(S_3\)</span> mempunyai enam unsur: <span class="math display">\[\varepsilon=\begin{bmatrix}1&amp;2&amp;3\\1&amp;2&amp;3\end{bmatrix},\quad\alpha=\begin{bmatrix}1&amp;2&amp;3\\2&amp;3&amp;1\end{bmatrix},\quad\alpha^2=\begin{bmatrix}1&amp;2&amp;3\\3&amp;1&amp;2\end{bmatrix},\]</span> <span class="math display">\[\beta=\begin{bmatrix}1&amp;2&amp;3\\1&amp;3&amp;2\end{bmatrix},\quad\alpha\beta=\begin{bmatrix}1&amp;2&amp;3\\2&amp;1&amp;3\end{bmatrix},\quad\alpha^2\beta=\begin{bmatrix}1&amp;2&amp;3\\3&amp;2&amp;1\end{bmatrix}.\]</span></p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-6">Contoh 4.6</p>
+<p><span class="math inline">\(S_3\)</span> mempunyai enam unsur: <span class="math display">\[\varepsilon=\begin{bmatrix}1&amp;2&amp;3\\1&amp;2&amp;3\end{bmatrix},\quad\alpha=\begin{bmatrix}1&amp;2&amp;3\\2&amp;3&amp;1\end{bmatrix},\quad\alpha^2=\begin{bmatrix}1&amp;2&amp;3\\3&amp;1&amp;2\end{bmatrix},\]</span> <span class="math display">\[\beta=\begin{bmatrix}1&amp;2&amp;3\\1&amp;3&amp;2\end{bmatrix},\quad\alpha\beta=\begin{bmatrix}1&amp;2&amp;3\\2&amp;1&amp;3\end{bmatrix},\quad\alpha^2\beta=\begin{bmatrix}1&amp;2&amp;3\\3&amp;2&amp;1\end{bmatrix}.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><span class="math inline">\(\beta\alpha=\begin{bmatrix}1&amp;2&amp;3\\3&amp;2&amp;1\end{bmatrix}=\alpha^2\beta\ne\alpha\beta\)</span>. Jadi, <span class="math inline">\(S_3\)</span> <strong>tidak Abelian</strong>.</p></li>
 <li><p>Hubungan <span class="math inline">\(\beta\alpha=\alpha^2\beta\)</span> dapat dipakai menghitung tanpa array. Contohnya, <span class="math display">\[\beta\alpha^2=(\beta\alpha)\alpha=(\alpha^2\beta)\alpha=\alpha^2(\beta\alpha)=\alpha^2(\alpha^2\beta)=\alpha^4\beta=\alpha\beta.\]</span></p></li>
 </ul>
-<h3>Orde Grup Simetri</h3>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="proposisi-4-1">Proposisi 4.1</p><p>Orde grup simetri <span class="math inline">\(S_n\)</span> adalah <span class="math inline">\(n!\)</span>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Setiap <span class="math inline">\(\alpha\in S_n\)</span> berbentuk <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;\dots&amp;n\\\alpha(1)&amp;\alpha(2)&amp;\dots&amp;\alpha(n)\end{bmatrix}\)</span>. Ada <span class="math inline">\(n\)</span> pilihan untuk <span class="math inline">\(\alpha(1)\)</span>. Karena <span class="math inline">\(\alpha\)</span> satu-satu, tersisa <span class="math inline">\(n-1\)</span> pilihan untuk <span class="math inline">\(\alpha(2)\)</span>, lalu <span class="math inline">\(n-2\)</span> pilihan untuk <span class="math inline">\(\alpha(3)\)</span>, dan seterusnya. Jadi, banyaknya permutasi adalah <span class="math inline">\(n(n-1)(n-2)\cdots2\cdot1=n!\)</span>.</p>
@@ -64,31 +66,40 @@
         \varepsilon&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\1&amp;2&amp;3&amp;4\end{bmatrix}, &amp; \rho&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\2&amp;3&amp;4&amp;1\end{bmatrix}, &amp; \rho^2&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\3&amp;4&amp;1&amp;2\end{bmatrix}, &amp; \rho^3&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\4&amp;1&amp;2&amp;3\end{bmatrix},\\[4pt]
         \phi&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\2&amp;1&amp;4&amp;3\end{bmatrix}, &amp; \rho\phi&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\3&amp;2&amp;1&amp;4\end{bmatrix}, &amp; \rho^2\phi&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\4&amp;3&amp;2&amp;1\end{bmatrix}, &amp; \rho^3\phi&amp;=\begin{bmatrix}1&amp;2&amp;3&amp;4\\1&amp;4&amp;3&amp;2\end{bmatrix}.
     \end{aligned}\]</span> Jadi, <span class="math inline">\(D_4=\{\varepsilon,\rho,\rho^2,\rho^3,\phi,\rho\phi,\rho^2\phi,\rho^3\phi\}\)</span> adalah <strong>subgrup</strong> dari <span class="math inline">\(S_4\)</span>, dengan <span class="math inline">\(\rho^4=\phi^2=(\rho\phi)^2=\varepsilon\)</span>. Dua permutasi <span class="math inline">\(\rho\)</span> dan <span class="math inline">\(\phi\)</span> sudah cukup untuk membangun <span class="math inline">\(D_4\)</span>.</p>
-<h2>Notasi Sikel</h2>
+<p>Contoh ini menunjukkan bahwa <span class="math inline">\(S_n\)</span> nonabelian untuk <span class="math inline">\(n\ge3\)</span>. Grup simetri bangun datar dapat dipandang sebagai grup permutasi titik-titik sudutnya; misalnya <span class="math inline">\(D_4\)</span> adalah subgrup <span class="math inline">\(S_4\)</span> berorde 8.</p>
+<h2>Notasi Siklus</h2>
+<p class="lead">Notasi siklus menuliskan permutasi secara ringkas dengan mengikuti ke mana setiap unsur berpindah.</p>
+<p>Notasi <span class="math inline">\((a_1\,a_2\,\dots\,a_m)\)</span> menyatakan permutasi yang memetakan <span class="math inline">\(a_1\mapsto a_2\mapsto\dots\mapsto a_m\mapsto a_1\)</span> dan membiarkan unsur lainnya tetap. Permutasi ini disebut <b>siklus</b> dengan panjang <span class="math inline">\(m\)</span>, atau <b>siklus-<span class="math inline">\(m\)</span></b>. Untuk menulis permutasi dalam notasi siklus, mulailah dari unsur terkecil yang belum ditulis, ikuti petanya sampai kembali ke unsur awal, lalu ulangi. Permutasi <span class="math inline">\(\alpha\)</span> di atas ditulis <span class="math inline">\((1\,3\,4\,2)\)</span>, sedangkan <span class="math inline">\(\beta=(1\,2)(3\,4)\)</span>.</p>
+<h3>Notasi Sikel</h3>
 <p>Notasi ini diperkenalkan Cauchy pada tahun 1815. Dengan notasi ini, banyak sifat permutasi langsung terlihat.</p>
-<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Sikel)</p><p>Permutasi <span class="math inline">\(\alpha\in S_n\)</span> disebut <em>sikel-<span class="math inline">\(k\)</span></em> (sikel dengan panjang <span class="math inline">\(k\)</span>) jika ada <span class="math inline">\(k\)</span> unsur berbeda <span class="math inline">\(a_1,a_2,\dots,a_k\)</span> sehingga <span class="math display">\[\alpha(a_1)=a_2,\;\alpha(a_2)=a_3,\;\dots,\;\alpha(a_{k-1})=a_k,\;\alpha(a_k)=a_1,\]</span> dan <span class="math inline">\(\alpha(a)=a\)</span> untuk unsur <span class="math inline">\(a\)</span> lainnya. Penulisannya <span class="math inline">\(\alpha=(a_1,a_2,\dots,a_k)\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Sikel)</p><p>Permutasi <span class="math inline">\(\alpha\in S_n\)</span> disebut <em>sikel-<span class="math inline">\(k\)</span></em> (sikel dengan panjang <span class="math inline">\(k\)</span>) jika ada <span class="math inline">\(k\)</span> unsur berbeda <span class="math inline">\(a_1,a_2,\dots,a_k\)</span> sehingga <span class="math display">\[\alpha(a_1)=a_2,\;\alpha(a_2)=a_3,\;\dots,\;\alpha(a_{k-1})=a_k,\;\alpha(a_k)=a_1,\]</span> dan <span class="math inline">\(\alpha(a)=a\)</span> untuk unsur <span class="math inline">\(a\)</span> lainnya. Penulisannya <span class="math inline">\(\alpha=(a_1,a_2,\dots,a_k)\)</span>.</p>
 </div>
 <p>Sikel yang sama dapat ditulis mulai dari unsur mana saja: <span class="math display">\[(a_1,a_2,\dots,a_k)=(a_2,a_3,\dots,a_k,a_1)=\cdots\]</span></p>
 <figure class="tzf"><img class="tz" width="145" src="fig/paa04-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<div class="box ex"><p class="lb" id="contoh-4-7">Contoh 4.7</p><p><span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\1&amp;5&amp;3&amp;2&amp;4\end{bmatrix}\in S_5\)</span> adalah sikel-<span class="math inline">\(3\)</span>, karena <span class="math inline">\(\alpha(2)=5\)</span>, <span class="math inline">\(\alpha(5)=4\)</span>, <span class="math inline">\(\alpha(4)=2\)</span>, sedangkan <span class="math inline">\(1\)</span> dan <span class="math inline">\(3\)</span> tetap. Jadi, <span class="math inline">\(\alpha=(254)=(542)=(425)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-4-7">Contoh 4.7</p>
+<p><span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\1&amp;5&amp;3&amp;2&amp;4\end{bmatrix}\in S_5\)</span> adalah sikel-<span class="math inline">\(3\)</span>, karena <span class="math inline">\(\alpha(2)=5\)</span>, <span class="math inline">\(\alpha(5)=4\)</span>, <span class="math inline">\(\alpha(4)=2\)</span>, sedangkan <span class="math inline">\(1\)</span> dan <span class="math inline">\(3\)</span> tetap. Jadi, <span class="math inline">\(\alpha=(254)=(542)=(425)\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-8">Contoh 4.8</p><p>Sikel <span class="math inline">\((46)\)</span> di <span class="math inline">\(S_6\)</span> sama dengan <span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\1&amp;2&amp;3&amp;6&amp;5&amp;4\end{bmatrix}\)</span>. Permutasi <span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\3&amp;2&amp;4&amp;1&amp;5\end{bmatrix}\)</span> ditulis <span class="math inline">\((134)(2)(5)\)</span>, atau cukup <span class="math inline">\((134)\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-8">Contoh 4.8</p>
+<p>Sikel <span class="math inline">\((46)\)</span> di <span class="math inline">\(S_6\)</span> sama dengan <span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\1&amp;2&amp;3&amp;6&amp;5&amp;4\end{bmatrix}\)</span>. Permutasi <span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\3&amp;2&amp;4&amp;1&amp;5\end{bmatrix}\)</span> ditulis <span class="math inline">\((134)(2)(5)\)</span>, atau cukup <span class="math inline">\((134)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Satu-satunya sikel-<span class="math inline">\(1\)</span> adalah identitas, <span class="math inline">\(\varepsilon=(1)=(2)=\dots=(n)\)</span>. Bilangan yang tidak ditulis berarti <strong>dipetakan ke dirinya sendiri</strong>.</p></li>
 <li><p>Jika semua bilangannya satu digit, koma tidak ditulis: <span class="math inline">\((2,5,4)=(254)\)</span>.</p></li>
 <li><p>Urutan melingkarnya penting: <span class="math inline">\((254)\ne(245)\)</span>. Keduanya saling invers.</p></li>
 </ul>
-<h3>Sikel yang Saling Asing</h3>
-<div class="box def"><p class="lb" id="definisi-4-5">Definisi 4.5 (Sikel Disjoin)</p><p>Sikel-sikel <span class="math inline">\(\alpha_1,\alpha_2,\dots,\alpha_r\)</span> disebut <em>disjoin</em> (saling asing) jika tidak ada dua sikel yang memuat bilangan yang sama. Bentuk <span class="math inline">\(\alpha=\alpha_1\alpha_2\cdots\alpha_r\)</span> dengan sikel-sikel disjoin disebut <em>dekomposisi sikel disjoin</em>.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-9">Contoh 4.9</p><p><span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\2&amp;1&amp;4&amp;6&amp;5&amp;3\end{bmatrix}=(12)(346)\)</span>, karena <span class="math inline">\(1\to2\to1\)</span> dan <span class="math inline">\(3\to4\to6\to3\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Sikel Disjoin)</p><p>Sikel-sikel <span class="math inline">\(\alpha_1,\alpha_2,\dots,\alpha_r\)</span> disebut <em>disjoin</em> (saling asing) jika tidak ada dua sikel yang memuat bilangan yang sama. Bentuk <span class="math inline">\(\alpha=\alpha_1\alpha_2\cdots\alpha_r\)</span> dengan sikel-sikel disjoin disebut <em>dekomposisi sikel disjoin</em>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-10">Contoh 4.10</p><p><span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;3&amp;1&amp;6&amp;2&amp;4\end{bmatrix}=(1523)(46)\)</span>, karena <span class="math inline">\(1\to5\to2\to3\to1\)</span> dan <span class="math inline">\(4\to6\to4\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-4-9">Contoh 4.9</p>
+<p><span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\2&amp;1&amp;4&amp;6&amp;5&amp;3\end{bmatrix}=(12)(346)\)</span>, karena <span class="math inline">\(1\to2\to1\)</span> dan <span class="math inline">\(3\to4\to6\to3\)</span>.</p>
 </div>
-<h3>Dari Array ke Sikel dan Sebaliknya</h3>
-<div class="box ex"><p class="lb" id="contoh-4-11">Contoh 4.11</p><p><span class="math display">\[\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;6&amp;3&amp;1&amp;4&amp;2\end{bmatrix}=(154)(26),\quad\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\2&amp;1&amp;5&amp;6&amp;8&amp;4&amp;3&amp;7\end{bmatrix}=(12)(3587)(46)\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-4-10">Contoh 4.10</p>
+<p><span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;3&amp;1&amp;6&amp;2&amp;4\end{bmatrix}=(1523)(46)\)</span>, karena <span class="math inline">\(1\to5\to2\to3\to1\)</span> dan <span class="math inline">\(4\to6\to4\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-11">Contoh 4.11</p>
+<p><span class="math display">\[\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\5&amp;6&amp;3&amp;1&amp;4&amp;2\end{bmatrix}=(154)(26),\quad\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\2&amp;1&amp;5&amp;6&amp;8&amp;4&amp;3&amp;7\end{bmatrix}=(12)(3587)(46)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Langkah mengubah array menjadi sikel disjoin:</p>
 <ol>
 <li><p>Mulai dari bilangan terkecil yang belum dipakai.</p></li>
@@ -96,9 +107,15 @@
 <li><p>Ulangi sampai semua bilangan terpakai. Sikel-<span class="math inline">\(1\)</span> boleh dihilangkan.</p></li>
 </ol>
 <p>Sebaliknya, <span class="math inline">\((14)(253)\)</span> dibaca <span class="math inline">\(1\to4\)</span>, <span class="math inline">\(4\to1\)</span>, <span class="math inline">\(2\to5\)</span>, <span class="math inline">\(5\to3\)</span>, <span class="math inline">\(3\to2\)</span>. Jadi, bentuk arraynya <span class="math inline">\(\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\4&amp;5&amp;2&amp;1&amp;3\end{bmatrix}\)</span>.</p>
-<h3>Mengalikan Sikel</h3>
-<div class="box ex"><p class="lb" id="contoh-4-12">Contoh 4.12</p><p>Di <span class="math inline">\(S_8\)</span>, misalkan <span class="math inline">\(\alpha=(13)(27)(456)(8)\)</span> dan <span class="math inline">\(\beta=(1237)(648)(5)\)</span>. Tuliskan <span class="math inline">\(\alpha\beta=(13)(27)(456)(8)(1237)(648)(5)\)</span> sebagai hasil kali sikel disjoin.</p>
+</details>
 </div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/aa04-1.svg" alt="Diagram panah sebuah permutasi di S_8 yang terdiri atas tiga siklus saling lepas"><figcaption>Permutasi <span class="math inline">\((1\,4\,6)(2\,7)(3\,8\,5)\)</span> di <span class="math inline">\(S_8\)</span> sebagai tiga siklus saling lepas.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Siklus saling lepas)</p>
+<p>Setiap permutasi himpunan hingga dapat ditulis sebagai satu siklus atau hasil kali siklus-siklus yang saling lepas (tidak memiliki unsur bersama). Siklus-siklus yang saling lepas saling komutatif.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-12">Contoh 4.12</p>
+<p>Di <span class="math inline">\(S_8\)</span>, misalkan <span class="math inline">\(\alpha=(13)(27)(456)(8)\)</span> dan <span class="math inline">\(\beta=(1237)(648)(5)\)</span>. Tuliskan <span class="math inline">\(\alpha\beta=(13)(27)(456)(8)(1237)(648)(5)\)</span> sebagai hasil kali sikel disjoin.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Telusuri setiap bilangan <strong>dari sikel paling kanan ke paling kiri</strong>.</p>
 <ul>
 <li><p>Dari <span class="math inline">\(1\)</span>: <span class="math inline">\((1237)\)</span> membawa <span class="math inline">\(1\to2\)</span>, lalu <span class="math inline">\((27)\)</span> membawa <span class="math inline">\(2\to7\)</span>. Jadi, <span class="math inline">\(1\to7\)</span>.</p></li>
@@ -108,31 +125,24 @@
 <li><p>Dari <span class="math inline">\(5\)</span>: <span class="math inline">\(5\to6\)</span>. Dari <span class="math inline">\(6\)</span>: <span class="math inline">\(6\to4\to5\)</span>. Sikel ketiga <span class="math inline">\((56)\)</span>.</p></li>
 </ul>
 <p>Jadi, <span class="math inline">\(\alpha\beta=(1732)(48)(56)\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-13">Contoh 4.13</p><p>Tentukan dekomposisi sikel disjoin dari <span class="math inline">\((24)(2534)(13)(15)\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-13">Contoh 4.13</p>
+<p>Tentukan dekomposisi sikel disjoin dari <span class="math inline">\((24)(2534)(13)(15)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari kanan ke kiri, setiap bilangan berubah sebagai berikut: <span class="math display">\[\begin{aligned}
         1&amp;\to5\to5\to3\to3, &amp; 2&amp;\to2\to2\to5\to5, &amp; 3&amp;\to3\to1\to1\to1,\\
         4&amp;\to4\to4\to2\to4, &amp; 5&amp;\to1\to3\to4\to2.
     \end{aligned}\]</span> Jadi, <span class="math inline">\(1\to3\to1\)</span>, <span class="math inline">\(2\to5\to2\)</span>, dan <span class="math inline">\(4\)</span> tetap. Hasilnya <span class="math inline">\((13)(25)\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-14">Contoh 4.14</p><p>Misalkan <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\2&amp;1&amp;3&amp;5&amp;4\end{bmatrix}=(12)(45)\)</span> dan <span class="math inline">\(\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\5&amp;4&amp;1&amp;2&amp;3\end{bmatrix}=(153)(24)\)</span>. Maka <span class="math inline">\(\alpha\beta=(12)(45)(153)(24)=(14)(253)\)</span>.</p>
+</details>
 </div>
-<h2>Sifat-Sifat Permutasi</h2>
-<h3>Setiap Permutasi adalah Hasil Kali Sikel Disjoin</h3>
-<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1</p><p>Setiap permutasi pada himpunan berhingga dapat ditulis sebagai satu sikel atau sebagai hasil kali sikel-sikel disjoin.</p>
+<div class="box ex"><p class="lb" id="contoh-4-14">Contoh 4.14</p>
+<p>Misalkan <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\2&amp;1&amp;3&amp;5&amp;4\end{bmatrix}=(12)(45)\)</span> dan <span class="math inline">\(\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\5&amp;4&amp;1&amp;2&amp;3\end{bmatrix}=(153)(24)\)</span>. Maka <span class="math inline">\(\alpha\beta=(12)(45)(153)(24)=(14)(253)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2</p><p>Setiap permutasi pada himpunan berhingga dapat ditulis sebagai satu sikel atau sebagai hasil kali sikel-sikel disjoin.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(\alpha\in S_n\)</span>. Pilih <span class="math inline">\(a_1\)</span>, lalu bentuk <span class="math inline">\(a_2=\alpha(a_1)\)</span>, <span class="math inline">\(a_3=\alpha^2(a_1)\)</span>, dan seterusnya. Karena bilangannya berhingga, ada pengulangan, misalnya <span class="math inline">\(\alpha^i(a_1)=\alpha^j(a_1)\)</span> dengan <span class="math inline">\(i&lt;j\)</span>. Maka <span class="math inline">\(a_1=\alpha^{j-i}(a_1)\)</span>. Dengan <span class="math inline">\(m\)</span> bilangan positif terkecil yang memenuhi <span class="math inline">\(\alpha^m(a_1)=a_1\)</span>, diperoleh sikel <span class="math inline">\((a_1,a_2,\dots,a_m)\)</span>.</p>
 <p>Jika masih ada bilangan lain, pilih <span class="math inline">\(b_1\)</span> dan bentuk sikel baru <span class="math inline">\((b_1,b_2,\dots,b_k)\)</span> dengan cara yang sama. Kedua sikel saling asing. Andaikan <span class="math inline">\(\alpha^i(a_1)=\alpha^j(b_1)\)</span>, maka <span class="math inline">\(b_1=\alpha^{i-j}(a_1)\)</span> termuat di sikel pertama, bertentangan dengan pemilihan <span class="math inline">\(b_1\)</span>. Ulangi sampai semua bilangan habis.</p>
-</div>
-<h3>Sikel Disjoin Saling Komutatif</h3>
-<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2</p><p>Jika <span class="math inline">\(\alpha=(a_1,a_2,\dots,a_m)\)</span> dan <span class="math inline">\(\beta=(b_1,b_2,\dots,b_k)\)</span> disjoin, maka <span class="math inline">\(\alpha\beta=\beta\alpha\)</span>.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i></p>
-<ul>
-<li><p>Jika <span class="math inline">\(x=a_i\)</span>, maka <span class="math inline">\(\beta\)</span> tidak mengubah <span class="math inline">\(a_i\)</span> dan <span class="math inline">\(\alpha(a_i)\)</span>. Jadi, <span class="math inline">\(\alpha(\beta(a_i))=\alpha(a_i)=\beta(\alpha(a_i))\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(x=b_i\)</span>, alasannya sama dengan peran <span class="math inline">\(\alpha\)</span> dan <span class="math inline">\(\beta\)</span> ditukar.</p></li>
-<li><p>Jika <span class="math inline">\(x\)</span> bukan salah satu <span class="math inline">\(a_i\)</span> atau <span class="math inline">\(b_i\)</span>, maka <span class="math inline">\(\alpha(\beta(x))=x=\beta(\alpha(x))\)</span>.</p></li>
-</ul>
-
 </div>
 <div class="box ex"><p class="lb" id="contoh-4-15">Contoh 4.15</p>
 <ul>
@@ -140,15 +150,21 @@
 <li><p>Jika tidak disjoin, belum tentu: <span class="math inline">\((12)(13)=(132)\)</span>, tetapi <span class="math inline">\((13)(12)=(123)\)</span>.</p></li>
 </ul>
 </div>
-<h3>Orde Permutasi</h3>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3 (Orde permutasi)</p>
+<p>Orde sebuah permutasi yang ditulis sebagai hasil kali siklus saling lepas adalah kelipatan persekutuan terkecil (KPK) dari panjang siklus-siklusnya.</p>
+</div>
 <div class="box thm"><p class="lb" id="lemma-4-1">Lemma 4.1</p><p>Setiap sikel-<span class="math inline">\(k\)</span> berorde <span class="math inline">\(k\)</span>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(\alpha=(a_1,a_2,\dots,a_k)\)</span>. Untuk <span class="math inline">\(1\le i&lt;k\)</span>, <span class="math inline">\(\alpha^i(a_1)=a_{i+1}\ne a_1\)</span>, jadi <span class="math inline">\(\alpha^i\ne\varepsilon\)</span>. Setelah <span class="math inline">\(k\)</span> langkah, setiap <span class="math inline">\(a_i\)</span> kembali ke dirinya sendiri, jadi <span class="math inline">\(\alpha^k=\varepsilon\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3 (Ruffini, 1799)</p><p>Orde suatu permutasi yang ditulis sebagai hasil kali sikel disjoin adalah <strong>KPK</strong> dari panjang sikel-sikelnya.</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4 (Ruffini, 1799)</p><p>Orde suatu permutasi yang ditulis sebagai hasil kali sikel disjoin adalah <strong>KPK</strong> dari panjang sikel-sikelnya.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-16">Contoh 4.16</p><p><span class="math inline">\(|(132)(45)|=6\)</span>, <span class="math inline">\(|(1432)(56)|=4\)</span>, <span class="math inline">\(|(123)(456)(78)|=6\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Sebuah siklus dengan panjang <span class="math inline">\(m\)</span> berorde <span class="math inline">\(m\)</span>. Misalkan <span class="math inline">\(\alpha=\gamma_1\gamma_2\cdots\gamma_r\)</span> dengan siklus saling lepas berpanjang <span class="math inline">\(m_1,\dots,m_r\)</span>. Karena siklus-siklusnya komutatif, <span class="math inline">\(\alpha^k=\gamma_1^k\cdots\gamma_r^k\)</span>. Siklus-siklus ini bekerja pada unsur yang berbeda, sehingga <span class="math inline">\(\alpha^k\)</span> identitas jika dan hanya jika setiap <span class="math inline">\(\gamma_i^k\)</span> identitas, yaitu jika dan hanya jika setiap <span class="math inline">\(m_i\)</span> membagi <span class="math inline">\(k\)</span>. Bilangan positif terkecil seperti itu adalah KPK dari <span class="math inline">\(m_1,\dots,m_r\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-16">Contoh 4.16</p>
+<p><span class="math inline">\(|(132)(45)|=6\)</span>, <span class="math inline">\(|(1432)(56)|=4\)</span>, <span class="math inline">\(|(123)(456)(78)|=6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(\alpha=\alpha_1\alpha_2\cdots\alpha_r\)</span> dengan sikel-sikel disjoin berpanjang <span class="math inline">\(m_1,\dots,m_r\)</span>.</p>
 <ul>
 <li><p>Sikel disjoin saling komutatif, jadi <span class="math inline">\(\alpha^k=\alpha_1^k\alpha_2^k\cdots\alpha_r^k\)</span> untuk setiap <span class="math inline">\(k\ge1\)</span>.</p></li>
@@ -157,10 +173,13 @@
 </ul>
 <p>Jadi, <span class="math inline">\(\alpha^k=\varepsilon\)</span> jika dan hanya jika <span class="math inline">\(k\)</span> kelipatan persekutuan dari <span class="math inline">\(m_1,\dots,m_r\)</span>. Yang terkecil adalah <span class="math inline">\(\operatorname{lcm}(m_1,\dots,m_r)\)</span>.</p>
 </div>
+</details>
+</div>
 <div class="box cat"><p class="lb">Catatan 4.1</p><p>Sikelnya harus <strong>disjoin</strong>. <span class="math inline">\((123)(145)=(14523)\)</span> berorde <span class="math inline">\(5\)</span>, bukan <span class="math inline">\(3\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-4-17">Contoh 4.17</p><p>Tentukan semua orde yang mungkin dari <span class="math inline">\(7!=5040\)</span> unsur <span class="math inline">\(S_7\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-17">Contoh 4.17</p>
+<p>Tentukan semua orde yang mungkin dari <span class="math inline">\(7!=5040\)</span> unsur <span class="math inline">\(S_7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Cukup didaftar semua bentuk dekomposisi sikel disjoinnya. Tulis <span class="math inline">\((\underline{k})\)</span> untuk sikel-<span class="math inline">\(k\)</span>.</p>
 <div class="center">
 <div class="scroll"><table>
@@ -219,93 +238,99 @@
 </table></div>
 </div>
 <p>Jadi, orde yang mungkin adalah <span class="math inline">\(1,2,3,4,5,6,7,10\)</span>, dan <span class="math inline">\(12\)</span>. Cara yang sama dapat dipakai untuk <span class="math inline">\(S_{10}\)</span>, walaupun unsurnya lebih dari tiga juta.</p>
-<div class="box ex"><p class="lb" id="contoh-4-18">Contoh 4.18</p><p>Tentukan banyaknya unsur berorde <span class="math inline">\(12\)</span> di <span class="math inline">\(S_7\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-18">Contoh 4.18</p>
+<p>Tentukan banyaknya unsur berorde <span class="math inline">\(12\)</span> di <span class="math inline">\(S_7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Bentuknya harus <span class="math inline">\((a_1a_2a_3a_4)(a_5a_6a_7)\)</span>, yaitu sikel-<span class="math inline">\(4\)</span> dan sikel-<span class="math inline">\(3\)</span> yang disjoin.</p>
 <ul>
 <li><p>Sikel-<span class="math inline">\(4\)</span> dapat diisi dengan <span class="math inline">\(7\cdot6\cdot5\cdot4\)</span> cara. Setiap sikel terhitung <span class="math inline">\(4\)</span> kali, karena <span class="math display">\[(a_1a_2a_3a_4)=(a_2a_3a_4a_1)=(a_3a_4a_1a_2)=(a_4a_1a_2a_3).\]</span></p></li>
 <li><p>Tiga bilangan sisanya mengisi sikel-<span class="math inline">\(3\)</span> dengan <span class="math inline">\(3\cdot2\cdot1\)</span> cara, dan setiap sikel terhitung <span class="math inline">\(3\)</span> kali.</p></li>
 </ul>
 <p>Jadi, banyaknya unsur berorde <span class="math inline">\(12\)</span> adalah <span class="math display">\[\frac{7\cdot6\cdot5\cdot4}{4}\cdot\frac{3\cdot2\cdot1}{3}=210\cdot2=420.\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-4-19">Contoh 4.19</p><p>Tentukan banyaknya unsur berorde <span class="math inline">\(3\)</span> di <span class="math inline">\(S_7\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-19">Contoh 4.19</p>
+<p>Tentukan banyaknya unsur berorde <span class="math inline">\(3\)</span> di <span class="math inline">\(S_7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ada dua bentuk yang berorde <span class="math inline">\(3\)</span>.</p>
 <ul>
 <li><p><strong>Satu sikel-<span class="math inline">\(3\)</span></strong>, <span class="math inline">\((a_1a_2a_3)\)</span>: ada <span class="math inline">\(\frac{7\cdot6\cdot5}{3}=70\)</span> unsur.</p></li>
 <li><p><strong>Dua sikel-<span class="math inline">\(3\)</span> disjoin</strong>, <span class="math inline">\((a_1a_2a_3)(a_4a_5a_6)\)</span>: hasil kali <span class="math inline">\(\frac{7\cdot6\cdot5}{3}\cdot\frac{4\cdot3\cdot2}{3}\)</span> menghitung setiap unsur <strong>dua kali</strong>, karena kedua sikel dapat ditukar urutannya. Banyaknya <span class="math display">\[\frac{(7\cdot6\cdot5)(4\cdot3\cdot2)}{3\cdot3\cdot2!}=280.\]</span></p></li>
 </ul>
 <p>Totalnya <span class="math inline">\(70+280=350\)</span> unsur.</p>
+</details>
+</div>
 <div class="box cat"><p class="lb">Catatan 4.2</p><p>Bagi dengan <span class="math inline">\(k\)</span> untuk setiap sikel-<span class="math inline">\(k\)</span>, karena sikel itu dapat ditulis dengan <span class="math inline">\(k\)</span> cara. Jika ada <span class="math inline">\(m\)</span> sikel yang <strong>sama panjang</strong>, bagi lagi dengan <span class="math inline">\(m!\)</span>.</p>
 </div>
-<h2>Permutasi Genap dan Grup Alternating</h2>
-<h3>Transposisi</h3>
-<div class="box def"><p class="lb" id="definisi-4-6">Definisi 4.6 (Transposisi)</p><p><em>Transposisi</em> adalah sikel-<span class="math inline">\(2\)</span>, yaitu permutasi <span class="math inline">\((ab)\)</span> yang menukar <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</p>
+<h2>Permutasi Genap dan Ganjil</h2>
+<p class="lead">Setiap permutasi dapat ditulis sebagai hasil kali transposisi, dan paritas banyaknya transposisi tidak bergantung pada cara penulisannya.</p>
+<p>Siklus dengan panjang 2 disebut <b>transposisi</b>. Setiap permutasi di <span class="math inline">\(S_n\)</span>, <span class="math inline">\(n&gt;1\)</span>, dapat ditulis sebagai hasil kali transposisi, karena
+<span class="math display">\[(a_1\,a_2\,\dots\,a_m)=(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2).\]</span>
+Penulisan ini tidak tunggal, tetapi paritasnya tetap.</p>
+<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Transposisi)</p><p><em>Transposisi</em> adalah sikel-<span class="math inline">\(2\)</span>, yaitu permutasi <span class="math inline">\((ab)\)</span> yang menukar <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4</p><p>Untuk <span class="math inline">\(n\ge2\)</span>, setiap permutasi di <span class="math inline">\(S_n\)</span> dapat ditulis sebagai hasil kali transposisi.</p>
+<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p><p>Untuk <span class="math inline">\(n\ge2\)</span>, setiap permutasi di <span class="math inline">\(S_n\)</span> dapat ditulis sebagai hasil kali transposisi.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> <span class="math inline">\(\varepsilon=(12)(12)\)</span>. Permutasi lainnya merupakan hasil kali sikel-sikel disjoin, dan setiap sikel dapat diuraikan sebagai <span class="math display">\[(a_1,a_2,\dots,a_k)=(a_1a_k)(a_1a_{k-1})\cdots(a_1a_3)(a_1a_2).\]</span></p>
 </div>
 <p>Contohnya, <span class="math inline">\((12345)=(15)(14)(13)(12)\)</span> dan <span class="math inline">\((1632)(457)=(12)(13)(16)(47)(45)\)</span>.</p>
-<h3>Penulisannya Tidak Tunggal</h3>
-<div class="box ex"><p class="lb" id="contoh-4-20">Contoh 4.20</p><p><span class="math inline patah">\((12345)=(54)(53)(52)(51)=(54)(52)(21)(25)(23)(13)\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-20">Contoh 4.20</p>
+<p><span class="math inline patah">\((12345)=(54)(53)(52)(51)=(54)(52)(21)(25)(23)(13)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Banyaknya transposisi dapat berbeda: <span class="math inline">\(4\)</span> dan <span class="math inline">\(6\)</span>. Namun, keduanya <strong>sama-sama genap</strong>. Ini bukan kebetulan. Kita mulai dari identitas.</p>
-<div class="box thm"><p class="lb" id="lemma-4-2">Lemma 4.2</p><p>Jika <span class="math inline">\(\varepsilon=\beta_1\beta_2\cdots\beta_r\)</span> dengan <span class="math inline">\(\beta_1,\dots,\beta_r\)</span> transposisi, maka <span class="math inline">\(r\)</span> genap.</p>
+</details>
 </div>
-<p>Kunci buktinya adalah empat kesamaan berikut, untuk <span class="math inline">\(a,b,c,d\)</span> yang berbeda: <span class="math display">\[\begin{aligned}
-        (ab)(ab)&amp;=\varepsilon, &amp; (bc)(ab)&amp;=(ac)(bc),\\
-        (ac)(ab)&amp;=(ab)(bc), &amp; (cd)(ab)&amp;=(ab)(cd).
-    \end{aligned}\]</span> Pada tiga kesamaan terakhir, <span class="math inline">\(a\)</span> berpindah dari transposisi <strong>kanan</strong> ke transposisi <strong>kiri</strong>.</p>
-<div class="box pf-b"><p><i>Bukti.</i> Pakai induksi kuat pada <span class="math inline">\(r\)</span>. <span class="math inline">\(r\ne1\)</span>, karena satu transposisi bukan identitas. Untuk <span class="math inline">\(r=2\)</span> jelas genap. Misalkan <span class="math inline">\(r&gt;2\)</span> dan lema benar untuk bilangan yang lebih kecil.</p>
-<p>Tulis transposisi paling kanan <span class="math inline">\(\beta_r=(ab)\)</span>, lalu perhatikan <span class="math inline">\(\beta_{r-1}\beta_r\)</span>.</p>
-<ul>
-<li><p><em>Jika <span class="math inline">\(\beta_{r-1}=(ab)\)</span></em>, keduanya habis dan <span class="math inline">\(\varepsilon=\beta_1\cdots\beta_{r-2}\)</span>. Menurut hipotesis induksi, <span class="math inline">\(r-2\)</span> genap, jadi <span class="math inline">\(r\)</span> genap.</p></li>
-<li><p><em>Jika tidak</em>, ganti <span class="math inline">\(\beta_{r-1}\beta_r\)</span> menurut salah satu dari tiga kesamaan lainnya. Banyaknya transposisi tetap <span class="math inline">\(r\)</span>, tetapi <span class="math inline">\(a\)</span> yang paling kanan pindah satu tempat ke kiri.</p></li>
-</ul>
-<p>Ulangi langkah ini. Jika kasus pertama tidak pernah terjadi, akhirnya <span class="math inline">\(a\)</span> hanya muncul di transposisi paling kiri. Hasil kali seperti itu memindahkan <span class="math inline">\(a\)</span>, padahal <span class="math inline">\(\varepsilon(a)=a\)</span>. Kontradiksi. Jadi, kasus pertama pasti terjadi, dan <span class="math inline">\(r\)</span> genap.</p>
+<div class="box thm"><p class="lb" id="lemma-4-2">Lemma 4.2 (Identitas sebagai hasil kali transposisi)</p>
+<p>Jika identitas ditulis sebagai hasil kali <span class="math inline">\(r\)</span> transposisi, maka <span class="math inline">\(r\)</span> genap.</p>
 </div>
-<h3>Selalu Genap atau Selalu Ganjil</h3>
-<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p><p>Jika <span class="math inline">\(\alpha=\beta_1\beta_2\cdots\beta_r=\gamma_1\gamma_2\cdots\gamma_s\)</span> dengan semua <span class="math inline">\(\beta_i\)</span> dan <span class="math inline">\(\gamma_j\)</span> transposisi, maka <span class="math inline">\(r\)</span> dan <span class="math inline">\(s\)</span> keduanya genap atau keduanya ganjil.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Gunakan induksi kuat pada <span class="math inline">\(r\)</span>. Jelas <span class="math inline">\(r\neq1\)</span>, dan untuk <span class="math inline">\(r=2\)</span> pernyataannya benar. Misalkan <span class="math inline">\(\varepsilon=(a\,b)\beta_2\cdots\beta_r\)</span> dengan <span class="math inline">\(r&gt;2\)</span>. Dengan identitas seperti <span class="math inline">\((a\,b)(a\,b)=\varepsilon\)</span>, <span class="math inline">\((a\,b)(b\,c)=(a\,c)(a\,b)\)</span>, <span class="math inline">\((a\,b)(c\,d)=(c\,d)(a\,b)\)</span>, dan <span class="math inline">\((a\,b)(a\,c)=(b\,c)(a\,b)\)</span>, transposisi yang memuat <span class="math inline">\(a\)</span> dapat digeser ke kanan. Setiap langkah menghapus dua transposisi sekaligus (sehingga induksi berlaku) atau memindahkan kemunculan terakhir <span class="math inline">\(a\)</span> satu posisi ke kanan. Proses kedua tidak dapat berlangsung terus, karena jika <span class="math inline">\(a\)</span> hanya muncul di transposisi terakhir, hasil kalinya tidak mungkin memetakan <span class="math inline">\(a\)</span> ke dirinya sendiri, padahal hasil kalinya identitas. Jadi pada suatu langkah dua transposisi terhapus, dan menurut hipotesis induksi <span class="math inline">\(r-2\)</span> genap.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Setiap transposisi adalah invers dari dirinya sendiri. Jadi, <span class="math display">\[\varepsilon=\gamma_1\gamma_2\cdots\gamma_s\,\beta_r^{-1}\cdots\beta_2^{-1}\beta_1^{-1}=\gamma_1\gamma_2\cdots\gamma_s\,\beta_r\cdots\beta_2\beta_1.\]</span> Menurut lema, <span class="math inline">\(s+r\)</span> genap, sehingga keduanya genap atau keduanya ganjil.</p>
+<div class="box thm"><p class="lb" id="teorema-4-6">Teorema 4.6 (Paritas permutasi)</p>
+<p>Jika sebuah permutasi <span class="math inline">\(\alpha\)</span> dapat ditulis sebagai hasil kali sejumlah genap transposisi, maka setiap penulisan <span class="math inline">\(\alpha\)</span> sebagai hasil kali transposisi memuat sejumlah genap transposisi.</p>
 </div>
-<div class="box def"><p class="lb" id="definisi-4-7">Definisi 4.7 (Permutasi Genap dan Permutasi Ganjil)</p><p>Permutasi disebut <em>genap</em> jika merupakan hasil kali transposisi sebanyak genap, dan disebut <em>ganjil</em> jika merupakan hasil kali transposisi sebanyak ganjil.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(\alpha=\beta_1\cdots\beta_r=\gamma_1\cdots\gamma_s\)</span> dengan semua <span class="math inline">\(\beta_i,\gamma_j\)</span> transposisi. Karena setiap transposisi merupakan invers dirinya sendiri, identitas sama dengan <span class="math inline">\(\gamma_1\cdots\gamma_s\beta_r\cdots\beta_1\)</span>, hasil kali <span class="math inline">\(r+s\)</span> transposisi. Menurut lemma, <span class="math inline">\(r+s\)</span> genap, sehingga <span class="math inline">\(r\)</span> dan <span class="math inline">\(s\)</span> berparitas sama.</p>
 </div>
-<h3>Menentukan Genap atau Ganjil</h3>
-<div class="box thm"><p class="lb" id="teorema-4-6">Teorema 4.6</p><p>Sikel-<span class="math inline">\(k\)</span> merupakan permutasi genap jika dan hanya jika <span class="math inline">\(k\)</span> <strong>ganjil</strong>.</p>
+<p>Permutasi yang dapat ditulis sebagai hasil kali sejumlah genap transposisi disebut <b>genap</b>, dan yang lain disebut <b>ganjil</b>. Dari rumus di atas, siklus dengan panjang <span class="math inline">\(m\)</span> genap jika <span class="math inline">\(m\)</span> ganjil, dan ganjil jika <span class="math inline">\(m\)</span> genap.</p>
+<div class="box thm"><p class="lb" id="teorema-4-7">Teorema 4.7</p><p>Sikel-<span class="math inline">\(k\)</span> merupakan permutasi genap jika dan hanya jika <span class="math inline">\(k\)</span> <strong>ganjil</strong>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> <span class="math inline">\((a_1,a_2,\dots,a_k)=(a_1a_k)(a_1a_{k-1})\cdots(a_1a_2)\)</span> terdiri atas <span class="math inline">\(k-1\)</span> transposisi. Bilangan <span class="math inline">\(k-1\)</span> genap jika dan hanya jika <span class="math inline">\(k\)</span> ganjil.</p>
 </div>
+<div class="box thm"><p class="lb" id="teorema-4-8">Teorema 4.8 (Grup alternating)</p>
+<p>Himpunan permutasi genap di <span class="math inline">\(S_n\)</span> membentuk subgrup <span class="math inline">\(S_n\)</span>, yang disebut <b>grup alternating</b> <span class="math inline">\(A_n\)</span>. Untuk <span class="math inline">\(n&gt;1\)</span>, <span class="math inline">\(|A_n|=n!/2\)</span>.</p>
+</div>
 <div class="box ex"><p class="lb" id="contoh-4-21">Contoh 4.21</p>
-<ul>
-<li><p><span class="math inline">\((123)\)</span> dan <span class="math inline">\((13567)\)</span> genap. <span class="math inline">\((12)\)</span> dan <span class="math inline">\((1356)\)</span> ganjil.</p></li>
-<li><p><span class="math inline">\((1234)(567)(89)\)</span> terdiri atas <span class="math inline">\(3+2+1=6\)</span> transposisi, jadi genap.</p></li>
-<li><p>Genap <span class="math inline">\(\times\)</span> genap <span class="math inline">\(=\)</span> genap, ganjil <span class="math inline">\(\times\)</span> ganjil <span class="math inline">\(=\)</span> genap, dan genap <span class="math inline">\(\times\)</span> ganjil <span class="math inline">\(=\)</span> ganjil.</p></li>
-</ul>
+<p><span class="math inline">\(A_3=\{\varepsilon,(123),(132)\}\)</span>. Himpunan permutasi ganjil bukan subgrup.</p>
 </div>
-<p>Awas tertukar: <em>panjang</em> sikel ganjil justru berarti permutasinya genap.</p>
-<h3>Grup Alternating</h3>
-<div class="box thm"><p class="lb" id="teorema-4-7">Teorema 4.7</p><p>Himpunan semua permutasi genap di <span class="math inline">\(S_n\)</span> merupakan subgrup dari <span class="math inline">\(S_n\)</span>.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Himpunan ini berhingga dan memuat <span class="math inline">\(\varepsilon\)</span>. Jika <span class="math inline">\(\alpha\)</span> hasil kali <span class="math inline">\(2r\)</span> transposisi dan <span class="math inline">\(\beta\)</span> hasil kali <span class="math inline">\(2s\)</span> transposisi, maka <span class="math inline">\(\alpha\beta\)</span> hasil kali <span class="math inline">\(2(r+s)\)</span> transposisi, jadi genap. Menurut <a class="xr" href="#aa-subgrup/teorema-2-3" title="Teorema 2.3, Aljabar Abstrak I, Bab 2: Orde Grup dan Subgrup">Uji Subgrup Berhingga</a>, himpunan ini subgrup dari <span class="math inline">\(S_n\)</span>.</p>
-</div>
-<div class="box def"><p class="lb" id="definisi-4-8">Definisi 4.8 (Grup Alternating)</p><p>Grup semua permutasi genap di <span class="math inline">\(S_n\)</span> disebut <em>grup alternating berderajat <span class="math inline">\(n\)</span></em>, ditulis <span class="math inline">\(A_n\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-4-22">Contoh 4.22</p><p><span class="math inline">\(A_3=\{\varepsilon,(123),(132)\}\)</span>. Himpunan permutasi ganjil bukan subgrup.</p>
-</div>
-<h3>Orde Grup Alternating</h3>
-<div class="box thm"><p class="lb" id="teorema-4-8">Teorema 4.8</p><p>Untuk <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(|A_n|=\dfrac{n!}{2}\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-4-9">Teorema 4.9</p><p>Untuk <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(|A_n|=\dfrac{n!}{2}\)</span>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Bandingkan banyaknya permutasi genap dan ganjil dengan pemetaan <span class="math inline">\(\alpha\mapsto(12)\alpha\)</span>.</p>
 <ul>
-<li><p>Jika <span class="math inline">\(\alpha\)</span> ganjil, <span class="math inline">\((12)\alpha\)</span> genap. Jika <span class="math inline">\(\alpha\ne\beta\)</span>, maka <span class="math inline">\((12)\alpha\ne(12)\beta\)</span> menurut hukum kanselasi. Jadi, permutasi genap paling sedikit sebanyak permutasi ganjil.</p></li>
+<li><p>Jika <span class="math inline">\(\alpha\)</span> ganjil, <span class="math inline">\((12)\alpha\)</span> genap. Jika <span class="math inline">\(\alpha\ne\beta\)</span>, maka <span class="math inline">\((12)\alpha\ne(12)\beta\)</span> menurut <a class="xr" href="#aa-grup/teorema-1-2" title="Teorema 1.2, Aljabar Abstrak I, Bab 1: Grup">hukum kanselasi</a>. Jadi, permutasi genap paling sedikit sebanyak permutasi ganjil.</p></li>
 <li><p>Dengan alasan yang sama, permutasi ganjil paling sedikit sebanyak permutasi genap.</p></li>
 </ul>
 <p>Jadi, keduanya sama banyak. Karena <span class="math inline">\(|S_n|=n!\)</span>, diperoleh <span class="math inline">\(|A_n|=\frac{n!}{2}\)</span>.</p>
 </div>
 <p>Contohnya, <span class="math inline">\(|A_3|=3\)</span>, <span class="math inline">\(|A_4|=12\)</span>, dan <span class="math inline">\(|A_5|=60\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Identitas genap, dan hasil kali dua permutasi genap juga genap. Karena <span class="math inline">\(A_n\)</span> hingga, <a class="xr" href="#aa-subgrup/teorema-2-3" title="Teorema 2.3, Aljabar Abstrak I, Bab 2: Grup Hingga dan Subgrup">uji subgrup hingga</a> menunjukkan <span class="math inline">\(A_n\le S_n\)</span>. Untuk menghitung ordenya, fungsi <span class="math inline">\(\alpha\mapsto(1\,2)\alpha\)</span> memetakan permutasi genap ke permutasi ganjil secara bijektif (inversnya adalah fungsi yang sama). Jadi banyaknya permutasi genap sama dengan banyaknya permutasi ganjil, yaitu <span class="math inline">\(n!/2\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-22">Contoh 4.22</p>
+<ul>
+<li><p><span class="math inline">\((123)\)</span> dan <span class="math inline">\((13567)\)</span> genap. <span class="math inline">\((12)\)</span> dan <span class="math inline">\((1356)\)</span> ganjil.</p></li>
+<li><p><span class="math inline">\((1234)(567)(89)\)</span> terdiri atas <span class="math inline">\(3+2+1=6\)</span> transposisi, jadi genap.</p></li>
+<li><p>Genap <span class="math inline">\(\times\)</span> genap <span class="math inline">\(=\)</span> genap, ganjil <span class="math inline">\(\times\)</span> ganjil <span class="math inline">\(=\)</span> genap, dan genap <span class="math inline">\(\times\)</span> ganjil <span class="math inline">\(=\)</span> ganjil.</p></li>
+</ul>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Awas tertukar: <em>panjang</em> sikel ganjil justru berarti permutasinya genap.</p>
+</details>
+</div>
+<p>Grup permutasi juga dipakai dalam penerapan praktis. Salah satunya adalah skema digit pemeriksa yang memakai grup dihedral <span class="math inline">\(D_5\)</span>: karena <span class="math inline">\(D_5\)</span> nonabelian, skema seperti ini mampu mendeteksi semua kesalahan pengetikan satu digit dan semua pertukaran dua digit bersebelahan, sesuatu yang tidak dapat dicapai oleh skema yang hanya memakai penjumlahan modulo 10.</p>
 <h2>Grup dari Objek Simetri dan Penerapan</h2>
-<h3>Tabel Cayley <span class="math inline">\(A_4\)</span></h3>
+<h3>Tabel Cayley \(A_4\)</h3>
 <p><span class="math inline">\(A_4\)</span> mempunyai <span class="math inline">\(\frac{4!}{2}=12\)</span> unsur. Isi tabel <span class="math inline">\(k\)</span> berarti <span class="math inline">\(\alpha_k\)</span>. Contohnya, <span class="math inline">\(\alpha_3\alpha_8=\alpha_6\)</span>. <span class="math display">\[\begin{array}{rcl|cccc|cccc|cccc}
          &amp;&amp;{\;=\;}&amp;\alpha_{1}&amp;\alpha_{2}&amp;\alpha_{3}&amp;\alpha_{4}&amp;\alpha_{5}&amp;\alpha_{6}&amp;\alpha_{7}&amp;\alpha_{8}&amp;\alpha_{9}&amp;\alpha_{10}&amp;\alpha_{11}&amp;\alpha_{12}\\\hline
         (1)&amp;{\;=\;}&amp;\alpha_{1}&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10&amp;11&amp;12\\
@@ -321,8 +346,9 @@
         (234)&amp;{\;=\;}&amp;\alpha_{11}&amp;11&amp;9&amp;10&amp;12&amp;3&amp;1&amp;2&amp;4&amp;7&amp;5&amp;6&amp;8\\
         (124)&amp;{\;=\;}&amp;\alpha_{12}&amp;12&amp;10&amp;9&amp;11&amp;4&amp;2&amp;1&amp;3&amp;8&amp;6&amp;5&amp;7\\
         \end{array}\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-4-23">Contoh 4.23</p><p>Kedua belas rotasi bidang empat beraturan (tetrahedron) dinyatakan oleh <span class="math inline">\(A_4\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-23">Contoh 4.23</p>
+<p>Kedua belas rotasi bidang empat beraturan (tetrahedron) dinyatakan oleh <span class="math inline">\(A_4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Beri nomor tempat keempat titik sudutnya.</p>
 <ul>
 <li><p><strong>Identitas</strong>: <span class="math inline">\(1\)</span> rotasi.</p></li>
@@ -332,8 +358,11 @@
 <p><img class="tz" width="168" src="fig/paa04-003.svg" alt="Ilustrasi" loading="lazy"><br />
 rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span class="math inline">\(1\)</span>: <span class="math inline">\((234)\)</span></p>
 <p>Molekul berbentuk <span class="math inline">\(AB_4\)</span>, seperti metana (<span class="math inline">\(\mathrm{CH_4}\)</span>), mempunyai grup simetri rotasi <span class="math inline">\(A_4\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-4-24">Contoh 4.24</p><p>Tuliskan unsur-unsur <span class="math inline">\(D_5\)</span> sebagai permutasi titik sudut segi lima beraturan.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-24">Contoh 4.24</p>
+<p>Tuliskan unsur-unsur <span class="math inline">\(D_5\)</span> sebagai permutasi titik sudut segi lima beraturan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <figure class="tzf"><img class="tz" width="130" src="fig/paa04-004.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>Misalkan <span class="math inline">\(\rho\)</span> rotasi <span class="math inline">\(72^\circ\)</span> searah jarum jam dan <span class="math inline">\(\phi\)</span> pencerminan terhadap sumbu tegak. <span class="math display">\[\begin{aligned}
                 \rho&amp;=(12345), &amp; \phi&amp;=(25)(34),\\
@@ -343,25 +372,28 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
                 \rho^5&amp;=\varepsilon, &amp; \rho^4\phi&amp;=(15)(24).
             \end{aligned}\]</span></p>
 <p>Secara umum, <span class="math inline">\(D_n\)</span> dapat dipandang sebagai subgrup <span class="math inline">\(S_n\)</span> yang berorde <span class="math inline">\(2n\)</span>. Untuk <span class="math inline">\(n=3\)</span>, <span class="math inline">\(2n=3!\)</span>, sehingga <span class="math inline">\(D_3\)</span> sama dengan seluruh <span class="math inline">\(S_3\)</span>.</p>
-<h3>Penerapan: Menyandikan Pesan</h3>
-<div class="box ex"><p class="lb" id="contoh-4-25">Contoh 4.25 (Sandi Caesar)</p><p>Nomori huruf <span class="math inline">\(A,B,\dots,Z\)</span> dengan <span class="math inline">\(0,1,\dots,25\)</span>, lalu ganti huruf ke-<span class="math inline">\(i\)</span> dengan huruf ke-<span class="math inline">\((i+3)\bmod26\)</span>. Pesan UJIAN HARI SENIN menjadi XMLDQ KDUL VHQLQ. Pembacaannya memakai <strong>invers</strong> permutasi itu.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-4-25">Contoh 4.25 (Sandi Caesar)</p>
+<p>Nomori huruf <span class="math inline">\(A,B,\dots,Z\)</span> dengan <span class="math inline">\(0,1,\dots,25\)</span>, lalu ganti huruf ke-<span class="math inline">\(i\)</span> dengan huruf ke-<span class="math inline">\((i+3)\bmod26\)</span>. Pesan UJIAN HARI SENIN menjadi XMLDQ KDUL VHQLQ. Pembacaannya memakai <strong>invers</strong> permutasi itu.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><strong>Cara lain.</strong> Pakai <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4\\3&amp;4&amp;2&amp;1\end{bmatrix}\)</span> untuk menukar tempat huruf-hurufnya.</p>
 <ul>
 <li><p>Kelompokkan empat huruf dan lengkapi dengan huruf acak: UJIA  NHAR  ISEN  IN<strong>XQ</strong>.</p></li>
 <li><p>Di setiap kelompok, huruf ke-<span class="math inline">\(i\)</span> pindah ke tempat <span class="math inline">\(\alpha(i)\)</span>. Pada UJIA, U pindah ke tempat <span class="math inline">\(3\)</span>, J ke tempat <span class="math inline">\(4\)</span>, I ke tempat <span class="math inline">\(2\)</span>, dan A ke tempat <span class="math inline">\(1\)</span>, sehingga menjadi AIUJ.</p></li>
 <li><p>Pesan sandinya: AIUJ  RANH  NEIS  QXIN. Penerima memakai <span class="math inline">\(\alpha^{-1}=\begin{bmatrix}1&amp;2&amp;3&amp;4\\4&amp;3&amp;1&amp;2\end{bmatrix}\)</span>.</p></li>
 </ul>
-<h3>Penerapan: Kubus Rubik</h3>
 <ul>
 <li><p>Selain enam kotak pusat yang tetap, kubus Rubik mempunyai <span class="math inline">\(6\cdot8=48\)</span> kotak kecil yang dapat berpindah.</p></li>
 <li><p>Nomori ke-<span class="math inline">\(48\)</span> kotak itu. Memutar satu sisi sebesar <span class="math inline">\(90^\circ\)</span> adalah sebuah permutasi di <span class="math inline">\(S_{48}\)</span>, yang terdiri atas <strong>lima sikel-<span class="math inline">\(4\)</span> yang disjoin</strong>: dua untuk kotak pada sisi itu, dan tiga untuk kotak di sekelilingnya.</p></li>
 <li><p>Semua susunan yang dapat dicapai membentuk grup permutasi yang dibangun oleh <span class="math inline">\(6\)</span> putaran sisi. Ordenya <span class="math display">\[43.252.003.274.489.856.000\approx4{,}3\cdot10^{19}.\]</span></p></li>
 <li><p>Pada tahun 2010 dibuktikan bahwa setiap susunan dapat diselesaikan dalam <strong><span class="math inline">\(20\)</span> langkah</strong>.</p></li>
 </ul>
+</details>
+</div>
 <div class="box cat"><p class="lb">Catatan 4.3</p><p>Orde satu putaran sisi adalah <span class="math inline">\(4\)</span>: empat putaran yang sama mengembalikan kubus ke semula.</p>
 </div>
-<h3>Penerapan: Digit Pemeriksa Verhoeff (1/2)</h3>
+<h3>Penerapan: Digit Pemeriksa Verhoeff</h3>
 <p>Digit pemeriksa ditambahkan di akhir nomor identitas untuk menangkap salah ketik. J. Verhoeff (1969) memakai grup <span class="math inline">\(D_5\)</span> dan <span class="math inline">\(\sigma=(01589427)(36)\)</span>.</p>
 <p><span class="math display">\[\footnotesize
             \begin{array}{c|ccccc|ccccc}
@@ -382,15 +414,17 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 <li><p>Untuk nomor <span class="math inline">\(a_1a_2\dots a_{n-1}\)</span>, pilih digit pemeriksa <span class="math inline">\(a_n\)</span> sehingga <span class="math display">\[\sigma(a_1)*\sigma^2(a_2)*\dots*\sigma^n(a_n)=0.\]</span></p></li>
 <li><p>Cara ini menangkap <strong>semua</strong> kesalahan satu digit dan <strong>semua</strong> pertukaran dua digit yang bersebelahan.</p></li>
 </ul>
-<h3>Penerapan: Digit Pemeriksa Verhoeff (2/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-4-26">Contoh 4.26</p><p>Tentukan digit pemeriksa untuk nomor <span class="math inline">\(2026\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-4-26">Contoh 4.26</p>
+<p>Tentukan digit pemeriksa untuk nomor <span class="math inline">\(2026\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><span class="math inline">\(\sigma(2)=7\)</span>, <span class="math inline">\(\;\sigma^2(0)=5\)</span>, <span class="math inline">\(\;\sigma^3(2)=1\)</span>, dan <span class="math inline">\(\sigma^4(6)=6\)</span>.</p></li>
 <li><p>Hitung dari kiri: <span class="math inline">\(7*5=2\)</span>, lalu <span class="math inline">\(2*1=3\)</span>, lalu <span class="math inline">\(3*6=9\)</span>.</p></li>
 <li><p>Diperlukan <span class="math inline">\(9*\sigma^5(a_5)=0\)</span>. Karena <span class="math inline">\(9*9=0\)</span> dan <span class="math inline">\(\sigma^5(7)=9\)</span>, dipilih <span class="math inline">\(a_5=7\)</span>.</p></li>
 </ul>
 <p>Nomor lengkapnya <span class="math inline">\(2026\textcolor{#A4161A}{7}\)</span>. Varian metode ini dipakai pada nomor seri uang kertas Jerman tahun 1990–2002.</p>
+</details>
+</div>
 <div class="box cat"><p class="lb">Catatan 4.4</p>
 <ul>
 <li><p>Kesalahan satu digit tertangkap karena <span class="math inline">\(\sigma^i(a)\ne\sigma^i(b)\)</span> jika <span class="math inline">\(a\ne b\)</span>.</p></li>
@@ -398,9 +432,14 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 </ul>
 </div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–6: Array dan Sikel</p>
-<ol start="1">
-<li><p>Misalkan <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\2&amp;1&amp;3&amp;5&amp;4&amp;6\end{bmatrix}\)</span> dan <span class="math inline">\(\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\6&amp;1&amp;2&amp;4&amp;3&amp;5\end{bmatrix}\)</span>. Hitunglah <span class="math inline">\(\alpha^{-1}\)</span>, <span class="math inline">\(\beta\alpha\)</span>, dan <span class="math inline">\(\alpha\beta\)</span>.</p></li>
+<p class="lead">Sebanyak 53 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Notasi dan komposisi permutasi</p><ol start="1"><li>Untuk <span class="math inline">\(\alpha=\begin{pmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\2&amp;1&amp;3&amp;5&amp;4&amp;6\end{pmatrix}\)</span> dan <span class="math inline">\(\beta=\begin{pmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\6&amp;1&amp;2&amp;4&amp;3&amp;5\end{pmatrix}\)</span>, hitung <span class="math inline">\(\alpha^{-1}\)</span>, <span class="math inline">\(\beta\alpha\)</span>, dan <span class="math inline">\(\alpha\beta\)</span>.</li><li>Tuliskan <span class="math inline">\(\alpha\)</span> dan <span class="math inline">\(\beta\)</span> pada soal sebelumnya dalam notasi siklus saling lepas.</li><li>Tuliskan <span class="math inline">\((1\,2\,3)(1\,4\,5)(2\,6)\)</span> sebagai hasil kali siklus saling lepas.</li><li>Tentukan invers <span class="math inline">\((1\,3\,5\,2)(4\,6)\)</span> dalam notasi siklus.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–9: Orde permutasi</p><ol start="5"><li>Tentukan orde <span class="math inline">\((1\,2\,4)(3\,5\,7\,8)\)</span> dan <span class="math inline">\((1\,2)(3\,4\,5)(6\,7\,8\,9)\)</span>.</li><li>Tentukan semua orde unsur yang mungkin di <span class="math inline">\(S_7\)</span> dan di <span class="math inline">\(A_7\)</span>.</li><li>Tentukan banyaknya unsur berorde 4 di <span class="math inline">\(S_6\)</span>.</li><li>Tentukan permutasi <span class="math inline">\(\beta\)</span> di <span class="math inline">\(S_7\)</span> dengan <span class="math inline">\(\beta^3=(1\,2\,3\,4\,5\,6\,7)\)</span>.</li><li>Tunjukkan bahwa setiap unsur berorde 10 di <span class="math inline">\(S_8\)</span> merupakan hasil kali sebuah siklus-5 dan sebuah transposisi yang saling lepas, lalu hitung banyaknya unsur tersebut.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–14: Permutasi genap dan ganjil</p><ol start="10"><li>Tentukan apakah <span class="math inline">\((1\,2\,3\,4\,5\,6)\)</span>, <span class="math inline">\((1\,2\,3)(4\,5)\)</span>, dan <span class="math inline">\((1\,2)(1\,3)(1\,4)(2\,5)\)</span> genap atau ganjil.</li><li>Tunjukkan bahwa <span class="math inline">\(A_5\)</span> tidak memiliki unsur berorde 6.</li><li>Tentukan banyaknya unsur berorde 3 dan berorde 5 di <span class="math inline">\(A_5\)</span>.</li><li>Tunjukkan bahwa siklus dengan panjang ganjil adalah permutasi genap.</li><li>Tunjukkan bahwa jika <span class="math inline">\(H\le S_n\)</span> memuat sebuah permutasi ganjil, maka tepat setengah unsur <span class="math inline">\(H\)</span> adalah permutasi genap.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Grup permutasi dan simetri</p><ol start="15"><li>Nyatakan <span class="math inline">\(D_4\)</span> sebagai subgrup <span class="math inline">\(S_4\)</span> dengan memberi label titik-titik sudut persegi.</li><li>Tentukan pusat <span class="math inline">\(S_n\)</span> untuk <span class="math inline">\(n\ge3\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(A_n\)</span> dibangun oleh siklus-3 untuk <span class="math inline">\(n\ge3\)</span>.</li><li>Tuliskan semua unsur <span class="math inline">\(A_4\)</span> dan tentukan orde masing-masing.</li><li>Tunjukkan bahwa <span class="math inline">\(S_n\)</span> dibangun oleh transposisi <span class="math inline">\((1\,2)\)</span> dan siklus <span class="math inline">\((1\,2\,\dots\,n)\)</span> untuk kasus <span class="math inline">\(n=4\)</span>.</li><li>Tunjukkan bahwa dalam <span class="math inline">\(S_n\)</span>, konjugat <span class="math inline">\(\sigma(a_1\,a_2\,\dots\,a_m)\sigma^{-1}\)</span> sama dengan <span class="math inline">\((\sigma(a_1)\,\sigma(a_2)\,\dots\,\sigma(a_m))\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–25: Array dan Sikel</p>
+<ol start="21">
+
 <li><p>Misalkan <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\2&amp;3&amp;4&amp;5&amp;1&amp;7&amp;8&amp;6\end{bmatrix}\)</span> dan <span class="math inline">\(\beta=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\1&amp;3&amp;8&amp;7&amp;6&amp;5&amp;2&amp;4\end{bmatrix}\)</span>. Tuliskan <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>, <span class="math inline">\(\alpha\beta\)</span> sebagai hasil kali (a) sikel disjoin, (b) sikel-<span class="math inline">\(2\)</span>.</p></li>
 <li><p>Tuliskan sebagai hasil kali sikel disjoin.</p>
 <p>(a) <span class="math inline">\((1235)(413)\)</span>     (b) <span class="math inline">\((13256)(23)(46512)\)</span>     (c) <span class="math inline">\((12)(13)(23)(142)\)</span></p></li>
@@ -409,8 +448,8 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 <li><p>Misalkan <span class="math inline">\(\beta\in S_7\)</span> dan <span class="math inline">\(\beta^4=(2143567)\)</span>. Tentukan <span class="math inline">\(\beta\)</span>. Apa saja kemungkinan <span class="math inline">\(\beta\)</span> jika <span class="math inline">\(\beta\in S_9\)</span>?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 7–14: Orde Permutasi</p>
-<ol start="7">
+<div class="box soal"><p class="lb">Soal 26–33: Orde Permutasi</p>
+<ol start="26">
 <li><p>Tentukan orde permutasi berikut.<br />
 </p>
 <p>(a) <span class="math inline">\((124)(357)\)</span><br />
@@ -428,8 +467,8 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 <li><p>Misalkan <span class="math inline">\(\alpha\in S_n\)</span>. Buktikan bahwa <span class="math inline">\(|\alpha|\)</span> membagi <span class="math inline">\(n!\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 15–22: Permutasi Genap dan Ganjil</p>
-<ol start="15">
+<div class="box soal"><p class="lb">Soal 34–41: Permutasi Genap dan Ganjil</p>
+<ol start="34">
 <li><p>Tentukan genap atau ganjil.</p>
 <p>(a) <span class="math inline">\((135)\)</span>   (b) <span class="math inline">\((1356)\)</span>   (c) <span class="math inline">\((13567)\)</span>   (d) <span class="math inline">\((12)(134)(152)\)</span>   (e) <span class="math inline">\((1243)(3521)\)</span></p></li>
 <li><p>Misalkan <span class="math inline">\(\alpha\)</span> sikel-<span class="math inline">\(6\)</span> dan <span class="math inline">\(\beta\)</span> sikel-<span class="math inline">\(5\)</span>. Apakah <span class="math inline">\(\alpha^5\beta^4\alpha^{-1}\beta^{-3}\alpha^5\)</span> genap atau ganjil?</p></li>
@@ -441,8 +480,8 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 <li><p>Misalkan <span class="math inline">\(H\le S_n\)</span>. Tunjukkan bahwa semua unsur <span class="math inline">\(H\)</span> permutasi genap, atau tepat setengahnya permutasi genap.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 23–29: Grup Permutasi</p>
-<ol start="23">
+<div class="box soal"><p class="lb">Soal 42–48: Grup Permutasi</p>
+<ol start="42">
 <li><p>Tunjukkan bahwa <span class="math inline">\(H=\{\beta\in S_5\mid\beta(1)=1\text{ dan }\beta(3)=3\}\)</span> subgrup dari <span class="math inline">\(S_5\)</span>. Berapa <span class="math inline">\(|H|\)</span>? Bagaimana jika <span class="math inline">\(S_5\)</span> diganti <span class="math inline">\(S_n\)</span> (<span class="math inline">\(n\ge3\)</span>) atau <span class="math inline">\(A_n\)</span> (<span class="math inline">\(n\ge4\)</span>)?</p></li>
 <li><p>Untuk <span class="math inline">\(n\ge3\)</span>, misalkan <span class="math inline">\(H=\{\beta\in S_n\mid\beta(1)\in\{1,2\}\text{ dan }\beta(2)\in\{1,2\}\}\)</span>. Buktikan bahwa <span class="math inline">\(H\le S_n\)</span>, lalu tentukan <span class="math inline">\(|H|\)</span>.</p></li>
 <li><p>Di <span class="math inline">\(S_4\)</span>, tentukan subgrup siklik berorde <span class="math inline">\(4\)</span> dan subgrup tidak siklik berorde <span class="math inline">\(4\)</span>.</p></li>
@@ -452,8 +491,8 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 <li><p>Tunjukkan bahwa setiap unsur <span class="math inline">\(A_n\)</span>, <span class="math inline">\(n\ge3\)</span>, adalah sikel-<span class="math inline">\(3\)</span> atau hasil kali sikel-<span class="math inline">\(3\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 30–34: Penerapan Permutasi</p>
-<ol start="30">
+<div class="box soal"><p class="lb">Soal 49–53: Penerapan Permutasi</p>
+<ol start="49">
 <li><p>Titik sudut segi lima beraturan dinomori <span class="math inline">\(1,2,3,4,5\)</span> berurutan. Simetri <span class="math inline">\(D_5\)</span> manakah yang dinyatakan oleh <span class="math inline">\((14253)\)</span>? Oleh <span class="math inline">\((25)(34)\)</span>?</p></li>
 <li><p>Mesin pengocok kartu selalu mengubah susunan dengan cara yang sama. Tiga belas kartu hati, berurutan dari A sampai K, dikocok dua kali berturut-turut. Hasilnya <span class="math inline">\(10,9,Q,8,K,3,4,A,5,J,6,2,7\)</span>. Bagaimana urutannya setelah kocokan pertama?</p></li>
 <li><p>Dengan metode Verhoeff berdasarkan <span class="math inline">\(D_5\)</span>, tentukan digit pemeriksa untuk <span class="math inline">\(45723\)</span>.</p></li>
@@ -461,3 +500,5 @@ rotasi <span class="math inline">\(120^\circ\)</span> dengan sumbu melalui <span
 <li><p>Pesan VAADENWCNHREDEYA disandikan dengan <span class="math inline">\(\alpha=\begin{bmatrix}1&amp;2&amp;3&amp;4\\2&amp;4&amp;1&amp;3\end{bmatrix}\)</span>. Tentukan pesan aslinya.</p></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Bab 5.</p>
+<!--gabung-->

@@ -1,26 +1,21 @@
 <p class="intro">Metode substitusi adalah kebalikan dari aturan rantai. Teknik yang dibahas pada bab ini, integral parsial, adalah kebalikan dari aturan perkalian turunan. Teknik ini dipakai untuk mengintegralkan hasil kali dua fungsi yang berbeda jenis, misalnya <span class="math inline">\(x\,e^x\)</span>, <span class="math inline">\(x\sin x\)</span>, atau <span class="math inline">\(e^x\cos x\)</span>, serta beberapa fungsi tunggal seperti <span class="math inline">\(\ln x\)</span> dan <span class="math inline">\(\tan^{-1}x\)</span>.</p>
 <h2>Rumus Integral Parsial</h2>
-<h3>Membalik Aturan Hasil Kali</h3>
-<p>Bagaimana menghitung <span class="math inline">\(\displaystyle\int x\cos x\,dx\)</span> atau <span class="math inline">\(\displaystyle\int x^2e^x\,dx\)</span>? Mulailah dari turunan hasil kali: <span class="math display">\[\frac d{dx}\bigl[u(x)v(x)\bigr]=u&#39;(x)v(x)+u(x)v&#39;(x).\]</span> Integralkan kedua ruas, lalu susun ulang: <span class="math display">\[u(x)v(x)=\int u&#39;(x)v(x)\,dx+\int u(x)v&#39;(x)\,dx.\]</span></p>
-<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Rumus Integral Parsial)</p><p><span class="math display">\[\int u(x)\,v&#39;(x)\,dx=u(x)\,v(x)-\int v(x)\,u&#39;(x)\,dx\]</span></p>
+<p class="lead">Rumus integral parsial diperoleh langsung dengan mengintegralkan aturan perkalian turunan.</p>
+<p>Untuk fungsi <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> yang terdiferensialkan, aturan perkalian menyatakan <span class="math inline">\((uv)'=u'v+uv'\)</span>. Integralkan kedua ruas lalu susun ulang:
+<span class="math display">\[\int u\,v'\,dx=uv-\int v\,u'\,dx.\]</span>
+Dengan lambang diferensial <span class="math inline">\(du=u'\,dx\)</span> dan <span class="math inline">\(dv=v'\,dx\)</span>, rumus ini menjadi lebih ringkas.</p>
+<div class="box thm"><p class="lb" id="teorema-15-1">Teorema 15.1 (Integral parsial)</p>
+<p><span class="math display">\[\int u\,dv=uv-\int v\,du.\]</span>
+Untuk integral tertentu,
+<span class="math display">\[\int_a^b u(x)\,v'(x)\,dx=\Bigl[u(x)\,v(x)\Bigr]_a^b-\int_a^b v(x)\,u'(x)\,dx.\]</span></p>
 </div>
-<p>Integral semula <strong>ditukar</strong> dengan integral lain yang diharapkan lebih mudah.</p>
-<h3>Bentuk Diferensial</h3>
-<p>Dengan <span class="math inline">\(du=u&#39;(x)\,dx\)</span> dan <span class="math inline">\(dv=v&#39;(x)\,dx\)</span>, rumusnya lebih mudah diingat:</p>
-<div class="box blk">
-<p><strong>Integral parsial</strong></p>
-<p><span class="math display">\[\int u\,dv=uv-\int v\,du\]</span></p>
+<p>Rumus ini menukar integral <span class="math inline">\(\int u\,dv\)</span> dengan integral <span class="math inline">\(\int v\,du\)</span>. Teknik ini berhasil jika integral yang kedua lebih mudah daripada yang pertama. Oleh karena itu, <span class="math inline">\(u\)</span> sebaiknya dipilih sebagai fungsi yang menjadi lebih sederhana ketika diturunkan, dan <span class="math inline">\(dv\)</span> sebagai bagian yang mudah diintegralkan.</p>
+<div class="box blk"><p><strong>Urutan pilihan untuk u</strong></p>
+<p>Sebagai pedoman praktis, pilih <span class="math inline">\(u\)</span> mengikuti urutan berikut: fungsi <b>l</b>ogaritma, <b>i</b>nvers trigonometri, <b>a</b>ljabar (polinomial), <b>t</b>rigonometri, lalu <b>e</b>ksponen. Fungsi yang lebih dahulu dalam urutan ini biasanya menjadi pilihan yang baik untuk <span class="math inline">\(u\)</span>. Pedoman ini tidak mutlak, tetapi sering berhasil.</p>
 </div>
-<ol>
-<li><p>Pisahkan integran menjadi <span class="math inline">\(u\)</span> dan <span class="math inline">\(dv\)</span>.</p></li>
-<li><p>Turunkan <span class="math inline">\(u\)</span> untuk memperoleh <span class="math inline">\(du\)</span>. Integralkan <span class="math inline">\(dv\)</span> untuk memperoleh <span class="math inline">\(v\)</span>.</p></li>
-<li><p>Substitusikan ke rumus dan hitung <span class="math inline">\(\int v\,du\)</span>.</p></li>
-</ol>
-<figure class="tzf"><img class="tz" width="270" src="fig/pki06-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<p>Konstanta pada <span class="math inline">\(v\)</span> boleh diambil <span class="math inline">\(0\)</span>. Pilihan <span class="math inline">\(u\)</span> dan <span class="math inline">\(dv\)</span> yang tepat membuat <span class="math inline">\(\int v\,du\)</span> lebih sederhana daripada <span class="math inline">\(\int u\,dv\)</span>.</p>
-<h3>Hasil Kali Polinomial dan Fungsi Trigonometri</h3>
-<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p><p>Hitunglah <span class="math inline">\(\displaystyle\int x\cos x\,dx\)</span>.</p>
-</div>
+<p class="lead">Contoh pertama adalah hasil kali polinomial dan fungsi eksponen.</p>
+<div class="box ex"><p class="lb" id="contoh-15-1">Contoh 15.1</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int x\cos x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil <span class="math inline">\(u=x\)</span> dan <span class="math inline">\(dv=\cos x\,dx\)</span>, sehingga <span class="math inline">\(du=dx\)</span> dan <span class="math inline">\(v=\sin x\)</span>. Maka <span class="math display">\[\int x\cos x\,dx=x\sin x-\int\sin x\,dx=x\sin x+\cos x+C.\]</span> <strong>Mengapa bukan pilihan lain?</strong></p>
 <div class="center">
@@ -52,122 +47,34 @@
 </table></div>
 </div>
 </details>
-<h3>Integral <span class="math inline">\(\ln x\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p><p>Hitunglah <span class="math inline">\(\displaystyle\int\ln x\,dx\)</span>.</p>
 </div>
+<p class="lead">Integral parsial juga dapat dipakai ketika integran hanya terdiri atas satu fungsi, dengan mengambil <span class="math inline">\(dv=dx\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-15-2">Contoh 15.2</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int\ln x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Tulis sebagai <span class="math inline">\(\int\ln x\cdot1\,dx\)</span>. Ambil <span class="math inline">\(u=\ln x\)</span> dan <span class="math inline">\(dv=dx\)</span>, sehingga <span class="math inline">\(du=\frac1x\,dx\)</span> dan <span class="math inline">\(v=x\)</span>: <span class="math display">\[\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-\int dx=x\ln x-x+C.\]</span></p>
 <ul>
 <li><p>Cara ini cocok untuk fungsi yang <strong>turunannya</strong> lebih sederhana daripada fungsinya. Contohnya, <span class="math display">\[\int\arctan x\,dx=x\arctan x-\int\frac x{1+x^2}\,dx=x\arctan x-\frac12\ln(1+x^2)+C.\]</span></p></li>
 </ul>
 </details>
-<h3>Menggunakan Integral Parsial Berulang</h3>
-<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p><p>Hitunglah <span class="math inline">\(\displaystyle\int x^2e^x\,dx\)</span>.</p>
 </div>
+<h2>Pemakaian Berulang dan Integral Berulang</h2>
+<p class="lead">Jika polinomialnya berderajat dua atau lebih, integral parsial perlu dilakukan beberapa kali hingga polinomialnya habis diturunkan.</p>
+<div class="box ex"><p class="lb" id="contoh-15-3">Contoh 15.3</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int x^2e^x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil <span class="math inline">\(u=x^2\)</span> dan <span class="math inline">\(dv=e^x\,dx\)</span>, sehingga <span class="math inline">\(du=2x\,dx\)</span> dan <span class="math inline">\(v=e^x\)</span>: <span class="math display">\[\int x^2e^x\,dx=x^2e^x-2\int xe^x\,dx.\]</span> Pangkat <span class="math inline">\(x\)</span> turun. Ulangi dengan <span class="math inline">\(u=x\)</span>, <span class="math inline">\(dv=e^x\,dx\)</span>: <span class="math display">\[\int xe^x\,dx=xe^x-\int e^x\,dx=xe^x-e^x+C_1.\]</span> Jadi, <span class="math display">\[\int x^2e^x\,dx=x^2e^x-2xe^x+2e^x+C.\]</span> Untuk <span class="math inline">\(\int x^ne^x\,dx\)</span>, langkah ini diulang <span class="math inline">\(n\)</span> kali sampai pangkatnya habis.</p>
 </details>
-<h3>Integral Semula Muncul Kembali</h3>
-<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p><p>Hitunglah <span class="math inline">\(\displaystyle\int e^x\cos x\,dx\)</span>.</p>
 </div>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Ambil <span class="math inline">\(u=e^x\)</span>, <span class="math inline">\(dv=\cos x\,dx\)</span>. Maka <span class="math inline">\(du=e^x\,dx\)</span>, <span class="math inline">\(v=\sin x\)</span>, dan <span class="math display">\[\int e^x\cos x\,dx=e^x\sin x-\int e^x\sin x\,dx.\]</span> Ulangi dengan <span class="math inline">\(u=e^x\)</span>, <span class="math inline">\(dv=\sin x\,dx\)</span>, <span class="math inline">\(v=-\cos x\)</span>: <span class="math display">\[\int e^x\cos x\,dx=e^x\sin x-\left(-e^x\cos x+\int e^x\cos x\,dx\right).\]</span> Pindahkan integral di ruas kanan ke ruas kiri, lalu bagi dengan <span class="math inline">\(2\)</span>: <span class="math display">\[\int e^x\cos x\,dx=\frac{e^x\sin x+e^x\cos x}2+C.\]</span></p>
-</details>
-<h3>Memilih <span class="math inline">\(u\)</span> dan <span class="math inline">\(dv\)</span></h3>
-<p>Pilih <span class="math inline">\(u\)</span> dari jenis yang lebih dahulu muncul:</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Jenis</strong></th>
-<th style="text-align: left;"><strong>Contoh</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Logaritma</td>
-<td style="text-align: left;"><span class="math inline">\(\ln x\)</span>, <span class="math inline">\(\log_2x\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Invers trigonometri</td>
-<td style="text-align: left;"><span class="math inline">\(\arctan x\)</span>, <span class="math inline">\(\arcsin x\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Aljabar</td>
-<td style="text-align: left;"><span class="math inline">\(x\)</span>, <span class="math inline">\(x^2+1\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Trigonometri</td>
-<td style="text-align: left;"><span class="math inline">\(\sin x\)</span>, <span class="math inline">\(\cos2x\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Eksponensial</td>
-<td style="text-align: left;"><span class="math inline">\(e^x\)</span>, <span class="math inline">\(2^x\)</span></td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p><strong>Contoh pilihan</strong></p>
-<ul>
-<li><p><span class="math inline">\(\int x\ln x\,dx\)</span>: <span class="math inline">\(\;u=\ln x\)</span></p></li>
-<li><p><span class="math inline">\(\int x\arctan x\,dx\)</span>: <span class="math inline">\(\;u=\arctan x\)</span></p></li>
-<li><p><span class="math inline">\(\int x\sin3x\,dx\)</span>: <span class="math inline">\(\;u=x\)</span></p></li>
-<li><p><span class="math inline">\(\int x^3e^{2x}\,dx\)</span>: <span class="math inline">\(\;u=x^3\)</span></p></li>
-</ul>
-<ul>
-<li><p>Urutan LIATE ini hanya <strong>pedoman</strong>, bukan teorema. Yang penting, <span class="math inline">\(dv\)</span> dapat diintegralkan dan <span class="math inline">\(\int v\,du\)</span> tidak lebih sulit.</p></li>
-<li><p>Pada pemakaian berulang, jangan membalik pilihan <span class="math inline">\(u\)</span> dan <span class="math inline">\(dv\)</span>, karena integral akan kembali ke bentuk semula.</p></li>
-</ul>
-<h2>Rumus Reduksi dan Integral Tentu</h2>
-<h3>Rumus Reduksi</h3>
-<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p><p>Tentukan rumus yang menyatakan <span class="math inline">\(\displaystyle\int\cos^nx\,dx\)</span> dalam integral dengan pangkat <span class="math inline">\(\cos x\)</span> yang lebih rendah.</p>
-</div>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Tulis <span class="math inline">\(\cos^nx=\cos^{n-1}x\cdot\cos x\)</span>. Ambil <span class="math inline">\(u=\cos^{n-1}x\)</span> dan <span class="math inline">\(dv=\cos x\,dx\)</span>, sehingga <span class="math inline">\(du=-(n-1)\cos^{n-2}x\sin x\,dx\)</span> dan <span class="math inline">\(v=\sin x\)</span>. <span class="math display">\[\begin{aligned}
-        \int\cos^nx\,dx&amp;=\cos^{n-1}x\sin x+(n-1)\int\sin^2x\cos^{n-2}x\,dx\\
-        &amp;=\cos^{n-1}x\sin x+(n-1)\int(1-\cos^2x)\cos^{n-2}x\,dx\\
-        &amp;=\cos^{n-1}x\sin x+(n-1)\int\cos^{n-2}x\,dx-(n-1)\int\cos^nx\,dx
-    
-\end{aligned}\]</span> Pindahkan suku terakhir ke ruas kiri, lalu bagi dengan <span class="math inline">\(n\)</span>.</p>
-</details>
-<h3>Menggunakan Rumus Reduksi</h3>
-<div class="box blk">
-<p><strong>Rumus reduksi untuk <span class="math inline">\(\cos^nx\)</span> dan <span class="math inline">\(\sin^nx\)</span></strong></p>
-<p><span class="math display">\[\begin{aligned}
-            \int\cos^nx\,dx&amp;=\frac{\cos^{n-1}x\sin x}n+\frac{n-1}n\int\cos^{n-2}x\,dx\\
-            \int\sin^nx\,dx&amp;=-\frac{\sin^{n-1}x\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx
-        
-\end{aligned}\]</span></p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p><p>Untuk <span class="math inline">\(n=3\)</span>, <span class="math display">\[\int\cos^3x\,dx=\frac{\cos^2x\sin x}3+\frac23\int\cos x\,dx=\frac13\cos^2x\sin x+\frac23\sin x+C.\]</span></p>
-</div>
-<p>Rumus ini disebut <em>rumus reduksi</em>, karena setiap pemakaiannya menurunkan pangkat.</p>
-<h3>Integral Parsial untuk Integral Tentu</h3>
-<div class="box blk">
-<p><strong>Rumus untuk integral tentu</strong></p>
-<p><span class="math display">\[\int_a^bu(x)\,v&#39;(x)\,dx=\left[\,u(x)\,v(x)\,\right]_{a}^{b}-\int_a^bv(x)\,u&#39;(x)\,dx\]</span></p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p><p>Tentukan luas daerah yang dibatasi kurva <span class="math inline">\(y=xe^{-x}\)</span> dan sumbu-<span class="math inline">\(x\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=4\)</span>.</p>
-</div>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(u=x\)</span>, <span class="math inline">\(dv=e^{-x}\,dx\)</span>, <span class="math inline">\(v=-e^{-x}\)</span>: <span class="math display">\[\begin{aligned}
-                \int_0^4xe^{-x}\,dx&amp;=\left[\,-xe^{-x}\,\right]_{0}^{4}+\int_0^4e^{-x}\,dx\\
-                &amp;=-4e^{-4}-\left[\,e^{-x}\,\right]_{0}^{4}=1-5e^{-4}\approx0{,}91.
-            
-\end{aligned}\]</span></p>
-<figure class="tzf"><img class="tz" width="238" src="fig/pki06-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-</details>
-<h2>Metode Tabular</h2>
-<p>Untuk <span class="math inline">\(\int f(x)g(x)\,dx\)</span> dengan <span class="math inline">\(f\)</span> yang dapat diturunkan berulang sampai <strong>nol</strong> dan <span class="math inline">\(g\)</span> yang mudah diintegralkan berulang, langkah-langkahnya dapat disusun dalam tabel.</p>
-<div class="box ex"><p class="lb" id="contoh-6-8">Contoh 6.8</p><p>Hitunglah <span class="math inline">\(\displaystyle\int x^2e^x\,dx\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-15-4">Contoh 15.4</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int x^2e^x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil <span class="math inline">\(f(x)=x^2\)</span> dan <span class="math inline">\(g(x)=e^x\)</span>. Kalikan sepanjang panah dengan tanda berselang-seling, lalu jumlahkan: <span class="math display">\[\int x^2e^x\,dx=x^2e^x-2xe^x+2e^x+C.\]</span></p>
 <figure class="tzf"><img class="tz" width="290" src="fig/pki06-003.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
-<h3>Metode Tabular: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-6-9">Contoh 6.9</p><p>Hitunglah <span class="math inline">\(\displaystyle\int x^3\sin x\,dx\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-15-5">Contoh 15.5</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int x^3\sin x\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan <span class="math inline">\(f(x)=x^3\)</span> dan <span class="math inline">\(g(x)=\sin x\)</span>, <span class="math display">\[\begin{aligned}
                 \int x^3\sin x\,dx={}&amp;-x^3\cos x+3x^2\sin x\\
@@ -176,15 +83,9 @@
 \end{aligned}\]</span> Perhatikan tandanya: tanda dari panah dikalikan dengan tanda fungsi di kolom kanan.</p>
 <figure class="tzf"><img class="tz" width="290" src="fig/pki06-004.svg" alt="Ilustrasi" loading="lazy"></figure>
 </details>
-<h3>Penerapan pada Deret Fourier</h3>
-<div class="box ex"><p class="lb" id="contoh-6-10">Contoh 6.10</p><p>Untuk bilangan bulat positif <span class="math inline">\(n\)</span>, hitunglah <span class="math inline">\(\dfrac1\pi\displaystyle\int_{-\pi}^\pi f(x)\cos nx\,dx\)</span> dengan <span class="math inline">\(f(x)=1\)</span> untuk <span class="math inline">\(-\pi\leq x&lt;0\)</span> dan <span class="math inline">\(f(x)=x^3\)</span> untuk <span class="math inline">\(0\leq x\leq\pi\)</span>.</p>
 </div>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(\displaystyle\int_{-\pi}^0\cos nx\,dx=\left[\,\tfrac{\sin nx}n\,\right]_{-\pi}^{0}=0\)</span>. Untuk bagian kedua, metode tabular memberikan <span class="math display">\[\int_0^\pi x^3\cos nx\,dx=\left[\,\frac{x^3}n\sin nx+\frac{3x^2}{n^2}\cos nx-\frac{6x}{n^3}\sin nx-\frac6{n^4}\cos nx\,\right]_{0}^{\pi}.\]</span> Karena <span class="math inline">\(\sin n\pi=0\)</span> dan <span class="math inline">\(\cos n\pi=(-1)^n\)</span>, hasil akhirnya <span class="math display">\[\frac1\pi\left(\frac{3\pi^2(-1)^n}{n^2}-\frac{6(-1)^n}{n^4}+\frac6{n^4}\right)=\frac{3\pi^2n^2(-1)^n+6(-1)^{n+1}+6}{\pi n^4}.\]</span></p>
-</details>
-<h3>Substitusi Dahulu, Lalu Parsial</h3>
-<div class="box ex"><p class="lb" id="contoh-6-11">Contoh 6.11</p><p>Hitunglah <span class="math inline">\(\int e^{\sqrt x}\,dx\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-15-6">Contoh 15.6</p>
+<p>Hitunglah <span class="math inline">\(\int e^{\sqrt x}\,dx\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(t=\sqrt x\)</span>, sehingga <span class="math inline">\(x=t^2\)</span> dan <span class="math inline">\(dx=2t\,dt\)</span>: <span class="math display">\[\int e^{\sqrt x}\,dx=2\int te^t\,dt=2(te^t-e^t)+C=2e^{\sqrt x}(\sqrt x-1)+C.\]</span></p>
 <div class="box blk">
@@ -197,9 +98,82 @@
 </div>
 <p>Periksa dahulu apakah substitusi biasa sudah cukup, seperti pada <span class="math inline">\(\int xe^{x^2}\,dx\)</span>.</p>
 </details>
+</div>
+<div class="box blk"><p><strong>Cara tabel</strong></p>
+<p>Untuk integral berbentuk <span class="math inline">\(\int p(x)\,g(x)\,dx\)</span> dengan <span class="math inline">\(p\)</span> polinomial, perhitungan berulang dapat disusun dalam tabel dua kolom: kolom kiri berisi <span class="math inline">\(p\)</span> dan turunan-turunannya sampai nol, kolom kanan berisi <span class="math inline">\(g\)</span> dan antiturunan-antiturunannya. Kalikan setiap entri kiri dengan entri kanan satu baris di bawahnya, dengan tanda bergantian <span class="math inline">\(+,-,+,\ldots\)</span>. Pada contoh di atas, kolom kiri <span class="math inline">\(x^2,2x,2,0\)</span> dan kolom kanan <span class="math inline">\(\sin x,-\cos x,-\sin x,\cos x\)</span> menghasilkan <span class="math inline">\(-x^2\cos x+2x\sin x+2\cos x\)</span>.</p>
+</div>
+<h3>Metode Tabular</h3>
+<p>Untuk <span class="math inline">\(\int f(x)g(x)\,dx\)</span> dengan <span class="math inline">\(f\)</span> yang dapat diturunkan berulang sampai <strong>nol</strong> dan <span class="math inline">\(g\)</span> yang mudah diintegralkan berulang, langkah-langkahnya dapat disusun dalam tabel.</p>
+<p class="lead">Pada hasil kali fungsi eksponen dan trigonometri, integral semula muncul kembali setelah dua kali integral parsial. Integral tersebut kemudian dapat diselesaikan sebagai persamaan.</p>
+<div class="box ex"><p class="lb" id="contoh-15-7">Contoh 15.7</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int e^x\cos x\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(u=e^x\)</span>, <span class="math inline">\(dv=\cos x\,dx\)</span>. Maka <span class="math inline">\(du=e^x\,dx\)</span>, <span class="math inline">\(v=\sin x\)</span>, dan <span class="math display">\[\int e^x\cos x\,dx=e^x\sin x-\int e^x\sin x\,dx.\]</span> Ulangi dengan <span class="math inline">\(u=e^x\)</span>, <span class="math inline">\(dv=\sin x\,dx\)</span>, <span class="math inline">\(v=-\cos x\)</span>: <span class="math display">\[\int e^x\cos x\,dx=e^x\sin x-\left(-e^x\cos x+\int e^x\cos x\,dx\right).\]</span> Pindahkan integral di ruas kanan ke ruas kiri, lalu bagi dengan <span class="math inline">\(2\)</span>: <span class="math display">\[\int e^x\cos x\,dx=\frac{e^x\sin x+e^x\cos x}2+C.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-8">Contoh 15.8</p>
+<p>Untuk bilangan bulat positif <span class="math inline">\(n\)</span>, hitunglah <span class="math inline">\(\dfrac1\pi\displaystyle\int_{-\pi}^\pi f(x)\cos nx\,dx\)</span> dengan <span class="math inline">\(f(x)=1\)</span> untuk <span class="math inline">\(-\pi\leq x&lt;0\)</span> dan <span class="math inline">\(f(x)=x^3\)</span> untuk <span class="math inline">\(0\leq x\leq\pi\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\displaystyle\int_{-\pi}^0\cos nx\,dx=\left[\,\tfrac{\sin nx}n\,\right]_{-\pi}^{0}=0\)</span>. Untuk bagian kedua, metode tabular memberikan <span class="math display">\[\int_0^\pi x^3\cos nx\,dx=\left[\,\frac{x^3}n\sin nx+\frac{3x^2}{n^2}\cos nx-\frac{6x}{n^3}\sin nx-\frac6{n^4}\cos nx\,\right]_{0}^{\pi}.\]</span> Karena <span class="math inline">\(\sin n\pi=0\)</span> dan <span class="math inline">\(\cos n\pi=(-1)^n\)</span>, hasil akhirnya <span class="math display">\[\frac1\pi\left(\frac{3\pi^2(-1)^n}{n^2}-\frac{6(-1)^n}{n^4}+\frac6{n^4}\right)=\frac{3\pi^2n^2(-1)^n+6(-1)^{n+1}+6}{\pi n^4}.\]</span></p>
+</details>
+</div>
+<h2>Integral Parsial pada Integral Tertentu dan Rumus Reduksi</h2>
+<p class="lead">Pada integral tertentu, suku <span class="math inline">\(uv\)</span> langsung dievaluasi pada kedua batas.</p>
+<div class="box ex"><p class="lb" id="contoh-15-9">Contoh 15.9</p>
+<p>Tentukan luas daerah yang dibatasi kurva <span class="math inline">\(y=xe^{-x}\)</span> dan sumbu-<span class="math inline">\(x\)</span> dari <span class="math inline">\(x=0\)</span> sampai <span class="math inline">\(x=4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(u=x\)</span>, <span class="math inline">\(dv=e^{-x}\,dx\)</span>, <span class="math inline">\(v=-e^{-x}\)</span>: <span class="math display">\[\begin{aligned}
+                \int_0^4xe^{-x}\,dx&amp;=\left[\,-xe^{-x}\,\right]_{0}^{4}+\int_0^4e^{-x}\,dx\\
+                &amp;=-4e^{-4}-\left[\,e^{-x}\,\right]_{0}^{4}=1-5e^{-4}\approx0{,}91.
+            
+\end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="238" src="fig/pki06-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<p>Integral parsial juga menghasilkan <b>rumus reduksi</b>, yaitu rumus yang menyatakan integral berpangkat <span class="math inline">\(n\)</span> dalam integral berpangkat lebih rendah.</p>
+<div class="box thm"><p class="lb" id="teorema-15-2">Teorema 15.2 (Rumus reduksi untuk pangkat sinus)</p>
+<p>Untuk bilangan bulat <span class="math inline">\(n\ge2\)</span>,
+<span class="math display">\[\int\sin^nx\,dx=-\frac1n\sin^{n-1}x\cos x+\frac{n-1}{n}\int\sin^{n-2}x\,dx.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih <span class="math inline">\(u=\sin^{n-1}x\)</span> dan <span class="math inline">\(dv=\sin x\,dx\)</span>, sehingga <span class="math inline">\(du=(n-1)\sin^{n-2}x\cos x\,dx\)</span> dan <span class="math inline">\(v=-\cos x\)</span>. Maka
+<span class="math display">\[\int\sin^nx\,dx=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx.\]</span>
+Ganti <span class="math inline">\(\cos^2x=1-\sin^2x\)</span>; integral di ruas kanan menjadi <span class="math inline">\((n-1)\int\sin^{n-2}x\,dx-(n-1)\int\sin^nx\,dx\)</span>. Pindahkan suku terakhir ke ruas kiri dan bagi dengan <span class="math inline">\(n\)</span>.</p>
+</div>
+<p class="lead">Rumus reduksi sangat praktis untuk integral tertentu yang batasnya membuat suku pertama bernilai nol.</p>
+<div class="box ex"><p class="lb" id="contoh-15-10">Contoh 15.10</p>
+<p>Tentukan rumus yang menyatakan <span class="math inline">\(\displaystyle\int\cos^nx\,dx\)</span> dalam integral dengan pangkat <span class="math inline">\(\cos x\)</span> yang lebih rendah.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tulis <span class="math inline">\(\cos^nx=\cos^{n-1}x\cdot\cos x\)</span>. Ambil <span class="math inline">\(u=\cos^{n-1}x\)</span> dan <span class="math inline">\(dv=\cos x\,dx\)</span>, sehingga <span class="math inline">\(du=-(n-1)\cos^{n-2}x\sin x\,dx\)</span> dan <span class="math inline">\(v=\sin x\)</span>. <span class="math display">\[\begin{aligned}
+        \int\cos^nx\,dx&amp;=\cos^{n-1}x\sin x+(n-1)\int\sin^2x\cos^{n-2}x\,dx\\
+        &amp;=\cos^{n-1}x\sin x+(n-1)\int(1-\cos^2x)\cos^{n-2}x\,dx\\
+        &amp;=\cos^{n-1}x\sin x+(n-1)\int\cos^{n-2}x\,dx-(n-1)\int\cos^nx\,dx
+    
+\end{aligned}\]</span> Pindahkan suku terakhir ke ruas kiri, lalu bagi dengan <span class="math inline">\(n\)</span>.</p>
+</details>
+</div>
+<div class="box blk">
+<p><strong>Rumus reduksi untuk <span class="math inline">\(\cos^nx\)</span> dan <span class="math inline">\(\sin^nx\)</span></strong></p>
+<p><span class="math display">\[\begin{aligned}
+            \int\cos^nx\,dx&amp;=\frac{\cos^{n-1}x\sin x}n+\frac{n-1}n\int\cos^{n-2}x\,dx\\
+            \int\sin^nx\,dx&amp;=-\frac{\sin^{n-1}x\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx
+        
+\end{aligned}\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-11">Contoh 15.11</p>
+<p>Untuk <span class="math inline">\(n=3\)</span>, <span class="math display">\[\int\cos^3x\,dx=\frac{\cos^2x\sin x}3+\frac23\int\cos x\,dx=\frac13\cos^2x\sin x+\frac23\sin x+C.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Rumus ini disebut <em>rumus reduksi</em>, karena setiap pemakaiannya menurunkan pangkat.</p>
+</details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–2: Integral Parsial</p>
-<ol start="1">
+<p class="lead">Sebanyak 31 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus.</p>
+<div class="box soal"><p class="lb">Soal 1–10: Integral parsial</p><ol start="1"><li><span class="math inline">\(\displaystyle\int x\cos2x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x\,e^{-x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x^2e^{2x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x\ln x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x^2\ln x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int(\ln x)^2\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x\sec^2x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int e^{2x}\sin x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sin^{-1}x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x\,3^x\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–14: Substitusi sebelum integral parsial</p><ol start="11"><li><span class="math inline">\(\displaystyle\int e^{\sqrt x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int x^3e^{x^2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\sin(\ln x)\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\cos\sqrt x\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–17: Integral tertentu</p><ol start="15"><li><span class="math inline">\(\displaystyle\int_0^{\pi}x\sin x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_1^{e}x^2\ln x\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^1x\,e^{2x}\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 18–20: Rumus reduksi</p><ol start="18"><li>Buktikan bahwa <span class="math inline">\(\displaystyle\int\cos^nx\,dx=\frac1n\cos^{n-1}x\sin x+\frac{n-1}{n}\int\cos^{n-2}x\,dx\)</span> untuk <span class="math inline">\(n\ge2\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\displaystyle\int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx\)</span>, lalu gunakan untuk menghitung <span class="math inline">\(\int x^3e^x\,dx\)</span>.</li><li>Gunakan rumus reduksi pangkat sinus untuk menghitung <span class="math inline">\(\displaystyle\int_0^{\pi/2}\sin^4x\,dx\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–22: Integral Parsial</p>
+<ol start="21">
 <li><p>Hitunglah integral berikut.<br />
 </p>
 <p>(a) <span class="math inline">\(\displaystyle\int x\sin\frac x2\,dx\)</span><br />
@@ -214,8 +188,8 @@
 <li><p>Gunakan metode tabular untuk menghitung (a) <span class="math inline">\(\int x^3e^x\,dx\)</span> dan (b) <span class="math inline">\(\int(x^2-5x)e^x\,dx\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 3–6: Substitusi dan Parsial, Integral Tentu</p>
-<ol start="3">
+<div class="box soal"><p class="lb">Soal 23–26: Substitusi dan Parsial, Integral Tentu</p>
+<ol start="23">
 <li><p>Hitunglah dengan substitusi terlebih dahulu.<br />
 (a) <span class="math inline">\(\displaystyle\int e^{\sqrt{3s+9}}\,ds\)</span>        (b) <span class="math inline">\(\displaystyle\int_0^1x\sqrt{1-x}\,dx\)</span>        (c) <span class="math inline">\(\displaystyle\int x^3\cos(x^2)\,dx\)</span></p></li>
 <li><p>Hitunglah <span class="math inline">\(\displaystyle\int_0^{\pi/2}x^2\sin2x\,dx\)</span> dan <span class="math inline">\(\displaystyle\int_0^{1/\sqrt2}2x\arcsin(x^2)\,dx\)</span>.</p></li>
@@ -223,8 +197,8 @@
 <li><p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{\ln x}{x^2}\,dx\)</span> dan <span class="math inline">\(\displaystyle\int\frac{\ln x}x\,dx\)</span>. Mana yang tidak memerlukan integral parsial?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 7–10: Rumus Reduksi dan Pembuktian</p>
-<ol start="7">
+<div class="box soal"><p class="lb">Soal 27–30: Rumus Reduksi dan Pembuktian</p>
+<ol start="27">
 <li><p>Buktikan rumus reduksi berikut.<br />
 (a) <span class="math inline">\(\displaystyle\int x^n\cos x\,dx=x^n\sin x-n\int x^{n-1}\sin x\,dx\)</span><br />
 (b) <span class="math inline">\(\displaystyle\int(\ln x)^n\,dx=x(\ln x)^n-n\int(\ln x)^{n-1}\,dx\)</span></p></li>
@@ -233,8 +207,8 @@
 <li><p>Misalkan <span class="math inline">\(f&#39;&#39;\)</span> kontinu pada <span class="math inline">\([a,b]\)</span>. Buktikan <span class="math inline patah">\(\displaystyle\int_a^bxf&#39;&#39;(x)\,dx=bf&#39;(b)-af&#39;(a)-f(b)+f(a)\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 11: Benar atau Salah</p>
-<ol start="11">
+<div class="box soal"><p class="lb">Soal 31: Benar atau Salah</p>
+<ol start="31">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p><span class="math inline">\(\displaystyle\int uv\,dx=\int u\,dx\cdot\int v\,dx\)</span>.</p></li>
@@ -246,3 +220,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 8.2.</p>
+<!--gabung-->

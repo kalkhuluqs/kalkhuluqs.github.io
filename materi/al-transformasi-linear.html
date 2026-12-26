@@ -1,17 +1,85 @@
-<p class="intro">Transformasi linear adalah pemetaan antar ruang vektor yang mempertahankan penjumlahan dan perkalian skalar. Bab ini membahas komposisi, kernel dan daerah hasil, invers, serta isomorfisma.</p>
-<h2>Transformasi Linear</h2>
-<h3>Transformasi</h3>
-<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Transformasi)</p><p>Misalkan <span class="math inline">\(U\)</span> dan <span class="math inline">\(V\)</span> ruang vektor. <em>Transformasi</em> (<em>pemetaan</em> atau <em>fungsi</em>) <span class="math inline">\(T\)</span> dari <span class="math inline">\(U\)</span> ke <span class="math inline">\(V\)</span>, ditulis <span class="math inline">\(T\colon U\to V\)</span>, adalah aturan yang memasangkan setiap vektor <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(U\)</span> dengan tepat satu vektor <span class="math inline">\(T(\mathbf{u})\)</span> di <span class="math inline">\(V\)</span>.</p>
+<p class="intro">Perkalian dengan matriks dapat dipandang sebagai fungsi yang memetakan vektor ke vektor. Fungsi semacam ini mempertahankan penjumlahan dan perkalian skalar, dan sifat itulah yang dijadikan definisi transformasi linear di ruang vektor umum. Bab ini membahas transformasi matriks dari <span class="math inline">\(\mathbb R^n\)</span> ke <span class="math inline">\(\mathbb R^m\)</span>, matriks baku, transformasi geometris dasar di bidang dan ruang, serta transformasi linear antara ruang vektor umum.</p>
+<h2>Transformasi Matriks</h2>
+<p class="lead">Setiap matriks <span class="math inline">\(m\times n\)</span> menentukan fungsi dari <span class="math inline">\(\mathbb R^n\)</span> ke <span class="math inline">\(\mathbb R^m\)</span>.</p>
+<p>Fungsi <span class="math inline">\(T\)</span> dari <span class="math inline">\(\mathbb R^n\)</span> ke <span class="math inline">\(\mathbb R^m\)</span> disebut <b>transformasi</b>, ditulis <span class="math inline">\(T:\mathbb R^n\to\mathbb R^m\)</span>. Ruang <span class="math inline">\(\mathbb R^n\)</span> disebut <b>domain</b> dan <span class="math inline">\(\mathbb R^m\)</span> <b>kodomain</b>; jika <span class="math inline">\(m=n\)</span>, <span class="math inline">\(T\)</span> disebut <b>operator</b> pada <span class="math inline">\(\mathbb R^n\)</span>. Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span>, fungsi <span class="math inline">\(T_A(\mathbf x)=A\mathbf x\)</span> disebut <b>transformasi matriks</b> atau perkalian dengan <span class="math inline">\(A\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-17-1">Contoh 17.1</p>
+<p>Untuk <span class="math inline">\(T\colon\mathbb{R}^3\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(x,y,z)=(xy,z)\)</span>, bayangan dari <span class="math inline">\((2,5,-1)\)</span> adalah <span class="math inline">\((10,-1)\)</span>.</p>
 </div>
+<div class="box def"><p class="lb" id="definisi-17-1">Definisi 17.1 (Transformasi linear)</p>
+<p>Misalkan <span class="math inline">\(V\)</span> dan <span class="math inline">\(W\)</span> ruang vektor. Fungsi <span class="math inline">\(T:V\to W\)</span> disebut <b>transformasi linear</b> jika untuk semua <span class="math inline">\(\mathbf u,\mathbf v\in V\)</span> dan skalar <span class="math inline">\(k\)</span>:</p><ol><li><span class="math inline">\(T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)\)</span> (aditivitas);</li><li><span class="math inline">\(T(k\mathbf u)=kT(\mathbf u)\)</span> (homogenitas).</li></ol><p>Jika <span class="math inline">\(V=W\)</span>, <span class="math inline">\(T\)</span> disebut <b>operator linear</b> pada <span class="math inline">\(V\)</span>.</p>
+</div>
+<p>Kedua syarat dapat digabung: <span class="math inline">\(T\)</span> linear jika dan hanya jika <span class="math inline">\(T(k_1\mathbf v_1+k_2\mathbf v_2)=k_1T(\mathbf v_1)+k_2T(\mathbf v_2)\)</span>, dan secara umum <span class="math inline">\(T\)</span> mempertahankan kombinasi linear. Akibatnya <span class="math inline">\(T(\mathbf0)=\mathbf0\)</span> dan <span class="math inline">\(T(-\mathbf v)=-T(\mathbf v)\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-17-1">Teorema 17.1 (Transformasi linear dari <span class="math inline">\(\mathbb R^n\)</span> ke <span class="math inline">\(\mathbb R^m\)</span>)</p>
+<p>Transformasi <span class="math inline">\(T:\mathbb R^n\to\mathbb R^m\)</span> linear jika dan hanya jika <span class="math inline">\(T\)</span> transformasi matriks. Matriksnya tunggal, yaitu
+<span class="math display">\[[T]=\bigl[\,T(\mathbf e_1)\mid T(\mathbf e_2)\mid\cdots\mid T(\mathbf e_n)\,\bigr],\]</span>
+disebut <b>matriks baku</b> <span class="math inline">\(T\)</span>, sehingga <span class="math inline">\(T(\mathbf x)=[T]\mathbf x\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Transformasi matriks linear karena <span class="math inline">\(A(\mathbf u+\mathbf v)=A\mathbf u+A\mathbf v\)</span> dan <span class="math inline">\(A(k\mathbf u)=kA\mathbf u\)</span>. Sebaliknya, jika <span class="math inline">\(T\)</span> linear dan <span class="math inline">\(\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n\)</span>, maka <span class="math inline">\(T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)=[T]\mathbf x\)</span>. Ketunggalan: jika <span class="math inline">\(A\mathbf x=B\mathbf x\)</span> untuk semua <span class="math inline">\(\mathbf x\)</span>, ambil <span class="math inline">\(\mathbf x=\mathbf e_j\)</span> untuk memperoleh kolom-kolom yang sama.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-17-2">Contoh 17.2</p>
+<p>Buktikan bahwa <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(x,y)=(x-y,3x)\)</span> linear.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\((x_1,y_1)\)</span> dan <span class="math inline">\((x_2,y_2)\)</span> di <span class="math inline">\(\mathbb{R}^2\)</span> dan <span class="math inline">\(c\)</span> skalar.</p>
 <ul>
-<li><p><span class="math inline">\(U\)</span> disebut <em>domain</em> <span class="math inline">\(T\)</span>, dan <span class="math inline">\(V\)</span> disebut <em>kodomain</em> <span class="math inline">\(T\)</span>.</p></li>
-<li><p><span class="math inline">\(T(\mathbf{u})\)</span> disebut <em>bayangan</em> (peta) dari <span class="math inline">\(\mathbf{u}\)</span> oleh <span class="math inline">\(T\)</span>.</p></li>
-<li><p>Himpunan semua bayangan disebut <em>daerah hasil</em> (<em>range</em>) <span class="math inline">\(T\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(U=V\)</span>, transformasi <span class="math inline">\(T\colon V\to V\)</span> disebut <em>operator</em> pada <span class="math inline">\(V\)</span>.</p></li>
+<li><p><strong>Penjumlahan</strong>: <span class="math display">\[\begin{aligned}
+            T((x_1,y_1)+(x_2,y_2))&amp;=T(x_1+x_2,\,y_1+y_2)\\
+            &amp;=(x_1+x_2-y_1-y_2,\;3x_1+3x_2)\\
+            &amp;=(x_1-y_1,\,3x_1)+(x_2-y_2,\,3x_2)=T(x_1,y_1)+T(x_2,y_2).
+        \end{aligned}\]</span></p></li>
+<li><p><strong>Perkalian skalar</strong>: <span class="math display">\[T(c(x_1,y_1))=T(cx_1,cy_1)=(cx_1-cy_1,\,3cx_1)=c(x_1-y_1,\,3x_1)=cT(x_1,y_1).\]</span></p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p><p>Untuk <span class="math inline">\(T\colon\mathbb{R}^3\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(x,y,z)=(xy,z)\)</span>, bayangan dari <span class="math inline">\((2,5,-1)\)</span> adalah <span class="math inline">\((10,-1)\)</span>.</p>
+<p>Jadi, <span class="math inline">\(T\)</span> linear.</p>
+</details>
 </div>
-<h3>Transformasi Geometri Sederhana di <span class="math inline">\(\mathbb{R}^2\)</span></h3>
+<div class="box ex"><p class="lb" id="contoh-17-3">Contoh 17.3</p>
+<p>Tunjukkan bahwa <span class="math inline">\(T\colon\mathbb{R}^3\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(x,y,z)=(xy,z)\)</span> tidak linear.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bandingkan kedua ruas untuk vektor <span class="math inline">\((x_1,y_1,z_1)\)</span> dan <span class="math inline">\((x_2,y_2,z_2)\)</span>: <span class="math display">\[\begin{aligned}
+        T(x_1+x_2,\,y_1+y_2,\,z_1+z_2)&amp;=(x_1y_1+x_2y_2+\textcolor{#A4161A}{x_1y_2+x_2y_1},\;z_1+z_2),\\
+        T(x_1,y_1,z_1)+T(x_2,y_2,z_2)&amp;=(x_1y_1+x_2y_2,\;z_1+z_2).
+    \end{aligned}\]</span> Kedua hasil itu pada umumnya berbeda, sehingga <span class="math inline">\(T\)</span> tidak linear.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-17-4">Contoh 17.4</p>
+<p>Misalkan <span class="math inline">\(T\)</span> didefinisikan oleh <span class="math display">\[A=\left[\begin{array}{rr}1&amp;-1\\0&amp;2\\1&amp;3\end{array}\right]\]</span>. Tentukan bayangan vektor sebarang, lalu bayangan <span class="math inline">\(\mathbf{x}=\left[\begin{array}{r}5\\-1\end{array}\right]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3\times2\)</span>, <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^3\)</span> dengan <span class="math display">\[T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\left[\begin{array}{rr}1&amp;-1\\0&amp;2\\1&amp;3\end{array}\right]\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}x-y\\2y\\x+3y\end{bmatrix},\qquad
+    T\left(\left[\begin{array}{r}5\\-1\end{array}\right]\right)=\left[\begin{array}{r}6\\-2\\2\end{array}\right].\]</span></p>
+<ul>
+<li><p>Matriks <span class="math inline">\(m\times n\)</span> memetakan <span class="math inline">\(\mathbb{R}^n\)</span> ke <span class="math inline">\(\mathbb{R}^m\)</span>. Banyak kolomnya menentukan domain.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-17-5">Contoh 17.5</p>
+<p>Tentukan matriks standar untuk <span class="math inline">\(T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\begin{bmatrix}2x+y\\3y\end{bmatrix}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hitung bayangan vektor-vektor basis standar: <span class="math display">\[T\left(\begin{bmatrix}1\\0\end{bmatrix}\right)=\begin{bmatrix}2\\0\end{bmatrix},\qquad T\left(\begin{bmatrix}0\\1\end{bmatrix}\right)=\begin{bmatrix}1\\3\end{bmatrix}.\]</span> Kedua vektor ini adalah kolom-kolom matriks standar: <span class="math display">\[A=\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix},\qquad T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}.\]</span></p>
+<ul>
+<li><p>Matriksnya juga terbaca dari rumus: baris ke-<span class="math inline">\(i\)</span> memuat koefisien komponen ke-<span class="math inline">\(i\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<p>Transformasi <span class="math inline">\(T(x,y)=(x+1,y)\)</span> <b>tidak</b> linear, karena <span class="math inline">\(T(0,0)=(1,0)\neq\mathbf0\)</span>. Demikian pula <span class="math inline">\(T(x,y)=(x^2,y)\)</span> tidak linear, karena <span class="math inline">\(T(2(1,0))=(4,0)\neq2T(1,0)\)</span>.</p>
+<div class="box cat"><p class="lb">Catatan 12.1</p><p>Untuk menunjukkan bahwa <span class="math inline">\(T\)</span> tidak linear, <strong>satu</strong> contoh penyangkal sudah cukup. Misalnya, <span class="math inline">\(T(1,1,0)=(1,0)\)</span>, tetapi <span class="math inline">\(T(2(1,1,0))=T(2,2,0)=(4,0)\neq2T(1,1,0)\)</span>.</p>
+</div>
+<div class="box cat"><p class="lb">Catatan 12.2 (Uji cepat)</p><p>Jika <span class="math inline">\(T(\mathbf{0})\neq\mathbf{0}\)</span>, maka <span class="math inline">\(T\)</span> <strong>pasti tidak linear</strong>. Misalnya, <span class="math inline">\(T(x,y)=(x+1,y)\)</span>. Kebalikannya tidak berlaku: <span class="math inline">\(T(x,y)=(x^2,y)\)</span> memenuhi <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>, tetapi tidak linear.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-17-6">Contoh 17.6</p>
+<ol>
+<li><p><span class="math inline">\(T(x,y,z)=(x-2,\,y+z)\)</span> tidak linear, karena <span class="math inline">\(T(0,0,0)=(-2,0)\neq(0,0)\)</span>.</p></li>
+<li><p><span class="math inline">\(T\colon P_2\to P_2\)</span> dengan <span class="math inline">\(T(p)=p(x)+x\)</span> tidak linear, karena <span class="math inline">\(T(0)=x\neq0\)</span>.</p></li>
+<li><p><span class="math inline">\(T(x,y)=(|x|,y)\)</span> memenuhi <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>, sehingga uji cepat tidak memberi kesimpulan. Periksa langsung: <span class="math inline">\(T(-1,0)=(1,0)\)</span>, padahal <span class="math inline">\(-T(1,0)=(-1,0)\)</span>. Jadi, <span class="math inline">\(T\)</span> tidak linear.</p></li>
+</ol>
+</div>
+<h2>Transformasi Geometris Dasar</h2>
+<p class="lead">Rotasi, pencerminan, proyeksi, dilatasi, dan geseran adalah operator linear dengan matriks baku yang mudah diingat.</p>
+<p>Matriks baku operator-operator dasar di <span class="math inline">\(\mathbb R^2\)</span>:</p>
+<div class="scroll"><table><thead><tr><th>Operator</th><th>Matriks baku</th><th>Peta <span class="math inline">\((x,y)\)</span></th></tr></thead><tbody><tr><td>Pencerminan terhadap sumbu-<span class="math inline">\(y\)</span></td><td><span class="math inline">\(\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix}\)</span></td><td><span class="math inline">\((-x,y)\)</span></td></tr><tr><td>Pencerminan terhadap sumbu-<span class="math inline">\(x\)</span></td><td><span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\)</span></td><td><span class="math inline">\((x,-y)\)</span></td></tr><tr><td>Pencerminan terhadap garis <span class="math inline">\(y=x\)</span></td><td><span class="math inline">\(\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)</span></td><td><span class="math inline">\((y,x)\)</span></td></tr><tr><td>Proyeksi ortogonal pada sumbu-<span class="math inline">\(x\)</span></td><td><span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\)</span></td><td><span class="math inline">\((x,0)\)</span></td></tr><tr><td>Rotasi sejauh <span class="math inline">\(\theta\)</span></td><td><span class="math inline">\(\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}\)</span></td><td><span class="math inline">\((x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta)\)</span></td></tr><tr><td>Dilatasi/kontraksi dengan faktor <span class="math inline">\(k\ge0\)</span></td><td><span class="math inline">\(\begin{pmatrix}k&amp;0\\0&amp;k\end{pmatrix}\)</span></td><td><span class="math inline">\((kx,ky)\)</span></td></tr><tr><td>Geseran searah <span class="math inline">\(x\)</span> dengan faktor <span class="math inline">\(k\)</span></td><td><span class="math inline">\(\begin{pmatrix}1&amp;k\\0&amp;1\end{pmatrix}\)</span></td><td><span class="math inline">\((x+ky,y)\)</span></td></tr></tbody></table></div>
+<p>Semua matriks itu diperoleh dengan melihat ke mana <span class="math inline">\(\mathbf e_1\)</span> dan <span class="math inline">\(\mathbf e_2\)</span> dipetakan. Misalnya, rotasi sejauh <span class="math inline">\(\theta\)</span> memetakan <span class="math inline">\(\mathbf e_1\)</span> ke <span class="math inline">\((\cos\theta,\sin\theta)\)</span> dan <span class="math inline">\(\mathbf e_2\)</span> ke <span class="math inline">\((-\sin\theta,\cos\theta)\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/al17-1.svg" alt="Peta persegi satuan oleh beberapa operator linear"><figcaption>Peta persegi satuan oleh rotasi <span class="math inline">\(30^\circ\)</span>, pencerminan terhadap garis <span class="math inline">\(y=x\)</span>, geseran searah <span class="math inline">\(x\)</span> dengan faktor <span class="math inline">\(\tfrac12\)</span>, dan proyeksi pada sumbu-<span class="math inline">\(x\)</span>.</figcaption></figure>
+<p>Proyeksi ortogonal pada garis yang melalui titik asal dan membentuk sudut <span class="math inline">\(\theta\)</span> dengan sumbu-<span class="math inline">\(x\)</span> bermatriks baku <span class="math inline">\(\begin{pmatrix}\cos^2\theta&amp;\sin\theta\cos\theta\\\sin\theta\cos\theta&amp;\sin^2\theta\end{pmatrix}\)</span>. Di <span class="math inline">\(\mathbb R^3\)</span>, rotasi sejauh <span class="math inline">\(\theta\)</span> mengelilingi sumbu-<span class="math inline">\(z\)</span> (berlawanan arah jarum jam jika dilihat dari sumbu-<span class="math inline">\(z\)</span> positif) bermatriks <span class="math inline">\(\begin{pmatrix}\cos\theta&amp;-\sin\theta&amp;0\\\sin\theta&amp;\cos\theta&amp;0\\0&amp;0&amp;1\end{pmatrix}\)</span>, dan pencerminan terhadap bidang-<span class="math inline">\(xy\)</span> bermatriks <span class="math inline">\(\operatorname{diag}(1,1,-1)\)</span>.</p>
+<h3>Transformasi Geometri Sederhana di \(\mathbb{R}^2\)</h3>
 <figure class="tzf"><img class="tz" width="585" src="fig/pal12-001.svg" alt="Ilustrasi" loading="lazy"></figure>
 <ul>
 <li><p>Transformasi-transformasi ini dapat digabungkan, misalnya rotasi lalu translasi.</p></li>
@@ -33,54 +101,166 @@
 <li><p><strong>proyektif</strong>: garis lurus.</p></li>
 </ul>
 <p>Refleksi juga mempertahankan jarak, tetapi membalik orientasi. Karena itu, refleksi tidak dimasukkan ke gerak kaku.</p>
-<h3>Transformasi Linear</h3>
-<div class="box def"><p class="lb" id="definisi-12-2">Definisi 12.2 (Transformasi Linear)</p><p>Misalkan <span class="math inline">\(U\)</span> dan <span class="math inline">\(V\)</span> ruang vektor. Transformasi <span class="math inline">\(T\colon U\to V\)</span> disebut <em>linear</em> jika untuk semua <span class="math inline">\(\mathbf{u},\mathbf{v}\)</span> di <span class="math inline">\(U\)</span> dan semua skalar <span class="math inline">\(c\)</span> berlaku</p>
+<h3>Rotasi terhadap Titik Asal</h3>
+<p>Misalkan <span class="math inline">\((x,y)\)</span> berjarak <span class="math inline">\(r\)</span> dari titik asal dan membentuk sudut <span class="math inline">\(\alpha\)</span> dengan sumbu-<span class="math inline">\(x\)</span>. Rotasi sejauh <span class="math inline">\(\theta\)</span> memetakannya ke <span class="math inline">\((x&#39;,y&#39;)\)</span> dengan <span class="math display">\[\begin{aligned}
+                x&#39;&amp;=r\cos(\alpha+\theta)\\&amp;=r\cos\alpha\cos\theta-r\sin\alpha\sin\theta=x\cos\theta-y\sin\theta,\\
+                y&#39;&amp;=r\sin(\alpha+\theta)\\&amp;=r\sin\alpha\cos\theta+r\cos\alpha\sin\theta=x\sin\theta+y\cos\theta.
+            \end{aligned}\]</span></p>
+<figure class="tzf"><img class="tz" width="183" src="fig/pal13-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Jadi, rotasi adalah transformasi linear dengan matriks standar <span class="math display">\[R_\theta=\left[\begin{array}{rr}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{array}\right].\]</span> Sudut <span class="math inline">\(\theta\)</span> positif untuk arah <strong>berlawanan</strong> jarum jam dan negatif untuk arah jarum jam.</p>
+<h3>Dilasi dan Kontraksi</h3>
+<p>Misalkan <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(\mathbf{x})=k\mathbf{x}\)</span> untuk <span class="math inline">\(k&gt;0\)</span>. Matriks standarnya <span class="math inline">\(\begin{bmatrix}k&amp;0\\0&amp;k\end{bmatrix}\)</span>.</p>
+<figure class="tzf"><img class="tz" width="180" src="fig/pal13-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Dilasi</strong>, <span class="math inline">\(k&gt;1\)</span><br />
+<span> titik menjauh dari titik asal</span></p>
+<figure class="tzf"><img class="tz" width="180" src="fig/pal13-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><strong>Kontraksi</strong>, <span class="math inline">\(0&lt;k&lt;1\)</span><br />
+<span> titik mendekati titik asal</span></p>
+<p>Di <span class="math inline">\(\mathbb{R}^3\)</span>, matriks standarnya <span class="math inline">\(kI_3\)</span> dan tafsirannya sama. Invers dilasi dengan faktor <span class="math inline">\(k\)</span> adalah kontraksi dengan faktor <span class="math inline">\(\frac1k\)</span>. Invers rotasi sejauh <span class="math inline">\(\theta\)</span> adalah rotasi sejauh <span class="math inline">\(-\theta\)</span>, yaitu <span class="math inline">\(R_\theta^{-1}=R_{-\theta}\)</span>.</p>
+<h3>Refleksi dan Proyeksi Ortogonal di \(\mathbb{R}^2\)</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: center;"><strong>Rumus</strong></th>
+<th style="text-align: center;"><strong>Matriks standar</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">refleksi terhadap sumbu-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(x,-y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">refleksi terhadap sumbu-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(-x,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{rr}-1&amp;0\\0&amp;1\end{array}\right]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">refleksi terhadap garis <span class="math inline">\(y=x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(y,x)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">proyeksi ortogonal pada sumbu-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(x,0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">proyeksi ortogonal pada sumbu-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T(x,y)=(0,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h3>Refleksi dan Proyeksi: Tafsiran Geometris</h3>
+<figure class="tzf"><img class="tz" width="534" src="fig/pal13-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Refleksi yang dilakukan dua kali kembali ke posisi semula: <span class="math inline">\(A^2=I\)</span>.</p></li>
+<li><p>Proyeksi yang dilakukan dua kali sama dengan sekali: <span class="math inline">\(A^2=A\)</span>. Proyeksi tidak dapat dibalik, karena informasi tentang <span class="math inline">\(y\)</span> hilang.</p></li>
+</ul>
+<h3>Ekspansi, Kompresi, dan Geseran di \(\mathbb{R}^2\)</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: center;"><strong>Rumus</strong></th>
+<th style="text-align: center;"><strong>Matriks</strong></th>
+<th style="text-align: center;"><strong>Bayangan persegi satuan</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ekspansi/kompresi arah-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((kx,\,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}k&amp;0\\0&amp;1\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ekspansi/kompresi arah-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((x,\,ky)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;k\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">geseran arah-<span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((x+ky,\,y)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;k\\0&amp;1\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">geseran arah-<span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((x,\,y+kx)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix}1&amp;0\\k&amp;1\end{bmatrix}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Disebut <em>ekspansi</em> jika <span class="math inline">\(k&gt;1\)</span> dan <em>kompresi</em> jika <span class="math inline">\(0&lt;k&lt;1\)</span>. Luas bayangan persegi satuan sama dengan <span class="math inline">\(|\det(A)|\)</span>. Untuk geseran, luasnya tetap karena <span class="math inline">\(\det(A)=1\)</span>.</p>
+<h3>Operator Matriks di \(\mathbb{R}^3\)</h3>
+<p><strong>Refleksi dan proyeksi terhadap bidang koordinat</strong> <span class="math display">\[\underbrace{\left[\begin{array}{rrr}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-1\end{array}\right]}_{\text{refleksi bidang-}xy}\qquad
+    \underbrace{\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}}_{\text{proyeksi pada bidang-}xy}\qquad
+    \underbrace{\begin{bmatrix}0&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}}_{\text{proyeksi pada bidang-}yz}\]</span></p>
+<ul>
+<li><p>Refleksi mengubah tanda komponen yang tegak lurus terhadap bidang itu. Untuk bidang-<span class="math inline">\(xy\)</span>, <span class="math inline">\(T(x,y,z)=(x,y,-z)\)</span>.</p></li>
+<li><p>Proyeksi mengganti komponen yang tegak lurus itu dengan <span class="math inline">\(0\)</span>. Untuk bidang-<span class="math inline">\(xy\)</span>, <span class="math inline">\(T(x,y,z)=(x,y,0)\)</span>.</p></li>
+<li><p>Matriks untuk bidang koordinat lainnya diperoleh dengan cara yang sama.</p></li>
+</ul>
+<h3>Rotasi di \(\mathbb{R}^3\)</h3>
+<p><strong>Rotasi sejauh <span class="math inline">\(\theta\)</span> terhadap sumbu koordinat positif</strong> <span class="math display">\[\underbrace{\left[\begin{array}{rrr}1&amp;0&amp;0\\0&amp;\cos\theta&amp;-\sin\theta\\0&amp;\sin\theta&amp;\cos\theta\end{array}\right]}_{\text{sumbu-}x}\quad
+    \underbrace{\left[\begin{array}{rrr}\cos\theta&amp;0&amp;\sin\theta\\0&amp;1&amp;0\\-\sin\theta&amp;0&amp;\cos\theta\end{array}\right]}_{\text{sumbu-}y}\quad
+    \underbrace{\left[\begin{array}{rrr}\cos\theta&amp;-\sin\theta&amp;0\\\sin\theta&amp;\cos\theta&amp;0\\0&amp;0&amp;1\end{array}\right]}_{\text{sumbu-}z}\]</span></p>
+<ul>
+<li><p>Komponen pada sumbu rotasi tidak berubah.</p></li>
+<li><p>Arah positif mengikuti <em>aturan tangan kanan</em>: ibu jari searah sumbu, jari lain menunjukkan arah putar.</p></li>
+<li><p>Rotasi terhadap sumbu-<span class="math inline">\(z\)</span> memuat matriks <span class="math inline">\(R_\theta\)</span> dari rotasi di <span class="math inline">\(\mathbb{R}^2\)</span>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-17-7">Contoh 17.7</p>
+<p>Rotasi <span class="math inline">\(90^\circ\)</span> terhadap sumbu-<span class="math inline">\(z\)</span> positif memetakan <span class="math inline">\((1,2,3)\)</span> ke <span class="math inline">\((-2,1,3)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-17-8">Contoh 17.8</p>
+<p>Tentukan matriks untuk refleksi terhadap sumbu-<span class="math inline">\(x\)</span>, dilanjutkan rotasi sejauh <span class="math inline">\(\frac{\pi}{2}\)</span>, lalu dilasi dengan faktor <span class="math inline">\(3\)</span>. Tentukan bayangan titik <span class="math inline">\((4,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Matriks ketiga operator itu berturut-turut <span class="math display">\[\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right],\qquad\left[\begin{array}{rr}\cos\frac\pi2&amp;-\sin\frac\pi2\\[2pt]\sin\frac\pi2&amp;\cos\frac\pi2\end{array}\right]=\left[\begin{array}{rr}0&amp;-1\\1&amp;0\end{array}\right],\qquad\begin{bmatrix}3&amp;0\\0&amp;3\end{bmatrix}.\]</span> Kalikan dari kanan ke kiri menurut urutan pengerjaannya: <span class="math display">\[\begin{bmatrix}3&amp;0\\0&amp;3\end{bmatrix}\left[\begin{array}{rr}0&amp;-1\\1&amp;0\end{array}\right]\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right]=\begin{bmatrix}0&amp;3\\3&amp;0\end{bmatrix},\qquad\begin{bmatrix}0&amp;3\\3&amp;0\end{bmatrix}\begin{bmatrix}4\\1\end{bmatrix}=\begin{bmatrix}3\\12\end{bmatrix}.\]</span> Jadi, bayangan <span class="math inline">\((4,1)\)</span> adalah <span class="math inline">\((3,12)\)</span>.</p>
+</details>
+</div>
+<p>Transformasi matriks <span class="math inline">\(T_A:\mathbb R^n\to\mathbb R^n\)</span> memetakan garis lurus ke garis lurus (atau titik), jajargenjang ke jajargenjang (atau ruas garis, atau titik), dan jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2\times2\)</span>, luas peta suatu daerah sama dengan <span class="math inline">\(\lvert\det(A)\rvert\)</span> kali luas daerah semula.</p>
+<div class="box thm"><p class="lb" id="teorema-17-2">Teorema 17.2</p><p>Jika <span class="math inline">\(T_A\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> perkalian dengan matriks invertible <span class="math inline">\(A\)</span>, maka bayangan garis adalah garis, bayangan garis yang melalui titik asal melalui titik asal, dan bayangan garis-garis sejajar tetap sejajar.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-17-9">Contoh 17.9</p>
+<p>Tentukan bayangan garis <span class="math inline">\(y=x+1\)</span> oleh perkalian dengan <span class="math inline">\(A=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix}\)</span>.</p>
+<p>Misalkan <span class="math inline">\((x&#39;,y&#39;)\)</span> bayangan <span class="math inline">\((x,y)\)</span>. Karena <span class="math display">\[A^{-1}=\left[\begin{array}{rr}1&amp;-1\\-1&amp;2\end{array}\right]\]</span>, diperoleh <span class="math inline">\(x=x&#39;-y&#39;\)</span> dan <span class="math inline">\(y=-x&#39;+2y&#39;\)</span>. Substitusikan ke <span class="math inline">\(y=x+1\)</span>, diperoleh <span class="math inline">\(-x&#39;+2y&#39;=x&#39;-y&#39;+1\)</span>. Jadi, bayangannya garis <span class="math inline">\(y&#39;=\frac23x&#39;+\frac13\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="viz" data-v="linear"></div>
+</details>
+</div>
+<div class="viz" data-v="linear"></div>
+<h2>Transformasi Linear Umum</h2>
+<p class="lead">Transformasi linear juga muncul di antara ruang matriks, polinomial, dan fungsi.</p>
+<p>Contoh-contoh transformasi linear antara ruang vektor umum:</p>
+<ol><li><b>transformasi nol</b> <span class="math inline">\(T(\mathbf v)=\mathbf0\)</span> dan <b>operator identitas</b> <span class="math inline">\(I(\mathbf v)=\mathbf v\)</span>;</li><li><b>operator dilatasi</b> <span class="math inline">\(T(\mathbf v)=k\mathbf v\)</span> untuk skalar tetap <span class="math inline">\(k\)</span>;</li><li><b>transpos</b> <span class="math inline">\(T:M_{mn}\to M_{nm}\)</span>, <span class="math inline">\(T(A)=A^T\)</span>;</li><li><b>trace</b> <span class="math inline">\(T:M_{nn}\to\mathbb R\)</span>, <span class="math inline">\(T(A)=\operatorname{tr}(A)\)</span>;</li><li><b>perkalian dengan <span class="math inline">\(x\)</span></b>: <span class="math inline">\(T:P_n\to P_{n+1}\)</span>, <span class="math inline">\(T(p(x))=xp(x)\)</span>;</li><li><b>turunan</b> <span class="math inline">\(D:C^1(-\infty,\infty)\to C(-\infty,\infty)\)</span>, <span class="math inline">\(D(f)=f'\)</span>;</li><li><b>integral</b> <span class="math inline">\(J:C[a,b]\to\mathbb R\)</span>, <span class="math inline">\(J(f)=\int_a^bf(x)\,dx\)</span>;</li><li><b>evaluasi</b> <span class="math inline">\(T:P_n\to\mathbb R^m\)</span>, <span class="math inline">\(T(p)=(p(x_1),\dots,p(x_m))\)</span> untuk titik-titik tetap <span class="math inline">\(x_1,\dots,x_m\)</span>;</li><li><b>proyeksi ortogonal</b> <span class="math inline">\(T(\mathbf v)=\operatorname{proj}_W\mathbf v\)</span> pada subruang berdimensi hingga <span class="math inline">\(W\)</span> dari ruang hasil kali dalam.</li></ol>
+<div class="box thm"><p class="lb" id="teorema-17-3">Teorema 17.3</p><p>Jika <span class="math inline">\(T\colon U\to V\)</span> transformasi linear, maka</p>
 <ol>
-<li><p><span class="math inline">\(T(\mathbf{u}+\mathbf{v})=T(\mathbf{u})+T(\mathbf{v})\)</span>;</p></li>
-<li><p><span class="math inline">\(T(c\mathbf{u})=cT(\mathbf{u})\)</span>.</p></li>
+<li><p><span class="math inline">\(T(\mathbf{0}_U)=\mathbf{0}_V\)</span>;</p></li>
+<li><p><span class="math inline">\(T(\mathbf{u}-\mathbf{v})=T(\mathbf{u})-T(\mathbf{v})\)</span> untuk semua <span class="math inline">\(\mathbf{u},\mathbf{v}\)</span> di <span class="math inline">\(U\)</span>;</p></li>
+<li><p><span class="math inline patah">\(T(k_1\mathbf{u}_1+k_2\mathbf{u}_2+\dots+k_r\mathbf{u}_r)=k_1T(\mathbf{u}_1)+k_2T(\mathbf{u}_2)+\dots+k_rT(\mathbf{u}_r)\)</span>.</p></li>
 </ol>
 </div>
-<figure class="tzf"><img class="tz" width="378" src="fig/pal12-004.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Memeriksa Kelinearan: Contoh 1</h3>
-<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p><p>Buktikan bahwa <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(x,y)=(x-y,3x)\)</span> linear.</p>
+<div class="proof">
+<p><em>Bukti (a).</em> Ambil sebarang <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(U\)</span>. Karena <span class="math inline">\(0\mathbf{u}=\mathbf{0}_U\)</span> dan <span class="math inline">\(T\)</span> linear, <span class="math inline">\(T(\mathbf{0}_U)=T(0\mathbf{u})=0T(\mathbf{u})=\mathbf{0}_V\)</span>.</p>
 </div>
-<p>Misalkan <span class="math inline">\((x_1,y_1)\)</span> dan <span class="math inline">\((x_2,y_2)\)</span> di <span class="math inline">\(\mathbb{R}^2\)</span> dan <span class="math inline">\(c\)</span> skalar.</p>
-<ul>
-<li><p><strong>Penjumlahan</strong>: <span class="math display">\[\begin{aligned}
-            T((x_1,y_1)+(x_2,y_2))&amp;=T(x_1+x_2,\,y_1+y_2)\\
-            &amp;=(x_1+x_2-y_1-y_2,\;3x_1+3x_2)\\
-            &amp;=(x_1-y_1,\,3x_1)+(x_2-y_2,\,3x_2)=T(x_1,y_1)+T(x_2,y_2).
-        \end{aligned}\]</span></p></li>
-<li><p><strong>Perkalian skalar</strong>: <span class="math display">\[T(c(x_1,y_1))=T(cx_1,cy_1)=(cx_1-cy_1,\,3cx_1)=c(x_1-y_1,\,3x_1)=cT(x_1,y_1).\]</span></p></li>
-</ul>
-<p>Jadi, <span class="math inline">\(T\)</span> linear.</p>
-<h3>Memeriksa Kelinearan: Contoh 2</h3>
-<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p><p>Tunjukkan bahwa <span class="math inline">\(T\colon\mathbb{R}^3\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(x,y,z)=(xy,z)\)</span> tidak linear.</p>
+<p>Sifat (c) mengatakan bahwa transformasi linear <strong>mempertahankan kombinasi linear</strong>.</p>
+<div class="box ex"><p class="lb" id="contoh-17-10">Contoh 17.10</p>
+<p>Operasi turunan <span class="math inline">\(D\)</span> memetakan <span class="math inline">\(P_n\)</span> ke <span class="math inline">\(P_n\)</span>. Misalnya, <span class="math inline">\(D(4x^3-3x^2+2x+1)=12x^2-6x+2\)</span>. Menurut sifat turunan, <span class="math display">\[D(f+g)=D(f)+D(g)\qquad\text{dan}\qquad D(cf)=cD(f),\]</span> sehingga <span class="math inline">\(D\)</span> linear.</p>
 </div>
-<p>Bandingkan kedua ruas untuk vektor <span class="math inline">\((x_1,y_1,z_1)\)</span> dan <span class="math inline">\((x_2,y_2,z_2)\)</span>: <span class="math display">\[\begin{aligned}
-        T(x_1+x_2,\,y_1+y_2,\,z_1+z_2)&amp;=(x_1y_1+x_2y_2+\textcolor{#A4161A}{x_1y_2+x_2y_1},\;z_1+z_2),\\
-        T(x_1,y_1,z_1)+T(x_2,y_2,z_2)&amp;=(x_1y_1+x_2y_2,\;z_1+z_2).
-    \end{aligned}\]</span> Kedua hasil itu pada umumnya berbeda, sehingga <span class="math inline">\(T\)</span> tidak linear.</p>
-<div class="box cat"><p class="lb">Catatan 12.1</p><p>Untuk menunjukkan bahwa <span class="math inline">\(T\)</span> tidak linear, <strong>satu</strong> contoh penyangkal sudah cukup. Misalnya, <span class="math inline">\(T(1,1,0)=(1,0)\)</span>, tetapi <span class="math inline">\(T(2(1,1,0))=T(2,2,0)=(4,0)\neq2T(1,1,0)\)</span>.</p>
-</div>
-<h3>Memeriksa Kelinearan: Contoh 3</h3>
-<div class="box ex"><p class="lb" id="contoh-12-4">Contoh 12.4</p><p>Tunjukkan bahwa <span class="math inline">\(T\colon P_2\to P_1\)</span> dengan <span class="math inline">\(T(ax^2+bx+c)=(a+b)x+c\)</span> linear.</p>
-</div>
-<p>Misalkan <span class="math inline">\(ax^2+bx+c\)</span> dan <span class="math inline">\(px^2+qx+r\)</span> di <span class="math inline">\(P_2\)</span> dan <span class="math inline">\(k\)</span> skalar.</p>
-<ul>
-<li><p><strong>Penjumlahan</strong>: <span class="math display">\[\begin{aligned}
-            T((a+p)x^2+(b+q)x+(c+r))&amp;=(a+p+b+q)x+(c+r)\\
-            &amp;=\bigl[(a+b)x+c\bigr]+\bigl[(p+q)x+r\bigr]\\
-            &amp;=T(ax^2+bx+c)+T(px^2+qx+r).
-        \end{aligned}\]</span></p></li>
-<li><p><strong>Perkalian skalar</strong>: <span class="math display">\[T(kax^2+kbx+kc)=(ka+kb)x+kc=k\bigl[(a+b)x+c\bigr]=kT(ax^2+bx+c).\]</span></p></li>
-</ul>
-<p>Jadi, <span class="math inline">\(T\)</span> linear.</p>
-<h3>Turunan dan Integral sebagai Transformasi Linear</h3>
-<div class="box ex"><p class="lb" id="contoh-12-5">Contoh 12.5</p><p>Operasi turunan <span class="math inline">\(D\)</span> memetakan <span class="math inline">\(P_n\)</span> ke <span class="math inline">\(P_n\)</span>. Misalnya, <span class="math inline">\(D(4x^3-3x^2+2x+1)=12x^2-6x+2\)</span>. Menurut sifat turunan, <span class="math display">\[D(f+g)=D(f)+D(g)\qquad\text{dan}\qquad D(cf)=cD(f),\]</span> sehingga <span class="math inline">\(D\)</span> linear.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-12-6">Contoh 12.6</p><p>Misalkan <span class="math inline">\(J\colon C[a,b]\to\mathbb{R}\)</span> dengan <span class="math inline">\(J(f)=\int_a^bf(x)\,\mathrm{d} x\)</span>. Menurut sifat integral, <span class="math display">\[J(f+g)=J(f)+J(g)\qquad\text{dan}\qquad J(cf)=cJ(f),\]</span> sehingga <span class="math inline">\(J\)</span> linear.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-17-11">Contoh 17.11</p>
+<p>Misalkan <span class="math inline">\(J\colon C[a,b]\to\mathbb{R}\)</span> dengan <span class="math inline">\(J(f)=\int_a^bf(x)\,\mathrm{d} x\)</span>. Menurut sifat integral, <span class="math display">\[J(f+g)=J(f)+J(g)\qquad\text{dan}\qquad J(cf)=cJ(f),\]</span> sehingga <span class="math inline">\(J\)</span> linear.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Transformasi berikut <strong>linear</strong>:</p>
 <ul>
 <li><p><em>transformasi nol</em> <span class="math inline">\(T\colon V\to W\)</span> dengan <span class="math inline">\(T(\mathbf{v})=\mathbf{0}\)</span> untuk setiap <span class="math inline">\(\mathbf{v}\)</span>;</p></li>
@@ -94,254 +274,48 @@
 <li><p><span class="math inline">\(T\colon M_{nn}\to\mathbb{R}\)</span> dengan <span class="math inline">\(T(A)=\det(A)\)</span> untuk <span class="math inline">\(n&gt;1\)</span>, karena <span class="math inline">\(\det(kA)=k^n\det(A)\)</span>;</p></li>
 <li><p>translasi <span class="math inline">\(T(\mathbf{v})=\mathbf{v}+\mathbf{v}_0\)</span> dengan <span class="math inline">\(\mathbf{v}_0\neq\mathbf{0}\)</span>, karena <span class="math inline">\(T(\mathbf{0})=\mathbf{v}_0\neq\mathbf{0}\)</span>.</p></li>
 </ul>
-<h3>Sifat Dasar Transformasi Linear</h3>
-<div class="box thm"><p class="lb" id="teorema-12-1">Teorema 12.1</p><p>Jika <span class="math inline">\(T\colon U\to V\)</span> transformasi linear, maka</p>
-<ol>
-<li><p><span class="math inline">\(T(\mathbf{0}_U)=\mathbf{0}_V\)</span>;</p></li>
-<li><p><span class="math inline">\(T(\mathbf{u}-\mathbf{v})=T(\mathbf{u})-T(\mathbf{v})\)</span> untuk semua <span class="math inline">\(\mathbf{u},\mathbf{v}\)</span> di <span class="math inline">\(U\)</span>;</p></li>
-<li><p><span class="math inline patah">\(T(k_1\mathbf{u}_1+k_2\mathbf{u}_2+\dots+k_r\mathbf{u}_r)=k_1T(\mathbf{u}_1)+k_2T(\mathbf{u}_2)+\dots+k_rT(\mathbf{u}_r)\)</span>.</p></li>
-</ol>
+</details>
 </div>
-<div class="proof">
-<p><em>Bukti (a).</em> Ambil sebarang <span class="math inline">\(\mathbf{u}\)</span> di <span class="math inline">\(U\)</span>. Karena <span class="math inline">\(0\mathbf{u}=\mathbf{0}_U\)</span> dan <span class="math inline">\(T\)</span> linear, <span class="math inline">\(T(\mathbf{0}_U)=T(0\mathbf{u})=0T(\mathbf{u})=\mathbf{0}_V\)</span>.</p>
+<p>Sebaliknya, determinan <span class="math inline">\(\det:M_{nn}\to\mathbb R\)</span> dengan <span class="math inline">\(n\ge2\)</span> tidak linear, karena <span class="math inline">\(\det(2I)=2^n\neq2\det(I)\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-17-4">Teorema 17.4 (Transformasi linear ditentukan oleh basis)</p>
+<p>Misalkan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_n\}\)</span> basis <span class="math inline">\(V\)</span> dan <span class="math inline">\(\mathbf w_1,\dots,\mathbf w_n\)</span> sebarang vektor di <span class="math inline">\(W\)</span>. Ada tepat satu transformasi linear <span class="math inline">\(T:V\to W\)</span> dengan <span class="math inline">\(T(\mathbf v_i)=\mathbf w_i\)</span> untuk setiap <span class="math inline">\(i\)</span>, yaitu
+<span class="math display">\[T(c_1\mathbf v_1+\dots+c_n\mathbf v_n)=c_1\mathbf w_1+\dots+c_n\mathbf w_n.\]</span></p>
 </div>
-<p>Sifat (c) mengatakan bahwa transformasi linear <strong>mempertahankan kombinasi linear</strong>.</p>
-<h3>Uji Cepat Ketaklinearan</h3>
-<div class="box cat"><p class="lb">Catatan 12.2 (Uji cepat)</p><p>Jika <span class="math inline">\(T(\mathbf{0})\neq\mathbf{0}\)</span>, maka <span class="math inline">\(T\)</span> <strong>pasti tidak linear</strong>. Misalnya, <span class="math inline">\(T(x,y)=(x+1,y)\)</span>. Kebalikannya tidak berlaku: <span class="math inline">\(T(x,y)=(x^2,y)\)</span> memenuhi <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>, tetapi tidak linear.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-12-7">Contoh 12.7</p>
-<ol>
-<li><p><span class="math inline">\(T(x,y,z)=(x-2,\,y+z)\)</span> tidak linear, karena <span class="math inline">\(T(0,0,0)=(-2,0)\neq(0,0)\)</span>.</p></li>
-<li><p><span class="math inline">\(T\colon P_2\to P_2\)</span> dengan <span class="math inline">\(T(p)=p(x)+x\)</span> tidak linear, karena <span class="math inline">\(T(0)=x\neq0\)</span>.</p></li>
-<li><p><span class="math inline">\(T(x,y)=(|x|,y)\)</span> memenuhi <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>, sehingga uji cepat tidak memberi kesimpulan. Periksa langsung: <span class="math inline">\(T(-1,0)=(1,0)\)</span>, padahal <span class="math inline">\(-T(1,0)=(-1,0)\)</span>. Jadi, <span class="math inline">\(T\)</span> tidak linear.</p></li>
-</ol>
-</div>
-<h3>Transformasi Linear Ditentukan oleh Bayangan Basis</h3>
-<div class="box thm"><p class="lb" id="teorema-12-2">Teorema 12.2</p><p>Misalkan <span class="math inline">\(T\colon V\to W\)</span> transformasi linear dan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span>. Jika <span class="math inline">\(\mathbf{v}=c_1\mathbf{v}_1+c_2\mathbf{v}_2+\dots+c_n\mathbf{v}_n\)</span>, maka <span class="math display">\[T(\mathbf{v})=c_1T(\mathbf{v}_1)+c_2T(\mathbf{v}_2)+\dots+c_nT(\mathbf{v}_n).\]</span></p>
-</div>
-<ul>
-<li><p>Jadi, untuk mengetahui <span class="math inline">\(T\)</span> sepenuhnya, cukup diketahui bayangan <strong>vektor-vektor basis</strong>.</p></li>
-<li><p>Cara memakainya:</p>
-<ol>
-<li><p>nyatakan <span class="math inline">\(\mathbf{v}\)</span> sebagai kombinasi linear vektor-vektor basis;</p></li>
-<li><p>ganti setiap <span class="math inline">\(\mathbf{v}_i\)</span> dengan <span class="math inline">\(T(\mathbf{v}_i)\)</span>;</p></li>
-<li><p>sederhanakan.</p></li>
-</ol></li>
-</ul>
-<h3>Menentukan Rumus <span class="math inline">\(T\)</span> dari Bayangan Basis</h3>
-<div class="box ex"><p class="lb" id="contoh-12-8">Contoh 12.8</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^2\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(1,2)\)</span> dan <span class="math inline">\(\mathbf{v}_2=(1,1)\)</span>. Misalkan <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^3\)</span> linear dengan <span class="math inline">\(T(\mathbf{v}_1)=(1,0,2)\)</span> dan <span class="math inline">\(T(\mathbf{v}_2)=(0,1,-1)\)</span>. Tentukan rumus <span class="math inline">\(T(x,y)\)</span>, lalu hitung <span class="math inline">\(T(3,5)\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-17-12">Contoh 17.12</p>
+<p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2\}\)</span> basis untuk <span class="math inline">\(\mathbb{R}^2\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(1,2)\)</span> dan <span class="math inline">\(\mathbf{v}_2=(1,1)\)</span>. Misalkan <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^3\)</span> linear dengan <span class="math inline">\(T(\mathbf{v}_1)=(1,0,2)\)</span> dan <span class="math inline">\(T(\mathbf{v}_2)=(0,1,-1)\)</span>. Tentukan rumus <span class="math inline">\(T(x,y)\)</span>, lalu hitung <span class="math inline">\(T(3,5)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Tulis <span class="math inline">\((x,y)=c_1(1,2)+c_2(1,1)\)</span>. Dari <span class="math inline">\(c_1+c_2=x\)</span> dan <span class="math inline">\(2c_1+c_2=y\)</span> diperoleh <span class="math inline">\(c_1=y-x\)</span> dan <span class="math inline">\(c_2=2x-y\)</span>.</p></li>
 <li><p>Jadi, <span class="math display">\[\begin{aligned}T(x,y)&amp;=(y-x)T(\mathbf{v}_1)+(2x-y)T(\mathbf{v}_2)\\&amp;=(y-x)(1,0,2)+(2x-y)(0,1,-1)=(y-x,\;2x-y,\;3y-4x).\end{aligned}\]</span></p></li>
 <li><p><span class="math inline">\(T(3,5)=(2,1,3)\)</span>.</p></li>
 </ul>
 <p><strong>Pemeriksaan</strong>: <span class="math inline">\(T(1,2)=(1,0,2)\)</span> dan <span class="math inline">\(T(1,1)=(0,1,-1)\)</span>.</p>
-<h3>Transformasi Matriks</h3>
-<div class="box thm"><p class="lb" id="teorema-12-3">Teorema 12.3</p><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span> dan <span class="math inline">\(\mathbf{x}\)</span> vektor di <span class="math inline">\(\mathbb{R}^n\)</span> yang ditulis sebagai kolom. Transformasi <span class="math inline">\(T\colon\mathbb{R}^n\to\mathbb{R}^m\)</span> dengan <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span> linear.</p>
+</details>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Untuk <span class="math inline">\(\mathbf{x},\mathbf{y}\)</span> di <span class="math inline">\(\mathbb{R}^n\)</span> dan skalar <span class="math inline">\(c\)</span>, sifat perkalian matriks memberikan <span class="math display">\[\begin{aligned}T(\mathbf{x}+\mathbf{y})&amp;=A(\mathbf{x}+\mathbf{y})=A\mathbf{x}+A\mathbf{y}=T(\mathbf{x})+T(\mathbf{y}),\\ T(c\mathbf{x})&amp;=A(c\mathbf{x})=cA\mathbf{x}=cT(\mathbf{x}).\end{aligned}\]</span></p>
-</div>
-<p>Transformasi ini disebut <em>transformasi matriks</em> dan ditulis <span class="math inline">\(T_A\)</span>. Jika <span class="math inline">\(A\)</span> persegi, <span class="math inline">\(T_A\)</span> disebut <em>operator matriks</em>.</p>
-<h3>Transformasi Matriks: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-12-9">Contoh 12.9</p><p>Misalkan <span class="math inline">\(T\)</span> didefinisikan oleh <span class="math display">\[A=\left[\begin{array}{rr}1&amp;-1\\0&amp;2\\1&amp;3\end{array}\right]\]</span>. Tentukan bayangan vektor sebarang, lalu bayangan <span class="math inline">\(\mathbf{x}=\left[\begin{array}{r}5\\-1\end{array}\right]\)</span>.</p>
-</div>
-<p>Karena <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3\times2\)</span>, <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^3\)</span> dengan <span class="math display">\[T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\left[\begin{array}{rr}1&amp;-1\\0&amp;2\\1&amp;3\end{array}\right]\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}x-y\\2y\\x+3y\end{bmatrix},\qquad
-    T\left(\left[\begin{array}{r}5\\-1\end{array}\right]\right)=\left[\begin{array}{r}6\\-2\\2\end{array}\right].\]</span></p>
-<ul>
-<li><p>Matriks <span class="math inline">\(m\times n\)</span> memetakan <span class="math inline">\(\mathbb{R}^n\)</span> ke <span class="math inline">\(\mathbb{R}^m\)</span>. Banyak kolomnya menentukan domain.</p></li>
-</ul>
-<h2>Komposisi Transformasi</h2>
-<div class="box def"><p class="lb" id="definisi-12-3">Definisi 12.3 (Komposisi)</p><p>Misalkan <span class="math inline">\(T_1\colon U\to V\)</span> dan <span class="math inline">\(T_2\colon V\to W\)</span>. <em>Komposisi</em> <span class="math inline">\(T_2\)</span> dengan <span class="math inline">\(T_1\)</span>, ditulis <span class="math inline">\(T_2\circ T_1\)</span>, adalah transformasi dari <span class="math inline">\(U\)</span> ke <span class="math inline">\(W\)</span> dengan <span class="math inline">\((T_2\circ T_1)(\mathbf{u})=T_2(T_1(\mathbf{u}))\)</span>.</p>
-</div>
-<figure class="tzf"><img class="tz" width="411" src="fig/pal12-005.svg" alt="Ilustrasi" loading="lazy"></figure>
-<div class="box ex"><p class="lb" id="contoh-12-10">Contoh 12.10</p><p>Untuk <span class="math inline">\(T_1(x,y)=(3x,x+y)\)</span> dan <span class="math inline">\(T_2(x,y)=(2x,-y)\)</span> berlaku <span class="math inline">\((T_2\circ T_1)(x,y)=T_2(3x,x+y)=(6x,-x-y)\)</span>. Jadi, bayangan <span class="math inline">\((2,-3)\)</span> adalah <span class="math inline">\((12,1)\)</span>.</p>
-</div>
-<h3>Komposisi Transformasi Linear</h3>
-<div class="box thm"><p class="lb" id="teorema-12-4">Teorema 12.4</p><p>Komposisi dua transformasi linear adalah transformasi linear.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(T_1\colon U\to V\)</span> dan <span class="math inline">\(T_2\colon V\to W\)</span> linear, <span class="math inline">\(\mathbf{u},\mathbf{v}\)</span> di <span class="math inline">\(U\)</span>, dan <span class="math inline">\(c\)</span> skalar. Maka <span class="math display">\[\begin{aligned}
-            (T_2\circ T_1)(\mathbf{u}+\mathbf{v})&amp;=T_2(T_1(\mathbf{u})+T_1(\mathbf{v}))=T_2(T_1(\mathbf{u}))+T_2(T_1(\mathbf{v})),\\
-            (T_2\circ T_1)(c\mathbf{u})&amp;=T_2(cT_1(\mathbf{u}))=cT_2(T_1(\mathbf{u})).
-        \end{aligned}\]</span></p>
-</div>
-<div class="box blk">
-<p><strong>Komposisi transformasi matriks</strong></p>
-<p>Jika <span class="math inline">\(T_1(\mathbf{x})=A_1\mathbf{x}\)</span> dan <span class="math inline">\(T_2(\mathbf{x})=A_2\mathbf{x}\)</span>, maka <span class="math inline">\((T_2\circ T_1)(\mathbf{x})=A_2(A_1\mathbf{x})=(A_2A_1)\mathbf{x}\)</span>. Matriks transformasi yang dilakukan <strong>lebih dahulu</strong> ditulis di sebelah <strong>kanan</strong>.</p>
-</div>
-<h3>Komposisi Transformasi Matriks: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-12-11">Contoh 12.11</p><p>Misalkan <span class="math inline">\(T_1(\mathbf{x})=A_1\mathbf{x}\)</span> dan <span class="math inline">\(T_2(\mathbf{x})=A_2\mathbf{x}\)</span> dengan <span class="math display">\[A_1=\left[\begin{array}{rrr}3&amp;0&amp;-1\\4&amp;2&amp;0\end{array}\right]\]</span> dan <span class="math display">\[A_2=\left[\begin{array}{rr}1&amp;-2\\4&amp;0\end{array}\right]\]</span>. Tentukan bayangan <span class="math inline">\(\mathbf{x}=(1,4,2)\)</span> oleh <span class="math inline">\(T=T_2\circ T_1\)</span>.</p>
-</div>
-<p>Matriks untuk <span class="math inline">\(T\)</span> adalah <span class="math display">\[A_2A_1=\left[\begin{array}{rr}1&amp;-2\\4&amp;0\end{array}\right]\left[\begin{array}{rrr}3&amp;0&amp;-1\\4&amp;2&amp;0\end{array}\right]=\left[\begin{array}{rrr}-5&amp;-4&amp;-1\\12&amp;0&amp;-4\end{array}\right].\]</span> Jadi, <span class="math display">\[T(\mathbf{x})=\left[\begin{array}{rrr}-5&amp;-4&amp;-1\\12&amp;0&amp;-4\end{array}\right]\begin{bmatrix}1\\4\\2\end{bmatrix}=\left[\begin{array}{r}-23\\4\end{array}\right].\]</span></p>
-<h3>Komposisi Tidak Komutatif</h3>
-<figure class="tzf"><img class="tz" width="472" src="fig/pal12-006.svg" alt="Ilustrasi" loading="lazy"></figure>
-<ul>
-<li><p>Urutan berpengaruh: penskalaan lalu translasi berbeda dengan translasi lalu penskalaan.</p></li>
-<li><p>Untuk transformasi matriks, ini sesuai dengan fakta bahwa pada umumnya <span class="math inline">\(A_2A_1\neq A_1A_2\)</span>.</p></li>
-</ul>
-<h2>Kernel dan Daerah Hasil</h2>
-<div class="box def"><p class="lb" id="definisi-12-4">Definisi 12.4 (Kernel dan Daerah Hasil)</p><p>Misalkan <span class="math inline">\(T\colon U\to V\)</span> transformasi linear.</p>
-<ul>
-<li><p>Himpunan semua vektor di <span class="math inline">\(U\)</span> yang dipetakan <span class="math inline">\(T\)</span> ke <span class="math inline">\(\mathbf{0}\)</span> disebut <em>kernel</em> (<em>inti</em>) dari <span class="math inline">\(T\)</span> dan ditulis <span class="math inline">\(\operatorname{ker}(T)\)</span>.</p></li>
-<li><p>Himpunan semua vektor di <span class="math inline">\(V\)</span> yang merupakan bayangan sedikitnya satu vektor di <span class="math inline">\(U\)</span> disebut <em>daerah hasil</em> (<em>range</em>) dari <span class="math inline">\(T\)</span> dan ditulis <span class="math inline">\(\operatorname{R}(T)\)</span> atau <span class="math inline">\(\operatorname{im}(T)\)</span>.</p></li>
-</ul>
-</div>
-<figure class="tzf"><img class="tz" width="544" src="fig/pal12-007.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Kernel dan Daerah Hasil adalah Subruang</h3>
-<div class="box thm"><p class="lb" id="teorema-12-5">Teorema 12.5</p><p>Misalkan <span class="math inline">\(T\colon U\to V\)</span> transformasi linear.</p>
-<ol>
-<li><p><span class="math inline">\(\operatorname{ker}(T)\)</span> subruang dari <span class="math inline">\(U\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{R}(T)\)</span> subruang dari <span class="math inline">\(V\)</span>.</p></li>
-</ol>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> (a) <span class="math inline">\(\operatorname{ker}(T)\)</span> memuat <span class="math inline">\(\mathbf{0}\)</span>, karena <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>. Jika <span class="math inline">\(\mathbf{u},\mathbf{v}\)</span> di <span class="math inline">\(\operatorname{ker}(T)\)</span> dan <span class="math inline">\(c\)</span> skalar, maka <span class="math inline">\(T(\mathbf{u}+\mathbf{v})=T(\mathbf{u})+T(\mathbf{v})=\mathbf{0}\)</span> dan <span class="math inline">\(T(c\mathbf{u})=cT(\mathbf{u})=\mathbf{0}\)</span>. Jadi, <span class="math inline">\(\mathbf{u}+\mathbf{v}\)</span> dan <span class="math inline">\(c\mathbf{u}\)</span> di <span class="math inline">\(\operatorname{ker}(T)\)</span>.</p>
-<p>(b) <span class="math inline">\(\operatorname{R}(T)\)</span> memuat <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>. Jika <span class="math inline">\(\mathbf{w}_1=T(\mathbf{u}_1)\)</span> dan <span class="math inline">\(\mathbf{w}_2=T(\mathbf{u}_2)\)</span>, maka <span class="math inline">\(\mathbf{w}_1+\mathbf{w}_2=T(\mathbf{u}_1+\mathbf{u}_2)\)</span> dan <span class="math inline">\(c\mathbf{w}_1=T(c\mathbf{u}_1)\)</span>. Jadi, keduanya di <span class="math inline">\(\operatorname{R}(T)\)</span>.</p>
-</div>
-<h3>Kernel dan Daerah Hasil: Contoh 1</h3>
-<div class="box ex"><p class="lb" id="contoh-12-12">Contoh 12.12</p><p>Tentukan kernel dan daerah hasil operator <span class="math inline">\(T(x,y,z)=(x,y,0)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
-</div>
-<ul>
-<li><p><strong>Kernel</strong>: <span class="math inline">\(T(x,y,z)=(0,0,0)\)</span> jika dan hanya jika <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(y=0\)</span>. Jadi, <span class="math display">\[\operatorname{ker}(T)=\{(0,0,z):z\in\mathbb{R}\},\]</span> yaitu <strong>sumbu-<span class="math inline">\(z\)</span></strong>.</p></li>
-<li><p><strong>Daerah hasil</strong>: setiap bayangan berbentuk <span class="math inline">\((x,y,0)\)</span>, dan setiap vektor <span class="math inline">\((x,y,0)\)</span> adalah bayangan dirinya sendiri. Jadi, <span class="math inline">\(\operatorname{R}(T)=\{(x,y,0):x,y\in\mathbb{R}\}\)</span>, yaitu <strong>bidang-<span class="math inline">\(xy\)</span></strong>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="209" src="fig/pal12-008.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Kernel dan Daerah Hasil Transformasi Matriks</h3>
-<div class="box thm"><p class="lb" id="teorema-12-6">Teorema 12.6</p><p>Misalkan <span class="math inline">\(T_A\colon\mathbb{R}^n\to\mathbb{R}^m\)</span> perkalian dengan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m\times n\)</span>.</p>
-<ol>
-<li><p><span class="math inline">\(\operatorname{ker}(T_A)\)</span> adalah <strong>ruang null</strong> dari <span class="math inline">\(A\)</span>.</p></li>
-<li><p><span class="math inline">\(\operatorname{R}(T_A)\)</span> adalah <strong>ruang kolom</strong> dari <span class="math inline">\(A\)</span>.</p></li>
-</ol>
-</div>
-<p><strong>Alasan</strong></p>
-<ul>
-<li><p><span class="math inline">\(\mathbf{x}\)</span> berada di <span class="math inline">\(\operatorname{ker}(T_A)\)</span> jika dan hanya jika <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>.</p></li>
-<li><p><span class="math inline">\(\mathbf{b}\)</span> berada di <span class="math inline">\(\operatorname{R}(T_A)\)</span> jika dan hanya jika <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> konsisten, yaitu <span class="math inline">\(\mathbf{b}\)</span> berada di ruang kolom <span class="math inline">\(A\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-12-13">Contoh 12.13</p><p>Untuk turunan <span class="math inline">\(D\colon P_3\to P_3\)</span>, kernelnya himpunan semua polinomial konstan. Daerah hasilnya <span class="math inline">\(P_2\)</span>, karena setiap polinomial di <span class="math inline">\(P_2\)</span> adalah turunan suatu polinomial di <span class="math inline">\(P_3\)</span>.</p>
-</div>
-<h3>Kernel dan Daerah Hasil: Contoh 2 (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-12-14">Contoh 12.14</p><p>Tentukan kernel dan daerah hasil dari <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span> dengan <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;2&amp;3\\0&amp;-1&amp;1\\1&amp;1&amp;4\end{array}\right]\]</span>.</p>
-</div>
-<p><strong>Kernel</strong>: selesaikan <span class="math inline">\(A\mathbf{x}=\mathbf{0}\)</span>. <span class="math display">\[\left[\begin{array}{rrr}1&amp;2&amp;3\\0&amp;-1&amp;1\\1&amp;1&amp;4\end{array}\right]\;\xrightarrow{\substack{b_3-b_1}}\;\left[\begin{array}{rrr}1&amp;2&amp;3\\0&amp;-1&amp;1\\0&amp;-1&amp;1\end{array}\right]\;\xrightarrow{\substack{b_3-b_2\\-b_2}}\;\left[\begin{array}{rrr}1&amp;2&amp;3\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{array}\right]\;\xrightarrow{\substack{b_1-2b_2}}\;\left[\begin{array}{rrr}\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;5\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;-1\\0&amp;0&amp;0\end{array}\right]\]</span> Dengan <span class="math inline">\(x_3=r\)</span>, diperoleh <span class="math inline">\(x_1=-5r\)</span> dan <span class="math inline">\(x_2=r\)</span>. Jadi, <span class="math display">\[\operatorname{ker}(T)=\{(-5r,r,r):r\in\mathbb{R}\},\]</span> yaitu subruang berdimensi satu dari <span class="math inline">\(\mathbb{R}^3\)</span> dengan basis <span class="math inline">\(\{(-5,1,1)\}\)</span>.</p>
-<h3>Kernel dan Daerah Hasil: Contoh 2 (2/2)</h3>
-<p><strong>Daerah hasil</strong>: <span class="math inline">\(\operatorname{R}(T)\)</span> direntang oleh kolom-kolom <span class="math inline">\(A\)</span>. Tulis kolom-kolom itu sebagai baris, lalu reduksi: <span class="math display">\[A^T=\left[\begin{array}{rrr}1&amp;0&amp;1\\2&amp;-1&amp;1\\3&amp;1&amp;4\end{array}\right]\;\xrightarrow{\substack{b_2-2b_1\\b_3-3b_1}}\;\left[\begin{array}{rrr}1&amp;0&amp;1\\0&amp;-1&amp;-1\\0&amp;1&amp;1\end{array}\right]\;\xrightarrow{\substack{b_3+b_2\\-b_2}}\;\left[\begin{array}{rrr}\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;1\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;1\\0&amp;0&amp;0\end{array}\right].\]</span> Jadi, <span class="math inline">\((1,0,1)\)</span> dan <span class="math inline">\((0,1,1)\)</span> merentang daerah hasil, dan setiap vektornya berbentuk <span class="math display">\[s(1,0,1)+t(0,1,1)=(s,t,s+t).\]</span></p>
-<ul>
-<li><p><span class="math inline">\(\operatorname{R}(T)=\{(s,t,s+t):s,t\in\mathbb{R}\}\)</span> subruang berdimensi dua dengan basis <span class="math inline">\(\{(1,0,1),(0,1,1)\}\)</span>.</p></li>
-<li><p>Basis lain: kolom ke-<span class="math inline">\(1\)</span> dan ke-<span class="math inline">\(2\)</span> dari <span class="math inline">\(A\)</span>, yaitu <span class="math inline">\((1,0,1)\)</span> dan <span class="math inline">\((2,-1,1)\)</span>, karena <span class="math inline">\(1\)</span> utama ada di kolom ke-<span class="math inline">\(1\)</span> dan ke-<span class="math inline">\(2\)</span>.</p></li>
-<li><p>Secara geometris, <span class="math inline">\(\operatorname{R}(T)\)</span> adalah bidang <span class="math inline">\(z=x+y\)</span>.</p></li>
-</ul>
-<h3>Teorema Dimensi untuk Transformasi Linear</h3>
-<div class="box def"><p class="lb" id="definisi-12-5">Definisi 12.5 (Rank dan Nolitas Transformasi)</p><p>Misalkan <span class="math inline">\(T\colon U\to V\)</span> transformasi linear. Jika <span class="math inline">\(\operatorname{R}(T)\)</span> berdimensi hingga, dimensinya disebut <em>rank</em> dari <span class="math inline">\(T\)</span>, ditulis <span class="math inline">\(\operatorname{rank}(T)\)</span>. Jika <span class="math inline">\(\operatorname{ker}(T)\)</span> berdimensi hingga, dimensinya disebut <em>nolitas</em> dari <span class="math inline">\(T\)</span>, ditulis <span class="math inline">\(\operatorname{nolitas}(T)\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-12-7">Teorema 12.7 (Teorema Dimensi)</p><p>Jika <span class="math inline">\(T\colon U\to V\)</span> transformasi linear dan <span class="math inline">\(U\)</span> berdimensi <span class="math inline">\(n\)</span>, maka <span class="math display">\[\operatorname{rank}(T)+\operatorname{nolitas}(T)=n,\qquad\text{yaitu}\qquad\dim\operatorname{R}(T)+\dim\operatorname{ker}(T)=\dim(U).\]</span></p>
-</div>
-<ul>
-<li><p>Untuk <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span>, teorema ini sama dengan <span class="math inline">\(\operatorname{rank}(A)+\operatorname{nolitas}(A)=n\)</span>.</p></li>
-<li><p>Jumlahnya sama dengan dimensi <strong>domain</strong>, bukan kodomain.</p></li>
-</ul>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(\{\mathbf{u}_1,\dots,\mathbf{u}_r\}\)</span> basis untuk <span class="math inline">\(\operatorname{ker}(T)\)</span>. Perluas menjadi basis <span class="math inline">\(\{\mathbf{u}_1,\dots,\mathbf{u}_r,\mathbf{u}_{r+1},\dots,\mathbf{u}_n\}\)</span> untuk <span class="math inline">\(U\)</span>. Akan ditunjukkan bahwa <span class="math inline">\(S=\{T(\mathbf{u}_{r+1}),\dots,T(\mathbf{u}_n)\}\)</span> basis untuk <span class="math inline">\(\operatorname{R}(T)\)</span>.</p>
-<ul>
-<li><p><strong>Merentang</strong>: untuk <span class="math inline">\(\mathbf{u}=c_1\mathbf{u}_1+\dots+c_n\mathbf{u}_n\)</span>, karena <span class="math inline">\(T(\mathbf{u}_1)=\dots=T(\mathbf{u}_r)=\mathbf{0}\)</span>, <span class="math display">\[T(\mathbf{u})=c_{r+1}T(\mathbf{u}_{r+1})+\dots+c_nT(\mathbf{u}_n).\]</span></p></li>
-<li><p><strong>Bebas linear</strong>: jika <span class="math inline">\(k_{r+1}T(\mathbf{u}_{r+1})+\dots+k_nT(\mathbf{u}_n)=\mathbf{0}\)</span>, maka <span class="math inline">\(k_{r+1}\mathbf{u}_{r+1}+\dots+k_n\mathbf{u}_n\)</span> berada di <span class="math inline">\(\operatorname{ker}(T)\)</span>, sehingga merupakan kombinasi linear <span class="math inline">\(\mathbf{u}_1,\dots,\mathbf{u}_r\)</span>. Karena <span class="math inline">\(\mathbf{u}_1,\dots,\mathbf{u}_n\)</span> bebas linear, <span class="math inline">\(k_{r+1}=\dots=k_n=0\)</span>.</p></li>
-</ul>
-<p>Jadi, <span class="math inline">\(\dim\operatorname{R}(T)=n-r\)</span>, dan <span class="math inline">\(\dim\operatorname{R}(T)+\dim\operatorname{ker}(T)=(n-r)+r=n\)</span>.</p>
-</div>
-<h3>Teorema Dimensi: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-12-15">Contoh 12.15</p><p>Untuk <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span> dengan <span class="math inline">\(A=\begin{bmatrix}1&amp;0&amp;3\\0&amp;1&amp;5\\0&amp;0&amp;0\end{bmatrix}\)</span>, matriks <span class="math inline">\(A\)</span> sudah berbentuk eselon baris dengan dua baris tak nol. Jadi, <span class="math inline">\(\dim\operatorname{R}(T)=\operatorname{rank}(A)=2\)</span>. Domainnya <span class="math inline">\(\mathbb{R}^3\)</span>, sehingga <span class="math inline">\(\dim\operatorname{ker}(T)=3-2=1\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-12-16">Contoh 12.16</p><p>Misalkan <span class="math inline">\(T\colon P_2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(p)=(p(0),p(1))\)</span>. Tentukan kernel, rank, dan nolitas <span class="math inline">\(T\)</span>.</p>
-<p>Untuk <span class="math inline">\(p=a+bx+cx^2\)</span>, <span class="math inline">\(T(p)=(a,\;a+b+c)\)</span>. Jadi, <span class="math inline">\(T(p)=(0,0)\)</span> jika dan hanya jika <span class="math inline">\(a=0\)</span> dan <span class="math inline">\(c=-b\)</span>. Kernelnya <span class="math inline">\(\{b(x-x^2):b\in\mathbb{R}\}\)</span>, sehingga <span class="math inline">\(\operatorname{nolitas}(T)=1\)</span>. Menurut <a class="xr" href="#al-transformasi-linear/teorema-12-7" title="Teorema 12.7, Aljabar Linear Elementer, Bab 12: Transformasi Linear">Teorema Dimensi</a>, <span class="math inline">\(\operatorname{rank}(T)=3-1=2\)</span>, sehingga <span class="math inline">\(\operatorname{R}(T)=\mathbb{R}^2\)</span>.</p>
-</div>
-<h2>Transformasi Satu-Satu, Invers, dan Isomorfisma</h2>
-<h3>Transformasi Satu-Satu dan Pada</h3>
-<div class="box def"><p class="lb" id="definisi-12-6">Definisi 12.6 (Satu-Satu dan Pada)</p><p>Untuk transformasi linear <span class="math inline">\(T\colon V\to W\)</span>:</p>
-<ul>
-<li><p><span class="math inline">\(T\)</span> disebut <em>satu-satu</em> (<em>injektif</em>) jika vektor yang berbeda di <span class="math inline">\(V\)</span> mempunyai bayangan yang berbeda.</p></li>
-<li><p><span class="math inline">\(T\)</span> disebut <em>pada</em> (<em>surjektif</em>) jika setiap vektor di <span class="math inline">\(W\)</span> adalah bayangan suatu vektor di <span class="math inline">\(V\)</span>, yaitu <span class="math inline">\(\operatorname{R}(T)=W\)</span>.</p></li>
-</ul>
-</div>
-<div class="box thm"><p class="lb" id="teorema-12-8">Teorema 12.8</p><p>Transformasi linear <span class="math inline">\(T\)</span> satu-satu jika dan hanya jika <span class="math inline">\(\operatorname{ker}(T)=\{\mathbf{0}\}\)</span>.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Jika <span class="math inline">\(T\)</span> satu-satu, hanya <span class="math inline">\(\mathbf{0}\)</span> yang dipetakan ke <span class="math inline">\(\mathbf{0}\)</span>. Sebaliknya, misalkan <span class="math inline">\(\operatorname{ker}(T)=\{\mathbf{0}\}\)</span>. Jika <span class="math inline">\(T(\mathbf{u})=T(\mathbf{v})\)</span>, maka <span class="math inline">\(T(\mathbf{u}-\mathbf{v})=\mathbf{0}\)</span>, sehingga <span class="math inline">\(\mathbf{u}=\mathbf{v}\)</span>.</p>
-</div>
-<h3>Memeriksa Satu-Satu dan Pada</h3>
-<div class="box ex"><p class="lb" id="contoh-12-17">Contoh 12.17</p>
-<ol>
-<li><p>Rotasi di <span class="math inline">\(\mathbb{R}^2\)</span> satu-satu dan pada. Setiap titik <span class="math inline">\((a,b)\)</span> adalah bayangan tepat satu titik, yaitu hasil memutar <span class="math inline">\((a,b)\)</span> ke arah sebaliknya.</p></li>
-<li><p>Proyeksi <span class="math inline">\(T(x,y,z)=(x,y,0)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span> tidak satu-satu, karena <span class="math inline">\(\operatorname{ker}(T)\)</span> sumbu-<span class="math inline">\(z\)</span>. Operator ini juga tidak pada, karena <span class="math inline">\((0,0,1)\)</span> bukan bayangan vektor apa pun.</p></li>
-<li><p><span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^3\)</span> dengan <span class="math inline">\(T(x,y)=(x,\,y,\,x+y)\)</span> satu-satu, karena <span class="math inline">\(T(x,y)=\mathbf{0}\)</span> hanya jika <span class="math inline">\(x=y=0\)</span>. Transformasi ini tidak pada, karena <span class="math inline">\(\operatorname{R}(T)\)</span> hanya bidang <span class="math inline">\(z=x+y\)</span>.</p></li>
-<li><p><span class="math inline">\(T\colon P_2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(p)=(p(0),p(1))\)</span> pada, tetapi tidak satu-satu.</p></li>
-</ol>
-</div>
-<p>Menurut <a class="xr" href="#al-transformasi-linear/teorema-12-7" title="Teorema 12.7, Aljabar Linear Elementer, Bab 12: Transformasi Linear">Teorema Dimensi</a>, jika <span class="math inline">\(\dim(V)&gt;\dim(W)\)</span>, maka <span class="math inline">\(T\)</span> tidak mungkin satu-satu. Jika <span class="math inline">\(\dim(V)&lt;\dim(W)\)</span>, maka <span class="math inline">\(T\)</span> tidak mungkin pada.</p>
-<h3>Operator pada Ruang Berdimensi Hingga</h3>
-<div class="box thm"><p class="lb" id="teorema-12-9">Teorema 12.9</p><p>Misalkan <span class="math inline">\(V\)</span> berdimensi hingga dan <span class="math inline">\(T\colon V\to V\)</span> operator linear. Pernyataan berikut ekuivalen.</p>
-<ol>
-<li><p><span class="math inline">\(T\)</span> satu-satu.</p></li>
-<li><p><span class="math inline">\(\operatorname{ker}(T)=\{\mathbf{0}\}\)</span>.</p></li>
-<li><p><span class="math inline">\(T\)</span> pada, yaitu <span class="math inline">\(\operatorname{R}(T)=V\)</span>.</p></li>
-</ol>
-</div>
-<div class="proof">
-<p><em>Alasan (b) <span class="math inline">\(\Leftrightarrow\)</span> (c).</em> <span class="math inline">\(\operatorname{rank}(T)+\operatorname{nolitas}(T)=\dim(V)\)</span>. Jadi, <span class="math inline">\(\operatorname{nolitas}(T)=0\)</span> jika dan hanya jika <span class="math inline">\(\operatorname{rank}(T)=\dim(V)\)</span>.</p>
-</div>
-<h3>Operator Satu-Satu dan Matriks Invertible</h3>
-<ul>
-<li><p>Untuk <span class="math inline">\(T_A\colon\mathbb{R}^n\to\mathbb{R}^n\)</span>, ketiga pernyataan itu ekuivalen dengan <span class="math inline">\(A\)</span> invertible dan <span class="math inline">\(\det(A)\neq0\)</span>.</p></li>
-<li><p>Teorema ini <strong>gagal</strong> pada ruang berdimensi tak hingga. Misalnya, pada ruang semua polinomial, <span class="math inline">\(T(p)=x\,p(x)\)</span> satu-satu tetapi tidak pada, karena <span class="math inline">\(1\)</span> bukan bayangan.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-12-18">Contoh 12.18</p>
-<ol>
-<li><p><span class="math inline">\(T(x,y)=(x+2y,\,3x+4y)\)</span> satu-satu dan pada, karena <span class="math inline">\(\det\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}=-2\neq0\)</span>.</p></li>
-<li><p><span class="math inline">\(T(x,y)=(x+2y,\,2x+4y)\)</span> tidak satu-satu dan tidak pada, karena <span class="math inline">\(\det\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}=0\)</span>. Misalnya, <span class="math inline">\(T(-2,1)=(0,0)\)</span>, dan <span class="math inline">\(\operatorname{R}(T)\)</span> hanya garis <span class="math inline">\(y=2x\)</span>.</p></li>
-</ol>
-</div>
-<h3>Invers Transformasi Linear</h3>
-<div class="box def"><p class="lb" id="definisi-12-7">Definisi 12.7 (Invers Transformasi)</p><p>Misalkan <span class="math inline">\(T\colon V\to W\)</span> transformasi linear yang satu-satu. <em>Invers</em> dari <span class="math inline">\(T\)</span> adalah transformasi <span class="math inline">\(T^{-1}\colon\operatorname{R}(T)\to V\)</span> yang memetakan setiap <span class="math inline">\(\mathbf{w}=T(\mathbf{v})\)</span> kembali ke <span class="math inline">\(\mathbf{v}\)</span>. Jadi, <span class="math display">\[T^{-1}(T(\mathbf{v}))=\mathbf{v}\quad\text{untuk }\mathbf{v}\text{ di }V,\qquad T(T^{-1}(\mathbf{w}))=\mathbf{w}\quad\text{untuk }\mathbf{w}\text{ di }\operatorname{R}(T).\]</span></p>
-</div>
-<ul>
-<li><p><span class="math inline">\(T^{-1}\)</span> juga transformasi linear.</p></li>
-<li><p>Untuk operator <span class="math inline">\(T_A\)</span> di <span class="math inline">\(\mathbb{R}^n\)</span> dengan <span class="math inline">\(A\)</span> invertible, <span class="math inline">\(T_A^{-1}=T_{A^{-1}}\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(T_1\)</span> dan <span class="math inline">\(T_2\)</span> satu-satu, maka <span class="math inline">\(T_2\circ T_1\)</span> satu-satu. Jika keduanya juga pada, maka <span class="math display">\[(T_2\circ T_1)^{-1}=T_1^{-1}\circ T_2^{-1}.\]</span> Urutannya terbalik, seperti pada <span class="math inline">\((AB)^{-1}=B^{-1}A^{-1}\)</span>.</p></li>
-</ul>
-<h3>Menentukan Invers: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-12-19">Contoh 12.19</p><p>Tunjukkan bahwa <span class="math inline">\(T(x,y)=(3x+y,\;5x+2y)\)</span> satu-satu, lalu tentukan <span class="math inline">\(T^{-1}(x,y)\)</span>.</p>
-</div>
-<p>Tulis <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span> dengan <span class="math inline">\(A=\begin{bmatrix}3&amp;1\\5&amp;2\end{bmatrix}\)</span>. Karena <span class="math inline">\(\det(A)=6-5=1\neq0\)</span>, <span class="math inline">\(T\)</span> satu-satu dan <span class="math display">\[A^{-1}=\left[\begin{array}{rr}2&amp;-1\\-5&amp;3\end{array}\right]\qquad\Rightarrow\qquad T^{-1}(x,y)=(2x-y,\;-5x+3y).\]</span> <strong>Pemeriksaan</strong>: <span class="math inline">\(T(1,2)=(5,9)\)</span> dan <span class="math inline">\(T^{-1}(5,9)=(10-9,\;-25+27)=(1,2)\)</span>.</p>
-<ul>
-<li><p>Invers rotasi sejauh <span class="math inline">\(\theta\)</span> adalah rotasi sejauh <span class="math inline">\(-\theta\)</span>.</p></li>
-<li><p>Invers penskalaan seragam dengan faktor <span class="math inline">\(k\neq0\)</span> adalah penskalaan seragam dengan faktor <span class="math inline">\(\frac1k\)</span>.</p></li>
-</ul>
-<h3>Isomorfisma</h3>
-<div class="box def"><p class="lb" id="definisi-12-8">Definisi 12.8 (Isomorfisma)</p><p>Transformasi linear <span class="math inline">\(T\colon V\to W\)</span> yang satu-satu <strong>dan</strong> pada disebut <em>isomorfisma</em>. Dalam hal ini, <span class="math inline">\(V\)</span> dan <span class="math inline">\(W\)</span> dikatakan <em>isomorfik</em>, ditulis <span class="math inline">\(V\cong W\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-12-10">Teorema 12.10</p>
-<ol>
-<li><p>Setiap ruang vektor real berdimensi <span class="math inline">\(n\)</span> isomorfik dengan <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-<li><p>Dua ruang vektor real berdimensi hingga isomorfik jika dan hanya jika dimensinya sama.</p></li>
-</ol>
-</div>
-<p>Ruang yang isomorfik mempunyai struktur yang sama. Yang berbeda hanya nama vektornya.</p>
-<h3>Isomorfisma Koordinat</h3>
-<div class="proof">
-<p><em>Alasan (a).</em> Ambil basis <span class="math inline">\(S=\{\mathbf{v}_1,\dots,\mathbf{v}_n\}\)</span> untuk <span class="math inline">\(V\)</span>. Pemetaan koordinat <span class="math inline">\(T(\mathbf{v})=(\mathbf{v})_S\)</span> linear. Pemetaan ini satu-satu dan pada, karena setiap <span class="math inline">\((c_1,\dots,c_n)\)</span> menentukan tepat satu vektor <span class="math inline">\(c_1\mathbf{v}_1+\dots+c_n\mathbf{v}_n\)</span>.</p>
-</div>
-<ul>
-<li><p>Pemetaan <span class="math inline">\(\mathbf{v}\mapsto(\mathbf{v})_S\)</span> disebut <em>pemetaan koordinat</em>. Isomorfisma ini bergantung pada basis yang dipilih.</p></li>
-<li><p>Untuk bagian (b): isomorfisma memetakan basis ke basis, sehingga dimensinya harus sama. Sebaliknya, jika keduanya berdimensi <span class="math inline">\(n\)</span>, masing-masing isomorfik dengan <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-</ul>
-<h3>Isomorfisma: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-12-20">Contoh 12.20</p><p>Karena berdimensi <span class="math inline">\(4\)</span>, ruang <span class="math inline">\(P_3\)</span>, <span class="math inline">\(M_{22}\)</span>, dan <span class="math inline">\(\mathbb{R}^4\)</span> saling isomorfik. Isomorfismanya antara lain <span class="math display">\[a+bx+cx^2+dx^3\;\longmapsto\;(a,b,c,d)\qquad\text{dan}\qquad\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\;\longmapsto\;(a,b,c,d).\]</span></p>
-</div>
-<ul>
-<li><p>Masalah di <span class="math inline">\(P_3\)</span> atau <span class="math inline">\(M_{22}\)</span> dapat dipindahkan ke <span class="math inline">\(\mathbb{R}^4\)</span>, diselesaikan di sana, lalu hasilnya dibawa kembali.</p></li>
-<li><p>Misalnya, <span class="math inline">\(1+x\)</span>, <span class="math inline">\(x+x^2\)</span>, dan <span class="math inline">\(1-x^2\)</span> bergantung linear di <span class="math inline">\(P_2\)</span>, karena <span class="math inline">\((1,1,0)\)</span>, <span class="math inline">\((0,1,1)\)</span>, dan <span class="math inline">\((1,0,-1)\)</span> bergantung linear di <span class="math inline">\(\mathbb{R}^3\)</span>: <span class="math inline">\(\;(1,1,0)-(0,1,1)=(1,0,-1)\)</span>.</p></li>
-<li><p><span class="math inline">\(\mathbb{R}^3\)</span> dan <span class="math inline">\(P_3\)</span> <strong>tidak</strong> isomorfik, karena <span class="math inline">\(\dim(\mathbb{R}^3)=3\)</span> dan <span class="math inline">\(\dim(P_3)=4\)</span>.</p></li>
-</ul>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–3: Memeriksa Kelinearan</p>
+<div class="box ex"><p class="lb" id="contoh-17-13">Contoh 17.13</p>
+<p>Tunjukkan bahwa <span class="math inline">\(T\colon P_2\to P_1\)</span> dengan <span class="math inline">\(T(ax^2+bx+c)=(a+b)x+c\)</span> linear.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(ax^2+bx+c\)</span> dan <span class="math inline">\(px^2+qx+r\)</span> di <span class="math inline">\(P_2\)</span> dan <span class="math inline">\(k\)</span> skalar.</p>
+<ul>
+<li><p><strong>Penjumlahan</strong>: <span class="math display">\[\begin{aligned}
+            T((a+p)x^2+(b+q)x+(c+r))&amp;=(a+p+b+q)x+(c+r)\\
+            &amp;=\bigl[(a+b)x+c\bigr]+\bigl[(p+q)x+r\bigr]\\
+            &amp;=T(ax^2+bx+c)+T(px^2+qx+r).
+        \end{aligned}\]</span></p></li>
+<li><p><strong>Perkalian skalar</strong>: <span class="math display">\[T(kax^2+kbx+kc)=(ka+kb)x+kc=k\bigl[(a+b)x+c\bigr]=kT(ax^2+bx+c).\]</span></p></li>
+</ul>
+<p>Jadi, <span class="math inline">\(T\)</span> linear.</p>
+</details>
+</div>
+<p class="lead">Sebanyak 42 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Memeriksa kelinearan</p><ol start="1"><li>Tentukan apakah transformasi berikut linear: (a) <span class="math inline">\(T(x,y)=(2x-y,\;3y)\)</span>; (b) <span class="math inline">\(T(x,y)=(x+y,\;xy)\)</span>; (c) <span class="math inline">\(T(x,y,z)=(x-z,\;0)\)</span>; (d) <span class="math inline">\(T(x,y)=(\lvert x\rvert,y)\)</span>.</li><li>Tentukan apakah <span class="math inline">\(T:M_{22}\to\mathbb R\)</span> linear untuk (a) <span class="math inline">\(T(A)=a_{11}+a_{22}\)</span>; (b) <span class="math inline">\(T(A)=\det(A)\)</span>; (c) <span class="math inline">\(T(A)=a_{12}-3a_{21}\)</span>.</li><li>Tentukan apakah <span class="math inline">\(T:P_2\to P_2\)</span> linear untuk (a) <span class="math inline">\(T(p)=p(0)+p(1)x\)</span>; (b) <span class="math inline">\(T(p)=p(x)+1\)</span>; (c) <span class="math inline">\(T(p)=xp'(x)\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(T:C[0,1]\to C[0,1]\)</span> dengan <span class="math inline">\((T f)(x)=\int_0^xf(t)\,dt\)</span> linear.</li><li>Buktikan bahwa jika <span class="math inline">\(T\)</span> linear, maka <span class="math inline">\(T(\mathbf u-\mathbf v)=T(\mathbf u)-T(\mathbf v)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–9: Matriks baku</p><ol start="6"><li>Tentukan matriks baku <span class="math inline">\(T(x_1,x_2,x_3)=(x_1-2x_2,\;x_2+x_3,\;3x_1)\)</span> dan hitung <span class="math inline">\(T(2,-1,1)\)</span>.</li><li>Tentukan matriks baku <span class="math inline">\(T:\mathbb R^2\to\mathbb R^3\)</span> dengan <span class="math inline">\(T(x,y)=(x,\;x+y,\;2x-3y)\)</span>.</li><li>Tentukan matriks baku <span class="math inline">\(T:\mathbb R^3\to\mathbb R^3\)</span> jika <span class="math inline">\(T(\mathbf e_1)=(1,0,2)\)</span>, <span class="math inline">\(T(\mathbf e_2)=(0,-1,1)\)</span>, dan <span class="math inline">\(T(\mathbf e_3)=(3,1,0)\)</span>, lalu tuliskan rumus <span class="math inline">\(T(x,y,z)\)</span>.</li><li>Tentukan matriks baku <span class="math inline">\(T:\mathbb R^2\to\mathbb R^2\)</span> jika <span class="math inline">\(T(1,2)=(3,0)\)</span> dan <span class="math inline">\(T(2,3)=(1,1)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–15: Transformasi geometris</p><ol start="10"><li>Tentukan matriks baku rotasi <span class="math inline">\(\mathbb R^2\)</span> sejauh <span class="math inline">\(45^\circ\)</span>, lalu tentukan peta titik <span class="math inline">\((2,0)\)</span> dan <span class="math inline">\((1,1)\)</span>.</li><li>Tentukan matriks baku pencerminan terhadap garis <span class="math inline">\(y=-x\)</span> dan proyeksi ortogonal pada garis <span class="math inline">\(y=2x\)</span>.</li><li>Tentukan matriks baku rotasi <span class="math inline">\(90^\circ\)</span> mengelilingi sumbu-<span class="math inline">\(x\)</span> di <span class="math inline">\(\mathbb R^3\)</span>, lalu tentukan peta <span class="math inline">\((1,2,3)\)</span>.</li><li>Tentukan peta persegi satuan oleh geseran searah <span class="math inline">\(y\)</span> dengan faktor <span class="math inline">\(2\)</span>, sketsakan, dan hitung luas petanya.</li><li>Tentukan matriks baku komposisi: dilatasi faktor 3, lalu rotasi <span class="math inline">\(90^\circ\)</span>, lalu pencerminan terhadap sumbu-<span class="math inline">\(y\)</span>.</li><li>Tunjukkan bahwa komposisi dua pencerminan di <span class="math inline">\(\mathbb R^2\)</span> terhadap garis-garis melalui titik asal yang membentuk sudut <span class="math inline">\(\alpha\)</span> dan <span class="math inline">\(\beta\)</span> dengan sumbu-<span class="math inline">\(x\)</span> adalah rotasi sejauh <span class="math inline">\(2(\beta-\alpha)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Transformasi linear umum</p><ol start="16"><li>Misalkan <span class="math inline">\(T:P_1\to P_2\)</span> linear dengan <span class="math inline">\(T(1)=1+x^2\)</span> dan <span class="math inline">\(T(x)=x-2x^2\)</span>. Tentukan <span class="math inline">\(T(3-4x)\)</span> dan rumus <span class="math inline">\(T(a+bx)\)</span>.</li><li>Misalkan <span class="math inline">\(T:\mathbb R^3\to\mathbb R^2\)</span> linear dengan <span class="math inline">\(T(1,0,1)=(1,2)\)</span>, <span class="math inline">\(T(0,1,1)=(0,1)\)</span>, dan <span class="math inline">\(T(1,1,0)=(3,1)\)</span>. Tentukan <span class="math inline">\(T(x,y,z)\)</span>.</li><li>Tunjukkan bahwa pemetaan <span class="math inline">\(T:M_{nn}\to M_{nn}\)</span> dengan <span class="math inline">\(T(A)=AB-BA\)</span> untuk matriks tetap <span class="math inline">\(B\)</span> linear.</li><li>Tunjukkan bahwa <span class="math inline">\(T:P_n\to\mathbb R^{n+1}\)</span> dengan <span class="math inline">\(T(p)=(p(0),p(1),\dots,p(n))\)</span> linear.</li><li>Jelaskan mengapa tidak ada transformasi linear <span class="math inline">\(T:\mathbb R^2\to\mathbb R^2\)</span> dengan <span class="math inline">\(T(1,1)=(1,0)\)</span>, <span class="math inline">\(T(2,2)=(0,1)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Memeriksa Kelinearan</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.1</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Tentukan apakah <span class="math inline">\(T\)</span> linear. Berikan alasan.<br />
 </p>
 <p>(a) <span class="math inline">\(T(x,y)=(x+2y,\,3x)\)</span><br />
@@ -361,9 +335,9 @@
 <li><p>Untuk nilai <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> berapa <span class="math inline">\(T(x,y)=(ax+b,\;x+bxy)\)</span> linear?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 4–8: Bayangan Basis dan Komposisi</p>
+<div class="box soal"><p class="lb">Soal 24–28: Bayangan Basis dan Komposisi</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.1 dan 8.2</em></p>
-<ol start="4">
+<ol start="24">
 <li><p>Misalkan <span class="math inline">\(T\colon\mathbb{R}^2\to\mathbb{R}^3\)</span> linear dengan <span class="math inline">\(T(1,1)=(2,0,1)\)</span> dan <span class="math inline">\(T(1,-1)=(0,4,1)\)</span>. Tentukan rumus <span class="math inline">\(T(x,y)\)</span>, lalu hitung <span class="math inline">\(T(5,3)\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(T\colon P_2\to\mathbb{R}^2\)</span> linear dengan <span class="math inline">\(T(1)=(1,0)\)</span>, <span class="math inline">\(T(1+x)=(2,1)\)</span>, dan <span class="math inline">\(T(1+x+x^2)=(0,3)\)</span>. Hitung <span class="math inline">\(T(4-x+2x^2)\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(T_1(x,y)=(2x,\,x-y)\)</span> dan <span class="math inline">\(T_2(x,y)=(x+3y,\,y)\)</span>. Tentukan <span class="math inline">\((T_2\circ T_1)(x,y)\)</span> dan <span class="math inline">\((T_1\circ T_2)(x,y)\)</span>. Apakah keduanya sama?</p></li>
@@ -371,46 +345,9 @@
 <li><p>Misalkan <span class="math inline">\(T_1(p)=p&#39;(x)\)</span> dan <span class="math inline">\(T_2(p)=x\,p(x)\)</span>. Hitung <span class="math inline">\((T_1\circ T_2)(1+x^2)\)</span> dan <span class="math inline">\((T_2\circ T_1)(1+x^2)\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 9–12: Kernel dan Daerah Hasil</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.1</em></p>
-<ol start="9">
-<li><p>Tentukan kernel dan daerah hasil dari <span class="math inline">\(T(x,y,z)=(x-y,\;y-z,\;0)\)</span>, lalu tafsirkan secara geometris.</p></li>
-<li><p>Tentukan basis kernel dan basis daerah hasil dari <span class="math inline">\(T(\mathbf{x})=A\mathbf{x}\)</span> dengan <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;2&amp;-1\\2&amp;4&amp;1\\3&amp;6&amp;0\end{array}\right]\]</span>.</p></li>
-<li><p>Tentukan kernel, rank, dan nolitas dari</p>
-<ol>
-<li><p><span class="math inline">\(T\colon P_2\to\mathbb{R}^2\)</span> dengan <span class="math inline">\(T(p)=(p(0),\,p&#39;(0))\)</span></p></li>
-<li><p><span class="math inline">\(T\colon M_{22}\to M_{22}\)</span> dengan <span class="math inline">\(T(A)=A+A^T\)</span></p></li>
-</ol></li>
-<li><p>Tentukan nolitas atau rank yang belum diketahui.<br />
-</p>
-<p>(a) <span class="math inline">\(T\colon\mathbb{R}^5\to\mathbb{R}^3\)</span> dengan rank <span class="math inline">\(3\)</span><br />
-(b) <span class="math inline">\(T\colon P_4\to P_3\)</span> dengan nolitas <span class="math inline">\(2\)</span></p>
-<p>(c) <span class="math inline">\(T\colon M_{22}\to\mathbb{R}^3\)</span> yang pada<br />
-(d) <span class="math inline">\(T\colon\mathbb{R}^4\to\mathbb{R}^6\)</span> yang satu-satu</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 13–16: Satu-Satu, Invers, dan Isomorfisma</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.2 dan 8.3</em></p>
-<ol start="13">
-<li><p>Tentukan apakah <span class="math inline">\(T\)</span> satu-satu dan apakah <span class="math inline">\(T\)</span> pada.<br />
-</p>
-<p>(a) <span class="math inline">\(T(x,y)=(x+y,\,x-y)\)</span><br />
-(b) <span class="math inline">\(T(x,y)=(x-y,\,2y-2x)\)</span></p>
-<p>(c) <span class="math inline">\(T(x,y)=(x,\,y,\,x+2y)\)</span><br />
-(d) <span class="math inline">\(T(x,y,z)=(x,\,z)\)</span></p></li>
-<li><p>Tentukan <span class="math inline">\(T^{-1}\)</span>.</p>
-<ol>
-<li><p><span class="math inline">\(T(x,y)=(2x+y,\;x+y)\)</span></p></li>
-<li><p><span class="math inline">\(T(x,y,z)=(x+y,\;y+z,\;x+z)\)</span></p></li>
-</ol></li>
-<li><p>Manakah di antara ruang berikut yang isomorfik dengan <span class="math inline">\(\mathbb{R}^6\)</span>?<br />
-(a) <span class="math inline">\(P_5\)</span>     (b) <span class="math inline">\(M_{23}\)</span>     (c) <span class="math inline">\(M_{22}\)</span>     (d) ruang matriks simetris <span class="math inline">\(3\times3\)</span></p></li>
-<li><p>Buatlah isomorfisma dari ruang matriks segitiga atas <span class="math inline">\(2\times2\)</span> ke <span class="math inline">\(P_2\)</span>, dan periksa bahwa pemetaan itu linear, satu-satu, dan pada.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 17–21: Pembuktian</p>
+<div class="box soal"><p class="lb">Soal 29–33: Pembuktian</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.1 sampai 8.3</em></p>
-<ol start="17">
+<ol start="29">
 <li><p>Buktikan bahwa <span class="math inline">\(T\colon V\to W\)</span> linear jika dan hanya jika <span class="math inline">\(T(k\mathbf{u}+\mathbf{v})=kT(\mathbf{u})+T(\mathbf{v})\)</span> untuk semua <span class="math inline">\(\mathbf{u},\mathbf{v}\)</span> di <span class="math inline">\(V\)</span> dan semua skalar <span class="math inline">\(k\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(T\colon V\to W\)</span> linear dan satu-satu. Buktikan bahwa jika <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span> bebas linear di <span class="math inline">\(V\)</span>, maka <span class="math inline">\(\{T(\mathbf{v}_1),\dots,T(\mathbf{v}_r)\}\)</span> bebas linear di <span class="math inline">\(W\)</span>.</p></li>
 <li><p>Buktikan bahwa jika <span class="math inline">\(T_1\)</span> dan <span class="math inline">\(T_2\)</span> satu-satu, maka <span class="math inline">\(T_2\circ T_1\)</span> satu-satu.</p></li>
@@ -418,9 +355,9 @@
 <li><p>Misalkan <span class="math inline">\(W\)</span> subruang berdimensi hingga dari ruang hasil kali dalam <span class="math inline">\(V\)</span>. Buktikan bahwa <span class="math inline">\(T(\mathbf{v})=\operatorname{proj}_W\mathbf{v}\)</span> linear, lalu tentukan kernel dan daerah hasilnya.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 22: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 34: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 8.1 sampai 8.3</em></p>
-<ol start="22">
+<ol start="34">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p>Jika <span class="math inline">\(T(\mathbf{0})=\mathbf{0}\)</span>, maka <span class="math inline">\(T\)</span> linear.</p></li>
@@ -434,3 +371,30 @@
 </ol></li>
 </ol>
 </div>
+<div class="box soal"><p class="lb">Soal 35–37: Matriks Standar (1/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.9 dan 4.10</em></p>
+<ol start="35">
+<li><p>Tentukan matriks standar untuk <span class="math inline">\(T\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(T(x,y)=(3x-y,\;x+4y,\;2y)\)</span></p></li>
+<li><p><span class="math inline">\(T(x,y,z)=(z,\,x,\,y)\)</span></p></li>
+<li><p><span class="math inline">\(T(x_1,x_2,x_3,x_4)=(x_1-x_3,\;x_2+2x_4)\)</span></p></li>
+</ol></li>
+<li><p>Dengan matriks rotasi, tentukan bayangan<br />
+(a) <span class="math inline">\((3,-1)\)</span> oleh rotasi <span class="math inline">\(90^\circ\)</span>   (b) <span class="math inline">\((2,0)\)</span> oleh rotasi <span class="math inline">\(45^\circ\)</span>   (c) <span class="math inline">\((2,0)\)</span> oleh rotasi <span class="math inline">\(-60^\circ\)</span></p></li>
+<li><p>Jelaskan secara geometris pengaruh perkalian dengan matriks berikut.<br />
+(a) <span class="math inline">\(\begin{bmatrix}3&amp;0\\0&amp;3\end{bmatrix}\)</span>   (b) <span class="math inline">\(\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span>   (c) <span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span>   (d) <span class="math inline">\(\begin{bmatrix}\frac12&amp;0\\0&amp;1\end{bmatrix}\)</span>   (e) <span class="math inline">\(\left[\begin{array}{rr}-1&amp;0\\0&amp;-1\end{array}\right]\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 38–42: Matriks Standar (2/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.9, 4.10, dan 4.11</em></p>
+<ol start="38">
+<li><p>Tentukan matriks standar untuk refleksi terhadap garis <span class="math inline">\(y=x\)</span> yang dilanjutkan dengan rotasi <span class="math inline">\(90^\circ\)</span>. Kemudian lakukan dengan urutan terbalik. Operator apa yang dihasilkan masing-masing?</p></li>
+<li><p>Di <span class="math inline">\(\mathbb{R}^3\)</span>, tentukan matriks untuk rotasi <span class="math inline">\(90^\circ\)</span> terhadap sumbu-<span class="math inline">\(z\)</span> positif, dilanjutkan proyeksi ortogonal pada bidang-<span class="math inline">\(xz\)</span>. Tentukan bayangan <span class="math inline">\((1,2,3)\)</span>.</p></li>
+<li><p>Tentukan bayangan garis <span class="math inline">\(y=2x-1\)</span> oleh geseran arah-<span class="math inline">\(x\)</span> dengan faktor <span class="math inline">\(1\)</span>.</p></li>
+<li><p>Persegi satuan dipetakan oleh <span class="math inline">\(A=\begin{bmatrix}2&amp;1\\1&amp;3\end{bmatrix}\)</span>. Gambarkan bayangannya dan tentukan luasnya.</p></li>
+<li><p>Tunjukkan bahwa rotasi sejauh <span class="math inline">\(\alpha\)</span> yang dilanjutkan rotasi sejauh <span class="math inline">\(\beta\)</span> sama dengan rotasi sejauh <span class="math inline">\(\alpha+\beta\)</span>. Gunakan perkalian matriks.</p></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.8, 4.9, 4.10, dan 8.1.</p>
+<!--gabung-->

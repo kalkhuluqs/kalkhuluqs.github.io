@@ -1,93 +1,29 @@
-<p class="intro">Diagonalisasi mengubah matriks menjadi matriks diagonal yang serupa, sehingga perhitungan seperti pangkat matriks menjadi mudah. Bab ini juga membahas diagonalisasi ortogonal.</p>
-<h2>Keserupaan</h2>
-<h3>Matriks-Matriks Serupa</h3>
-<div class="box def"><p class="lb" id="definisi-11-1">Definisi 11.1 (Serupa)</p><p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi berukuran sama. Matriks <span class="math inline">\(B\)</span> dikatakan <em>serupa</em> (<em>similar</em>) dengan <span class="math inline">\(A\)</span> jika ada matriks invertible <span class="math inline">\(P\)</span> sehingga <span class="math display">\[B=P^{-1}AP.\]</span> Transformasi yang memetakan <span class="math inline">\(A\)</span> ke <span class="math inline">\(P^{-1}AP\)</span> disebut <em>transformasi keserupaan</em> (<em>similarity transformation</em>).</p>
+<p class="intro">Matriks diagonal adalah matriks yang paling mudah dihitung: pangkatnya, determinannya, dan nilai eigennya dapat dibaca langsung. Bab ini membahas kapan suatu matriks dapat diubah menjadi matriks diagonal melalui perubahan basis, yaitu kapan matriks itu dapat didiagonalkan. Jawabannya terletak pada vektor-vektor eigen: matriks dapat didiagonalkan tepat ketika memiliki cukup banyak vektor eigen yang bebas linear.</p>
+<h2>Keserupaan Matriks</h2>
+<p class="lead">Matriks-matriks serupa memiliki banyak sifat bersama.</p>
+<div class="box def"><p class="lb" id="definisi-15-1">Definisi 15.1 (Matriks serupa)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> disebut <b>serupa</b> jika ada matriks <span class="math inline">\(P\)</span> yang dapat dibalik sehingga <span class="math inline">\(B=P^{-1}AP\)</span>.</p>
 </div>
-<ul>
-<li><p>Persamaan itu setara dengan <span class="math inline">\(PB=AP\)</span>. Bentuk ini lebih mudah diperiksa karena tidak memerlukan <span class="math inline">\(P^{-1}\)</span>, asalkan <span class="math inline">\(P\)</span> invertible.</p></li>
-<li><p>Matriks <span class="math inline">\(P\)</span> tidak tunggal. Misalnya, <span class="math inline">\(P\)</span> dapat diganti dengan <span class="math inline">\(cP\)</span> untuk setiap <span class="math inline">\(c\neq0\)</span>.</p></li>
-</ul>
-<h3>Transformasi Keserupaan: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-11-1">Contoh 11.1</p><p>Gunakan <span class="math inline">\(P=\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}\)</span> untuk mengubah <span class="math display">\[A=\left[\begin{array}{rr}7&amp;-10\\3&amp;-4\end{array}\right]\]</span> menjadi matriks <span class="math inline">\(B\)</span> yang serupa dengan <span class="math inline">\(A\)</span>.</p>
-</div>
+<p>Keserupaan bersifat refleksif, simetrik, dan transitif. Sifat yang dimiliki bersama oleh semua matriks yang serupa disebut <b>invarian keserupaan</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-15-1">Contoh 15.1</p>
+<p>Gunakan <span class="math inline">\(P=\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}\)</span> untuk mengubah <span class="math display">\[A=\left[\begin{array}{rr}7&amp;-10\\3&amp;-4\end{array}\right]\]</span> menjadi matriks <span class="math inline">\(B\)</span> yang serupa dengan <span class="math inline">\(A\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(\det(P)=1\)</span>, <span class="math display">\[P^{-1}=\left[\begin{array}{rr}3&amp;-5\\-1&amp;2\end{array}\right]\]</span>. Jadi, <span class="math display">\[\begin{aligned}
         B=P^{-1}AP&amp;=\left[\begin{array}{rr}3&amp;-5\\-1&amp;2\end{array}\right]\left[\begin{array}{rr}7&amp;-10\\3&amp;-4\end{array}\right]\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}\\
         &amp;=\left[\begin{array}{rr}6&amp;-10\\-1&amp;2\end{array}\right]\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}=\begin{bmatrix}2&amp;0\\0&amp;1\end{bmatrix}.
     \end{aligned}\]</span> Matriks <span class="math inline">\(A\)</span> serupa dengan matriks <strong>diagonal</strong>. Mencari <span class="math inline">\(P\)</span> yang menghasilkan matriks diagonal adalah tujuan utama bab ini.</p>
-<h3>Keserupaan adalah Relasi Ekuivalensi</h3>
-<div class="box thm"><p class="lb" id="teorema-11-1">Teorema 11.1</p><p>Untuk matriks-matriks persegi <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(n\times n\)</span> berlaku:</p>
-<ol>
-<li><p><span class="math inline">\(A\)</span> serupa dengan <span class="math inline">\(A\)</span>    (refleksif);</p></li>
-<li><p>jika <span class="math inline">\(B\)</span> serupa dengan <span class="math inline">\(A\)</span>, maka <span class="math inline">\(A\)</span> serupa dengan <span class="math inline">\(B\)</span>    (simetris);</p></li>
-<li><p>jika <span class="math inline">\(B\)</span> serupa dengan <span class="math inline">\(A\)</span> dan <span class="math inline">\(C\)</span> serupa dengan <span class="math inline">\(B\)</span>, maka <span class="math inline">\(C\)</span> serupa dengan <span class="math inline">\(A\)</span>    (transitif).</p></li>
-</ol>
+</details>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i></p>
-<ol>
-<li><p><span class="math inline">\(A=I^{-1}AI\)</span>.</p></li>
-<li><p>Dari <span class="math inline">\(B=P^{-1}AP\)</span> diperoleh <span class="math inline">\(A=PBP^{-1}=Q^{-1}BQ\)</span> dengan <span class="math inline">\(Q=P^{-1}\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(B=P^{-1}AP\)</span> dan <span class="math inline">\(C=Q^{-1}BQ\)</span>, maka <span class="math inline">\(C=Q^{-1}P^{-1}APQ=(PQ)^{-1}A(PQ)\)</span>.</p></li>
-</ol>
-
+<div class="box thm"><p class="lb" id="teorema-15-1">Teorema 15.1 (Invarian keserupaan)</p>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B=P^{-1}AP\)</span> serupa, maka keduanya memiliki determinan, trace, rank, nolitas, polinomial karakteristik, dan nilai eigen yang sama; keduanya sama-sama dapat dibalik atau sama-sama tidak. Selain itu, jika <span class="math inline">\(\mathbf x\)</span> vektor eigen <span class="math inline">\(B\)</span> untuk <span class="math inline">\(\lambda\)</span>, maka <span class="math inline">\(P\mathbf x\)</span> vektor eigen <span class="math inline">\(A\)</span> untuk <span class="math inline">\(\lambda\)</span>.</p>
 </div>
-<p>Karena (b), cukup dikatakan bahwa <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> <em>serupa</em>, tanpa memperhatikan urutannya.</p>
-<h3>Matriks Serupa Mempunyai Nilai Eigen yang Sama</h3>
-<div class="box thm"><p class="lb" id="teorema-11-2">Teorema 11.2</p><p>Matriks-matriks yang serupa mempunyai polinomial karakteristik yang sama, sehingga nilai eigennya juga sama.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(\det(B)=\det(P)^{-1}\det(A)\det(P)=\det(A)\)</span>. Untuk polinomial karakteristik, <span class="math inline">\(\lambda I-B=P^{-1}(\lambda I-A)P\)</span>, sehingga determinannya sama. Jika <span class="math inline">\(B\mathbf x=\lambda\mathbf x\)</span>, maka <span class="math inline">\(AP\mathbf x=PB\mathbf x=\lambda P\mathbf x\)</span>.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(B=P^{-1}AP\)</span>. Karena <span class="math inline">\(I=P^{-1}IP\)</span>, <span class="math display">\[\begin{aligned}
-            |B-\lambda I|&amp;=|P^{-1}AP-\lambda P^{-1}IP|=|P^{-1}(A-\lambda I)P|\\
-            &amp;=|P^{-1}|\,|A-\lambda I|\,|P|=|A-\lambda I|\,|P^{-1}P|=|A-\lambda I|.
-        \end{aligned}\]</span></p>
-</div>
-<ul>
-<li><p>Nilai eigennya sama, tetapi <strong>vektor eigennya umumnya berbeda</strong>. Jika <span class="math inline">\(A\mathbf{x}=\lambda\mathbf{x}\)</span>, maka <span class="math inline">\(B(P^{-1}\mathbf{x})=\lambda(P^{-1}\mathbf{x})\)</span>. Jadi, vektor eigen <span class="math inline">\(B\)</span> adalah <span class="math inline">\(P^{-1}\mathbf{x}\)</span>.</p></li>
-</ul>
-<h3>Invarian Keserupaan</h3>
-<p><em>Invarian keserupaan</em> adalah sifat yang selalu sama pada matriks-matriks serupa. Berikut contohnya, dengan <span class="math inline">\(B=P^{-1}AP\)</span>.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Sifat</strong></th>
-<th style="text-align: left;"><strong>Keterangan</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Determinan</td>
-<td style="text-align: left;"><span class="math inline">\(\det(A)=\det(B)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Invertibilitas</td>
-<td style="text-align: left;"><span class="math inline">\(A\)</span> invertible jika dan hanya jika <span class="math inline">\(B\)</span> invertible</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rank dan nolitas</td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{rank}(A)=\operatorname{rank}(B)\)</span> dan <span class="math inline">\(\operatorname{nolitas}(A)=\operatorname{nolitas}(B)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Trace</td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{tr}(A)=\operatorname{tr}(B)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Polinomial karakteristik</td>
-<td style="text-align: left;">polinomial karakteristik <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sama</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Nilai eigen</td>
-<td style="text-align: left;">nilai eigen <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sama</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Dimensi ruang eigen</td>
-<td style="text-align: left;">untuk setiap nilai eigen <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(\dim(E_\lambda)\)</span> pada <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> sama</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p>Misalnya, <span class="math inline">\(\det(P^{-1}AP)=\det(P^{-1})\det(A)\det(P)=\det(A)\)</span> dan <span class="math inline">\(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}(A)\)</span>.</p>
-<h3>Menggunakan Invarian Keserupaan</h3>
-<div class="box ex"><p class="lb" id="contoh-11-2">Contoh 11.2</p><p>Tentukan apakah kedua matriks berikut serupa. <span class="math display">\[\text{(a) }A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix},\;B=\begin{bmatrix}1&amp;1\\2&amp;4\end{bmatrix}\qquad\quad\text{(b) }C=\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix},\;D=\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}\]</span></p>
-</div>
+<p>Walaupun nilai eigennya sama, ruang-ruang eigen matriks serupa secara umum berbeda; yang sama adalah dimensinya.</p>
+<div class="box ex"><p class="lb" id="contoh-15-2">Contoh 15.2</p>
+<p>Tentukan apakah kedua matriks berikut serupa. <span class="math display">\[\text{(a) }A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix},\;B=\begin{bmatrix}1&amp;1\\2&amp;4\end{bmatrix}\qquad\quad\text{(b) }C=\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix},\;D=\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p><span class="math inline">\(\operatorname{tr}(A)=\operatorname{tr}(B)=5\)</span>, tetapi <span class="math inline">\(\det(A)=-2\)</span> dan <span class="math inline">\(\det(B)=2\)</span>. Jadi, <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> <strong>tidak serupa</strong>.</p></li>
 <li><p>Determinan, trace, rank, dan nilai eigennya sama. Namun, <span class="math inline">\(C=2I\)</span>, sehingga <span class="math inline">\(P^{-1}CP=2P^{-1}P=2I=C\)</span> untuk setiap <span class="math inline">\(P\)</span>. Jadi, <span class="math inline">\(C\)</span> hanya serupa dengan dirinya sendiri dan <strong>tidak serupa</strong> dengan <span class="math inline">\(D\)</span>.</p></li>
@@ -95,109 +31,86 @@
 <ul>
 <li><p>Jika suatu invarian berbeda, kedua matriks pasti tidak serupa. Jika beberapa invarian sama, kedua matriks <strong>belum tentu</strong> serupa.</p></li>
 </ul>
-<h2>Diagonalisasi Matriks</h2>
-<h3>Matriks yang Dapat Didiagonalkan</h3>
-<div class="box def"><p class="lb" id="definisi-11-2">Definisi 11.2 (Dapat Didiagonalkan)</p><p>Matriks persegi <span class="math inline">\(A\)</span> dikatakan <em>dapat didiagonalkan</em> jika <span class="math inline">\(A\)</span> serupa dengan suatu matriks diagonal. Artinya, ada matriks invertible <span class="math inline">\(P\)</span> sehingga <span class="math inline">\(D=P^{-1}AP\)</span> matriks diagonal. Dalam hal ini, <span class="math inline">\(P\)</span> dikatakan <em>mendiagonalkan</em> <span class="math inline">\(A\)</span>.</p>
+</details>
 </div>
-<p>Matriks diagonal penting karena perhitungannya mudah: <span class="math display">\[D=\begin{bmatrix}d_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;d_n\end{bmatrix}\quad\Rightarrow\quad\det(D)=d_1\cdots d_n,\qquad D^k=\begin{bmatrix}d_1^k&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;d_n^k\end{bmatrix}.\]</span> Dua pertanyaan pokok:</p>
-<ol>
-<li><p>Matriks mana yang dapat didiagonalkan?</p></li>
-<li><p>Bagaimana mencari <span class="math inline">\(P\)</span> dan <span class="math inline">\(D\)</span>?</p></li>
-</ol>
-<h3>Syarat Dapat Didiagonalkan</h3>
-<div class="box thm"><p class="lb" id="teorema-11-3">Teorema 11.3</p><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>. Pernyataan berikut ekuivalen.</p>
-<ol>
-<li><p><span class="math inline">\(A\)</span> dapat didiagonalkan.</p></li>
-<li><p><span class="math inline">\(A\)</span> mempunyai <span class="math inline">\(n\)</span> vektor eigen yang bebas linear.</p></li>
-</ol>
+<h2>Matriks yang Dapat Didiagonalkan</h2>
+<p class="lead">Matriks <span class="math inline">\(n\times n\)</span> dapat didiagonalkan jika dan hanya jika memiliki <span class="math inline">\(n\)</span> vektor eigen yang bebas linear.</p>
+<div class="box def"><p class="lb" id="definisi-15-2">Definisi 15.2 (Dapat didiagonalkan)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> disebut <b>dapat didiagonalkan</b> jika <span class="math inline">\(A\)</span> serupa dengan matriks diagonal, yaitu ada <span class="math inline">\(P\)</span> yang dapat dibalik sehingga <span class="math inline">\(P^{-1}AP=D\)</span> diagonal. Matriks <span class="math inline">\(P\)</span> dikatakan <b>mendiagonalkan</b> <span class="math inline">\(A\)</span>.</p>
 </div>
-<ul>
-<li><p>Kolom-kolom <span class="math inline">\(P\)</span> adalah <span class="math inline">\(n\)</span> vektor eigen yang bebas linear itu.</p></li>
-<li><p>Entri diagonal <span class="math inline">\(D\)</span> adalah nilai eigen yang bersesuaian, dengan <strong>urutan yang sama</strong> seperti kolom-kolom <span class="math inline">\(P\)</span>: <span class="math display">\[P=\bigl[\,\mathbf{v}_1\;\;\mathbf{v}_2\;\cdots\;\mathbf{v}_n\,\bigr],\qquad D=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix},\qquad A\mathbf{v}_i=\lambda_i\mathbf{v}_i.\]</span></p></li>
-<li><p>Jadi, syaratnya: <span class="math inline">\(\mathbb{R}^n\)</span> mempunyai basis yang terdiri atas vektor-vektor eigen <span class="math inline">\(A\)</span>.</p></li>
-</ul>
-<div class="proof">
-<p><em>Bukti (b) <span class="math inline">\(\Rightarrow\)</span> (a).</em> Misalkan <span class="math inline">\(A\)</span> mempunyai vektor eigen bebas linear <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_n\)</span> dengan nilai eigen <span class="math inline">\(\lambda_1,\dots,\lambda_n\)</span>. Bentuk <span class="math inline">\(P=\bigl[\,\mathbf{v}_1\;\;\mathbf{v}_2\;\cdots\;\mathbf{v}_n\,\bigr]\)</span>. Karena <span class="math inline">\(A\mathbf{v}_i=\lambda_i\mathbf{v}_i\)</span>, <span class="math display">\[\begin{aligned}
-            AP&amp;=\bigl[\,A\mathbf{v}_1\;\;A\mathbf{v}_2\;\cdots\;A\mathbf{v}_n\,\bigr]=\bigl[\,\lambda_1\mathbf{v}_1\;\;\lambda_2\mathbf{v}_2\;\cdots\;\lambda_n\mathbf{v}_n\,\bigr]\\
-            &amp;=\bigl[\,\mathbf{v}_1\;\;\mathbf{v}_2\;\cdots\;\mathbf{v}_n\,\bigr]\begin{bmatrix}\lambda_1&amp;0&amp;\cdots&amp;0\\0&amp;\lambda_2&amp;\cdots&amp;0\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\0&amp;0&amp;\cdots&amp;\lambda_n\end{bmatrix}=PD.
-        \end{aligned}\]</span> Kolom-kolom <span class="math inline">\(P\)</span> bebas linear, sehingga <span class="math inline">\(P\)</span> invertible. Kalikan <span class="math inline">\(AP=PD\)</span> dengan <span class="math inline">\(P^{-1}\)</span> dari kiri. Diperoleh <span class="math inline">\(P^{-1}AP=D\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-15-2">Teorema 15.2 (Syarat dapat didiagonalkan)</p>
+<p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> dapat didiagonalkan jika dan hanya jika <span class="math inline">\(A\)</span> memiliki <span class="math inline">\(n\)</span> vektor eigen yang bebas linear. Dalam hal itu, jika <span class="math inline">\(\mathbf p_1,\dots,\mathbf p_n\)</span> vektor-vektor eigen tersebut dengan nilai eigen <span class="math inline">\(\lambda_1,\dots,\lambda_n\)</span>, maka <span class="math inline">\(P=[\mathbf p_1\mid\cdots\mid\mathbf p_n]\)</span> dan <span class="math inline">\(P^{-1}AP=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\)</span>.</p>
 </div>
-<div class="proof">
-<p><em>Bukti (a) <span class="math inline">\(\Rightarrow\)</span> (b).</em> Misalkan ada matriks invertible <span class="math inline">\(P=\bigl[\,\mathbf{v}_1\;\;\mathbf{v}_2\;\cdots\;\mathbf{v}_n\,\bigr]\)</span> sehingga <span class="math display">\[P^{-1}AP=D=\begin{bmatrix}\gamma_1&amp;0&amp;\cdots&amp;0\\0&amp;\gamma_2&amp;\cdots&amp;0\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\0&amp;0&amp;\cdots&amp;\gamma_n\end{bmatrix}.\]</span> Maka <span class="math inline">\(AP=PD\)</span>, yaitu <span class="math inline patah">\(\bigl[\,A\mathbf{v}_1\;\;A\mathbf{v}_2\;\cdots\;A\mathbf{v}_n\,\bigr]=\bigl[\,\gamma_1\mathbf{v}_1\;\;\gamma_2\mathbf{v}_2\;\cdots\;\gamma_n\mathbf{v}_n\,\bigr]\)</span>. Dengan menyamakan kolom-kolomnya, <span class="math display">\[A\mathbf{v}_1=\gamma_1\mathbf{v}_1,\quad A\mathbf{v}_2=\gamma_2\mathbf{v}_2,\quad\dots,\quad A\mathbf{v}_n=\gamma_n\mathbf{v}_n.\]</span> Karena <span class="math inline">\(P\)</span> invertible, kolom-kolomnya bebas linear. Jadi, <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_n\)</span> adalah <span class="math inline">\(n\)</span> vektor eigen <span class="math inline">\(A\)</span> yang bebas linear.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(P=[\mathbf p_1\mid\cdots\mid\mathbf p_n]\)</span> dan <span class="math inline">\(D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\)</span>, kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(AP\)</span> adalah <span class="math inline">\(A\mathbf p_j\)</span> dan kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(PD\)</span> adalah <span class="math inline">\(\lambda_j\mathbf p_j\)</span>. Jadi <span class="math inline">\(AP=PD\)</span> jika dan hanya jika <span class="math inline">\(A\mathbf p_j=\lambda_j\mathbf p_j\)</span> untuk setiap <span class="math inline">\(j\)</span>. Matriks <span class="math inline">\(P\)</span> dapat dibalik jika dan hanya jika kolom-kolomnya bebas linear. Jadi <span class="math inline">\(P^{-1}AP=D\)</span> dengan <span class="math inline">\(P\)</span> yang dapat dibalik tepat ketika kolom-kolom <span class="math inline">\(P\)</span> adalah <span class="math inline">\(n\)</span> vektor eigen yang bebas linear.</p>
 </div>
-<h3>Vektor Eigen dari Nilai Eigen yang Berbeda</h3>
-<div class="box thm"><p class="lb" id="teorema-11-4">Teorema 11.4</p><p>Jika <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_k\)</span> vektor eigen dari <span class="math inline">\(A\)</span> yang bersesuaian dengan nilai eigen <strong>berbeda</strong> <span class="math inline">\(\lambda_1,\lambda_2,\dots,\lambda_k\)</span>, maka <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_k\}\)</span> bebas linear.</p>
+<p><b>Prosedur mendiagonalkan</b> matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>:</p>
+<ol><li>tentukan nilai-nilai eigen <span class="math inline">\(A\)</span> dari persamaan karakteristik;</li><li>untuk setiap nilai eigen, tentukan basis ruang eigennya;</li><li>jika total vektor basis yang diperoleh kurang dari <span class="math inline">\(n\)</span>, maka <span class="math inline">\(A\)</span> tidak dapat didiagonalkan;</li><li>jika tepat <span class="math inline">\(n\)</span>, susun vektor-vektor itu sebagai kolom-kolom <span class="math inline">\(P\)</span>; maka <span class="math inline">\(P^{-1}AP\)</span> diagonal dengan nilai eigen pada diagonal, sesuai urutan kolom <span class="math inline">\(P\)</span>.</li></ol>
+<div class="box ex"><p class="lb" id="contoh-15-3">Contoh 15.3</p>
+<p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> dapat didiagonalkan. Tentukan <span class="math inline">\(P\)</span> dan <span class="math inline">\(D\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada <a class="xr" href="#al-nilai-eigen" title="Aljabar Linear Elementer, Bab 14: Nilai Eigen dan Vektor Eigen">bab sebelumnya</a> diperoleh <span class="math inline">\(\lambda_1=2\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(-1,1)\)</span> dan <span class="math inline">\(\lambda_2=-1\)</span> dengan <span class="math inline">\(\mathbf{v}_2=(-2,1)\)</span>. Kedua vektor ini bebas linear, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Ambil <span class="math display">\[P=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right],\qquad P^{-1}=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right].\]</span> Pemeriksaan: <span class="math display">\[P^{-1}AP=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}2&amp;4\\1&amp;1\end{array}\right]\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}2&amp;0\\0&amp;-1\end{array}\right]=D.\]</span></p>
+</details>
 </div>
-<div class="proof">
-<p><em>Bukti untuk <span class="math inline">\(k=2\)</span>.</em> Misalkan <span class="math inline">\(c_1\mathbf{v}_1+c_2\mathbf{v}_2=\mathbf{0}\)</span>. Kalikan dengan <span class="math inline">\(A\)</span>, lalu kalikan persamaan semula dengan <span class="math inline">\(\lambda_1\)</span>: <span class="math display">\[c_1\lambda_1\mathbf{v}_1+c_2\lambda_2\mathbf{v}_2=\mathbf{0},\qquad c_1\lambda_1\mathbf{v}_1+c_2\lambda_1\mathbf{v}_2=\mathbf{0}.\]</span> Selisihnya <span class="math inline">\(c_2(\lambda_2-\lambda_1)\mathbf{v}_2=\mathbf{0}\)</span>. Karena <span class="math inline">\(\lambda_2\neq\lambda_1\)</span> dan <span class="math inline">\(\mathbf{v}_2\neq\mathbf{0}\)</span>, <span class="math inline">\(c_2=0\)</span>. Akibatnya, <span class="math inline">\(c_1\mathbf{v}_1=\mathbf{0}\)</span> dan <span class="math inline">\(c_1=0\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-15-4">Contoh 15.4</p>
+<p>Tentukan matriks <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math display">\[A=\left[\begin{array}{rrr}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada <a class="xr" href="#al-nilai-eigen" title="Aljabar Linear Elementer, Bab 14: Nilai Eigen dan Vektor Eigen">bab sebelumnya</a> diperoleh persamaan karakteristik <span class="math inline">\((\lambda-1)(\lambda-2)^2=0\)</span>. Basis ruang eigennya <span class="math display">\[\lambda=2:\;\;\mathbf{p}_1=(-1,0,1),\;\;\mathbf{p}_2=(0,1,0);\qquad\quad\lambda=1:\;\;\mathbf{p}_3=(-2,1,1).\]</span> Ada tiga vektor basis, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Jadi, <span class="math display">\[P=\left[\begin{array}{rrr}-1&amp;0&amp;-2\\0&amp;1&amp;1\\1&amp;0&amp;1\end{array}\right],\qquad D=P^{-1}AP=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{bmatrix}.\]</span></p>
+</details>
 </div>
-<p>Untuk <span class="math inline">\(k&gt;2\)</span>, langkah yang sama diulang dengan induksi.</p>
-<h3>Matriks dengan <span class="math inline">\(n\)</span> Nilai Eigen Berbeda</h3>
-<div class="box thm"><p class="lb" id="akibat-11-1">Akibat 11.1</p><p>Jika matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> mempunyai <span class="math inline">\(n\)</span> nilai eigen yang <strong>berbeda</strong>, maka <span class="math inline">\(A\)</span> dapat didiagonalkan.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-11-3">Contoh 11.3</p><p><span class="math inline">\(A=\begin{bmatrix}1&amp;2&amp;3\\0&amp;4&amp;5\\0&amp;0&amp;6\end{bmatrix}\)</span> segitiga atas dengan nilai eigen <span class="math inline">\(1\)</span>, <span class="math inline">\(4\)</span>, dan <span class="math inline">\(6\)</span>. Ketiganya berbeda, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Matriks diagonalnya <span class="math inline">\(D=\operatorname{diag}(1,4,6)\)</span>.</p>
-</div>
-<div class="box cat"><p class="lb">Catatan 11.1</p><p>Kebalikannya tidak benar. Matriks <span class="math inline">\(I_3\)</span> hanya mempunyai nilai eigen <span class="math inline">\(1\)</span>, tetapi sudah diagonal. Jika ada nilai eigen berulang, hitunglah <strong>dimensi ruang eigennya</strong>.</p>
-</div>
-<h3>Prosedur Mendiagonalkan Matriks</h3>
-<div class="box blk">
-<p><strong>Mendiagonalkan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span></strong></p>
-<ol>
-<li><p>Tentukan semua nilai eigen <span class="math inline">\(A\)</span> dan basis setiap ruang eigennya.</p></li>
-<li><p>Gabungkan semua vektor basis itu. Jika banyaknya kurang dari <span class="math inline">\(n\)</span>, <span class="math inline">\(A\)</span> <strong>tidak dapat</strong> didiagonalkan. Jika banyaknya <span class="math inline">\(n\)</span>, <span class="math inline">\(A\)</span> dapat didiagonalkan.</p></li>
-<li><p>Bentuk <span class="math inline">\(P=\bigl[\,\mathbf{p}_1\;\;\mathbf{p}_2\;\cdots\;\mathbf{p}_n\,\bigr]\)</span> dengan kolom-kolom vektor basis tersebut.</p></li>
-<li><p>Matriks <span class="math inline">\(D=P^{-1}AP\)</span> adalah matriks diagonal. Entri diagonalnya nilai eigen <span class="math inline">\(\lambda_1,\dots,\lambda_n\)</span> yang bersesuaian dengan <span class="math inline">\(\mathbf{p}_1,\dots,\mathbf{p}_n\)</span>.</p></li>
-</ol>
-</div>
-<ul>
-<li><p>Gabungan basis dari ruang eigen yang berbeda selalu bebas linear, sehingga pada Langkah 2 cukup dihitung banyaknya.</p></li>
-<li><p>Untuk memeriksa hasil, cukup tunjukkan <span class="math inline">\(AP=PD\)</span>. Invers <span class="math inline">\(P\)</span> tidak perlu dihitung.</p></li>
-</ul>
-<h3>Mendiagonalkan Matriks <span class="math inline">\(2\times2\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-11-4">Contoh 11.4</p><p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> dapat didiagonalkan. Tentukan <span class="math inline">\(P\)</span> dan <span class="math inline">\(D\)</span>.</p>
-</div>
-<p>Pada <a class="xr" href="#al-nilai-eigen" title="Aljabar Linear Elementer, Bab 10: Nilai Eigen dan Vektor Eigen">bab sebelumnya</a> diperoleh <span class="math inline">\(\lambda_1=2\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(-1,1)\)</span> dan <span class="math inline">\(\lambda_2=-1\)</span> dengan <span class="math inline">\(\mathbf{v}_2=(-2,1)\)</span>. Kedua vektor ini bebas linear, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Ambil <span class="math display">\[P=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right],\qquad P^{-1}=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right].\]</span> Pemeriksaan: <span class="math display">\[P^{-1}AP=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}2&amp;4\\1&amp;1\end{array}\right]\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}2&amp;0\\0&amp;-1\end{array}\right]=D.\]</span></p>
-<h3>Mendiagonalkan Matriks <span class="math inline">\(3\times3\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-11-5">Contoh 11.5</p><p>Tentukan matriks <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math display">\[A=\left[\begin{array}{rrr}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{array}\right]\]</span>.</p>
-</div>
-<p>Pada <a class="xr" href="#al-nilai-eigen" title="Aljabar Linear Elementer, Bab 10: Nilai Eigen dan Vektor Eigen">bab sebelumnya</a> diperoleh persamaan karakteristik <span class="math inline">\((\lambda-1)(\lambda-2)^2=0\)</span>. Basis ruang eigennya <span class="math display">\[\lambda=2:\;\;\mathbf{p}_1=(-1,0,1),\;\;\mathbf{p}_2=(0,1,0);\qquad\quad\lambda=1:\;\;\mathbf{p}_3=(-2,1,1).\]</span> Ada tiga vektor basis, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Jadi, <span class="math display">\[P=\left[\begin{array}{rrr}-1&amp;0&amp;-2\\0&amp;1&amp;1\\1&amp;0&amp;1\end{array}\right],\qquad D=P^{-1}AP=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{bmatrix}.\]</span></p>
-<h3>Matriks <span class="math inline">\(P\)</span> Tidak Tunggal</h3>
-<div class="box ex"><p class="lb" id="contoh-11-6">Contoh 11.6</p><p>Untuk <span class="math display">\[A=\left[\begin{array}{rrr}3&amp;-2&amp;0\\-2&amp;3&amp;0\\0&amp;0&amp;5\end{array}\right]\]</span>, basis ruang eigennya <span class="math inline">\(\{(1,1,0)\}\)</span> untuk <span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(\{(-1,1,0),(0,0,1)\}\)</span> untuk <span class="math inline">\(\lambda=5\)</span>. Kedua pilihan berikut memenuhi <span class="math inline">\(P_i^{-1}AP_i=D_i\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-15-5">Contoh 15.5</p>
+<p>Untuk <span class="math display">\[A=\left[\begin{array}{rrr}3&amp;-2&amp;0\\-2&amp;3&amp;0\\0&amp;0&amp;5\end{array}\right]\]</span>, basis ruang eigennya <span class="math inline">\(\{(1,1,0)\}\)</span> untuk <span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(\{(-1,1,0),(0,0,1)\}\)</span> untuk <span class="math inline">\(\lambda=5\)</span>. Kedua pilihan berikut memenuhi <span class="math inline">\(P_i^{-1}AP_i=D_i\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[P_1=\left[\begin{array}{rrr}1&amp;-1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right],\;\;D_1=\begin{bmatrix}1&amp;0&amp;0\\0&amp;5&amp;0\\0&amp;0&amp;5\end{bmatrix}\qquad\quad
     P_2=\left[\begin{array}{rrr}0&amp;1&amp;-1\\0&amp;1&amp;1\\1&amp;0&amp;0\end{array}\right],\;\;D_2=\begin{bmatrix}5&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;5\end{bmatrix}\]</span></p>
 <ul>
 <li><p>Jika urutan kolom <span class="math inline">\(P\)</span> diubah, urutan nilai eigen pada <span class="math inline">\(D\)</span> <strong>ikut berubah</strong>.</p></li>
 <li><p>Setiap kolom <span class="math inline">\(P\)</span> juga boleh dikalikan skalar tak nol, dan basis ruang eigen boleh diganti dengan basis lain.</p></li>
 </ul>
-<h3>Matriks yang Tidak Dapat Didiagonalkan: Contoh 1</h3>
-<div class="box ex"><p class="lb" id="contoh-11-7">Contoh 11.7</p><p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rr}5&amp;-3\\3&amp;-1\end{array}\right]\]</span> tidak dapat didiagonalkan.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-15-6">Contoh 15.6</p>
+<p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rr}5&amp;-3\\3&amp;-1\end{array}\right]\]</span> tidak dapat didiagonalkan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Persamaan karakteristiknya <span class="math display">\[|A-\lambda I|=(5-\lambda)(-1-\lambda)+9=\lambda^2-4\lambda+4=(\lambda-2)^2=0.\]</span> Jadi, satu-satunya nilai eigen adalah <span class="math inline">\(\lambda=2\)</span>.</p></li>
 <li><p>SPL <span class="math inline">\((A-2I)\mathbf{x}=\mathbf{0}\)</span> adalah <span class="math display">\[\left[\begin{array}{rr}3&amp;-3\\3&amp;-3\end{array}\right]\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix},\qquad\text{sehingga}\qquad x_1=x_2.\]</span></p></li>
 <li><p>Ruang eigennya <span class="math inline">\(E_2=\operatorname{span}\{(1,1)\}\)</span> berdimensi satu. Jadi, <span class="math inline">\(A\)</span> tidak mempunyai dua vektor eigen yang bebas linear, sehingga <strong>tidak dapat</strong> didiagonalkan.</p></li>
 </ul>
-<h3>Matriks yang Tidak Dapat Didiagonalkan: Contoh 2</h3>
-<div class="box ex"><p class="lb" id="contoh-11-8">Contoh 11.8</p><p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;0&amp;0\\1&amp;2&amp;0\\-3&amp;5&amp;2\end{array}\right]\]</span> tidak dapat didiagonalkan.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-15-7">Contoh 15.7</p>
+<p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;0&amp;0\\1&amp;2&amp;0\\-3&amp;5&amp;2\end{array}\right]\]</span> tidak dapat didiagonalkan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p><span class="math inline">\(A\)</span> segitiga bawah, sehingga <span class="math inline">\(|A-\lambda I|=(1-\lambda)(2-\lambda)^2\)</span>. Nilai eigennya <span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(\lambda=2\)</span>.</p></li>
 <li><p>Basis ruang eigennya <span class="math display">\[\lambda=1:\;\;\mathbf{p}_1=(1,-1,8),\qquad\qquad\lambda=2:\;\;\mathbf{p}_2=(0,0,1).\]</span></p></li>
 <li><p>Untuk mendiagonalkan <span class="math inline">\(A\)</span> diperlukan <span class="math inline">\(3\)</span> vektor eigen yang bebas linear, tetapi hanya ada <strong>dua</strong> vektor basis.</p></li>
 </ul>
 <p>Jadi, <span class="math inline">\(A\)</span> tidak dapat didiagonalkan. Penyebabnya, <span class="math inline">\(\lambda=2\)</span> adalah akar ganda, tetapi ruang eigennya hanya berdimensi satu.</p>
-<h3>Multiplisitas dan Diagonalisasi</h3>
-<div class="box thm"><p class="lb" id="teorema-11-5">Teorema 11.5</p><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi.</p>
-<ol>
-<li><p>Untuk setiap nilai eigen <span class="math inline">\(A\)</span>, multiplisitas geometrik <span class="math inline">\(\leq\)</span> multiplisitas aljabar.</p></li>
-<li><p><span class="math inline">\(A\)</span> dapat didiagonalkan jika dan hanya jika polinomial karakteristiknya dapat difaktorkan menjadi faktor-faktor linear dan multiplisitas geometrik <strong>setiap</strong> nilai eigen sama dengan multiplisitas aljabarnya.</p></li>
-</ol>
+</details>
 </div>
-<ul>
-<li><p>Jika multiplisitas aljabar suatu nilai eigen <span class="math inline">\(1\)</span>, multiplisitas geometriknya pasti <span class="math inline">\(1\)</span>. Jadi, cukup diperiksa nilai eigen yang <strong>berulang</strong>.</p></li>
-<li><p>Jika polinomial karakteristiknya mempunyai akar tak real, <span class="math inline">\(A\)</span> tidak dapat didiagonalkan dengan matriks real. Contohnya matriks rotasi <span class="math inline">\(90^\circ\)</span>.</p></li>
-</ul>
+<h2>Multiplisitas dan Pangkat Matriks</h2>
+<p class="lead">Matriks dengan <span class="math inline">\(n\)</span> nilai eigen berbeda pasti dapat didiagonalkan; secara umum yang menentukan adalah dimensi ruang-ruang eigen.</p>
+<div class="box thm"><p class="lb" id="teorema-15-3">Teorema 15.3 (Vektor eigen dari nilai eigen berbeda)</p>
+<p>Jika <span class="math inline">\(\mathbf v_1,\dots,\mathbf v_k\)</span> vektor-vektor eigen <span class="math inline">\(A\)</span> yang bersesuaian dengan nilai-nilai eigen berbeda <span class="math inline">\(\lambda_1,\dots,\lambda_k\)</span>, maka <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_k\}\)</span> bebas linear. Akibatnya, matriks <span class="math inline">\(n\times n\)</span> yang memiliki <span class="math inline">\(n\)</span> nilai eigen berbeda dapat didiagonalkan.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-15-1">Akibat 15.1</p><p>Jika matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> mempunyai <span class="math inline">\(n\)</span> nilai eigen yang <strong>berbeda</strong>, maka <span class="math inline">\(A\)</span> dapat didiagonalkan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-8">Contoh 15.8</p>
+<p><span class="math inline">\(A=\begin{bmatrix}1&amp;2&amp;3\\0&amp;4&amp;5\\0&amp;0&amp;6\end{bmatrix}\)</span> segitiga atas dengan nilai eigen <span class="math inline">\(1\)</span>, <span class="math inline">\(4\)</span>, dan <span class="math inline">\(6\)</span>. Ketiganya berbeda, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Matriks diagonalnya <span class="math inline">\(D=\operatorname{diag}(1,4,6)\)</span>.</p>
+</div>
+<div class="box cat"><p class="lb">Catatan 11.1</p><p>Kebalikannya tidak benar. Matriks <span class="math inline">\(I_3\)</span> hanya mempunyai nilai eigen <span class="math inline">\(1\)</span>, tetapi sudah diagonal. Jika ada nilai eigen berulang, hitunglah <strong>dimensi ruang eigennya</strong>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Andaikan himpunan itu bergantung linear, dan misalkan <span class="math inline">\(r\)</span> bilangan terkecil sehingga <span class="math inline">\(\mathbf v_{r+1}=c_1\mathbf v_1+\dots+c_r\mathbf v_r\)</span>, dengan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> bebas linear. Kalikan dengan <span class="math inline">\(A\)</span>: <span class="math inline">\(\lambda_{r+1}\mathbf v_{r+1}=c_1\lambda_1\mathbf v_1+\dots+c_r\lambda_r\mathbf v_r\)</span>. Kurangkan <span class="math inline">\(\lambda_{r+1}\)</span> kali persamaan semula: <span class="math inline">\(\mathbf0=\sum c_i(\lambda_i-\lambda_{r+1})\mathbf v_i\)</span>. Karena bebas linear dan <span class="math inline">\(\lambda_i\neq\lambda_{r+1}\)</span>, semua <span class="math inline">\(c_i=0\)</span>, sehingga <span class="math inline">\(\mathbf v_{r+1}=\mathbf0\)</span>, kontradiksi.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-15-3">Definisi 15.3 (Multiplisitas aljabar dan geometri)</p>
+<p>Jika <span class="math inline">\(\lambda_0\)</span> nilai eigen <span class="math inline">\(A\)</span>, <b>multiplisitas aljabar</b> <span class="math inline">\(\lambda_0\)</span> adalah banyaknya faktor <span class="math inline">\(\lambda-\lambda_0\)</span> dalam polinomial karakteristik, dan <b>multiplisitas geometri</b> <span class="math inline">\(\lambda_0\)</span> adalah dimensi ruang eigennya.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-15-4">Teorema 15.4 (Multiplisitas dan diagonalisasi)</p>
+<p>Untuk setiap nilai eigen, multiplisitas geometri tidak melebihi multiplisitas aljabar. Matriks persegi <span class="math inline">\(A\)</span> dapat didiagonalkan jika dan hanya jika polinomial karakteristiknya terfaktorkan menjadi faktor-faktor linear real dan, untuk setiap nilai eigen, multiplisitas geometri sama dengan multiplisitas aljabar.</p>
+</div>
 <h3>Membandingkan Kedua Multiplisitas</h3>
 <div class="center">
 <div class="scroll"><table>
@@ -239,22 +152,27 @@
 <li><p>Polinomial karakteristik matriks pertama dan ketiga <span class="hl">sama</span>, yaitu <span class="math inline">\((\lambda-1)(\lambda-2)^2\)</span>. Namun, hanya matriks pertama yang dapat didiagonalkan.</p></li>
 <li><p>Jadi, kedua matriks itu tidak serupa, walaupun polinomial karakteristiknya sama.</p></li>
 </ul>
-<h2>Pangkat Matriks</h2>
+<p>Pada contoh matriks <span class="math inline">\(3\times3\)</span> di atas, <span class="math inline">\(\lambda=2\)</span> memiliki multiplisitas aljabar dan geometri 2, dan <span class="math inline">\(\lambda=1\)</span> keduanya 1, sehingga dapat didiagonalkan. Pada matriks <span class="math inline">\(\begin{pmatrix}3&amp;1\\0&amp;3\end{pmatrix}\)</span>, <span class="math inline">\(\lambda=3\)</span> memiliki multiplisitas aljabar 2 tetapi multiplisitas geometri 1.</p>
+<p>Diagonalisasi sangat berguna untuk menghitung <b>pangkat matriks</b>. Jika <span class="math inline">\(A=PDP^{-1}\)</span>, maka
+<span class="math display">\[A^k=PD^kP^{-1},\]</span>
+karena faktor-faktor <span class="math inline">\(P^{-1}P\)</span> di tengah saling meniadakan, dan <span class="math inline">\(D^k\)</span> cukup dihitung dengan memangkatkan entri diagonalnya.</p>
 <h3>Menghitung Pangkat Matriks</h3>
 <p>Misalkan <span class="math inline">\(A\)</span> dapat didiagonalkan dan <span class="math inline">\(P^{-1}AP=D\)</span>. Maka <span class="math display">\[D^k=\underbrace{(P^{-1}AP)(P^{-1}AP)\cdots(P^{-1}AP)}_{k\text{ kali}}=P^{-1}A(PP^{-1})A(PP^{-1})\cdots AP=P^{-1}A^kP.\]</span> Kalikan dengan <span class="math inline">\(P\)</span> dari kiri dan <span class="math inline">\(P^{-1}\)</span> dari kanan.</p>
-<div class="box thm"><p class="lb" id="teorema-11-6">Teorema 11.6</p><p>Jika <span class="math inline">\(P^{-1}AP=D\)</span> matriks diagonal, maka untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>, <span class="math display">\[A^k=PD^kP^{-1}=P\begin{bmatrix}\lambda_1^k&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n^k\end{bmatrix}P^{-1}.\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-15-5">Teorema 15.5</p><p>Jika <span class="math inline">\(P^{-1}AP=D\)</span> matriks diagonal, maka untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>, <span class="math display">\[A^k=PD^kP^{-1}=P\begin{bmatrix}\lambda_1^k&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n^k\end{bmatrix}P^{-1}.\]</span></p>
 </div>
 <p>Dengan rumus ini, menghitung <span class="math inline">\(A^{100}\)</span> sama mudahnya dengan <span class="math inline">\(A^2\)</span>. Jika <span class="math inline">\(A\)</span> invertible, rumus ini juga berlaku untuk <span class="math inline">\(k\)</span> bulat negatif.</p>
-<h3>Menghitung Pangkat Matriks: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-11-9">Contoh 11.9</p><p>Hitung <span class="math inline">\(A^9\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-15-9">Contoh 15.9</p>
+<p>Hitung <span class="math inline">\(A^9\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari contoh sebelumnya, <span class="math display">\[P=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]\]</span>, <span class="math display">\[\;P^{-1}=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\]</span>, dan <span class="math display">\[D=\left[\begin{array}{rr}2&amp;0\\0&amp;-1\end{array}\right]\]</span>. Karena <span class="math inline">\(2^9=512\)</span> dan <span class="math inline">\((-1)^9=-1\)</span>, <span class="math display">\[D^9=\left[\begin{array}{rr}512&amp;0\\0&amp;-1\end{array}\right]\]</span>. Jadi, <span class="math display">\[\begin{aligned}
         A^9=PD^9P^{-1}&amp;=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]\left[\begin{array}{rr}512&amp;0\\0&amp;-1\end{array}\right]\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\\
         &amp;=\left[\begin{array}{rr}-512&amp;2\\512&amp;-1\end{array}\right]\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]=\left[\begin{array}{rr}-514&amp;-1026\\513&amp;1025\end{array}\right].
     \end{aligned}\]</span></p>
-<h3>Rumus Umum untuk <span class="math inline">\(A^k\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-11-10">Contoh 11.10</p><p>Tentukan rumus <span class="math inline">\(A^k\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> dan setiap bilangan bulat positif <span class="math inline">\(k\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-15-10">Contoh 15.10</p>
+<p>Tentukan rumus <span class="math inline">\(A^k\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> dan setiap bilangan bulat positif <span class="math inline">\(k\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}
         A^k=PD^kP^{-1}&amp;=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]\begin{bmatrix}2^k&amp;0\\0&amp;(-1)^k\end{bmatrix}\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\\[2pt]
         &amp;=\begin{bmatrix}-2^k+2(-1)^k&amp;\;-2^{k+1}+2(-1)^k\\2^k-(-1)^k&amp;\;2^{k+1}-(-1)^k\end{bmatrix}.
@@ -263,122 +181,23 @@
 <li><p><span class="math inline">\(k=1\)</span>: <span class="math display">\[\;\begin{bmatrix}-2-2&amp;-4-2\\2+1&amp;4+1\end{bmatrix}=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]=A\]</span>.</p></li>
 <li><p><span class="math inline">\(k=9\)</span>: entri kiri atas <span class="math inline">\(-512-2=-514\)</span>, sama dengan contoh sebelumnya.</p></li>
 </ul>
-<h3>Penerapan: Perilaku Jangka Panjang</h3>
-<div class="box ex"><p class="lb" id="contoh-11-11">Contoh 11.11</p><p>Setiap tahun, <span class="math inline">\(10\%\)</span> penduduk kota pindah ke desa dan <span class="math inline">\(20\%\)</span> penduduk desa pindah ke kota. Jika <span class="math inline">\(\mathbf{x}_k\)</span> memuat proporsi penduduk kota dan desa pada tahun ke-<span class="math inline">\(k\)</span>, maka <span class="math display">\[\mathbf{x}_{k}=A^k\mathbf{x}_0,\qquad A=\begin{bmatrix}0{,}9&amp;0{,}2\\0{,}1&amp;0{,}8\end{bmatrix}.\]</span> Bagaimana proporsinya setelah waktu yang lama?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-15-11">Contoh 15.11</p>
+<p>Setiap tahun, <span class="math inline">\(10\%\)</span> penduduk kota pindah ke desa dan <span class="math inline">\(20\%\)</span> penduduk desa pindah ke kota. Jika <span class="math inline">\(\mathbf{x}_k\)</span> memuat proporsi penduduk kota dan desa pada tahun ke-<span class="math inline">\(k\)</span>, maka <span class="math display">\[\mathbf{x}_{k}=A^k\mathbf{x}_0,\qquad A=\begin{bmatrix}0{,}9&amp;0{,}2\\0{,}1&amp;0{,}8\end{bmatrix}.\]</span> Bagaimana proporsinya setelah waktu yang lama?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Nilai eigennya <span class="math inline">\(1\)</span> dan <span class="math inline">\(0{,}7\)</span> dengan vektor eigen <span class="math inline">\((2,1)\)</span> dan <span class="math inline">\((1,-1)\)</span>. Jadi, <span class="math display">\[A^k=\left[\begin{array}{rr}2&amp;1\\1&amp;-1\end{array}\right]\begin{bmatrix}1&amp;0\\0&amp;(0{,}7)^k\end{bmatrix}\cdot\frac13\left[\begin{array}{rr}1&amp;1\\1&amp;-2\end{array}\right]\longrightarrow\frac13\begin{bmatrix}2&amp;2\\1&amp;1\end{bmatrix},\qquad\text{karena }(0{,}7)^k\to0.\]</span> Apa pun proporsi awalnya, penduduk kota menuju <span class="math inline">\(\frac23\)</span> dan penduduk desa menuju <span class="math inline">\(\frac13\)</span>. Proporsi ini sebanding dengan <span class="hl">vektor eigen untuk <span class="math inline">\(\lambda=1\)</span></span>.</p>
-<h2>Diagonalisasi Ortogonal</h2>
-<h3>Matriks Ortogonal</h3>
-<div class="box def"><p class="lb" id="definisi-11-3">Definisi 11.3 (Matriks Ortogonal)</p><p>Matriks persegi <span class="math inline">\(A\)</span> disebut <em>matriks ortogonal</em> jika <span class="math inline">\(A^{-1}=A^T\)</span>. Syarat ini setara dengan <span class="math inline">\(AA^T=A^TA=I\)</span>.</p>
+</details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-11-7">Teorema 11.7</p><p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, pernyataan berikut ekuivalen terhadap hasil kali dalam Euclid.</p>
-<ol>
-<li><p><span class="math inline">\(A\)</span> ortogonal.</p></li>
-<li><p>Vektor-vektor baris <span class="math inline">\(A\)</span> membentuk himpunan <strong>ortonormal</strong> di <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-<li><p>Vektor-vektor kolom <span class="math inline">\(A\)</span> membentuk himpunan <strong>ortonormal</strong> di <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-</ol>
-</div>
-<p><strong>Alasan (a) <span class="math inline">\(\Leftrightarrow\)</span> (c)</strong>: entri <span class="math inline">\((i,j)\)</span> dari <span class="math inline">\(A^TA\)</span> adalah <span class="math inline">\(\mathbf{c}_i\cdot\mathbf{c}_j\)</span>.</p>
-<h3>Matriks Ortogonal: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-11-12">Contoh 11.12</p><p><span class="math display">\[A=\dfrac17\left[\begin{array}{rrr}3&amp;2&amp;6\\-6&amp;3&amp;2\\2&amp;6&amp;-3\end{array}\right]\]</span> ortogonal, karena <span class="math inline">\(\;A^TA=\dfrac1{49}\begin{bmatrix}49&amp;0&amp;0\\0&amp;49&amp;0\\0&amp;0&amp;49\end{bmatrix}=I\)</span>. Jadi, <span class="math inline">\(A^{-1}=A^T\)</span> diperoleh tanpa perhitungan.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-11-13">Contoh 11.13</p><p>Matriks rotasi dan matriks refleksi di <span class="math inline">\(\mathbb{R}^2\)</span> ortogonal untuk setiap <span class="math inline">\(\theta\)</span>: <span class="math display">\[R=\left[\begin{array}{rr}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{array}\right]\quad(\det=1),\qquad H=\left[\begin{array}{rr}\cos\theta&amp;\sin\theta\\\sin\theta&amp;-\cos\theta\end{array}\right]\quad(\det=-1).\]</span> Setiap matriks ortogonal <span class="math inline">\(2\times2\)</span> berbentuk salah satu dari keduanya.</p>
-</div>
-<h3>Sifat Matriks Ortogonal</h3>
-<div class="box thm"><p class="lb" id="teorema-11-8">Teorema 11.8</p>
-<ol>
-<li><p>Transpos dan invers matriks ortogonal juga ortogonal.</p></li>
-<li><p>Hasil kali matriks-matriks ortogonal juga ortogonal.</p></li>
-<li><p>Jika <span class="math inline">\(A\)</span> ortogonal, maka <span class="math inline">\(\det(A)=1\)</span> atau <span class="math inline">\(\det(A)=-1\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(A\)</span> ortogonal, maka <span class="math inline">\(\lVert A\mathbf{x}\rVert=\lVert \mathbf{x}\rVert\)</span> dan <span class="math inline">\(A\mathbf{x}\cdot A\mathbf{y}=\mathbf{x}\cdot\mathbf{y}\)</span> untuk semua <span class="math inline">\(\mathbf{x},\mathbf{y}\)</span> di <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
-</ol>
-</div>
-<div class="proof">
-<p><em>Bukti (c) dan (d).</em> Dari <span class="math inline">\(A^TA=I\)</span> diperoleh <span class="math inline">\(\det(A)^2=\det(A^T)\det(A)=1\)</span>. Selain itu, <span class="math inline">\(A\mathbf{x}\cdot A\mathbf{y}=(A\mathbf{y})^TA\mathbf{x}=\mathbf{y}^TA^TA\mathbf{x}=\mathbf{y}^T\mathbf{x}=\mathbf{x}\cdot\mathbf{y}\)</span>. Ambil <span class="math inline">\(\mathbf{y}=\mathbf{x}\)</span> untuk memperoleh <span class="math inline">\(\lVert A\mathbf{x}\rVert=\lVert \mathbf{x}\rVert\)</span>.</p>
-</div>
-<p>Menurut (d), mengalikan vektor dengan matriks ortogonal mempertahankan <span class="hl">panjang, jarak, dan sudut</span>.</p>
-<h3>Nilai Eigen Matriks Simetris</h3>
-<div class="box thm"><p class="lb" id="teorema-11-9">Teorema 11.9</p><p>Misalkan <span class="math inline">\(A\)</span> matriks simetris real berukuran <span class="math inline">\(n\times n\)</span>.</p>
-<ol>
-<li><p>Semua nilai eigen <span class="math inline">\(A\)</span> adalah bilangan real.</p></li>
-<li><p>Multiplisitas geometrik setiap nilai eigen sama dengan multiplisitas aljabarnya.</p></li>
-<li><p>Vektor-vektor eigen dari ruang eigen yang <strong>berbeda</strong> saling ortogonal.</p></li>
-<li><p><span class="math inline">\(A\)</span> mempunyai <span class="math inline">\(n\)</span> vektor eigen yang bebas linear.</p></li>
-</ol>
-</div>
-<div class="proof">
-<p><em>Bukti (c).</em> Misalkan <span class="math inline">\(A\mathbf{v}_1=\lambda_1\mathbf{v}_1\)</span> dan <span class="math inline">\(A\mathbf{v}_2=\lambda_2\mathbf{v}_2\)</span> dengan <span class="math inline">\(\lambda_1\neq\lambda_2\)</span>. Karena <span class="math inline">\(A^T=A\)</span>, <span class="math display">\[\lambda_1(\mathbf{v}_1\cdot\mathbf{v}_2)=(A\mathbf{v}_1)\cdot\mathbf{v}_2=\mathbf{v}_1\cdot(A^T\mathbf{v}_2)=\mathbf{v}_1\cdot(A\mathbf{v}_2)=\lambda_2(\mathbf{v}_1\cdot\mathbf{v}_2).\]</span> Jadi, <span class="math inline">\((\lambda_1-\lambda_2)(\mathbf{v}_1\cdot\mathbf{v}_2)=0\)</span>, sehingga <span class="math inline">\(\mathbf{v}_1\cdot\mathbf{v}_2=0\)</span>.</p>
-</div>
-<h3>Diagonalisasi Ortogonal</h3>
-<div class="box def"><p class="lb" id="definisi-11-4">Definisi 11.4 (Dapat Didiagonalkan secara Ortogonal)</p><p>Matriks persegi <span class="math inline">\(A\)</span> dikatakan <em>dapat didiagonalkan secara ortogonal</em> jika ada matriks <strong>ortogonal</strong> <span class="math inline">\(P\)</span> sehingga <span class="math inline">\(D=P^{-1}AP=P^TAP\)</span> matriks diagonal.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-11-10">Teorema 11.10</p><p>Matriks persegi real <span class="math inline">\(A\)</span> dapat didiagonalkan secara ortogonal jika dan hanya jika <span class="math inline">\(A\)</span> <strong>simetris</strong>.</p>
-</div>
-<div class="proof">
-<p><em>Bukti (<span class="math inline">\(\Rightarrow\)</span>).</em> Misalkan <span class="math inline">\(P^TAP=D\)</span> dengan <span class="math inline">\(P\)</span> ortogonal. Maka <span class="math inline">\(A=PDP^T\)</span> dan <span class="math inline">\(A^T=(PDP^T)^T=PD^TP^T=PDP^T=A\)</span>.</p>
-</div>
-<p>Arah sebaliknya mengikuti teorema sebelumnya: matriks simetris mempunyai <span class="math inline">\(n\)</span> vektor eigen bebas linear yang dapat dipilih ortonormal.</p>
-<h3>Prosedur Diagonalisasi Ortogonal</h3>
-<div class="box blk">
-<p><strong>Mendiagonalkan matriks simetris <span class="math inline">\(A\)</span> secara ortogonal</strong></p>
-<ol>
-<li><p>Tentukan nilai eigen <span class="math inline">\(A\)</span> dan basis setiap ruang eigennya.</p></li>
-<li><p>Terapkan proses <strong>Gram–Schmidt</strong> pada setiap basis itu, lalu normalisasi, untuk memperoleh basis ortonormal setiap ruang eigen.</p></li>
-<li><p>Bentuk <span class="math inline">\(P\)</span> yang kolom-kolomnya vektor-vektor pada Langkah 2. Matriks <span class="math inline">\(P\)</span> ini ortogonal, dan <span class="math inline">\(P^TAP=D\)</span> diagonal.</p></li>
-</ol>
-</div>
-<ul>
-<li><p>Gram–Schmidt hanya diperlukan <span class="hl">di dalam</span> ruang eigen yang berdimensi dua atau lebih. Vektor dari ruang eigen berbeda sudah ortogonal.</p></li>
-<li><p>Perbedaan dengan diagonalisasi biasa: kolom-kolom <span class="math inline">\(P\)</span> harus ortonormal, bukan hanya bebas linear. Keuntungannya, <span class="math inline">\(P^{-1}=P^T\)</span>.</p></li>
-</ul>
-<h3>Diagonalisasi Ortogonal Matriks <span class="math inline">\(2\times2\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-11-14">Contoh 11.14</p><p>Diagonalkan <span class="math display">\[A=\left[\begin{array}{rr}1&amp;-2\\-2&amp;1\end{array}\right]\]</span> secara ortogonal.</p>
-</div>
-<ul>
-<li><p><span class="math inline">\(|A-\lambda I|=(1-\lambda)^2-4=(\lambda-3)(\lambda+1)\)</span>. Nilai eigennya <span class="math inline">\(\lambda_1=-1\)</span> dan <span class="math inline">\(\lambda_2=3\)</span>, dengan ruang eigen <span class="math inline">\(\operatorname{span}\{(1,1)\}\)</span> dan <span class="math inline">\(\operatorname{span}\{(-1,1)\}\)</span>.</p></li>
-<li><p>Kedua vektor itu ortogonal. Setelah dinormalisasi menjadi kolom-kolom <span class="math inline">\(P\)</span>, <span class="math display">\[P=\left[\begin{array}{rr}\frac1{\sqrt2}&amp;-\frac1{\sqrt2}\\[6pt]\frac1{\sqrt2}&amp;\frac1{\sqrt2}\end{array}\right]=\frac1{\sqrt2}\left[\begin{array}{rr}1&amp;-1\\1&amp;1\end{array}\right],\qquad P^T=\frac1{\sqrt2}\left[\begin{array}{rr}1&amp;1\\-1&amp;1\end{array}\right].\]</span></p></li>
-<li><p>Karena <span class="math inline">\(P^{-1}=P^T\)</span>, <span class="math display">\[P^TAP=\frac12\left[\begin{array}{rr}1&amp;1\\-1&amp;1\end{array}\right]\left[\begin{array}{rr}1&amp;-2\\-2&amp;1\end{array}\right]\left[\begin{array}{rr}1&amp;-1\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}-1&amp;0\\0&amp;3\end{array}\right]=D.\]</span></p></li>
-</ul>
-<h3>Tafsiran Geometris Diagonalisasi Ortogonal</h3>
-<p>Untuk <span class="math display">\[A=\left[\begin{array}{rr}1&amp;-2\\-2&amp;1\end{array}\right]\]</span>, matriks <span class="math inline">\(P\)</span> adalah rotasi <span class="math inline">\(45^\circ\)</span>. Kolom-kolomnya <span class="math inline">\(\mathbf{u}_1\)</span> dan <span class="math inline">\(\mathbf{u}_2\)</span> menjadi sumbu koordinat baru.</p>
-<ul>
-<li><p>Dalam arah <span class="math inline">\(\mathbf{u}_1\)</span>, <span class="math inline">\(A\)</span> membalik vektor, karena <span class="math inline">\(\lambda_1=-1\)</span>.</p></li>
-<li><p>Dalam arah <span class="math inline">\(\mathbf{u}_2\)</span>, <span class="math inline">\(A\)</span> memperpanjang vektor <span class="math inline">\(3\)</span> kali, karena <span class="math inline">\(\lambda_2=3\)</span>.</p></li>
-<li><p>Lingkaran satuan dipetakan menjadi elips yang sumbu-sumbunya searah <span class="math inline">\(\mathbf{u}_1\)</span> dan <span class="math inline">\(\mathbf{u}_2\)</span>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="213" src="fig/pal11-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Diagonalisasi Ortogonal Matriks <span class="math inline">\(3\times3\)</span> (1/3)</h3>
-<div class="box ex"><p class="lb" id="contoh-11-15">Contoh 11.15</p><p>Tentukan matriks ortogonal <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math inline">\(A=\begin{bmatrix}4&amp;2&amp;2\\2&amp;4&amp;2\\2&amp;2&amp;4\end{bmatrix}\)</span>.</p>
-</div>
-<p><strong>Langkah 1: nilai eigen dan basis ruang eigen</strong></p>
-<p>Persamaan karakteristiknya <span class="math inline">\(|A-\lambda I|=(2-\lambda)^2(8-\lambda)=0\)</span>.</p>
-<ul>
-<li><p><span class="math inline">\(\lambda=2\)</span> (multiplisitas <span class="math inline">\(2\)</span>): SPL <span class="math inline">\((A-2I)\mathbf{x}=\mathbf{0}\)</span> menjadi <span class="math inline">\(2x_1+2x_2+2x_3=0\)</span>. Dengan <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_3=t\)</span>, <span class="math inline">\(x_1=-s-t\)</span>. Basisnya <span class="math inline">\(\mathbf{u}_1=(-1,1,0)\)</span> dan <span class="math inline">\(\mathbf{u}_2=(-1,0,1)\)</span>.</p></li>
-<li><p><span class="math inline">\(\lambda=8\)</span> (multiplisitas <span class="math inline">\(1\)</span>): SPL <span class="math inline">\((A-8I)\mathbf{x}=\mathbf{0}\)</span> menghasilkan <span class="math inline">\(x_1=x_2=x_3\)</span>. Basisnya <span class="math inline">\(\mathbf{u}_3=(1,1,1)\)</span>.</p></li>
-</ul>
-<p><span class="math inline">\(\mathbf{u}_3\)</span> sudah ortogonal terhadap <span class="math inline">\(\mathbf{u}_1\)</span> dan <span class="math inline">\(\mathbf{u}_2\)</span>, tetapi <span class="math inline">\(\mathbf{u}_1\cdot\mathbf{u}_2=1\neq0\)</span>.</p>
-<h3>Diagonalisasi Ortogonal Matriks <span class="math inline">\(3\times3\)</span> (2/3)</h3>
-<p><strong>Langkah 2: Gram–Schmidt dan normalisasi</strong></p>
-<ul>
-<li><p>Pada <span class="math inline">\(E_2\)</span>, pertahankan <span class="math inline">\(\mathbf{u}_1=(-1,1,0)\)</span> dan ganti <span class="math inline">\(\mathbf{u}_2\)</span> dengan <span class="math display">\[\mathbf{u}_2-\frac{\mathbf{u}_2\cdot\mathbf{u}_1}{\lVert \mathbf{u}_1\rVert^2}\mathbf{u}_1=(-1,0,1)-\frac12(-1,1,0)=\left(-\tfrac12,-\tfrac12,1\right).\]</span></p></li>
-<li><p>Normalisasi memberikan <span class="math display">\[\mathbf{v}_1=\left(-\tfrac1{\sqrt2},\tfrac1{\sqrt2},0\right),\qquad\mathbf{v}_2=\left(-\tfrac1{\sqrt6},-\tfrac1{\sqrt6},\tfrac2{\sqrt6}\right).\]</span></p></li>
-<li><p>Pada <span class="math inline">\(E_8\)</span>, cukup normalisasi <span class="math inline">\(\mathbf{u}_3=(1,1,1)\)</span>: <span class="math display">\[\mathbf{v}_3=\left(\tfrac1{\sqrt3},\tfrac1{\sqrt3},\tfrac1{\sqrt3}\right).\]</span></p></li>
-<li><p>Ketiga vektor ini ortonormal. Misalnya, <span class="math inline">\(\mathbf{v}_1\cdot\mathbf{v}_2=\frac1{\sqrt{12}}-\frac1{\sqrt{12}}+0=0\)</span> dan <span class="math inline">\(\mathbf{v}_2\cdot\mathbf{v}_3=\frac{-1-1+2}{\sqrt{18}}=0\)</span>.</p></li>
-</ul>
-<h3>Diagonalisasi Ortogonal Matriks <span class="math inline">\(3\times3\)</span> (3/3)</h3>
-<p><strong>Langkah 3: bentuk <span class="math inline">\(P\)</span></strong> <span class="math display">\[P=\bigl[\,\mathbf{v}_1\;\;\mathbf{v}_2\;\;\mathbf{v}_3\,\bigr]=\left[\begin{array}{rrr}-\frac1{\sqrt2}&amp;-\frac1{\sqrt6}&amp;\frac1{\sqrt3}\\[7pt]\frac1{\sqrt2}&amp;-\frac1{\sqrt6}&amp;\frac1{\sqrt3}\\[7pt]0&amp;\frac2{\sqrt6}&amp;\frac1{\sqrt3}\end{array}\right].\]</span> Kolom-kolom <span class="math inline">\(P\)</span> ortonormal, sehingga <span class="math inline">\(P^TP=I\)</span> dan <span class="math display">\[P^TAP=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;8\end{bmatrix}.\]</span> <strong>Pemeriksaan</strong>: <span class="math inline">\(A\mathbf{v}_1=2\mathbf{v}_1\)</span>, <span class="math inline">\(A\mathbf{v}_2=2\mathbf{v}_2\)</span>, dan <span class="math inline">\(A\mathbf{v}_3=8\mathbf{v}_3\)</span>. Misalnya, <span class="math inline">\(A(1,1,1)=(8,8,8)\)</span>. Jadi, <span class="math inline">\(AP=PD\)</span>.</p>
-<h3>Dekomposisi Spektral</h3>
-<div class="box thm"><p class="lb" id="teorema-11-11">Teorema 11.11 (Dekomposisi Spektral)</p><p>Misalkan <span class="math inline">\(A\)</span> matriks simetris dan <span class="math inline">\(P=\bigl[\,\mathbf{u}_1\;\;\mathbf{u}_2\;\cdots\;\mathbf{u}_n\,\bigr]\)</span> matriks ortogonal yang mendiagonalkan <span class="math inline">\(A\)</span>, dengan nilai eigen <span class="math inline">\(\lambda_1,\lambda_2,\dots,\lambda_n\)</span>. Maka <span class="math display">\[A=PDP^T=\lambda_1\mathbf{u}_1\mathbf{u}_1^T+\lambda_2\mathbf{u}_2\mathbf{u}_2^T+\dots+\lambda_n\mathbf{u}_n\mathbf{u}_n^T.\]</span></p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-11-16">Contoh 11.16</p><p>Untuk <span class="math display">\[A=\left[\begin{array}{rr}1&amp;-2\\-2&amp;1\end{array}\right]\]</span>, <span class="math inline">\(\mathbf{u}_1=\frac1{\sqrt2}(1,1)\)</span>, dan <span class="math inline">\(\mathbf{u}_2=\frac1{\sqrt2}(-1,1)\)</span>, <span class="math display">\[A=(-1)\begin{bmatrix}\frac12&amp;\frac12\\[2pt]\frac12&amp;\frac12\end{bmatrix}+3\left[\begin{array}{rr}\frac12&amp;-\frac12\\[2pt]-\frac12&amp;\frac12\end{array}\right].\]</span></p>
-</div>
-<p><span class="math inline">\(\mathbf{u}_i\mathbf{u}_i^T\mathbf{x}=(\mathbf{x}\cdot\mathbf{u}_i)\mathbf{u}_i\)</span> adalah <span class="hl">proyeksi ortogonal</span> <span class="math inline">\(\mathbf{x}\)</span> pada garis yang direntang <span class="math inline">\(\mathbf{u}_i\)</span>.</p>
-<h3>Rangkuman: Apakah <span class="math inline">\(A\)</span> Dapat Didiagonalkan?</h3>
-<figure class="tzf"><img class="tz" width="583" src="fig/pal11-002.svg" alt="Ilustrasi" loading="lazy"></figure>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–3: Keserupaan (1/2)</p>
+<p class="lead">Sebanyak 39 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Keserupaan</p><ol start="1"><li>Tunjukkan bahwa <span class="math inline">\(\begin{pmatrix}1&amp;2\\0&amp;3\end{pmatrix}\)</span> dan <span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;3\end{pmatrix}\)</span> serupa dengan menemukan matriks <span class="math inline">\(P\)</span> yang sesuai.</li><li>Jelaskan mengapa <span class="math inline">\(\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)</span> dan <span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;4\end{pmatrix}\)</span> tidak serupa.</li><li>Jelaskan mengapa <span class="math inline">\(\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}\)</span> dan <span class="math inline">\(2I\)</span> tidak serupa walaupun memiliki polinomial karakteristik yang sama.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa, maka <span class="math inline">\(A^k\)</span> dan <span class="math inline">\(B^k\)</span> serupa untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>. Buktikan pula bahwa \(A^T\) dan \(B^T\) serupa.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa dan <span class="math inline">\(A\)</span> dapat dibalik, maka <span class="math inline">\(A^{-1}\)</span> dan <span class="math inline">\(B^{-1}\)</span> serupa.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–11: Mendiagonalkan matriks</p><ol start="6"><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span>: tentukan <span class="math inline">\(P\)</span> dan <span class="math inline">\(D\)</span>, lalu periksa <span class="math inline">\(P^{-1}AP=D\)</span>.</li><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}6&amp;-2\\6&amp;-1\end{pmatrix}\)</span>.</li><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;2\\0&amp;3&amp;0\\2&amp;0&amp;1\end{pmatrix}\)</span>.</li><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}2&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;3\end{pmatrix}\)</span>.</li><li>Tentukan apakah <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;1\\0&amp;2&amp;1\\0&amp;0&amp;3\end{pmatrix}\)</span> dapat didiagonalkan.</li><li>Tentukan apakah <span class="math inline">\(\begin{pmatrix}4&amp;0&amp;0\\1&amp;4&amp;0\\0&amp;0&amp;5\end{pmatrix}\)</span> dapat didiagonalkan, dengan membandingkan multiplisitas aljabar dan geometri.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 12–15: Syarat dapat didiagonalkan</p><ol start="12"><li>Tanpa menghitung vektor eigen, jelaskan mengapa <span class="math inline">\(\begin{pmatrix}1&amp;5&amp;-2\\0&amp;2&amp;7\\0&amp;0&amp;3\end{pmatrix}\)</span> dapat didiagonalkan.</li><li>Tentukan semua nilai <span class="math inline">\(a,b\)</span> sehingga <span class="math inline">\(\begin{pmatrix}1&amp;a\\0&amp;b\end{pmatrix}\)</span> dapat didiagonalkan.</li><li>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times4\)</span> memiliki nilai eigen 1, 2, dan 3, dengan ruang eigen berdimensi 1, 1, dan 2. Apakah <span class="math inline">\(A\)</span> dapat didiagonalkan?</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan, maka <span class="math inline">\(A^T\)</span> juga dapat didiagonalkan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Pangkat matriks</p><ol start="16"><li>Hitung <span class="math inline">\(A^8\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span> dengan diagonalisasi.</li><li>Hitung <span class="math inline">\(A^n\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}0&amp;1\\-2&amp;3\end{pmatrix}\)</span> dalam bentuk umum.</li><li>Barisan <span class="math inline">\(x_0=0\)</span>, <span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_{n+1}=x_n+2x_{n-1}\)</span> dapat ditulis <span class="math inline">\(\begin{pmatrix}x_{n+1}\\x_n\end{pmatrix}=A\begin{pmatrix}x_n\\x_{n-1}\end{pmatrix}\)</span>. Tentukan <span class="math inline">\(A\)</span>, diagonalkan, lalu tentukan rumus eksplisit <span class="math inline">\(x_n\)</span>.</li><li>Tentukan matriks <span class="math inline">\(B\)</span> dengan <span class="math inline">\(B^2=A\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}5&amp;4\\4&amp;5\end{pmatrix}\)</span> dengan memakai diagonalisasi.</li><li>Untuk matriks yang dapat didiagonalkan <span class="math inline">\(A=PDP^{-1}\)</span>, jelaskan bagaimana menghitung <span class="math inline">\(e^A\)</span> dan hitung untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;0\\1&amp;2\end{pmatrix}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Keserupaan (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Tunjukkan bahwa <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> <strong>tidak</strong> serupa.</p>
 <ol>
 <li><p><span class="math display">\[A=\begin{bmatrix}1&amp;1\\3&amp;2\end{bmatrix},\qquad B=\left[\begin{array}{rr}1&amp;0\\3&amp;-2\end{array}\right]\]</span></p></li>
@@ -388,20 +207,16 @@
 <li><p>Tunjukkan bahwa <span class="math inline">\(\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix}\)</span> dan <span class="math inline">\(\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix}\)</span> serupa dengan mencari matriks <span class="math inline">\(P\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 4–5: Keserupaan (2/2)</p>
+<div class="box soal"><p class="lb">Soal 24: Keserupaan (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
-<ol start="4">
+<ol start="24">
 <li><p>Matriks <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa. Lengkapi yang belum diketahui: <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times4\)</span>, <span class="math inline">\(\det(A)=6\)</span>, <span class="math inline">\(\operatorname{tr}(B)=3\)</span>, dan <span class="math inline">\(\operatorname{nolitas}(A-2I)=1\)</span>. Tentukan <span class="math inline">\(\det(B)\)</span>, <span class="math inline">\(\operatorname{tr}(A)\)</span>, <span class="math inline">\(\operatorname{rank}(B)\)</span>, dan <span class="math inline">\(\operatorname{nolitas}(B-2I)\)</span>.</p></li>
-<li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa, maka</p>
-<ol>
-<li><p><span class="math inline">\(A^k\)</span> dan <span class="math inline">\(B^k\)</span> serupa untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>;</p></li>
-<li><p><span class="math inline">\(A^T\)</span> dan <span class="math inline">\(B^T\)</span> serupa.</p></li>
-</ol></li>
+
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 6–7: Diagonalisasi (1/3)</p>
+<div class="box soal"><p class="lb">Soal 25–26: Diagonalisasi (1/3)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
-<ol start="6">
+<ol start="25">
 <li><p>Tentukan matriks <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math inline">\(A\)</span>, lalu periksa dengan menghitung <span class="math inline">\(P^{-1}AP\)</span>.<br />
 </p>
 <p>(a) <span class="math display">\[A=\left[\begin{array}{rr}1&amp;0\\6&amp;-1\end{array}\right]\]</span><br />
@@ -411,9 +226,9 @@
 <li><p>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(A=\begin{bmatrix}1&amp;k\\0&amp;1\end{bmatrix}\)</span> dapat didiagonalkan? Bagaimana dengan <span class="math inline">\(B=\begin{bmatrix}1&amp;k\\0&amp;2\end{bmatrix}\)</span>?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 8–9: Diagonalisasi (2/3)</p>
+<div class="box soal"><p class="lb">Soal 27–28: Diagonalisasi (2/3)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
-<ol start="8">
+<ol start="27">
 <li><p>Untuk setiap matriks berikut:</p>
 <ul>
 <li><p>tentukan semua nilai eigennya;</p></li>
@@ -424,18 +239,18 @@
 <li><p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(6\times6\)</span> mempunyai polinomial karakteristik <span class="math inline">\(\lambda^2(\lambda-1)(\lambda-2)^3\)</span>. Berapa saja dimensi yang mungkin untuk setiap ruang eigen? Kapan <span class="math inline">\(A\)</span> dapat didiagonalkan?</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 10–12: Diagonalisasi (3/3)</p>
+<div class="box soal"><p class="lb">Soal 29–31: Diagonalisasi (3/3)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
-<ol start="10">
+<ol start="29">
 <li><p>Tentukan multiplisitas geometrik dan aljabar setiap nilai eigen <span class="math inline">\(A\)</span>. Tentukan apakah <span class="math inline">\(A\)</span> dapat didiagonalkan. Jika dapat, carilah <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math inline">\(A\)</span> dan tentukan <span class="math inline">\(P^{-1}AP\)</span>.<br />
 (a) <span class="math display">\[A=\left[\begin{array}{rrr}-1&amp;4&amp;-2\\-3&amp;4&amp;0\\-3&amp;1&amp;3\end{array}\right]\]</span>          (b) <span class="math display">\[A=\left[\begin{array}{rrr}19&amp;-9&amp;-6\\25&amp;-11&amp;-9\\17&amp;-9&amp;-4\end{array}\right]\]</span></p></li>
 <li><p>Tentukan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2\times2\)</span> dengan nilai eigen <span class="math inline">\(3\)</span> dan <span class="math inline">\(-2\)</span> serta vektor eigen berturut-turut <span class="math inline">\((1,1)\)</span> dan <span class="math inline">\((2,1)\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(T\colon P_2\to P_2\)</span> dengan <span class="math inline">\(T(p)=p(x)+x\,p&#39;(x)\)</span>. Tentukan basis <span class="math inline">\(P_2\)</span> sehingga matriks <span class="math inline">\(T\)</span> terhadap basis itu diagonal.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 13–15: Pangkat Matriks</p>
+<div class="box soal"><p class="lb">Soal 32–34: Pangkat Matriks</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
-<ol start="13">
+<ol start="32">
 <li><p>Hitung <span class="math inline">\(A^{10}\)</span>.<br />
 </p>
 <p>(a) <span class="math display">\[A=\left[\begin{array}{rr}0&amp;3\\2&amp;-1\end{array}\right]\]</span><br />
@@ -446,42 +261,19 @@
 <li><p>Pada contoh perpindahan penduduk, misalkan <span class="math inline">\(20\%\)</span> penduduk kota pindah ke desa dan <span class="math inline">\(30\%\)</span> penduduk desa pindah ke kota setiap tahun. Tentukan proporsi jangka panjangnya.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 16–19: Matriks Ortogonal</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 7.1</em></p>
-<ol start="16">
-<li><p>Tentukan apakah matriks berikut ortogonal. Jika ya, tentukan inversnya.<br />
-(a) <span class="math display">\[\dfrac15\left[\begin{array}{rr}3&amp;-4\\4&amp;3\end{array}\right]\]</span>     (b) <span class="math inline">\(\left[\begin{array}{rr}1&amp;1\\1&amp;-1\end{array}\right]\)</span>     (c) <span class="math display">\[\dfrac13\left[\begin{array}{rrr}1&amp;2&amp;2\\2&amp;1&amp;-2\\2&amp;-2&amp;1\end{array}\right]\]</span></p></li>
-<li><p>Tentukan <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> agar <span class="math inline">\(\begin{bmatrix}a&amp;\frac1{\sqrt2}\\[6pt]b&amp;\frac1{\sqrt2}\end{bmatrix}\)</span> ortogonal.</p></li>
-<li><p>Misalkan <span class="math inline">\(A\)</span> matriks pada soal 18(a) dan <span class="math inline">\(\mathbf{x}=(2,1)\)</span>. Hitung <span class="math inline">\(A\mathbf{x}\)</span> dan periksa bahwa <span class="math inline">\(\lVert A\mathbf{x}\rVert=\lVert \mathbf{x}\rVert\)</span>.</p></li>
-<li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks ortogonal berukuran sama, maka <span class="math inline">\(AB\)</span> ortogonal.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 20–22: Diagonalisasi Ortogonal</p>
-<p><em>Tipe soal: Anton &amp; Rorres, Subbab 7.2</em></p>
-<ol start="20">
-<li><p>Tentukan matriks <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math inline">\(A\)</span> secara ortogonal, lalu tentukan <span class="math inline">\(P^{-1}AP\)</span>.<br />
-</p>
-<p>(a) <span class="math display">\[A=\left[\begin{array}{rr}6&amp;-2\\-2&amp;3\end{array}\right]\]</span><br />
-(b) <span class="math display">\[A=\left[\begin{array}{rrr}-2&amp;0&amp;-36\\0&amp;-3&amp;0\\-36&amp;0&amp;-23\end{array}\right]\]</span></p>
-<p>(c) <span class="math inline">\(A=\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\)</span><br />
-(d) <span class="math inline">\(A=\begin{bmatrix}3&amp;1&amp;0&amp;0\\1&amp;3&amp;0&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span></p></li>
-<li><p>Tentukan <a class="xr" href="#al-diagonalisasi/teorema-11-11" title="Teorema 11.11, Aljabar Linear Elementer, Bab 11: Diagonalisasi Matriks">dekomposisi spektral</a> dari matriks pada 22(a).</p></li>
-<li><p>Tentukan matriks simetris <span class="math inline">\(2\times2\)</span> dengan nilai eigen <span class="math inline">\(1\)</span> dan <span class="math inline">\(6\)</span> sehingga <span class="math inline">\((2,1)\)</span> vektor eigen untuk <span class="math inline">\(\lambda=6\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 23–27: Pembuktian</p>
+<div class="box soal"><p class="lb">Soal 35–38: Pembuktian</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2, 7.1, dan 7.2</em></p>
-<ol start="23">
+<ol start="35">
 <li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan dan invertible, maka <span class="math inline">\(A^{-1}\)</span> dapat didiagonalkan.</p></li>
-<li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan, maka <span class="math inline">\(A^T\)</span> dapat didiagonalkan.</p></li>
+
 <li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan dan satu-satunya nilai eigennya <span class="math inline">\(\lambda_0\)</span>, maka <span class="math inline">\(A=\lambda_0I\)</span>.</p></li>
 <li><p>Buktikan bahwa jika <span class="math inline">\(\lambda\)</span> nilai eigen real dari matriks ortogonal, maka <span class="math inline">\(\lambda=1\)</span> atau <span class="math inline">\(\lambda=-1\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(B\)</span> matriks real berukuran <span class="math inline">\(m\times n\)</span>. Buktikan bahwa <span class="math inline">\(B^TB\)</span> dapat didiagonalkan secara ortogonal dan semua nilai eigennya <span class="math inline">\(\geq0\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 28: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 39: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2, 7.1, dan 7.2</em></p>
-<ol start="28">
+<ol start="39">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p>Dua matriks yang determinan dan trace-nya sama pasti serupa.</p></li>
@@ -494,3 +286,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 5.2.</p>
+<!--gabung-->

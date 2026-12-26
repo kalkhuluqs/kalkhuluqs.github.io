@@ -1,15 +1,20 @@
-<p class="intro">Sebuah subgrup membagi grup induknya menjadi beberapa bagian yang sama besar, yang disebut koset. Gagasan sederhana ini menghasilkan <a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, salah satu teorema terpenting dalam teori grup hingga: orde setiap subgrup membagi orde grup. Bab ini membahas <a class="xr" href="#aa-koset-lagrange/lemma-5-1" title="Lemma 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">sifat-sifat koset</a>, Teorema Lagrange beserta akibat-akibatnya, dan penerapan koset pada grup permutasi melalui Teorema Orbit–Stabilisator.</p>
-<h2>Koset</h2>
-<h3>Pengertian Koset</h3>
-<p>Gagasan koset ditemukan Galois pada tahun 1830. Istilahnya dibuat G. A. Miller pada tahun 1910.</p>
-<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Koset)</p><p>Misalkan <span class="math inline">\(G\)</span> grup, <span class="math inline">\(H\subseteq G\)</span> tidak kosong, dan <span class="math inline">\(a\in G\)</span>. Didefinisikan <span class="math display">\[aH=\{ah\mid h\in H\},\qquad Ha=\{ha\mid h\in H\},\qquad aHa^{-1}=\{aha^{-1}\mid h\in H\}.\]</span> Jika <span class="math inline">\(H\)</span> <strong>subgrup</strong> dari <span class="math inline">\(G\)</span>, maka <span class="math inline">\(aH\)</span> disebut <em>koset kiri</em> dan <span class="math inline">\(Ha\)</span> disebut <em>koset kanan</em> dari <span class="math inline">\(H\)</span> di <span class="math inline">\(G\)</span>. Unsur <span class="math inline">\(a\)</span> disebut <em>wakil</em> (representasi) koset <span class="math inline">\(aH\)</span> atau <span class="math inline">\(Ha\)</span>.</p>
+<p class="intro">Sebuah subgrup membagi grup induknya menjadi beberapa bagian yang sama besar, yang disebut koset. Gagasan sederhana ini menghasilkan <a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, salah satu teorema terpenting dalam teori grup hingga: orde setiap subgrup membagi orde grup. Bab ini membahas sifat-sifat koset, Teorema Lagrange beserta akibat-akibatnya, dan penerapan koset pada grup permutasi melalui <a class="xr" href="#aa-koset-lagrange/teorema-5-5" title="Teorema 5.5, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Orbit–Stabilisator</a>.</p>
+<h2>Sifat-Sifat Koset</h2>
+<p class="lead">Koset kiri sebuah subgrup membentuk partisi grup menjadi himpunan-himpunan berukuran sama.</p>
+<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Koset)</p>
+<p>Misalkan <span class="math inline">\(H\le G\)</span> dan <span class="math inline">\(a\in G\)</span>. <b>Koset kiri</b> <span class="math inline">\(H\)</span> yang memuat <span class="math inline">\(a\)</span> adalah <span class="math inline">\(aH=\{ah:h\in H\}\)</span>, dan <b>koset kanan</b> <span class="math inline">\(H\)</span> yang memuat <span class="math inline">\(a\)</span> adalah <span class="math inline">\(Ha=\{ha:h\in H\}\)</span>. Unsur <span class="math inline">\(a\)</span> disebut <b>wakil</b> koset tersebut.</p>
 </div>
-<ul>
-<li><p><span class="math inline">\(|aH|\)</span> menyatakan banyaknya unsur himpunan <span class="math inline">\(aH\)</span>.</p></li>
-<li><p>Jika operasinya penjumlahan, koset ditulis <span class="math inline">\(a+H=\{a+h\mid h\in H\}\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p><p>Tentukan semua koset kiri dan koset kanan dari <span class="math inline">\(H=\{\varepsilon,(13)\}\)</span> di <span class="math inline">\(S_3\)</span>.</p>
+<p>Dalam notasi penjumlahan, koset ditulis <span class="math inline">\(a+H\)</span>. Misalnya, koset <span class="math inline">\(H=3\mathbb Z\)</span> di <span class="math inline">\(\mathbb Z\)</span> adalah <span class="math inline">\(3\mathbb Z\)</span>, <span class="math inline">\(1+3\mathbb Z\)</span>, dan <span class="math inline">\(2+3\mathbb Z\)</span>, yaitu himpunan bilangan bulat yang sisa pembagiannya oleh 3 sama.</p>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Sifat-sifat koset)</p>
+<p>Misalkan <span class="math inline">\(H\le G\)</span> dan <span class="math inline">\(a,b\in G\)</span>. Maka</p><ol><li><span class="math inline">\(a\in aH\)</span>;</li><li><span class="math inline">\(aH=H\)</span> jika dan hanya jika <span class="math inline">\(a\in H\)</span>;</li><li><span class="math inline">\(aH=bH\)</span> atau <span class="math inline">\(aH\cap bH=\varnothing\)</span>;</li><li><span class="math inline">\(aH=bH\)</span> jika dan hanya jika <span class="math inline">\(a^{-1}b\in H\)</span>;</li><li><span class="math inline">\(|aH|=|bH|\)</span>;</li><li><span class="math inline">\(aH=Ha\)</span> jika dan hanya jika <span class="math inline">\(H=aHa^{-1}\)</span>;</li><li><span class="math inline">\(aH\le G\)</span> jika dan hanya jika <span class="math inline">\(a\in H\)</span>.</li></ol>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Butir 1 karena <span class="math inline">\(a=ae\)</span>. Untuk butir 3, misalkan <span class="math inline">\(x\in aH\cap bH\)</span>, sehingga <span class="math inline">\(x=ah_1=bh_2\)</span>. Maka <span class="math inline">\(a=bh_2h_1^{-1}\)</span>, dan untuk setiap <span class="math inline">\(h\in H\)</span>, <span class="math inline">\(ah=b(h_2h_1^{-1}h)\in bH\)</span>; jadi <span class="math inline">\(aH\subseteq bH\)</span>, dan dengan argumen simetris <span class="math inline">\(aH=bH\)</span>. Untuk butir 4, <span class="math inline">\(aH=bH\)</span> jika dan hanya jika <span class="math inline">\(H=a^{-1}bH\)</span>, dan menurut butir 2 ini setara dengan <span class="math inline">\(a^{-1}b\in H\)</span>. Untuk butir 5, fungsi <span class="math inline">\(ah\mapsto bh\)</span> adalah bijeksi dari <span class="math inline">\(aH\)</span> ke <span class="math inline">\(bH\)</span>, karena kanselasi menjamin satu-satu.</p>
+</div>
+<p>Butir 1 dan 3 menyatakan bahwa koset-koset kiri <span class="math inline">\(H\)</span> membentuk partisi <span class="math inline">\(G\)</span>; butir 5 menyatakan bahwa semua koset berukuran sama dengan <span class="math inline">\(H\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<p>Tentukan semua koset kiri dan koset kanan dari <span class="math inline">\(H=\{\varepsilon,(13)\}\)</span> di <span class="math inline">\(S_3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><strong>Koset kiri</strong> <span class="math display">\[\begin{aligned}
                 \varepsilon H&amp;=\{\varepsilon,(13)\}=(13)H\\
                 (12)H&amp;=\{(12),(132)\}=(132)H\\
@@ -24,9 +29,13 @@
 <li><p>Ada tiga koset kiri yang berbeda. Masing-masing memuat dua unsur, sama banyak dengan <span class="math inline">\(H\)</span>.</p></li>
 <li><p><span class="math inline">\((12)H\ne H(12)\)</span>. Jadi, koset kiri dan koset kanan <strong>tidak selalu sama</strong>.</p></li>
 </ul>
-<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p><p>Misalkan <span class="math inline">\(K=\{R_0,R_{180}\}\)</span> di <span class="math inline">\(D_4\)</span>. Koset kirinya ada empat: <span class="math display">\[R_0K=R_{180}K=\{R_0,R_{180}\},\qquad R_{90}K=R_{270}K=\{R_{90},R_{270}\},\]</span> <span class="math display">\[HK=VK=\{H,V\},\qquad DK=D&#39;K=\{D,D&#39;\}.\]</span></p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p><p>Misalkan <span class="math inline">\(H=\{0,3,6\}\)</span> di <span class="math inline">\(Z_9\)</span>. Kosetnya ada tiga: <span class="math display">\[\begin{aligned}
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<p>Misalkan <span class="math inline">\(K=\{R_0,R_{180}\}\)</span> di <span class="math inline">\(D_4\)</span>. Koset kirinya ada empat: <span class="math display">\[R_0K=R_{180}K=\{R_0,R_{180}\},\qquad R_{90}K=R_{270}K=\{R_{90},R_{270}\},\]</span> <span class="math display">\[HK=VK=\{H,V\},\qquad DK=D&#39;K=\{D,D&#39;\}.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Misalkan <span class="math inline">\(H=\{0,3,6\}\)</span> di <span class="math inline">\(Z_9\)</span>. Kosetnya ada tiga: <span class="math display">\[\begin{aligned}
             0+H&amp;=3+H=6+H=\{0,3,6\},\\
             1+H&amp;=4+H=7+H=\{1,4,7\},\\
             2+H&amp;=5+H=8+H=\{2,5,8\}.
@@ -39,49 +48,14 @@
 <li><p><span class="math inline">\(H=\{4,6\}\)</span> di <span class="math inline">\(\{2,4,6,8\}\)</span> dengan perkalian modulo <span class="math inline">\(10\)</span> (identitasnya <span class="math inline">\(6\)</span>): kosetnya <span class="math inline">\(H=\{4,6\}\)</span> dan <span class="math inline">\(2H=\{8,2\}\)</span>.</p></li>
 <li><p><span class="math inline">\(H=Z\)</span> di <span class="math inline">\(\mathbf{R}\)</span> dengan penjumlahan: kosetnya <span class="math inline">\(a+Z\)</span> dengan <span class="math inline">\(0\le a&lt;1\)</span>. Banyaknya koset tak berhingga.</p></li>
 </ul>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari contoh-contoh ini terlihat:</p>
 <ul>
 <li><p>koset biasanya <strong>bukan</strong> subgrup;</p></li>
 <li><p><span class="math inline">\(aH=bH\)</span> dapat terjadi walaupun <span class="math inline">\(a\ne b\)</span>;</p></li>
 <li><p><span class="math inline">\(aH\)</span> belum tentu sama dengan <span class="math inline">\(Ha\)</span>.</p></li>
 </ul>
-<h3>Sifat-Sifat Koset</h3>
-<p>Kapan <span class="math inline">\(aH=bH\)</span>? Apakah dua koset dapat beririsan? Kapan <span class="math inline">\(aH=Ha\)</span>? Kapan koset menjadi subgrup?</p>
-<div class="box thm"><p class="lb" id="lemma-5-1">Lemma 5.1 (Sifat-Sifat Koset)</p><p>Misalkan <span class="math inline">\(H\)</span> subgrup dari <span class="math inline">\(G\)</span> dan <span class="math inline">\(a,b\in G\)</span>.</p>
-<ol>
-<li><p><span class="math inline">\(a\in aH\)</span>.</p></li>
-<li><p><span class="math inline">\(aH=H\iff a\in H\)</span>.</p></li>
-<li><p><span class="math inline">\((ab)H=a(bH)\)</span> dan <span class="math inline">\(H(ab)=(Ha)b\)</span>.</p></li>
-<li><p><span class="math inline">\(aH=bH\iff a\in bH\)</span>.</p></li>
-<li><p><span class="math inline">\(aH=bH\)</span> atau <span class="math inline">\(aH\cap bH=\emptyset\)</span>.</p></li>
-</ol>
-<ol>
-<li><p><span class="math inline">\(aH=bH\iff a^{-1}b\in H\)</span>.</p></li>
-<li><p><span class="math inline">\(|aH|=|bH|\)</span>.</p></li>
-<li><p><span class="math inline">\(aH=Ha\iff H=aHa^{-1}\)</span>.</p></li>
-<li><p><span class="math inline">\(aH\)</span> subgrup dari <span class="math inline">\(G\iff a\in H\)</span>.</p></li>
-</ol>
-</div>
-<p>Sifat yang serupa berlaku untuk koset kanan. Misalnya, <span class="math inline">\(Ha=Hb\iff ab^{-1}\in H\)</span>.</p>
-<div class="box pf-b"><p><i>Bukti.</i></p>
-<ol>
-<li><p><span class="math inline">\(a=ae\in aH\)</span>, karena <span class="math inline">\(e\in H\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(aH=H\)</span>, maka <span class="math inline">\(a\in aH=H\)</span>. Sebaliknya, misalkan <span class="math inline">\(a\in H\)</span>. Karena <span class="math inline">\(H\)</span> tertutup, <span class="math inline">\(aH\subseteq H\)</span>. Untuk <span class="math inline">\(h\in H\)</span> berlaku <span class="math inline">\(a^{-1}h\in H\)</span>, sehingga <span class="math inline">\(h=a(a^{-1}h)\in aH\)</span>. Jadi, <span class="math inline">\(H\subseteq aH\)</span>.</p></li>
-<li><p>Langsung dari <span class="math inline">\((ab)h=a(bh)\)</span> dan <span class="math inline">\(h(ab)=(ha)b\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(aH=bH\)</span>, maka <span class="math inline">\(a\in aH=bH\)</span>. Sebaliknya, jika <span class="math inline">\(a=bh\)</span> dengan <span class="math inline">\(h\in H\)</span>, maka <span class="math inline">\(aH=(bh)H=b(hH)=bH\)</span> menurut sifat 3 dan 2.</p></li>
-<li><p>Misalkan ada <span class="math inline">\(c\in aH\cap bH\)</span>. Menurut sifat 4, <span class="math inline">\(cH=aH\)</span> dan <span class="math inline">\(cH=bH\)</span>. Jadi, <span class="math inline">\(aH=bH\)</span>. Dengan kata lain, dua koset yang mempunyai satu unsur bersama pasti sama.</p></li>
-</ol>
-
-</div>
-<div class="box pf-b"><p><i>Bukti.</i></p>
-<ol>
-<li><p><span class="math inline">\(aH=bH\)</span> jika dan hanya jika <span class="math inline">\(H=a^{-1}(bH)=(a^{-1}b)H\)</span>. Menurut sifat 2, ini berarti <span class="math inline">\(a^{-1}b\in H\)</span>.</p></li>
-<li><p>Pemetaan <span class="math inline">\(f:aH\to bH\)</span> dengan <span class="math inline">\(f(ah)=bh\)</span> jelas pada. Pemetaan ini satu-satu: jika <span class="math inline">\(bh_1=bh_2\)</span>, maka <span class="math inline">\(h_1=h_2\)</span>, sehingga <span class="math inline">\(ah_1=ah_2\)</span>. Jadi, <span class="math inline">\(|aH|=|bH|\)</span>.</p></li>
-<li><p><span class="math inline">\(aH=Ha\)</span> jika dan hanya jika <span class="math inline">\((aH)a^{-1}=(Ha)a^{-1}=H\)</span>, yaitu <span class="math inline">\(aHa^{-1}=H\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(aH\)</span> subgrup, maka <span class="math inline">\(e\in aH\)</span>. Jadi, <span class="math inline">\(aH\)</span> dan <span class="math inline">\(eH=H\)</span> beririsan, sehingga <span class="math inline">\(aH=H\)</span> menurut sifat 5, dan <span class="math inline">\(a\in H\)</span> menurut sifat 2. Sebaliknya, jika <span class="math inline">\(a\in H\)</span>, maka <span class="math inline">\(aH=H\)</span> subgrup.</p></li>
-</ol>
-
+</details>
 </div>
 <h3>Arti Sifat-Sifat Koset</h3>
 <p>Sifat 1, 5, dan 7 bersama-sama mengatakan:</p>
@@ -93,13 +67,18 @@
 <p>Jadi, koset-koset kiri <span class="math inline">\(H\)</span> <strong>mempartisi</strong> <span class="math inline">\(G\)</span> menjadi bagian-bagian yang sama besar. Partisi ini berasal dari relasi ekuivalen <span class="math inline">\(a\sim b\iff aH=bH\)</span>.</p>
 <figure class="tzf"><img class="tz" width="178" src="fig/paa05-001.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>Sifat 4 mengatakan bahwa setiap unsur <span class="math inline">\(aH\)</span> boleh dijadikan wakil koset itu. Sifat 9 mengatakan bahwa satu-satunya koset yang merupakan subgrup adalah <span class="math inline">\(H\)</span> sendiri.</p>
-<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p><p>Misalkan <span class="math inline">\(G=\mathbf{R}^3\)</span> dan <span class="math inline">\(H\)</span> bidang yang melalui titik asal. Koset <span class="math inline">\((a,b,c)+H\)</span> adalah bidang yang <strong>sejajar</strong> dengan <span class="math inline">\(H\)</span> dan melalui titik <span class="math inline">\((a,b,c)\)</span>. Jadi, <span class="math inline">\(\mathbf{R}^3\)</span> terbagi menjadi bidang-bidang sejajar.</p>
+<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p>
+<p>Misalkan <span class="math inline">\(G=\mathbf{R}^3\)</span> dan <span class="math inline">\(H\)</span> bidang yang melalui titik asal. Koset <span class="math inline">\((a,b,c)+H\)</span> adalah bidang yang <strong>sejajar</strong> dengan <span class="math inline">\(H\)</span> dan melalui titik <span class="math inline">\((a,b,c)\)</span>. Jadi, <span class="math inline">\(\mathbf{R}^3\)</span> terbagi menjadi bidang-bidang sejajar.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p><p>Misalkan <span class="math inline">\(G=\mathbf{C}^*\)</span> dan <span class="math inline">\(H\)</span> himpunan akar ke-<span class="math inline">\(n\)</span> dari <span class="math inline">\(1\)</span>. Jika <span class="math inline">\(z^n=w\)</span>, maka himpunan semua akar ke-<span class="math inline">\(n\)</span> dari <span class="math inline">\(w\)</span> adalah koset <span class="math inline">\(zH\)</span>. Contohnya, <span class="math inline">\(H=\{1,-1,i,-i\}\)</span> untuk <span class="math inline">\(n=4\)</span>. Karena <span class="math inline">\(2^4=16\)</span>, akar keempat dari <span class="math inline">\(16\)</span> adalah <span class="math inline">\(2H=\{2,-2,2i,-2i\}\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p>
+<p>Misalkan <span class="math inline">\(G=\mathbf{C}^*\)</span> dan <span class="math inline">\(H\)</span> himpunan akar ke-<span class="math inline">\(n\)</span> dari <span class="math inline">\(1\)</span>. Jika <span class="math inline">\(z^n=w\)</span>, maka himpunan semua akar ke-<span class="math inline">\(n\)</span> dari <span class="math inline">\(w\)</span> adalah koset <span class="math inline">\(zH\)</span>. Contohnya, <span class="math inline">\(H=\{1,-1,i,-i\}\)</span> untuk <span class="math inline">\(n=4\)</span>. Karena <span class="math inline">\(2^4=16\)</span>, akar keempat dari <span class="math inline">\(16\)</span> adalah <span class="math inline">\(2H=\{2,-2,2i,-2i\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <figure class="tzf"><img class="tz" width="213" src="fig/paa05-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p><p>Misalkan <span class="math inline">\(H=SL(2,\mathbf{R})\)</span> di <span class="math inline">\(GL(2,\mathbf{R})\)</span>. Tunjukkan bahwa koset <span class="math inline">\(AH\)</span> adalah himpunan semua matriks yang <strong>determinannya sama</strong> dengan <span class="math inline">\(\det(A)\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p>
+<p>Misalkan <span class="math inline">\(H=SL(2,\mathbf{R})\)</span> di <span class="math inline">\(GL(2,\mathbf{R})\)</span>. Tunjukkan bahwa koset <span class="math inline">\(AH\)</span> adalah himpunan semua matriks yang <strong>determinannya sama</strong> dengan <span class="math inline">\(\det(A)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Menurut sifat 6, <span class="math display">\[\begin{aligned}
         AH=BH&amp;\iff A^{-1}B\in SL(2,\mathbf{R})\iff\det(A^{-1}B)=1\\
         &amp;\iff\det(A)^{-1}\det(B)=1\iff\det(A)=\det(B).
@@ -109,8 +88,11 @@
 <li><p><span class="math inline">\(\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}H\)</span> adalah himpunan semua matriks <span class="math inline">\(2\times2\)</span> yang berdeterminan <span class="math inline">\(-3\)</span>.</p></li>
 </ul>
 <p>Jadi, setiap bilangan real tak nol menentukan tepat satu koset.</p>
-<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p><p>Tentukan semua koset dari <span class="math inline">\(H=\{1,15\}\)</span> di <span class="math inline">\(U(32)\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p>
+<p>Tentukan semua koset dari <span class="math inline">\(H=\{1,15\}\)</span> di <span class="math inline">\(U(32)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(U(32)=\{1,3,5,\dots,31\}\)</span> mempunyai <span class="math inline">\(16\)</span> unsur. Pakai sifat 5: pilih wakil yang <strong>belum muncul</strong> di koset sebelumnya.</p>
 <div class="center">
 <p><span class="math display">\[\begin{array}{llll}
@@ -125,13 +107,17 @@
 <li><p>Tidak perlu menghitung <span class="math inline">\(13H\)</span>, karena <span class="math inline">\(13\in3H\)</span> sehingga <span class="math inline">\(13H=3H\)</span>.</p></li>
 <li><p>Berhenti ketika semua unsur <span class="math inline">\(U(32)\)</span> sudah muncul. Ada <span class="math inline">\(8\)</span> koset, dan <span class="math inline">\(8\cdot2=16\)</span>.</p></li>
 </ul>
-<h2>Teorema Lagrange</h2>
-<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Teorema Lagrange)</p><p>Misalkan <span class="math inline">\(G\)</span> grup berhingga dan <span class="math inline">\(H\)</span> subgrup dari <span class="math inline">\(G\)</span>. Maka <span class="math inline">\(|H|\)</span> membagi <span class="math inline">\(|G|\)</span>. Selain itu, banyaknya koset kiri (kanan) <span class="math inline">\(H\)</span> yang berbeda di <span class="math inline">\(G\)</span> adalah <span class="math inline">\(\frac{|G|}{|H|}\)</span>.</p>
+</details>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(a_1H,a_2H,\dots,a_rH\)</span> semua koset kiri <span class="math inline">\(H\)</span> yang berbeda. Setiap <span class="math inline">\(a\in G\)</span> termuat di <span class="math inline">\(aH\)</span>, dan <span class="math inline">\(aH=a_iH\)</span> untuk suatu <span class="math inline">\(i\)</span>. Jadi, <span class="math inline">\(G=a_1H\cup a_2H\cup\dots\cup a_rH\)</span>. Menurut sifat 5, gabungan ini saling asing. Menurut sifat 7, <span class="math inline">\(|a_iH|=|eH|=|H|\)</span>. Akibatnya, <span class="math display">\[|G|=|a_1H|+|a_2H|+\dots+|a_rH|=r\,|H|.\]</span> Jadi, <span class="math inline">\(|H|\)</span> membagi <span class="math inline">\(|G|\)</span> dan <span class="math inline">\(r=\frac{|G|}{|H|}\)</span>.</p>
+<h2>Teorema Lagrange dan Akibatnya</h2>
+<p class="lead">Orde setiap subgrup grup hingga membagi orde grup itu.</p>
+<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Teorema Lagrange)</p>
+<p>Jika <span class="math inline">\(G\)</span> grup hingga dan <span class="math inline">\(H\le G\)</span>, maka <span class="math inline">\(|H|\)</span> membagi <span class="math inline">\(|G|\)</span>. Lebih lanjut, banyaknya koset kiri (atau kanan) <span class="math inline">\(H\)</span> yang berbeda di <span class="math inline">\(G\)</span> adalah <span class="math inline">\(|G|/|H|\)</span>.</p>
 </div>
-<p>Lagrange menyatakan versinya pada tahun 1770, sebelum ada teori grup.</p>
-<h3>Indeks Subgrup</h3>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(a_1H,\dots,a_rH\)</span> koset-koset kiri <span class="math inline">\(H\)</span> yang berbeda. Koset-koset ini membentuk partisi <span class="math inline">\(G\)</span>, dan masing-masing berukuran <span class="math inline">\(|H|\)</span>. Maka <span class="math inline">\(|G|=r|H|\)</span>.</p>
+</div>
+<p>Banyaknya koset kiri <span class="math inline">\(H\)</span> di <span class="math inline">\(G\)</span> disebut <b>indeks</b> <span class="math inline">\(H\)</span> di <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(|G:H|\)</span>. Kebalikan Teorema Lagrange tidak berlaku: <span class="math inline">\(A_4\)</span> berorde 12 tetapi tidak memiliki subgrup berorde 6.</p>
 <div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Indeks)</p><p>Banyaknya koset kiri <span class="math inline">\(H\)</span> yang berbeda di <span class="math inline">\(G\)</span> disebut <em>indeks</em> dari <span class="math inline">\(H\)</span> di <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(|G:H|\)</span>.</p>
 </div>
 <div class="box thm"><p class="lb" id="akibat-5-1">Akibat 5.1</p><p>Jika <span class="math inline">\(G\)</span> berhingga dan <span class="math inline">\(H\le G\)</span>, maka <span class="math inline">\(|G:H|=\frac{|G|}{|H|}\)</span>.</p>
@@ -141,38 +127,40 @@
 <li><p><span class="math inline">\(|S_3:\{\varepsilon,(13)\}|=\frac62=3\)</span>, <span class="math inline">\(\;|D_4:\{R_0,R_{180}\}|=\frac82=4\)</span>, dan <span class="math inline">\(|S_n:A_n|=2\)</span>.</p></li>
 <li><p>Indeks dapat berhingga walaupun grupnya tak berhingga: <span class="math inline">\(|Z:nZ|=n\)</span>.</p></li>
 </ul>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a> memberikan <strong>daftar calon</strong> orde subgrup. Untuk <span class="math inline">\(|G|=12\)</span>, calonnya <span class="math inline">\(1,2,3,4,6,12\)</span>. Teorema ini <strong>tidak menjamin</strong> semuanya ada.</p>
+</details>
 </div>
-<p><a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a> memberikan <strong>daftar calon</strong> orde subgrup. Untuk <span class="math inline">\(|G|=12\)</span>, calonnya <span class="math inline">\(1,2,3,4,6,12\)</span>. Teorema ini <strong>tidak menjamin</strong> semuanya ada.</p>
-<h3>Akibat Teorema Lagrange (1/2)</h3>
-<div class="box thm"><p class="lb" id="akibat-5-2">Akibat 5.2</p><p>Jika <span class="math inline">\(G\)</span> berhingga dan <span class="math inline">\(a\in G\)</span>, maka <span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(|G|\)</span>.</p>
+<div class="box thm"><p class="lb" id="akibat-5-2">Akibat 5.2 (Akibat Teorema Lagrange)</p>
+<p>Misalkan <span class="math inline">\(G\)</span> grup hingga.</p><ol><li><span class="math inline">\(|G:H|=|G|/|H|\)</span>.</li><li><span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(|G|\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>, dan <span class="math inline">\(a^{|G|}=e\)</span>.</li><li>Setiap grup berorde prima adalah siklik.</li><li>(<b><a class="xr" href="#aa-koset-lagrange/akibat-5-4" title="Akibat 5.4, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Kecil Fermat</a></b>) Untuk setiap bilangan bulat <span class="math inline">\(a\)</span> dan bilangan prima <span class="math inline">\(p\)</span>, <span class="math inline">\(a^p\equiv a\pmod p\)</span>.</li></ol>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> <span class="math inline">\(|a|=|\langle a\rangle|\)</span>, dan <span class="math inline">\(|\langle a\rangle|\)</span> membagi <span class="math inline">\(|G|\)</span> menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>.</p>
-</div>
-<div class="box thm"><p class="lb" id="akibat-5-3">Akibat 5.3</p><p>Setiap grup berorde prima siklik.</p>
-</div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(|G|=p\)</span> prima. Ambil <span class="math inline">\(a\in G\)</span> dengan <span class="math inline">\(a\ne e\)</span>. Maka <span class="math inline">\(|\langle a\rangle|\)</span> membagi <span class="math inline">\(p\)</span> dan <span class="math inline">\(|\langle a\rangle|\ne1\)</span>. Jadi, <span class="math inline">\(|\langle a\rangle|=p\)</span>, sehingga <span class="math inline">\(\langle a\rangle=G\)</span>.</p>
-</div>
-<p>Pada grup berorde prima, <strong>setiap</strong> unsur selain <span class="math inline">\(e\)</span> adalah pembangun.</p>
-<h3>Akibat Teorema Lagrange (2/2)</h3>
-<div class="box thm"><p class="lb" id="akibat-5-4">Akibat 5.4</p><p>Jika <span class="math inline">\(G\)</span> berhingga, maka <span class="math inline">\(a^{|G|}=e\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>.</p>
+<div class="box thm"><p class="lb" id="akibat-5-3">Akibat 5.3</p><p>Jika <span class="math inline">\(G\)</span> berhingga, maka <span class="math inline">\(a^{|G|}=e\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Karena <span class="math inline">\(|a|\)</span> membagi <span class="math inline">\(|G|\)</span>, <span class="math inline">\(|G|=|a|k\)</span> untuk suatu bilangan bulat positif <span class="math inline">\(k\)</span>. Jadi, <span class="math inline">\(a^{|G|}=(a^{|a|})^k=e^k=e\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="akibat-5-5">Akibat 5.5 (Teorema Kecil Fermat)</p><p>Untuk setiap bilangan bulat <span class="math inline">\(a\)</span> dan bilangan prima <span class="math inline">\(p\)</span> berlaku <span class="math inline">\(a^p\bmod p=a\bmod p\)</span>.</p>
+<div class="box thm"><p class="lb" id="akibat-5-4">Akibat 5.4 (Teorema Kecil Fermat)</p><p>Untuk setiap bilangan bulat <span class="math inline">\(a\)</span> dan bilangan prima <span class="math inline">\(p\)</span> berlaku <span class="math inline">\(a^p\bmod p=a\bmod p\)</span>.</p>
 </div>
 <div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(r=a\bmod p\)</span>. Untuk <span class="math inline">\(r=0\)</span> jelas. Jika <span class="math inline">\(r\ne0\)</span>, maka <span class="math inline">\(r\in U(p)\)</span> dan <span class="math inline">\(|U(p)|=p-1\)</span>. Jadi, <span class="math inline">\(r^{p-1}\bmod p=1\)</span>, sehingga <span class="math inline">\(r^p\bmod p=r\)</span>.</p>
 </div>
-<h3>Memakai Teorema Kecil Fermat</h3>
-<div class="box ex"><p class="lb" id="contoh-5-10">Contoh 5.10</p><p>Hitung <span class="math inline">\(5^{102}\bmod11\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Butir 2: <span class="math inline">\(|a|=|\langle a\rangle|\)</span> membagi <span class="math inline">\(|G|\)</span>. Butir 3: jika <span class="math inline">\(|G|=p\)</span> prima dan <span class="math inline">\(a\neq e\)</span>, maka <span class="math inline">\(|\langle a\rangle|\)</span> membagi <span class="math inline">\(p\)</span> dan lebih dari 1, sehingga <span class="math inline">\(\langle a\rangle=G\)</span>. Butir 4: jika <span class="math inline">\(p\)</span> tidak membagi <span class="math inline">\(a\)</span>, maka <span class="math inline">\(a\bmod p\in U(p)\)</span>, grup berorde <span class="math inline">\(p-1\)</span>, sehingga <span class="math inline">\(a^{p-1}\equiv1\)</span> dan <span class="math inline">\(a^p\equiv a\)</span>; jika <span class="math inline">\(p\)</span> membagi <span class="math inline">\(a\)</span>, kedua ruas kongruen dengan 0.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-10">Contoh 5.10</p>
+<p>Hitung <span class="math inline">\(5^{102}\bmod11\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(11\)</span> prima, <span class="math inline">\(5^{10}\equiv1\pmod{11}\)</span>. Jadi, <span class="math inline">\(5^{102}=(5^{10})^{10}\cdot5^2\equiv25\equiv3\pmod{11}\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-5-11">Contoh 5.11</p><p>Tunjukkan dengan <a class="xr" href="#aa-koset-lagrange/akibat-5-5" title="Akibat 5.5, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Kecil Fermat</a> bahwa <span class="math inline">\(91\)</span> bukan bilangan prima.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-11">Contoh 5.11</p>
+<p>Tunjukkan dengan <a class="xr" href="#aa-koset-lagrange/akibat-5-4" title="Akibat 5.4, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Kecil Fermat</a> bahwa <span class="math inline">\(91\)</span> bukan bilangan prima.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Jika <span class="math inline">\(91\)</span> prima, maka <span class="math inline">\(2^{91}\equiv2\pmod{91}\)</span>. Padahal, <span class="math inline">\(2^{12}=4096=45\cdot91+1\equiv1\)</span>, sehingga <span class="math inline">\(2^{91}=(2^{12})^7\cdot2^7\equiv128\equiv37\pmod{91}\)</span>. Karena <span class="math inline">\(37\not\equiv2\)</span>, <span class="math inline">\(91\)</span> <strong>bukan</strong> bilangan prima.</p>
 <p>Cara ini juga dipakai untuk bilangan yang sangat besar. Jika <span class="math inline">\(p=2^{257}-1\)</span> prima, maka <span class="math inline">\(10^{p+1}\bmod p\)</span> harus sama dengan <span class="math inline">\(10^2=100\)</span>. Komputer memperoleh hasil lain dalam beberapa detik, jadi <span class="math inline">\(p\)</span> <strong>bukan</strong> bilangan prima.</p>
-<h3>Kebalikan Teorema Lagrange Tidak Berlaku</h3>
-<div class="box ex"><p class="lb" id="contoh-5-12">Contoh 5.12</p><p>(Ruffini, 1799) <span class="math inline">\(|A_4|=12\)</span>, tetapi <span class="math inline">\(A_4\)</span> <strong>tidak</strong> mempunyai subgrup berorde <span class="math inline">\(6\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-12">Contoh 5.12</p>
+<p>(Ruffini, 1799) <span class="math inline">\(|A_4|=12\)</span>, tetapi <span class="math inline">\(A_4\)</span> <strong>tidak</strong> mempunyai subgrup berorde <span class="math inline">\(6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <div class="box pf-b"><p><i>Bukti.</i> Andaikan <span class="math inline">\(H\le A_4\)</span> dengan <span class="math inline">\(|H|=6\)</span>. Maka <span class="math inline">\(|A_4:H|=2\)</span>. Ambil sembarang unsur <span class="math inline">\(a\)</span> berorde <span class="math inline">\(3\)</span>. Akan ditunjukkan <span class="math inline">\(a\in H\)</span>.</p>
 <p>Jika <span class="math inline">\(a\notin H\)</span>, maka <span class="math inline">\(A_4=H\cup aH\)</span>. Perhatikan <span class="math inline">\(a^2\)</span>.</p>
 <ul>
@@ -181,19 +169,14 @@
 </ul>
 <p>Jadi, <span class="math inline">\(H\)</span> memuat <strong>semua</strong> unsur berorde <span class="math inline">\(3\)</span> di <span class="math inline">\(A_4\)</span>. Unsur seperti itu ada <span class="math inline">\(8\)</span> (semua sikel-<span class="math inline">\(3\)</span>), padahal <span class="math inline">\(|H|=6\)</span>. Ini mustahil.</p>
 </div>
-<h2>Menghitung dengan Koset</h2>
-<h3>Banyaknya Unsur <span class="math inline">\(HK\)</span></h3>
-<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2</p><p>Misalkan <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> subgrup berhingga dari <span class="math inline">\(G\)</span>, dan <span class="math inline">\(HK=\{hk\mid h\in H,\,k\in K\}\)</span>. Maka <span class="math display">\[|HK|=\frac{|H|\,|K|}{|H\cap K|}.\]</span></p>
+</details>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Ada <span class="math inline">\(|H||K|\)</span> pasangan <span class="math inline">\((h,k)\)</span>, tetapi hasil kali <span class="math inline">\(hk\)</span> dapat berulang.</p>
-<ul>
-<li><p>Untuk setiap <span class="math inline">\(t\in H\cap K\)</span>, <span class="math inline">\(hk=(ht)(t^{-1}k)\)</span> dengan <span class="math inline">\(ht\in H\)</span> dan <span class="math inline">\(t^{-1}k\in K\)</span>. Jadi, setiap unsur <span class="math inline">\(HK\)</span> muncul <strong>paling sedikit</strong> <span class="math inline">\(|H\cap K|\)</span> kali.</p></li>
-<li><p>Jika <span class="math inline">\(hk=h&#39;k&#39;\)</span>, maka <span class="math inline">\(t=h^{-1}h&#39;=k(k&#39;)^{-1}\in H\cap K\)</span>, sehingga <span class="math inline">\(h&#39;=ht\)</span> dan <span class="math inline">\(k&#39;=t^{-1}k\)</span>. Jadi, pengulangannya hanya berbentuk seperti di atas.</p></li>
-</ul>
-<p>Setiap unsur <span class="math inline">\(HK\)</span> muncul <strong>tepat</strong> <span class="math inline">\(|H\cap K|\)</span> kali, sehingga <span class="math inline">\(|HK|\cdot|H\cap K|=|H||K|\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3 (Orde <span class="math inline">\(HK\)</span>)</p>
+<p>Untuk subgrup hingga <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> dari grup <span class="math inline">\(G\)</span>, himpunan <span class="math inline">\(HK=\{hk:h\in H,k\in K\}\)</span> memiliki <span class="math inline">\(\dfrac{|H||K|}{|H\cap K|}\)</span> unsur.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-13">Contoh 5.13</p><p>Tunjukkan bahwa grup berorde <span class="math inline">\(75\)</span> mempunyai <strong>paling banyak satu</strong> subgrup berorde <span class="math inline">\(25\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-5-13">Contoh 5.13</p>
+<p>Tunjukkan bahwa grup berorde <span class="math inline">\(75\)</span> mempunyai <strong>paling banyak satu</strong> subgrup berorde <span class="math inline">\(25\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(|G|=75\)</span>, serta <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> subgrup berorde <span class="math inline">\(25\)</span>.</p>
 <ul>
 <li><p><span class="math inline">\(H\cap K\)</span> subgrup dari <span class="math inline">\(H\)</span>, jadi <span class="math inline">\(|H\cap K|\)</span> membagi <span class="math inline">\(25\)</span>. Nilainya <span class="math inline">\(1\)</span>, <span class="math inline">\(5\)</span>, atau <span class="math inline">\(25\)</span>.</p></li>
@@ -201,36 +184,24 @@
 <li><p>Jika <span class="math inline">\(|H\cap K|=5\)</span>, maka <span class="math inline">\(|HK|=\frac{25\cdot25}{5}=125&gt;75\)</span>. Mustahil.</p></li>
 </ul>
 <p>Jadi, <span class="math inline">\(|H\cap K|=25\)</span>, yang berarti <span class="math inline">\(H=K\)</span>.</p>
+</details>
+</div>
 <div class="box cat"><p class="lb">Catatan 5.1</p><p>Himpunan <span class="math inline">\(HK\)</span> belum tentu subgrup, jadi <span class="math inline">\(|HK|\)</span> tidak harus membagi <span class="math inline">\(|G|\)</span>. Yang dipakai di sini hanyalah <span class="math inline">\(HK\subseteq G\)</span>, sehingga <span class="math inline">\(|HK|\le |G|\)</span>.</p>
 </div>
-<h3>Grup Berorde <span class="math inline">\(2p\)</span></h3>
-<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3</p><p>Misalkan <span class="math inline">\(p\)</span> prima ganjil dan <span class="math inline">\(|G|=2p\)</span>. Maka <span class="math inline">\(G\)</span> siklik, atau <span class="math inline">\(G\)</span> memuat unsur <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> dengan <span class="math display">\[|a|=p,\qquad |b|=2,\qquad ab=ba^{-1},\]</span> dan <span class="math inline">\(G=\{e,a,\dots,a^{p-1},\;b,ba,\dots,ba^{p-1}\}\)</span>. Dalam hal kedua, tabel Cayley <span class="math inline">\(G\)</span> sama dengan tabel Cayley <span class="math inline">\(D_p\)</span>.</p>
+<p>Dua grup disebut <b>isomorfik</b>, ditulis <span class="math inline">\(G\cong\overline G\)</span>, jika keduanya memiliki struktur yang persis sama, yaitu ada korespondensi satu-satu antarunsur yang mempertahankan operasi; konsep ini dibahas secara formal pada <a class="xr" href="#aa-isomorfisme" title="Aljabar Abstrak I, Bab 7: Isomorfisme">bab Isomorfisme</a>. Dengan istilah ini, <a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a> memungkinkan klasifikasi berikut.</p>
+<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4 (Klasifikasi grup berorde <span class="math inline">\(2p\)</span>)</p>
+<p>Misalkan <span class="math inline">\(p\)</span> bilangan prima ganjil dan <span class="math inline">\(|G|=2p\)</span>. Maka <span class="math inline">\(G\)</span> isomorfik dengan <span class="math inline">\(\mathbb Z_{2p}\)</span> atau <span class="math inline">\(D_p\)</span>.</p>
 </div>
-<ul>
-<li><p>Jadi, pada dasarnya hanya ada <strong>dua</strong> grup berorde <span class="math inline">\(2p\)</span>, yaitu <span class="math inline">\(Z_{2p}\)</span> dan <span class="math inline">\(D_p\)</span>. Pernyataan ini dirumuskan dengan isomorfisma pada materi 08.</p></li>
-<li><p>Untuk <span class="math inline">\(p=3\)</span>: setiap grup berorde <span class="math inline">\(6\)</span> siklik atau <em>sama bentuknya</em> dengan <span class="math inline">\(D_3\)</span>. Contohnya, <span class="math inline">\(S_3\)</span> dan <span class="math inline">\(GL(2,Z_2)\)</span> tidak Abelian dan berorde <span class="math inline">\(6\)</span>, sehingga keduanya sama bentuknya dengan <span class="math inline">\(D_3\)</span>.</p></li>
-<li><p>Untuk <span class="math inline">\(p=5\)</span>: grup berorde <span class="math inline">\(10\)</span> hanya <span class="math inline">\(Z_{10}\)</span> dan <span class="math inline">\(D_5\)</span>, kecuali nama unsurnya.</p></li>
-</ul>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(G\)</span> tidak siklik. Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, setiap unsur selain <span class="math inline">\(e\)</span> berorde <span class="math inline">\(2\)</span> atau <span class="math inline">\(p\)</span>.</p>
-<ul>
-<li><p><em>Ada unsur berorde <span class="math inline">\(p\)</span>.</em> Jika tidak, setiap <span class="math inline">\(x\in G\)</span> memenuhi <span class="math inline">\(x^2=e\)</span>, sehingga <span class="math inline">\(G\)</span> Abelian. Untuk <span class="math inline">\(a\ne b\)</span> berorde <span class="math inline">\(2\)</span>, <span class="math inline">\(\{e,a,b,ab\}\)</span> subgrup berorde <span class="math inline">\(4\)</span>, padahal <span class="math inline">\(4\)</span> tidak membagi <span class="math inline">\(2p\)</span>. Kontradiksi. Misalkan <span class="math inline">\(|a|=p\)</span>.</p></li>
-<li><p><em>Setiap <span class="math inline">\(b\notin\langle a\rangle\)</span> berorde <span class="math inline">\(2\)</span>.</em> <span class="math inline">\(|\langle a\rangle\cap\langle b\rangle|\)</span> membagi <span class="math inline">\(p\)</span> dan <span class="math inline">\(\langle a\rangle\ne\langle b\rangle\)</span>, jadi irisannya <span class="math inline">\(\{e\}\)</span>. Jika <span class="math inline">\(|b|=p\)</span>, maka <span class="math inline">\(|\langle a\rangle\langle b\rangle|=p^2&gt;2p\)</span>. Mustahil.</p></li>
-<li><p><em>Hubungan <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</em> Karena <span class="math inline">\(ab\notin\langle a\rangle\)</span>, <span class="math inline">\(|ab|=2\)</span>. Jadi, <span class="math inline">\(ab=(ab)^{-1}=b^{-1}a^{-1}=ba^{-1}\)</span>.</p></li>
-</ul>
-<p>Jadi, <span class="math inline">\(G=\langle a\rangle\cup b\langle a\rangle\)</span>. Hubungan <span class="math inline">\(ab=ba^{-1}\)</span> menentukan semua hasil kali di <span class="math inline">\(G\)</span>. <span class="math inline">\(D_p\)</span> memenuhi hubungan yang sama, sehingga tabel Cayley-nya sama.</p>
-</div>
+<p>Teorema ini menunjukkan, misalnya, bahwa hanya ada dua grup berorde 6 (<span class="math inline">\(\mathbb Z_6\)</span> dan <span class="math inline">\(D_3\)</span>, yang strukturnya sama dengan <span class="math inline">\(S_3\)</span>), dan dua grup berorde 10 (<span class="math inline">\(\mathbb Z_{10}\)</span> dan <span class="math inline">\(D_5\)</span>), sampai isomorfisme.</p>
 <h2>Orbit dan Stabilisator</h2>
-<h3>Stabilisator dan Orbit</h3>
-<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Stabilisator dan Orbit)</p><p>Misalkan <span class="math inline">\(G\)</span> grup permutasi pada himpunan <span class="math inline">\(S\)</span> dan <span class="math inline">\(i\in S\)</span>. <em>Stabilisator</em> dan <em>orbit</em> dari <span class="math inline">\(i\)</span> terhadap <span class="math inline">\(G\)</span> adalah <span class="math display">\[\mathrm{stab}_G(i)=\{\phi\in G\mid\phi(i)=i\}\qquad\text{dan}\qquad\mathrm{orb}_G(i)=\{\phi(i)\mid\phi\in G\}.\]</span></p>
+<p class="lead">Koset juga menghitung ke mana sebuah permutasi dapat memindahkan sebuah unsur.</p>
+<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Stabilisator dan orbit)</p>
+<p>Misalkan <span class="math inline">\(G\)</span> grup permutasi himpunan <span class="math inline">\(S\)</span> dan <span class="math inline">\(i\in S\)</span>. <b>Stabilisator</b> <span class="math inline">\(i\)</span> adalah <span class="math inline">\(\operatorname{stab}_G(i)=\{\phi\in G:\phi(i)=i\}\)</span>, dan <b>orbit</b> <span class="math inline">\(i\)</span> adalah <span class="math inline">\(\operatorname{orb}_G(i)=\{\phi(i):\phi\in G\}\)</span>.</p>
 </div>
-<ul>
-<li><p>Stabilisator berisi <strong>permutasi</strong> yang tidak memindahkan <span class="math inline">\(i\)</span>. Orbit berisi <strong>unsur <span class="math inline">\(S\)</span></strong> yang dapat dicapai dari <span class="math inline">\(i\)</span>.</p></li>
-<li><p><span class="math inline">\(\mathrm{stab}_G(i)\)</span> subgrup dari <span class="math inline">\(G\)</span>. Jika <span class="math inline">\(\phi(i)=i\)</span> dan <span class="math inline">\(\theta(i)=i\)</span>, maka <span class="math inline">\((\phi\theta)(i)=i\)</span> dan <span class="math inline">\(\phi^{-1}(i)=i\)</span>.</p></li>
-<li><p><span class="math inline">\(\mathrm{orb}_G(i)\)</span> hanyalah himpunan bagian dari <span class="math inline">\(S\)</span>, bukan grup.</p></li>
-<li><p>Setiap unsur <span class="math inline">\(S\)</span> termuat di tepat satu orbit. Jadi, orbit-orbit <strong>mempartisi</strong> <span class="math inline">\(S\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-5-14">Contoh 5.14</p><p>Misalkan <span class="math inline">\(G\)</span> subgrup <span class="math inline">\(S_8\)</span> berikut: <span class="math display">\[G=\{\varepsilon,\;(132)(465)(78),\;(132)(465),\;(123)(456),\;(123)(456)(78),\;(78)\}.\]</span></p>
-</div>
+<p>Stabilisator <span class="math inline">\(i\)</span> adalah subgrup <span class="math inline">\(G\)</span>, sedangkan orbit <span class="math inline">\(i\)</span> adalah himpunan bagian <span class="math inline">\(S\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-14">Contoh 5.14</p>
+<p>Misalkan <span class="math inline">\(G\)</span> subgrup <span class="math inline">\(S_8\)</span> berikut: <span class="math display">\[G=\{\varepsilon,\;(132)(465)(78),\;(132)(465),\;(123)(456),\;(123)(456)(78),\;(78)\}.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <div class="center">
 <p><span class="math display">\[\begin{array}{c|c|l|c}
             i &amp; \mathrm{orb}_G(i) &amp; \mathrm{stab}_G(i) &amp; |\mathrm{orb}_G(i)|\cdot|\mathrm{stab}_G(i)|\\\hline
@@ -241,59 +212,78 @@
         \end{array}\]</span></p>
 </div>
 <p>Hasil kali di kolom terakhir selalu sama dengan <span class="math inline">\(|G|=6\)</span>. Selain itu, orbit-orbitnya <span class="math inline">\(\{1,2,3\}\)</span>, <span class="math inline">\(\{4,5,6\}\)</span>, dan <span class="math inline">\(\{7,8\}\)</span> <strong>mempartisi</strong> himpunan <span class="math inline">\(\{1,2,\dots,8\}\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-5-15">Contoh 5.15</p><p>Pandang <span class="math inline">\(D_4\)</span> sebagai grup permutasi titik-titik pada daerah persegi. Tentukan orbit titik <span class="math inline">\(p\)</span> pada diagonal dan titik <span class="math inline">\(q\)</span> yang tidak terletak pada sumbu simetri.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-15">Contoh 5.15</p>
+<p>Pandang <span class="math inline">\(D_4\)</span> sebagai grup permutasi titik-titik pada daerah persegi. Tentukan orbit titik <span class="math inline">\(p\)</span> pada diagonal dan titik <span class="math inline">\(q\)</span> yang tidak terletak pada sumbu simetri.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <figure class="tzf"><img class="tz" width="273" src="fig/paa05-003.svg" alt="Ilustrasi" loading="lazy"></figure>
 <ul>
 <li><p><span class="math inline">\(p\)</span> terletak pada diagonal utama, jadi <span class="math inline">\(\mathrm{stab}(p)=\{R_0,D\}\)</span> dan <span class="math inline">\(4\cdot2=8\)</span>.</p></li>
 <li><p><span class="math inline">\(q\)</span> hanya ditetapkan oleh <span class="math inline">\(R_0\)</span>, jadi <span class="math inline">\(\mathrm{stab}(q)=\{R_0\}\)</span> dan <span class="math inline">\(8\cdot1=8\)</span>.</p></li>
 <li><p>Titik pusat ditetapkan oleh semua unsur, jadi orbitnya satu titik dan <span class="math inline">\(1\cdot8=8\)</span>.</p></li>
 </ul>
-<h3>Teorema Orbit-Stabilisator</h3>
-<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4 (Teorema Orbit-Stabilisator)</p><p>Misalkan <span class="math inline">\(G\)</span> grup permutasi berhingga pada himpunan <span class="math inline">\(S\)</span>. Untuk setiap <span class="math inline">\(i\in S\)</span> berlaku <span class="math display">\[|G|=|\mathrm{orb}_G(i)|\cdot|\mathrm{stab}_G(i)|.\]</span></p>
+</details>
 </div>
-<ul>
-<li><p>Jika dua dari ketiga bilangan itu diketahui, yang ketiga dapat dihitung.</p></li>
-<li><p>Teorema ini berguna untuk menghitung <strong>banyaknya simetri</strong> suatu benda: pilih satu bagian benda, hitung ke mana saja bagian itu dapat dipindahkan, lalu hitung simetri yang mempertahankannya.</p></li>
-<li><p>Akibatnya, ukuran setiap orbit membagi <span class="math inline">\(|G|\)</span>.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-5-16">Contoh 5.16</p><p>Di <span class="math inline">\(D_4\)</span>, titik sudut <span class="math inline">\(1\)</span> dapat dipindahkan ke <span class="math inline">\(4\)</span> titik sudut, dan hanya <span class="math inline">\(R_0\)</span> serta satu pencerminan diagonal yang mempertahankannya. Jadi, <span class="math inline">\(|D_4|=4\cdot2=8\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5 (Teorema Orbit–Stabilisator)</p>
+<p>Jika <span class="math inline">\(G\)</span> grup permutasi hingga pada himpunan <span class="math inline">\(S\)</span>, maka untuk setiap <span class="math inline">\(i\in S\)</span>,
+<span class="math display">\[|G|=|\operatorname{orb}_G(i)|\cdot|\operatorname{stab}_G(i)|.\]</span></p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(K=\mathrm{stab}_G(i)\)</span>. Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, ada <span class="math inline">\(\frac{|G|}{|K|}\)</span> koset kiri <span class="math inline">\(K\)</span> di <span class="math inline">\(G\)</span>. Definisikan <span class="math inline">\(T(\phi K)=\phi(i)\)</span> dari himpunan koset itu ke <span class="math inline">\(\mathrm{orb}_G(i)\)</span>. Untuk <span class="math inline">\(\alpha,\beta\in G\)</span>, <span class="math display">\[\alpha K=\beta K\iff\alpha^{-1}\beta\in K\iff\alpha^{-1}(\beta(i))=i\iff\beta(i)=\alpha(i).\]</span></p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(H=\operatorname{stab}_G(i)\)</span>. Dua permutasi <span class="math inline">\(\phi\)</span> dan <span class="math inline">\(\psi\)</span> memetakan <span class="math inline">\(i\)</span> ke titik yang sama jika dan hanya jika <span class="math inline">\(\phi^{-1}\psi(i)=i\)</span>, yaitu <span class="math inline">\(\phi^{-1}\psi\in H\)</span>, atau <span class="math inline">\(\phi H=\psi H\)</span>. Jadi fungsi <span class="math inline">\(\phi H\mapsto\phi(i)\)</span> adalah bijeksi dari himpunan koset kiri <span class="math inline">\(H\)</span> ke <span class="math inline">\(\operatorname{orb}_G(i)\)</span>. Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, <span class="math inline">\(|G|/|H|=|\operatorname{orb}_G(i)|\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/aa06-1.svg" alt="Kubus dengan sumbu rotasi yang menembus pusat dua sisi berhadapan"><figcaption>Rotasi kubus yang mempertahankan sebuah sisi adalah rotasi terhadap sumbu yang menembus pusat sisi itu.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-5-16">Contoh 5.16</p>
+<p>Di <span class="math inline">\(D_4\)</span>, titik sudut <span class="math inline">\(1\)</span> dapat dipindahkan ke <span class="math inline">\(4\)</span> titik sudut, dan hanya <span class="math inline">\(R_0\)</span> serta satu pencerminan diagonal yang mempertahankannya. Jadi, <span class="math inline">\(|D_4|=4\cdot2=8\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(K=\mathrm{stab}_G(i)\)</span>. Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, ada <span class="math inline">\(\frac{|G|}{|K|}\)</span> koset kiri <span class="math inline">\(K\)</span> di <span class="math inline">\(G\)</span>. Definisikan <span class="math inline">\(T(\phi K)=\phi(i)\)</span> dari himpunan koset itu ke <span class="math inline">\(\mathrm{orb}_G(i)\)</span>. Untuk <span class="math inline">\(\alpha,\beta\in G\)</span>, <span class="math display">\[\alpha K=\beta K\iff\alpha^{-1}\beta\in K\iff\alpha^{-1}(\beta(i))=i\iff\beta(i)=\alpha(i).\]</span></p>
 <ul>
 <li><p>Arah <span class="math inline">\(\Rightarrow\)</span> menunjukkan <span class="math inline">\(T\)</span> terdefinisi dengan baik. Arah <span class="math inline">\(\Leftarrow\)</span> menunjukkan <span class="math inline">\(T\)</span> satu-satu.</p></li>
 <li><p><span class="math inline">\(T\)</span> pada: jika <span class="math inline">\(j\in\mathrm{orb}_G(i)\)</span>, maka <span class="math inline">\(j=\alpha(i)=T(\alpha K)\)</span> untuk suatu <span class="math inline">\(\alpha\in G\)</span>.</p></li>
 </ul>
 <p>Jadi, banyaknya koset sama dengan banyaknya unsur orbit, yaitu <span class="math inline">\(\frac{|G|}{|K|}=|\mathrm{orb}_G(i)|\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-17">Contoh 5.17</p><p>Ada berapa rotasi yang mengembalikan kubus ke tempatnya semula?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-17">Contoh 5.17</p>
+<p>Ada berapa rotasi yang mengembalikan kubus ke tempatnya semula?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Pandang grup rotasi kubus <span class="math inline">\(G\)</span> sebagai grup permutasi pada keenam sisinya.</p>
 <ul>
 <li><p><strong>Orbit</strong>. Sisi <span class="math inline">\(1\)</span> dapat dipindahkan ke sisi mana pun, jadi <span class="math inline">\(|\mathrm{orb}_G(1)|=6\)</span>.</p></li>
 <li><p><strong>Stabilisator</strong>. Sisi <span class="math inline">\(1\)</span> hanya dipertahankan rotasi <span class="math inline">\(0^\circ\)</span>, <span class="math inline">\(90^\circ\)</span>, <span class="math inline">\(180^\circ\)</span>, dan <span class="math inline">\(270^\circ\)</span> dengan sumbu melalui pusat sisi itu dan tegak lurus terhadapnya. Jadi, <span class="math inline">\(|\mathrm{stab}_G(1)|=4\)</span>.</p></li>
 </ul>
 <figure class="tzf"><img class="tz" width="104" src="fig/paa05-004.svg" alt="Ilustrasi" loading="lazy"></figure>
-<p>Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-4" title="Teorema 5.4, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Orbit-Stabilisator</a>, <span class="math inline">\(|G|=6\cdot4=24\)</span>. Karena <span class="math inline">\(24=4!\)</span>, wajar diduga bahwa grup ini berkaitan dengan <span class="math inline">\(S_4\)</span>. Dugaan itu benar dan dibuktikan pada materi 08.</p>
-<div class="box ex"><p class="lb" id="contoh-5-18">Contoh 5.18</p><p>Bola sepak klasik mempunyai <span class="math inline">\(20\)</span> sisi segi enam dan <span class="math inline">\(12\)</span> sisi segi lima. Tentukan banyaknya rotasi simetrinya.</p>
+<p>Menurut Teorema Orbit-Stabilisator, <span class="math inline">\(|G|=6\cdot4=24\)</span>. Karena <span class="math inline">\(24=4!\)</span>, wajar diduga bahwa grup ini berkaitan dengan <span class="math inline">\(S_4\)</span>. Dugaan itu benar dan dibuktikan pada Bab 8.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-18">Contoh 5.18</p>
+<p>Bola sepak klasik mempunyai <span class="math inline">\(20\)</span> sisi segi enam dan <span class="math inline">\(12\)</span> sisi segi lima. Tentukan banyaknya rotasi simetrinya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Pandang <span class="math inline">\(G\)</span> sebagai grup permutasi pada <span class="math inline">\(12\)</span> sisi segi lima. Satu segi lima dapat dipindahkan ke segi lima mana pun, jadi orbitnya <span class="math inline">\(12\)</span> sisi.</p></li>
 <li><p>Satu segi lima dipertahankan oleh rotasi kelipatan <span class="math inline">\(72^\circ\)</span>, jadi stabilisatornya berisi <span class="math inline">\(5\)</span> rotasi.</p></li>
-<li><p>Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-4" title="Teorema 5.4, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Orbit-Stabilisator</a>, <span class="math inline">\(|G|=12\cdot5=60\)</span>.</p></li>
+<li><p>Menurut Teorema Orbit-Stabilisator, <span class="math inline">\(|G|=12\cdot5=60\)</span>.</p></li>
 </ul>
 <p><strong>Periksa dengan segi enam.</strong> Orbitnya <span class="math inline">\(20\)</span> sisi. Satu segi enam hanya dipertahankan rotasi kelipatan <span class="math inline">\(120^\circ\)</span>, karena sisi tetangganya bergantian segi lima dan segi enam. Jadi, <span class="math inline">\(|G|=20\cdot3=60\)</span>.</p>
 <p>Molekul <em>buckyball</em> <span class="math inline">\(\mathrm{C}_{60}\)</span> juga berbentuk seperti ini. Penemunya menerima Nobel Kimia tahun 1996.</p>
+</details>
+</div>
 <h3>Penerapan: Koset dan Kubus Rubik</h3>
 <p>Bagaimana komputer memeriksa bahwa semua susunan kubus Rubik, sekitar <span class="math inline">\(4{,}3\cdot10^{19}\)</span> buah, dapat diselesaikan dalam <span class="math inline">\(20\)</span> langkah?</p>
 <ul>
 <li><p>Grup kubus Rubik <span class="math inline">\(G\)</span> dibagi menjadi koset-koset dari suatu subgrup <span class="math inline">\(H\)</span> yang berorde <span class="math display">\[|H|=\frac{8!\cdot8!\cdot4!}{2}=19.508.428.800.\]</span></p></li>
-<li><p>Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-1" title="Teorema 5.1, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, banyaknya koset adalah <span class="math display">\[|G:H|=\frac{43.252.003.274.489.856.000}{19.508.428.800}=2.217.093.120.\]</span></p></li>
+<li><p>Menurut <a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, banyaknya koset adalah <span class="math display">\[|G:H|=\frac{43.252.003.274.489.856.000}{19.508.428.800}=2.217.093.120.\]</span></p></li>
 <li><p>Program tidak memeriksa susunan satu per satu, tetapi <strong>satu koset sekaligus</strong>, sekitar <span class="math inline">\(20\)</span> detik per koset. Dengan memanfaatkan simetri, cukup sekitar <span class="math inline">\(56\)</span> juta koset yang diperiksa.</p></li>
 </ul>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–7: Menentukan Koset</p>
-<ol start="1">
+<p class="lead">Sebanyak 64 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Menentukan koset</p><ol start="1"><li>Tentukan semua koset subgrup <span class="math inline">\(\langle4\rangle\)</span> di <span class="math inline">\(\mathbb Z_{16}\)</span> dan subgrup <span class="math inline">\(\langle 8\rangle\)</span> di <span class="math inline">\(\mathbb Z_{24}\)</span>.</li><li>Tentukan semua koset kiri <span class="math inline">\(\{R_0,R_{180}\}\)</span> di <span class="math inline">\(D_4\)</span>.</li><li>Tentukan semua koset kiri dan kanan <span class="math inline">\(\{\varepsilon,(1\,3)\}\)</span> di <span class="math inline">\(S_3\)</span>.</li><li>Tentukan koset <span class="math inline">\(H=\{1,11\}\)</span> di <span class="math inline">\(U(30)\)</span>.</li><li>Misalkan <span class="math inline">\(H=\{(x,y)\in\mathbb R^2:y=2x\}\)</span> subgrup <span class="math inline">\(\mathbb R^2\)</span> dengan penjumlahan. Jelaskan koset-koset <span class="math inline">\(H\)</span> secara geometris.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–9: Sifat koset</p><ol start="6"><li>Misalkan <span class="math inline">\(H\le G\)</span> dan <span class="math inline">\(aH=bH\)</span>. Tunjukkan bahwa <span class="math inline">\(Ha^{-1}=Hb^{-1}\)</span>.</li><li>Berikan contoh subgrup <span class="math inline">\(H\)</span> dan unsur <span class="math inline">\(a,b\)</span> dengan <span class="math inline">\(aH=bH\)</span> tetapi <span class="math inline">\(Ha\neq Hb\)</span>.</li><li>Tunjukkan bahwa jika <span class="math inline">\(|G:H|=2\)</span>, maka setiap koset kiri <span class="math inline">\(H\)</span> juga koset kanan.</li><li>Tunjukkan bahwa <span class="math inline">\(aH\)</span> adalah subgrup jika dan hanya jika <span class="math inline">\(a\in H\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–15: Teorema Lagrange dan akibatnya</p><ol start="10"><li>Misalkan <span class="math inline">\(|G|=60\)</span>. Tentukan orde-orde subgrup sejati yang mungkin bagi <span class="math inline">\(G\)</span>.</li><li>Misalkan <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> subgrup sebuah grup dengan <span class="math inline">\(|H|=16\)</span> dan <span class="math inline">\(|K|=27\)</span>. Tentukan <span class="math inline">\(H\cap K\)</span>.</li><li>Hitung <span class="math inline">\(4^{50}\bmod13\)</span> dan <span class="math inline">\(6^{25}\bmod11\)</span> dengan <a class="xr" href="#aa-koset-lagrange/akibat-5-4" title="Akibat 5.4, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Kecil Fermat</a>.</li><li>Tunjukkan bahwa grup berorde 49 yang tidak siklik memiliki tepat delapan subgrup berorde 7.</li><li>Misalkan <span class="math inline">\(G\)</span> grup berorde <span class="math inline">\(pq\)</span> dengan <span class="math inline">\(p,q\)</span> prima. Tunjukkan bahwa setiap subgrup sejati <span class="math inline">\(G\)</span> siklik.</li><li>Tunjukkan bahwa <span class="math inline">\(A_4\)</span> tidak memiliki subgrup berorde 6 (kebalikan <a class="xr" href="#aa-koset-lagrange/teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a> tidak berlaku).</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Orbit dan stabilisator</p><ol start="16"><li>Untuk <span class="math inline">\(G=\{\varepsilon,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}\)</span>, tentukan <span class="math inline">\(\operatorname{orb}_G(1)\)</span> dan <span class="math inline">\(\operatorname{stab}_G(1)\)</span>, lalu periksa <a class="xr" href="#aa-koset-lagrange/teorema-5-5" title="Teorema 5.5, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Orbit–Stabilisator</a>.</li><li>Tentukan orde grup rotasi tetrahedron beraturan.</li><li>Tentukan orde grup rotasi oktahedron beraturan dengan memandangnya sebagai grup permutasi titik-titik sudutnya.</li><li>Untuk <span class="math inline">\(G=D_4\)</span> yang bekerja pada titik sudut persegi, tentukan orbit dan stabilisator titik sudut 1.</li><li>Misalkan <span class="math inline">\(G\)</span> grup permutasi pada <span class="math inline">\(S\)</span> dan <span class="math inline">\(i,j\)</span> berada dalam orbit yang sama. Tunjukkan bahwa <span class="math inline">\(|\operatorname{stab}_G(i)|=|\operatorname{stab}_G(j)|\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–27: Menentukan Koset</p>
+<ol start="21">
 <li><p>Misalkan <span class="math inline">\(H=\{0,\pm3,\pm6,\pm9,\dots\}\)</span>. Tentukan semua koset kiri <span class="math inline">\(H\)</span> di <span class="math inline">\(Z\)</span>. Tentukan pula apakah pasangan koset berikut sama: <span class="math inline">\(11+H\)</span> dan <span class="math inline">\(17+H\)</span>; <span class="math inline">\(-1+H\)</span> dan <span class="math inline">\(5+H\)</span>; <span class="math inline">\(7+H\)</span> dan <span class="math inline">\(23+H\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(H=\{0,\pm n,\pm2n,\pm3n,\dots\}\)</span> dengan <span class="math inline">\(n\)</span> bilangan bulat positif. Tentukan semua koset kiri <span class="math inline">\(H\)</span> di <span class="math inline">\(Z\)</span>. Ada berapa banyaknya?</p></li>
 <li><p>Tentukan semua koset kiri dari <span class="math inline">\(\{1,11\}\)</span> di <span class="math inline">\(U(30)\)</span>.</p></li>
@@ -303,8 +293,8 @@
 <li><p>Tentukan semua koset dari <span class="math inline">\(M_2(2Z)\)</span> di <span class="math inline">\(M_2(Z)\)</span> terhadap penjumlahan, dengan <span class="math inline">\(M_2(2Z)\)</span> himpunan matriks <span class="math inline">\(2\times2\)</span> yang semua entrinya genap.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 8–13: Sifat Koset</p>
-<ol start="8">
+<div class="box soal"><p class="lb">Soal 28–33: Sifat Koset</p>
+<ol start="28">
 <li><p>Misalkan <span class="math inline">\(a,b\in G\)</span> serta <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> subgrup dari <span class="math inline">\(G\)</span>. Jika <span class="math inline">\(aH=bK\)</span>, buktikan bahwa <span class="math inline">\(H=K\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> subgrup dari <span class="math inline">\(G\)</span>, dan <span class="math inline">\(g\in G\)</span>. Tunjukkan bahwa <span class="math inline">\(g(H\cap K)=gH\cap gK\)</span>.</p></li>
 <li><p>Berikan contoh grup <span class="math inline">\(G\)</span> serta subgrup <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> sehingga <span class="math inline">\(HK=\{hk\mid h\in H,\,k\in K\}\)</span> bukan subgrup dari <span class="math inline">\(G\)</span>.</p></li>
@@ -313,11 +303,11 @@
 <li><p>Misalkan <span class="math inline">\(H\le K\le G\)</span> dan <span class="math inline">\(G\)</span> berhingga. Buktikan bahwa <span class="math inline">\(|G:H|=|G:K||K:H|\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 14–21: Teorema Lagrange (1/4)</p>
-<ol start="14">
-<li><p>Misalkan <span class="math inline">\(|G|=60\)</span>. Berapa saja orde yang mungkin untuk subgrup dari <span class="math inline">\(G\)</span>?</p></li>
+<div class="box soal"><p class="lb">Soal 34–39: Teorema Lagrange (1/4)</p>
+<ol start="34">
+
 <li><p>Misalkan <span class="math inline">\(K&lt;H&lt;G\)</span>, <span class="math inline">\(|K|=42\)</span>, dan <span class="math inline">\(|G|=420\)</span>. Berapa saja kemungkinan <span class="math inline">\(|H|\)</span>?</p></li>
-<li><p>Misalkan <span class="math inline">\(|G|=pq\)</span> dengan <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span> prima. Buktikan bahwa setiap subgrup sejati dari <span class="math inline">\(G\)</span> siklik.</p></li>
+
 <li><p>Misalkan <span class="math inline">\(a\)</span> bilangan bulat yang relatif prima dengan <span class="math inline">\(n\)</span>. Buktikan bahwa <span class="math inline">\(a^{\phi(n)}\bmod n=1\)</span>.</p></li>
 <li><p>Hitunglah <span class="math inline">\(5^{15}\bmod7\)</span> dan <span class="math inline">\(7^{13}\bmod11\)</span>.</p></li>
 <li><p>Buktikan bahwa <span class="math inline">\(|U(n)|\)</span> genap untuk <span class="math inline">\(n&gt;2\)</span>.</p></li>
@@ -325,8 +315,8 @@
 <li><p>Misalkan <span class="math inline">\(H,K\le G\)</span> dengan <span class="math inline">\(|H|=12\)</span> dan <span class="math inline">\(|K|=35\)</span>. Tentukan <span class="math inline">\(|H\cap K|\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 22–27: Teorema Lagrange (2/4)</p>
-<ol start="22">
+<div class="box soal"><p class="lb">Soal 40–45: Teorema Lagrange (2/4)</p>
+<ol start="40">
 <li><p>Misalkan <span class="math inline">\(|G|=155\)</span>, serta <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> unsur bukan identitas yang ordenya berbeda. Buktikan bahwa satu-satunya subgrup <span class="math inline">\(G\)</span> yang memuat <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> adalah <span class="math inline">\(G\)</span> sendiri.</p></li>
 <li><p>Misalkan <span class="math inline">\(G\)</span> grup Abelian berorde ganjil. Tunjukkan bahwa hasil kali semua unsur <span class="math inline">\(G\)</span> adalah identitas.</p></li>
 <li><p>Misalkan <span class="math inline">\(G\)</span> grup dengan lebih dari satu unsur yang tidak mempunyai subgrup sejati taktrivial. Buktikan bahwa <span class="math inline">\(|G|\)</span> prima.</p></li>
@@ -335,8 +325,8 @@
 <li><p>Misalkan <span class="math inline">\(|G|=33\)</span>. Berapa saja orde yang mungkin untuk unsur <span class="math inline">\(G\)</span>? Tunjukkan bahwa <span class="math inline">\(G\)</span> mempunyai unsur berorde <span class="math inline">\(3\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 28–33: Teorema Lagrange (3/4)</p>
-<ol start="28">
+<div class="box soal"><p class="lb">Soal 46–51: Teorema Lagrange (3/4)</p>
+<ol start="46">
 <li><p>Dapatkah grup berorde <span class="math inline">\(55\)</span> mempunyai tepat <span class="math inline">\(20\)</span> unsur berorde <span class="math inline">\(11\)</span>?</p></li>
 <li><p>Suatu grup memuat unsur berorde <span class="math inline">\(1\)</span> sampai <span class="math inline">\(10\)</span>. Berapa orde terkecil yang mungkin untuk grup itu?</p></li>
 <li><p>Misalkan <span class="math inline">\(|G|=21\)</span> dan <span class="math inline">\(g\in G\)</span> memenuhi <span class="math inline">\(g^{14}=e\)</span>. Berapa saja kemungkinan <span class="math inline">\(|g|\)</span>?</p></li>
@@ -345,8 +335,8 @@
 <li><p>Misalkan <span class="math inline">\(|G|\)</span> ganjil. Tunjukkan bahwa untuk setiap <span class="math inline">\(a\in G\)</span>, persamaan <span class="math inline">\(x^2=a\)</span> mempunyai tepat satu solusi.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 34–41: Teorema Lagrange (4/4)</p>
-<ol start="34">
+<div class="box soal"><p class="lb">Soal 52–59: Teorema Lagrange (4/4)</p>
+<ol start="52">
 <li><p>Misalkan <span class="math inline">\(G\)</span> grup Abelian berhingga yang mempunyai paling sedikit tiga unsur berorde <span class="math inline">\(3\)</span>. Buktikan bahwa <span class="math inline">\(9\)</span> membagi <span class="math inline">\(|G|\)</span>.</p></li>
 <li><p>Buktikan bahwa grup berorde <span class="math inline">\(63\)</span> pasti mempunyai unsur berorde <span class="math inline">\(3\)</span>.</p></li>
 <li><p>Buktikan bahwa grup berorde <span class="math inline">\(12\)</span> pasti mempunyai unsur berorde <span class="math inline">\(2\)</span>.</p></li>
@@ -357,12 +347,14 @@
 <li><p>Misalkan <span class="math inline">\(|G|=n\)</span> dan <span class="math inline">\(k\)</span> relatif prima dengan <span class="math inline">\(n\)</span>. Tunjukkan bahwa pemetaan <span class="math inline">\(g\mapsto g^k\)</span> dari <span class="math inline">\(G\)</span> ke <span class="math inline">\(G\)</span> satu-satu.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 42–46: Orbit dan Stabilisator</p>
-<ol start="42">
+<div class="box soal"><p class="lb">Soal 60–64: Orbit dan Stabilisator</p>
+<ol start="60">
 <li><p>Misalkan <span class="math inline">\(G\)</span> grup permutasi pada himpunan <span class="math inline">\(X\)</span> dan <span class="math inline">\(a\in X\)</span>. Buktikan bahwa <span class="math inline">\(\mathrm{stab}(a)=\{\alpha\in G\mid\alpha(a)=a\}\)</span> subgrup dari <span class="math inline">\(G\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(G\)</span> grup permutasi pada himpunan <span class="math inline">\(S\)</span>. Buktikan bahwa orbit unsur-unsur <span class="math inline">\(S\)</span> mempartisi <span class="math inline">\(S\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline patah">\(G=\{(1),\allowbreak (12)(34),\allowbreak (1234)(56),\allowbreak (13)(24),\allowbreak (1432)(56),\allowbreak (56)(13),\allowbreak (14)(23),\allowbreak (24)(56)\}\)</span>. Tentukan orbit dan stabilisator dari <span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(5\)</span>.</p></li>
 <li><p>Hitunglah orde grup rotasi dari: (a) bidang empat beraturan, (b) bidang delapan beraturan, (c) bidang dua belas beraturan, (d) bidang dua puluh beraturan.</p></li>
-<li><p>Bola sepak mempunyai <span class="math inline">\(20\)</span> sisi segi enam dan <span class="math inline">\(12\)</span> sisi segi lima. Dengan <a class="xr" href="#aa-koset-lagrange/teorema-5-4" title="Teorema 5.4, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Orbit-Stabilisator</a>, jelaskan mengapa tidak ada simetri rotasi <span class="math inline">\(60^\circ\)</span> terhadap garis yang melalui pusat dua segi enam yang berhadapan.</p></li>
+<li><p>Bola sepak mempunyai <span class="math inline">\(20\)</span> sisi segi enam dan <span class="math inline">\(12\)</span> sisi segi lima. Dengan Teorema Orbit-Stabilisator, jelaskan mengapa tidak ada simetri rotasi <span class="math inline">\(60^\circ\)</span> terhadap garis yang melalui pusat dua segi enam yang berhadapan.</p></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Bab 7.</p>
+<!--gabung-->

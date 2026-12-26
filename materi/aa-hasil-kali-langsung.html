@@ -7,11 +7,7 @@
 </div>
 <p>Pada setiap komponen dipakai operasi grup yang bersangkutan. Mudah diperiksa bahwa hasil kali ini grup: identitasnya <span class="math inline">\((e_1,\dots,e_n)\)</span> dan invers <span class="math inline">\((g_1,\dots,g_n)\)</span> adalah <span class="math inline">\((g_1^{-1},\dots,g_n^{-1})\)</span>. Ordenya <span class="math inline">\(|G_1|\cdot|G_2|\cdots|G_n|\)</span>.</p>
 <div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
-<p>Tuliskan unsur-unsur <span class="math inline">\(U(8)\oplus\mathbb Z_2\)</span> dan hitung <span class="math inline">\((3,1)(5,1)\)</span>. Tunjukkan pula bahwa <span class="math inline">\(\mathbb Z_2\oplus\mathbb Z_2\)</span> tidak siklik.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p><span class="math inline">\(U(8)\oplus\mathbb Z_2\)</span> memiliki delapan unsur <span class="math inline">\((a,b)\)</span> dengan <span class="math inline">\(a\in\{1,3,5,7\}\)</span> dan <span class="math inline">\(b\in\{0,1\}\)</span>. Dengan perkalian modulo 8 pada komponen pertama dan penjumlahan modulo 2 pada komponen kedua, <span class="math inline">\((3,1)(5,1)=(15\bmod8,\,1+1\bmod2)=(7,0)\)</span>.</p>
-<p>Unsur-unsur <span class="math inline">\(\mathbb Z_2\oplus\mathbb Z_2\)</span> adalah <span class="math inline">\((0,0),(1,0),(0,1),(1,1)\)</span>, dan setiap unsur tak nol berorde 2. Tidak ada unsur berorde 4, sehingga grup ini tidak siklik. Grup ini disebut <b>grup-4 Klein</b>.</p>
-</details>
+<p><span class="math inline">\(U(8)\oplus U(10)\)</span> berorde <span class="math inline">\(4\cdot4=16\)</span>. Di grup ini, <span class="math inline">\((3,7)(7,9)=(21\bmod8,\,63\bmod10)=(5,3)\)</span>.</p>
 </div>
 <h2>Sifat-Sifat Hasil Kali Langsung</h2>
 <p class="lead">Orde sebuah unsur di hasil kali langsung adalah KPK orde komponen-komponennya.</p>
@@ -22,9 +18,13 @@
 <p><i>Bukti.</i> <span class="math inline">\((g_1,\dots,g_n)^k\)</span> adalah identitas jika dan hanya jika <span class="math inline">\(g_i^k=e_i\)</span> untuk setiap <span class="math inline">\(i\)</span>, yaitu jika dan hanya jika setiap <span class="math inline">\(|g_i|\)</span> membagi <span class="math inline">\(k\)</span>. Bilangan positif terkecil seperti itu adalah KPK-nya.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
-<p>Tentukan banyaknya unsur berorde 5 di <span class="math inline">\(\mathbb Z_{25}\oplus\mathbb Z_5\)</span>, dan banyaknya subgrup siklik berorde 5.</p>
+<p>Tentukan banyaknya unsur berorde <span class="math inline">\(5\)</span> di <span class="math inline">\(Z_{25}\oplus Z_5\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Unsur <span class="math inline">\((a,b)\)</span> berorde 5 jika <span class="math inline">\(\operatorname{KPK}(|a|,|b|)=5\)</span>, dengan <span class="math inline">\(|a|\in\{1,5,25\}\)</span> dan <span class="math inline">\(|b|\in\{1,5\}\)</span>. Kasusnya: <span class="math inline">\(|a|=5,|b|=1\)</span> (4 unsur), <span class="math inline">\(|a|=1,|b|=5\)</span> (4 unsur), <span class="math inline">\(|a|=5,|b|=5\)</span> (<span class="math inline">\(4\cdot4=16\)</span> unsur). Jumlahnya 24 unsur. Setiap subgrup siklik berorde 5 memuat <span class="math inline">\(\phi(5)=4\)</span> unsur berorde 5, sehingga ada <span class="math inline">\(24/4=6\)</span> subgrup siklik berorde 5.</p>
+<p>Diperlukan <span class="math inline">\(\operatorname{lcm}(|a|,|b|)=5\)</span>. Ada dua kemungkinan yang terpisah.</p>
+<ul>
+<li><p><span class="math inline">\(|a|=5\)</span> dan <span class="math inline">\(|b|=1\)</span> atau <span class="math inline">\(5\)</span>: ada <span class="math inline">\(4\cdot5=20\)</span> unsur, dengan <span class="math inline">\(a\in\{5,10,15,20\}\)</span>.</p></li>
+<li><p><span class="math inline">\(|a|=1\)</span> dan <span class="math inline">\(|b|=5\)</span>: ada <span class="math inline">\(1\cdot4=4\)</span> unsur. Jadi, totalnya <span class="math inline">\(20+4=24\)</span> unsur.</p></li>
+</ul>
 </details>
 </div>
 <div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Kriteria hasil kali langsung siklik)</p>
@@ -35,10 +35,22 @@
 </div>
 <p>Teorema ini memungkinkan kita mengenali grup yang isomorfik walaupun tampak berbeda. Misalnya <span class="math inline">\(\mathbb Z_2\oplus\mathbb Z_3\oplus\mathbb Z_5\cong\mathbb Z_{30}\)</span> dan <span class="math inline">\(\mathbb Z_{12}\oplus\mathbb Z_5\cong\mathbb Z_{60}\cong\mathbb Z_4\oplus\mathbb Z_3\oplus\mathbb Z_5\)</span>, tetapi <span class="math inline">\(\mathbb Z_6\oplus\mathbb Z_{10}\not\cong\mathbb Z_{60}\)</span> karena <span class="math inline">\(\gcd(6,10)=2\)</span>.</p>
 <div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
-<p>Tunjukkan bahwa <span class="math inline">\(\mathbb Z\oplus\mathbb Z\)</span> tidak siklik, dan tentukan subgrup yang dibangun oleh <span class="math inline">\((2,0)\)</span> dan <span class="math inline">\((0,3)\)</span>.</p>
+<p><span class="math inline">\(Z_2\oplus Z_3=\langle (1,1)\rangle\)</span> siklik, sedangkan <span class="math inline">\(Z_2\oplus Z_2\)</span> tidak siklik.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
+<p>Misalkan <span class="math inline">\(G=Z_8\oplus Z_4\)</span> dan <span class="math inline">\(H=\langle (2,2)\rangle\)</span>. Apakah <span class="math inline">\(G/H\)</span> siklik? Tentukan orde terbesar unsurnya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Andaikan <span class="math inline">\(\mathbb Z\oplus\mathbb Z=\langle(a,b)\rangle\)</span>. Maka <span class="math inline">\((1,0)=k(a,b)\)</span> dan <span class="math inline">\((0,1)=m(a,b)\)</span> untuk suatu <span class="math inline">\(k,m\)</span>. Dari <span class="math inline">\(ka=1\)</span> diperoleh <span class="math inline">\(a=\pm1\)</span>, dan dari <span class="math inline">\(mb=1\)</span> diperoleh <span class="math inline">\(b=\pm1\)</span>; tetapi <span class="math inline">\(kb=0\)</span> memaksa <span class="math inline">\(k=0\)</span>, bertentangan dengan <span class="math inline">\(ka=1\)</span>. Subgrup yang dibangun oleh <span class="math inline">\((2,0)\)</span> dan <span class="math inline">\((0,3)\)</span> adalah <span class="math inline">\(\{(2s,3t):s,t\in\mathbb Z\}=2\mathbb Z\oplus3\mathbb Z\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(H=\{(0,0),(2,2),(4,0),(6,2)\}\)</span>. Jadi, <span class="math inline">\(|G/H|=\frac{32}{4}=8\)</span>.</p></li>
+<li><p>Untuk sembarang <span class="math inline">\((a,b)\)</span>, <span class="math inline">\(4\bigl((a,b)+H\bigr)=(4a,4b)+H=(4a,0)+H\)</span>. Unsur ini <span class="math inline">\((0,0)+H\)</span> jika <span class="math inline">\(a\)</span> genap dan <span class="math inline">\((4,0)+H\)</span> jika <span class="math inline">\(a\)</span> ganjil. Keduanya sama dengan <span class="math inline">\(H\)</span>.</p></li>
+<li><p>Jadi, orde setiap unsur <span class="math inline">\(G/H\)</span> membagi <span class="math inline">\(4\)</span>, sehingga <span class="math inline">\(G/H\)</span> <strong>tidak siklik</strong>.</p></li>
+<li><p><span class="math inline">\(2\bigl((1,0)+H\bigr)=(2,0)+H\ne H\)</span>. Jadi, <span class="math inline">\((1,0)+H\)</span> berorde <span class="math inline">\(4\)</span>.</p></li>
+</ul>
+<p>Grup Abelian berorde <span class="math inline">\(8\)</span> pada dasarnya hanya <span class="math inline">\(Z_8\)</span>, <span class="math inline">\(Z_4\oplus Z_2\)</span>, dan <span class="math inline">\(Z_2\oplus Z_2\oplus Z_2\)</span>. Dari kedua hasil di atas, <span class="math inline">\(G/H\)</span> sama bentuknya dengan <span class="math inline">\(Z_4\oplus Z_2\)</span>.</p>
 </details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
+<p><span class="math inline">\(Z_2\oplus Z_3\approx Z_6\)</span>, tetapi <span class="math inline">\(Z_2\oplus Z_2\not\approx Z_4\)</span>. Selain itu, <span class="math inline">\(U(105)\approx U(7)\oplus U(15)\)</span>.</p>
 </div>
 <h2>Grup Unit Modulo <span class="math inline">\(n\)</span> sebagai Hasil Kali Langsung</h2>
 <p class="lead">Grup <span class="math inline">\(U(n)\)</span> dapat diuraikan menurut faktorisasi prima <span class="math inline">\(n\)</span>.</p>
@@ -49,7 +61,7 @@
 </div>
 <p>Isomorfisme pertama diberikan oleh <span class="math inline">\(x\mapsto(x\bmod s,\,x\bmod t)\)</span>; Teorema Sisa Cina menjamin bahwa fungsi ini bijektif. Bersama hasil-hasil teori bilangan berikut, teorema ini menguraikan setiap <span class="math inline">\(U(n)\)</span> menjadi hasil kali langsung grup siklik:
 <span class="math display">\[U(2)\cong\{0\},\quad U(4)\cong\mathbb Z_2,\quad U(2^m)\cong\mathbb Z_2\oplus\mathbb Z_{2^{m-2}}\ (m\ge3),\quad U(p^m)\cong\mathbb Z_{p^m-p^{m-1}}\ (p\text{ prima ganjil}).\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
+<div class="box ex"><p class="lb" id="contoh-9-6">Contoh 9.6</p>
 <p>Uraikan <span class="math inline">\(U(180)\)</span> dan <span class="math inline">\(U(1200)\)</span> sebagai hasil kali langsung grup siklik, lalu tentukan orde unsur terbesar di masing-masing grup.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(180=4\cdot9\cdot5\)</span>, sehingga <span class="math inline">\(U(180)\cong U(4)\oplus U(9)\oplus U(5)\cong\mathbb Z_2\oplus\mathbb Z_6\oplus\mathbb Z_4\)</span>, berorde 48, dengan orde unsur terbesar <span class="math inline">\(\operatorname{KPK}(2,6,4)=12\)</span>.</p>
@@ -57,7 +69,7 @@
 </details>
 </div>
 <p>Hasil kali langsung juga memiliki penerapan praktis. Sistem kriptografi kunci publik RSA, misalnya, bekerja di <span class="math inline">\(U(n)\)</span> dengan <span class="math inline">\(n=pq\)</span> hasil kali dua bilangan prima besar. Keamanannya bertumpu pada fakta bahwa menghitung <span class="math inline">\(|U(n)|=(p-1)(q-1)\)</span> praktis mustahil tanpa mengetahui <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span>, padahal faktorisasi bilangan sebesar itu sangat sulit.</p>
-<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
+<div class="box ex"><p class="lb" id="contoh-9-7">Contoh 9.7</p>
 <p>Dalam skema RSA mini, dipilih <span class="math inline">\(p=5\)</span>, <span class="math inline">\(q=11\)</span>, sehingga <span class="math inline">\(n=55\)</span> dan <span class="math inline">\(|U(55)|=40\)</span>. Kunci publik <span class="math inline">\(e=3\)</span>. Tentukan kunci privat <span class="math inline">\(d\)</span>, lalu enkripsi pesan <span class="math inline">\(M=2\)</span> dan periksa dekripsinya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Kunci privat <span class="math inline">\(d\)</span> memenuhi <span class="math inline">\(3d\equiv1\pmod{40}\)</span>, sehingga <span class="math inline">\(d=27\)</span> (<span class="math inline">\(81=2\cdot40+1\)</span>). Enkripsi: <span class="math inline">\(C=2^3=8\)</span>. Dekripsi: <span class="math inline">\(8^{27}\bmod55\)</span>. Karena <span class="math inline">\(8^2=64\equiv9\)</span>, <span class="math inline">\(8^4\equiv81\equiv26\)</span>, <span class="math inline">\(8^8\equiv676\equiv16\)</span>, <span class="math inline">\(8^{16}\equiv256\equiv36\)</span>, dan <span class="math inline">\(27=16+8+2+1\)</span>, diperoleh <span class="math inline">\(8^{27}\equiv36\cdot16\cdot9\cdot8\)</span>. Hitung bertahap: <span class="math inline">\(36\cdot16=576\equiv26\)</span>, <span class="math inline">\(26\cdot9=234\equiv14\)</span>, <span class="math inline">\(14\cdot8=112\equiv2\)</span>. Pesan asli <span class="math inline">\(M=2\)</span> diperoleh kembali.</p>
@@ -74,22 +86,46 @@
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk <span class="math inline">\(h\in H\)</span> dan <span class="math inline">\(k\in K\)</span>, unsur <span class="math inline">\(hkh^{-1}k^{-1}\)</span> berada di <span class="math inline">\(K\)</span> (karena <span class="math inline">\(K\)</span> normal) dan di <span class="math inline">\(H\)</span> (karena <span class="math inline">\(H\)</span> normal), sehingga sama dengan <span class="math inline">\(e\)</span> dan <span class="math inline">\(hk=kh\)</span>. Setiap unsur <span class="math inline">\(G\)</span> dapat ditulis secara tunggal sebagai <span class="math inline">\(hk\)</span>: jika <span class="math inline">\(hk=h'k'\)</span>, maka <span class="math inline">\(h'^{-1}h=k'k^{-1}\in H\cap K=\{e\}\)</span>. Fungsi <span class="math inline">\(hk\mapsto(h,k)\)</span> bijektif, dan karena <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> saling komutatif, <span class="math inline">\((hk)(h'k')=(hh')(kk')\mapsto(hh',kk')\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-9-6">Contoh 9.6</p>
+<div class="box ex"><p class="lb" id="contoh-9-8">Contoh 9.8</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\mathbb Z_{12}=\langle3\rangle\times\langle4\rangle\)</span>, dan bahwa <span class="math inline">\(D_6=\langle R_{60}\rangle\times\{R_0,H\}\)</span> tidak berlaku, tetapi <span class="math inline">\(D_6=\langle R_{120},H\rangle\times\{R_0,R_{180}\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\langle3\rangle=\{0,3,6,9\}\)</span> dan <span class="math inline">\(\langle4\rangle=\{0,4,8\}\)</span> normal (grup abelian), irisannya <span class="math inline">\(\{0\}\)</span>, dan <span class="math inline">\(|\langle3\rangle+\langle4\rangle|=4\cdot3/1=12\)</span>. Jadi <span class="math inline">\(\mathbb Z_{12}=\langle3\rangle\times\langle4\rangle\cong\mathbb Z_4\oplus\mathbb Z_3\)</span>.</p>
 <p><span class="math inline">\(\{R_0,H\}\)</span> tidak normal di <span class="math inline">\(D_6\)</span> (lihat <a class="xr" href="#aa-subgrup-normal" title="Aljabar Abstrak I, Bab 6: Subgrup Normal dan Grup Faktor">bab Subgrup Normal dan Grup Faktor</a>), sehingga penguraian pertama tidak memenuhi definisi. Untuk penguraian kedua, <span class="math inline">\(K=\langle R_{120},H\rangle\)</span> berorde 6 dan berindeks 2, sehingga normal; <span class="math inline">\(\{R_0,R_{180}\}=Z(D_6)\)</span> normal; irisannya trivial karena <span class="math inline">\(R_{180}\notin K\)</span>; dan hasil kalinya berorde <span class="math inline">\(6\cdot2=12\)</span>. Jadi <span class="math inline">\(D_6\cong D_3\oplus\mathbb Z_2\)</span>.</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-9-7">Contoh 9.7</p>
+<div class="box ex"><p class="lb" id="contoh-9-9">Contoh 9.9</p>
 <p>Tunjukkan bahwa tidak ada homomorfisme dari <span class="math inline">\(\mathbb Z_{16}\oplus\mathbb Z_2\)</span> pada <span class="math inline">\(\mathbb Z_4\oplus\mathbb Z_4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Andaikan <span class="math inline">\(\phi\)</span> homomorfisme pada. Maka <span class="math inline">\(|\operatorname{Ker}\phi|=32/16=2\)</span>, dan menurut Teorema Isomorfisme Pertama <span class="math inline">\((\mathbb Z_{16}\oplus\mathbb Z_2)/\operatorname{Ker}\phi\cong\mathbb Z_4\oplus\mathbb Z_4\)</span>. Unsur <span class="math inline">\((1,0)\)</span> berorde 16, sehingga bayangannya membangun subgrup siklik grup faktor, dan grup faktor itu memuat koset <span class="math inline">\((1,0)+\operatorname{Ker}\phi\)</span> yang berorde paling sedikit <span class="math inline">\(16/2=8\)</span>. Padahal orde unsur terbesar di <span class="math inline">\(\mathbb Z_4\oplus\mathbb Z_4\)</span> adalah 4. Kontradiksi.</p>
+<p>Andaikan <span class="math inline">\(\phi\)</span> homomorfisme pada. Maka <span class="math inline">\(|\operatorname{Ker}\phi|=32/16=2\)</span>, dan menurut <a class="xr" href="#aa-homomorfisme/teorema-8-3" title="Teorema 8.3, Aljabar Abstrak I, Bab 8: Homomorfisme">Teorema Isomorfisme Pertama</a> <span class="math inline">\((\mathbb Z_{16}\oplus\mathbb Z_2)/\operatorname{Ker}\phi\cong\mathbb Z_4\oplus\mathbb Z_4\)</span>. Unsur <span class="math inline">\((1,0)\)</span> berorde 16, sehingga bayangannya membangun subgrup siklik grup faktor, dan grup faktor itu memuat koset <span class="math inline">\((1,0)+\operatorname{Ker}\phi\)</span> yang berorde paling sedikit <span class="math inline">\(16/2=8\)</span>. Padahal orde unsur terbesar di <span class="math inline">\(\mathbb Z_4\oplus\mathbb Z_4\)</span> adalah 4. Kontradiksi.</p>
 </details>
 </div>
 <h2>Latihan</h2>
-<p class="lead">Dua puluh soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<p class="lead">Sebanyak 33 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
 <div class="box soal"><p class="lb">Soal 1–10: Hasil kali langsung eksternal</p><ol start="1"><li>Tentukan orde <span class="math inline">\((3,4,2)\)</span> di <span class="math inline">\(\mathbb Z_{12}\oplus\mathbb Z_{18}\oplus\mathbb Z_6\)</span>.</li><li>Tentukan banyaknya unsur berorde 6 dan banyaknya subgrup siklik berorde 6 di <span class="math inline">\(\mathbb Z_{12}\oplus\mathbb Z_{9}\)</span>.</li><li>Tentukan mana di antara grup berikut yang isomorfik: <span class="math inline">\(\mathbb Z_{36}\)</span>, <span class="math inline">\(\mathbb Z_4\oplus\mathbb Z_9\)</span>, <span class="math inline">\(\mathbb Z_6\oplus\mathbb Z_6\)</span>, <span class="math inline">\(\mathbb Z_2\oplus\mathbb Z_{18}\)</span>.</li><li>Tentukan semua bilangan bulat positif <span class="math inline">\(m\)</span> sehingga <span class="math inline">\(\mathbb Z_m\oplus\mathbb Z_{20}\)</span> siklik.</li><li>Tunjukkan bahwa <span class="math inline">\(D_4\not\cong\mathbb Z_2\oplus\mathbb Z_4\)</span>, walaupun keduanya berorde 8.</li><li>Tuliskan orde setiap unsur <span class="math inline">\(\mathbb Z_2\oplus\mathbb Z_4\)</span>, dan tentukan banyaknya unsur berorde 4.</li><li>Tunjukkan bahwa <span class="math inline">\(G\oplus H\)</span> abelian jika dan hanya jika <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> abelian, dan bahwa <span class="math inline">\(G\oplus H\cong H\oplus G\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\mathbb Z_3\oplus\mathbb Z_3\)</span> memiliki tepat empat subgrup berorde 3.</li><li>Tentukan orde unsur terbesar di <span class="math inline">\(S_3\oplus\mathbb Z_4\)</span>.</li><li>Tentukan semua subgrup berorde 4 di <span class="math inline">\(\mathbb Z_4\oplus\mathbb Z_2\)</span>, dan tentukan mana yang siklik.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 11–15: Grup <span class="math inline">\(U(n)\)</span></p><ol start="11"><li>Uraikan <span class="math inline">\(U(24)\)</span>, <span class="math inline">\(U(64)\)</span>, dan <span class="math inline">\(U(225)\)</span> sebagai hasil kali langsung grup siklik.</li><li>Tentukan orde unsur terbesar di <span class="math inline">\(U(900)\)</span>.</li><li>Dalam skema RSA dengan <span class="math inline">\(n=77\)</span> dan kunci publik <span class="math inline">\(e=7\)</span>, tentukan kunci privat <span class="math inline">\(d\)</span>, lalu enkripsi pesan <span class="math inline">\(M=3\)</span>.</li><li>Tentukan apakah <span class="math inline">\(U(105)\)</span> dan <span class="math inline">\(U(140)\)</span> isomorfik.</li><li>Tunjukkan bahwa <span class="math inline">\(U(15)\cong\mathbb Z_2\oplus\mathbb Z_4\)</span>, dan tuliskan sebuah isomorfisme secara eksplisit.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 16–20: Hasil kali langsung internal</p><ol start="16"><li>Tunjukkan bahwa <span class="math inline">\(\mathbb Z_{30}=\langle6\rangle\times\langle10\rangle\times\langle15\rangle\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(U(28)=\langle3\rangle\times\langle13\rangle\)</span>, dan tentukan grup hasil kali langsung eksternal yang isomorfik dengannya.</li><li>Tunjukkan bahwa <span class="math inline">\(S_3\)</span> bukan hasil kali langsung internal dua subgrup sejatinya.</li><li>Misalkan <span class="math inline">\(G=H\times K\)</span>. Tunjukkan bahwa <span class="math inline">\(G/H\cong K\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\mathbb Z_{15}=\langle3\rangle\times\langle5\rangle\)</span>, dan tentukan grup hasil kali langsung eksternal yang isomorfik dengannya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–27: Hasil Kali Langsung Eksternal</p>
+<ol start="21">
+
+<li><p>Buktikan bahwa <span class="math inline">\(Z\oplus Z\)</span> tidak siklik.</p></li>
+<li><p>Berikan contoh grup berorde <span class="math inline">\(12\)</span> yang mempunyai lebih dari satu subgrup berorde <span class="math inline">\(6\)</span>.</p></li>
+<li><p>Berapa banyak unsur berorde <span class="math inline">\(9\)</span> di <span class="math inline">\(Z_3\oplus Z_9\)</span>? Berapa banyak unsur berorde <span class="math inline">\(4\)</span> di <span class="math inline">\(Z_4\oplus Z_4\)</span>?</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(G\oplus H\)</span> siklik, maka <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> siklik.</p></li>
+<li><p>Tentukan subgrup siklik berorde <span class="math inline">\(12\)</span> dan subgrup tidak siklik berorde <span class="math inline">\(12\)</span> di <span class="math inline">\(Z_{40}\oplus Z_{30}\)</span>.</p></li>
+<li><p>Tentukan banyaknya unsur berorde <span class="math inline">\(15\)</span> dan banyaknya subgrup siklik berorde <span class="math inline">\(15\)</span> di <span class="math inline">\(Z_{30}\oplus Z_{20}\)</span>.</p></li>
+<li><p>Berapa orde subgrup siklik terbesar di <span class="math inline">\(Z_6\oplus Z_{10}\oplus Z_{15}\)</span>?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 28–33: Isomorfisma dan Hasil Kali Langsung</p>
+<ol start="28">
+<li><p>Buktikan bahwa <span class="math inline">\(Z_8\oplus Z_2\)</span> tidak isomorfik dengan <span class="math inline">\(Z_4\oplus Z_4\)</span>. Apakah <span class="math inline">\(Z_3\oplus Z_9\approx Z_{27}\)</span>?</p></li>
+
+<li><p>Berikan empat contoh grup berorde <span class="math inline">\(12\)</span> yang tidak saling isomorfik, beserta alasannya.</p></li>
+<li><p>Grup <span class="math inline">\(D_n\)</span> mempunyai subgrup berorde <span class="math inline">\(n\)</span> yang berisi rotasi dan subgrup berorde <span class="math inline">\(2\)</span>. Mengapa <span class="math inline">\(D_n\)</span> tidak isomorfik dengan hasil kali langsung eksternal kedua subgrup itu?</p></li>
+<li><p>Grup <span class="math inline">\(S_3\oplus Z_2\)</span> isomorfik dengan salah satu dari <span class="math inline">\(Z_{12}\)</span>, <span class="math inline">\(Z_6\oplus Z_2\)</span>, <span class="math inline">\(A_4\)</span>, atau <span class="math inline">\(D_6\)</span>. Tentukan yang mana dengan eliminasi.</p></li>
+<li><p>Apakah <span class="math inline">\(U(40)\oplus Z_6\)</span> isomorfik dengan <span class="math inline">\(U(72)\oplus Z_4\)</span>?</p></li>
+<li><p>Apakah <span class="math inline">\(Z_{10}\oplus Z_{12}\oplus Z_6\approx Z_{60}\oplus Z_6\oplus Z_2\)</span>? Apakah <span class="math inline">\(Z_{10}\oplus Z_{12}\oplus Z_6\approx Z_{15}\oplus Z_4\oplus Z_{12}\)</span>?</p></li>
+</ol>
+</div>
 <p class="note">Soal tambahan dapat ditemukan pada buku J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Bab 8 dan Bab 9.</p>
+<!--gabung-->

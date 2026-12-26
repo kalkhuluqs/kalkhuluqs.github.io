@@ -1,12 +1,12 @@
-<p class="intro">Kombinasi linear, himpunan yang merentang, dan kebebasan linear adalah tiga gagasan yang menjadi dasar basis dan dimensi.</p>
-<h2>Kombinasi Linear</h2>
-<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Kombinasi Linear)</p><p>Vektor <span class="math inline">\(\mathbf{w}\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <em>kombinasi linear</em> dari vektor-vektor <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\)</span> di <span class="math inline">\(V\)</span> jika <span class="math inline">\(\mathbf{w}\)</span> dapat dinyatakan dalam bentuk <span class="math display">\[\mathbf{w}=k_1\mathbf{v}_1+k_2\mathbf{v}_2+\dots+k_r\mathbf{v}_r\]</span> untuk suatu skalar <span class="math inline">\(k_1,k_2,\dots,k_r\)</span>. Skalar-skalar ini disebut <em>koefisien</em> kombinasi linear tersebut.</p>
+<p class="intro">Dari beberapa vektor dapat dibentuk vektor baru dengan menjumlahkan kelipatan-kelipatannya. Himpunan semua vektor yang terbentuk dengan cara ini selalu merupakan subruang, yang disebut rentang. Pertanyaan alami berikutnya adalah apakah ada vektor yang berlebihan, yaitu yang sudah dapat dibentuk dari vektor lainnya. Bab ini membahas kombinasi linear, rentang, dan kebebasan linear.</p>
+<h2>Kombinasi Linear dan Rentang</h2>
+<p class="lead">Rentang sekumpulan vektor adalah subruang terkecil yang memuat semua vektor tersebut.</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Kombinasi linear)</p>
+<p>Vektor <span class="math inline">\(\mathbf w\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <b>kombinasi linear</b> dari <span class="math inline">\(\mathbf w_1,\mathbf w_2,\dots,\mathbf w_r\)</span> jika ada skalar <span class="math inline">\(k_1,\dots,k_r\)</span> dengan
+<span class="math display">\[\mathbf w=k_1\mathbf w_1+k_2\mathbf w_2+\dots+k_r\mathbf w_r.\]</span>
+Skalar-skalar ini disebut <b>koefisien</b> kombinasi linear.</p>
 </div>
-<ul>
-<li><p>Jika <span class="math inline">\(r=1\)</span>, maka <span class="math inline">\(\mathbf{w}=k_1\mathbf{v}_1\)</span>, yaitu kelipatan skalar dari <span class="math inline">\(\mathbf{v}_1\)</span>.</p></li>
-<li><p>Setiap vektor <span class="math inline">\((a,b,c)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span> adalah kombinasi linear dari <span class="math inline">\(\mathbf{i}=(1,0,0)\)</span>, <span class="math inline">\(\mathbf{j}=(0,1,0)\)</span>, dan <span class="math inline">\(\mathbf{k}=(0,0,1)\)</span>, karena <span class="math display">\[(a,b,c)=a(1,0,0)+b(0,1,0)+c(0,0,1)=a\mathbf{i}+b\mathbf{j}+c\mathbf{k}.\]</span></p></li>
-</ul>
-<h3>Tafsiran Geometris di <span class="math inline">\(\mathbb{R}^2\)</span></h3>
+<h3>Tafsiran Geometris di \(\mathbb{R}^2\)</h3>
 <p>Misalkan <span class="math inline">\(\mathbf{v}_1=(2,1)\)</span> dan <span class="math inline">\(\mathbf{v}_2=(-1,1)\)</span>.</p>
 <ul>
 <li><p>Vektor <span class="math inline">\(\mathbf{w}=2\mathbf{v}_1+\mathbf{v}_2=(3,3)\)</span> dicapai dengan melangkah dua kali sepanjang <span class="math inline">\(\mathbf{v}_1\)</span>, lalu satu kali sepanjang <span class="math inline">\(\mathbf{v}_2\)</span>.</p></li>
@@ -14,14 +14,16 @@
 <li><p>Dengan koefisien real, <strong>setiap</strong> titik pada bidang dapat dicapai.</p></li>
 </ul>
 <figure class="tzf"><img class="tz" width="257" src="fig/pal05-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Memeriksa Kombinasi Linear: Contoh 1</h3>
-<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p><p>Diketahui <span class="math inline">\(\mathbf{u}=(1,2,-1)\)</span> dan <span class="math inline">\(\mathbf{v}=(6,4,2)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span>. Tunjukkan bahwa <span class="math inline">\(\mathbf{w}=(9,2,7)\)</span> adalah kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
+<p>Diketahui <span class="math inline">\(\mathbf{u}=(1,2,-1)\)</span> dan <span class="math inline">\(\mathbf{v}=(6,4,2)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span>. Tunjukkan bahwa <span class="math inline">\(\mathbf{w}=(9,2,7)\)</span> adalah kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Cari skalar <span class="math inline">\(k_1\)</span> dan <span class="math inline">\(k_2\)</span> sehingga <span class="math inline">\(\mathbf{w}=k_1\mathbf{u}+k_2\mathbf{v}\)</span>, yaitu <span class="math display">\[(9,2,7)=(k_1+6k_2,\;2k_1+4k_2,\;-k_1+2k_2).\]</span> Komponen yang bersesuaian disamakan: <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} k_1&amp;{}+6k_2&amp; {=} &amp;9\\ 2k_1&amp;{}+4k_2&amp; {=} &amp;2\\ -k_1&amp;{}+2k_2&amp; {=} &amp;7\end{array}}\qquad
       \left(\begin{array}{rr|r} 1&amp;6&amp;9\\ 2&amp;4&amp;2\\ -1&amp;2&amp;7\end{array}\right)\longrightarrow\left(\begin{array}{rr|r} 1&amp;0&amp;-3\\ 0&amp;1&amp;2\\ 0&amp;0&amp;0\end{array}\right)\]</span> Jadi, <span class="math inline">\(k_1=-3\)</span> dan <span class="math inline">\(k_2=2\)</span>, sehingga <span class="math inline">\(\mathbf{w}=-3\mathbf{u}+2\mathbf{v}\)</span>.</p>
-<h3>Memeriksa Kombinasi Linear: Contoh 2</h3>
-<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p><p>Dengan <span class="math inline">\(\mathbf{u}=(1,2,-1)\)</span> dan <span class="math inline">\(\mathbf{v}=(6,4,2)\)</span>, apakah <span class="math inline">\(\mathbf{w}&#39;=(4,-1,8)\)</span> kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
+<p>Dengan <span class="math inline">\(\mathbf{u}=(1,2,-1)\)</span> dan <span class="math inline">\(\mathbf{v}=(6,4,2)\)</span>, apakah <span class="math inline">\(\mathbf{w}&#39;=(4,-1,8)\)</span> kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\((4,-1,8)=k_1(1,2,-1)+k_2(6,4,2)\)</span> ekuivalen dengan SPL <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} k_1&amp;{}+6k_2&amp; {=} &amp;4\\ 2k_1&amp;{}+4k_2&amp; {=} &amp;-1\\ -k_1&amp;{}+2k_2&amp; {=} &amp;8\end{array}}\qquad
       \left(\begin{array}{rr|r} 1&amp;6&amp;4\\ 2&amp;4&amp;-1\\ -1&amp;2&amp;8\end{array}\right)
       \;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
@@ -32,44 +34,39 @@
 <li><p>Baris terakhir menyatakan <span class="math inline">\(0=3\)</span>, sehingga SPL tidak konsisten.</p></li>
 <li><p>Tidak ada <span class="math inline">\(k_1\)</span> dan <span class="math inline">\(k_2\)</span> yang memenuhi. Jadi, <span class="math inline">\(\mathbf{w}&#39;\)</span> <strong>bukan</strong> kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>.</p></li>
 </ul>
-<h3>Memeriksa Kombinasi Linear: Contoh 3</h3>
-<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p><p>Diketahui <span class="math inline">\(\mathbf{u}=(1,2,3)\)</span> dan <span class="math inline">\(\mathbf{v}=(2,4,6)\)</span>. Apakah <span class="math inline">\(\mathbf{w}=(3,6,9)\)</span> kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
+<p>Diketahui <span class="math inline">\(\mathbf{u}=(1,2,3)\)</span> dan <span class="math inline">\(\mathbf{v}=(2,4,6)\)</span>. Apakah <span class="math inline">\(\mathbf{w}=(3,6,9)\)</span> kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\left(\begin{array}{rr|r} 1&amp;2&amp;3\\ 2&amp;4&amp;6\\ 3&amp;6&amp;9\end{array}\right)\longrightarrow\left(\begin{array}{rr|r} 1&amp;2&amp;3\\ 0&amp;0&amp;0\\ 0&amp;0&amp;0\end{array}\right)
       \qquad\Rightarrow\qquad k_1=3-2t,\quad k_2=t\]</span></p>
 <ul>
 <li><p>Ya, dengan <strong>tak hingga banyak</strong> pilihan koefisien. Misalnya, <span class="math inline">\(\mathbf{w}=3\mathbf{u}+0\mathbf{v}=\mathbf{u}+\mathbf{v}\)</span>.</p></li>
 </ul>
+</details>
+</div>
 <div class="box blk">
 <p><strong>Kesimpulan ketiga contoh</strong></p>
 <p><span class="math inline">\(\mathbf{w}\)</span> kombinasi linear dari <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_r\)</span> tepat ketika SPL dengan matriks yang diperluas <span class="math inline">\((\,\mathbf{v}_1\;\cdots\;\mathbf{v}_r\;|\;\mathbf{w}\,)\)</span> konsisten. Vektor-vektornya ditulis sebagai kolom.</p>
 </div>
-<h3>Kombinasi Linear Polinomial</h3>
-<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p><p>Nyatakan <span class="math inline">\(\mathbf{p}=3+5x+4x^2\)</span> sebagai kombinasi linear dari <span class="math inline">\(\mathbf{p}_1=1+x\)</span>, <span class="math inline">\(\mathbf{p}_2=x+x^2\)</span>, dan <span class="math inline">\(\mathbf{p}_3=1+x^2\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
+<p>Nyatakan <span class="math inline">\(\mathbf{p}=3+5x+4x^2\)</span> sebagai kombinasi linear dari <span class="math inline">\(\mathbf{p}_1=1+x\)</span>, <span class="math inline">\(\mathbf{p}_2=x+x^2\)</span>, dan <span class="math inline">\(\mathbf{p}_3=1+x^2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dari <span class="math inline">\(\mathbf{p}=k_1\mathbf{p}_1+k_2\mathbf{p}_2+k_3\mathbf{p}_3\)</span> diperoleh <span class="math display">\[3+5x+4x^2=(k_1+k_3)+(k_1+k_2)x+(k_2+k_3)x^2.\]</span> Koefisien <span class="math inline">\(1\)</span>, <span class="math inline">\(x\)</span>, dan <span class="math inline">\(x^2\)</span> di kedua ruas harus sama: <span class="math display">\[k_1+k_3=3,\qquad k_1+k_2=5,\qquad k_2+k_3=4.\]</span> Jumlah ketiganya memberikan <span class="math inline">\(k_1+k_2+k_3=6\)</span>, sehingga <span class="math inline">\(k_1=2\)</span>, <span class="math inline">\(k_2=3\)</span>, dan <span class="math inline">\(k_3=1\)</span>. Jadi, <span class="math display">\[\mathbf{p}=2\mathbf{p}_1+3\mathbf{p}_2+\mathbf{p}_3.\]</span></p>
-<h2>Himpunan yang Merentang</h2>
-<h3>Rentang Suatu Himpunan Vektor</h3>
-<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\}\)</span> himpunan tak kosong vektor-vektor di ruang vektor <span class="math inline">\(V\)</span>, dan <span class="math inline">\(W\)</span> himpunan semua kombinasi linear dari vektor-vektor di <span class="math inline">\(S\)</span>. Maka</p>
-<ol>
-<li><p><span class="math inline">\(W\)</span> subruang dari <span class="math inline">\(V\)</span>;</p></li>
-<li><p><span class="math inline">\(W\)</span> subruang terkecil yang memuat <span class="math inline">\(S\)</span>, yaitu setiap subruang yang memuat <span class="math inline">\(S\)</span> juga memuat <span class="math inline">\(W\)</span>.</p></li>
-</ol>
+</details>
 </div>
-<div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Merentang)</p><p>Subruang <span class="math inline">\(W\)</span> pada teorema tersebut disebut <em>ruang yang direntang</em> oleh <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\)</span>, dan vektor-vektor itu dikatakan <em>merentang</em> (<em>span</em>) <span class="math inline">\(W\)</span>. Notasinya <span class="math display">\[W=\operatorname{span}(S)\qquad\text{atau}\qquad W=\operatorname{span}\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\}.\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Rentang adalah subruang)</p>
+<p>Jika <span class="math inline">\(S=\{\mathbf w_1,\dots,\mathbf w_r\}\)</span> himpunan tak kosong di ruang vektor <span class="math inline">\(V\)</span>, maka himpunan <span class="math inline">\(W\)</span> semua kombinasi linear vektor-vektor <span class="math inline">\(S\)</span> adalah subruang <span class="math inline">\(V\)</span>. Lebih lanjut, <span class="math inline">\(W\)</span> adalah subruang terkecil yang memuat <span class="math inline">\(S\)</span>: setiap subruang yang memuat <span class="math inline">\(S\)</span> juga memuat <span class="math inline">\(W\)</span>.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i></p>
-<ul>
-<li><p>Misalkan <span class="math inline">\(\mathbf{u}=c_1\mathbf{v}_1+\dots+c_r\mathbf{v}_r\)</span> dan <span class="math inline">\(\mathbf{w}=d_1\mathbf{v}_1+\dots+d_r\mathbf{v}_r\)</span> di <span class="math inline">\(W\)</span>, dan <span class="math inline">\(k\)</span> skalar. Maka <span class="math display">\[\begin{aligned}
-                \mathbf{u}+\mathbf{w}&amp;=(c_1+d_1)\mathbf{v}_1+(c_2+d_2)\mathbf{v}_2+\dots+(c_r+d_r)\mathbf{v}_r,\\
-                k\mathbf{u}&amp;=(kc_1)\mathbf{v}_1+(kc_2)\mathbf{v}_2+\dots+(kc_r)\mathbf{v}_r.
-            
-\end{aligned}\]</span> Keduanya kombinasi linear dari <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_r\)</span>, sehingga berada di <span class="math inline">\(W\)</span>. Menurut <a class="xr" href="#al-ruang-vektor/teorema-4-2" title="Teorema 4.2, Aljabar Linear Elementer, Bab 4: Ruang Vektor dan Subruang">uji subruang</a>, <span class="math inline">\(W\)</span> subruang dari <span class="math inline">\(V\)</span>.</p></li>
-<li><p>Misalkan <span class="math inline">\(W&#39;\)</span> subruang dari <span class="math inline">\(V\)</span> yang memuat <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_r\)</span>. Karena <span class="math inline">\(W&#39;\)</span> tertutup terhadap penjumlahan dan perkalian skalar, <span class="math inline">\(W&#39;\)</span> memuat semua kombinasi linear dari <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_r\)</span>. Jadi, <span class="math inline">\(W&#39;\)</span> memuat <span class="math inline">\(W\)</span>.</p></li>
-</ul>
-
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(\mathbf u=\sum c_i\mathbf w_i\)</span> dan <span class="math inline">\(\mathbf v=\sum d_i\mathbf w_i\)</span>, maka <span class="math inline">\(\mathbf u+\mathbf v=\sum(c_i+d_i)\mathbf w_i\)</span> dan <span class="math inline">\(k\mathbf u=\sum(kc_i)\mathbf w_i\)</span> juga kombinasi linear. Subruang yang memuat semua <span class="math inline">\(\mathbf w_i\)</span> tertutup terhadap penjumlahan dan perkalian skalar, sehingga memuat semua kombinasi linearnya.</p>
 </div>
-<h3>Tafsiran Geometris Rentang di <span class="math inline">\(\mathbb{R}^3\)</span></h3>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Rentang)</p>
+<p>Subruang <span class="math inline">\(W\)</span> pada teorema di atas disebut <b>rentang</b> <span class="math inline">\(S\)</span> dan ditulis <span class="math inline">\(\operatorname{span}(S)\)</span> atau <span class="math inline">\(\operatorname{span}\{\mathbf w_1,\dots,\mathbf w_r\}\)</span>. Jika <span class="math inline">\(\operatorname{span}(S)=V\)</span>, dikatakan <span class="math inline">\(S\)</span> <b>merentang</b> <span class="math inline">\(V\)</span>.</p>
+</div>
+<p>Contoh-contoh baku: <span class="math inline">\(\mathbf e_1,\dots,\mathbf e_n\)</span> merentang <span class="math inline">\(\mathbb R^n\)</span>; <span class="math inline">\(1,x,x^2,\dots,x^n\)</span> merentang <span class="math inline">\(P_n\)</span>; dan di <span class="math inline">\(\mathbb R^3\)</span>, rentang satu vektor tak nol adalah garis melalui titik asal, sedangkan rentang dua vektor tak sejajar adalah bidang melalui titik asal.</p>
+<h3>Tafsiran Geometris Rentang di \(\mathbb{R}^3\)</h3>
 <p><img class="tz" width="223" src="fig/pal05-002.svg" alt="Ilustrasi" loading="lazy"><br />
 Jika <span class="math inline">\(\mathbf{v}\neq\mathbf{0}\)</span>, maka <span class="math inline">\(\operatorname{span}\{\mathbf{v}\}\)</span> adalah <strong>garis</strong> yang melalui titik asal, yaitu semua kelipatan <span class="math inline">\(k\mathbf{v}\)</span>.</p>
 <p><img class="tz" width="223" src="fig/pal05-003.svg" alt="Ilustrasi" loading="lazy"><br />
@@ -81,18 +78,20 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p><strong><span class="math inline">\(P_n\)</span></strong> direntang oleh <span class="math inline">\(1,x,x^2,\dots,x^n\)</span>, karena setiap <span class="math inline">\(\mathbf{p}\)</span> di <span class="math inline">\(P_n\)</span> berbentuk <span class="math display">\[\mathbf{p}=a_0+a_1x+a_2x^2+\dots+a_nx^n.\]</span></p></li>
 <li><p><strong><span class="math inline">\(M_{22}\)</span></strong> direntang oleh empat matriks yang satu entrinya <span class="math inline">\(1\)</span> dan lainnya <span class="math inline">\(0\)</span>, karena <span class="math display">\[\begin{pmatrix} a&amp;b\\ c&amp;d\end{pmatrix}=a\begin{pmatrix} 1&amp;0\\ 0&amp;0\end{pmatrix}+b\begin{pmatrix} 0&amp;1\\ 0&amp;0\end{pmatrix}+c\begin{pmatrix} 0&amp;0\\ 1&amp;0\end{pmatrix}+d\begin{pmatrix} 0&amp;0\\ 0&amp;1\end{pmatrix}.\]</span></p></li>
 </ul>
-<h3>Menguji Apakah Suatu Himpunan Merentang</h3>
-<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p><p>Apakah <span class="math inline">\(\mathbf{v}_1=(1,1,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,0,1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(2,1,3)\)</span> merentang <span class="math inline">\(\mathbb{R}^3\)</span>?</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
+<p>Apakah <span class="math inline">\(\mathbf{v}_1=(1,1,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,0,1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(2,1,3)\)</span> merentang <span class="math inline">\(\mathbb{R}^3\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil vektor sebarang <span class="math inline">\(\mathbf{b}=(b_1,b_2,b_3)\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span>. Persamaan <span class="math inline">\(\mathbf{b}=k_1\mathbf{v}_1+k_2\mathbf{v}_2+k_3\mathbf{v}_3\)</span> ekuivalen dengan <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} k_1&amp;{}+k_2&amp;{}+2k_3&amp; {=} &amp;b_1\\ k_1&amp;&amp;{}+k_3&amp; {=} &amp;b_2\\ 2k_1&amp;{}+k_2&amp;{}+3k_3&amp; {=} &amp;b_3\end{array}}\qquad\text{dengan matriks koefisien}\quad A=\begin{pmatrix} 1&amp;1&amp;2\\ 1&amp;0&amp;1\\ 2&amp;1&amp;3\end{pmatrix}.\]</span></p>
 <ul>
 <li><p>SPL ini konsisten untuk <strong>setiap</strong> <span class="math inline">\(\mathbf{b}\)</span> jika dan hanya jika <span class="math inline">\(\det(A)\neq0\)</span>.</p></li>
 <li><p>Ternyata <span class="math inline">\(\det(A)=1(0-1)-1(3-2)+2(1-0)=0\)</span>.</p></li>
 <li><p>Jadi, <span class="math inline">\(\mathbf{v}_1\)</span>, <span class="math inline">\(\mathbf{v}_2\)</span>, dan <span class="math inline">\(\mathbf{v}_3\)</span> <strong>tidak merentang</strong> <span class="math inline">\(\mathbb{R}^3\)</span>.</p></li>
 </ul>
-<h3>Menentukan Persamaan Rentang</h3>
-<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p><p>Tentukan ruang yang direntang oleh <span class="math inline">\(\mathbf{v}_1=(1,1,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,0,1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(2,1,3)\)</span>.</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
+<p>Tentukan ruang yang direntang oleh <span class="math inline">\(\mathbf{v}_1=(1,1,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,0,1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(2,1,3)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Reduksi SPL pada contoh sebelumnya dengan <span class="math inline">\(b_1,b_2,b_3\)</span> sebarang:</p>
 <p><span class="math display">\[\left(\begin{array}{rrr|c} 1&amp;1&amp;2&amp;b_1\\ 1&amp;0&amp;1&amp;b_2\\ 2&amp;1&amp;3&amp;b_3\end{array}\right)
       \;\xrightarrow{\substack{b_2-b_1\\ b_3-2b_1}}\;
@@ -104,46 +103,85 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Jadi, <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> adalah <strong>bidang</strong> <span class="math inline">\(z=x+y\)</span> yang melalui titik asal.</p></li>
 <li><p>Bidang itu sudah direntang oleh <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inline">\(\mathbf{v}_2\)</span> saja, karena <span class="math inline">\(\mathbf{v}_3=\mathbf{v}_1+\mathbf{v}_2\)</span>.</p></li>
 </ul>
-<h3>Dua Himpunan dengan Rentang yang Sama</h3>
-<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span> dan <span class="math inline">\(S&#39;=\{\mathbf{w}_1,\dots,\mathbf{w}_k\}\)</span> himpunan vektor di <span class="math inline">\(V\)</span>. Maka <span class="math inline">\(\operatorname{span}(S)=\operatorname{span}(S&#39;)\)</span> jika dan hanya jika setiap vektor di <span class="math inline">\(S\)</span> adalah kombinasi linear dari vektor-vektor di <span class="math inline">\(S&#39;\)</span>, dan setiap vektor di <span class="math inline">\(S&#39;\)</span> adalah kombinasi linear dari vektor-vektor di <span class="math inline">\(S\)</span>.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p><p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,0,1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(0,1,1)\)</span>, <span class="math inline">\(\mathbf{w}_1=(1,1,2)\)</span>, dan <span class="math inline">\(\mathbf{w}_2=(1,-1,0)\)</span>. Maka <span class="math display">\[\begin{aligned}
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2 (Kesamaan rentang)</p>
+<p>Jika <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> dan <span class="math inline">\(S'=\{\mathbf w_1,\dots,\mathbf w_k\}\)</span> himpunan vektor di <span class="math inline">\(V\)</span>, maka <span class="math inline">\(\operatorname{span}(S)=\operatorname{span}(S')\)</span> jika dan hanya jika setiap vektor di <span class="math inline">\(S\)</span> kombinasi linear vektor-vektor <span class="math inline">\(S'\)</span> dan setiap vektor di <span class="math inline">\(S'\)</span> kombinasi linear vektor-vektor <span class="math inline">\(S\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span> dan <span class="math inline">\(S&#39;=\{\mathbf{w}_1,\dots,\mathbf{w}_k\}\)</span> himpunan vektor di <span class="math inline">\(V\)</span>. Maka <span class="math inline">\(\operatorname{span}(S)=\operatorname{span}(S&#39;)\)</span> jika dan hanya jika setiap vektor di <span class="math inline">\(S\)</span> adalah kombinasi linear dari vektor-vektor di <span class="math inline">\(S&#39;\)</span>, dan setiap vektor di <span class="math inline">\(S&#39;\)</span> adalah kombinasi linear dari vektor-vektor di <span class="math inline">\(S\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p>
+<p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,0,1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(0,1,1)\)</span>, <span class="math inline">\(\mathbf{w}_1=(1,1,2)\)</span>, dan <span class="math inline">\(\mathbf{w}_2=(1,-1,0)\)</span>. Maka <span class="math display">\[\begin{aligned}
             \mathbf{w}_1&amp;=\mathbf{v}_1+\mathbf{v}_2, &amp; \mathbf{w}_2&amp;=\mathbf{v}_1-\mathbf{v}_2,\\
             \mathbf{v}_1&amp;=\tfrac12\mathbf{w}_1+\tfrac12\mathbf{w}_2, &amp; \mathbf{v}_2&amp;=\tfrac12\mathbf{w}_1-\tfrac12\mathbf{w}_2.
         
 \end{aligned}\]</span> Jadi, <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1,\mathbf{v}_2\}=\operatorname{span}\{\mathbf{w}_1,\mathbf{w}_2\}\)</span>. Keduanya adalah bidang <span class="math inline">\(z=x+y\)</span>.</p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Himpunan perentang suatu ruang vektor <strong>tidak tunggal</strong>.</p>
+</details>
+</div>
 <h2>Kebebasan Linear</h2>
-<h3>Bebas Linear dan Bergantung Linear</h3>
-<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Bebas Linear)</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\}\)</span> himpunan tak kosong vektor-vektor di <span class="math inline">\(V\)</span>. Persamaan vektor <span class="math display">\[k_1\mathbf{v}_1+k_2\mathbf{v}_2+\dots+k_r\mathbf{v}_r=\mathbf{0}\]</span> selalu mempunyai solusi trivial <span class="math inline">\(k_1=0,\;k_2=0,\;\dots,\;k_r=0\)</span>.</p>
+<p class="lead">Himpunan vektor bebas linear jika tidak ada vektor di dalamnya yang berlebihan.</p>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Bebas linear)</p>
+<p>Himpunan tak kosong <span class="math inline">\(S=\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <b>bebas linear</b> jika persamaan
+<span class="math display">\[k_1\mathbf v_1+k_2\mathbf v_2+\dots+k_r\mathbf v_r=\mathbf0\]</span>
+hanya dipenuhi oleh <span class="math inline">\(k_1=k_2=\dots=k_r=0\)</span>. Jika ada penyelesaian lain, <span class="math inline">\(S\)</span> disebut <b>bergantung linear</b>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p>
+<p>Himpunan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(2,-1,0,3)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,2,5,-1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(7,-1,5,8)\)</span> bergantung linear, karena <span class="math inline">\(3\mathbf{v}_1+\mathbf{v}_2-\mathbf{v}_3=\mathbf{0}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Arti kebergantungan)</p>
+<p>Himpunan <span class="math inline">\(S\)</span> yang memuat dua vektor atau lebih bergantung linear jika dan hanya jika paling sedikit satu vektor di <span class="math inline">\(S\)</span> dapat dinyatakan sebagai kombinasi linear vektor-vektor lainnya.</p>
+</div>
+<div class="box blk">
+<p><strong>Langkah pengujian</strong></p>
+<ol>
+<li><p>Susun matriks <span class="math inline">\(A\)</span> yang kolom-kolomnya adalah <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\)</span>.</p></li>
+<li><p>Reduksi <span class="math inline">\(A\)</span> ke bentuk eselon baris.</p></li>
+<li><p>Vektor-vektor itu bebas linear jika dan hanya jika setiap kolom memuat <span class="math inline">\(1\)</span> utama.</p></li>
+</ol>
+<p>Jika <span class="math inline">\(r=n\)</span>, cukup diperiksa apakah <span class="math inline">\(\det(A)\neq0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(k_1\mathbf v_1+\dots+k_r\mathbf v_r=\mathbf0\)</span> dengan, misalnya, <span class="math inline">\(k_1\neq0\)</span>, maka <span class="math inline">\(\mathbf v_1=-\tfrac{k_2}{k_1}\mathbf v_2-\dots-\tfrac{k_r}{k_1}\mathbf v_r\)</span>. Sebaliknya, jika <span class="math inline">\(\mathbf v_1=c_2\mathbf v_2+\dots+c_r\mathbf v_r\)</span>, maka <span class="math inline">\(\mathbf v_1-c_2\mathbf v_2-\dots-c_r\mathbf v_r=\mathbf0\)</span> dengan koefisien <span class="math inline">\(\mathbf v_1\)</span> sama dengan <span class="math inline">\(1\neq0\)</span>.</p>
+</div>
+<p>Fakta sederhana yang sering dipakai:</p>
+<ol><li>himpunan berhingga yang memuat <span class="math inline">\(\mathbf0\)</span> bergantung linear;</li><li>satu vektor <span class="math inline">\(\mathbf v\)</span> bebas linear jika dan hanya jika <span class="math inline">\(\mathbf v\neq\mathbf0\)</span>;</li><li>dua vektor bebas linear jika dan hanya jika tidak ada yang merupakan kelipatan skalar yang lain.</li></ol>
+<p>Secara geometris di <span class="math inline">\(\mathbb R^3\)</span>, dua vektor bebas linear jika tidak terletak pada satu garis melalui titik asal, dan tiga vektor bebas linear jika tidak terletak pada satu bidang melalui titik asal.</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5</p>
+<ol>
+<li><p>Himpunan berhingga yang memuat vektor nol selalu bergantung linear.</p></li>
+<li><p>Himpunan yang terdiri atas satu vektor <span class="math inline">\(\mathbf{v}\)</span> bebas linear jika dan hanya jika <span class="math inline">\(\mathbf{v}\neq\mathbf{0}\)</span>.</p></li>
+<li><p>Himpunan yang terdiri atas dua vektor bebas linear jika dan hanya jika tidak ada vektor yang merupakan kelipatan skalar dari vektor lainnya.</p></li>
+</ol>
+</div>
 <ul>
-<li><p>Jika solusi trivial adalah <strong>satu-satunya</strong> solusi, <span class="math inline">\(S\)</span> disebut himpunan yang <em>bebas linear</em>.</p></li>
-<li><p>Jika ada solusi lain, <span class="math inline">\(S\)</span> disebut himpunan yang <em>bergantung linear</em>.</p></li>
+<li><p><strong>Alasan (a):</strong> <span class="math inline">\(\;0\mathbf{v}_1+0\mathbf{v}_2+\dots+0\mathbf{v}_r+1\cdot\mathbf{0}=\mathbf{0}\)</span>, dan koefisien <span class="math inline">\(\mathbf{0}\)</span> di sini tak nol.</p></li>
 </ul>
-</div>
-<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p><p>Himpunan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(2,-1,0,3)\)</span>, <span class="math inline">\(\mathbf{v}_2=(1,2,5,-1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(7,-1,5,8)\)</span> bergantung linear, karena <span class="math inline">\(3\mathbf{v}_1+\mathbf{v}_2-\mathbf{v}_3=\mathbf{0}\)</span>.</p>
-</div>
-<h3>Vektor Satuan Baku Bebas Linear</h3>
-<div class="box ex"><p class="lb" id="contoh-5-9">Contoh 5.9</p><p>Tunjukkan bahwa <span class="math inline">\(\mathbf{i}=(1,0,0)\)</span>, <span class="math inline">\(\mathbf{j}=(0,1,0)\)</span>, dan <span class="math inline">\(\mathbf{k}=(0,0,1)\)</span> bebas linear di <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-7-9">Contoh 7.9</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{i}=(1,0,0)\)</span>, <span class="math inline">\(\mathbf{j}=(0,1,0)\)</span>, dan <span class="math inline">\(\mathbf{k}=(0,0,1)\)</span> bebas linear di <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\(k_1\mathbf{i}+k_2\mathbf{j}+k_3\mathbf{k}=\mathbf{0}\)</span> menjadi <span class="math display">\[k_1(1,0,0)+k_2(0,1,0)+k_3(0,0,1)=(0,0,0)\quad\Rightarrow\quad(k_1,k_2,k_3)=(0,0,0).\]</span> Satu-satunya solusi adalah solusi trivial, sehingga <span class="math inline">\(\{\mathbf{i},\mathbf{j},\mathbf{k}\}\)</span> <strong>bebas linear</strong>.</p>
 <ul>
 <li><p>Dengan cara yang sama, <span class="math inline">\(\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_n\)</span> bebas linear di <span class="math inline">\(\mathbb{R}^n\)</span>.</p></li>
 <li><p>Polinomial <span class="math inline">\(1,x,x^2,\dots,x^n\)</span> bebas linear di <span class="math inline">\(P_n\)</span>. Jika <span class="math inline">\(a_0+a_1x+\dots+a_nx^n=0\)</span> untuk setiap <span class="math inline">\(x\)</span>, maka semua koefisiennya <span class="math inline">\(0\)</span>, karena polinomial tak nol berderajat paling tinggi <span class="math inline">\(n\)</span> hanya mempunyai paling banyak <span class="math inline">\(n\)</span> akar.</p></li>
 </ul>
-<h3>Kebebasan Linear di <span class="math inline">\(\mathbb{R}^3\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-5-10">Contoh 5.10</p><p>Apakah <span class="math inline">\(\mathbf{v}_1=(1,-2,3)\)</span>, <span class="math inline">\(\mathbf{v}_2=(5,6,-1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(3,2,1)\)</span> bebas linear atau bergantung linear?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-7-10">Contoh 7.10</p>
+<p>Apakah <span class="math inline">\(\mathbf{v}_1=(1,-2,3)\)</span>, <span class="math inline">\(\mathbf{v}_2=(5,6,-1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(3,2,1)\)</span> bebas linear atau bergantung linear?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Persamaan <span class="math inline">\(k_1\mathbf{v}_1+k_2\mathbf{v}_2+k_3\mathbf{v}_3=\mathbf{0}\)</span> ekuivalen dengan SPL homogen <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} k_1&amp;{}+5k_2&amp;{}+3k_3&amp; {=} &amp;0\\ -2k_1&amp;{}+6k_2&amp;{}+2k_3&amp; {=} &amp;0\\ 3k_1&amp;{}-k_2&amp;{}+k_3&amp; {=} &amp;0\end{array}}\qquad
       \det(A)=\left|\begin{array}{rrr} 1&amp;5&amp;3\\ -2&amp;6&amp;2\\ 3&amp;-1&amp;1\end{array}\right|=0.\]</span></p>
 <ul>
 <li><p>Karena <span class="math inline">\(\det(A)=0\)</span>, SPL ini mempunyai solusi tak trivial, yaitu <span class="math inline">\(k_1=-\frac12t\)</span>, <span class="math inline">\(k_2=-\frac12t\)</span>, <span class="math inline">\(k_3=t\)</span>.</p></li>
 <li><p>Jadi, ketiga vektor itu <strong>bergantung linear</strong>. Untuk <span class="math inline">\(t=2\)</span> diperoleh <span class="math inline">\(-\mathbf{v}_1-\mathbf{v}_2+2\mathbf{v}_3=\mathbf{0}\)</span>, atau <span class="math inline">\(\mathbf{v}_3=\frac12\mathbf{v}_1+\frac12\mathbf{v}_2\)</span>.</p></li>
 </ul>
-<h3>Kebebasan Linear di <span class="math inline">\(\mathbb{R}^4\)</span></h3>
-<div class="box ex"><p class="lb" id="contoh-5-11">Contoh 5.11</p><p>Apakah <span class="math inline">\(\mathbf{v}_1=(1,2,2,-1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(4,9,9,-4)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(5,8,9,-5)\)</span> bebas linear?</p>
+</details>
 </div>
+<div class="box ex"><p class="lb" id="contoh-7-11">Contoh 7.11</p>
+<p>Apakah <span class="math inline">\(\mathbf{v}_1=(1,2,2,-1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(4,9,9,-4)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(5,8,9,-5)\)</span> bebas linear?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>SPL homogen dari <span class="math inline">\(k_1\mathbf{v}_1+k_2\mathbf{v}_2+k_3\mathbf{v}_3=\mathbf{0}\)</span> mempunyai matriks koefisien <span class="math display">\[\left(\begin{array}{rrr} 1&amp;4&amp;5\\ 2&amp;9&amp;8\\ 2&amp;9&amp;9\\ -1&amp;-4&amp;-5\end{array}\right)
       \;\xrightarrow{\substack{b_2-2b_1\\ b_3-2b_1\\ b_4+b_1}}\;
       \left(\begin{array}{rrr} 1&amp;4&amp;5\\ 0&amp;1&amp;-2\\ 0&amp;1&amp;-1\\ 0&amp;0&amp;0\end{array}\right)
@@ -154,89 +192,68 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Satu-satunya solusi adalah <span class="math inline">\(k_1=k_2=k_3=0\)</span>. Jadi, ketiga vektor itu <strong>bebas linear</strong>.</p></li>
 <li><p>Determinan tidak dapat dipakai di sini karena matriksnya bukan matriks persegi.</p></li>
 </ul>
-<h3>Prosedur Menguji Kebebasan Linear di <span class="math inline">\(\mathbb{R}^n\)</span></h3>
-<div class="box blk">
-<p><strong>Langkah pengujian</strong></p>
-<ol>
-<li><p>Susun matriks <span class="math inline">\(A\)</span> yang kolom-kolomnya adalah <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\)</span>.</p></li>
-<li><p>Reduksi <span class="math inline">\(A\)</span> ke bentuk eselon baris.</p></li>
-<li><p>Vektor-vektor itu bebas linear jika dan hanya jika setiap kolom memuat <span class="math inline">\(1\)</span> utama.</p></li>
-</ol>
-<p>Jika <span class="math inline">\(r=n\)</span>, cukup diperiksa apakah <span class="math inline">\(\det(A)\neq0\)</span>.</p>
+</details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-12">Contoh 5.12</p><p>Apakah <span class="math inline">\(\mathbf{p}_1=1+x\)</span>, <span class="math inline">\(\mathbf{p}_2=1+x^2\)</span>, dan <span class="math inline">\(\mathbf{p}_3=x-x^2\)</span> bebas linear di <span class="math inline">\(P_2\)</span>?</p>
+<div class="box ex"><p class="lb" id="contoh-7-12">Contoh 7.12</p>
+<p>Apakah <span class="math inline">\(\mathbf{p}_1=1+x\)</span>, <span class="math inline">\(\mathbf{p}_2=1+x^2\)</span>, dan <span class="math inline">\(\mathbf{p}_3=x-x^2\)</span> bebas linear di <span class="math inline">\(P_2\)</span>?</p>
+<p></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan koefisien sebagai kolom, <span class="math display">\[\det(A)=\left|\begin{array}{rrr} 1&amp;1&amp;0\\ 1&amp;0&amp;1\\ 0&amp;1&amp;-1\end{array}\right|=0\]</span>. Jadi, ketiganya bergantung linear. Hubungannya adalah <span class="math inline">\(\mathbf{p}_3=\mathbf{p}_1-\mathbf{p}_2\)</span>.</p>
+</details>
 </div>
-<h3>Arti Kebergantungan Linear</h3>
-<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3</p><p>Himpunan <span class="math inline">\(S\)</span> yang memuat dua vektor atau lebih</p>
-<ol>
-<li><p>bergantung linear jika dan hanya jika sedikitnya satu vektor di <span class="math inline">\(S\)</span> dapat dinyatakan sebagai kombinasi linear dari vektor-vektor lainnya di <span class="math inline">\(S\)</span>;</p></li>
-<li><p>bebas linear jika dan hanya jika tidak ada vektor di <span class="math inline">\(S\)</span> yang dapat dinyatakan sebagai kombinasi linear dari vektor-vektor lainnya di <span class="math inline">\(S\)</span>.</p></li>
-</ol>
-</div>
-<div class="proof">
-<p><em>Bukti (a).</em> Jika <span class="math inline">\(S\)</span> bergantung linear, ada <span class="math inline">\(k_1,\dots,k_r\)</span> yang tidak semuanya nol dengan <span class="math inline">\(k_1\mathbf{v}_1+\dots+k_r\mathbf{v}_r=\mathbf{0}\)</span>. Misalkan <span class="math inline">\(k_1\neq0\)</span>. Maka <span class="math inline">\(\mathbf{v}_1=-\frac{k_2}{k_1}\mathbf{v}_2-\dots-\frac{k_r}{k_1}\mathbf{v}_r\)</span>. Sebaliknya, jika <span class="math inline">\(\mathbf{v}_1=c_2\mathbf{v}_2+\dots+c_r\mathbf{v}_r\)</span>, maka <span class="math inline">\(\mathbf{v}_1-c_2\mathbf{v}_2-\dots-c_r\mathbf{v}_r=\mathbf{0}\)</span>, dan koefisien <span class="math inline">\(\mathbf{v}_1\)</span> adalah <span class="math inline">\(1\neq0\)</span>. Jadi, <span class="math inline">\(S\)</span> bergantung linear.</p>
-</div>
-<h3>Himpunan yang Langsung Dapat Dikenali</h3>
-<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4</p>
-<ol>
-<li><p>Himpunan berhingga yang memuat vektor nol selalu bergantung linear.</p></li>
-<li><p>Himpunan yang terdiri atas satu vektor <span class="math inline">\(\mathbf{v}\)</span> bebas linear jika dan hanya jika <span class="math inline">\(\mathbf{v}\neq\mathbf{0}\)</span>.</p></li>
-<li><p>Himpunan yang terdiri atas dua vektor bebas linear jika dan hanya jika tidak ada vektor yang merupakan kelipatan skalar dari vektor lainnya.</p></li>
-</ol>
-</div>
-<ul>
-<li><p><strong>Alasan (a):</strong> <span class="math inline">\(\;0\mathbf{v}_1+0\mathbf{v}_2+\dots+0\mathbf{v}_r+1\cdot\mathbf{0}=\mathbf{0}\)</span>, dan koefisien <span class="math inline">\(\mathbf{0}\)</span> di sini tak nol.</p></li>
-</ul>
-<div class="box ex"><p class="lb" id="contoh-5-13">Contoh 5.13</p>
+<div class="box ex"><p class="lb" id="contoh-7-13">Contoh 7.13</p>
 <ul>
 <li><p><span class="math inline">\(\{(1,-2,4),\,(-3,6,-12)\}\)</span> bergantung linear, karena <span class="math inline">\((-3,6,-12)=-3(1,-2,4)\)</span>.</p></li>
 <li><p><span class="math inline">\(\{x,\sin x\}\)</span> bebas linear di <span class="math inline">\(F(-\infty,\infty)\)</span>, karena tidak ada fungsi yang merupakan kelipatan konstan dari fungsi lainnya.</p></li>
 </ul>
 </div>
-<h3>Terlalu Banyak Vektor di <span class="math inline">\(\mathbb{R}^n\)</span></h3>
-<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5</p><p>Misalkan <span class="math inline">\(S=\{\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_r\}\)</span> himpunan vektor di <span class="math inline">\(\mathbb{R}^n\)</span>. Jika <span class="math inline">\(r&gt;n\)</span>, maka <span class="math inline">\(S\)</span> bergantung linear.</p>
+<div class="box thm"><p class="lb" id="teorema-7-6">Teorema 7.6 (Terlalu banyak vektor)</p>
+<p>Himpunan di <span class="math inline">\(\mathbb R^n\)</span> yang memuat lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Persamaan <span class="math inline">\(k_1\mathbf{v}_1+k_2\mathbf{v}_2+\dots+k_r\mathbf{v}_r=\mathbf{0}\)</span> adalah SPL homogen dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(r\)</span> variabel. Karena <span class="math inline">\(r&gt;n\)</span>, SPL itu mempunyai solusi tak trivial.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-5-14">Contoh 5.14</p>
+<div class="box ex"><p class="lb" id="contoh-7-14">Contoh 7.14</p>
 <ul>
 <li><p><span class="math inline">\((1,4)\)</span>, <span class="math inline">\((2,-3)\)</span>, dan <span class="math inline">\((5,6)\)</span> pasti bergantung linear, karena ada tiga vektor di <span class="math inline">\(\mathbb{R}^2\)</span>.</p></li>
 <li><p>Sebaliknya, <span class="math inline">\(r\le n\)</span> <strong>tidak</strong> menjamin kebebasan linear. Vektor <span class="math inline">\((1,1,1)\)</span> dan <span class="math inline">\((2,2,2)\)</span> bergantung linear di <span class="math inline">\(\mathbb{R}^3\)</span>.</p></li>
 </ul>
 </div>
-<h3>Tafsiran Geometris Kebebasan Linear</h3>
-<figure class="tzf"><img class="tz" width="599" src="fig/pal05-004.svg" alt="Ilustrasi" loading="lazy"></figure>
-<p>Letakkan titik awal semua vektor di titik asal.</p>
-<ul>
-<li><p>Di <span class="math inline">\(\mathbb{R}^2\)</span> atau <span class="math inline">\(\mathbb{R}^3\)</span>, <strong>dua vektor</strong> bebas linear jika dan hanya jika keduanya tidak terletak pada satu garis.</p></li>
-<li><p>Di <span class="math inline">\(\mathbb{R}^3\)</span>, <strong>tiga vektor</strong> bebas linear jika dan hanya jika ketiganya tidak terletak pada satu bidang.</p></li>
-</ul>
-<h3>Kebebasan Linear Fungsi</h3>
-<ul>
-<li><p>Kebergantungan linear fungsi kadang dapat dikenali dari suatu identitas.</p></li>
-<li><p>Contoh: <span class="math inline">\(\mathbf{f}_1=\cos2x\)</span>, <span class="math inline">\(\mathbf{f}_2=\cos^2x\)</span>, dan <span class="math inline">\(\mathbf{f}_3=3\)</span> bergantung linear di <span class="math inline">\(F(-\infty,\infty)\)</span>, karena <span class="math inline">\(\cos2x=2\cos^2x-1\)</span>, sehingga <span class="math inline">\(\mathbf{f}_1-2\mathbf{f}_2+\frac13\mathbf{f}_3=\mathbf{0}\)</span>.</p></li>
-</ul>
-<div class="box def"><p class="lb" id="definisi-5-4">Definisi 5.4 (Wronskian)</p><p>Jika <span class="math inline">\(f_1(x),f_2(x),\dots,f_n(x)\)</span> dapat diturunkan <span class="math inline">\(n-1\)</span> kali, maka determinan <span class="math display">\[W(x)=\begin{vmatrix} f_1(x)&amp;f_2(x)&amp;\cdots&amp;f_n(x)\\ f_1&#39;(x)&amp;f_2&#39;(x)&amp;\cdots&amp;f_n&#39;(x)\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ f_1^{(n-1)}(x)&amp;f_2^{(n-1)}(x)&amp;\cdots&amp;f_n^{(n-1)}(x)\end{vmatrix}\]</span> disebut <em>Wronskian</em> dari <span class="math inline">\(f_1,f_2,\dots,f_n\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Persamaan <span class="math inline">\(k_1\mathbf v_1+\dots+k_r\mathbf v_r=\mathbf0\)</span> adalah sistem homogen dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(r&gt;n\)</span> peubah, sehingga memiliki penyelesaian tak trivial.</p>
 </div>
-<h3>Uji Wronskian</h3>
-<div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6</p><p>Jika <span class="math inline">\(f_1,f_2,\dots,f_n\)</span> mempunyai <span class="math inline">\(n-1\)</span> turunan yang kontinu pada <span class="math inline">\((-\infty,\infty)\)</span> dan Wronskian-nya tidak nol di sedikitnya satu titik, maka fungsi-fungsi itu bebas linear.</p>
+<p>Untuk <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(\mathbb R^n\)</span>, kebebasan linear dapat diperiksa dengan determinan: vektor-vektor itu bebas linear jika dan hanya jika matriks yang kolomnya vektor-vektor tersebut memiliki determinan tak nol.</p>
+<h2>Kebebasan Linear Fungsi</h2>
+<p class="lead">Untuk fungsi yang cukup mulus, kebebasan linear dapat diuji dengan determinan Wronski.</p>
+<div class="box ex"><p class="lb" id="contoh-7-15">Contoh 7.15</p>
+<p>Tunjukkan bahwa <span class="math inline">\(1\)</span>, <span class="math inline">\(\sin^2x\)</span>, dan <span class="math inline">\(\cos^2x\)</span> bergantung linear di <span class="math inline">\(F(-\infty,\infty)\)</span>, sedangkan <span class="math inline">\(1\)</span>, <span class="math inline">\(x\)</span>, <span class="math inline">\(x^2\)</span> bebas linear.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Identitas <span class="math inline">\(\sin^2x+\cos^2x=1\)</span> memberi <span class="math inline">\(1\cdot1-\sin^2x-\cos^2x=0\)</span> untuk semua <span class="math inline">\(x\)</span>, kombinasi linear tak trivial yang bernilai fungsi nol. Untuk <span class="math inline">\(1,x,x^2\)</span>: jika <span class="math inline">\(a+bx+cx^2=0\)</span> untuk <b>semua</b> <span class="math inline">\(x\)</span>, maka polinomial berderajat paling tinggi 2 ini memiliki tak hingga banyak akar, sehingga <span class="math inline">\(a=b=c=0\)</span>.</p>
+</details>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(k_1f_1(x)+\dots+k_nf_n(x)=0\)</span> untuk setiap <span class="math inline">\(x\)</span>. Turunkan persamaan ini <span class="math inline">\(n-1\)</span> kali. Diperoleh SPL homogen dalam <span class="math inline">\(k_1,\dots,k_n\)</span> yang determinan matriks koefisiennya <span class="math inline">\(W(x)\)</span>. Jika <span class="math inline">\(W(x_0)\neq0\)</span>, maka di <span class="math inline">\(x=x_0\)</span> SPL itu hanya mempunyai solusi trivial.</p>
+<div class="box def"><p class="lb" id="definisi-7-4">Definisi 7.4 (Wronskian)</p>
+<p>Jika <span class="math inline">\(f_1,\dots,f_n\)</span> fungsi yang dapat diturunkan <span class="math inline">\(n-1\)</span> kali pada suatu selang, <b>Wronskian</b>-nya adalah
+<span class="math display">\[W(x)=\det\begin{pmatrix}f_1(x)&amp;f_2(x)&amp;\cdots&amp;f_n(x)\\f_1'(x)&amp;f_2'(x)&amp;\cdots&amp;f_n'(x)\\\vdots&amp;\vdots&amp;&amp;\vdots\\f_1^{(n-1)}(x)&amp;f_2^{(n-1)}(x)&amp;\cdots&amp;f_n^{(n-1)}(x)\end{pmatrix}.\]</span></p>
 </div>
-<ul>
-<li><p>Cukup ada <strong>satu</strong> titik dengan <span class="math inline">\(W(x)\neq0\)</span>.</p></li>
-<li><p>Jika <span class="math inline">\(W(x)=0\)</span> untuk <strong>setiap</strong> <span class="math inline">\(x\)</span>, uji ini <strong>tidak memberikan kesimpulan</strong>. Fungsinya bisa bebas linear dan bisa juga bergantung linear.</p></li>
-</ul>
-<h3>Uji Wronskian: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-5-15">Contoh 5.15</p><p>Fungsi <span class="math inline">\(e^x\)</span> dan <span class="math inline">\(xe^x\)</span> bebas linear, karena <span class="math display">\[W(x)=\begin{vmatrix} e^x&amp;xe^x\\ e^x&amp;(1+x)e^x\end{vmatrix}=(1+x)e^{2x}-xe^{2x}=e^{2x}\neq0.\]</span></p>
+<div class="box thm"><p class="lb" id="teorema-7-7">Teorema 7.7 (Uji Wronski)</p>
+<p>Jika <span class="math inline">\(f_1,\dots,f_n\)</span> memiliki turunan kontinu sampai orde <span class="math inline">\(n-1\)</span> pada <span class="math inline">\((-\infty,\infty)\)</span> dan Wronskiannya tidak nol identik, maka fungsi-fungsi tersebut bebas linear di <span class="math inline">\(C^{n-1}(-\infty,\infty)\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-16">Contoh 5.16</p><p>Untuk <span class="math inline">\(x\)</span>, <span class="math inline">\(x^2\)</span>, dan <span class="math inline">\(x^3\)</span> diperoleh <span class="math display">\[W(x)=\begin{vmatrix} x&amp;x^2&amp;x^3\\ 1&amp;2x&amp;3x^2\\ 0&amp;2&amp;6x\end{vmatrix}=x(12x^2-6x^2)-1(6x^3-2x^3)=2x^3.\]</span> Karena <span class="math inline">\(W(1)=2\neq0\)</span>, ketiganya bebas linear, walaupun <span class="math inline">\(W(0)=0\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(k_1f_1+\dots+k_nf_n=0\)</span>, turunkan <span class="math inline">\(n-1\)</span> kali untuk memperoleh sistem homogen dalam <span class="math inline">\(k_1,\dots,k_n\)</span> yang matriks koefisiennya adalah matriks Wronski. Pada titik <span class="math inline">\(x_0\)</span> dengan <span class="math inline">\(W(x_0)\neq0\)</span>, sistem itu hanya memiliki penyelesaian trivial.</p>
+</div>
+<p>Kebalikannya tidak berlaku: Wronskian yang nol identik tidak menjamin kebergantungan linear.</p>
+<div class="box ex"><p class="lb" id="contoh-7-16">Contoh 7.16</p>
+<p>Fungsi <span class="math inline">\(e^x\)</span> dan <span class="math inline">\(xe^x\)</span> bebas linear, karena <span class="math display">\[W(x)=\begin{vmatrix} e^x&amp;xe^x\\ e^x&amp;(1+x)e^x\end{vmatrix}=(1+x)e^{2x}-xe^{2x}=e^{2x}\neq0.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-17">Contoh 7.17</p>
+<p>Untuk <span class="math inline">\(x\)</span>, <span class="math inline">\(x^2\)</span>, dan <span class="math inline">\(x^3\)</span> diperoleh <span class="math display">\[W(x)=\begin{vmatrix} x&amp;x^2&amp;x^3\\ 1&amp;2x&amp;3x^2\\ 0&amp;2&amp;6x\end{vmatrix}=x(12x^2-6x^2)-1(6x^3-2x^3)=2x^3.\]</span> Karena <span class="math inline">\(W(1)=2\neq0\)</span>, ketiganya bebas linear, walaupun <span class="math inline">\(W(0)=0\)</span>.</p>
 </div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–3: Kombinasi Linear (1/2)</p>
+<p class="lead">Sebanyak 47 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Kombinasi linear</p><ol start="1"><li>Tentukan apakah <span class="math inline">\((2,3,3)\)</span> dan <span class="math inline">\((1,1,1)\)</span> kombinasi linear dari <span class="math inline">\((1,2,-1)\)</span> dan <span class="math inline">\((0,1,-5)\)</span>.</li><li>Nyatakan <span class="math inline">\(p(x)=5+2x-x^2\)</span> sebagai kombinasi linear <span class="math inline">\(1+x\)</span>, <span class="math inline">\(x-x^2\)</span>, dan <span class="math inline">\(1+x^2\)</span>.</li><li>Tentukan apakah <span class="math inline">\(\begin{pmatrix}3&amp;1\\-1&amp;2\end{pmatrix}\)</span> kombinasi linear dari <span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;1\\0&amp;0\end{pmatrix}\)</span>, dan <span class="math inline">\(\begin{pmatrix}0&amp;0\\1&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan nilai <span class="math inline">\(k\)</span> sehingga <span class="math inline">\((1,k,5)\)</span> kombinasi linear dari <span class="math inline">\((1,-3,2)\)</span> dan <span class="math inline">\((2,-1,1)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–10: Rentang</p><ol start="5"><li>Tentukan apakah <span class="math inline">\((1,1,0)\)</span>, <span class="math inline">\((0,1,1)\)</span>, dan <span class="math inline">\((1,0,1)\)</span> merentang <span class="math inline">\(\mathbb R^3\)</span>.</li><li>Tentukan apakah <span class="math inline">\((1,2,-1)\)</span>, <span class="math inline">\((2,1,0)\)</span>, dan <span class="math inline">\((1,-1,1)\)</span> merentang <span class="math inline">\(\mathbb R^3\)</span>; jika tidak, tentukan persamaan subruang yang direntangnya.</li><li>Tentukan apakah <span class="math inline">\(1+x^2\)</span>, <span class="math inline">\(x-x^2\)</span>, dan <span class="math inline">\(2+x\)</span> merentang <span class="math inline">\(P_2\)</span>.</li><li>Jelaskan secara geometris rentang <span class="math inline">\(\{(1,2,3)\}\)</span>, rentang <span class="math inline">\(\{(1,2,3),(2,4,6)\}\)</span>, dan rentang <span class="math inline">\(\{(1,2,3),(0,1,1)\}\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(\operatorname{span}\{(1,1),(1,-1)\}=\operatorname{span}\{(2,0),(0,3)\}\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(\mathbf w\in\operatorname{span}(S)\)</span>, maka <span class="math inline">\(\operatorname{span}(S\cup\{\mathbf w\})=\operatorname{span}(S)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–16: Kebebasan linear di <span class="math inline">\(\mathbb R^n\)</span> dan ruang lain</p><ol start="11"><li>Tentukan apakah himpunan berikut bebas linear: (a) <span class="math inline">\(\{(1,2),(3,6)\}\)</span>; (b) <span class="math inline">\(\{(1,0,2),(0,1,1),(1,1,1)\}\)</span>; (c) <span class="math inline">\(\{(1,2,3),(4,5,6),(7,8,9)\}\)</span>; (d) <span class="math inline">\(\{(1,0,0,1),(0,1,1,0),(1,1,1,1)\}\)</span>.</li><li>Tentukan nilai <span class="math inline">\(\lambda\)</span> sehingga <span class="math inline">\((\lambda,1,1)\)</span>, <span class="math inline">\((1,\lambda,1)\)</span>, <span class="math inline">\((1,1,\lambda)\)</span> bergantung linear.</li><li>Tentukan apakah <span class="math inline">\(1+x\)</span>, <span class="math inline">\(1-x\)</span>, <span class="math inline">\(x^2\)</span>, dan <span class="math inline">\(1+x+x^2\)</span> bebas linear di <span class="math inline">\(P_2\)</span>; jika tidak, nyatakan salah satunya sebagai kombinasi linear yang lain.</li><li>Tentukan apakah matriks <span class="math inline">\(\begin{pmatrix}1&amp;0\\1&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}0&amp;1\\0&amp;1\end{pmatrix}\)</span>, dan <span class="math inline">\(\begin{pmatrix}1&amp;1\\0&amp;0\end{pmatrix}\)</span> bebas linear di <span class="math inline">\(M_{22}\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\)</span> bebas linear, maka <span class="math inline">\(\{\mathbf v_1+\mathbf v_2,\;\mathbf v_2+\mathbf v_3,\;\mathbf v_3+\mathbf v_1\}\)</span> juga bebas linear.</li><li>Buktikan bahwa setiap himpunan bagian tak kosong dari himpunan bebas linear juga bebas linear.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–20: Kebebasan linear fungsi</p><ol start="17"><li>Tentukan apakah <span class="math inline">\(\sin x\)</span>, <span class="math inline">\(\cos x\)</span>, dan <span class="math inline">\(\sin2x\)</span> bebas linear di <span class="math inline">\(F(-\infty,\infty)\)</span>.</li><li>Tentukan apakah <span class="math inline">\(\cos2x\)</span>, <span class="math inline">\(\sin^2x\)</span>, dan <span class="math inline">\(1\)</span> bebas linear di <span class="math inline">\(F(-\infty,\infty)\)</span>.</li><li>Gunakan Wronskian untuk menunjukkan bahwa <span class="math inline">\(1\)</span>, <span class="math inline">\(e^x\)</span>, dan <span class="math inline">\(e^{2x}\)</span> bebas linear.</li><li>Hitung Wronskian <span class="math inline">\(x\)</span> dan <span class="math inline">\(\lvert x\rvert\)</span> pada <span class="math inline">\((-\infty,\infty)\)</span> di titik <span class="math inline">\(x\neq0\)</span>, lalu tunjukkan bahwa kedua fungsi itu bebas linear walaupun Wronskiannya nol di mana-mana ia terdefinisi.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Kombinasi Linear (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.2</em></p>
-<ol start="1">
+<ol start="21">
 <li><p>Manakah yang merupakan kombinasi linear dari <span class="math inline">\(\mathbf{u}=(0,-2,2)\)</span> dan <span class="math inline">\(\mathbf{v}=(1,3,-1)\)</span>?<br />
 (a) <span class="math inline">\((2,2,2)\)</span>          (b) <span class="math inline">\((0,4,5)\)</span>          (c) <span class="math inline">\((0,0,0)\)</span></p></li>
 <li><p>Nyatakan sebagai kombinasi linear dari <span class="math inline">\(\mathbf{u}=(2,1,4)\)</span>, <span class="math inline">\(\mathbf{v}=(1,-1,3)\)</span>, dan <span class="math inline">\(\mathbf{w}=(3,2,5)\)</span>.<br />
@@ -244,19 +261,19 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Manakah yang merupakan kombinasi linear dari <span class="math display">\[A=\left(\begin{array}{rr} 4&amp;0\\ -2&amp;-2\end{array}\right),\qquad B=\left(\begin{array}{rr} 1&amp;-1\\ 2&amp;3\end{array}\right),\qquad C=\begin{pmatrix} 0&amp;2\\ 1&amp;4\end{pmatrix}?\]</span> <span class="math display">\[\text{(a)}\left(\begin{array}{rr} 6&amp;-8\\ -1&amp;-8\end{array}\right)\qquad\qquad\text{(b)}\begin{pmatrix} 0&amp;0\\ 0&amp;0\end{pmatrix}\qquad\qquad\text{(c)}\left(\begin{array}{rr} -1&amp;5\\ 7&amp;1\end{array}\right)\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 4–7: Kombinasi Linear (2/2)</p>
+<div class="box soal"><p class="lb">Soal 24–26: Kombinasi Linear (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.2</em></p>
-<ol start="4">
+<ol start="24">
 <li><p>Nyatakan sebagai kombinasi linear dari <span class="math inline">\(\mathbf{p}_1=2+x+4x^2\)</span>, <span class="math inline">\(\mathbf{p}_2=1-x+3x^2\)</span>, dan <span class="math inline">\(\mathbf{p}_3=3+2x+5x^2\)</span>.<br />
 (a) <span class="math inline">\(7+6x+11x^2\)</span>          (b) <span class="math inline">\(-1-4x+x^2\)</span>          (c) <span class="math inline">\(0\)</span></p></li>
-<li><p>Tentukan nilai <span class="math inline">\(k\)</span> agar <span class="math inline">\((1,k,5)\)</span> merupakan kombinasi linear dari <span class="math inline">\((1,-3,2)\)</span> dan <span class="math inline">\((2,-1,1)\)</span>.</p></li>
+
 <li><p>Tentukan syarat untuk <span class="math inline">\(a,b,c\)</span> agar <span class="math inline">\((a,b,c)\)</span> merupakan kombinasi linear dari <span class="math inline">\((1,2,0)\)</span>, <span class="math inline">\((0,1,-1)\)</span>, dan <span class="math inline">\((1,3,-1)\)</span>.</p></li>
 <li><p>Misalkan <span class="math inline">\(A=\begin{pmatrix} 1&amp;1\\ 0&amp;1\end{pmatrix}\)</span>. Tunjukkan bahwa <span class="math inline">\(A^2\)</span> dan <span class="math inline">\(A^{-1}\)</span> keduanya kombinasi linear dari <span class="math inline">\(A\)</span> dan <span class="math inline">\(I\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 8–10: Merentang (1/2)</p>
+<div class="box soal"><p class="lb">Soal 27–29: Merentang (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.2</em></p>
-<ol start="8">
+<ol start="27">
 <li><p>Tentukan apakah vektor-vektor berikut merentang <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
 <ol>
 <li><p><span class="math inline">\(\mathbf{v}_1=(2,2,2)\)</span>, <span class="math inline">\(\mathbf{v}_2=(0,0,3)\)</span>, <span class="math inline">\(\mathbf{v}_3=(0,1,1)\)</span></p></li>
@@ -272,9 +289,9 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Tentukan apakah polinomial berikut merentang <span class="math inline">\(P_2\)</span>. <span class="math display">\[\mathbf{p}_1=1-x+2x^2,\qquad \mathbf{p}_2=3+x,\qquad \mathbf{p}_3=5-x+4x^2,\qquad \mathbf{p}_4=-2-2x+2x^2\]</span></p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 11–14: Merentang (2/2)</p>
+<div class="box soal"><p class="lb">Soal 30–33: Merentang (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.2</em></p>
-<ol start="11">
+<ol start="30">
 <li><p>Tentukan apakah ruang yang direntang berupa garis atau bidang, lalu tentukan persamaannya.</p>
 <ol>
 <li><p><span class="math inline">\(\operatorname{span}\{(1,-1,2),\,(-2,2,-4)\}\)</span></p></li>
@@ -286,9 +303,9 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Apakah <span class="math inline">\(\cos2x\)</span>, <span class="math inline">\(5\)</span>, dan <span class="math inline">\(\sin x\)</span> berada di <span class="math inline">\(\operatorname{span}\{\cos^2x,\,\sin^2x\}\)</span>? Jelaskan.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 15–16: Kebebasan Linear (1/2)</p>
+<div class="box soal"><p class="lb">Soal 34–35: Kebebasan Linear (1/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.3</em></p>
-<ol start="15">
+<ol start="34">
 <li><p>Tanpa perhitungan panjang, jelaskan apakah himpunan berikut bebas linear atau bergantung linear.<br />
 </p>
 <p>(a) <span class="math inline">\(\{(2,-1,3),\,(-6,3,-9)\}\)</span><br />
@@ -306,9 +323,9 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 </ol></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 17–20: Kebebasan Linear (2/2)</p>
+<div class="box soal"><p class="lb">Soal 36–39: Kebebasan Linear (2/2)</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.3</em></p>
-<ol start="17">
+<ol start="36">
 <li><p>Tentukan apakah polinomial berikut bebas linear di <span class="math inline">\(P_2\)</span>.<br />
 (a) <span class="math inline">\(1+2x,\;\; x-x^2,\;\; 3+5x+x^2\)</span>          (b) <span class="math inline">\(1+2x,\;\; x-x^2,\;\; 3+x^2\)</span></p></li>
 <li><p>Misalkan <span class="math inline">\(\mathbf{v}_1=(1,2,1)\)</span>, <span class="math inline">\(\mathbf{v}_2=(3,-1,1)\)</span>, dan <span class="math inline">\(\mathbf{v}_3=(-1,5,1)\)</span>.</p>
@@ -320,9 +337,9 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(3\times3\)</span> dan <span class="math inline">\(\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\)</span> vektor kolom yang bebas linear di <span class="math inline">\(\mathbb{R}^3\)</span>. Buktikan bahwa jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A\mathbf{v}_1,A\mathbf{v}_2,A\mathbf{v}_3\)</span> juga bebas linear.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 21–23: Kebebasan Linear Fungsi</p>
+<div class="box soal"><p class="lb">Soal 40–42: Kebebasan Linear Fungsi</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.3</em></p>
-<ol start="21">
+<ol start="40">
 <li><p>Gunakan identitas yang sesuai untuk menentukan apakah fungsi-fungsi berikut bergantung linear.<br />
 </p>
 <p>(a) <span class="math inline">\(\cos2x,\;\sin^2x,\;1\)</span><br />
@@ -340,19 +357,19 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 <li><p>Hitunglah Wronskian dari <span class="math inline">\(\sin^2x\)</span>, <span class="math inline">\(\cos^2x\)</span>, dan <span class="math inline">\(1\)</span>. Apakah hasilnya cukup untuk menyimpulkan bahwa ketiga fungsi itu bergantung linear? Jelaskan.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 24–28: Pembuktian</p>
+<div class="box soal"><p class="lb">Soal 43–46: Pembuktian</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.2 dan 4.3</em></p>
-<ol start="24">
+<ol start="43">
 <li><p>Buktikan bahwa jika <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}\)</span> bebas linear, maka <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_2\}\)</span>, <span class="math inline">\(\{\mathbf{v}_1,\mathbf{v}_3\}\)</span>, dan <span class="math inline">\(\{\mathbf{v}_2\}\)</span> juga bebas linear.</p></li>
-<li><p>Misalkan <span class="math inline">\(\{\mathbf{u},\mathbf{v},\mathbf{w}\}\)</span> bebas linear. Buktikan bahwa <span class="math inline">\(\{\mathbf{u}+\mathbf{v},\,\mathbf{v}+\mathbf{w},\,\mathbf{u}+\mathbf{w}\}\)</span> juga bebas linear.</p></li>
+
 <li><p>Buktikan bahwa untuk vektor <span class="math inline">\(\mathbf{u},\mathbf{v},\mathbf{w}\)</span> apa pun, himpunan <span class="math inline">\(\{\mathbf{u}-\mathbf{v},\,\mathbf{v}-\mathbf{w},\,\mathbf{w}-\mathbf{u}\}\)</span> bergantung linear.</p></li>
 <li><p>Misalkan <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span> bebas linear di <span class="math inline">\(V\)</span> dan <span class="math inline">\(\mathbf{v}\in V\)</span> tidak berada di <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_r\}\)</span>. Buktikan bahwa <span class="math inline">\(\{\mathbf{v}_1,\dots,\mathbf{v}_r,\mathbf{v}\}\)</span> bebas linear.</p></li>
 <li><p>Misalkan <span class="math inline">\(W\)</span> subruang dari <span class="math inline">\(V\)</span> yang memuat <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inline">\(\mathbf{v}_2\)</span>. Buktikan bahwa <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1,\mathbf{v}_2\}\subseteq W\)</span>.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 29: Benar atau Salah</p>
+<div class="box soal"><p class="lb">Soal 47: Benar atau Salah</p>
 <p><em>Tipe soal: Anton &amp; Rorres, Subbab 4.2 dan 4.3</em></p>
-<ol start="29">
+<ol start="47">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p><span class="math inline">\(\mathbf{0}\)</span> adalah kombinasi linear dari himpunan vektor tak kosong apa pun.</p></li>
@@ -365,3 +382,5 @@ Jika <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inl
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 4.2 dan 4.3.</p>
+<!--gabung-->

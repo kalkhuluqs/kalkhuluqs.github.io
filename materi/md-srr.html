@@ -1,27 +1,22 @@
 <p class="intro">Dalam beberapa persoalan pencacahan, satu barisan tidak dapat dihitung tanpa bantuan barisan lain yang berkaitan dengannya. Banyak untai dengan sifat tertentu, misalnya, sering bergantung pada banyak untai yang "hampir" memiliki sifat tersebut, dan sebaliknya. Hubungan timbal balik seperti itu dirumuskan sebagai sistem relasi rekurensi. Bab ini membahas cara memodelkan persoalan dengan sistem relasi rekurensi dan tiga cara menyelesaikannya, yaitu eliminasi, fungsi pembangkit, dan bentuk matriks.</p>
 <h2>Sistem Relasi Rekurensi Linear</h2>
-<h3>Sistem relasi rekurensi linear</h3>
-<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Sistem relasi rekurensi linear)</p><p>Untuk dua barisan <span class="math inline">\((a_n)\)</span> dan <span class="math inline">\((b_n)\)</span>, suatu sistem relasi rekurensi linear dapat berbentuk <span class="math display">\[\begin{cases}
-      a_n=pa_{n-1}+qb_{n-1},\\
-      b_n=rb_{n-1}+sa_{n-1},
-    \end{cases}\]</span> dengan <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(r\)</span>, dan <span class="math inline">\(s\)</span> konstanta.</p>
+<p class="lead">Seperti sistem persamaan linear, sistem relasi rekurensi linear dapat diselesaikan dengan mengeliminasi salah satu barisan.</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Sistem relasi rekurensi linear)</p>
+<p>Sistem relasi rekurensi linear berorde satu untuk dua barisan <span class="math inline">\(\{a_n\}\)</span> dan <span class="math inline">\(\{b_n\}\)</span> adalah sistem berbentuk
+<span class="math display">\[\begin{cases}a_n=p\,a_{n-1}+q\,b_{n-1},\\ b_n=r\,a_{n-1}+s\,b_{n-1},\end{cases}\qquad n\ge1,\]</span>
+dengan <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(r\)</span>, dan <span class="math inline">\(s\)</span> konstanta. Sistem ini menentukan kedua barisan secara tunggal setelah <span class="math inline">\(a_0\)</span> dan <span class="math inline">\(b_0\)</span> diketahui.</p>
 </div>
-<ul>
-<li><p>Nilai suku berikutnya pada setiap barisan dapat bergantung pada kedua barisan.</p></li>
-<li><p>Metode substitusi pada sistem persamaan dapat digunakan untuk mengeliminasi salah satu barisan.</p></li>
-<li><p>Setelah satu barisan ditemukan, substitusikan kembali untuk memperoleh barisan lainnya.</p></li>
-</ul>
-<h3>Sistem rekurensi: soal dan langkah substitusi</h3>
-<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1 (Sistem dua barisan)</p><p>Selesaikan sistem berikut untuk <span class="math inline">\(n\geq2\)</span>: <span class="math display">\[\begin{cases}
+<p>Jika <span class="math inline">\(q\ne0\)</span>, persamaan pertama dapat dipakai untuk menyatakan <span class="math inline">\(b_{n-1}\)</span> dalam suku-suku <span class="math inline">\(\{a_n\}\)</span>. Substitusi ke persamaan kedua menghasilkan relasi rekurensi linear homogen berorde dua yang hanya melibatkan <span class="math inline">\(\{a_n\}\)</span>, dan relasi ini diselesaikan dengan persamaan karakteristik. Barisan <span class="math inline">\(\{b_n\}\)</span> kemudian diperoleh kembali dari persamaan pertama.</p>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1 (Sistem dua barisan)</p>
+<p>Selesaikan sistem berikut untuk <span class="math inline">\(n\geq2\)</span>: <span class="math display">\[\begin{cases}
       a_n+2a_{n-1}-4b_{n-1}=0,\\
       b_n+5a_{n-1}-7b_{n-1}=0,
     \end{cases}\]</span> dengan <span class="math inline">\(a_1=4\)</span> dan <span class="math inline">\(b_1=1\)</span>.</p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Dari persamaan pertama, diperoleh <span class="math display">\[b_{n-1}=\frac14(a_n+2a_{n-1}).\]</span></p></li>
 <li><p>Menggeser indeks satu langkah memberikan <span class="math inline">\(b_n=\frac14(a_{n+1}+2a_n)\)</span>.</p></li>
 </ul>
-<h3>Mengeliminasi <span class="math inline">\(b_n\)</span> dari sistem rekurensi</h3>
 <ul>
 <li><p>Substitusikan bentuk <span class="math inline">\(b_n\)</span> dan <span class="math inline">\(b_{n-1}\)</span> ke persamaan kedua pada Contoh 10.1: <span class="math display">\[\frac14(a_{n+1}+2a_n)+5a_{n-1}
       -\frac74(a_n+2a_{n-1})=0.\]</span></p></li>
@@ -29,7 +24,6 @@
 <li><p>Persamaan karakteristiknya adalah <span class="math inline">\(x^2-5x+6=(x-2)(x-3)=0\)</span>.</p></li>
 <li><p>Karena akarnya berbeda, solusi umumnya adalah <span class="math display">\[a_n=A2^n+B3^n.\]</span></p></li>
 </ul>
-<h3>Menentukan bentuk barisan <span class="math inline">\(b_n\)</span></h3>
 <ul>
 <li><p>Dari persamaan pertama yang telah digeser indeksnya, <span class="math display">\[b_n=\frac14(a_{n+1}+2a_n).\]</span></p></li>
 <li><p>Substitusi <span class="math inline">\(a_n=A2^n+B3^n\)</span> menghasilkan <span class="math display">\[\begin{aligned}
@@ -39,7 +33,7 @@
     \end{aligned}\]</span></p></li>
 <li><p>Kedua barisan kini dinyatakan dengan konstanta <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> yang sama. Kondisi awal menentukan keduanya.</p></li>
 </ul>
-<details class="pb"><summary>Lihat pembahasan</summary>
+
 <ul>
 <li><p>Kondisi <span class="math inline">\(a_1=4\)</span> dan <span class="math inline">\(b_1=1\)</span> memberikan <span class="math display">\[\begin{cases}
       2A+3B=4,\\
@@ -52,20 +46,44 @@
     \end{cases}\]</span></p></li>
 </ul>
 </details>
-<h2>Sistem Relasi Rekurensi dengan Fungsi Pembangkit</h2>
-<h3>Sistem rekurensi melalui dua fungsi pembangkit</h3>
-<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p><p>Gunakan metode fungsi pembangkit untuk menyelesaikan sistem <span class="math display">\[\begin{cases}
+</div>
+<h2>Memodelkan dengan Sistem Relasi Rekurensi</h2>
+<p class="lead">Sistem muncul ketika kita mengelompokkan objek ke dalam beberapa "keadaan" dan mencatat bagaimana objek berpindah dari satu keadaan ke keadaan lain ketika ukurannya bertambah.</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
+<p>Tentukan banyak untai terner (atas <span class="math inline">\(\{0,1,2\}\)</span>) dengan panjang <span class="math inline">\(n\)</span> yang memuat angka <span class="math inline">\(0\)</span> sebanyak genap.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(a_n\)</span> banyak untai dengan banyak <span class="math inline">\(0\)</span> genap dan <span class="math inline">\(b_n\)</span> banyak untai dengan banyak <span class="math inline">\(0\)</span> ganjil. Untai dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span>-nya genap diperoleh dengan menambahkan <span class="math inline">\(1\)</span> atau <span class="math inline">\(2\)</span> pada untai genap, atau menambahkan <span class="math inline">\(0\)</span> pada untai ganjil. Jadi
+<span class="math display">\[a_n=2a_{n-1}+b_{n-1},\qquad b_n=a_{n-1}+2b_{n-1},\qquad a_0=1,\ b_0=0.\]</span>
+Menjumlahkan kedua persamaan memberikan <span class="math inline">\(a_n+b_n=3(a_{n-1}+b_{n-1})\)</span>, sehingga <span class="math inline">\(a_n+b_n=3^n\)</span>, sesuai dengan banyak seluruh untai. Mengurangkan keduanya memberikan <span class="math inline">\(a_n-b_n=a_{n-1}-b_{n-1}=1\)</span>. Jadi
+<span class="math display">\[a_n=\frac{3^n+1}{2}.\]</span>
+Teknik menjumlahkan dan mengurangkan persamaan seperti ini bekerja karena sistemnya simetris.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
+<p>Tentukan banyak cara menutup papan berukuran <span class="math inline">\(3\times n\)</span> dengan domino <span class="math inline">\(1\times2\)</span> yang boleh diletakkan mendatar atau tegak.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Banyak petak <span class="math inline">\(3n\)</span> harus genap, sehingga <span class="math inline">\(n\)</span> genap. Misalkan <span class="math inline">\(f_n\)</span> banyak penutupan papan <span class="math inline">\(3\times n\)</span>, dan <span class="math inline">\(g_n\)</span> banyak penutupan papan <span class="math inline">\(3\times n\)</span> yang petak pojok kiri atasnya dibuang. Pada papan <span class="math inline">\(3\times n\)</span>, kolom paling kiri ditutup dengan salah satu dari tiga cara: tiga domino mendatar (sisanya papan <span class="math inline">\(3\times(n-2)\)</span>), atau satu domino tegak di dua petak atas dan satu domino mendatar di petak bawah, atau sebaliknya (sisanya papan <span class="math inline">\(3\times(n-1)\)</span> yang satu petak pojoknya hilang). Pada papan dengan pojok hilang, dua petak tersisa di kolom kiri ditutup satu domino tegak (sisanya <span class="math inline">\(3\times(n-1)\)</span>), atau dua domino mendatar yang memaksa satu domino mendatar lagi di baris atas (sisanya <span class="math inline">\(3\times(n-2)\)</span> dengan pojok hilang). Jadi
+<span class="math display">\[f_n=f_{n-2}+2g_{n-1},\qquad g_n=f_{n-1}+g_{n-2},\qquad f_0=1,\ g_1=1.\]</span>
+Dari persamaan pertama, <span class="math inline">\(2g_{n-1}=f_n-f_{n-2}\)</span>, dan dari persamaan kedua, <span class="math inline">\(2g_{n-1}=2f_{n-2}+2g_{n-3}=2f_{n-2}+f_{n-2}-f_{n-4}\)</span>. Akibatnya
+<span class="math display">\[f_n=4f_{n-2}-f_{n-4}.\]</span>
+Dengan <span class="math inline">\(f_0=1\)</span> dan <span class="math inline">\(f_2=3\)</span> diperoleh <span class="math inline">\(f_4=11\)</span>, <span class="math inline">\(f_6=41\)</span>, dan <span class="math inline">\(f_8=153\)</span>. Persamaan karakteristik dalam variabel <span class="math inline">\(y=x^2\)</span> adalah <span class="math inline">\(y^2-4y+1=0\)</span>, dengan akar <span class="math inline">\(2\pm\sqrt3\)</span>, sehingga
+<span class="math display">\[f_{2m}=\frac{(3+\sqrt3)(2+\sqrt3)^m+(3-\sqrt3)(2-\sqrt3)^m}{6}.\]</span></p>
+</details>
+</div>
+<h2>Metode Fungsi Pembangkit</h2>
+<p class="lead">Setiap persamaan dalam sistem diubah menjadi persamaan aljabar, sehingga diperoleh sistem persamaan linear untuk fungsi-fungsi pembangkitnya.</p>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
+<p>Gunakan metode fungsi pembangkit untuk menyelesaikan sistem <span class="math display">\[\begin{cases}
       a_n+2a_{n-1}+4b_{n-1}=0,\\
       b_n-4a_{n-1}-6b_{n-1}=0,
     \end{cases}
     \qquad n\geq1,\]</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Bentuk fungsi pembangkit untuk masing-masing barisan: <span class="math display">\[A(x)=\sum_{n=0}^{\infty}a_nx^n,\qquad
     B(x)=\sum_{n=0}^{\infty}b_nx^n.\]</span></p></li>
 <li><p>Kondisi awal memberikan <span class="math inline">\(A(x)=1+a_1x+a_2x^2+\cdots\)</span> dan <span class="math inline">\(B(x)=b_1x+b_2x^2+\cdots\)</span>.</p></li>
 </ul>
-<h3>Sistem fungsi pembangkit: persamaan pertama</h3>
 <ul>
 <li><p>Untuk mengodekan persamaan pertama, gunakan <span class="math display">\[\begin{aligned}
       A(x)&amp;=1+a_1x+a_2x^2+a_3x^3+\cdots,\\
@@ -79,7 +97,6 @@
         &amp;=1.
     \end{aligned}\]</span></p></li>
 </ul>
-<h3>Sistem fungsi pembangkit: persamaan kedua</h3>
 <ul>
 <li><p>Untuk mengodekan persamaan kedua, gunakan <span class="math display">\[\begin{aligned}
       B(x)&amp;=b_1x+b_2x^2+b_3x^3+\cdots,\\
@@ -93,7 +110,6 @@
         &amp;=0.
     \end{aligned}\]</span></p></li>
 </ul>
-<h3>Menyelesaikan sistem untuk <span class="math inline">\(A(x)\)</span> dan <span class="math inline">\(B(x)\)</span></h3>
 <ul>
 <li><p>Kedua fungsi pembangkit memenuhi sistem aljabar <span class="math display">\[\begin{cases}
       (1+2x)A(x)+4xB(x)=1,\\
@@ -103,17 +119,27 @@
 <li><p>Menyelesaikan sistem memberikan <span class="math display">\[A(x)=\frac{1-6x}{(1-2x)^2},\qquad
     B(x)=\frac{4x}{(1-2x)^2}.\]</span></p></li>
 </ul>
-<h3>Koefisien kedua fungsi pembangkit</h3>
 <ul>
 <li><p>Gunakan <span class="math inline">\(\frac1{(1-2x)^2}=\sum_{r=0}^{\infty}(r+1)(2x)^r\)</span> untuk memperoleh <span class="math display">\[A(x)=(1-6x)\sum_{r=0}^{\infty}(r+1)(2x)^r,
     \qquad
     B(x)=4x\sum_{r=0}^{\infty}(r+1)(2x)^r.\]</span></p></li>
 <li><p>Untuk <span class="math inline">\(n\geq1\)</span>, koefisien <span class="math inline">\(x^n\)</span> adalah <span class="math display">\[a_n=(n+1)2^n-6n2^{n-1}=2^n(1-2n),\qquad
     b_n=4n2^{n-1}=n2^{n+1}.\]</span></p></li>
-<li><p>Solusi pada Contoh 10.2 adalah <span class="math display">\[a_n=2^n(1-2n),\qquad b_n=n2^{n+1},\qquad n\geq0.\]</span> Kedua rumus juga memenuhi <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</p></li>
+<li><p>Solusi pada Contoh 10.4 adalah <span class="math display">\[a_n=2^n(1-2n),\qquad b_n=n2^{n+1},\qquad n\geq0.\]</span> Kedua rumus juga memenuhi <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</p></li>
 </ul>
-<h2>Relasi Rekurensi Nonlinear</h2>
-<h3>Triangulasi dan relasi rekurensi nonlinear</h3>
+</details>
+</div>
+<h2>Bentuk Matriks</h2>
+<p class="lead">Sistem relasi rekurensi linear berorde satu tidak lain adalah perkalian berulang dengan sebuah matriks.</p>
+<p>Sistem pada definisi di atas dapat ditulis sebagai
+<span class="math display">\[\begin{pmatrix}a_n\\ b_n\end{pmatrix}=M\begin{pmatrix}a_{n-1}\\ b_{n-1}\end{pmatrix},\qquad M=\begin{pmatrix}p&amp;q\\ r&amp;s\end{pmatrix},\]</span>
+sehingga <span class="math inline">\(\begin{pmatrix}a_n\\ b_n\end{pmatrix}=M^n\begin{pmatrix}a_0\\ b_0\end{pmatrix}\)</span>. Jika <span class="math inline">\(M\)</span> memiliki dua nilai eigen berbeda <span class="math inline">\(\lambda_1\)</span> dan <span class="math inline">\(\lambda_2\)</span>, maka <span class="math inline">\(M\)</span> dapat didiagonalkan, dan setiap entri <span class="math inline">\(M^n\)</span> berbentuk <span class="math inline">\(\alpha\lambda_1^n+\beta\lambda_2^n\)</span>. Persamaan karakteristik matriks,
+<span class="math display">\[\lambda^2-(p+s)\lambda+(ps-qr)=0,\]</span>
+ternyata sama dengan persamaan karakteristik relasi berorde dua yang diperoleh dengan eliminasi. Pada contoh pertama bab ini, <span class="math inline">\(M=\begin{pmatrix}-2&amp;4\\-5&amp;7\end{pmatrix}\)</span> memiliki trase <span class="math inline">\(5\)</span> dan determinan <span class="math inline">\(6\)</span>, sehingga nilai eigennya <span class="math inline">\(2\)</span> dan <span class="math inline">\(3\)</span>, sesuai dengan akar <span class="math inline">\(x^2-5x+6=0\)</span>.</p>
+<p>Bentuk matriks paling berguna untuk sistem dengan banyak barisan. Sistem <span class="math inline">\(k\)</span> barisan berorde satu menjadi <span class="math inline">\(\mathbf v_n=M\mathbf v_{n-1}\)</span> dengan <span class="math inline">\(M\)</span> matriks <span class="math inline">\(k\times k\)</span>, dan perilaku jangka panjang barisan ditentukan oleh nilai eigen <span class="math inline">\(M\)</span> yang nilai mutlaknya terbesar. Sebaliknya, setiap relasi linear berorde <span class="math inline">\(k\)</span> untuk satu barisan dapat ditulis sebagai sistem berorde satu dengan vektor <span class="math inline">\(\mathbf v_n=(a_n,a_{n-1},\ldots,a_{n-k+1})\)</span>. Misalnya, relasi Fibonacci memberikan
+<span class="math display">\[\begin{pmatrix}F_{n+1}&amp;F_n\\ F_n&amp;F_{n-1}\end{pmatrix}=\begin{pmatrix}1&amp;1\\1&amp;0\end{pmatrix}^n,\]</span>
+dan dengan menghitung determinan kedua ruas diperoleh identitas Cassini <span class="math inline">\(F_{n+1}F_{n-1}-F_n^2=(-1)^n\)</span>.</p>
+<h2>Relasi Rekurensi Nonlinear: Triangulasi Poligon</h2>
 <div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2 (Triangulasi)</p><p><strong>Triangulasi</strong> suatu poligon adalah pembagiannya menjadi segitiga-segitiga menggunakan diagonal yang tidak saling berpotongan di bagian dalam poligon.</p>
 </div>
 <ul>
@@ -122,17 +148,16 @@
 <li><p>Menghitung triangulasi melalui bagian-bagian yang lebih kecil menghasilkan relasi rekurensi yang memuat perkalian suku-suku barisan.</p></li>
 <li><p>Relasi nonlinear tersebut dapat diselesaikan dengan fungsi pembangkit.</p></li>
 </ul>
-<h3>Masalah pencacahan triangulasi</h3>
-<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3 (Triangulasi poligon)</p><p>Tetapkan <span class="math inline">\(a_0=1\)</span>. Untuk <span class="math inline">\(n\geq1\)</span>, misalkan <span class="math inline">\(a_n\)</span> adalah banyaknya triangulasi berbeda dari poligon konveks dengan <span class="math inline">\(n+2\)</span> titik sudut. Tunjukkan bahwa <span class="math display">\[\begin{aligned}
+<div class="box ex"><p class="lb" id="contoh-10-5">Contoh 10.5 (Triangulasi poligon)</p>
+<p>Tetapkan <span class="math inline">\(a_0=1\)</span>. Untuk <span class="math inline">\(n\geq1\)</span>, misalkan <span class="math inline">\(a_n\)</span> adalah banyaknya triangulasi berbeda dari poligon konveks dengan <span class="math inline">\(n+2\)</span> titik sudut. Tunjukkan bahwa <span class="math display">\[\begin{aligned}
       a_n&amp;=a_0a_{n-1}+a_1a_{n-2}+\cdots+a_{n-1}a_0\\
          &amp;=\sum_{k=0}^{n-1}a_ka_{n-1-k},\qquad n\geq1,
     \end{aligned}\]</span> lalu selesaikan relasi rekurensinya.</p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ul>
 <li><p>Indeks <span class="math inline">\(n=1\)</span> berkaitan dengan segitiga, <span class="math inline">\(n=2\)</span> dengan segiempat, dan <span class="math inline">\(n=3\)</span> dengan segilima.</p></li>
 <li><p>Konvensi <span class="math inline">\(a_0=1\)</span> menangani bagian yang tidak memerlukan triangulasi lebih lanjut.</p></li>
 </ul>
-<h3>Triangulasi segitiga dan segiempat</h3>
 <ul>
 <li><p>Segitiga sudah merupakan satu segitiga, sehingga <span class="math inline">\(a_1=1\)</span>.</p></li>
 <li><p>Segiempat mempunyai dua triangulasi, masing-masing menggunakan salah satu diagonal. Jadi, <span class="math inline">\(a_2=2\)</span>.</p></li>
@@ -141,18 +166,15 @@
 <ul>
 <li><p>Sebagai pemeriksaan, relasi memberi <span class="math inline">\(a_1=a_0a_0=1\)</span> dan <span class="math inline">\(a_2=a_0a_1+a_1a_0=2\)</span>.</p></li>
 </ul>
-<h3>Lima triangulasi segilima</h3>
 <ul>
 <li><p>Lima triangulasi segilima berikut menunjukkan bahwa <span class="math inline">\(a_3=5\)</span>.</p></li>
 </ul>
 <figure class="tzf"><img class="tz" width="535" src="fig/pmd10-002.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Sisi tetap dan segitiga yang memuatnya</h3>
 <ul>
 <li><p>Untuk <span class="math inline">\(n\geq2\)</span>, pilih sisi tetap <span class="math inline">\([1,n+2]\)</span> pada poligon <span class="math inline">\(P_{n+2}\)</span>.</p></li>
 <li><p>Dalam setiap triangulasi, sisi tersebut berada pada tepat satu segitiga. Misalkan titik sudut ketiganya <span class="math inline">\(r\)</span>, dengan <span class="math inline">\(2\leq r\leq n+1\)</span>.</p></li>
 </ul>
 <figure class="tzf"><img class="tz" width="252" src="fig/pmd10-003.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Pembentukan relasi rekurensi triangulasi</h3>
 <ul>
 <li><p>Segitiga <span class="math inline">\(\Delta(1,n+2,r)\)</span> menyisakan dua bagian: poligon dengan <span class="math inline">\(r\)</span> titik sudut dan poligon dengan <span class="math inline">\(n+3-r\)</span> titik sudut.</p></li>
 <li><p>Banyak triangulasi bagian pertama adalah <span class="math inline">\(a_{r-2}\)</span>, sedangkan bagian kedua adalah <span class="math inline">\(a_{n+1-r}\)</span>.</p></li>
@@ -161,9 +183,8 @@
 <li><p>Dengan <span class="math inline">\(a_0=1\)</span>, banyak triangulasi memenuhi <span class="math display">\[a_n=\sum_{r=2}^{n+1}a_{r-2}a_{n+1-r}
        =\sum_{k=0}^{n-1}a_ka_{n-1-k},\qquad n\geq1.\]</span></p></li>
 </ul>
-<h3>Fungsi pembangkit dan perkalian konvolusi</h3>
 <ul>
-<li><p>Misalkan <span class="math inline">\(A(x)=\sum_{n=0}^{\infty}a_nx^n\)</span>. Dengan relasi pada Teorema ?, <span class="math display">\[\begin{aligned}
+<li><p>Misalkan <span class="math inline">\(A(x)=\sum_{n=0}^{\infty}a_nx^n\)</span>. Dengan relasi tersebut, <span class="math display">\[\begin{aligned}
       A(x)-a_0
         &amp;=\sum_{n=1}^{\infty}\left(\sum_{k=0}^{n-1}a_ka_{n-1-k}\right)x^n\\
         &amp;=(a_0a_0)x+(a_0a_1+a_1a_0)x^2\\
@@ -174,7 +195,6 @@
     \end{aligned}\]</span></p></li>
 <li><p>Karena <span class="math inline">\(a_0=1\)</span>, diperoleh persamaan kuadrat <span class="math display">\[xA(x)^2-A(x)+1=0.\]</span></p></li>
 </ul>
-<h3>Memilih cabang fungsi pembangkit</h3>
 <ul>
 <li><p>Menyelesaikan persamaan kuadrat terhadap <span class="math inline">\(A(x)\)</span> memberi <span class="math display">\[A(x)=\frac{1\pm\sqrt{1-4x}}{2x}.\]</span></p></li>
 <li><p>Fungsi pembangkit harus mempunyai suku konstan <span class="math inline">\(a_0=1\)</span> dan tidak memuat pangkat negatif dari <span class="math inline">\(x\)</span>.</p></li>
@@ -182,7 +202,6 @@
         =\frac{2}{1+\sqrt{1-4x}}.\]</span></p></li>
 <li><p>Bentuk terakhir memperlihatkan bahwa nilai di <span class="math inline">\(x=0\)</span>, setelah penyederhanaan, adalah 1.</p></li>
 </ul>
-<h3>Ekspansi binomial dengan pangkat <span class="math inline">\(1/2\)</span></h3>
 <ul>
 <li><p>Untuk <span class="math inline">\(m\geq1\)</span>, koefisien binomial dengan indeks atas <span class="math inline">\(\frac12\)</span> adalah <span class="math display">\[\binom{1/2}{m}
       =\frac{\frac12(\frac12-1)\cdots(\frac12-m+1)}{m!},
@@ -191,7 +210,6 @@
 <li><p>Beberapa suku awalnya memberikan <span class="math display">\[\sqrt{1-4x}=1-2x-2x^2-4x^3-10x^4-28x^5-\cdots.\]</span></p></li>
 <li><p>Notasi <span class="math inline">\([x^m]F(x)\)</span> menyatakan koefisien <span class="math inline">\(x^m\)</span> dalam deret <span class="math inline">\(F(x)\)</span>.</p></li>
 </ul>
-<h3>Menyederhanakan koefisien binomial</h3>
 <ul>
 <li><p>Tuliskan <span class="math inline">\(c_m=[x^m]\sqrt{1-4x}\)</span>. Untuk <span class="math inline">\(m\geq2\)</span>, <span class="math display">\[\begin{aligned}
       c_m
@@ -203,7 +221,6 @@
 <li><p>Terdapat <span class="math inline">\(m-1\)</span> faktor negatif dalam pembilang. Karena itu, hasil akhirnya bertanda negatif.</p></li>
 <li><p>Untuk <span class="math inline">\(m=1\)</span>, perhitungan langsung memberi <span class="math inline">\(c_1=-2\)</span>.</p></li>
 </ul>
-<h3>Dari hasil kali ganjil ke faktorial</h3>
 <ul>
 <li><p>Untuk <span class="math inline">\(m\geq2\)</span>, pisahkan faktor ganjil dan genap pada <span class="math inline">\((2m-2)!\)</span>: <span class="math display">\[1\cdot3\cdots(2m-3)
       =\frac{(2m-2)!}{2\cdot4\cdots(2m-2)}
@@ -215,7 +232,6 @@
     \end{aligned}\]</span></p></li>
 <li><p>Rumus terakhir juga berlaku untuk <span class="math inline">\(m=1\)</span>, karena nilainya <span class="math inline">\(-2\)</span>.</p></li>
 </ul>
-<h3>Ekspansi fungsi pembangkit Catalan</h3>
 <ul>
 <li><p>Dengan koefisien yang telah diperoleh, <span class="math display">\[\sqrt{1-4x}=1-\sum_{m=1}^{\infty}
       \frac{2}{m}\binom{2m-2}{m-1}x^m.\]</span></p></li>
@@ -227,7 +243,6 @@
     \end{aligned}\]</span></p></li>
 <li><p>Pada baris terakhir, gunakan pergantian indeks <span class="math inline">\(n=m-1\)</span>.</p></li>
 </ul>
-<h3>Rumus bilangan Catalan</h3>
 <ul>
 <li><p>Dari <span class="math inline">\(A(x)=\frac{1-\sqrt{1-4x}}{2x}\)</span>, koefisien <span class="math inline">\(x^n\)</span> diperoleh dari koefisien <span class="math inline">\(x^{n+1}\)</span> pada akar kuadrat: <span class="math display">\[\begin{aligned}
       a_n&amp;=-\frac12[x^{n+1}]\sqrt{1-4x}
@@ -236,129 +251,23 @@
     \end{aligned}\]</span></p></li>
 <li><p>Banyak triangulasi poligon konveks dengan <span class="math inline">\(n+2\)</span> titik sudut adalah <span class="math display">\[a_n=\frac1{n+1}\binom{2n}{n},\qquad n\geq1,\]</span> dengan konvensi <span class="math inline">\(a_0=1\)</span>. Bilangan <span class="math inline">\(a_n\)</span> ini disebut <strong>bilangan Catalan</strong>.</p></li>
 </ul>
+</details>
+</div>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1: Sistem Relasi Rekurensi</p>
-<ol start="1">
-<li><p>Selesaikan setiap sistem relasi rekurensi berikut.</p>
-<ol>
-<li><p><span class="math display">\[\displaystyle
-    \begin{cases}
-    a_{n+1}=a_n-b_n,\\
-    b_{n+1}=a_n+3b_n,
-    \end{cases}
-    \quad n\geq0,\quad a_0=-1,\ b_0=5.\]</span></p></li>
-<li><p><span class="math display">\[\displaystyle
-    \begin{cases}
-    a_n+a_{n-1}+2b_{n-1}=0,\\
-    b_n-2a_{n-1}-3b_{n-1}=0,
-    \end{cases}
-    \quad n\geq1,\quad a_0=1,\ b_0=0.\]</span></p></li>
-<li><p><span class="math display">\[\displaystyle
-    \begin{cases}
-    10a_n=9a_{n-1}-2b_{n-1},\\
-    5b_n=-a_{n-1}+3b_{n-1},
-    \end{cases}
-    \quad n\geq1,\quad a_0=4,\ b_0=3.\]</span></p></li>
-<li><p><span class="math display">\[\displaystyle
-    \begin{cases}
-    3a_n-2a_{n-1}-b_{n-1}=0,\\
-    3b_n-a_{n-1}-2b_{n-1}=0,
-    \end{cases}
-    \quad n\geq1,\quad a_0=2,\ b_0=-1.\]</span></p></li>
-</ol></li>
+<p class="lead">Sebanyak 22 soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Menyelesaikan sistem dengan eliminasi</p><ol start="1"><li><span class="math inline">\(a_{n+1}=a_n-b_n\)</span> dan <span class="math inline">\(b_{n+1}=a_n+3b_n\)</span> untuk <span class="math inline">\(n\ge0\)</span>, dengan <span class="math inline">\(a_0=-1\)</span> dan <span class="math inline">\(b_0=5\)</span>.</li><li><span class="math inline">\(a_n+a_{n-1}+2b_{n-1}=0\)</span> dan <span class="math inline">\(b_n-2a_{n-1}-3b_{n-1}=0\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</li><li><span class="math inline">\(10a_n=9a_{n-1}-2b_{n-1}\)</span> dan <span class="math inline">\(5b_n=-a_{n-1}+3b_{n-1}\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=4\)</span> dan <span class="math inline">\(b_0=3\)</span>.</li><li><span class="math inline">\(3a_n-2a_{n-1}-b_{n-1}=0\)</span> dan <span class="math inline">\(3b_n-a_{n-1}-2b_{n-1}=0\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=2\)</span> dan <span class="math inline">\(b_0=-1\)</span>.</li><li><span class="math inline">\(a_n=3a_{n-1}+2b_{n-1}\)</span> dan <span class="math inline">\(b_n=a_{n-1}+2b_{n-1}\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–9: Metode fungsi pembangkit</p><ol start="6"><li>Selesaikan sistem pada soal nomor 2 dengan metode fungsi pembangkit, lalu bandingkan hasilnya.</li><li>Misalkan <span class="math inline">\(a_n\)</span>, <span class="math inline">\(b_n\)</span>, <span class="math inline">\(c_n\)</span>, <span class="math inline">\(d_n\)</span> berturut-turut banyak untai biner dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span> dan banyak <span class="math inline">\(1\)</span>-nya (genap, genap), (genap, ganjil), (ganjil, genap), dan (ganjil, ganjil), dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=c_0=d_0=0\)</span>. Buktikan bahwa <span class="math inline">\(a_n=b_{n-1}+c_{n-1}\)</span>, <span class="math inline">\(b_n=c_n=a_{n-1}+d_{n-1}\)</span>, dan <span class="math inline">\(d_n=b_{n-1}+c_{n-1}\)</span> untuk <span class="math inline">\(n\ge1\)</span>.</li><li>Untuk barisan pada soal sebelumnya, buktikan bahwa <span class="math inline">\(A(x)=\dfrac{1-2x^2}{1-4x^2}\)</span>, <span class="math inline">\(B(x)=C(x)=\dfrac{x}{1-4x^2}\)</span>, dan <span class="math inline">\(D(x)=\dfrac{2x^2}{1-4x^2}\)</span>, lalu tentukan rumus eksplisit keempat barisan.</li><li>Gunakan fungsi pembangkit untuk menyelesaikan <span class="math inline">\(a_n=a_{n-1}+b_{n-1}\)</span> dan <span class="math inline">\(b_n=a_{n-1}-b_{n-1}\)</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–14: Pemodelan</p><ol start="10"><li>Tentukan banyak untai kuaterner (atas <span class="math inline">\(\{0,1,2,3\}\)</span>) dengan panjang <span class="math inline">\(n\)</span> yang memuat angka <span class="math inline">\(0\)</span> sebanyak ganjil.</li><li>Tentukan banyak untai terner dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span>-nya genap dan banyak <span class="math inline">\(1\)</span>-nya juga genap.</li><li>Sebuah partikel bergerak di antara titik sudut segitiga <span class="math inline">\(ABC\)</span>; setiap detik partikel berpindah ke salah satu dari dua titik sudut lain. Tentukan banyak lintasan dengan panjang <span class="math inline">\(n\)</span> yang dimulai dan diakhiri di <span class="math inline">\(A\)</span>.</li><li>Misalkan <span class="math inline">\(a_n\)</span> dan <span class="math inline">\(b_n\)</span> berturut-turut banyak untai biner dengan panjang <span class="math inline">\(n\)</span> tanpa dua angka <span class="math inline">\(1\)</span> berurutan yang diakhiri <span class="math inline">\(0\)</span> dan yang diakhiri <span class="math inline">\(1\)</span>. Tuliskan sistem relasi rekurensi untuk kedua barisan, lalu turunkan relasi Fibonacci untuk <span class="math inline">\(a_n+b_n\)</span>.</li><li>Hitung banyak penutupan papan <span class="math inline">\(3\times10\)</span> dengan domino menggunakan relasi pada bab ini.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Bentuk matriks dan relasi tak linear</p><ol start="15"><li>Tiga barisan memenuhi <span class="math inline">\(a_{n+1}=\tfrac12(b_n+c_n-a_n)\)</span>, <span class="math inline">\(b_{n+1}=\tfrac12(c_n+a_n-b_n)\)</span>, dan <span class="math inline">\(c_{n+1}=\tfrac12(a_n+b_n-c_n)\)</span> dengan <span class="math inline">\(a_0=p\)</span>, <span class="math inline">\(b_0=q\)</span>, <span class="math inline">\(c_0=r\)</span> positif. Buktikan <span class="math inline">\(a_n=\dfrac{p+q+r}{3}\left(\tfrac12\right)^n+\dfrac{(-1)^n}{3}(2p-q-r)\)</span>, lalu simpulkan bahwa jika ketiga barisan selalu positif maka <span class="math inline">\(p=q=r\)</span>.</li><li>Tuliskan sistem pada contoh untai terner dengan banyak <span class="math inline">\(0\)</span> genap dalam bentuk matriks, lalu tentukan nilai eigen matriksnya.</li><li>Misalkan <span class="math inline">\(a_n=\dfrac{pa_{n-1}+q}{ra_{n-1}+s}\)</span> dengan <span class="math inline">\(r\ne0\)</span>. Buktikan bahwa <span class="math inline">\(ra_n+s=p+s+\dfrac{qr-ps}{ra_{n-1}+s}\)</span>, lalu gunakan substitusi <span class="math inline">\(ra_n+s=\dfrac{x_{n+1}}{x_n}\)</span> untuk mengubahnya menjadi relasi linear berorde dua.</li><li>Gunakan soal sebelumnya untuk menyelesaikan <span class="math inline">\(a_n=\dfrac{2a_{n-1}+1}{a_{n-1}+2}\)</span> dengan <span class="math inline">\(a_0=0\)</span>.</li><li>Barisan bilangan positif didefinisikan oleh <span class="math inline">\(a_n=\frac{1}{16}\left(1+4a_{n-1}+\sqrt{1+24a_{n-1}}\right)\)</span> dengan <span class="math inline">\(a_0=1\)</span>. Dengan substitusi <span class="math inline">\(b_n=\sqrt{1+24a_n}\)</span>, tentukan rumus eksplisit <span class="math inline">\(a_n\)</span>.</li><li>Selesaikan <span class="math inline">\(na_n=(n-2)a_{n-1}+(n+1)\)</span> untuk <span class="math inline">\(n\ge1\)</span> dengan <span class="math inline">\(a_0=0\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21: Relasi Rekurensi Nonlinear</p>
+<ol start="21">
+<li><p>Tentukan rumus eksplisit \(a_n\) jika \((a_n-a_{n-1})f(a_{n-1})+g(a_{n-1})=0\) untuk \(n\geq1\) dengan \(a_0=2\), serta \(f(x)=3(x-1)^2\) dan \(g(x)=(x-1)^3\).</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 2–3: Paritas String Biner</p>
-<ol start="2">
-<li><p>Misalkan <span class="math inline">\(a_n,b_n,c_n,d_n\)</span> menyatakan banyak string biner sepanjang <span class="math inline">\(n\)</span> dengan ketentuan berikut.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;"></th>
-<th style="text-align: center;">Banyak angka <span class="math inline">\(0\)</span></th>
-<th style="text-align: center;">Banyak angka <span class="math inline">\(1\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(a_n\)</span></td>
-<td style="text-align: center;">Genap</td>
-<td style="text-align: center;">Genap</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(b_n\)</span></td>
-<td style="text-align: center;">Genap</td>
-<td style="text-align: center;">Ganjil</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(c_n\)</span></td>
-<td style="text-align: center;">Ganjil</td>
-<td style="text-align: center;">Genap</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(d_n\)</span></td>
-<td style="text-align: center;">Ganjil</td>
-<td style="text-align: center;">Ganjil</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p>Gunakan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=c_0=d_0=0\)</span>. Buktikan, untuk <span class="math inline">\(n\geq1\)</span>, <span class="math display">\[\begin{aligned}
-    a_n&amp;=b_{n-1}+c_{n-1},\\
-    b_n&amp;=a_{n-1}+d_{n-1}=c_n,\\
-    d_n&amp;=b_{n-1}+c_{n-1}.
-\end{aligned}\]</span></p></li>
-<li><p>Gunakan barisan <span class="math inline">\(a_n,b_n,c_n,d_n\)</span> pada soal paritas string biner sebelumnya, beserta kondisi awalnya.</p>
-<ol>
-<li><p>Misalkan <span class="math inline">\(A(x),B(x),C(x),D(x)\)</span> merupakan fungsi pembangkit biasa barisan tersebut, mulai dari indeks <span class="math inline">\(0\)</span>. Buktikan bahwa <span class="math display">\[\begin{aligned}
-    A(x)&amp;=\frac{1-2x^2}{1-4x^2},&amp;
-    D(x)&amp;=\frac{2x^2}{1-4x^2},\\
-    B(x)&amp;=C(x)=\frac{x}{1-4x^2}.
-    \end{aligned}\]</span></p></li>
-<li><p>Simpulkan bahwa <span class="math display">\[\begin{aligned}
-    a_n=d_n&amp;=(-2)^{n-2}+2^{n-2}, &amp;&amp; n\geq1,\\
-    b_n=c_n&amp;=-(-2)^{n-2}+2^{n-2}, &amp;&amp; n\geq0.
-    \end{aligned}\]</span></p></li>
-</ol></li>
+<div class="box soal"><p class="lb">Soal 22: Koefisien Bergantung pada Indeks</p>
+<ol start="22">
+<li><p>Selesaikan \(n(n-1)a_n-(n-2)^2a_{n-2}=0\) untuk \(n\geq2\) dengan \(a_0=0\) dan \(a_1=1\).</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 4: Sistem Tiga Barisan</p>
-<ol start="4">
-<li><p>Tiga barisan <span class="math inline">\((a_n),(b_n),(c_n)\)</span> memenuhi, untuk <span class="math inline">\(n\geq0\)</span>, <span class="math display">\[\begin{aligned}
-    a_{n+1}&amp;=\tfrac12(b_n+c_n-a_n),\\
-    b_{n+1}&amp;=\tfrac12(c_n+a_n-b_n),\\
-    c_{n+1}&amp;=\tfrac12(a_n+b_n-c_n),
-\end{aligned}\]</span> dengan <span class="math inline">\(a_0=p\)</span>, <span class="math inline">\(b_0=q\)</span>, <span class="math inline">\(c_0=r\)</span>, dan <span class="math inline">\(p,q,r&gt;0\)</span>.</p>
-<ol>
-<li><p>Buktikan bahwa, untuk setiap <span class="math inline">\(n\geq0\)</span>, <span class="math display">\[a_n=\frac{p+q+r}{3}\left(\frac12\right)^n
-        +\frac{(-1)^n}{3}(2p-q-r).\]</span></p></li>
-<li><p>Simpulkan bahwa jika <span class="math inline">\(a_n,b_n,c_n&gt;0\)</span> untuk setiap <span class="math inline">\(n\geq0\)</span>, maka <span class="math inline">\(p=q=r\)</span>.</p></li>
-</ol></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 5: Relasi Rekurensi Rasional</p>
-<ol start="5">
-<li><p>Misalkan barisan <span class="math inline">\((a_n)\)</span> memenuhi relasi rekurensi <span class="math display">\[a_n=\frac{pa_{n-1}+q}{ra_{n-1}+s},\qquad n\geq1,\]</span> dengan <span class="math inline">\(p,q,r,s\)</span> konstanta, <span class="math inline">\(r\neq0\)</span>, dan penyebut tidak nol pada setiap langkah.</p>
-<p>Buktikan bahwa <span class="math display">\[ra_n+s=p+s+\frac{qr-ps}{ra_{n-1}+s}.\]</span></p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 6: Relasi Rekurensi Nonlinear</p>
-<ol start="6">
-<li><p>Tentukan rumus eksplisit <span class="math inline">\(a_n\)</span> untuk setiap relasi berikut.</p>
-<ol>
-<li><p>Barisan bilangan positif <span class="math inline">\((a_n)\)</span> didefinisikan oleh <span class="math display">\[a_n=\frac1{16}\left(1+4a_{n-1}
-             +\sqrt{1+24a_{n-1}}\right),\quad n\geq1,\]</span> dengan <span class="math inline">\(a_0=1\)</span>.</p></li>
-<li><p>Barisan <span class="math inline">\((a_n)\)</span> memenuhi <span class="math display">\[(a_n-a_{n-1})f(a_{n-1})+g(a_{n-1})=0,\quad n\geq1,\]</span> dengan <span class="math inline">\(a_0=2\)</span>, serta <span class="math display">\[f(x)=3(x-1)^2,\qquad g(x)=(x-1)^3.\]</span></p></li>
-</ol></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 7: Koefisien Bergantung pada Indeks</p>
-<ol start="7">
-<li><p>Selesaikan setiap relasi rekurensi berikut.</p>
-<ol>
-<li><p>Relasi rekurensi <span class="math display">\[na_n=(n-2)a_{n-1}+(n+1),\qquad n\geq1,\]</span> dengan kondisi awal <span class="math inline">\(a_0=0\)</span>.</p></li>
-<li><p>Relasi rekurensi <span class="math display">\[n(n-1)a_n-(n-2)^2a_{n-2}=0,\qquad n\geq2,\]</span> dengan kondisi awal <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=1\)</span>.</p></li>
-</ol></li>
-</ol>
-</div>
+<p class="note">Rujukan pada referensi utama: Chen dan Koh (1992), Subbab 6.6 dan 6.7; Rosen (2019), Subbab 8.1 dan 8.4.</p>
+<!--gabung-->

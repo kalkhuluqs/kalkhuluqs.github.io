@@ -1,24 +1,13 @@
-<p class="intro">Antiturunan membalik proses turunan: dari laju perubahan kita mencari fungsi asalnya. Bab ini membahas antiturunan, integral tak tentu, dan masalah nilai awal.</p>
-<h2>Antiturunan</h2>
-<h3>Dari Turunan Kembali ke Fungsi</h3>
-<ul>
-<li><p>Selama ini, dari fungsi <span class="math inline">\(F\)</span> kita mencari turunannya <span class="math inline">\(F&#39;\)</span>. Sekarang arahnya dibalik: turunannya diketahui, fungsinya dicari.</p></li>
-<li><p>Contohnya, dari kecepatan <span class="math inline">\(v(t)\)</span> sebuah benda ditentukan posisinya <span class="math inline">\(s(t)\)</span>, karena <span class="math inline">\(s&#39;(t)=v(t)\)</span>.</p></li>
-</ul>
-<figure class="tzf"><img class="tz" width="422" src="fig/pki01-001.svg" alt="Ilustrasi" loading="lazy"></figure>
-<p>Proses yang dibahas pada materi ini adalah panah yang bawah.</p>
-<h3>Definisi Antiturunan</h3>
-<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Antiturunan)</p><p>Fungsi <span class="math inline">\(F\)</span> disebut <em>antiturunan</em> dari <span class="math inline">\(f\)</span> pada interval <span class="math inline">\(I\)</span> jika <span class="math inline">\(F&#39;(x)=f(x)\)</span> untuk setiap <span class="math inline">\(x\)</span> di <span class="math inline">\(I\)</span>.</p>
+<p class="intro">Pada kalkulus diferensial kita diberi sebuah fungsi lalu diminta menentukan turunannya. Banyak masalah justru berjalan ke arah sebaliknya: kecepatan sebuah benda diketahui dan posisinya ingin ditentukan, atau laju pertumbuhan suatu besaran diketahui dan besaran itu sendiri ingin dicari. Bab pertama ini memperkenalkan antiturunan, yaitu fungsi yang turunannya sudah diketahui. Konsep ini menjadi pintu masuk seluruh kalkulus integral.</p>
+<h2>Pengertian Antiturunan</h2>
+<p class="lead">Mencari antiturunan berarti membalik proses diferensiasi. Kita mulai dengan definisinya, lalu menyelidiki berapa banyak antiturunan yang dimiliki sebuah fungsi.</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Antiturunan)</p>
+<p>Fungsi <span class="math inline">\(F\)</span> disebut <b>antiturunan</b> dari <span class="math inline">\(f\)</span> pada interval <span class="math inline">\(I\)</span> apabila <span class="math inline">\(F'(x)=f(x)\)</span> untuk setiap <span class="math inline">\(x\in I\)</span>.</p>
 </div>
-<ul>
-<li><p><span class="math inline">\(F(x)=x^2\)</span> antiturunan dari <span class="math inline">\(f(x)=2x\)</span> pada <span class="math inline">\(\mathbb{R}\)</span>, karena <span class="math inline">\(\dfrac{d}{dx}\,x^2=2x\)</span>.</p></li>
-<li><p>Fungsi <span class="math inline">\(x^2+1\)</span> dan <span class="math inline">\(x^2-7\)</span> juga antiturunan dari <span class="math inline">\(2x\)</span>. Jadi, antiturunan suatu fungsi <strong>tidak tunggal</strong>.</p></li>
-<li><p>Huruf besar biasa dipakai untuk antiturunan: <span class="math inline">\(F\)</span> untuk <span class="math inline">\(f\)</span>, <span class="math inline">\(G\)</span> untuk <span class="math inline">\(g\)</span>, dan <span class="math inline">\(H\)</span> untuk <span class="math inline">\(h\)</span>.</p></li>
-</ul>
-<h3>Membalik Rumus Turunan</h3>
-<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p><p>Tentukan sebuah antiturunan dari setiap fungsi berikut.</p>
+<p class="lead">Untuk memeriksa apakah suatu fungsi merupakan antiturunan, kita cukup menurunkannya. Contoh berikut memperlihatkan bahwa jawabannya tidak tunggal.</p>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p>Tentukan sebuah antiturunan dari setiap fungsi berikut.</p>
 <p>(a) <span class="math inline">\(f(x)=2x\)</span>        (b) <span class="math inline">\(g(x)=\cos x\)</span>        (c) <span class="math inline">\(h(x)=\sec^2x+\dfrac{1}{2\sqrt x}\)</span></p>
-</div>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Cari fungsi yang turunannya sudah dikenal.</p>
 <ol>
@@ -28,109 +17,63 @@
 </ol>
 <p><strong>Pemeriksaan</strong> dilakukan dengan menurunkan jawabannya. Misalnya, <span class="math display">\[H&#39;(x)=\frac{d}{dx}\tan x+\frac{d}{dx}\sqrt x=\sec^2x+\frac1{2\sqrt x}=h(x).\]</span></p>
 </details>
-<h3>Antiturunan yang Memuat Logaritma dan Eksponensial</h3>
-<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p><p>Tentukan sebuah antiturunan dari <span class="math inline">\(h(x)=\dfrac1x+2e^{2x}\)</span> untuk <span class="math inline">\(x\neq0\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Tentukan sebuah antiturunan dari <span class="math inline">\(h(x)=\dfrac1x+2e^{2x}\)</span> untuk <span class="math inline">\(x\neq0\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ingat kembali <span class="math inline">\(\dfrac{d}{dx}\ln|x|=\dfrac1x\)</span> dan <span class="math inline">\(\dfrac{d}{dx}e^{2x}=2e^{2x}\)</span>. Jadi, <span class="math display">\[H(x)=\ln|x|+e^{2x}.\]</span></p>
 </details>
-<div class="box cat"><p class="lb">Catatan 1.1 (Mengapa memakai nilai mutlak?)</p><p>Untuk <span class="math inline">\(x&lt;0\)</span>, <span class="math inline">\(\ln|x|=\ln(-x)\)</span> dan turunannya <span class="math inline">\(\dfrac{1}{-x}\cdot(-1)=\dfrac1x\)</span>. Dengan nilai mutlak, rumus ini berlaku untuk <span class="math inline">\(x&gt;0\)</span> maupun <span class="math inline">\(x&lt;0\)</span>.</p>
 </div>
-<h3>Semua Antiturunan Berbeda Sebesar Konstanta</h3>
-<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1</p><p>Jika <span class="math inline">\(F\)</span> antiturunan dari <span class="math inline">\(f\)</span> pada interval <span class="math inline">\(I\)</span>, maka antiturunan paling umum dari <span class="math inline">\(f\)</span> pada <span class="math inline">\(I\)</span> adalah <span class="math display">\[F(x)+C,\]</span> dengan <span class="math inline">\(C\)</span> konstanta sebarang.</p>
+<p>Contoh di atas menunjukkan bahwa sebuah fungsi dapat memiliki tak hingga banyak antiturunan. Pertanyaan yang wajar adalah apakah semua antiturunan selalu berbeda hanya pada sebuah konstanta. Teorema berikut menjawabnya dengan tegas, asalkan kita bekerja pada sebuah interval.</p>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Bentuk umum antiturunan)</p>
+<p>Jika <span class="math inline">\(F\)</span> adalah antiturunan dari <span class="math inline">\(f\)</span> pada interval <span class="math inline">\(I\)</span>, maka setiap antiturunan dari <span class="math inline">\(f\)</span> pada <span class="math inline">\(I\)</span> berbentuk
+<span class="math display">\[F(x)+C\]</span>
+untuk suatu konstanta <span class="math inline">\(C\)</span>.</p>
 </div>
-<div class="box pf-b"><p><i>Bukti.</i> Jika <span class="math inline">\(G\)</span> antiturunan lain dari <span class="math inline">\(f\)</span>, maka <span class="math inline">\((G-F)&#39;(x)=f(x)-f(x)=0\)</span> untuk setiap <span class="math inline">\(x\)</span> di <span class="math inline">\(I\)</span>. Menurut akibat Teorema Nilai Rata-Rata, fungsi yang turunannya nol pada suatu interval adalah konstan. Jadi, <span class="math inline">\(G(x)-F(x)=C\)</span>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(G\)</span> sembarang antiturunan dari <span class="math inline">\(f\)</span> pada <span class="math inline">\(I\)</span>. Fungsi <span class="math inline">\(H=G-F\)</span> memenuhi <span class="math inline">\(H'(x)=f(x)-f(x)=0\)</span> untuk setiap <span class="math inline">\(x\in I\)</span>. Menurut akibat Teorema Nilai Rata-Rata, fungsi yang turunannya nol di seluruh sebuah interval merupakan fungsi konstan. Jadi <span class="math inline">\(G(x)-F(x)=C\)</span>, atau <span class="math inline">\(G(x)=F(x)+C\)</span>.</p>
 </div>
-<p>Jadi, antiturunan umum <span class="math inline">\(f\)</span> adalah <strong>keluarga fungsi</strong>. Setiap nilai <span class="math inline">\(C\)</span> memberikan satu anggota keluarga itu.</p>
-<h3>Memilih Satu Antiturunan</h3>
-<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p><p>Tentukan antiturunan <span class="math inline">\(F\)</span> dari <span class="math inline">\(f(x)=3x^2\)</span> yang memenuhi <span class="math inline">\(F(1)=-1\)</span>.</p>
-</div>
+<p>Bentuk <span class="math inline">\(F(x)+C\)</span> disebut <b>antiturunan umum</b> dari <span class="math inline">\(f\)</span>. Secara geometris, grafik semua antiturunan diperoleh dengan menggeser satu grafik ke atas atau ke bawah, sehingga membentuk satu keluarga kurva yang sejajar. Pada setiap nilai <span class="math inline">\(x\)</span>, semua kurva dalam keluarga itu memiliki kemiringan garis singgung yang sama, yaitu <span class="math inline">\(f(x)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Tentukan antiturunan <span class="math inline">\(F\)</span> dari <span class="math inline">\(f(x)=3x^2\)</span> yang memenuhi <span class="math inline">\(F(1)=-1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena <span class="math inline">\(\frac{d}{dx}x^3=3x^2\)</span>, antiturunan umumnya <span class="math display">\[F(x)=x^3+C.\]</span> Syarat <span class="math inline">\(F(1)=-1\)</span> memberikan <span class="math inline">\(1+C=-1\)</span>, sehingga <span class="math inline">\(C=-2\)</span>. Jadi, <span class="math display">\[F(x)=x^3-2.\]</span></p>
 <figure class="tzf"><img class="tz" width="151" src="fig/pki01-002.svg" alt="Ilustrasi" loading="lazy"></figure>
 <p>Kurva <span class="math inline">\(y=x^3+C\)</span>. Hanya satu yang melalui <span class="math inline">\((1,-1)\)</span>.</p>
 </details>
-<h3>Rumus Antiturunan (1/2)</h3>
-<p>Misalkan <span class="math inline">\(k\)</span> konstanta tak nol. Setiap rumus dapat diperiksa dengan menurunkan ruas kanannya.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Fungsi</strong></th>
-<th style="text-align: left;"><strong>Antiturunan umum</strong></th>
-<th style="text-align: left;"><strong>Fungsi</strong></th>
-<th style="text-align: left;"><strong>Antiturunan umum</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(x^n,\;n\neq-1\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac{1}{n+1}x^{n+1}+C\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\csc^2kx\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(-\frac1k\cot kx+C\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\sin kx\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(-\frac1k\cos kx+C\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\sec kx\tan kx\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac1k\sec kx+C\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\cos kx\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac1k\sin kx+C\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\csc kx\cot kx\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(-\frac1k\csc kx+C\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\sec^2kx\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac1k\tan kx+C\)</span></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></div>
 </div>
-<p>Faktor <span class="math inline">\(\frac1k\)</span> mengimbangi faktor <span class="math inline">\(k\)</span> yang muncul dari <strong>aturan rantai</strong>.</p>
-<h3>Rumus Antiturunan (2/2)</h3>
-<p>Untuk fungsi eksponensial, logaritma, dan invers trigonometri:</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Fungsi</strong></th>
-<th style="text-align: left;"><strong>Antiturunan umum</strong></th>
-<th style="text-align: left;"><strong>Fungsi</strong></th>
-<th style="text-align: left;"><strong>Antiturunan umum</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(e^{kx}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac1ke^{kx}+C\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\dfrac1{\sqrt{1-k^2x^2}}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac1k\arcsin kx+C\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\dfrac1x\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\ln|x|+C,\;x\neq0\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\dfrac1{1+k^2x^2}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac1k\arctan kx+C\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(a^{kx},\;a&gt;0,\,a\neq1\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\dfrac{1}{k\ln a}\,a^{kx}+C\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\dfrac1{x\sqrt{k^2x^2-1}}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{arcsec} kx+C,\;kx&gt;1\)</span></td>
-</tr>
-</tbody>
-</table></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ki01-1.svg" alt="Keluarga kurva y = x²/2 + C untuk beberapa nilai C"><figcaption>Beberapa anggota keluarga antiturunan <span class="math inline">\(F(x)=\tfrac12x^2+C\)</span> dari <span class="math inline">\(f(x)=x\)</span>.</figcaption></figure>
+<div class="box blk"><p><strong>Mengapa syarat interval penting</strong></p>
+<p>Fungsi <span class="math inline">\(f(x)=1/x^2\)</span> terdefinisi untuk <span class="math inline">\(x\neq 0\)</span>, yang terdiri atas dua interval <span class="math inline">\((-\infty,0)\)</span> dan <span class="math inline">\((0,\infty)\)</span>. Fungsi <span class="math inline">\(F(x)=-1/x\)</span> adalah antiturunannya, tetapi fungsi yang bernilai <span class="math inline">\(-1/x+1\)</span> untuk <span class="math inline">\(x&gt;0\)</span> dan <span class="math inline">\(-1/x-3\)</span> untuk <span class="math inline">\(x\lt 0\)</span> juga merupakan antiturunan. Pada domain yang bukan interval, konstantanya boleh berbeda pada setiap bagian.</p>
 </div>
-<p>Perhatikan bahwa rumus pangkat <strong>tidak berlaku</strong> untuk <span class="math inline">\(n=-1\)</span>. Kasus <span class="math inline">\(\frac1x\)</span> ditangani oleh <span class="math inline">\(\ln|x|\)</span>.</p>
-<h3>Menggunakan Rumus Antiturunan</h3>
-<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p><p>Tentukan antiturunan umum setiap fungsi berikut.</p>
+<h2>Rumus-Rumus Antiturunan</h2>
+<p class="lead">Setiap rumus turunan, jika dibaca dari kanan ke kiri, menghasilkan sebuah rumus antiturunan. Tabel berikut menghimpun rumus-rumus yang paling sering dipakai.</p>
+<p>Pada tabel berikut, <span class="math inline">\(k\)</span> adalah konstanta tak nol. Setiap baris dapat diperiksa dengan menurunkan fungsi pada kolom kanan.</p>
+<div class="scroll"><table><thead><tr><th>Fungsi <span class="math inline">\(f(x)\)</span></th><th>Antiturunan umum <span class="math inline">\(F(x)\)</span></th></tr></thead><tbody><tr><td><span class="math inline">\(x^n\)</span>, dengan <span class="math inline">\(n\neq -1\)</span></td><td><span class="math inline">\(\dfrac{x^{n+1}}{n+1}+C\)</span></td></tr><tr><td><span class="math inline">\(\dfrac1x\)</span>, dengan <span class="math inline">\(x\neq0\)</span></td><td><span class="math inline">\(\ln\lvert x\rvert+C\)</span></td></tr><tr><td><span class="math inline">\(e^{kx}\)</span></td><td><span class="math inline">\(\dfrac1k e^{kx}+C\)</span></td></tr><tr><td><span class="math inline">\(\sin kx\)</span></td><td><span class="math inline">\(-\dfrac1k\cos kx+C\)</span></td></tr><tr><td><span class="math inline">\(\cos kx\)</span></td><td><span class="math inline">\(\dfrac1k\sin kx+C\)</span></td></tr><tr><td><span class="math inline">\(\sec^2 kx\)</span></td><td><span class="math inline">\(\dfrac1k\tan kx+C\)</span></td></tr><tr><td><span class="math inline">\(\csc^2 kx\)</span></td><td><span class="math inline">\(-\dfrac1k\cot kx+C\)</span></td></tr><tr><td><span class="math inline">\(\sec kx\tan kx\)</span></td><td><span class="math inline">\(\dfrac1k\sec kx+C\)</span></td></tr><tr><td><span class="math inline">\(\csc kx\cot kx\)</span></td><td><span class="math inline">\(-\dfrac1k\csc kx+C\)</span></td></tr><tr><td><span class="math inline">\(\dfrac{1}{1+x^2}\)</span></td><td><span class="math inline">\(\tan^{-1}x+C\)</span></td></tr><tr><td><span class="math inline">\(\dfrac{1}{\sqrt{1-x^2}}\)</span></td><td><span class="math inline">\(\sin^{-1}x+C\)</span></td></tr></tbody></table></div>
+<p>Rumus pada baris pertama disebut <b>aturan pangkat</b>. Kasus <span class="math inline">\(n=-1\)</span> dikecualikan karena penyebutnya menjadi nol; untuk kasus itu antiturunannya adalah fungsi logaritma natural pada baris kedua.</p>
+<p>Rumus-rumus tersebut dapat digabungkan karena diferensiasi bersifat linear. Sifat yang sama diwarisi oleh antiturunan.</p>
+<div class="box cat"><p class="lb">Catatan 1.1 (Mengapa memakai nilai mutlak?)</p><p>Untuk <span class="math inline">\(x&lt;0\)</span>, <span class="math inline">\(\ln|x|=\ln(-x)\)</span> dan turunannya <span class="math inline">\(\dfrac{1}{-x}\cdot(-1)=\dfrac1x\)</span>. Dengan nilai mutlak, rumus ini berlaku untuk <span class="math inline">\(x&gt;0\)</span> maupun <span class="math inline">\(x&lt;0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Aturan linear)</p>
+<p>Misalkan <span class="math inline">\(F\)</span> dan <span class="math inline">\(G\)</span> berturut-turut adalah antiturunan dari <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span>, dan <span class="math inline">\(k\)</span> sebuah konstanta. Maka</p><ol><li><span class="math inline">\(kF\)</span> adalah antiturunan dari <span class="math inline">\(kf\)</span>;</li><li><span class="math inline">\(F+G\)</span> adalah antiturunan dari <span class="math inline">\(f+g\)</span>;</li><li><span class="math inline">\(F-G\)</span> adalah antiturunan dari <span class="math inline">\(f-g\)</span>.</li></ol>
+</div>
+<p class="lead">Dengan aturan linear, antiturunan sebuah jumlahan dapat dicari suku demi suku, seperti pada contoh berikut.</p>
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Tentukan antiturunan umum dari <span class="math inline">\(f(x)=3x^2-\dfrac{4}{x^3}+2\cos 3x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tuliskan suku tengah sebagai pangkat negatif, <span class="math inline">\(-4x^{-3}\)</span>, lalu terapkan rumus pada setiap suku:
+<span class="math display">\[x^3,\qquad -4\cdot\frac{x^{-2}}{-2}=\frac{2}{x^2},\qquad 2\cdot\frac{1}{3}\sin 3x=\frac23\sin 3x.\]</span>
+Jadi
+<span class="math display">\[F(x)=x^3+\frac{2}{x^2}+\frac23\sin 3x+C.\]</span>
+Turunkan <span class="math inline">\(F\)</span> untuk memastikan hasilnya kembali ke <span class="math inline">\(f\)</span>.</p>
+</details>
+</div>
+<p class="lead">Akar dan pecahan sebaiknya diubah dahulu menjadi pangkat agar aturan pangkat dapat dipakai.</p>
+<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
+<p>Tentukan antiturunan umum setiap fungsi berikut.</p>
 <p>(a) <span class="math inline">\(f(x)=x^5\)</span>   (b) <span class="math inline">\(g(x)=\dfrac1{\sqrt x}\)</span>   (c) <span class="math inline">\(h(x)=\sin2x\)</span>   (d) <span class="math inline">\(i(x)=\cos\dfrac x2\)</span><br />
 (e) <span class="math inline">\(j(x)=e^{-3x}\)</span>   (f) <span class="math inline">\(k(x)=2^x\)</span></p>
-</div>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p><span class="math inline">\(F(x)=\frac16x^6+C\)</span>   (rumus pangkat dengan <span class="math inline">\(n=5\)</span>)</p></li>
 <li><p><span class="math inline">\(g(x)=x^{-1/2}\)</span>, sehingga <span class="math inline">\(G(x)=2x^{1/2}+C=2\sqrt x+C\)</span>   (<span class="math inline">\(n=-\frac12\)</span>)</p></li>
@@ -138,72 +81,35 @@
 <li><p><span class="math inline">\(I(x)=2\sin\frac x2+C\)</span>   (<span class="math inline">\(k=\frac12\)</span>)</p></li>
 <li><p><span class="math inline">\(J(x)=-\frac13e^{-3x}+C\)</span>   (<span class="math inline">\(k=-3\)</span>)     (f) <span class="math inline">\(K(x)=\dfrac{2^x}{\ln2}+C\)</span>   (<span class="math inline">\(a=2\)</span>)</p></li>
 </ol>
-<h3>Sifat Kelinearan Antiturunan</h3>
-<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2</p><p>Misalkan <span class="math inline">\(F\)</span> dan <span class="math inline">\(G\)</span> berturut-turut antiturunan dari <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span>, dan <span class="math inline">\(k\)</span> konstanta.</p>
-<div class="center">
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Aturan</strong></th>
-<th style="text-align: left;"><strong>Fungsi</strong></th>
-<th style="text-align: left;"><strong>Antiturunan umum</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Kelipatan konstanta</td>
-<td style="text-align: left;"><span class="math inline">\(kf(x)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(kF(x)+C\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Negatif</td>
-<td style="text-align: left;"><span class="math inline">\(-f(x)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(-F(x)+C\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Jumlah atau selisih</td>
-<td style="text-align: left;"><span class="math inline">\(f(x)\pm g(x)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(F(x)\pm G(x)+C\)</span></td>
-</tr>
-</tbody>
-</table></div>
+</details>
 </div>
-</div>
-<ul>
-<li><p>Antiturunan dapat dicari <strong>suku demi suku</strong>. Konstanta-konstantanya cukup digabung menjadi satu <span class="math inline">\(C\)</span>.</p></li>
-<li><p>Tidak ada aturan serupa untuk hasil kali: antiturunan <span class="math inline">\(f(x)g(x)\)</span> <strong>bukan</strong> <span class="math inline">\(F(x)G(x)\)</span>. Contohnya, antiturunan <span class="math inline">\(x\cdot x=x^2\)</span> adalah <span class="math inline">\(\frac{x^3}3\)</span>, bukan <span class="math inline">\(\frac{x^2}2\cdot\frac{x^2}2\)</span>.</p></li>
-</ul>
-<h3>Menggabungkan Beberapa Rumus</h3>
-<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p><p>Tentukan antiturunan umum dari <span class="math inline">\(f(x)=\dfrac{3}{\sqrt x}+\sin2x\)</span>.</p>
-</div>
+<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p>
+<p>Tentukan antiturunan umum dari <span class="math inline">\(f(x)=\dfrac{3}{\sqrt x}+\sin2x\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Tulis <span class="math inline">\(f(x)=3g(x)+h(x)\)</span> dengan <span class="math inline">\(g(x)=x^{-1/2}\)</span> dan <span class="math inline">\(h(x)=\sin2x\)</span>. Dari contoh sebelumnya, <span class="math inline">\(G(x)=2\sqrt x\)</span> dan <span class="math inline">\(H(x)=-\frac12\cos2x\)</span>. Jadi, <span class="math display">\[F(x)=3G(x)+H(x)+C=6\sqrt x-\frac12\cos2x+C.\]</span> <strong>Pemeriksaan</strong> <span class="math display">\[F&#39;(x)=6\cdot\frac{1}{2\sqrt x}-\frac12(-2\sin2x)=\frac3{\sqrt x}+\sin2x=f(x).\]</span></p>
 </details>
-<h2>Masalah Nilai Awal dan Gerak</h2>
-<h3>Persamaan Diferensial dan Masalah Nilai Awal</h3>
-<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2</p><p>Persamaan <span class="math inline">\(\dfrac{dy}{dx}=f(x)\)</span> disebut <em>persamaan diferensial</em>, karena memuat turunan fungsi yang belum diketahui. Syarat <span class="math inline">\(y(x_0)=y_0\)</span> disebut <em>syarat awal</em>. Keduanya bersama-sama disebut <em>masalah nilai awal</em>.</p>
 </div>
-<ul>
-<li><p>Antiturunan umum <span class="math inline">\(y=F(x)+C\)</span> disebut <em>solusi umum</em> persamaan diferensial itu.</p></li>
-<li><p>Syarat awal menentukan nilai <span class="math inline">\(C\)</span> dan menghasilkan <em>solusi khusus</em>.</p></li>
-</ul>
-<div class="box blk">
-<p><strong>Langkah menyelesaikan masalah nilai awal</strong></p>
-<ol>
-<li><p>Cari antiturunan umum <span class="math inline">\(y=F(x)+C\)</span>.</p></li>
-<li><p>Substitusikan syarat awal, lalu selesaikan persamaan untuk <span class="math inline">\(C\)</span>.</p></li>
-<li><p>Tuliskan solusi khususnya dan periksa kedua syarat.</p></li>
-</ol>
+<p class="lead">Ada kalanya bentuk fungsi perlu dijabarkan terlebih dahulu sebelum rumus dapat diterapkan.</p>
+<h2>Masalah Nilai Awal</h2>
+<p class="lead">Antiturunan umum memuat konstanta yang belum diketahui. Untuk memilih satu antiturunan tertentu, kita memerlukan informasi tambahan, biasanya nilai fungsi pada satu titik.</p>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Masalah nilai awal)</p>
+<p>Persamaan <span class="math inline">\(\dfrac{dy}{dx}=f(x)\)</span> disebut <b>persamaan diferensial</b>. Persamaan tersebut bersama syarat <span class="math inline">\(y(x_0)=y_0\)</span> disebut <b>masalah nilai awal</b>. Penyelesaiannya adalah fungsi <span class="math inline">\(y\)</span> yang memenuhi persamaan diferensial sekaligus syarat awal.</p>
 </div>
-<h3>Masalah Nilai Awal: Contoh</h3>
-<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p><p>Selesaikan <span class="math inline">\(\dfrac{dy}{dx}=2x-\sin x\)</span> dengan <span class="math inline">\(y(0)=3\)</span>.</p>
-</div>
+<p>Langkah penyelesaiannya selalu sama: tentukan antiturunan umum, lalu gunakan syarat awal untuk menghitung konstanta <span class="math inline">\(C\)</span>.</p>
+<p class="lead">Contoh berikut memperlihatkan kedua langkah tersebut.</p>
+<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p>
+<p>Selesaikan <span class="math inline">\(\dfrac{dy}{dx}=2x-\sin x\)</span> dengan <span class="math inline">\(y(0)=3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
 <ol>
 <li><p>Antiturunan umumnya <span class="math inline">\(y=x^2+\cos x+C\)</span>.</p></li>
 <li><p>Syarat awal: <span class="math inline">\(3=0+\cos0+C\)</span>, sehingga <span class="math inline">\(C=2\)</span>.</p></li>
 <li><p>Solusinya <span class="math inline">\(y=x^2+\cos x+2\)</span>.</p></li>
 </ol>
 <p><strong>Pemeriksaan</strong>: <span class="math inline">\(y&#39;=2x-\sin x\)</span> dan <span class="math inline">\(y(0)=0+1+2=3\)</span>. Keduanya terpenuhi.</p>
+</details>
+</div>
+<p class="lead">Jika yang diketahui adalah turunan kedua, proses antiturunan dilakukan dua kali dan diperlukan dua syarat awal.</p>
+<p>Penerapan yang paling klasik adalah gerak lurus. Jika <span class="math inline">\(s(t)\)</span> menyatakan posisi benda, maka kecepatannya <span class="math inline">\(v(t)=s'(t)\)</span> dan percepatannya <span class="math inline">\(a(t)=v'(t)\)</span>. Dengan demikian, kecepatan adalah antiturunan dari percepatan, dan posisi adalah antiturunan dari kecepatan.</p>
 <h3>Antiturunan dan Gerak</h3>
 <p>Untuk benda yang bergerak sepanjang garis lurus:</p>
 <figure class="tzf"><img class="tz" width="527" src="fig/pki01-003.svg" alt="Ilustrasi" loading="lazy"></figure>
@@ -212,9 +118,9 @@
 <li><p>Kedua konstanta ditentukan oleh kecepatan awal <span class="math inline">\(v(0)\)</span> dan posisi awal <span class="math inline">\(s(0)\)</span>.</p></li>
 <li><p>Di dekat permukaan bumi, percepatan gravitasi kira-kira <span class="math inline">\(32\)</span> ft/s<span class="math inline">\(^2\)</span> atau <span class="math inline">\(9{,}8\)</span> m/s<span class="math inline">\(^2\)</span> ke arah bawah.</p></li>
 </ul>
-<h3>Bingkisan yang Jatuh dari Balon Udara (1/2)</h3>
-<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p><p>Sebuah balon udara naik dengan kecepatan <span class="math inline">\(12\)</span> ft/s. Pada ketinggian <span class="math inline">\(80\)</span> ft, sebuah bingkisan dijatuhkan dari balon itu. Berapa lama bingkisan sampai di tanah?</p>
-</div>
+<p class="lead">Gerak benda yang dilempar ke atas merupakan contoh masalah nilai awal yang lengkap.</p>
+<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p>
+<p>Sebuah balon udara naik dengan kecepatan <span class="math inline">\(12\)</span> ft/s. Pada ketinggian <span class="math inline">\(80\)</span> ft, sebuah bingkisan dijatuhkan dari balon itu. Berapa lama bingkisan sampai di tanah?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Misalkan <span class="math inline">\(s(t)\)</span> ketinggian bingkisan <span class="math inline">\(t\)</span> detik setelah dilepas, dengan arah ke atas positif.</p>
 <ul>
@@ -223,50 +129,23 @@
 <li><p>Posisi awalnya <span class="math inline">\(s(0)=80\)</span>.</p></li>
 </ul>
 <figure class="tzf"><img class="tz" width="183" src="fig/pki01-004.svg" alt="Ilustrasi" loading="lazy"></figure>
-</details>
-<h3>Bingkisan yang Jatuh dari Balon Udara (2/2)</h3>
+
 <ul>
 <li><p><strong>Kecepatan</strong>. Dari <span class="math inline">\(\dfrac{dv}{dt}=-32\)</span> diperoleh <span class="math inline">\(v=-32t+C_1\)</span>. Syarat <span class="math inline">\(v(0)=12\)</span> memberikan <span class="math inline">\(C_1=12\)</span>, jadi <span class="math display">\[v=-32t+12.\]</span></p></li>
 <li><p><strong>Posisi</strong>. Dari <span class="math inline">\(\dfrac{ds}{dt}=-32t+12\)</span> diperoleh <span class="math inline">\(s=-16t^2+12t+C_2\)</span>. Syarat <span class="math inline">\(s(0)=80\)</span> memberikan <span class="math inline">\(C_2=80\)</span>, jadi <span class="math display">\[s=-16t^2+12t+80.\]</span></p></li>
 <li><p><strong>Saat sampai di tanah</strong>, <span class="math inline">\(s=0\)</span>. Bagi dengan <span class="math inline">\(-4\)</span>: <span class="math inline">\(4t^2-3t-20=0\)</span>, sehingga <span class="math display">\[t=\frac{3\pm\sqrt{329}}{8}\approx-1{,}89\ \text{ atau }\ 2{,}64.\]</span></p></li>
 </ul>
 <p>Akar negatif tidak bermakna. Jadi, bingkisan sampai di tanah kira-kira <strong><span class="math inline">\(2{,}64\)</span> detik</strong> setelah dilepas.</p>
-<h2>Integral Tak Tentu</h2>
-<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3 (Integral Tak Tentu)</p><p>Himpunan semua antiturunan dari <span class="math inline">\(f\)</span> disebut <em>integral tak tentu</em> dari <span class="math inline">\(f\)</span> terhadap <span class="math inline">\(x\)</span> dan ditulis <span class="math display">\[\int f(x)\,dx.\]</span> Lambang <span class="math inline">\(\int\)</span> disebut <em>tanda integral</em>, <span class="math inline">\(f\)</span> disebut <em>integran</em>, dan <span class="math inline">\(x\)</span> disebut <em>peubah integrasi</em>.</p>
-</div>
-<figure class="tzf"><img class="tz" width="358" src="fig/pki01-005.svg" alt="Ilustrasi" loading="lazy"></figure>
-<h3>Menulis Hasil Antiturunan dengan Tanda Integral</h3>
-<p>Contoh-contoh sebelumnya sekarang dapat ditulis lebih ringkas. <span class="math display">\[\int2x\,dx=x^2+C,\;\; \int\cos x\,dx=\sin x+C,\;\; \int\left(\sec^2x+\frac1{2\sqrt x}\right)dx=\tan x+\sqrt x+C\]</span></p>
-<div class="box blk">
-<p><strong>Sifat-sifat integral tak tentu</strong></p>
-<p><span class="math display">\[\int kf(x)\,dx=k\int f(x)\,dx,\qquad \int\bigl[f(x)\pm g(x)\bigr]dx=\int f(x)\,dx\pm\int g(x)\,dx\]</span></p>
-</div>
-<ul>
-<li><p>Penurunan dan pengintegralan saling membalik: <span class="math display">\[\frac{d}{dx}\int f(x)\,dx=f(x)\qquad\text{dan}\qquad\int F&#39;(x)\,dx=F(x)+C.\]</span></p></li>
-<li><p><span class="math inline">\(dx\)</span> menunjukkan peubahnya: <span class="math inline">\(\int2xt\,dx=x^2t+C\)</span>, sedangkan <span class="math inline">\(\int2xt\,dt=xt^2+C\)</span>.</p></li>
-</ul>
-<h3>Mengintegralkan Suku demi Suku</h3>
-<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p><p>Hitunglah <span class="math inline">\(\displaystyle\int(x^2-2x+5)\,dx\)</span>.</p>
-</div>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Dengan sifat kelinearan, <span class="math display">\[\begin{aligned}
-        \int(x^2-2x+5)\,dx&amp;=\int x^2\,dx-2\int x\,dx+5\int1\,dx\\
-        &amp;=\left(\frac{x^3}3+C_1\right)-2\left(\frac{x^2}2+C_2\right)+5(x+C_3)\\
-        &amp;=\frac{x^3}3-x^2+5x+C,\quad\text{\textcolor{#4E2A1A}{dengan $C=C_1-2C_2+5C_3$.}}
-    
-\end{aligned}\]</span> Kombinasi konstanta sebarang tetap konstanta sebarang. Karena itu, cukup tuliskan <strong>satu</strong> <span class="math inline">\(C\)</span> di akhir.</p>
 </details>
-<h3>Menyederhanakan Integran Terlebih Dahulu</h3>
-<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p><p>Hitunglah (a) <span class="math inline">\(\displaystyle\int\frac{x^3+2\sqrt x}{x}\,dx\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int\tan^2x\,dx\)</span>.</p>
 </div>
-<ol>
-<li><p>Bagi setiap suku dengan <span class="math inline">\(x\)</span>: <span class="math display">\[\int\left(x^2+2x^{-1/2}\right)dx=\frac{x^3}3+4\sqrt x+C.\]</span></p></li>
-<li><p>Gunakan identitas <span class="math inline">\(\tan^2x=\sec^2x-1\)</span>: <span class="math display">\[\int\tan^2x\,dx=\int(\sec^2x-1)\,dx=\tan x-x+C.\]</span></p></li>
-</ol>
-<p>Integral hasil bagi <strong>bukan</strong> hasil bagi integral. Ubah dahulu integran menjadi jumlah suku-suku yang rumusnya sudah dikenal.</p>
 <h2>Latihan</h2>
-<div class="box soal"><p class="lb">Soal 1–3: Antiturunan</p>
-<ol start="1">
+<p class="lead">Sebanyak 29 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Menentukan antiturunan</p><ol start="1"><li>Tentukan sebuah antiturunan dari <span class="math inline">\(f(x)=6x^5-4x^3+2\)</span>.</li><li>Tentukan sebuah antiturunan dari <span class="math inline">\(f(x)=\sqrt[3]{x}+\dfrac{1}{x^2}\)</span>.</li><li>Tentukan sebuah antiturunan dari <span class="math inline">\(f(x)=3\cos x-5\sin x\)</span>.</li><li>Tentukan sebuah antiturunan dari <span class="math inline">\(f(x)=e^{-x}+\dfrac{4}{x}\)</span> untuk <span class="math inline">\(x&gt;0\)</span>.</li><li>Tentukan sebuah antiturunan dari <span class="math inline">\(f(x)=\sec^22x-\csc x\cot x\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–11: Menentukan antiturunan umum</p><ol start="6"><li><span class="math inline">\(f(x)=(2x-1)(x+3)\)</span></li><li><span class="math inline">\(f(x)=\dfrac{x^3-2x+1}{x^2}\)</span></li><li><span class="math inline">\(f(x)=\dfrac{x^2-3}{\sqrt{x}}\)</span></li><li><span class="math inline">\(f(t)=4\sin\dfrac t2+\cos3t\)</span></li><li><span class="math inline">\(f(x)=\dfrac{3}{1+x^2}-\dfrac{2}{\sqrt{1-x^2}}\)</span></li><li><span class="math inline">\(f(\theta)=\tan^2\theta\)</span> (petunjuk: gunakan identitas <span class="math inline">\(1+\tan^2\theta=\sec^2\theta\)</span>)</li></ol></div>
+<div class="box soal"><p class="lb">Soal 12–14: Memeriksa rumus antiturunan</p><ol start="12"><li>Tunjukkan bahwa <span class="math inline">\(F(x)=\sin x-x\cos x\)</span> adalah antiturunan dari <span class="math inline">\(f(x)=x\sin x\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(F(x)=\tfrac13\left(x^2+4\right)^{3/2}\)</span> adalah antiturunan dari <span class="math inline">\(f(x)=x\sqrt{x^2+4}\)</span>.</li><li>Periksa apakah <span class="math inline">\(F(x)=x\ln x\)</span> merupakan antiturunan dari <span class="math inline">\(\ln x\)</span>. Jika bukan, perbaiki rumus <span class="math inline">\(F\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Masalah nilai awal</p><ol start="15"><li><span class="math inline">\(y'=3x^2+2x-1\)</span>, <span class="math inline">\(y(0)=4\)</span>.</li><li><span class="math inline">\(y'=\dfrac{1}{x^2}+1\)</span> untuk <span class="math inline">\(x&gt;0\)</span>, <span class="math inline">\(y(1)=0\)</span>.</li><li><span class="math inline">\(y'=2\cos x\)</span>, <span class="math inline">\(y(\pi/2)=3\)</span>.</li><li><span class="math inline">\(y''=12x^2\)</span>, <span class="math inline">\(y'(0)=1\)</span>, <span class="math inline">\(y(0)=2\)</span>.</li><li><span class="math inline">\(y''=-\sin t\)</span>, <span class="math inline">\(y'(0)=0\)</span>, <span class="math inline">\(y(0)=1\)</span>.</li><li>Sebuah mobil yang melaju 20 m/s direm dengan perlambatan tetap 4 m/s². Berapa jarak yang ditempuh sejak pengereman hingga mobil berhenti?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Antiturunan</p>
+<ol start="21">
 <li><p>Tentukan sebuah antiturunan, lalu periksa dengan menurunkannya.<br />
 </p>
 <p>(a) <span class="math inline">\(6x\)</span><br />
@@ -285,22 +164,8 @@
 </ol></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 4–5: Integral Tak Tentu</p>
-<ol start="4">
-<li><p>Hitunglah integral berikut.<br />
-</p>
-<p>(a) <span class="math inline">\(\displaystyle\int\left(3t^2+\frac t2\right)dt\)</span><br />
-(b) <span class="math inline">\(\displaystyle\int\left(\sqrt x+\sqrt[3]x\right)dx\)</span><br />
-(c) <span class="math inline">\(\displaystyle\int\frac{t\sqrt t+\sqrt t}{t^2}\,dt\)</span></p>
-<p>  </p>
-<p>(d) <span class="math inline">\(\displaystyle\int(-2\cos t)\,dt\)</span><br />
-(e) <span class="math inline">\(\displaystyle\int(4\sec x\tan x-2\sec^2x)\,dx\)</span><br />
-(f) <span class="math inline">\(\displaystyle\int\frac{\csc\theta}{\csc\theta-\sin\theta}\,d\theta\)</span></p></li>
-<li><p>Hitunglah <span class="math inline">\(\displaystyle\int\cot^2x\,dx\)</span> dan <span class="math inline">\(\displaystyle\int\frac{1+\cos4t}{2}\,dt\)</span>.</p></li>
-</ol>
-</div>
-<div class="box soal"><p class="lb">Soal 6–10: Masalah Nilai Awal dan Gerak</p>
-<ol start="6">
+<div class="box soal"><p class="lb">Soal 24–28: Masalah Nilai Awal dan Gerak</p>
+<ol start="24">
 <li><p>Selesaikan masalah nilai awal.<br />
 (a) <span class="math inline">\(\dfrac{dy}{dx}=2x-7,\;y(2)=0\)</span>     (b) <span class="math inline">\(\dfrac{ds}{dt}=1+\cos t,\;s(0)=4\)</span><br />
 (c) <span class="math inline">\(\dfrac{dy}{dx}=\dfrac1{x^2}+x,\;x&gt;0,\;y(2)=1\)</span></p></li>
@@ -310,8 +175,8 @@
 <li><p>Kurva <span class="math inline">\(y=f(x)\)</span> melalui titik <span class="math inline">\((9,4)\)</span> dan gradiennya di setiap titik <span class="math inline">\(3\sqrt x\)</span>. Tentukan persamaannya.</p></li>
 </ol>
 </div>
-<div class="box soal"><p class="lb">Soal 11: Benar atau Salah</p>
-<ol start="11">
+<div class="box soal"><p class="lb">Soal 29: Benar atau Salah</p>
+<ol start="29">
 <li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
 <ol>
 <li><p>Setiap fungsi yang mempunyai antiturunan mempunyai tak hingga banyak antiturunan.</p></li>
@@ -323,3 +188,5 @@
 </ol></li>
 </ol>
 </div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 4.7.</p>
+<!--gabung-->
