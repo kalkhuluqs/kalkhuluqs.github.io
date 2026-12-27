@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><link rel="canonical" href="https://kalkhuluqs.github.io/"><meta name="description" content="kalkhuluqs: bahan belajar Aljabar Abstrak I dan II, Aljabar Linear Elementer, Analisis Kompleks, Analisis Real I dan II, Kalkulus Diferensial, Kalkulus Integral, Kalkulus Vektor, Matematika Diskret, Teori Graf, Topologi, riset pelabelan graf, publikasi, latihan soal ONMIPA, dan template LaTeX skripsi dan tesis.">
+<meta charset="utf-8"><link rel="canonical" href="https://kalkhuluqs.github.io/"><meta property="og:type" content="website"><meta property="og:title" content="kalkhuℓuqs"><meta property="og:description" content="Materi perkuliahan matematika, soal dan pembahasan ONMIPA-PT, riset, dan publikasi Muhammad Husnul Khuluq, Prodi Matematika FMIPA UNESA."><meta property="og:url" content="https://kalkhuluqs.github.io/"><meta property="og:site_name" content="kalkhuℓuqs"><meta property="og:image" content="https://kalkhuluqs.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="kalkhuluqs: bahan belajar Aljabar Abstrak I dan II, Aljabar Linear Elementer, Analisis Kompleks, Analisis Real I dan II, Kalkulus Diferensial, Kalkulus Integral, Kalkulus Vektor, Matematika Diskret, Teori Graf, Topologi, riset pelabelan graf, publikasi, latihan soal ONMIPA, dan template LaTeX skripsi dan tesis.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kalkhuℓuqs</title>
 
@@ -629,6 +629,7 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
   <div class="osec" id="obank">
     <h2>Daftar Soal ONMIPA</h2>
     <p>Soal dapat disaring menurut bidang, materi, tahun, tingkat seleksi, dan hari pelaksanaan, serta diurutkan menurut tahun atau menurut bidang dan materi. Label bidang dan materi pada kepala setiap soal juga dapat dipilih untuk menyaring daftar. Keterangan hari tersedia untuk seluruh soal tingkat nasional dan soal tingkat wilayah sejak 2019; soal tingkat wilayah 2006–2018 disusun per bidang tanpa pembagian hari.</p>
+    <p>Soal tahun 2026 sudah dilengkapi pembahasan. Pilih tahun 2026 pada saringan, lalu ketuk <b>Lihat pembahasan</b>.</p>
     <div class="obf" role="group" aria-label="Saringan daftar soal">
       <label>Bidang<select id="obB"><option value="">Semua bidang</option></select></label>
       <label>Materi<select id="obT" disabled><option value="">Semua materi</option></select></label>
@@ -1033,8 +1034,8 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
     fetch('materi/pilihan.json').then(r=>{if(!r.ok) throw 0;return r.json()}).then(P=>{
       let i=Math.floor((Date.now()/36e5+7)/24)*37%P.length;   // hari menurut WIB
       // markup blok sama persis dengan daftar soal di halaman ONMIPA
-      const tampil=()=>{const [b,t,bidang,materi,sumber,isi]=P[i], L=$('sp-box');
-        L.innerHTML=`<div class="box soal ons"><p class="lb">Soal<span class="tgs"><button type="button" class="tg tb" data-b="${b}" title="Tampilkan semua soal ${esc(bidang)}">${esc(bidang)}</button><button type="button" class="tg tm" data-b="${b}" data-t="${t}" title="Tampilkan soal materi ${esc(materi)}">${esc(materi)}</button><span class="tg tk">${esc(sumber)}</span></span></p>${isi}</div>`;
+      const tampil=()=>{const [b,t,bidang,materi,sumber,isi,bahas]=P[i], L=$('sp-box');
+        L.innerHTML=`<div class="box soal ons"><p class="lb">Soal<span class="tgs"><button type="button" class="tg tb" data-b="${b}" title="Tampilkan semua soal ${esc(bidang)}">${esc(bidang)}</button><button type="button" class="tg tm" data-b="${b}" data-t="${t}" title="Tampilkan soal materi ${esc(materi)}">${esc(materi)}</button><span class="tg tk">${esc(sumber)}</span></span></p>${isi}${bahas?`<details class="pb"><summary>Lihat pembahasan</summary>${bahas}</details>`:''}</div>`;
         if(window.renderMathInElement) window.kx(L); else addEventListener('load',()=>window.kx(L),{once:true});
       };
       $('sp-box').addEventListener('click',e=>{const x=e.target.closest('button.tg'); if(x) window.obSaring(x.dataset.b,x.dataset.t||'')});
@@ -1062,7 +1063,7 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
     };
     const more=()=>{
       const L=$('obList'),part=cur.slice(shown,shown+STEP),box=document.createElement('div');
-      box.innerHTML=part.map((p,i)=>{const B=D.b[p[0]];return `<div class="box soal ons"><p class="lb">Soal ${shown+i+1}<span class="tgs"><button type="button" class="tg tb" data-b="${p[0]}" title="Tampilkan semua soal ${esc(B[1])}">${esc(B[1])}</button><button type="button" class="tg tm" data-b="${p[0]}" data-t="${p[1]}" title="Tampilkan soal materi ${esc(B[2][p[1]-1])}">${esc(B[3][p[1]-1])}</button><span class="tg tk">${esc(p[5])}</span></span></p>${p[6]}</div>`}).join('');
+      box.innerHTML=part.map((p,i)=>{const B=D.b[p[0]];return `<div class="box soal ons"><p class="lb">Soal ${shown+i+1}<span class="tgs"><button type="button" class="tg tb" data-b="${p[0]}" title="Tampilkan semua soal ${esc(B[1])}">${esc(B[1])}</button><button type="button" class="tg tm" data-b="${p[0]}" data-t="${p[1]}" title="Tampilkan soal materi ${esc(B[2][p[1]-1])}">${esc(B[3][p[1]-1])}</button><span class="tg tk">${esc(p[5])}</span></span></p>${p[6]}${p[7]?`<details class="pb"><summary>Lihat pembahasan</summary>${p[7]}</details>`:''}</div>`}).join('');
       const ns=[...box.children];ns.forEach(n=>L.appendChild(n));
       if(window.renderMathInElement) ns.forEach(n=>window.kx(n)); else addEventListener('load',()=>window.kx(L),{once:true});
       shown+=part.length;const M=$('obMore');M.hidden=shown>=cur.length;
