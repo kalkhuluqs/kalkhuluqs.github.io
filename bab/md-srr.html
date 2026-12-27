@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Relasi Rekurensi – Matematika Diskret | kalkhuℓuqs</title>
+<meta name="description" content="Dalam beberapa persoalan pencacahan, satu barisan tidak dapat dihitung tanpa bantuan barisan lain yang berkaitan dengannya. Banyak untai dengan sifat …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/md-srr.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sistem Relasi Rekurensi – Matematika Diskret | kalkhuℓuqs">
+<meta property="og:description" content="Dalam beberapa persoalan pencacahan, satu barisan tidak dapat dihitung tanpa bantuan barisan lain yang berkaitan dengannya. Banyak untai dengan sifat …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/md-srr.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sistem Relasi Rekurensi", "description": "Dalam beberapa persoalan pencacahan, satu barisan tidak dapat dihitung tanpa bantuan barisan lain yang berkaitan dengannya. Banyak untai dengan sifat …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Matematika Diskret", "description": "Materi Matematika Diskret", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/md-srr.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-md">Matematika Diskret</a></p><h1><span>Bab 10</span><b style="font-weight:600">Sistem Relasi Rekurensi</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="md-pencacahan.html">1. Dasar Pencacahan</a><a href="md-permutasi.html">2. Permutasi dan Kombinasi</a><a href="md-binomial.html">3. Koefisien Binomial</a><a href="md-sarang.html">4. Prinsip Sarang Merpati</a><a href="md-fp.html">5. Fungsi Pembangkit</a><a href="md-aplikasi-fp.html">6. Aplikasi Fungsi Pembangkit</a><a href="md-rrlh.html">7. Relasi Rekurensi Linear Homogen</a><a href="md-rrln.html">8. Relasi Rekurensi Linear Nonhomogen</a><a href="md-rrfp.html">9. Relasi Rekurensi dengan Fungsi Pembangkit</a><a href="md-srr.html" class="on" aria-current="page">10. Sistem Relasi Rekurensi</a><a href="md-pie.html">11. Prinsip Inklusi dan Eksklusi</a><a href="md-gpie.html">12. Generalisasi Prinsip Inklusi dan Eksklusi</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#md-srr">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Sistem Relasi Rekurensi Linear</a><a href="#s-2">Memodelkan dengan Sistem Relasi Rekurensi</a><a href="#s-3">Metode Fungsi Pembangkit</a><a href="#s-4">Bentuk Matriks</a><a href="#s-5">Relasi Rekurensi Nonlinear: Triangulasi Poligon</a><a href="#s-6">Latihan</a></nav>
+<article class="isi"><p class="intro">Dalam beberapa persoalan pencacahan, satu barisan tidak dapat dihitung tanpa bantuan barisan lain yang berkaitan dengannya. Banyak untai dengan sifat tertentu, misalnya, sering bergantung pada banyak untai yang "hampir" memiliki sifat tersebut, dan sebaliknya. Hubungan timbal balik seperti itu dirumuskan sebagai sistem relasi rekurensi. Bab ini membahas cara memodelkan persoalan dengan sistem relasi rekurensi dan tiga cara menyelesaikannya, yaitu eliminasi, fungsi pembangkit, dan bentuk matriks.</p>
+<h2 id="s-1">Sistem Relasi Rekurensi Linear</h2>
+<p class="lead">Seperti sistem persamaan linear, sistem relasi rekurensi linear dapat diselesaikan dengan mengeliminasi salah satu barisan.</p>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Sistem relasi rekurensi linear)</p>
+<p>Sistem relasi rekurensi linear berorde satu untuk dua barisan <span class="math inline">\(\{a_n\}\)</span> dan <span class="math inline">\(\{b_n\}\)</span> adalah sistem berbentuk
+<span class="math display">\[\begin{cases}a_n=p\,a_{n-1}+q\,b_{n-1},\\ b_n=r\,a_{n-1}+s\,b_{n-1},\end{cases}\qquad n\ge1,\]</span>
+dengan <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(r\)</span>, dan <span class="math inline">\(s\)</span> konstanta. Sistem ini menentukan kedua barisan secara tunggal setelah <span class="math inline">\(a_0\)</span> dan <span class="math inline">\(b_0\)</span> diketahui.</p>
+</div>
+<p>Jika <span class="math inline">\(q\ne0\)</span>, persamaan pertama dapat dipakai untuk menyatakan <span class="math inline">\(b_{n-1}\)</span> dalam suku-suku <span class="math inline">\(\{a_n\}\)</span>. Substitusi ke persamaan kedua menghasilkan relasi rekurensi linear homogen berorde dua yang hanya melibatkan <span class="math inline">\(\{a_n\}\)</span>, dan relasi ini diselesaikan dengan persamaan karakteristik. Barisan <span class="math inline">\(\{b_n\}\)</span> kemudian diperoleh kembali dari persamaan pertama.</p>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1 (Sistem dua barisan)</p>
+<p>Selesaikan sistem berikut untuk <span class="math inline">\(n\geq2\)</span>: <span class="math display">\[\begin{cases}
+      a_n+2a_{n-1}-4b_{n-1}=0,\\
+      b_n+5a_{n-1}-7b_{n-1}=0,
+    \end{cases}\]</span> dengan <span class="math inline">\(a_1=4\)</span> dan <span class="math inline">\(b_1=1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Dari persamaan pertama, diperoleh <span class="math display">\[b_{n-1}=\frac14(a_n+2a_{n-1}).\]</span></p></li>
+<li><p>Menggeser indeks satu langkah memberikan <span class="math inline">\(b_n=\frac14(a_{n+1}+2a_n)\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Substitusikan bentuk <span class="math inline">\(b_n\)</span> dan <span class="math inline">\(b_{n-1}\)</span> ke persamaan kedua pada Contoh 10.1: <span class="math display">\[\frac14(a_{n+1}+2a_n)+5a_{n-1}
+      -\frac74(a_n+2a_{n-1})=0.\]</span></p></li>
+<li><p>Kalikan dengan 4 dan kumpulkan suku-suku sejenis: <span class="math display">\[a_{n+1}-5a_n+6a_{n-1}=0,\qquad n\geq2.\]</span></p></li>
+<li><p>Persamaan karakteristiknya adalah <span class="math inline">\(x^2-5x+6=(x-2)(x-3)=0\)</span>.</p></li>
+<li><p>Karena akarnya berbeda, solusi umumnya adalah <span class="math display">\[a_n=A2^n+B3^n.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Dari persamaan pertama yang telah digeser indeksnya, <span class="math display">\[b_n=\frac14(a_{n+1}+2a_n).\]</span></p></li>
+<li><p>Substitusi <span class="math inline">\(a_n=A2^n+B3^n\)</span> menghasilkan <span class="math display">\[\begin{aligned}
+      b_n&amp;=\frac14\left(A2^{n+1}+B3^{n+1}+2A2^n+2B3^n\right)\\
+         &amp;=\frac14\left(4A2^n+5B3^n\right)\\
+         &amp;=A2^n+\frac54B3^n.
+    \end{aligned}\]</span></p></li>
+<li><p>Kedua barisan kini dinyatakan dengan konstanta <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> yang sama. Kondisi awal menentukan keduanya.</p></li>
+</ul>
+
+<ul>
+<li><p>Kondisi <span class="math inline">\(a_1=4\)</span> dan <span class="math inline">\(b_1=1\)</span> memberikan <span class="math display">\[\begin{cases}
+      2A+3B=4,\\
+      2A+\dfrac{15}{4}B=1.
+    \end{cases}\]</span></p></li>
+<li><p>Selisih kedua persamaan menghasilkan <span class="math inline">\(\frac34B=-3\)</span>. Jadi, <span class="math inline">\(B=-4\)</span> dan <span class="math inline">\(A=8\)</span>.</p></li>
+<li><p>Solusi sistem pada Contoh 10.1, untuk <span class="math inline">\(n\geq1\)</span>, adalah <span class="math display">\[\begin{cases}
+      a_n=2^{n+3}-4\cdot3^n,\\
+      b_n=2^{n+3}-5\cdot3^n.
+    \end{cases}\]</span></p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-2">Memodelkan dengan Sistem Relasi Rekurensi</h2>
+<p class="lead">Sistem muncul ketika kita mengelompokkan objek ke dalam beberapa "keadaan" dan mencatat bagaimana objek berpindah dari satu keadaan ke keadaan lain ketika ukurannya bertambah.</p>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
+<p>Tentukan banyak untai terner (atas <span class="math inline">\(\{0,1,2\}\)</span>) dengan panjang <span class="math inline">\(n\)</span> yang memuat angka <span class="math inline">\(0\)</span> sebanyak genap.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(a_n\)</span> banyak untai dengan banyak <span class="math inline">\(0\)</span> genap dan <span class="math inline">\(b_n\)</span> banyak untai dengan banyak <span class="math inline">\(0\)</span> ganjil. Untai dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span>-nya genap diperoleh dengan menambahkan <span class="math inline">\(1\)</span> atau <span class="math inline">\(2\)</span> pada untai genap, atau menambahkan <span class="math inline">\(0\)</span> pada untai ganjil. Jadi
+<span class="math display">\[a_n=2a_{n-1}+b_{n-1},\qquad b_n=a_{n-1}+2b_{n-1},\qquad a_0=1,\ b_0=0.\]</span>
+Menjumlahkan kedua persamaan memberikan <span class="math inline">\(a_n+b_n=3(a_{n-1}+b_{n-1})\)</span>, sehingga <span class="math inline">\(a_n+b_n=3^n\)</span>, sesuai dengan banyak seluruh untai. Mengurangkan keduanya memberikan <span class="math inline">\(a_n-b_n=a_{n-1}-b_{n-1}=1\)</span>. Jadi
+<span class="math display">\[a_n=\frac{3^n+1}{2}.\]</span>
+Teknik menjumlahkan dan mengurangkan persamaan seperti ini bekerja karena sistemnya simetris.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
+<p>Tentukan banyak cara menutup papan berukuran <span class="math inline">\(3\times n\)</span> dengan domino <span class="math inline">\(1\times2\)</span> yang boleh diletakkan mendatar atau tegak.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Banyak petak <span class="math inline">\(3n\)</span> harus genap, sehingga <span class="math inline">\(n\)</span> genap. Misalkan <span class="math inline">\(f_n\)</span> banyak penutupan papan <span class="math inline">\(3\times n\)</span>, dan <span class="math inline">\(g_n\)</span> banyak penutupan papan <span class="math inline">\(3\times n\)</span> yang petak pojok kiri atasnya dibuang. Pada papan <span class="math inline">\(3\times n\)</span>, kolom paling kiri ditutup dengan salah satu dari tiga cara: tiga domino mendatar (sisanya papan <span class="math inline">\(3\times(n-2)\)</span>), atau satu domino tegak di dua petak atas dan satu domino mendatar di petak bawah, atau sebaliknya (sisanya papan <span class="math inline">\(3\times(n-1)\)</span> yang satu petak pojoknya hilang). Pada papan dengan pojok hilang, dua petak tersisa di kolom kiri ditutup satu domino tegak (sisanya <span class="math inline">\(3\times(n-1)\)</span>), atau dua domino mendatar yang memaksa satu domino mendatar lagi di baris atas (sisanya <span class="math inline">\(3\times(n-2)\)</span> dengan pojok hilang). Jadi
+<span class="math display">\[f_n=f_{n-2}+2g_{n-1},\qquad g_n=f_{n-1}+g_{n-2},\qquad f_0=1,\ g_1=1.\]</span>
+Dari persamaan pertama, <span class="math inline">\(2g_{n-1}=f_n-f_{n-2}\)</span>, dan dari persamaan kedua, <span class="math inline">\(2g_{n-1}=2f_{n-2}+2g_{n-3}=2f_{n-2}+f_{n-2}-f_{n-4}\)</span>. Akibatnya
+<span class="math display">\[f_n=4f_{n-2}-f_{n-4}.\]</span>
+Dengan <span class="math inline">\(f_0=1\)</span> dan <span class="math inline">\(f_2=3\)</span> diperoleh <span class="math inline">\(f_4=11\)</span>, <span class="math inline">\(f_6=41\)</span>, dan <span class="math inline">\(f_8=153\)</span>. Persamaan karakteristik dalam variabel <span class="math inline">\(y=x^2\)</span> adalah <span class="math inline">\(y^2-4y+1=0\)</span>, dengan akar <span class="math inline">\(2\pm\sqrt3\)</span>, sehingga
+<span class="math display">\[f_{2m}=\frac{(3+\sqrt3)(2+\sqrt3)^m+(3-\sqrt3)(2-\sqrt3)^m}{6}.\]</span></p>
+</details>
+</div>
+<h2 id="s-3">Metode Fungsi Pembangkit</h2>
+<p class="lead">Setiap persamaan dalam sistem diubah menjadi persamaan aljabar, sehingga diperoleh sistem persamaan linear untuk fungsi-fungsi pembangkitnya.</p>
+<div class="box ex"><p class="lb" id="contoh-10-4">Contoh 10.4</p>
+<p>Gunakan metode fungsi pembangkit untuk menyelesaikan sistem <span class="math display">\[\begin{cases}
+      a_n+2a_{n-1}+4b_{n-1}=0,\\
+      b_n-4a_{n-1}-6b_{n-1}=0,
+    \end{cases}
+    \qquad n\geq1,\]</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Bentuk fungsi pembangkit untuk masing-masing barisan: <span class="math display">\[A(x)=\sum_{n=0}^{\infty}a_nx^n,\qquad
+    B(x)=\sum_{n=0}^{\infty}b_nx^n.\]</span></p></li>
+<li><p>Kondisi awal memberikan <span class="math inline">\(A(x)=1+a_1x+a_2x^2+\cdots\)</span> dan <span class="math inline">\(B(x)=b_1x+b_2x^2+\cdots\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Untuk mengodekan persamaan pertama, gunakan <span class="math display">\[\begin{aligned}
+      A(x)&amp;=1+a_1x+a_2x^2+a_3x^3+\cdots,\\
+      2xA(x)&amp;=2x+2a_1x^2+2a_2x^3+\cdots,\\
+      4xB(x)&amp;=4b_1x^2+4b_2x^3+\cdots.
+    \end{aligned}\]</span></p></li>
+<li><p>Penjumlahan memberi <span class="math display">\[\begin{aligned}
+      (1+2x)A(x)+4xB(x)
+        &amp;=1+(a_1+2)x+(a_2+2a_1+4b_1)x^2+\cdots\\
+        &amp;=1+\sum_{n=1}^{\infty}(a_n+2a_{n-1}+4b_{n-1})x^n\\
+        &amp;=1.
+    \end{aligned}\]</span></p></li>
+</ul>
+<ul>
+<li><p>Untuk mengodekan persamaan kedua, gunakan <span class="math display">\[\begin{aligned}
+      B(x)&amp;=b_1x+b_2x^2+b_3x^3+\cdots,\\
+      -4xA(x)&amp;=-4x-4a_1x^2-4a_2x^3-\cdots,\\
+      -6xB(x)&amp;=-6b_1x^2-6b_2x^3-\cdots.
+    \end{aligned}\]</span></p></li>
+<li><p>Dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>, diperoleh <span class="math display">\[\begin{aligned}
+      (1-6x)B(x)-4xA(x)
+        &amp;=(b_1-4)x+(b_2-4a_1-6b_1)x^2+\cdots\\
+        &amp;=\sum_{n=1}^{\infty}(b_n-4a_{n-1}-6b_{n-1})x^n\\
+        &amp;=0.
+    \end{aligned}\]</span></p></li>
+</ul>
+<ul>
+<li><p>Kedua fungsi pembangkit memenuhi sistem aljabar <span class="math display">\[\begin{cases}
+      (1+2x)A(x)+4xB(x)=1,\\
+      -4xA(x)+(1-6x)B(x)=0.
+    \end{cases}\]</span></p></li>
+<li><p>Determinan koefisiennya adalah <span class="math display">\[(1+2x)(1-6x)+16x^2=1-4x+4x^2=(1-2x)^2.\]</span></p></li>
+<li><p>Menyelesaikan sistem memberikan <span class="math display">\[A(x)=\frac{1-6x}{(1-2x)^2},\qquad
+    B(x)=\frac{4x}{(1-2x)^2}.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Gunakan <span class="math inline">\(\frac1{(1-2x)^2}=\sum_{r=0}^{\infty}(r+1)(2x)^r\)</span> untuk memperoleh <span class="math display">\[A(x)=(1-6x)\sum_{r=0}^{\infty}(r+1)(2x)^r,
+    \qquad
+    B(x)=4x\sum_{r=0}^{\infty}(r+1)(2x)^r.\]</span></p></li>
+<li><p>Untuk <span class="math inline">\(n\geq1\)</span>, koefisien <span class="math inline">\(x^n\)</span> adalah <span class="math display">\[a_n=(n+1)2^n-6n2^{n-1}=2^n(1-2n),\qquad
+    b_n=4n2^{n-1}=n2^{n+1}.\]</span></p></li>
+<li><p>Solusi pada Contoh 10.4 adalah <span class="math display">\[a_n=2^n(1-2n),\qquad b_n=n2^{n+1},\qquad n\geq0.\]</span> Kedua rumus juga memenuhi <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-4">Bentuk Matriks</h2>
+<p class="lead">Sistem relasi rekurensi linear berorde satu tidak lain adalah perkalian berulang dengan sebuah matriks.</p>
+<p>Sistem pada definisi di atas dapat ditulis sebagai
+<span class="math display">\[\begin{pmatrix}a_n\\ b_n\end{pmatrix}=M\begin{pmatrix}a_{n-1}\\ b_{n-1}\end{pmatrix},\qquad M=\begin{pmatrix}p&amp;q\\ r&amp;s\end{pmatrix},\]</span>
+sehingga <span class="math inline">\(\begin{pmatrix}a_n\\ b_n\end{pmatrix}=M^n\begin{pmatrix}a_0\\ b_0\end{pmatrix}\)</span>. Jika <span class="math inline">\(M\)</span> memiliki dua nilai eigen berbeda <span class="math inline">\(\lambda_1\)</span> dan <span class="math inline">\(\lambda_2\)</span>, maka <span class="math inline">\(M\)</span> dapat didiagonalkan, dan setiap entri <span class="math inline">\(M^n\)</span> berbentuk <span class="math inline">\(\alpha\lambda_1^n+\beta\lambda_2^n\)</span>. Persamaan karakteristik matriks,
+<span class="math display">\[\lambda^2-(p+s)\lambda+(ps-qr)=0,\]</span>
+ternyata sama dengan persamaan karakteristik relasi berorde dua yang diperoleh dengan eliminasi. Pada contoh pertama bab ini, <span class="math inline">\(M=\begin{pmatrix}-2&amp;4\\-5&amp;7\end{pmatrix}\)</span> memiliki trase <span class="math inline">\(5\)</span> dan determinan <span class="math inline">\(6\)</span>, sehingga nilai eigennya <span class="math inline">\(2\)</span> dan <span class="math inline">\(3\)</span>, sesuai dengan akar <span class="math inline">\(x^2-5x+6=0\)</span>.</p>
+<p>Bentuk matriks paling berguna untuk sistem dengan banyak barisan. Sistem <span class="math inline">\(k\)</span> barisan berorde satu menjadi <span class="math inline">\(\mathbf v_n=M\mathbf v_{n-1}\)</span> dengan <span class="math inline">\(M\)</span> matriks <span class="math inline">\(k\times k\)</span>, dan perilaku jangka panjang barisan ditentukan oleh nilai eigen <span class="math inline">\(M\)</span> yang nilai mutlaknya terbesar. Sebaliknya, setiap relasi linear berorde <span class="math inline">\(k\)</span> untuk satu barisan dapat ditulis sebagai sistem berorde satu dengan vektor <span class="math inline">\(\mathbf v_n=(a_n,a_{n-1},\ldots,a_{n-k+1})\)</span>. Misalnya, relasi Fibonacci memberikan
+<span class="math display">\[\begin{pmatrix}F_{n+1}&amp;F_n\\ F_n&amp;F_{n-1}\end{pmatrix}=\begin{pmatrix}1&amp;1\\1&amp;0\end{pmatrix}^n,\]</span>
+dan dengan menghitung determinan kedua ruas diperoleh identitas Cassini <span class="math inline">\(F_{n+1}F_{n-1}-F_n^2=(-1)^n\)</span>.</p>
+<h2 id="s-5">Relasi Rekurensi Nonlinear: Triangulasi Poligon</h2>
+<div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2 (Triangulasi)</p><p><strong>Triangulasi</strong> suatu poligon adalah pembagiannya menjadi segitiga-segitiga menggunakan diagonal yang tidak saling berpotongan di bagian dalam poligon.</p>
+</div>
+<ul>
+<li><p>Pada pembahasan ini, poligon diasumsikan <strong>konveks</strong> dan titik-titik sudutnya berlabel tetap.</p></li>
+<li><p>Masalah menghitung triangulasi telah dikaji oleh Euler dan matematikawan lainnya.</p></li>
+<li><p>Menghitung triangulasi melalui bagian-bagian yang lebih kecil menghasilkan relasi rekurensi yang memuat perkalian suku-suku barisan.</p></li>
+<li><p>Relasi nonlinear tersebut dapat diselesaikan dengan fungsi pembangkit.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-10-5">Contoh 10.5 (Triangulasi poligon)</p>
+<p>Tetapkan <span class="math inline">\(a_0=1\)</span>. Untuk <span class="math inline">\(n\geq1\)</span>, misalkan <span class="math inline">\(a_n\)</span> adalah banyaknya triangulasi berbeda dari poligon konveks dengan <span class="math inline">\(n+2\)</span> titik sudut. Tunjukkan bahwa <span class="math display">\[\begin{aligned}
+      a_n&amp;=a_0a_{n-1}+a_1a_{n-2}+\cdots+a_{n-1}a_0\\
+         &amp;=\sum_{k=0}^{n-1}a_ka_{n-1-k},\qquad n\geq1,
+    \end{aligned}\]</span> lalu selesaikan relasi rekurensinya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Indeks <span class="math inline">\(n=1\)</span> berkaitan dengan segitiga, <span class="math inline">\(n=2\)</span> dengan segiempat, dan <span class="math inline">\(n=3\)</span> dengan segilima.</p></li>
+<li><p>Konvensi <span class="math inline">\(a_0=1\)</span> menangani bagian yang tidak memerlukan triangulasi lebih lanjut.</p></li>
+</ul>
+<ul>
+<li><p>Segitiga sudah merupakan satu segitiga, sehingga <span class="math inline">\(a_1=1\)</span>.</p></li>
+<li><p>Segiempat mempunyai dua triangulasi, masing-masing menggunakan salah satu diagonal. Jadi, <span class="math inline">\(a_2=2\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="304" src="../fig/pmd10-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Sebagai pemeriksaan, relasi memberi <span class="math inline">\(a_1=a_0a_0=1\)</span> dan <span class="math inline">\(a_2=a_0a_1+a_1a_0=2\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Lima triangulasi segilima berikut menunjukkan bahwa <span class="math inline">\(a_3=5\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="535" src="../fig/pmd10-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Untuk <span class="math inline">\(n\geq2\)</span>, pilih sisi tetap <span class="math inline">\([1,n+2]\)</span> pada poligon <span class="math inline">\(P_{n+2}\)</span>.</p></li>
+<li><p>Dalam setiap triangulasi, sisi tersebut berada pada tepat satu segitiga. Misalkan titik sudut ketiganya <span class="math inline">\(r\)</span>, dengan <span class="math inline">\(2\leq r\leq n+1\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="252" src="../fig/pmd10-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Segitiga <span class="math inline">\(\Delta(1,n+2,r)\)</span> menyisakan dua bagian: poligon dengan <span class="math inline">\(r\)</span> titik sudut dan poligon dengan <span class="math inline">\(n+3-r\)</span> titik sudut.</p></li>
+<li><p>Banyak triangulasi bagian pertama adalah <span class="math inline">\(a_{r-2}\)</span>, sedangkan bagian kedua adalah <span class="math inline">\(a_{n+1-r}\)</span>.</p></li>
+<li><p>Keduanya dipilih secara bebas. Prinsip perkalian memberi <span class="math inline">\(a_{r-2}a_{n+1-r}\)</span> triangulasi untuk titik ketiga <span class="math inline">\(r\)</span> yang tetap.</p></li>
+<li><p>Jumlahkan untuk <span class="math inline">\(r=2,3,\ldots,n+1\)</span>. Kasus bagian kosong ditangani oleh <span class="math inline">\(a_0=1\)</span>.</p></li>
+<li><p>Dengan <span class="math inline">\(a_0=1\)</span>, banyak triangulasi memenuhi <span class="math display">\[a_n=\sum_{r=2}^{n+1}a_{r-2}a_{n+1-r}
+       =\sum_{k=0}^{n-1}a_ka_{n-1-k},\qquad n\geq1.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Misalkan <span class="math inline">\(A(x)=\sum_{n=0}^{\infty}a_nx^n\)</span>. Dengan relasi tersebut, <span class="math display">\[\begin{aligned}
+      A(x)-a_0
+        &amp;=\sum_{n=1}^{\infty}\left(\sum_{k=0}^{n-1}a_ka_{n-1-k}\right)x^n\\
+        &amp;=(a_0a_0)x+(a_0a_1+a_1a_0)x^2\\
+        &amp;\quad+(a_0a_2+a_1a_1+a_2a_0)x^3+\cdots\\
+        &amp;=\left(a_0+a_1x+a_2x^2+\cdots\right)
+          \left(a_0x+a_1x^2+a_2x^3+\cdots\right)\\
+        &amp;=xA(x)^2.
+    \end{aligned}\]</span></p></li>
+<li><p>Karena <span class="math inline">\(a_0=1\)</span>, diperoleh persamaan kuadrat <span class="math display">\[xA(x)^2-A(x)+1=0.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Menyelesaikan persamaan kuadrat terhadap <span class="math inline">\(A(x)\)</span> memberi <span class="math display">\[A(x)=\frac{1\pm\sqrt{1-4x}}{2x}.\]</span></p></li>
+<li><p>Fungsi pembangkit harus mempunyai suku konstan <span class="math inline">\(a_0=1\)</span> dan tidak memuat pangkat negatif dari <span class="math inline">\(x\)</span>.</p></li>
+<li><p>Pilihan tanda positif menghasilkan suku <span class="math inline">\(x^{-1}\)</span>. Karena itu, pilih tanda negatif: <span class="math display">\[A(x)=\frac{1-\sqrt{1-4x}}{2x}
+        =\frac{2}{1+\sqrt{1-4x}}.\]</span></p></li>
+<li><p>Bentuk terakhir memperlihatkan bahwa nilai di <span class="math inline">\(x=0\)</span>, setelah penyederhanaan, adalah 1.</p></li>
+</ul>
+<ul>
+<li><p>Untuk <span class="math inline">\(m\geq1\)</span>, koefisien binomial dengan indeks atas <span class="math inline">\(\frac12\)</span> adalah <span class="math display">\[\binom{1/2}{m}
+      =\frac{\frac12(\frac12-1)\cdots(\frac12-m+1)}{m!},
+    \qquad \binom{1/2}{0}=1.\]</span></p></li>
+<li><p>Dengan ekspansi binomial, koefisien <span class="math inline">\(x^m\)</span> pada akar kuadrat adalah <span class="math display">\[[x^m]\sqrt{1-4x}=\binom{1/2}{m}(-4)^m.\]</span></p></li>
+<li><p>Beberapa suku awalnya memberikan <span class="math display">\[\sqrt{1-4x}=1-2x-2x^2-4x^3-10x^4-28x^5-\cdots.\]</span></p></li>
+<li><p>Notasi <span class="math inline">\([x^m]F(x)\)</span> menyatakan koefisien <span class="math inline">\(x^m\)</span> dalam deret <span class="math inline">\(F(x)\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Tuliskan <span class="math inline">\(c_m=[x^m]\sqrt{1-4x}\)</span>. Untuk <span class="math inline">\(m\geq2\)</span>, <span class="math display">\[\begin{aligned}
+      c_m
+        &amp;=\frac{\frac12(\frac12-1)\cdots(\frac12-m+1)}{m!}(-4)^m\\[2mm]
+        &amp;=\frac{(-4)^m(-1)^{m-1}}{2^m m!}
+          \bigl(1\cdot1\cdot3\cdot5\cdots(2m-3)\bigr)\\[2mm]
+        &amp;=-\frac{2^m}{m!}\bigl(1\cdot3\cdot5\cdots(2m-3)\bigr).
+    \end{aligned}\]</span></p></li>
+<li><p>Terdapat <span class="math inline">\(m-1\)</span> faktor negatif dalam pembilang. Karena itu, hasil akhirnya bertanda negatif.</p></li>
+<li><p>Untuk <span class="math inline">\(m=1\)</span>, perhitungan langsung memberi <span class="math inline">\(c_1=-2\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Untuk <span class="math inline">\(m\geq2\)</span>, pisahkan faktor ganjil dan genap pada <span class="math inline">\((2m-2)!\)</span>: <span class="math display">\[1\cdot3\cdots(2m-3)
+      =\frac{(2m-2)!}{2\cdot4\cdots(2m-2)}
+      =\frac{(2m-2)!}{2^{m-1}(m-1)!}.\]</span></p></li>
+<li><p>Substitusi ke rumus <span class="math inline">\(c_m\)</span> menghasilkan <span class="math display">\[\begin{aligned}
+      c_m&amp;=-\frac{2^m}{m!}\frac{(2m-2)!}{2^{m-1}(m-1)!}\\[1mm]
+         &amp;=-\frac{2}{m}\frac{(2m-2)!}{(m-1)!(m-1)!}
+          =-\frac{2}{m}\binom{2m-2}{m-1}.
+    \end{aligned}\]</span></p></li>
+<li><p>Rumus terakhir juga berlaku untuk <span class="math inline">\(m=1\)</span>, karena nilainya <span class="math inline">\(-2\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Dengan koefisien yang telah diperoleh, <span class="math display">\[\sqrt{1-4x}=1-\sum_{m=1}^{\infty}
+      \frac{2}{m}\binom{2m-2}{m-1}x^m.\]</span></p></li>
+<li><p>Karena <span class="math inline">\(A(x)=\frac{1-\sqrt{1-4x}}{2x}\)</span>, maka <span class="math display">\[\begin{aligned}
+      A(x)&amp;=\frac1{2x}\sum_{m=1}^{\infty}
+               \frac{2}{m}\binom{2m-2}{m-1}x^m
+        =\sum_{m=1}^{\infty}\frac1m\binom{2m-2}{m-1}x^{m-1}
+          =\sum_{n=0}^{\infty}\frac1{n+1}\binom{2n}{n}x^n.
+    \end{aligned}\]</span></p></li>
+<li><p>Pada baris terakhir, gunakan pergantian indeks <span class="math inline">\(n=m-1\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Dari <span class="math inline">\(A(x)=\frac{1-\sqrt{1-4x}}{2x}\)</span>, koefisien <span class="math inline">\(x^n\)</span> diperoleh dari koefisien <span class="math inline">\(x^{n+1}\)</span> pada akar kuadrat: <span class="math display">\[\begin{aligned}
+      a_n&amp;=-\frac12[x^{n+1}]\sqrt{1-4x}
+         =-\frac12\binom{1/2}{n+1}(-4)^{n+1}
+          =\frac1{n+1}\binom{2n}{n}.
+    \end{aligned}\]</span></p></li>
+<li><p>Banyak triangulasi poligon konveks dengan <span class="math inline">\(n+2\)</span> titik sudut adalah <span class="math display">\[a_n=\frac1{n+1}\binom{2n}{n},\qquad n\geq1,\]</span> dengan konvensi <span class="math inline">\(a_0=1\)</span>. Bilangan <span class="math inline">\(a_n\)</span> ini disebut <strong>bilangan Catalan</strong>.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-6">Latihan</h2>
+<p class="lead">Sebanyak 22 soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Menyelesaikan sistem dengan eliminasi</p><ol start="1"><li><span class="math inline">\(a_{n+1}=a_n-b_n\)</span> dan <span class="math inline">\(b_{n+1}=a_n+3b_n\)</span> untuk <span class="math inline">\(n\ge0\)</span>, dengan <span class="math inline">\(a_0=-1\)</span> dan <span class="math inline">\(b_0=5\)</span>.</li><li><span class="math inline">\(a_n+a_{n-1}+2b_{n-1}=0\)</span> dan <span class="math inline">\(b_n-2a_{n-1}-3b_{n-1}=0\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</li><li><span class="math inline">\(10a_n=9a_{n-1}-2b_{n-1}\)</span> dan <span class="math inline">\(5b_n=-a_{n-1}+3b_{n-1}\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=4\)</span> dan <span class="math inline">\(b_0=3\)</span>.</li><li><span class="math inline">\(3a_n-2a_{n-1}-b_{n-1}=0\)</span> dan <span class="math inline">\(3b_n-a_{n-1}-2b_{n-1}=0\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=2\)</span> dan <span class="math inline">\(b_0=-1\)</span>.</li><li><span class="math inline">\(a_n=3a_{n-1}+2b_{n-1}\)</span> dan <span class="math inline">\(b_n=a_{n-1}+2b_{n-1}\)</span> untuk <span class="math inline">\(n\ge1\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–9: Metode fungsi pembangkit</p><ol start="6"><li>Selesaikan sistem pada soal nomor 2 dengan metode fungsi pembangkit, lalu bandingkan hasilnya.</li><li>Misalkan <span class="math inline">\(a_n\)</span>, <span class="math inline">\(b_n\)</span>, <span class="math inline">\(c_n\)</span>, <span class="math inline">\(d_n\)</span> berturut-turut banyak untai biner dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span> dan banyak <span class="math inline">\(1\)</span>-nya (genap, genap), (genap, ganjil), (ganjil, genap), dan (ganjil, ganjil), dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=c_0=d_0=0\)</span>. Buktikan bahwa <span class="math inline">\(a_n=b_{n-1}+c_{n-1}\)</span>, <span class="math inline">\(b_n=c_n=a_{n-1}+d_{n-1}\)</span>, dan <span class="math inline">\(d_n=b_{n-1}+c_{n-1}\)</span> untuk <span class="math inline">\(n\ge1\)</span>.</li><li>Untuk barisan pada soal sebelumnya, buktikan bahwa <span class="math inline">\(A(x)=\dfrac{1-2x^2}{1-4x^2}\)</span>, <span class="math inline">\(B(x)=C(x)=\dfrac{x}{1-4x^2}\)</span>, dan <span class="math inline">\(D(x)=\dfrac{2x^2}{1-4x^2}\)</span>, lalu tentukan rumus eksplisit keempat barisan.</li><li>Gunakan fungsi pembangkit untuk menyelesaikan <span class="math inline">\(a_n=a_{n-1}+b_{n-1}\)</span> dan <span class="math inline">\(b_n=a_{n-1}-b_{n-1}\)</span> dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(b_0=0\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–14: Pemodelan</p><ol start="10"><li>Tentukan banyak untai kuaterner (atas <span class="math inline">\(\{0,1,2,3\}\)</span>) dengan panjang <span class="math inline">\(n\)</span> yang memuat angka <span class="math inline">\(0\)</span> sebanyak ganjil.</li><li>Tentukan banyak untai terner dengan panjang <span class="math inline">\(n\)</span> yang banyak <span class="math inline">\(0\)</span>-nya genap dan banyak <span class="math inline">\(1\)</span>-nya juga genap.</li><li>Sebuah partikel bergerak di antara titik sudut segitiga <span class="math inline">\(ABC\)</span>; setiap detik partikel berpindah ke salah satu dari dua titik sudut lain. Tentukan banyak lintasan dengan panjang <span class="math inline">\(n\)</span> yang dimulai dan diakhiri di <span class="math inline">\(A\)</span>.</li><li>Misalkan <span class="math inline">\(a_n\)</span> dan <span class="math inline">\(b_n\)</span> berturut-turut banyak untai biner dengan panjang <span class="math inline">\(n\)</span> tanpa dua angka <span class="math inline">\(1\)</span> berurutan yang diakhiri <span class="math inline">\(0\)</span> dan yang diakhiri <span class="math inline">\(1\)</span>. Tuliskan sistem relasi rekurensi untuk kedua barisan, lalu turunkan relasi Fibonacci untuk <span class="math inline">\(a_n+b_n\)</span>.</li><li>Hitung banyak penutupan papan <span class="math inline">\(3\times10\)</span> dengan domino menggunakan relasi pada bab ini.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Bentuk matriks dan relasi tak linear</p><ol start="15"><li>Tiga barisan memenuhi <span class="math inline">\(a_{n+1}=\tfrac12(b_n+c_n-a_n)\)</span>, <span class="math inline">\(b_{n+1}=\tfrac12(c_n+a_n-b_n)\)</span>, dan <span class="math inline">\(c_{n+1}=\tfrac12(a_n+b_n-c_n)\)</span> dengan <span class="math inline">\(a_0=p\)</span>, <span class="math inline">\(b_0=q\)</span>, <span class="math inline">\(c_0=r\)</span> positif. Buktikan <span class="math inline">\(a_n=\dfrac{p+q+r}{3}\left(\tfrac12\right)^n+\dfrac{(-1)^n}{3}(2p-q-r)\)</span>, lalu simpulkan bahwa jika ketiga barisan selalu positif maka <span class="math inline">\(p=q=r\)</span>.</li><li>Tuliskan sistem pada contoh untai terner dengan banyak <span class="math inline">\(0\)</span> genap dalam bentuk matriks, lalu tentukan nilai eigen matriksnya.</li><li>Misalkan <span class="math inline">\(a_n=\dfrac{pa_{n-1}+q}{ra_{n-1}+s}\)</span> dengan <span class="math inline">\(r\ne0\)</span>. Buktikan bahwa <span class="math inline">\(ra_n+s=p+s+\dfrac{qr-ps}{ra_{n-1}+s}\)</span>, lalu gunakan substitusi <span class="math inline">\(ra_n+s=\dfrac{x_{n+1}}{x_n}\)</span> untuk mengubahnya menjadi relasi linear berorde dua.</li><li>Gunakan soal sebelumnya untuk menyelesaikan <span class="math inline">\(a_n=\dfrac{2a_{n-1}+1}{a_{n-1}+2}\)</span> dengan <span class="math inline">\(a_0=0\)</span>.</li><li>Barisan bilangan positif didefinisikan oleh <span class="math inline">\(a_n=\frac{1}{16}\left(1+4a_{n-1}+\sqrt{1+24a_{n-1}}\right)\)</span> dengan <span class="math inline">\(a_0=1\)</span>. Dengan substitusi <span class="math inline">\(b_n=\sqrt{1+24a_n}\)</span>, tentukan rumus eksplisit <span class="math inline">\(a_n\)</span>.</li><li>Selesaikan <span class="math inline">\(na_n=(n-2)a_{n-1}+(n+1)\)</span> untuk <span class="math inline">\(n\ge1\)</span> dengan <span class="math inline">\(a_0=0\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21: Relasi Rekurensi Nonlinear</p>
+<ol start="21">
+<li><p>Tentukan rumus eksplisit \(a_n\) jika \((a_n-a_{n-1})f(a_{n-1})+g(a_{n-1})=0\) untuk \(n\geq1\) dengan \(a_0=2\), serta \(f(x)=3(x-1)^2\) dan \(g(x)=(x-1)^3\).</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 22: Koefisien Bergantung pada Indeks</p>
+<ol start="22">
+<li><p>Selesaikan \(n(n-1)a_n-(n-2)^2a_{n-2}=0\) untuk \(n\geq2\) dengan \(a_0=0\) dan \(a_1=1\).</p></li>
+</ol>
+</div>
+<p class="note">Rujukan pada referensi utama: Chen dan Koh (1992), Subbab 6.6 dan 6.7; Rosen (2019), Subbab 8.1 dan 8.4.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="md-rrfp.html"><small>Sebelumnya</small>Relasi Rekurensi dengan Fungsi Pembangkit</a><a class="nx" href="md-pie.html"><small>Berikutnya</small>Prinsip Inklusi dan Eksklusi</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

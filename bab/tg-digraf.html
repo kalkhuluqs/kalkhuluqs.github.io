@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graf Berarah – Teori Graf | kalkhuℓuqs</title>
+<meta name="description" content="Banyak hubungan tidak bersifat timbal balik. Jalan satu arah hanya dapat dilalui dalam satu arah, tim A dapat mengalahkan tim B tanpa sebaliknya, dan …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/tg-digraf.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Graf Berarah – Teori Graf | kalkhuℓuqs">
+<meta property="og:description" content="Banyak hubungan tidak bersifat timbal balik. Jalan satu arah hanya dapat dilalui dalam satu arah, tim A dapat mengalahkan tim B tanpa sebaliknya, dan …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/tg-digraf.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Graf Berarah", "description": "Banyak hubungan tidak bersifat timbal balik. Jalan satu arah hanya dapat dilalui dalam satu arah, tim A dapat mengalahkan tim B tanpa sebaliknya, dan …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Teori Graf", "description": "Materi Teori Graf", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/tg-digraf.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-tg">Teori Graf</a></p><h1><span>Bab 9</span><b style="font-weight:600">Graf Berarah</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="tg-graf.html">1. Konsep Dasar Graf</a><a href="tg-derajat.html">2. Derajat, Matriks, dan Isomorfisme</a><a href="tg-pohon.html">3. Pohon</a><a href="tg-konektivitas.html">4. Konektivitas</a><a href="tg-ketelusuran.html">5. Graf Euler dan Graf Hamilton</a><a href="tg-keplanaran.html">6. Graf Planar</a><a href="tg-pewarnaan.html">7. Pewarnaan Graf</a><a href="tg-penjodohan.html">8. Penjodohan</a><a href="tg-digraf.html" class="on" aria-current="page">9. Graf Berarah</a><a href="tg-jaringan.html">10. Jaringan</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#tg-digraf">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Digraf dan Istilah Dasarnya</a><a href="#s-2">Penyajian Matriks</a><a href="#s-3">Jalan Berarah dan Keterhubungan Kuat</a><a href="#s-4">Digraf Euler</a><a href="#s-5">Orientasi Kuat</a><a href="#s-6">Turnamen</a><a href="#s-7">Latihan</a></nav>
+<article class="isi"><p class="intro">Banyak hubungan tidak bersifat timbal balik. Jalan satu arah hanya dapat dilalui dalam satu arah, tim A dapat mengalahkan tim B tanpa sebaliknya, dan sebuah tugas mungkin harus selesai sebelum tugas lain dimulai. Untuk memodelkan hubungan semacam itu, setiap sisi diberi arah. Bab ini membahas graf berarah atau digraf: istilah dasar dan derajat berarah, penyajian matriks, jalan berarah dan keterhubungan kuat, digraf Euler, orientasi kuat dengan teorema Robbins, dan turnamen.</p>
+<h2 id="s-1">Digraf dan Istilah Dasarnya</h2>
+<p class="lead">Digraf diperoleh dari graf dengan mengganti pasangan titik tak berurutan menjadi pasangan terurut.</p>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Digraf)</p>
+<p><b>Digraf</b> <span class="math inline">\(D\)</span> adalah pasangan <span class="math inline">\((V(D),E(D))\)</span> dengan <span class="math inline">\(V(D)\)</span> himpunan berhingga tak kosong yang anggotanya disebut titik, dan <span class="math inline">\(E(D)\)</span> himpunan pasangan terurut titik-titik berbeda yang anggotanya disebut <b>busur</b>. Busur <span class="math inline">\((u,v)\)</span> dikatakan berarah dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>; titik <span class="math inline">\(u\)</span> disebut <b>pangkal</b> dan <span class="math inline">\(v\)</span> disebut <b>ujung</b> busur tersebut.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-003.svg" alt="Sebuah busur berarah dari u ke v"><figcaption>Busur <span class="math inline">\((u,v)\)</span> digambar sebagai anak panah dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>.</figcaption></figure>
+<p>Jika <span class="math inline">\((u,v)\)</span> busur, maka <span class="math inline">\(u\)</span> dikatakan <b>bertetangga ke</b> <span class="math inline">\(v\)</span> dan <span class="math inline">\(v\)</span> <b>bertetangga dari</b> <span class="math inline">\(u\)</span>. Sebuah digraf boleh memuat kedua busur <span class="math inline">\((u,v)\)</span> dan <span class="math inline">\((v,u)\)</span> sekaligus. Digraf yang tidak memuat pasangan busur seperti itu disebut <b>graf berorientasi</b>, karena dapat diperoleh dari sebuah graf dengan memberi arah pada setiap sisinya; digraf yang diperoleh disebut <b>orientasi</b> graf tersebut. Sebaliknya, dengan mengabaikan arah busur dan menggabungkan busur rangkap, setiap digraf menghasilkan sebuah graf yang disebut <b>graf dasar</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
+<p>Digraf <span class="math inline">\(D\)</span> memuat <span class="math inline">\((t,w)\)</span> dan <span class="math inline">\((w,t)\)</span>, sehingga <span class="math inline">\(D\)</span> bukan graf berorientasi. Graf <span class="math inline">\(G\)</span> di sebelah kanan merupakan graf dasar <span class="math inline">\(D\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="507" src="../fig/ptg09-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
+<p>Graf dasar yang sama dapat menghasilkan digraf dengan sifat berbeda ketika arah busurnya diubah.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="483" src="../fig/ptg09-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p><span class="math inline">\(D_1\)</span> dan <span class="math inline">\(D_2\)</span> merupakan graf berorientasi; <span class="math inline">\(D_3\)</span> bukan graf berorientasi.</p></li>
+<li><p>Graf dasar ketiganya adalah <span class="math inline">\(K_3\)</span>, tetapi jumlah busurnya berturut-turut <span class="math inline">\(3\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(6\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<p>Pada digraf, derajat terbagi menjadi dua. <b>Derajat keluar</b> <span class="math inline">\(\operatorname{od}(v)\)</span> adalah banyak busur yang berpangkal di <span class="math inline">\(v\)</span>, dan <b>derajat masuk</b> <span class="math inline">\(\operatorname{id}(v)\)</span> adalah banyak busur yang berujung di <span class="math inline">\(v\)</span>. Titik dengan derajat masuk nol disebut <b>sumber</b>, dan titik dengan derajat keluar nol disebut <b>muara</b>. Karena setiap busur memiliki tepat satu pangkal dan tepat satu ujung, <a class="xr" href="tg-derajat.html#teorema-2-1" title="Teorema 2.1, Teori Graf, Bab 2: Derajat, Matriks, dan Isomorfisme">lemma jabat tangan</a> berubah menjadi teorema berikut.</p>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1</p>
+<p>Untuk setiap digraf <span class="math inline">\(D\)</span> berukuran <span class="math inline">\(m\)</span> berlaku
+<span class="math display">\[\sum_{v\in V(D)}\operatorname{od}(v)=\sum_{v\in V(D)}\operatorname{id}(v)=m.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap busur dihitung tepat sekali pada jumlah derajat keluar, yaitu di pangkalnya, dan tepat sekali pada jumlah derajat masuk, yaitu di ujungnya.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
+<p>Digraf tersebut mempunyai 7 titik dan 11 busur.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Titik</th>
+<th style="text-align: center;"><span class="math inline">\(u\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(v\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(w\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{od}\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{id}\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">11</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Dengan demikian, <span class="math display">\[\sum_{q\in V(D)}\operatorname{od}(q)=\sum_{q\in V(D)}\operatorname{id}(q)=11=|E(D)|.\]</span></p>
+</div>
+<h2 id="s-2">Penyajian Matriks</h2>
+<p class="lead">Matriks ketetanggaan digraf tidak lagi simetris, dan justru ketaksimetrisan inilah yang menyimpan informasi arah.</p>
+<p>Misalkan <span class="math inline">\(V(D)=\{v_1,\ldots,v_n\}\)</span>. <b>Matriks ketetanggaan</b> <span class="math inline">\(A=[a_{ij}]\)</span> digraf <span class="math inline">\(D\)</span> didefinisikan dengan <span class="math inline">\(a_{ij}=1\)</span> jika <span class="math inline">\((v_i,v_j)\)</span> busur dan <span class="math inline">\(a_{ij}=0\)</span> jika bukan. Jumlah baris ke-<span class="math inline">\(i\)</span> sama dengan <span class="math inline">\(\operatorname{od}(v_i)\)</span>, dan jumlah kolom ke-<span class="math inline">\(j\)</span> sama dengan <span class="math inline">\(\operatorname{id}(v_j)\)</span>. Penalaran yang sama seperti pada graf menunjukkan bahwa entri <span class="math inline">\((i,j)\)</span> dari <span class="math inline">\(A^k\)</span> adalah banyak jalan berarah dengan panjang <span class="math inline">\(k\)</span> dari <span class="math inline">\(v_i\)</span> ke <span class="math inline">\(v_j\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
+<p>Tentukan matriks ketetanggaan digraf berikut dengan urutan titik <span class="math inline">\((a,b,c,d)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="146" src="../fig/ptg09-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[A=\begin{array}{c|rrrr}
+&amp;a&amp;b&amp;c&amp;d\\\hline
+a&amp;0&amp;1&amp;0&amp;1\\
+b&amp;0&amp;0&amp;1&amp;0\\
+c&amp;1&amp;0&amp;0&amp;1\\
+d&amp;0&amp;0&amp;0&amp;0\\
+\end{array}.\]</span></p>
+<ul>
+<li><p>Entri <span class="math inline">\(a_{13}=0\)</span> karena tidak ada busur <span class="math inline">\((a,c)\)</span>, sedangkan <span class="math inline">\(a_{31}=1\)</span> karena terdapat busur <span class="math inline">\((c,a)\)</span>.</p></li>
+<li><p>Kolom terakhir menunjukkan busur <span class="math inline">\((a,d)\)</span> dan <span class="math inline">\((c,d)\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<p><b>Matriks insidensi</b> digraf dengan busur <span class="math inline">\(e_1,\ldots,e_m\)</span> adalah matriks <span class="math inline">\(B=[b_{ij}]\)</span> berukuran <span class="math inline">\(n\times m\)</span> dengan <span class="math inline">\(b_{ij}=-1\)</span> jika <span class="math inline">\(v_i\)</span> pangkal <span class="math inline">\(e_j\)</span>, <span class="math inline">\(b_{ij}=+1\)</span> jika <span class="math inline">\(v_i\)</span> ujung <span class="math inline">\(e_j\)</span>, dan <span class="math inline">\(b_{ij}=0\)</span> dalam hal lain. Setiap kolom memuat tepat satu <span class="math inline">\(-1\)</span> dan satu <span class="math inline">\(+1\)</span>, sehingga jumlah semua baris adalah vektor nol. Matriks inilah matriks insidensi berarah <span class="math inline">\(N\)</span> yang dipakai untuk membentuk matriks Laplace pada Bab 2 dan Bab 3.</p>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
+<p>Gunakan urutan titik <span class="math inline">\((a,b,c,d)\)</span> dan urutan busur <span class="math inline">\((e_1,e_2,e_3,e_4,e_5)\)</span> seperti pada gambar.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="146" src="../fig/ptg09-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p><span class="math display">\[B=\begin{array}{c|rrrrr}
+&amp;e_1&amp;e_2&amp;e_3&amp;e_4&amp;e_5\\\hline
+a&amp;-1&amp;0&amp;1&amp;0&amp;-1\\
+b&amp;1&amp;-1&amp;0&amp;0&amp;0\\
+c&amp;0&amp;1&amp;-1&amp;-1&amp;0\\
+d&amp;0&amp;0&amp;0&amp;1&amp;1\\
+\end{array}.\]</span></p>
+<ul>
+<li><p>Kolom <span class="math inline">\(e_3\)</span> memiliki <span class="math inline">\(-1\)</span> pada baris <span class="math inline">\(c\)</span> dan <span class="math inline">\(+1\)</span> pada baris <span class="math inline">\(a\)</span>, sehingga <span class="math inline">\(e_3=(c,a)\)</span>.</p></li>
+<li><p>Membalik arah suatu busur berarti mengalikan kolom yang bersesuaian dengan <span class="math inline">\(-1\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-3">Jalan Berarah dan Keterhubungan Kuat</h2>
+<p class="lead">Pada digraf, dapat mencapai <span class="math inline">\(v\)</span> dari <span class="math inline">\(u\)</span> tidak menjamin dapat kembali dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(u\)</span>. Karena itu keterhubungan terbagi menjadi beberapa tingkat.</p>
+<p><b>Jalan berarah</b> dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> adalah barisan <span class="math inline">\((u=v_0,v_1,\ldots,v_k=v)\)</span> dengan <span class="math inline">\((v_{i-1},v_i)\)</span> busur untuk setiap <span class="math inline">\(i\)</span>. Jejak, lintasan, sirkuit, dan sikel berarah didefinisikan seperti pada graf, dengan syarat setiap langkah mengikuti arah busur. Berbeda dengan graf, digraf dapat memiliki sikel berarah dengan panjang <span class="math inline">\(2\)</span>, yaitu pasangan busur <span class="math inline">\((u,v)\)</span> dan <span class="math inline">\((v,u)\)</span>. Seperti pada graf, setiap jalan berarah dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> memuat lintasan berarah dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-9-6">Contoh 9.6</p>
+<ul>
+<li><p>Jalan <span class="math inline">\(W=(y,w,v,x,y,w,t)\)</span> mempunyai panjang 6. Busur <span class="math inline">\((y,w)\)</span> muncul dua kali, sehingga <span class="math inline">\(W\)</span> <strong>bukan jejak</strong>.</p></li>
+<li><p>Barisan <span class="math inline">\(T=(y,w,t,w,v)\)</span> merupakan jejak <span class="math inline">\(y\)</span>-<span class="math inline">\(v\)</span> dengan panjang 4 karena semua busurnya berbeda. Namun, <span class="math inline">\(w\)</span> muncul dua kali, sehingga <span class="math inline">\(T\)</span> <strong>bukan lintasan</strong>.</p></li>
+<li><p>Barisan <span class="math inline">\(C=(v,t,w,t,u,v)\)</span> merupakan sirkuit dengan panjang 5, tetapi bukan sikel karena titik <span class="math inline">\(t\)</span> diulangi di bagian dalam barisan.</p></li>
+<li><p>Barisan <span class="math inline">\(C&#39;=(v,x,y,w,v)\)</span> dan <span class="math inline">\(C&#39;&#39;=(t,w,t)\)</span> masing-masing merupakan sikel dengan panjang 4 dan 2. Sikel berarah dengan panjang 2 dapat terjadi karena dua busurnya mempunyai arah yang berlawanan.</p></li>
+</ul>
+</div>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Terhubung lemah dan kuat)</p>
+<p>Digraf <span class="math inline">\(D\)</span> disebut <b>terhubung lemah</b> jika graf dasarnya terhubung, dan disebut <b>kuat</b> (<i>terhubung kuat</i>) jika untuk setiap dua titik <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> ada lintasan berarah dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> dan dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(u\)</span>. Subdigraf kuat yang maksimal disebut <b>komponen kuat</b> atau <b>bikomponen</b>.</p>
+</div>
+<p>Relasi "<span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> saling dapat dicapai" adalah relasi ekuivalen, sehingga bikomponen-bikomponen mempartisi himpunan titik. Pada digraf kuat dengan sedikitnya dua titik, setiap titik memiliki derajat masuk dan derajat keluar positif; syarat ini perlu tetapi tidak cukup.</p>
+<div class="box ex"><p class="lb" id="contoh-9-7">Contoh 9.7</p>
+<p>Digraf berikut terhubung lemah, tetapi tidak kuat. Tentukan kelompok titik yang dapat saling dicapai.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="307" src="../fig/ptg09-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Bikomponennya adalah <span class="math inline">\(D[\{a,b,c\}]\)</span>, <span class="math inline">\(D[\{d,e,f\}]\)</span>, dan <span class="math inline">\(D[\{g\}]\)</span>.</p></li>
+<li><p>Ada lintasan dari kelompok <span class="math inline">\(\{a,b,c\}\)</span> ke <span class="math inline">\(\{d,e,f\}\)</span>, tetapi tidak ada lintasan kembali.</p></li>
+<li><p>Titik <span class="math inline">\(g\)</span> tidak memiliki busur keluar, sehingga membentuk bikomponen tersendiri.</p></li>
+</ul>
+</details>
+</div>
+<p>Jika setiap bikomponen dimampatkan menjadi satu titik, dan dua titik baru dihubungkan dengan busur bila ada busur di antara bikomponen yang bersesuaian, diperoleh digraf yang disebut <b>kondensasi</b> <span class="math inline">\(D^*\)</span>. Untuk digraf pada contoh di atas, kondensasinya adalah lintasan berarah <span class="math inline">\(S_1\to S_2\to S_3\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-007.svg" alt="Kondensasi berupa lintasan berarah S1, S2, S3"><figcaption>Kondensasi digraf pada contoh sebelumnya.</figcaption></figure>
+<p>Kondensasi selalu <b>asiklik</b>, yaitu tidak memuat sikel berarah, karena sebuah sikel berarah di <span class="math inline">\(D^*\)</span> akan menggabungkan beberapa bikomponen menjadi satu. Digraf asiklik memiliki struktur yang sangat berguna untuk penjadwalan.</p>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2</p>
+<p>Setiap digraf asiklik memiliki sedikitnya satu sumber dan satu muara. Lebih jauh, titik-titik digraf asiklik dapat diurutkan <span class="math inline">\(v_1,\ldots,v_n\)</span> sehingga setiap busur berarah dari <span class="math inline">\(v_i\)</span> ke <span class="math inline">\(v_j\)</span> dengan <span class="math inline">\(i&lt;j\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil lintasan berarah terpanjang <span class="math inline">\((u_0,\ldots,u_k)\)</span>. Jika <span class="math inline">\(u_k\)</span> memiliki busur keluar ke <span class="math inline">\(w\)</span>, maka <span class="math inline">\(w\)</span> bukan titik di luar lintasan (lintasan dapat diperpanjang) dan bukan titik pada lintasan (terbentuk sikel). Jadi <span class="math inline">\(u_k\)</span> muara, dan dengan cara yang sama <span class="math inline">\(u_0\)</span> sumber. Untuk bagian kedua, pilih sebuah sumber sebagai <span class="math inline">\(v_1\)</span>, hapus, dan ulangi pada digraf yang tersisa, yang tetap asiklik.</p>
+</div>
+<p>Urutan pada teorema ini disebut <b>urutan topologis</b>. Jika titik menyatakan tugas dan busur <span class="math inline">\((u,v)\)</span> berarti <span class="math inline">\(u\)</span> harus selesai sebelum <span class="math inline">\(v\)</span>, urutan topologis adalah urutan pengerjaan yang sah.</p>
+<div class="box def"><p class="lb" id="definisi-9-3">Definisi 9.3 (Jalan merentang)</p><p>Sebuah jalan disebut <strong>merentang</strong> jika mengunjungi semua titik digraf. Pada jalan tersebut, titik dan busur boleh diulangi.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3</p><p>Digraf <span class="math inline">\(D\)</span> kuat jika dan hanya jika <span class="math inline">\(D\)</span> memuat jalan tertutup merentang.</p>
+</div>
+<p>Pada digraf dengan satu titik, jalan trivial dengan panjang 0 memenuhi pernyataan ini.</p>
+<p>Pada digraf, <b>jarak berarah</b> <span class="math inline">\(\vec d(u,v)\)</span> adalah panjang lintasan berarah terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, dan tidak didefinisikan jika lintasan seperti itu tidak ada. Jarak berarah umumnya tidak simetris. <b>Konvers</b> <span class="math inline">\(D^{\mathrm{rev}}\)</span> diperoleh dengan membalik semua busur <span class="math inline">\(D\)</span>; jelas <span class="math inline">\(\vec d_{D^{\mathrm{rev}}}(u,v)=\vec d_D(v,u)\)</span>, dan <span class="math inline">\(D\)</span> kuat jika dan hanya jika <span class="math inline">\(D^{\mathrm{rev}}\)</span> kuat.</p>
+<div class="box ex"><p class="lb" id="contoh-9-8">Contoh 9.8</p>
+<p>Setiap titik pada digraf berikut mempunyai derajat masuk dan keluar positif, tetapi tidak ada lintasan <span class="math inline">\(u\)</span>-<span class="math inline">\(x\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="260" src="../fig/ptg09-010.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Pada digraf kuat dengan sedikitnya dua titik, setiap titik memiliki derajat masuk dan keluar positif. Kondisi ini <strong>perlu</strong>, tetapi <strong>tidak cukup</strong> untuk menjadi kuat.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-010.svg" alt="Digraf dengan titik u sampai z yang tidak kuat, serta sebuah digraf dan konversnya"><img class="tz" loading="lazy" src="../fig/tg08-011.svg" alt="Digraf dengan titik u sampai z yang tidak kuat, serta sebuah digraf dan konversnya"><img class="tz" loading="lazy" src="../fig/tg08-012.svg" alt="Digraf dengan titik u sampai z yang tidak kuat, serta sebuah digraf dan konversnya"><figcaption>Digraf yang setiap titiknya berderajat masuk dan keluar positif tetapi tidak kuat (kiri), serta sebuah digraf dan konversnya (kanan).</figcaption></figure>
+<h2 id="s-4">Digraf Euler</h2>
+<p class="lead">Teorema Euler memiliki padanan yang sama indahnya untuk digraf: setiap titik harus "seimbang".</p>
+<p>Sirkuit Euler pada digraf adalah sirkuit berarah yang memuat setiap busur. Setiap kali sirkuit memasuki sebuah titik, sirkuit itu juga keluar darinya, sehingga syarat derajat genap pada graf berubah menjadi syarat keseimbangan.</p>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4</p>
+<p>Digraf <span class="math inline">\(D\)</span> yang terhubung lemah dan tak trivial memiliki sirkuit Euler jika dan hanya jika <span class="math inline">\(\operatorname{od}(v)=\operatorname{id}(v)\)</span> untuk setiap titik <span class="math inline">\(v\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Syarat perlu telah dijelaskan. Untuk syarat cukup, ulangi bukti teorema Euler untuk graf. Karena setiap titik seimbang dan tidak ada muara, berjalan mengikuti busur yang belum terpakai tidak pernah buntu kecuali di titik awal, sehingga ada sirkuit berarah. Sirkuit terpanjang <span class="math inline">\(C\)</span> harus memuat semua busur: jika tidak, digraf <span class="math inline">\(D-E(C)\)</span> masih seimbang dan memiliki komponen tak trivial yang bertemu <span class="math inline">\(C\)</span>, yang sirkuitnya dapat disisipkan ke dalam <span class="math inline">\(C\)</span>.</p>
+</div>
+<p>Akibatnya, digraf Euler selalu kuat. Teorema ini menghasilkan, misalnya, <b>barisan de Bruijn</b>: barisan biner siklik dengan panjang <span class="math inline">\(2^k\)</span> yang memuat setiap untai biner dengan panjang <span class="math inline">\(k\)</span> tepat sekali, diperoleh dari sirkuit Euler pada digraf yang titiknya untai dengan panjang <span class="math inline">\(k-1\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-9-9">Contoh 9.9</p>
+<p>Sirkuit <span class="math inline">\(C=(u,v,w,y,z,x,y,x,w,u)\)</span> menggunakan semua busur tepat satu kali.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="206" src="../fig/ptg09-013.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-10">Contoh 9.10</p>
+<p>Dua sikel berarah <span class="math inline">\((a,b,c,a)\)</span> dan <span class="math inline">\((c,d,e,c)\)</span> memiliki tepat satu titik persekutuan, yaitu <span class="math inline">\(c\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="211" src="../fig/ptg09-014.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Setiap titik memiliki derajat masuk sama dengan derajat keluar: keduanya <span class="math inline">\(1\)</span> kecuali pada <span class="math inline">\(c\)</span>, yang bernilai <span class="math inline">\(2\)</span>.</p></li>
+<li><p>Sirkuit Euler adalah <span class="math inline">\((c,a,b,c,d,e,c)\)</span>.</p></li>
+<li><p>Digraf ini kuat, tetapi tidak memiliki sikel Hamilton: untuk mengunjungi kedua bagian dan kembali, titik <span class="math inline">\(c\)</span> harus dilalui kembali.</p></li>
+<li><p>Jadi, digraf Euler tidak harus merupakan digraf Hamilton.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-5">Orientasi Kuat</h2>
+<p class="lead">Sebuah kota ingin menjadikan semua jalannya satu arah tanpa membuat lokasi mana pun tidak dapat dicapai. Kapan hal itu mungkin?</p>
+<p>Jika persimpangan dimodelkan sebagai titik dan ruas jalan sebagai sisi, pertanyaannya adalah apakah graf jalan memiliki <b>orientasi kuat</b>, yaitu orientasi yang menghasilkan digraf kuat.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-015.svg" alt="Peta kota dengan jalan satu arah dan digraf modelnya"><figcaption>Sistem jalan satu arah dan digraf modelnya.</figcaption></figure>
+<p>Jembatan jelas menjadi penghalang: jika <span class="math inline">\(uv\)</span> jembatan dan diberi arah dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>, tidak ada cara kembali dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(u\)</span>. Robbins membuktikan bahwa ini satu-satunya penghalang.</p>
+<div class="box thm"><p class="lb" id="teorema-9-5">Teorema 9.5 (Robbins, 1939)</p>
+<p>Graf terhubung tak trivial <span class="math inline">\(G\)</span> memiliki orientasi kuat jika dan hanya jika <span class="math inline">\(G\)</span> tidak memiliki jembatan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-11">Contoh 9.11</p>
+<p>Persimpangan dimodelkan sebagai titik dan ruas jalan satu arah sebagai busur. Sistem jalan pada gambar kiri dimodelkan oleh digraf <span class="math inline">\(D_A\)</span> pada gambar kanan. Agar setiap lokasi dapat dicapai dari lokasi lain, digraf model harus kuat.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="444" src="../fig/ptg09-015.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Syarat perlu telah dijelaskan. Misalkan <span class="math inline">\(G\)</span> tidak memiliki jembatan. Setiap sisi terletak pada sebuah sikel, sehingga <span class="math inline">\(G\)</span> memuat sebuah sikel <span class="math inline">\(C\)</span>; orientasikan <span class="math inline">\(C\)</span> menjadi sikel berarah, yang kuat. Misalkan <span class="math inline">\(H\)</span> subgraf yang sudah diorientasikan secara kuat dan <span class="math inline">\(H\ne G\)</span>. Karena <span class="math inline">\(G\)</span> terhubung, ada sisi <span class="math inline">\(uv\)</span> dengan <span class="math inline">\(u\in V(H)\)</span> dan <span class="math inline">\(uv\notin E(H)\)</span>. Sisi <span class="math inline">\(uv\)</span> bukan jembatan, sehingga ada lintasan <span class="math inline">\(P\)</span> di <span class="math inline">\(G-uv\)</span> dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(H\)</span>; bersama <span class="math inline">\(uv\)</span>, diperoleh lintasan atau sikel <span class="math inline">\(Q\)</span> yang hanya bertemu <span class="math inline">\(H\)</span> di ujung-ujungnya. Orientasikan <span class="math inline">\(Q\)</span> sebagai lintasan berarah dari <span class="math inline">\(u\)</span> ke ujung lainnya. Titik baru pada <span class="math inline">\(Q\)</span> dapat dicapai dari <span class="math inline">\(u\)</span> dan dapat mencapai <span class="math inline">\(H\)</span>, sehingga <span class="math inline">\(H\cup Q\)</span> tetap kuat. Ulangi sampai semua titik tercakup, lalu orientasikan sisi-sisi sisanya secara sembarang; menambah busur tidak merusak kekuatan.</p>
+</div>
+<h2 id="s-6">Turnamen</h2>
+<p class="lead">Dalam kompetisi setengah musim tanpa hasil seri, setiap dua tim bertanding tepat sekali. Hasilnya adalah sebuah turnamen.</p>
+<div class="box def"><p class="lb" id="definisi-9-4">Definisi 9.4 (Turnamen)</p>
+<p><b>Turnamen</b> adalah orientasi dari graf lengkap. Jadi untuk setiap dua titik berbeda <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>, tepat satu di antara <span class="math inline">\((u,v)\)</span> dan <span class="math inline">\((v,u)\)</span> adalah busur.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-12">Contoh 9.12 (Kompetisi <em>round robin</em>)</p>
+<p>Dalam kompetisi <em>round robin</em>, setiap tim bertanding dengan semua tim lain tepat satu kali dan tidak ada hasil seri. Titik mewakili tim, sedangkan <span class="math inline">\((u,v)\)</span> berarti tim <span class="math inline">\(u\)</span> mengalahkan tim <span class="math inline">\(v\)</span>.</p>
+</div>
+<p>Dalam model kompetisi, busur <span class="math inline">\((u,v)\)</span> berarti tim <span class="math inline">\(u\)</span> mengalahkan tim <span class="math inline">\(v\)</span>, dan derajat keluar <span class="math inline">\(\operatorname{od}(v)\)</span> adalah banyak kemenangan, yang disebut <b>skor</b> tim <span class="math inline">\(v\)</span>. Turnamen berorde <span class="math inline">\(n\)</span> memiliki <span class="math inline">\(\binom n2\)</span> busur, sehingga jumlah semua skor adalah <span class="math inline">\(\binom n2\)</span>. Turnamen disebut <b>transitif</b> jika <span class="math inline">\((u,v)\)</span> dan <span class="math inline">\((v,w)\)</span> busur selalu mengakibatkan <span class="math inline">\((u,w)\)</span> busur. Turnamen transitif berorde <span class="math inline">\(n\)</span> tunggal hingga isomorfisme: titiknya dapat diurutkan <span class="math inline">\(v_1,\ldots,v_n\)</span> sehingga <span class="math inline">\(v_i\)</span> mengalahkan <span class="math inline">\(v_j\)</span> tepat ketika <span class="math inline">\(i&lt;j\)</span>, dengan skor <span class="math inline">\(n-1,n-2,\ldots,0\)</span>.</p>
+<p>Banyak turnamen yang tidak saling isomorfik bertambah sangat cepat: untuk orde <span class="math inline">\(1,2,3,4,5,6\)</span> banyaknya berturut-turut <span class="math inline">\(1,1,2,4,12,56\)</span>, dan untuk orde <span class="math inline">\(12\)</span> sudah lebih dari <span class="math inline">\(154\)</span> miliar.</p>
+<div class="box ex"><p class="lb" id="contoh-9-13">Contoh 9.13</p>
+<p>Ada satu turnamen berorde 1, satu berorde 2, dan dua berorde 3, masing-masing hingga isomorfisme.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="518" src="../fig/ptg09-016.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-14">Contoh 9.14</p>
+<p>Semua tipe isomorfisme turnamen berorde 4 ditampilkan berikut.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="566" src="../fig/ptg09-017.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-15">Contoh 9.15</p>
+<p>Pada <span class="math inline">\(V(T)=\{v_0,v_1,v_2,v_3,v_4\}\)</span>, definisikan <span class="math inline">\((v_i,v_j)\)</span> sebagai busur jika <span class="math inline">\(j-i\equiv1\)</span> atau <span class="math inline">\(2\pmod5\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="188" src="../fig/ptg09-018.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Terdapat tepat satu busur untuk setiap pasangan titik berbeda.</p></li>
+<li><p>Setiap titik memiliki <span class="math inline">\(\operatorname{od}(v_i)=\operatorname{id}(v_i)=2\)</span>; turnamen ini disebut <strong>reguler</strong>.</p></li>
+<li><p>Sikel <span class="math inline">\((v_0,v_1,v_2,v_3,v_4,v_0)\)</span> merupakan sikel Hamilton, sehingga <span class="math inline">\(T\)</span> kuat.</p></li>
+<li><p>Banyak busurnya adalah <span class="math inline">\(\binom52=10\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-16">Contoh 9.16 (Contoh turnamen transitif)</p>
+<p>Turnamen <span class="math inline">\(T_1,T_2,T_4\)</span>, dan <span class="math inline">\(T_5\)</span> transitif. Untuk setiap bilangan bulat positif <span class="math inline">\(n\)</span>, terdapat tepat satu turnamen transitif berorde <span class="math inline">\(n\)</span> hingga isomorfisme.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Titiknya dapat diurutkan <span class="math inline">\(v_1,\ldots,v_n\)</span> sehingga semua busur berarah dari <span class="math inline">\(v_i\)</span> ke <span class="math inline">\(v_j\)</span> ketika <span class="math inline">\(i&lt;j\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-6">Teorema 9.6</p><p>Turnamen <span class="math inline">\(T\)</span> transitif jika dan hanya jika <span class="math inline">\(T\)</span> tidak memuat sikel berarah.</p>
+</div>
+<p>Turnamen memiliki sifat-sifat yang mengejutkan untuk struktur yang begitu sederhana. Yang pertama menyatakan bahwa hasil kompetisi selalu dapat disusun menjadi sebuah peringkat berantai.</p>
+<div class="box thm"><p class="lb" id="teorema-9-7">Teorema 9.7 (Rédei, 1934)</p>
+<p>Setiap turnamen memiliki lintasan Hamilton berarah.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Gunakan induksi pada orde <span class="math inline">\(n\)</span>; kasus <span class="math inline">\(n\le2\)</span> jelas. Hapus sebuah titik <span class="math inline">\(v\)</span>; turnamen yang tersisa memiliki lintasan Hamilton <span class="math inline">\((v_1,\ldots,v_{n-1})\)</span>. Jika <span class="math inline">\(v\)</span> mengalahkan <span class="math inline">\(v_1\)</span>, letakkan <span class="math inline">\(v\)</span> di depan. Jika <span class="math inline">\(v_{n-1}\)</span> mengalahkan <span class="math inline">\(v\)</span>, letakkan <span class="math inline">\(v\)</span> di belakang. Jika tidak keduanya, ambil <span class="math inline">\(i\)</span> terkecil sehingga <span class="math inline">\(v\)</span> mengalahkan <span class="math inline">\(v_{i}\)</span>; maka <span class="math inline">\(v_{i-1}\)</span> mengalahkan <span class="math inline">\(v\)</span>, dan <span class="math inline">\(v\)</span> dapat disisipkan di antara <span class="math inline">\(v_{i-1}\)</span> dan <span class="math inline">\(v_i\)</span>.</p>
+</div>
+<p>Sifat kedua menyangkut "raja". Titik <span class="math inline">\(v\)</span> disebut <b>raja</b> jika setiap titik lain dapat dicapai dari <span class="math inline">\(v\)</span> dengan lintasan berarah yang panjangnya paling banyak <span class="math inline">\(2\)</span>: setiap tim lain dikalahkan oleh <span class="math inline">\(v\)</span> atau dikalahkan oleh tim yang dikalahkan <span class="math inline">\(v\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-9-17">Contoh 9.17 (Kompetisi <em>round robin</em>)</p>
+<p>Berdasarkan teorema lintasan Hamilton pada turnamen, tim-tim dapat diurutkan <span class="math display">\[v_1,v_2,\ldots,v_n\]</span> sehingga tim <span class="math inline">\(v_i\)</span> mengalahkan tim <span class="math inline">\(v_{i+1}\)</span> untuk setiap <span class="math inline">\(i&lt;n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Urutan tersebut tidak harus transitif: belum tentu setiap tim mengalahkan semua tim yang berada setelahnya.</p></li>
+<li><p>Jaminan teorema adalah kemenangan terhadap tim yang tepat berikutnya dalam lintasan Hamilton.</p></li>
+</ul>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-8">Teorema 9.8 (Landau, 1953)</p>
+<p>Pada setiap turnamen, titik dengan skor terbesar adalah raja.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(v\)</span> memiliki skor terbesar dan <span class="math inline">\(w\)</span> titik yang tidak dikalahkan <span class="math inline">\(v\)</span>, sehingga <span class="math inline">\(w\)</span> mengalahkan <span class="math inline">\(v\)</span>. Jika tidak ada titik yang dikalahkan <span class="math inline">\(v\)</span> dan mengalahkan <span class="math inline">\(w\)</span>, maka <span class="math inline">\(w\)</span> mengalahkan <span class="math inline">\(v\)</span> dan semua titik yang dikalahkan <span class="math inline">\(v\)</span>, sehingga skor <span class="math inline">\(w\)</span> lebih besar daripada skor <span class="math inline">\(v\)</span>, suatu kontradiksi.</p>
+</div>
+<p>Terakhir, Camion membuktikan bahwa turnamen kuat berorde sedikitnya <span class="math inline">\(3\)</span> selalu memiliki sikel Hamilton berarah. Lebih kuat lagi, Moon membuktikan bahwa turnamen kuat berorde <span class="math inline">\(n\)</span> memuat sikel berarah dengan setiap panjang dari <span class="math inline">\(3\)</span> sampai <span class="math inline">\(n\)</span>.</p>
+<h2 id="s-7">Latihan</h2>
+<p class="lead">Sebanyak 24 soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-021.svg" alt="Digraf untuk Soal 1 dan Soal 2"><img class="tz" loading="lazy" src="../fig/tg08-022.svg" alt="Digraf untuk Soal 1 dan Soal 2"><figcaption>Digraf untuk Soal 1 (kiri) dan Soal 2 (kanan).</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 1–4: Derajat berarah dan matriks</p><ol start="1"><li>Untuk digraf kiri pada gambar di atas, tentukan orde, ukuran, dan graf dasarnya; hitung <span class="math inline">\(\operatorname{od}\)</span> dan <span class="math inline">\(\operatorname{id}\)</span> setiap titik; susun matriks ketetanggaan dengan urutan <span class="math inline">\((a,b,c,d,e)\)</span>; lalu hitung <span class="math inline">\((A^2)_{ad}\)</span> dan tuliskan semua jalan berarah dengan panjang <span class="math inline">\(2\)</span> dari <span class="math inline">\(a\)</span> ke <span class="math inline">\(d\)</span>.</li><li>Untuk digraf kanan, susun matriks insidensi dengan urutan titik <span class="math inline">\((a,b,c,d)\)</span> dan busur <span class="math inline">\((e_1,\ldots,e_5)\)</span>, hitung <span class="math inline">\(B\mathbf 1\)</span>, lalu tentukan matriks insidensi setelah busur <span class="math inline">\(e_3\)</span> dan <span class="math inline">\(e_5\)</span> dibalik. Apakah digraf semula kuat? Jelaskan.</li><li>Buktikan bahwa setiap graf terhubung tak trivial <span class="math inline">\(G\)</span> memiliki orientasi yang seimbang (setiap titik <span class="math inline">\(\operatorname{od}=\operatorname{id}\)</span>) jika dan hanya jika <span class="math inline">\(G\)</span> graf Euler.</li><li>Buktikan bahwa setiap graf memiliki orientasi dengan <span class="math inline">\(|\operatorname{od}(v)-\operatorname{id}(v)|\le1\)</span> untuk setiap titik <span class="math inline">\(v\)</span>.</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-023.svg" alt="Digraf untuk Soal 5 dan Soal 6"><img class="tz" loading="lazy" src="../fig/tg08-024.svg" alt="Digraf untuk Soal 5 dan Soal 6"><figcaption>Digraf untuk Soal 5 (kiri) dan Soal 6 (kanan).</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 5–9: Keterhubungan dan jarak berarah</p><ol start="5"><li>Untuk digraf kiri pada gambar di atas, tentukan komponen lemah dan bikomponennya, gambarlah kondensasinya, lalu tambahkan satu busur sehingga digraf menjadi kuat.</li><li>Untuk digraf kanan, tentukan <span class="math inline">\(\vec d(a,c)\)</span>, <span class="math inline">\(\vec d(c,a)\)</span>, <span class="math inline">\(\vec d(a,d)\)</span>, dan <span class="math inline">\(\vec d(d,a)\)</span> beserta sebuah geodesik untuk setiap pasangan, lalu tentukan <span class="math inline">\(\vec d(a,c)\)</span> pada konversnya.</li><li>Buktikan bahwa digraf <span class="math inline">\(D\)</span> kuat jika dan hanya jika konversnya kuat.</li><li>Buktikan bahwa jika <span class="math inline">\(D-v\)</span> kuat untuk setiap titik <span class="math inline">\(v\)</span> pada digraf <span class="math inline">\(D\)</span> berorde sedikitnya <span class="math inline">\(3\)</span>, maka <span class="math inline">\(D\)</span> kuat. Tunjukkan bahwa tidak ada graf berorientasi berorde <span class="math inline">\(4\)</span> dengan sifat tersebut.</li><li>Tentukan urutan topologis bagi tujuh tugas <span class="math inline">\(A,\ldots,G\)</span> dengan prasyarat <span class="math inline">\(A\to B\)</span>, <span class="math inline">\(A\to C\)</span>, <span class="math inline">\(B\to D\)</span>, <span class="math inline">\(C\to D\)</span>, <span class="math inline">\(D\to E\)</span>, <span class="math inline">\(F\to C\)</span>, dan <span class="math inline">\(F\to G\)</span>. Apakah urutannya tunggal?</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-025.svg" alt="Dua digraf untuk Soal 10"><img class="tz" loading="lazy" src="../fig/tg08-026.svg" alt="Dua digraf untuk Soal 10"><figcaption>Digraf untuk Soal 10.</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 10–11: Digraf Euler dan orientasi kuat</p><ol start="10"><li>Untuk setiap digraf pada gambar di atas, tentukan apakah digraf tersebut kuat, memiliki sirkuit Euler, dan memiliki sikel Hamilton. Berikan sirkuit atau sikel yang sesuai jika ada.</li><li>Susun barisan de Bruijn untuk <span class="math inline">\(k=3\)</span> dengan mencari sirkuit Euler pada digraf yang titiknya untai biner dengan panjang <span class="math inline">\(2\)</span>.</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-019.svg" alt="Graf G1, G2, dan graf dua segitiga untuk Soal 12 dan Soal 13"><img class="tz" loading="lazy" src="../fig/tg08-020.svg" alt="Graf G1, G2, dan graf dua segitiga untuk Soal 12 dan Soal 13"><img class="tz" loading="lazy" src="../fig/tg08-028.svg" alt="Graf G1, G2, dan graf dua segitiga untuk Soal 12 dan Soal 13"><figcaption>Graf <span class="math inline">\(G_1\)</span> dan <span class="math inline">\(G_2\)</span> untuk Soal 12 serta graf <span class="math inline">\(G\)</span> untuk Soal 13.</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 12–13: Penerapan orientasi kuat</p><ol start="12"><li>Berikan arah pada setiap sisi <span class="math inline">\(G_1\)</span> dan <span class="math inline">\(G_2\)</span> sehingga digraf yang dihasilkan kuat. Jelaskan mengapa setiap pasangan titik dapat saling dicapai.</li><li>Graf <span class="math inline">\(G\)</span> di sebelah kanan terdiri atas dua segitiga yang dihubungkan oleh sisi <span class="math inline">\(cd\)</span>. Tentukan jembatan dan titik potongnya, jelaskan apakah <span class="math inline">\(G\)</span> memiliki orientasi kuat, lalu tambahkan satu sisi sehingga orientasi kuat ada dan gambarkan orientasinya.</li></ol></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/tg08-027.svg" alt="Turnamen untuk Soal 14 dan Soal 15"><img class="tz" loading="lazy" src="../fig/tg08-029.svg" alt="Turnamen untuk Soal 14 dan Soal 15"><figcaption>Turnamen untuk Soal 14 (kiri) dan Soal 15 (kanan).</figcaption></figure>
+<div class="box soal"><p class="lb">Soal 14–20: Turnamen</p><ol start="14"><li>Untuk turnamen kiri, hitung skor setiap titik, susun matriks ketetanggaan dengan urutan <span class="math inline">\((v_0,\ldots,v_4)\)</span>, dan tentukan sikel berarah dengan panjang <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, dan <span class="math inline">\(5\)</span>.</li><li>Buktikan bahwa turnamen kanan kuat, tentukan semua sikel Hamiltonnya, lalu periksa apakah setiap busur terletak pada suatu sikel Hamilton.</li><li>Jika semua titik turnamen berorde <span class="math inline">\(n\)</span> memiliki skor sama, tentukan skor tersebut dan syarat paritas <span class="math inline">\(n\)</span>. Tafsirkan hasil ini untuk kompetisi dengan banyak tim genap dan ganjil.</li><li>Buktikan bahwa turnamen transitif jika dan hanya jika setiap dua titiknya memiliki skor berbeda.</li><li>Buktikan bahwa jika titik-titik turnamen <span class="math inline">\(T\)</span> berorde <span class="math inline">\(n\ge3\)</span> memenuhi <span class="math inline">\(\operatorname{od}(v_i)&gt;\operatorname{id}(v_i)\)</span> untuk <span class="math inline">\(1\le i\le n-1\)</span>, maka <span class="math inline">\(T\)</span> tidak kuat.</li><li>Buktikan atau sangkal: (a) jika setiap titik turnamen terletak pada sikel berarah, maka turnamen itu kuat; (b) setiap busur turnamen kuat terletak pada sikel Hamilton. (c) setiap dua titik berbeda \(u,v\) pada turnamen kuat dihubungkan oleh lintasan Hamilton \(u\)–\(v\) atau \(v\)–\(u\).</li><li>Buktikan bahwa setiap turnamen tanpa titik berskor <span class="math inline">\(n-1\)</span> memiliki sedikitnya tiga raja.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21: pembalikan satu busur turnamen</p>
+<ol start="21">
+<li><p>Buktikan bahwa, hingga isomorfisme, terdapat tepat satu turnamen <span class="math inline">\(T\)</span> dengan <span class="math inline">\(3\leq |V(T)|\leq5\)</span> yang memenuhi: <span class="math display">\[T\ \text{dan}\ T-(u,v)+(v,u)
+\quad\text{keduanya kuat}\]</span> untuk setiap busur <span class="math inline">\((u,v)\in E(T)\)</span>.</p>
+<p>Notasi <span class="math inline">\(T-(u,v)+(v,u)\)</span> menyatakan turnamen yang diperoleh dengan membalik hanya busur <span class="math inline">\((u,v)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 22: jarak dan ketaksamaan derajat</p>
+<ol start="22">
+<li><p>Buktikan bahwa jika <span class="math inline">\(u,v\)</span> adalah titik suatu turnamen dan <span class="math inline">\(\vec{d}(u,v)=k\)</span>, maka <span class="math inline">\(\operatorname{id}(u)\geq k-1\)</span>.</p></li>
+
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 23: jarak dua arah dan kompetisi</p>
+<ol start="23">
+<li><p>Misalkan <span class="math inline">\(u,v\)</span> adalah dua titik berbeda pada suatu turnamen dan kedua jarak <span class="math inline">\(\vec{d}(u,v)\)</span> serta <span class="math inline">\(\vec{d}(v,u)\)</span> terdefinisi. Buktikan bahwa <span class="math inline">\(\vec{d}(u,v)\neq\vec{d}(v,u)\)</span>.</p></li>
+
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 24: sikel dengan berbagai panjang</p>
+<ul>
+
+
+</ul>
+<ol start="24">
+<li><p>Buktikan bahwa jika <span class="math inline">\(T\)</span> adalah turnamen kuat berorde <span class="math inline">\(n\geq3\)</span>, maka <span class="math inline">\(T\)</span> memuat sikel berarah dengan panjang <span class="math inline">\(k\)</span> untuk setiap bilangan bulat <span class="math inline">\(k\)</span> yang memenuhi <span class="math display">\[3\leq k\leq n.\]</span> Sikel yang dicari harus mengikuti arah busur dan memiliki tepat <span class="math inline">\(k\)</span> titik berbeda. Pernyataan ini lebih kuat daripada keberadaan satu sikel Hamilton.</p></li>
+</ol>
+</div>
+<p class="note">Rujukan pada referensi utama: Chartrand dan Zhang (2012), Bab 7.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="tg-penjodohan.html"><small>Sebelumnya</small>Penjodohan</a><a class="nx" href="tg-jaringan.html"><small>Berikutnya</small>Jaringan</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

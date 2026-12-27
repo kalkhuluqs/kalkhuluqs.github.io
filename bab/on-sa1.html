@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengantar Grup – Pembinaan ONMIPA | kalkhuℓuqs</title>
+<meta name="description" content="Pengantar teori grup untuk olimpiade: definisi dan contoh grup, sifat-sifat dasar, orde unsur, serta grup permutasi dan notasi sikel.">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/on-sa1.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pengantar Grup – Pembinaan ONMIPA | kalkhuℓuqs">
+<meta property="og:description" content="Pengantar teori grup untuk olimpiade: definisi dan contoh grup, sifat-sifat dasar, orde unsur, serta grup permutasi dan notasi sikel.">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/on-sa1.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pengantar Grup", "description": "Pengantar teori grup untuk olimpiade: definisi dan contoh grup, sifat-sifat dasar, orde unsur, serta grup permutasi dan notasi sikel.", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Pembinaan ONMIPA", "description": "Materi Pembinaan ONMIPA", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/on-sa1.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#onmipa">ONMIPA</a> / <a href="./#mk-on">Pembinaan ONMIPA</a></p><h1><span>Materi 4</span><b style="font-weight:600">Pengantar Grup</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="on-pendahuluan.html">Sekilas tentang ON-MIPA</a><a href="on-al1.html">1. Matriks dan Determinan</a><a href="on-al2.html">2. Ruang Vektor dan Ruang Hasilkali Dalam</a><a href="on-kb1.html">3. Kombinatorika</a><a href="on-sa1.html" class="on" aria-current="page">4. Pengantar Grup</a><a href="on-sa2.html">5. Ring, Daerah Integral, dan Field</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#on-sa1">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Pengertian Grup</a><a href="#s-2">Grup Permutasi</a></nav>
+<article class="isi"><p class="intro">Pengantar teori grup untuk olimpiade: definisi dan contoh grup, sifat-sifat dasar, orde unsur, serta grup permutasi dan notasi sikel.</p>
+<h2 id="s-1">Pengertian Grup</h2>
+<h3>Struktur Aljabar</h3>
+<div class="box def"><p class="lb">Definisi 4.1 (Operasi Biner)</p><p>Misalkan <span class="math inline">\(S\)</span> himpunan tak kosong.</p>
+<ul>
+<li><p><em>Operasi biner</em> pada <span class="math inline">\(S\)</span> merupakan suatu pemetaan <span class="math inline">\(\star : S\times S \to S\)</span> yang didefinisikan dengan <span class="math inline">\(\star(a,b)=a\star b\)</span>, untuk setiap <span class="math inline">\(a,b\in S\)</span>.</p></li>
+<li><p>Himpunan tak kosong <span class="math inline">\(S\)</span> yang dilengkapi dengan satu atau lebih operasi biner pada <span class="math inline">\(S\)</span> disebut <em>struktur aljabar/sistem matematika</em>.</p></li>
+</ul>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Periksalah, manakah diantara pemetaan berikut yang merupakan operasi biner.</p>
+<ol>
+<li><p><span class="math inline">\(a\star b=a+b-ab\)</span> untuk setiap <span class="math inline">\(a,b\in \mathbb{N}\)</span>.</p></li>
+<li><p><span class="math inline">\(a\star b=a+b-1\)</span> untuk setiap <span class="math inline">\(a,b\in \mathbb{Z}\)</span>.</p></li>
+<li><p><span class="math inline">\(a\star b=a^b\)</span> untuk setiap <span class="math inline">\(a,b\in \mathbb{Z}\)</span>.</p></li>
+</ol>
+</div>
+<h3>Definisi Grup</h3>
+<div class="box def"><p class="lb">Definisi 4.2 (Grup)</p><p>Suatu sistem <span class="math inline">\((G,\star)\)</span> yang terdiri atas himpunan tak kosong <span class="math inline">\(G\)</span> dan dilengkapi dengan operasi biner <span class="math inline">\(\star\)</span> disebut grup jika :</p>
+<ol>
+<li><p>Untuk setiap <span class="math inline">\(a,b\in G\)</span>, berlaku <span class="math inline">\(a\star b\in G\)</span>. (Tertutup)</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a,b,c \in G\)</span>, berlaku <span class="math inline">\((a\star b)\star c=a\star (b\star c)\)</span>. (Asosiatif)</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a\in G\)</span>, terdapat <span class="math inline">\(e \in G\)</span> sehingga berlaku <span class="math inline">\(a\star e=a=e\star a\)</span>,<br />
+selanjutnya <span class="math inline">\(e\)</span> disebut elemen identitas di <span class="math inline">\((G,\star)\)</span>.</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a\in G\)</span>, terdapat <span class="math inline">\(a^{-1}\in G\)</span> sehingga berlaku <span class="math inline">\(a\star a^{-1}=e=a^{-1}\star a\)</span>, selanjutnya <span class="math inline">\(a^{-1}\)</span> disebut sebagai invers dari <span class="math inline">\(a\)</span>.</p></li>
+</ol>
+<p>Grup <span class="math inline">\((G,\star)\)</span> disebut grup Abelian/komutatif jika berlaku sifat komutatif, yakni untuk setiap <span class="math inline">\(a,b\in G\)</span> berlaku <span class="math inline">\(a\star b=b\star a\)</span>.</p>
+</div>
+<h3>Contoh Grup</h3>
+<ol>
+<li><p>Himpunan bilangan bulat <span class="math inline">\(\mathbb{Z}\)</span> merupakan grup terhadap operasi <span class="math inline">\(&quot;+&quot;\)</span>.</p></li>
+<li><p>Himpunan bilangan rasional tak nol <span class="math inline">\(\mathbb{Q}^{\times}\)</span> merupakan grup terhadap operasi <span class="math inline">\(&quot;\times&quot;\)</span>.</p></li>
+<li><p>Himpunan polinomial dengan koefisien real, dinotasikan <span class="math inline">\(\mathbb{R}[x]\)</span>, merupakan grup terhadap operasi penjumlahan polinomial.</p></li>
+<li><p>Himpunan matriks real berukuran <span class="math inline">\(m\times n\)</span>, dinotasikan <span class="math inline">\(M_{mn}(\mathbb{R})\)</span>, merupakan grup terhadap operasi penjumlahan matriks.</p></li>
+<li><p>Himpunan vektor dengan panjang <span class="math inline">\(3\)</span> atas real, dinotasikan <span class="math inline">\(\mathbb{R}^3\)</span>, merupakan grup terhadap operasi penjumlahan vektor.</p></li>
+</ol>
+<h3>Problem</h3>
+<div class="problem">
+<p>Periksalah, manakah diantara sistem berikut yang merupakan grup.</p>
+<ol>
+<li><p><span class="math inline">\((\mathbb{Q},\star)\)</span> dengan <span class="math inline">\(a\star b= a+b-1\)</span>, untuk setiap <span class="math inline">\(a,b\in \mathbb{Q}\)</span>.</p></li>
+<li><p><span class="math inline">\((\mathbb{Z},\star)\)</span> dengan <span class="math inline">\(a\star b= a+b+ab\)</span>, untuk setiap <span class="math inline">\(a,b\in \mathbb{Z}\)</span>.</p></li>
+</ol>
+<p>Jika sistem tersebut merupakan grup, tentukan elemen identitas dan rumus umum untuk inversnya. Jika bukan grup, berikan alasan dan contoh penyangkal.</p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> suatu himpunan dengan operasi perkalian yang asosiatif. Misalkan terdapat <span class="math inline">\(e\in G\)</span> sehingga</p>
+<ol>
+<li><p><span class="math inline">\(xe=x\)</span> untuk setiap <span class="math inline">\(x\in G\)</span> dan</p></li>
+<li><p>Untuk setiap <span class="math inline">\(x\in G\)</span>, terdapat <span class="math inline">\(y\in G\)</span> sehingga <span class="math inline">\(xy=e\)</span>.</p></li>
+</ol>
+<p>Buktikan bahwa <span class="math inline">\(G\)</span> adalah grup.</p>
+</div>
+<h3>Sifat-Sifat Grup</h3>
+<div class="box thm"><p class="lb">Teorema 4.1</p><p>Misalkan <span class="math inline">\((G,\star)\)</span> merupakan grup dan <span class="math inline">\(a,b,c\in G\)</span>.</p>
+<ol>
+<li><p>Elemen identitas dari grup <span class="math inline">\(G\)</span> adalah tunggal.</p></li>
+<li><p>Invers dari setiap elemen di grup <span class="math inline">\(G\)</span> adalah tunggal.</p></li>
+<li><p><span class="math inline">\((a^{-1})^{-1}=a\)</span>.</p></li>
+<li><p><span class="math inline">\((a\star b)^{-1}=b^{-1}\star a^{-1}\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(a\star b=a\star c\)</span>, maka <span class="math inline">\(b=c\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(a\star b=c\star b\)</span>, maka <span class="math inline">\(a=c\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(x\in G\)</span> sedemikian hingga <span class="math inline">\(a\star x=b\)</span>, maka <span class="math inline">\(x\)</span> yang demikian adalah tunggal.</p></li>
+<li><p>Jika <span class="math inline">\(y\in G\)</span> sedemikian hingga <span class="math inline">\(y\star a=b\)</span>, maka <span class="math inline">\(y\)</span> yang demikian adalah tunggal.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> merupakan grup dan untuk setiap <span class="math inline">\(a\in G\)</span> berlaku <span class="math inline">\(a\star a =e\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> merupakan grup komutatif.</p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> suatu himpunan tak kosong dan <span class="math inline">\(*\)</span> suatu operasi biner pada <span class="math inline">\(G\)</span> yang bersifat asosiatif dan untuk setiap <span class="math inline">\(a,b\in G\)</span> berlaku <span class="math inline">\(a^2*b=b=b*a^2\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> adalah grup komutatif.</p>
+</div>
+<h3>Perpangkatan Elemen Pada Grup</h3>
+<div class="box def"><p class="lb">Definisi 4.3</p><p>Misalkan <span class="math inline">\((G,\star)\)</span> grup, dan <span class="math inline">\(a\in G\)</span>. Untuk setiap bilangan bulat <span class="math inline">\(n\)</span>, didefinisikan</p>
+<ol>
+<li><p><span class="math inline">\(a^n=a\star a\star \dots\star a\)</span>, jika <span class="math inline">\(n&gt;0\)</span>.</p></li>
+<li><p><span class="math inline">\(a^n=(a^{-1})^{|n|}=(a^{-1})\star (a^{-1})\star \dots\star (a^{-1})\)</span>, jika <span class="math inline">\(n&lt;0\)</span>.</p></li>
+<li><p><span class="math inline">\(a^0=e\)</span>.</p></li>
+</ol>
+</div>
+<p>Untuk setiap bilangan bulat <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> berlaku</p>
+<ol>
+<li><p><span class="math inline">\((a^m)^n=a^{mn}\)</span>.</p></li>
+<li><p><span class="math inline">\(a^m\star a^n=a^{m+n}\)</span>.</p></li>
+<li><p><span class="math inline">\(a^{-n}=(a^{-1})^n\)</span>.</p></li>
+</ol>
+<h3>Orde dan Orde Elemen</h3>
+<div class="box def"><p class="lb">Definisi 4.4 (Orde dan Orde Elemen)</p><p>Misalkan <span class="math inline">\((G,\star)\)</span> grup, <span class="math inline">\(a\in G\)</span>.</p>
+<ul>
+<li><p>Banyaknya elemen dari grup <span class="math inline">\(G\)</span> disebut sebagai orde dari grup <span class="math inline">\(G\)</span>, dinotasikan dengan <span class="math inline">\(|G|\)</span>. Selanjutnya, jika <span class="math inline">\(|G|\)</span> berhingga, maka <span class="math inline">\(G\)</span> disebut grup berhingga.</p></li>
+<li><p>Bilangan bulat positif terkecil <span class="math inline">\(n\)</span> yang memenuhi <span class="math inline">\(a^n=e\)</span> disebut orde elemen <span class="math inline">\(a\in G\)</span>, dinotasikan sebagai <span class="math inline">\(|a|\)</span>. Jika tidak ditemukan <span class="math inline">\(n\)</span> yang demikian, maka <span class="math inline">\(|a|=\infty\)</span>.</p></li>
+</ul>
+</div>
+<p>Selanjutnya, grup <span class="math inline">\((G,\star)\)</span> dinyatakan sebagai grup <span class="math inline">\(G\)</span> saja dan untuk setiap <span class="math inline">\(a,b\in G\)</span>, dituliskan <span class="math inline">\(ab\)</span> untuk menyederhanakan <span class="math inline">\(a\star b\)</span>.</p>
+<h3>Problem</h3>
+<div class="problem">
+<p>Diberikan grup <span class="math inline">\(G=\{(a,b)|a,b,\in \mathbb{R}, a\neq 0\}\)</span> terhadap operasi biner <span class="math inline">\(*\)</span> yang didefinisikan sebagai <span class="math inline">\((a,b)*(c,d)=(ac,b+d)\)</span> untuk setiap <span class="math inline">\((a,b),(c,d)\in G\)</span>. Banyaknya unsur berorde <span class="math inline">\(2\)</span> di <span class="math inline">\(G\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(G\)</span> adalah suatu grup hingga yang tidak mengandung unsur berorde <span class="math inline">\(3\)</span>. Misalkan untuk setiap <span class="math inline">\(x,y\in G\)</span> berlaku <span class="math inline">\((xy)^3=x^3y^3\)</span>.</p>
+<ol>
+<li><p>Buktikan bahwa untuk setiap <span class="math inline">\(g\in G\)</span> terdapat <span class="math inline">\(z\in G\)</span> sehingga <span class="math inline">\(g=z^3\)</span>.</p></li>
+<li><p>Tunjukkan bahwa untuk setiap <span class="math inline">\(x,y\in G\)</span> berlaku <span class="math inline">\(xy^2=y^2x\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(G\)</span> komutatif.</p></li>
+</ol>
+</div>
+<h3>Grup <span class="math inline">\(\textcolor{#9C7A1C}{(\mathbb{Z}_n,+)}\)</span></h3>
+<p>Untuk setiap bilangan asli <span class="math inline">\(n\)</span>, misalkan <span class="math inline">\(\mathbb{Z}_n=\{\overline{0},\overline{1},\dots,\overline{n-1}\}\)</span>.<br />
+Operasi <span class="math inline">\(&quot;+&quot;\)</span> pada <span class="math inline">\(\mathbb{Z}_n\)</span> didefinisikan sebagai operasi penjumlahan modulo <span class="math inline">\(n\)</span>.<br />
+Sistem <span class="math inline">\((\mathbb{Z}_n,+)\)</span> merupakan grup komutatif.</p>
+<p><span class="math display">\[\begin{array}{|c|cccccc|}\hline
++      &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\ \hline
+\overline{0} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\
+\overline{1} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} \\
+\overline{2} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} \\
+\overline{3} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} \\
+\overline{4} &amp; \overline{4} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} \\
+\overline{5} &amp; \overline{5} &amp; \overline{0} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} \\ \hline
+\end{array}\]</span></p>
+<h3>Grup <span class="math inline">\(\textcolor{#9C7A1C}{(\mathbb{Z}_n^{\times},\times)}\)</span></h3>
+<p>Untuk setiap bilangan asli <span class="math inline">\(n\)</span>, misalkan <span class="math inline">\(\mathbb{Z}_n^{\times}=\{\overline{1},\dots,\overline{n-1}\}\)</span>.<br />
+Operasi <span class="math inline">\(&quot;\times&quot;\)</span> pada <span class="math inline">\(\mathbb{Z}_n\)</span> didefinisikan sebagai operasi perkalian modulo <span class="math inline">\(n\)</span>.<br />
+Sistem <span class="math inline">\((\mathbb{Z}_n^{\times},\times)\)</span> merupakan grup (komutatif) jika dan hanya jika <span class="math inline">\(n\)</span> prima.</p>
+<p><span class="math display">\[\begin{array}{|c|ccccc|}\hline
+\times &amp;  \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\ \hline
+\overline{1} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} \\
+\overline{2} &amp; \overline{2} &amp; \overline{4} &amp; \overline{0} &amp; \overline{2} &amp; \overline{4} \\
+\overline{3} &amp; \overline{3} &amp; \overline{0} &amp; \overline{3} &amp; \overline{0} &amp; \overline{3} \\
+\overline{4} &amp; \overline{4} &amp; \overline{2} &amp; \overline{0} &amp; \overline{4} &amp; \overline{2} \\
+\overline{5} &amp;\overline{5} &amp; \overline{4} &amp; \overline{3} &amp; \overline{2} &amp; \overline{1} \\ \hline
+\end{array}
+\qquad
+\begin{array}{|c|cccccc|}\hline
+\times &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{6} \\ \hline
+\overline{1} &amp; \overline{1} &amp; \overline{2} &amp; \overline{3} &amp; \overline{4} &amp; \overline{5} &amp; \overline{6} \\
+\overline{2} &amp; \overline{2} &amp; \overline{4} &amp; \overline{6} &amp; \overline{1} &amp; \overline{3} &amp; \overline{5} \\
+\overline{3} &amp; \overline{3} &amp; \overline{6} &amp; \overline{2} &amp; \overline{5} &amp; \overline{1} &amp; \overline{4} \\
+\overline{4} &amp; \overline{4} &amp; \overline{1} &amp; \overline{5} &amp; \overline{2} &amp; \overline{6} &amp; \overline{3} \\
+\overline{5} &amp; \overline{5} &amp; \overline{3} &amp; \overline{1} &amp; \overline{6} &amp; \overline{4} &amp; \overline{2} \\
+\overline{6} &amp; \overline{6} &amp; \overline{5} &amp; \overline{4} &amp; \overline{3} &amp; \overline{2} &amp; \overline{1} \\ \hline
+\end{array}\]</span></p>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(U(n)=\{k\in \mathbb{N}| k \leq n, \text{FPB}(n,k)=1\}\)</span>, yakni himpunan semua bilangan asli <span class="math inline">\(k\leq n\)</span> yang relatif prima dengan <span class="math inline">\(n\)</span>. Pada <span class="math inline">\(U(n)\)</span>, didefinisikan operasi biner <span class="math inline">\(\times_n\)</span>, yakni operasi perkalian modulo <span class="math inline">\(n\)</span>.</p>
+<ol>
+<li><p>Tunjukkan <span class="math inline">\(U(36)\)</span> merupakan grup.</p></li>
+<li><p>Tentukan orde elemen dari <span class="math inline">\(7,11,13\in U(36)\)</span>.</p></li>
+</ol>
+</div>
+<div class="problem">
+<p>Banyaknya unsur berorde <span class="math inline">\(6\)</span> pada grup <span class="math inline">\(\mathbb{Z}_{12}\times \mathbb{Z}_{6}\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Suatu grup hingga <span class="math inline">\((G,\star)\)</span> berorde <span class="math inline">\(n\)</span> dikatakan <em>rapi</em> jika terdapat <span class="math inline">\(n\)</span> unsur berbeda <span class="math inline">\(g_1,g_2,\dots,g_n\)</span> dari <span class="math inline">\(G\)</span> sehingga <span class="math inline">\(G=\{g_1\star g_2, g_2\star g_3,\dots,g_{n-1}\star g_n, g_n\star g_1\}.\)</span></p>
+<ol>
+<li><p>Tunjukkan bahwa <span class="math inline">\((\mathbb{Z}_7,+)\)</span> rapi.</p></li>
+<li><p>Buktikan bahwa untuk setiap <span class="math inline">\(n\)</span> genap, <span class="math inline">\((\mathbb{Z}_n,+)\)</span> <strong>tidak</strong> rapi.</p></li>
+</ol>
+</div>
+<h2 id="s-2">Grup Permutasi</h2>
+<h3>Permutasi</h3>
+<p>Misalkan <span class="math inline">\(A\)</span> merupakan himpunan <span class="math inline">\(n\)</span> objek.</p>
+<ul>
+<li><p>Permutasi pada himpunan <span class="math inline">\(A\)</span> merupakan fungsi bijektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(A=\{1,2,3,4\}\)</span>. Fungsi <span class="math inline">\(\alpha : A\to A\)</span> yang disajikan oleh <span class="math display">\[\textcolor{#800000}{\alpha(1)=2,\quad \alpha(2)=3,\quad \alpha(3)=1,\quad\alpha(4)=4,}\]</span> merupakan permutasi pada <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Fungsi <span class="math inline">\(\alpha\)</span> dapat disajikan sebagai <span class="math display">\[\textcolor{#800000}{\alpha= \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}.}\]</span></p></li>
+</ul>
+<h3>Komposisi Fungsi</h3>
+<p>Misalkan <span class="math inline">\(\alpha = \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}\)</span> dan <span class="math inline">\(\beta = \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 4 &amp; 2 &amp; 1 &amp; 3
+           \end{pmatrix}\)</span> merupakan permutasi pada <span class="math inline">\(A\)</span>.</p>
+<ul>
+<li><p>Komposisi dari <span class="math inline">\(\alpha\)</span> dan <span class="math inline">\(\beta\)</span>, dinotasikan <span class="math inline">\(\alpha\circ \beta\)</span>, dituliskan sebagai <span class="math display">\[\textcolor{#800000}{\alpha\circ\beta = \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}\begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 4 &amp; 2 &amp; 1 &amp; 3
+           \end{pmatrix}=\begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 4 &amp; 3 &amp; 2 &amp; 1
+           \end{pmatrix}}.\]</span></p></li>
+<li><p>Invers dari fungsi <span class="math inline">\(\alpha\)</span>, dinotasikan <span class="math inline">\(\alpha^{-1}\)</span>, dapat dituliskan sebagai <span class="math display">\[\textcolor{#800000}{\alpha^{-1}= \begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 3 &amp; 1 &amp; 4
+           \end{pmatrix}^{-1}=\begin{pmatrix}
+           2 &amp; 3 &amp; 1 &amp; 4 \\ 1 &amp; 2 &amp; 3 &amp; 4
+           \end{pmatrix}=\begin{pmatrix}
+           1 &amp; 2 &amp; 3 &amp; 4 \\ 3 &amp; 1 &amp; 2 &amp; 4
+           \end{pmatrix}}.\]</span></p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(\sigma =\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ 3 &amp; 4 &amp; 1 &amp; 5 &amp; 2\\
+        \end{pmatrix}\)</span> dan <span class="math inline">\(\tau =\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ 5 &amp; 2 &amp; 1 &amp; 3 &amp; 4\\
+        \end{pmatrix}\)</span>. Baris kedua dari <span class="math inline">\(\alpha =\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ \dots &amp; \dots &amp; \dots &amp; \dots &amp; \dots\\
+        \end{pmatrix}\)</span> agar <span class="math inline">\(\alpha=(\sigma \circ \tau)^{-1}\)</span> adalah …</p>
+</div>
+<h3>Grup Simetri</h3>
+<div class="box def"><p class="lb">Definisi 4.5 (Grup Permutasi dan Grup Simetri)</p><p>Misalkan <span class="math inline">\(A=\{1,2,3,\dots, n\}\)</span>.</p>
+<ul>
+<li><p>Grup permutasi pada himpunan <span class="math inline">\(A\)</span> merupakan koleksi permutasi pada <span class="math inline">\(A\)</span> yang membentuk grup terhadap operasi komposisi.</p></li>
+<li><p>Grup permutasi pada <span class="math inline">\(A\)</span> yang beranggotakan semua permutasi pada <span class="math inline">\(A\)</span> disebut grup simetri berderajat <span class="math inline">\(n\)</span>, dinotasikan <span class="math inline">\(S_n\)</span>.</p></li>
+</ul>
+</div>
+<p>Grup simetri berderajat <span class="math inline">\(n\)</span>, yakni <span class="math inline">\(S_n\)</span>, memiliki orde <span class="math inline">\(n!\)</span>.</p>
+<h3>Problem</h3>
+<div class="problem">
+<p>Grup dihedral berorde <span class="math inline">\(8\)</span>, dinotasikan <span class="math inline">\(D_8\)</span>, merupakan grup permutasi yang dibangun oleh dua elemen <span class="math inline">\(\sigma\)</span> dan <span class="math inline">\(\tau\)</span>, dengan ketentuan <span class="math inline">\(\sigma^2=1\)</span>, <span class="math inline">\(\tau^4=1\)</span> dan <span class="math inline">\(\sigma\tau\sigma^{-1}=\tau^{-1}\)</span>, atau dituliskan <span class="math display">\[D_8=\langle \sigma, \tau|\sigma^2=\tau^4=1, \sigma\tau\sigma^{-1}=\tau^{-1}\rangle.\]</span> Grup dihedral <span class="math inline">\(D_8\)</span> merupakan grup permutasi dari empat objek dengan <span class="math inline">\(\sigma =\begin{pmatrix}
+        1 &amp; 2
+    \end{pmatrix}\allowbreak\begin{pmatrix}
+        3 &amp; 4
+    \end{pmatrix}\)</span> dan <span class="math inline">\(\tau=\begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4
+    \end{pmatrix}\)</span>.</p>
+<ol>
+<li><p>Tuliskan elemen-elemen dari grup dihedral <span class="math inline">\(D_8\)</span>, nyatakan dalam <span class="math inline">\(\sigma\)</span> dan <span class="math inline">\(\tau\)</span>.</p></li>
+<li><p>Buatlah tabel Cayley dari grup dihedral <span class="math inline">\(D_8\)</span>.</p></li>
+</ol>
+</div>
+<h3>Sikel</h3>
+<p>Misalkan <span class="math inline">\(k\)</span> bilangan asli.</p>
+<ul>
+<li><p>Suatu permutasi <span class="math inline">\(\sigma\in S_n\)</span> disebut sikel<span class="math inline">\(-k\)</span> jika terdapat <span class="math inline">\(k\)</span> elemen berbeda <span class="math inline">\(a_1,a_2,\dots,a_k\in A\)</span> sedemikian sehingga <span class="math inline">\(\sigma(a_i)=a_{i+1}\)</span> untuk setiap <span class="math inline">\(1\leq i &lt; k\)</span>, <span class="math inline">\(\sigma(a_k)=a_1\)</span>, dan <span class="math inline">\(\sigma(a)=a\)</span> jika <span class="math inline">\(a\notin\{a_1,a_2,\dots,a_k\}\)</span>.</p></li>
+<li><p>Digunakan notasi sikel <span class="math inline">\(\sigma=(a_1\;a_2\;\dots\;a_k)\)</span>.</p></li>
+<li><p>Sebagai contoh, <span class="math inline">\(\alpha=\begin{pmatrix}
+            1 &amp; 2 &amp; 3 &amp; 4\\2 &amp; 3 &amp; 1 &amp; 4
+        \end{pmatrix}=(1\; 2\; 3)\)</span>.</p></li>
+</ul>
+<h3>Sikel Disjoin</h3>
+<ul>
+<li><p>Sikel <span class="math inline">\(\sigma_1,\sigma_2,\dots,\sigma_r\in S_n\)</span> dikatakan disjoin jika <span class="math inline">\(\sigma_i(a)\neq a\)</span>, maka <span class="math inline">\(\sigma_j(a)=a\)</span> untuk setiap <span class="math inline">\(i\neq j\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\sigma\in S_n\)</span> dan <span class="math inline">\(\sigma=\sigma_1\sigma_2\dots\sigma_r\)</span> dengan <span class="math inline">\(\sigma_i\)</span> sikel-sikel disjoin, maka <span class="math inline">\(\sigma\)</span> dikatakan dekomposisi dari sikel-sikel disjoin.</p></li>
+<li><p>Sebagai contoh, <span class="math inline">\(\alpha =(1\; 2\; 3)(4), \beta =(1\;4\;3)(2)\)</span>, dan <span class="math inline">\(\alpha\circ \beta =(1\; 4)(2\; 3)\)</span>.</p></li>
+</ul>
+<h3>Problem</h3>
+<div class="problem">
+<p>Tuliskan permutasi-permutasi berikut sebagai hasil perkalian dari sikel-sikel disjoin.</p>
+<ol>
+<li><p><span class="math inline">\(\begin{pmatrix}
+            1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp;6 &amp; 7\\
+            1 &amp; 4 &amp; 5 &amp; 7 &amp; 3 &amp; 2 &amp; 6
+        \end{pmatrix}\)</span>.</p></li>
+<li><p><span class="math inline">\(\begin{pmatrix}
+            2 &amp; 5 &amp;3 &amp; 4
+        \end{pmatrix}\allowbreak\begin{pmatrix}
+            1 &amp; 2 &amp; 6
+        \end{pmatrix}\allowbreak\begin{pmatrix}
+            3 &amp; 5 &amp; 4
+        \end{pmatrix}\allowbreak\begin{pmatrix}
+            1 &amp; 2 &amp; 7
+        \end{pmatrix}\)</span>.</p></li>
+</ol>
+</div>
+<div class="problem">
+<p>Penulisan permutasi <span class="math inline">\(\phi = \begin{pmatrix} 1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\8&amp;2&amp;6&amp;3&amp;7&amp;4&amp;5&amp;1\\ \end{pmatrix}\)</span> sebagai perkalian dari permutasi siklik yang saling disjoin adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<h3>Sifat-Sifat Sikel</h3>
+<div class="box thm"><p class="lb">Teorema 4.2</p>
+<ol>
+<li><p>Setiap sikel<span class="math inline">\(-k\)</span> di <span class="math inline">\(S_n\)</span> memiliki orde <span class="math inline">\(k\)</span>.</p></li>
+<li><p>Setiap <span class="math inline">\(\sigma\in S_n\)</span> dapat dinyatakan sebagai dekomposisi dari sikel-sikel disjoin.</p></li>
+<li><p>Setiap sikel disjoin di <span class="math inline">\(S_n\)</span> adalah komutatif.</p></li>
+<li><p>Jika <span class="math inline">\(\sigma_1,\sigma_2,\dots,\sigma_r \in S_n\)</span> adalah sikel-sikel disjoin, maka orde dari <span class="math inline">\(\sigma=\sigma_1\sigma_2\dots\sigma_r\)</span> adalah KPK dari panjang setiap sikel disjoin.</p></li>
+</ol>
+</div>
+<h3>Problem</h3>
+<div class="problem">
+<p>Misalkan grup simetri <span class="math inline">\(S_{10}\)</span> dan <span class="math display">\[\sigma = \begin{pmatrix} 1 &amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10\\6&amp;9&amp;5&amp;7&amp;10&amp;1&amp;3&amp;2&amp;8&amp;4\\ \end{pmatrix}\in S_{10}.\]</span> Orde dari <span class="math inline">\(\sigma\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+<div class="problem">
+<p>Misalkan <span class="math inline">\(S_5\)</span> adalah grup permutasi atas <span class="math inline">\(\{1,2,3,4,5\}\)</span>. Banyaknya unsur berorde <span class="math inline">\(2\)</span> di <span class="math inline">\(S_5\)</span> adalah <span class="math inline">\(\dots\)</span></p>
+</div>
+</article>
+<div class="pn"><a href="on-kb1.html"><small>Sebelumnya</small>Kombinatorika</a><a class="nx" href="on-sa2.html"><small>Berikutnya</small>Ring, Daerah Integral, dan Field</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

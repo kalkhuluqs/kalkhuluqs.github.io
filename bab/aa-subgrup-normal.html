@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subgrup Normal dan Grup Faktor – Aljabar Abstrak I | kalkhuℓuqs</title>
+<meta name="description" content="Koset kiri dan koset kanan sebuah subgrup tidak selalu sama. Subgrup yang koset kiri dan kanannya selalu sama disebut subgrup normal, dan hanya untuk …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/aa-subgrup-normal.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Subgrup Normal dan Grup Faktor – Aljabar Abstrak I | kalkhuℓuqs">
+<meta property="og:description" content="Koset kiri dan koset kanan sebuah subgrup tidak selalu sama. Subgrup yang koset kiri dan kanannya selalu sama disebut subgrup normal, dan hanya untuk …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/aa-subgrup-normal.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Subgrup Normal dan Grup Faktor", "description": "Koset kiri dan koset kanan sebuah subgrup tidak selalu sama. Subgrup yang koset kiri dan kanannya selalu sama disebut subgrup normal, dan hanya untuk …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Aljabar Abstrak I", "description": "Materi Aljabar Abstrak I", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/aa-subgrup-normal.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-aa">Aljabar Abstrak I</a></p><h1><span>Bab 6</span><b style="font-weight:600">Subgrup Normal dan Grup Faktor</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="aa-grup.html">1. Grup</a><a href="aa-subgrup.html">2. Grup Hingga dan Subgrup</a><a href="aa-grup-siklik.html">3. Grup Siklik</a><a href="aa-permutasi.html">4. Grup Permutasi</a><a href="aa-koset-lagrange.html">5. Koset dan Teorema Lagrange</a><a href="aa-subgrup-normal.html" class="on" aria-current="page">6. Subgrup Normal dan Grup Faktor</a><a href="aa-homomorfisme.html">7. Homomorfisme</a><a href="aa-isomorfisme.html">8. Isomorfisme</a><a href="aa-hasil-kali-langsung.html">9. Hasil Kali Langsung</a><a href="aa-grup-abelian-hingga.html">10. Teorema Fundamental Grup Abelian Hingga</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#aa-subgrup-normal">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Subgrup Normal</a><a href="#s-2">Grup Faktor</a><a href="#s-3">Penerapan Grup Faktor</a><a href="#s-4">Subgrup Komutator</a><a href="#s-5">Latihan</a></nav>
+<article class="isi"><p class="intro">Koset kiri dan koset kanan sebuah subgrup tidak selalu sama. Subgrup yang koset kiri dan kanannya selalu sama disebut subgrup normal, dan hanya untuk subgrup seperti inilah himpunan koset dapat diberi operasi grup secara alami. Bab ini membahas subgrup normal, grup faktor, dan penerapan grup faktor untuk memperoleh informasi tentang grup asal.</p>
+<h2 id="s-1">Subgrup Normal</h2>
+<p class="lead">Subgrup normal adalah subgrup yang tidak berubah oleh konjugasi.</p>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Subgrup normal)</p>
+<p>Subgrup <span class="math inline">\(H\)</span> dari grup <span class="math inline">\(G\)</span> disebut <b>subgrup normal</b> <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(H\trianglelefteq G\)</span>, jika <span class="math inline">\(aH=Ha\)</span> untuk semua <span class="math inline">\(a\in G\)</span>.</p>
+</div>
+<p>Syarat <span class="math inline">\(aH=Ha\)</span> tidak berarti <span class="math inline">\(ah=ha\)</span> untuk setiap <span class="math inline">\(h\)</span>: yang disyaratkan hanyalah bahwa untuk setiap <span class="math inline">\(h\in H\)</span> ada <span class="math inline">\(h'\in H\)</span> dengan <span class="math inline">\(ah=h'a\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Uji subgrup normal)</p>
+<p>Subgrup <span class="math inline">\(H\)</span> dari <span class="math inline">\(G\)</span> normal jika dan hanya jika <span class="math inline">\(xHx^{-1}\subseteq H\)</span> untuk semua <span class="math inline">\(x\in G\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2</p><p>Misalkan <span class="math inline">\(H\le G\)</span>. Pernyataan berikut ekuivalen.</p>
+<ol>
+<li><p><span class="math inline">\(aHa^{-1}\subseteq H\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>.</p></li>
+<li><p><span class="math inline">\(aHa^{-1}=H\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>.</p></li>
+<li><p><span class="math inline">\(aH=Ha\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>, yaitu <span class="math inline">\(H\triangleleft G\)</span>.</p></li>
+<li><p><span class="math inline">\((ab)H=(aH)(bH)=\{xy\mid x\in aH,\,y\in bH\}\)</span> untuk setiap <span class="math inline">\(a,b\in G\)</span>.</p></li>
+</ol>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> (1) <span class="math inline">\(\Rightarrow\)</span> (2). Karena <span class="math inline">\(a^{-1}Ha\subseteq H\)</span>, <span class="math inline">\(H=a(a^{-1}Ha)a^{-1}\subseteq aHa^{-1}\subseteq H\)</span>.<br />
+(2) <span class="math inline">\(\Rightarrow\)</span> (3). <span class="math inline">\(aH=(aHa^{-1})a=Ha\)</span>.<br />
+(3) <span class="math inline">\(\Rightarrow\)</span> (4). <span class="math inline">\((aH)(bH)=a(Hb)H=a(bH)H=(ab)HH=(ab)H\)</span>.<br />
+(4) <span class="math inline">\(\Rightarrow\)</span> (1). <span class="math inline">\(aHa^{-1}\subseteq(aH)(a^{-1}H)=(aa^{-1})H=H\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(H\trianglelefteq G\)</span>, maka untuk <span class="math inline">\(x\in G\)</span> dan <span class="math inline">\(h\in H\)</span> ada <span class="math inline">\(h'\in H\)</span> dengan <span class="math inline">\(xh=h'x\)</span>, sehingga <span class="math inline">\(xhx^{-1}=h'\in H\)</span>. Sebaliknya, misalkan <span class="math inline">\(xHx^{-1}\subseteq H\)</span> untuk semua <span class="math inline">\(x\)</span>. Untuk <span class="math inline">\(x=a\)</span>, <span class="math inline">\(aha^{-1}\in H\)</span>, sehingga <span class="math inline">\(ah=(aha^{-1})a\in Ha\)</span> dan <span class="math inline">\(aH\subseteq Ha\)</span>. Untuk <span class="math inline">\(x=a^{-1}\)</span>, <span class="math inline">\(a^{-1}ha\in H\)</span>, sehingga <span class="math inline">\(ha=a(a^{-1}ha)\in aH\)</span> dan <span class="math inline">\(Ha\subseteq aH\)</span>.</p>
+</div>
+<p>Beberapa contoh penting:</p>
+<ol><li>setiap subgrup grup abelian normal;</li><li>pusat <span class="math inline">\(Z(G)\)</span> selalu normal;</li><li><span class="math inline">\(A_n\trianglelefteq S_n\)</span>, karena konjugat permutasi genap tetap genap;</li><li><span class="math inline">\(SL(2,\mathbb R)\trianglelefteq GL(2,\mathbb R)\)</span>, karena <span class="math inline">\(\det(xhx^{-1})=\det h=1\)</span>;</li><li>setiap subgrup berindeks 2 normal, karena koset kiri dan kanan selain <span class="math inline">\(H\)</span> sama-sama merupakan komplemen <span class="math inline">\(H\)</span>.</li></ol>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
+<ul>
+<li><p><span class="math inline">\(\{e\}\)</span> dan <span class="math inline">\(G\)</span> selalu normal di <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Setiap subgrup dari grup <strong>Abelian</strong> normal, karena <span class="math inline">\(ah=ha\)</span>.</p></li>
+<li><p><strong>Senter</strong> <span class="math inline">\(Z(G)\)</span> selalu normal di <span class="math inline">\(G\)</span>. Untuk <span class="math inline">\(a\in G\)</span> dan <span class="math inline">\(h\in Z(G)\)</span>, <span class="math inline">\(aha^{-1}=haa^{-1}=h\in Z(G)\)</span>.</p></li>
+<li><p><span class="math inline">\(A_n\triangleleft S_n\)</span>. Untuk <span class="math inline">\(\alpha\in S_n\)</span> dan <span class="math inline">\(\beta\in A_n\)</span>, <span class="math inline">\(\alpha\beta\alpha^{-1}\)</span> permutasi genap, karena <span class="math inline">\(\alpha\)</span> dan <span class="math inline">\(\alpha^{-1}\)</span> sama-sama genap atau sama-sama ganjil.</p></li>
+<li><p>Setiap subgrup <span class="math inline">\(D_n\)</span> yang hanya berisi <strong>rotasi</strong> normal di <span class="math inline">\(D_n\)</span>. Untuk rotasi <span class="math inline">\(R\)</span> dan pencerminan <span class="math inline">\(F\)</span>, <span class="math inline">\(FRF^{-1}=R^{-1}\)</span>, yang tetap termuat di subgrup itu.</p></li>
+</ul>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di <span class="math inline">\(S_3\)</span>, <span class="math inline">\((12)(123)\ne(123)(12)\)</span>. Namun, <span class="math inline">\((12)(123)=(132)(12)\)</span>, dan <span class="math inline">\((132)\in A_3\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
+<p><span class="math inline">\(SL(2,\mathbf{R})\triangleleft GL(2,\mathbf{R})\)</span>. Untuk <span class="math inline">\(A\in GL(2,\mathbf{R})\)</span> dan <span class="math inline">\(B\in SL(2,\mathbf{R})\)</span>, <span class="math inline">\(\det(ABA^{-1})=\det(A)\det(B)\det(A)^{-1}=\det(B)=1\)</span>. Jadi, <span class="math inline">\(ABA^{-1}\in SL(2,\mathbf{R})\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
+<p>Jika <span class="math inline">\(H\)</span> <strong>satu-satunya</strong> subgrup <span class="math inline">\(G\)</span> yang berorde <span class="math inline">\(n\)</span> (berhingga), maka <span class="math inline">\(H\triangleleft G\)</span>. Untuk <span class="math inline">\(g\in G\)</span>, <span class="math inline">\(gHg^{-1}\)</span> juga subgrup dan <span class="math inline">\(|gHg^{-1}|=|H|\)</span>. Karena <span class="math inline">\(H\)</span> satu-satunya, <span class="math inline">\(gHg^{-1}=H\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
+<p>Di <span class="math inline">\(A_4\)</span>, <span class="math inline">\(H=\{(1),(12)(34),(13)(24),(14)(23)\}\)</span> satu-satunya subgrup berorde <span class="math inline">\(4\)</span>, jadi <span class="math inline">\(H\triangleleft A_4\)</span>. Sebaliknya, <span class="math inline">\(K=\{(1),(123),(132)\}\)</span> <strong>tidak</strong> normal. Dengan <span class="math inline">\(a=(12)(34)\)</span>, <span class="math inline">\(a(123)a^{-1}=(142)\notin K\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
+<p>Misalkan <span class="math inline">\(R=R_{90}\)</span> dan <span class="math inline">\(F\)</span> suatu pencerminan di <span class="math inline">\(D_4\)</span>, sehingga <span class="math inline">\(FRF=R^{-1}\)</span>. Periksa apakah <span class="math inline">\(H=\{R_0,R^2\}\)</span> dan <span class="math inline">\(K=\{R_0,F\}\)</span> normal di <span class="math inline">\(D_4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><span class="math inline">\(H\triangleleft D_4\)</span>. Pertama, <span class="math inline">\(R(R^2)R^{-1}=R^2\)</span>. Kedua, <span class="math inline">\(FR^2F^{-1}=(FRF)(FRF)=R^{-1}R^{-1}=R^{-2}=R^2\)</span>. Karena <span class="math inline">\(R\)</span> dan <span class="math inline">\(F\)</span> membangun <span class="math inline">\(D_4\)</span>, <span class="math inline">\(aR^2a^{-1}=R^2\)</span> untuk setiap <span class="math inline">\(a\in D_4\)</span>. Bahkan, <span class="math inline">\(H=\{R_0,R_{180}\}=Z(D_4)\)</span>.</p></li>
+<li><p><span class="math inline">\(K\)</span> <strong>tidak</strong> normal di <span class="math inline">\(D_4\)</span>. Dari <span class="math inline">\(FRF=R^{-1}\)</span> diperoleh <span class="math inline">\(FR^{-1}=RF\)</span>, sehingga <span class="math display">\[RFR^{-1}=R(FR^{-1})=R(RF)=R^2F\notin K.\]</span></p></li>
+</ul>
+</details>
+</div>
+<div class="box cat"><p class="lb">Catatan 6.2</p><p>Cukup memeriksa <span class="math inline">\(aha^{-1}\in H\)</span> untuk <span class="math inline">\(a\)</span> dan <span class="math inline">\(a^{-1}\)</span> di himpunan <strong>pembangun</strong> <span class="math inline">\(G\)</span> dan <span class="math inline">\(h\)</span> di himpunan pembangun <span class="math inline">\(H\)</span>.</p>
+</div>
+<h3>Subgrup \(HK\)</h3>
+<p>Jika <span class="math inline">\(H\)</span> dan <span class="math inline">\(K\)</span> sembarang subgrup, <span class="math inline">\(HK\)</span> belum tentu subgrup. Cukup salah satunya normal.</p>
+<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
+<p>Misalkan <span class="math inline">\(H\triangleleft G\)</span> dan <span class="math inline">\(K\le G\)</span>. Buktikan bahwa <span class="math inline">\(HK=\{hk\mid h\in H,\,k\in K\}\)</span> subgrup dari <span class="math inline">\(G\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="box pf-b"><p><i>Bukti.</i> <span class="math inline">\(e=ee\in HK\)</span>. Ambil <span class="math inline">\(a=h_1k_1\)</span> dan <span class="math inline">\(b=h_2k_2\)</span> di <span class="math inline">\(HK\)</span>. Maka <span class="math display">\[ab^{-1}=h_1k_1k_2^{-1}h_2^{-1}=h_1\,(k_1k_2^{-1})\,h_2^{-1}.\]</span> Karena <span class="math inline">\(H\)</span> normal, <span class="math inline">\((k_1k_2^{-1})h_2^{-1}=h&#39;(k_1k_2^{-1})\)</span> untuk suatu <span class="math inline">\(h&#39;\in H\)</span>. Jadi, <span class="math inline">\(ab^{-1}=(h_1h&#39;)(k_1k_2^{-1})\in HK\)</span>.</p>
+</div>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p>
+<p>Di <span class="math inline">\(D_8\)</span> (berorde <span class="math inline">\(16\)</span>), misalkan <span class="math inline">\(H=\{R_0,R_{90},R_{180},R_{270}\}\)</span> dan <span class="math inline">\(K=\{R_0,F\}\)</span> dengan <span class="math inline">\(F\)</span> sembarang pencerminan. Tunjukkan bahwa <span class="math inline">\(HK\)</span> subgrup <span class="math inline">\(D_8\)</span> dan tentukan unsur-unsurnya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><span class="math inline">\(H\)</span> hanya berisi rotasi, jadi <span class="math inline">\(H\triangleleft D_8\)</span>. Menurut contoh sebelumnya, <span class="math inline">\(HK\le D_8\)</span>.</p></li>
+<li><p><span class="math inline">\(H\cap K=\{R_0\}\)</span>, jadi <span class="math inline">\(|HK|=\frac{4\cdot2}{1}=8\)</span> dan <span class="math display">\[HK=\{R_0,R_{90},R_{180},R_{270},F,R_{90}F,R_{180}F,R_{270}F\}.\]</span></p></li>
+<li><p><span class="math inline">\(HK\)</span> tidak Abelian, karena <span class="math inline">\(FR_{90}=R_{270}F\ne R_{90}F\)</span>.</p></li>
+</ul>
+<p>Sebaliknya, di <span class="math inline">\(S_3\)</span> dengan <span class="math inline">\(H=\{(1),(12)\}\)</span> dan <span class="math inline">\(K=\{(1),(13)\}\)</span>, keduanya tidak normal. <span class="math inline">\(|HK|=4\)</span> tidak membagi <span class="math inline">\(6\)</span>, jadi <span class="math inline">\(HK\)</span> <strong>bukan</strong> subgrup.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="proposisi-6-1">Proposisi 6.1</p><p>Setiap subgrup <span class="math inline">\(H\)</span> dari <span class="math inline">\(G\)</span> dengan <span class="math inline">\(|G:H|=2\)</span> normal di <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Karena indeksnya <span class="math inline">\(2\)</span>, hanya ada dua koset kiri: <span class="math inline">\(H\)</span> dan himpunan sisanya <span class="math inline">\(G\setminus H\)</span>. Demikian pula koset kanannya. Jika <span class="math inline">\(a\in H\)</span>, maka <span class="math inline">\(aH=H=Ha\)</span>. Jika <span class="math inline">\(a\notin H\)</span>, maka <span class="math inline">\(aH=G\setminus H=Ha\)</span>.</p>
+</div>
+<ul>
+<li><p><span class="math inline">\(A_n\triangleleft S_n\)</span> karena <span class="math inline">\(|S_n:A_n|=2\)</span>. Subgrup rotasi normal di <span class="math inline">\(D_n\)</span> karena berindeks <span class="math inline">\(2\)</span>.</p></li>
+<li><p>Sifat normal <strong>tidak</strong> transitif. Di <span class="math inline">\(D_4\)</span>, <span class="math inline">\(\{R_0,H\}\triangleleft\{R_0,H,R_{180},V\}\triangleleft D_4\)</span> karena masing-masing berindeks <span class="math inline">\(2\)</span>. Namun, <span class="math inline">\(\{R_0,H\}\)</span> tidak normal di <span class="math inline">\(D_4\)</span>.</p></li>
+</ul>
+<h2 id="s-2">Grup Faktor</h2>
+<p class="lead">Koset-koset subgrup normal dapat dikalikan, dan hasilnya membentuk grup.</p>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Grup faktor)</p>
+<p>Misalkan <span class="math inline">\(H\trianglelefteq G\)</span>. Himpunan <span class="math inline">\(G/H=\{aH:a\in G\}\)</span> dengan operasi <span class="math inline">\((aH)(bH)=abH\)</span> adalah grup, yang disebut <b>grup faktor</b> <span class="math inline">\(G\)</span> oleh <span class="math inline">\(H\)</span>. Jika <span class="math inline">\(G\)</span> hingga, <span class="math inline">\(|G/H|=|G|/|H|\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Hal yang perlu diperiksa adalah bahwa operasinya terdefinisi dengan baik, yaitu tidak bergantung pada pilihan wakil koset. Misalkan <span class="math inline">\(aH=a'H\)</span> dan <span class="math inline">\(bH=b'H\)</span>, sehingga <span class="math inline">\(a'=ah_1\)</span> dan <span class="math inline">\(b'=bh_2\)</span>. Karena <span class="math inline">\(H\)</span> normal, <span class="math inline">\(h_1b=bh_3\)</span> untuk suatu <span class="math inline">\(h_3\in H\)</span>. Maka <span class="math inline">\(a'b'=ah_1bh_2=abh_3h_2\in abH\)</span>, sehingga <span class="math inline">\(a'b'H=abH\)</span>. Sifat grup lainnya diwarisi dari <span class="math inline">\(G\)</span>: identitasnya <span class="math inline">\(eH=H\)</span>, dan invers <span class="math inline">\(aH\)</span> adalah <span class="math inline">\(a^{-1}H\)</span>.</p>
+</div>
+<p>Kenormalan benar-benar diperlukan: jika <span class="math inline">\(H\)</span> tidak normal, perkalian koset bergantung pada wakil yang dipilih. Grup faktor dapat dibayangkan sebagai hasil "meruntuhkan" setiap koset menjadi satu titik, sehingga yang tersisa adalah struktur <span class="math inline">\(G\)</span> "modulo" <span class="math inline">\(H\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-6-8">Contoh 6.8</p>
+<p>Misalkan <span class="math inline">\(4Z=\langle 4\rangle=\{0,\pm4,\pm8,\dots\}\)</span> di <span class="math inline">\(Z\)</span>. Tentukan unsur-unsur <span class="math inline">\(Z/4Z\)</span> dan tabel Cayley-nya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+                0+4Z&amp;=\{\dots,-8,-4,0,4,8,\dots\}\\
+                1+4Z&amp;=\{\dots,-7,-3,1,5,9,\dots\}\\
+                2+4Z&amp;=\{\dots,-6,-2,2,6,10,\dots\}\\
+                3+4Z&amp;=\{\dots,-5,-1,3,7,11,\dots\}
+            \end{aligned}\]</span></p>
+<p><span class="math display">\[\footnotesize
+            \begin{array}{c|cccc}
+                + &amp; 4Z &amp; 1{+}4Z &amp; 2{+}4Z &amp; 3{+}4Z\\\hline
+                4Z &amp; 4Z &amp; 1{+}4Z &amp; 2{+}4Z &amp; 3{+}4Z\\
+                1{+}4Z &amp; 1{+}4Z &amp; 2{+}4Z &amp; 3{+}4Z &amp; 4Z\\
+                2{+}4Z &amp; 2{+}4Z &amp; 3{+}4Z &amp; 4Z &amp; 1{+}4Z\\
+                3{+}4Z &amp; 3{+}4Z &amp; 4Z &amp; 1{+}4Z &amp; 2{+}4Z
+            \end{array}\]</span></p>
+<p>Tidak ada koset lain: jika <span class="math inline">\(k=4q+r\)</span> dengan <span class="math inline">\(0\le r&lt;4\)</span>, maka <span class="math inline">\(k+4Z=r+4q+4Z=r+4Z\)</span>. Tabelnya sama dengan tabel <span class="math inline">\(Z_4\)</span>, kecuali nama unsurnya. Secara umum, <span class="math inline">\(Z/nZ\)</span> bekerja seperti <span class="math inline">\(Z_n\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-9">Contoh 6.9</p>
+<p>Misalkan <span class="math inline">\(G=Z_{18}\)</span> dan <span class="math inline">\(H=\langle 6\rangle=\{0,6,12\}\)</span>. Maka <span class="math display">\[G/H=\{H,\;1+H,\;2+H,\;3+H,\;4+H,\;5+H\}.\]</span> Contohnya, <span class="math inline">\((5+H)+(4+H)=9+H=3+6+H=3+H\)</span>.</p>
+</div>
+<div class="box cat"><p class="lb">Catatan 6.4</p><p>Notasi <span class="math inline">\(|aH|\)</span> dan orde <span class="math inline">\(aH\)</span> mudah tertukar.</p>
+<ul>
+<li><p>Sebagai <strong>himpunan</strong>, <span class="math inline">\(3+H=\{3,9,15\}\)</span> mempunyai <span class="math inline">\(3\)</span> unsur.</p></li>
+<li><p>Sebagai <strong>unsur</strong> grup <span class="math inline">\(G/H\)</span>, <span class="math inline">\(3+H\)</span> berorde <span class="math inline">\(2\)</span>, karena <span class="math inline">\((3+H)+(3+H)=6+H=H\)</span>.</p></li>
+</ul>
+</div>
+<p>Orde <span class="math inline">\(aH\)</span> di <span class="math inline">\(G/H\)</span> adalah bilangan positif terkecil <span class="math inline">\(n\)</span> dengan <span class="math inline">\(a^n\in H\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-6-10">Contoh 6.10</p>
+<p><span class="math inline">\(K=\{R_0,R_{180}\}=Z(D_4)\)</span> normal di <span class="math inline">\(D_4\)</span>, dan <span class="math inline">\(D_4/K=\{K,\;R_{90}K,\;HK,\;DK\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                 &amp; K &amp; R_{90}K &amp; HK &amp; DK\\\hline
+                K &amp; K &amp; R_{90}K &amp; HK &amp; DK\\
+                R_{90}K &amp; R_{90}K &amp; K &amp; DK &amp; HK\\
+                HK &amp; HK &amp; DK &amp; K &amp; R_{90}K\\
+                DK &amp; DK &amp; HK &amp; R_{90}K &amp; K
+            \end{array}\]</span></p>
+<ul>
+<li><p><span class="math inline">\(R_{90}H=D&#39;\)</span>, dan <span class="math inline">\(D&#39;K=DK\)</span>. Jadi, <span class="math inline">\((R_{90}K)(HK)=DK\)</span>.</p></li>
+<li><p>Setiap unsur selain <span class="math inline">\(K\)</span> berorde <span class="math inline">\(2\)</span>. Jadi, <span class="math inline">\(D_4/K\)</span> <strong>tidak siklik</strong>.</p></li>
+<li><p><span class="math inline">\(D_4\)</span> tidak Abelian, tetapi <span class="math inline">\(D_4/K\)</span> Abelian.</p></li>
+</ul>
+<p>Di sini <span class="math inline">\(R_{90}K=\{R_{90},R_{270}\}\)</span>, <span class="math inline">\(HK=\{H,V\}\)</span>, dan <span class="math inline">\(DK=\{D,D&#39;\}\)</span>.</p>
+</details>
+</div>
+<h3>Membentuk Grup Faktor dari Tabel Cayley</h3>
+<p>Susun tabel <span class="math inline">\(D_4\)</span> sehingga unsur dari koset yang sama berdampingan.</p>
+<p><span class="math display">\[\footnotesize
+            \begin{array}{c|cc|cc|cc|cc}
+ &amp; R_0 &amp; R_{180} &amp; R_{90} &amp; R_{270} &amp; H &amp; V &amp; D &amp; D&#39; \\ \hline
+        R_0 &amp; R_0 &amp; R_{180} &amp; R_{90} &amp; R_{270} &amp; H &amp; V &amp; D &amp; D&#39; \\
+        R_{180} &amp; R_{180} &amp; R_0 &amp; R_{270} &amp; R_{90} &amp; V &amp; H &amp; D&#39; &amp; D \\ \hline
+        R_{90} &amp; R_{90} &amp; R_{270} &amp; R_{180} &amp; R_0 &amp; D&#39; &amp; D &amp; H &amp; V \\
+        R_{270} &amp; R_{270} &amp; R_{90} &amp; R_0 &amp; R_{180} &amp; D &amp; D&#39; &amp; V &amp; H \\ \hline
+        H &amp; H &amp; V &amp; D &amp; D&#39; &amp; R_0 &amp; R_{180} &amp; R_{90} &amp; R_{270} \\
+        V &amp; V &amp; H &amp; D&#39; &amp; D &amp; R_{180} &amp; R_0 &amp; R_{270} &amp; R_{90} \\ \hline
+        D &amp; D &amp; D&#39; &amp; V &amp; H &amp; R_{270} &amp; R_{90} &amp; R_0 &amp; R_{180} \\
+        D&#39; &amp; D&#39; &amp; D &amp; H &amp; V &amp; R_{90} &amp; R_{270} &amp; R_{180} &amp; R_0 \\ \hline
+        \end{array}\]</span></p>
+<ul>
+<li><p>Setiap kotak <span class="math inline">\(2\times2\)</span> hanya berisi unsur dari <strong>satu</strong> koset <span class="math inline">\(K\)</span>.</p></li>
+<li><p>Ganti setiap kotak dengan kosetnya. Hasilnya tabel <span class="math inline">\(D_4/K\)</span>.</p></li>
+<li><p>Contohnya, kotak berisi <span class="math inline">\(H\)</span> dan <span class="math inline">\(V\)</span> menjadi satu unsur <span class="math inline">\(HK\)</span>.</p></li>
+</ul>
+<p>Jadi, <span class="math inline">\(G/H\)</span> <strong>menyusutkan</strong> <span class="math inline">\(G\)</span>: semua unsur di koset <span class="math inline">\(aH\)</span> dilebur menjadi satu unsur.</p>
+<div class="box ex"><p class="lb" id="contoh-6-11">Contoh 6.11</p>
+<p>Misalkan <span class="math inline">\(G=U(32)\)</span> dan <span class="math inline">\(H=\{1,17\}\)</span>. Tentukan unsur-unsur <span class="math inline">\(G/H\)</span> beserta ordenya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(|G/H|=\frac{16}{2}=8\)</span>. Kedelapan unsurnya:</p>
+<div class="center">
+<p><span class="math display">\[\begin{array}{c|cccccccc}
+            \text{koset} &amp; H &amp; 3H &amp; 5H &amp; 7H &amp; 9H &amp; 11H &amp; 13H &amp; 15H\\\hline
+            \text{isi} &amp; 1,17 &amp; 3,19 &amp; 5,21 &amp; 7,23 &amp; 9,25 &amp; 11,27 &amp; 13,29 &amp; 15,31\\
+            \text{orde} &amp; 1 &amp; 4 &amp; 4 &amp; 2 &amp; 2 &amp; 4 &amp; 4 &amp; 2
+        \end{array}\]</span></p>
+</div>
+<ul>
+<li><p><span class="math inline">\((3H)^2=9H\ne H\)</span> dan <span class="math inline">\((3H)^4=81H=17H=H\)</span>, jadi <span class="math inline">\(3H\)</span> berorde <span class="math inline">\(4\)</span>.</p></li>
+<li><p><span class="math inline">\((7H)^2=49H=17H=H\)</span> dan <span class="math inline">\((9H)^2=81H=H\)</span>, jadi <span class="math inline">\(7H\)</span> dan <span class="math inline">\(9H\)</span> berorde <span class="math inline">\(2\)</span>.</p></li>
+<li><p><span class="math inline">\(G/H\)</span> <strong>tidak siklik</strong>, karena mempunyai lebih dari satu unsur berorde <span class="math inline">\(2\)</span>. Grup siklik berorde <span class="math inline">\(8\)</span> hanya mempunyai <span class="math inline">\(\phi(2)=1\)</span> unsur berorde <span class="math inline">\(2\)</span>.</p></li>
+</ul>
+<p>Nanti terlihat bahwa <span class="math inline">\(G/H\)</span> sama bentuknya dengan <span class="math inline">\(Z_4\oplus Z_2\)</span>.</p>
+</details>
+</div>
+<h3>Memandang \(H\) sebagai Identitas</h3>
+<p>Membentuk <span class="math inline">\(G/H\)</span> pada dasarnya berarti <strong>menganggap semua unsur <span class="math inline">\(H\)</span> sebagai identitas</strong>.</p>
+<ul>
+<li><p>Di <span class="math inline">\(Z/4Z\)</span>, setiap kelipatan <span class="math inline">\(4\)</span> dianggap <span class="math inline">\(0\)</span>. Itulah sebabnya <span class="math inline">\(5+4Z=1+4+4Z=1+4Z\)</span>.</p></li>
+<li><p>Di <span class="math inline">\(D_4/K\)</span>, <span class="math inline">\(R_{180}\)</span> dianggap identitas. Jadi, <span class="math inline">\(R_{270}K=R_{90}R_{180}K=R_{90}K\)</span>.</p></li>
+<li><p>Di <span class="math inline">\(U(32)/\{1,17\}\)</span>, <span class="math inline">\(17\)</span> dianggap <span class="math inline">\(1\)</span>. Jadi, <span class="math inline">\(19H=3H\)</span> karena <span class="math inline">\(19\equiv3\cdot17\pmod{32}\)</span>.</p></li>
+</ul>
+<p>Banyak sifat <span class="math inline">\(G\)</span> diwarisi oleh <span class="math inline">\(G/H\)</span>.</p>
+<div class="box thm"><p class="lb" id="proposisi-6-2">Proposisi 6.2</p><p>Misalkan <span class="math inline">\(H\triangleleft G\)</span>. Jika <span class="math inline">\(G\)</span> Abelian, maka <span class="math inline">\(G/H\)</span> Abelian. Jika <span class="math inline">\(G\)</span> siklik, maka <span class="math inline">\(G/H\)</span> siklik.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Jika <span class="math inline">\(G\)</span> Abelian, <span class="math inline">\((aH)(bH)=abH=baH=(bH)(aH)\)</span>. Jika <span class="math inline">\(G=\langle a\rangle\)</span>, setiap unsur <span class="math inline">\(G/H\)</span> berbentuk <span class="math inline">\(a^kH=(aH)^k\)</span>. Jadi, <span class="math inline">\(G/H=\langle aH\rangle\)</span>.</p>
+</div>
+<h2 id="s-3">Penerapan Grup Faktor</h2>
+<p class="lead">Informasi tentang grup faktor yang lebih kecil dapat diangkat kembali menjadi informasi tentang grup asal.</p>
+<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Teorema <span class="math inline">\(G/Z\)</span>)</p>
+<p>Jika <span class="math inline">\(G/Z(G)\)</span> siklik, maka <span class="math inline">\(G\)</span> abelian.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-12">Contoh 6.12</p>
+<p>Misalkan <span class="math inline">\(|G|=pq\)</span> dengan <span class="math inline">\(p,q\)</span> prima dan <span class="math inline">\(G\)</span> <strong>tidak</strong> Abelian. Buktikan bahwa <span class="math inline">\(Z(G)=\{e\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Menurut <a class="xr" href="aa-koset-lagrange.html#teorema-5-2" title="Teorema 5.2, Aljabar Abstrak I, Bab 5: Koset dan Teorema Lagrange">Teorema Lagrange</a>, <span class="math inline">\(|Z(G)|\)</span> salah satu dari <span class="math inline">\(1,p,q,pq\)</span>.</p></li>
+<li><p><span class="math inline">\(|Z(G)|\ne pq\)</span>, karena <span class="math inline">\(G\)</span> tidak Abelian.</p></li>
+<li><p>Jika <span class="math inline">\(|Z(G)|=p\)</span>, maka <span class="math inline">\(|G/Z(G)|=q\)</span> prima, sehingga <span class="math inline">\(G/Z(G)\)</span> siklik dan <span class="math inline">\(G\)</span> Abelian. Kontradiksi. Alasan yang sama berlaku untuk <span class="math inline">\(q\)</span>.</p></li>
+</ul>
+<p>Jadi, <span class="math inline">\(|Z(G)|=1\)</span>. Contohnya, <span class="math inline">\(Z(S_3)=\{\varepsilon\}\)</span> dan <span class="math inline">\(Z(D_5)=\{R_0\}\)</span>.</p>
+</details>
+</div>
+<div class="box cat"><p class="lb">Catatan 6.5</p><p>Jika <span class="math inline">\(G/Z(G)\)</span> siklik, maka <span class="math inline">\(G\)</span> Abelian, sehingga <span class="math inline">\(Z(G)=G\)</span>. Jadi, <span class="math inline">\(G/Z(G)\)</span> siklik hanya jika <span class="math inline">\(|G/Z(G)|=1\)</span>. Akibatnya, <span class="math inline">\(|G:Z(G)|\)</span> <strong>tidak pernah</strong> bilangan prima.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(G/Z(G)=\langle gZ(G)\rangle\)</span>. Setiap unsur <span class="math inline">\(G\)</span> berbentuk <span class="math inline">\(g^iz\)</span> dengan <span class="math inline">\(z\in Z(G)\)</span>. Untuk <span class="math inline">\(a=g^iz_1\)</span> dan <span class="math inline">\(b=g^jz_2\)</span>, karena <span class="math inline">\(z_1,z_2\)</span> komutatif dengan semua unsur, <span class="math inline">\(ab=g^{i+j}z_1z_2=ba\)</span>.</p>
+</div>
+<p>Bentuk kontrapositifnya sering lebih berguna: jika <span class="math inline">\(G\)</span> nonabelian, maka <span class="math inline">\(G/Z(G)\)</span> tidak siklik. Akibatnya, untuk grup nonabelian berorde <span class="math inline">\(pq\)</span> (<span class="math inline">\(p,q\)</span> prima), pusatnya harus trivial, karena jika tidak <span class="math inline">\(G/Z(G)\)</span> berorde prima dan siklik. Akibat lain: setiap grup berorde <span class="math inline">\(p^2\)</span> abelian.</p>
+<div class="box ex"><p class="lb" id="contoh-6-13">Contoh 6.13</p>
+<p>Misalkan <span class="math inline">\(H\triangleleft G\)</span> dan <span class="math inline">\(\overline K\)</span> subgrup dari <span class="math inline">\(G/H\)</span>. Tunjukkan bahwa <span class="math inline">\(K=\{a\in G\mid aH\in\overline K\}\)</span> subgrup dari <span class="math inline">\(G\)</span> yang memuat <span class="math inline">\(H\)</span>. Jika <span class="math inline">\(G\)</span> berhingga, <span class="math inline">\(|K|=|\overline K|\cdot |H|\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="box pf-b"><p><i>Bukti.</i> Jika <span class="math inline">\(h\in H\)</span>, maka <span class="math inline">\(hH=H\in\overline K\)</span>, jadi <span class="math inline">\(H\subseteq K\)</span>. Ambil <span class="math inline">\(a,b\in K\)</span>. Maka <span class="math inline">\(aH,bH\in\overline K\)</span>, sehingga <span class="math inline">\(ab^{-1}H=(aH)(bH)^{-1}\in\overline K\)</span>. Jadi, <span class="math inline">\(ab^{-1}\in K\)</span>. Karena <span class="math inline">\(K\)</span> gabungan dari <span class="math inline">\(|\overline K|\)</span> koset yang masing-masing memuat <span class="math inline">\(|H|\)</span> unsur, <span class="math inline">\(|K|=|\overline K|\cdot |H|\)</span>.</p>
+</div>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-14">Contoh 6.14</p>
+<p>Di <span class="math inline">\(D_4/K\)</span> dengan <span class="math inline">\(K=\{R_0,R_{180}\}\)</span>, <span class="math inline">\(\{K,HK\}\)</span> subgrup berorde <span class="math inline">\(2\)</span>. Tarikannya ke <span class="math inline">\(D_4\)</span> adalah <span class="math inline">\(K\cup HK=\{R_0,R_{180},H,V\}\)</span>, yaitu subgrup berorde <span class="math inline">\(2\cdot2=4\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5 (Teorema Cauchy untuk grup abelian)</p>
+<p>Jika <span class="math inline">\(G\)</span> grup abelian hingga dan <span class="math inline">\(p\)</span> bilangan prima yang membagi <span class="math inline">\(|G|\)</span>, maka <span class="math inline">\(G\)</span> memiliki unsur berorde <span class="math inline">\(p\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-15">Contoh 6.15</p>
+<p>Misalkan <span class="math inline">\(G\)</span> grup Abelian berorde <span class="math inline">\(15\)</span>. Ada <span class="math inline">\(a\)</span> berorde <span class="math inline">\(3\)</span> dan <span class="math inline">\(b\)</span> berorde <span class="math inline">\(5\)</span>. Karena <span class="math inline">\(ab=ba\)</span> dan <span class="math inline">\(\gcd(3,5)=1\)</span>, <span class="math inline">\(|ab|=15\)</span>. Jadi, setiap grup Abelian berorde <span class="math inline">\(15\)</span> siklik.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="box pf-b"><p><i>Bukti.</i> Pakai induksi kuat pada <span class="math inline">\(|G|\)</span>. Untuk <span class="math inline">\(|G|=2\)</span> jelas. Misalkan teorema benar untuk semua grup Abelian yang ordenya lebih kecil dari <span class="math inline">\(|G|\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(G\)</span> mempunyai unsur berorde prima: jika <span class="math inline">\(|y|=qn\)</span> dengan <span class="math inline">\(q\)</span> prima, maka <span class="math inline">\(|y^n|=q\)</span>. Misalkan <span class="math inline">\(|x|=q\)</span> prima. Jika <span class="math inline">\(q=p\)</span>, selesai. Misalkan <span class="math inline">\(q\ne p\)</span>.</p></li>
+<li><p>Karena <span class="math inline">\(G\)</span> Abelian, <span class="math inline">\(\langle x\rangle\triangleleft G\)</span>. Grup <span class="math inline">\(\overline G=G/\langle x\rangle\)</span> Abelian dan berorde <span class="math inline">\(\frac{|G|}{q}\)</span>, yang tetap habis dibagi <span class="math inline">\(p\)</span>. Menurut hipotesis induksi, <span class="math inline">\(\overline G\)</span> mempunyai unsur <span class="math inline">\(y\langle x\rangle\)</span> yang berorde <span class="math inline">\(p\)</span>.</p></li>
+<li><p>Maka <span class="math inline">\(y^p\langle x\rangle=(y\langle x\rangle)^p=\langle x\rangle\)</span>, sehingga <span class="math inline">\(y^p\in\langle x\rangle\)</span>. Jika <span class="math inline">\(y^p=e\)</span>, maka <span class="math inline">\(|y|=p\)</span>. Jika <span class="math inline">\(y^p\ne e\)</span>, maka <span class="math inline">\(|y^p|=q\)</span>, sehingga <span class="math inline">\((y^q)^p=e\)</span>. Selain itu, <span class="math inline">\(y^q\ne e\)</span>, karena <span class="math inline">\(y^q=e\)</span> mengakibatkan <span class="math inline">\(p\)</span> membagi <span class="math inline">\(q\)</span>. Jadi, <span class="math inline">\(|y^q|=p\)</span>.</p></li>
+</ul>
+
+</div>
+</details>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Gunakan induksi kuat pada <span class="math inline">\(|G|\)</span>. Ambil <span class="math inline">\(x\neq e\)</span>. Jika <span class="math inline">\(|x|=m\)</span> habis dibagi <span class="math inline">\(p\)</span>, maka <span class="math inline">\(x^{m/p}\)</span> berorde <span class="math inline">\(p\)</span>. Jika tidak, <span class="math inline">\(\langle x\rangle\)</span> normal karena <span class="math inline">\(G\)</span> abelian, dan <span class="math inline">\(p\)</span> membagi <span class="math inline">\(|G/\langle x\rangle|=|G|/m\)</span>, yang lebih kecil daripada <span class="math inline">\(|G|\)</span>. Menurut hipotesis induksi, ada <span class="math inline">\(y\langle x\rangle\)</span> berorde <span class="math inline">\(p\)</span> di grup faktor. Maka <span class="math inline">\(y^p\in\langle x\rangle\)</span>, sehingga <span class="math inline">\((y^m)^p=(y^p)^m=e\)</span>. Unsur <span class="math inline">\(y^m\)</span> bukan identitas, karena jika <span class="math inline">\(y^m=e\)</span>, maka <span class="math inline">\((y\langle x\rangle)^m\)</span> identitas sehingga <span class="math inline">\(p\)</span> membagi <span class="math inline">\(m\)</span>, bertentangan dengan pemisalan. Jadi <span class="math inline">\(y^m\)</span> berorde <span class="math inline">\(p\)</span>.</p>
+</div>
+<h2 id="s-4">Subgrup Komutator</h2>
+<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Komutator)</p><p>Misalkan <span class="math inline">\(G\)</span> grup dan <span class="math inline">\(x,y\in G\)</span>. <em>Komutator</em> dari <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> adalah <span class="math inline">\([x,y]=x^{-1}y^{-1}xy\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="proposisi-6-3">Proposisi 6.3 (Sifat Komutator)</p><p>Untuk setiap <span class="math inline">\(x,y\in G\)</span> berlaku: (1) <span class="math inline">\([x,y]^{-1}=[y,x]\)</span>, dan (2) <span class="math inline">\([x,y]=e\)</span> jika dan hanya jika <span class="math inline">\(xy=yx\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> (1) <span class="math inline">\([x,y]^{-1}=(x^{-1}y^{-1}xy)^{-1}=y^{-1}x^{-1}yx=[y,x]\)</span>.<br />
+(2) <span class="math inline">\(x^{-1}y^{-1}xy=e\iff xy=(x^{-1}y^{-1})^{-1}=yx\)</span>.</p>
+</div>
+<ul>
+<li><p>Jadi, komutator menunjukkan apakah <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> komutatif: hasilnya <span class="math inline">\(e\)</span> jika ya.</p></li>
+<li><p>Jika <span class="math inline">\(G\)</span> Abelian, satu-satunya komutator adalah <span class="math inline">\(e\)</span>.</p></li>
+</ul>
+<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3 (Subgrup Komutator)</p><p><em>Subgrup komutator</em> dari <span class="math inline">\(G\)</span>, ditulis <span class="math inline">\(G&#39;\)</span>, adalah subgrup yang dibangun oleh himpunan semua komutator <span class="math inline">\(S=\{x^{-1}y^{-1}xy\mid x,y\in G\}\)</span>. Jadi, <span class="math inline">\(G&#39;=\langle S\rangle\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-16">Contoh 6.16</p>
+<ul>
+<li><p>Di <span class="math inline">\(S_3\)</span>, <span class="math inline">\(S=\{(1),(123),(132)\}\)</span>. Misalnya, <span class="math inline">\([(12),(13)]=(12)(13)(12)(13)=(132)^2=(123)\)</span>. <span class="math inline">\(S\)</span> sudah subgrup, jadi <span class="math inline">\(S_3&#39;=A_3\)</span>.</p></li>
+<li><p>Di <span class="math inline">\(D_4\)</span>, <span class="math inline">\([R_{90},H]=R_{270}HR_{90}H=R_{270}R_{270}=R_{180}\)</span>. Semua komutatornya <span class="math inline">\(R_0\)</span> atau <span class="math inline">\(R_{180}\)</span>, jadi <span class="math inline">\(D_4&#39;=\{R_0,R_{180}\}\)</span>.</p></li>
+</ul>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><span class="math inline">\(G\)</span> Abelian jika dan hanya jika <span class="math inline">\(G&#39;=\{e\}\)</span>.</p></li>
+<li><p>Himpunan <span class="math inline">\(S\)</span> belum tentu tertutup, sehingga perlu diambil <span class="math inline">\(\langle S\rangle\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-6-6">Teorema 6.6</p><p>Misalkan <span class="math inline">\(G\)</span> grup.</p>
+<ol>
+<li><p><span class="math inline">\(G&#39;\triangleleft G\)</span> dan <span class="math inline">\(G/G&#39;\)</span> Abelian.</p></li>
+<li><p>Jika <span class="math inline">\(N\triangleleft G\)</span>, maka <span class="math inline">\(G/N\)</span> Abelian jika dan hanya jika <span class="math inline">\(G&#39;\le N\)</span>.</p></li>
+</ol>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ol>
+<li><p><span class="math inline">\(G/N\)</span> Abelian <span class="math inline">\(\iff yxN=xyN\)</span> untuk setiap <span class="math inline">\(x,y\in G\)</span> <span class="math inline">\(\iff(yx)^{-1}xy=x^{-1}y^{-1}xy\in N\)</span> untuk setiap <span class="math inline">\(x,y\in G\)</span> <span class="math inline">\(\iff G&#39;\le N\)</span>.</p></li>
+<li><p>Ambil <span class="math inline">\(g\in G\)</span> dan <span class="math inline">\(c\in G&#39;\)</span>. Maka <span class="math inline">\(gcg^{-1}=c\,(c^{-1}gcg^{-1})=c\,[c,g^{-1}]\in G&#39;\)</span>, jadi <span class="math inline">\(G&#39;\triangleleft G\)</span>. Dengan <span class="math inline">\(N=G&#39;\)</span> pada bagian 2, <span class="math inline">\(G/G&#39;\)</span> Abelian.</p></li>
+</ol>
+
+</div>
+<p>Jadi, <span class="math inline">\(G/G&#39;\)</span> adalah grup faktor <strong>Abelian yang terbesar</strong> dari <span class="math inline">\(G\)</span>.</p>
+<h2 id="s-5">Latihan</h2>
+<p class="lead">Sebanyak 55 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Memeriksa kenormalan</p><ol start="1"><li>Tunjukkan bahwa <span class="math inline">\(A_n\trianglelefteq S_n\)</span> dan bahwa <span class="math inline">\(\{\varepsilon,(1\,2)\}\)</span> tidak normal di <span class="math inline">\(S_3\)</span>.</li><li>Tunjukkan bahwa <span class="math inline">\(H=\left\{\begin{pmatrix}a&amp;b\\0&amp;d\end{pmatrix}:ad\neq0\right\}\)</span> tidak normal di <span class="math inline">\(GL(2,\mathbb R)\)</span>.</li><li>Tunjukkan bahwa irisan dua subgrup normal juga subgrup normal. Perumum hasil ini.</li><li>Tunjukkan bahwa jika <span class="math inline">\(H\)</span> satu-satunya subgrup <span class="math inline">\(G\)</span> yang berorde <span class="math inline">\(n\)</span>, maka <span class="math inline">\(H\trianglelefteq G\)</span>.</li><li>Tentukan semua subgrup normal <span class="math inline">\(D_4\)</span>.</li><li>Tunjukkan bahwa setiap subgrup <span class="math inline">\(D_n\)</span> yang hanya memuat rotasi adalah subgrup normal <span class="math inline">\(D_n\)</span>.</li><li>Misalkan <span class="math inline">\(H\trianglelefteq G\)</span> dan <span class="math inline">\(K\le G\)</span>. Tunjukkan bahwa <span class="math inline">\(HK\le G\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Grup faktor</p><ol start="8"><li>Tentukan orde unsur <span class="math inline">\(10+\langle6\rangle\)</span> di <span class="math inline">\(\mathbb Z_{30}/\langle6\rangle\)</span>.</li><li>Tentukan orde unsur <span class="math inline">\(2\langle16\rangle\)</span> di <span class="math inline">\(U(45)/\langle16\rangle\)</span>.</li><li>Tuliskan tabel Cayley <span class="math inline">\(\mathbb Z_{12}/\langle4\rangle\)</span> dan tunjukkan bahwa grup ini siklik.</li><li>Tunjukkan bahwa <span class="math inline">\(S_4/A_4\)</span> berorde 2 dan tuliskan kedua kosetnya.</li><li>Tunjukkan bahwa <span class="math inline">\(\mathbb Q/\mathbb Z\)</span> grup tak hingga yang setiap unsurnya berorde hingga.</li><li>Tunjukkan bahwa grup faktor grup siklik juga siklik, dan grup faktor grup abelian juga abelian.</li><li>Misalkan <span class="math inline">\(H\trianglelefteq G\)</span> dan <span class="math inline">\(|G:H|=n\)</span>. Tunjukkan bahwa <span class="math inline">\(g^n\in H\)</span> untuk setiap <span class="math inline">\(g\in G\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Penerapan grup faktor</p><ol start="15"><li>Tunjukkan bahwa setiap grup berorde <span class="math inline">\(p^2\)</span>, dengan <span class="math inline">\(p\)</span> prima, abelian.</li><li>Misalkan <span class="math inline">\(G\)</span> nonabelian berorde <span class="math inline">\(p^3\)</span> dan <span class="math inline">\(Z(G)\neq\{e\}\)</span>. Tunjukkan bahwa <span class="math inline">\(|Z(G)|=p\)</span>.</li><li>Tunjukkan bahwa jika <span class="math inline">\(|G/Z(G)|=4\)</span>, maka setiap unsur tak identitas <span class="math inline">\(G/Z(G)\)</span> berorde 2.</li><li>Misalkan <span class="math inline">\(H\le Z(G)\)</span>. Tunjukkan bahwa jika <span class="math inline">\(G/H\)</span> siklik, maka <span class="math inline">\(G\)</span> abelian.</li><li>Tentukan banyaknya unsur berorde 2 di grup faktor <span class="math inline">\(D_6/Z(D_6)\)</span>.</li><li>Tunjukkan dengan Teorema Cauchy bahwa grup abelian berorde 30 memiliki unsur berorde 2, 3, dan 5, sehingga siklik.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–25: Subgrup Normal (1/2)</p>
+<ol start="21">
+
+<li><p>Misalkan <span class="math inline">\(H=\left\{\begin{bmatrix}a&amp;b\\0&amp;d\end{bmatrix}\;\middle|\;a,b,d\in\mathbf{R},\;ad\ne0\right\}\)</span>. Apakah <span class="math inline">\(H\)</span> subgrup normal dari <span class="math inline">\(GL(2,\mathbf{R})\)</span>?</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(\{I,-I\}\)</span> subgrup normal dari <span class="math inline">\(GL(2,\mathbf{R})\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(G=GL(2,\mathbf{R})\)</span> dan <span class="math inline">\(K\)</span> subgrup dari <span class="math inline">\(\mathbf{R}^*\)</span>. Buktikan bahwa <span class="math inline">\(H=\{A\in G\mid\det(A)\in K\}\)</span> subgrup normal dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Di <span class="math inline">\(D_4\)</span>, misalkan <span class="math inline">\(K=\{R_0,D\}\)</span> dan <span class="math inline">\(L=\{R_0,D,D&#39;,R_{180}\}\)</span>. Tunjukkan bahwa <span class="math inline">\(K\triangleleft L\triangleleft D_4\)</span>, tetapi <span class="math inline">\(K\)</span> tidak normal di <span class="math inline">\(D_4\)</span>.</p></li>
+
+<li><p>Misalkan <span class="math inline">\(N\)</span> dan <span class="math inline">\(M\)</span> subgrup normal dari <span class="math inline">\(G\)</span>. Buktikan bahwa <span class="math inline">\(NM\)</span> juga subgrup normal dari <span class="math inline">\(G\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 26–33: Subgrup Normal (2/2)</p>
+<ol start="26">
+<li><p>Misalkan <span class="math inline">\(N\triangleleft G\)</span> dan <span class="math inline">\(N\)</span> siklik. Buktikan bahwa setiap subgrup dari <span class="math inline">\(N\)</span> juga normal di <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(H\triangleleft G\)</span> dan <span class="math inline">\(|H|=2\)</span>. Buktikan bahwa <span class="math inline">\(H\)</span> termuat di senter <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(A_5\)</span> tidak mempunyai subgrup normal berorde <span class="math inline">\(2\)</span>.</p></li>
+<li><p>Tentukan semua subgrup normal dari <span class="math inline">\(D_n\)</span> yang berorde <span class="math inline">\(2\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> mempunyai subgrup berorde <span class="math inline">\(n\)</span>. Buktikan bahwa irisan semua subgrup <span class="math inline">\(G\)</span> yang berorde <span class="math inline">\(n\)</span> adalah subgrup normal dari <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(p\)</span> prima, <span class="math inline">\(|G|=2p\)</span>, dan <span class="math inline">\(H\le G\)</span> tidak normal. Tunjukkan bahwa <span class="math inline">\(|H|=2\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(H\le G\)</span>, <span class="math inline">\(|G:H|=2\)</span>, dan <span class="math inline">\(|H|\)</span> ganjil. Tunjukkan bahwa <span class="math inline">\(H\)</span> memuat setiap unsur <span class="math inline">\(G\)</span> yang berorde ganjil.</p></li>
+<li><p>Misalkan <span class="math inline">\(M,N\triangleleft G\)</span> dan <span class="math inline">\(M\cap N=\{e\}\)</span>. Buktikan bahwa <span class="math inline">\(mn=nm\)</span> untuk setiap <span class="math inline">\(m\in M\)</span> dan <span class="math inline">\(n\in N\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 34–39: Menghitung Grup Faktor (1/2)</p>
+<ol start="34">
+<li><p>Tentukan orde unsur berikut di grup faktornya.</p>
+<p>(a) <span class="math inline">\(14+\langle 8\rangle\)</span> di <span class="math inline">\(Z_{24}/\langle 8\rangle\)</span>     (b) <span class="math inline">\(4U_5(105)\)</span> di <span class="math inline">\(U(105)/U_5(105)\)</span>     (c) <span class="math inline">\(R_{60}Z(D_6)\)</span> di <span class="math inline">\(D_6/Z(D_6)\)</span></p></li>
+<li><p>Misalkan <span class="math inline">\(G=Z/\langle 20\rangle\)</span> dan <span class="math inline">\(H=\langle 4\rangle/\langle 20\rangle\)</span>. Tuliskan unsur-unsur <span class="math inline">\(H\)</span> dan <span class="math inline">\(G/H\)</span>.</p></li>
+<li><p>Berapa orde grup faktor <span class="math inline">\(Z_{60}/\langle 15\rangle\)</span>?</p></li>
+<li><p>Tuliskan unsur-unsur <span class="math inline">\(U(20)/U_5(20)\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(G=\{\pm1,\pm i,\pm j,\pm k\}\)</span> dengan <span class="math inline">\(i^2=j^2=k^2=-1\)</span>, <span class="math inline">\(ij=-ji=k\)</span>, <span class="math inline">\(jk=-kj=i\)</span>, dan <span class="math inline">\(ki=-ik=j\)</span> (grup <em>kuaternion</em>). Tunjukkan bahwa <span class="math inline">\(H=\{1,-1\}\triangleleft G\)</span>, lalu buat tabel Cayley <span class="math inline">\(G/H\)</span>. Apakah <span class="math inline">\(G/H\)</span> siklik?</p></li>
+<li><p>Misalkan <span class="math inline">\(G_1\)</span> dan <span class="math inline">\(G_2\)</span> grup berhingga, <span class="math inline">\(H_1\triangleleft G_1\)</span>, dan <span class="math inline">\(H_2\triangleleft G_2\)</span>. Nyatakan <span class="math inline">\(|G_1/H_1\oplus G_2/H_2|\)</span> dalam <span class="math inline">\(|G_1|,|G_2|,|H_1|,|H_2|\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 40–46: Menghitung Grup Faktor (2/2)</p>
+<ol start="40">
+<li><p>Misalkan <span class="math inline">\(H=\{(1),(12)(34)\}\)</span> di <span class="math inline">\(A_4\)</span>.</p>
+<ol>
+<li><p>Tunjukkan bahwa <span class="math inline">\(H\)</span> tidak normal di <span class="math inline">\(A_4\)</span>.</p></li>
+<li><p>Dengan tabel Cayley <span class="math inline">\(A_4\)</span>, tunjukkan bahwa <span class="math inline">\(\alpha_6H=\alpha_7H\)</span> dan <span class="math inline">\(\alpha_9H=\alpha_{11}H\)</span>, tetapi <span class="math inline">\(\alpha_6\alpha_9H\ne\alpha_7\alpha_{11}H\)</span>. Apa artinya bagi perkalian koset kiri <span class="math inline">\(H\)</span>?</p></li>
+</ol></li>
+<li><p>Di <span class="math inline">\(S_3\)</span>, misalkan <span class="math inline">\(H=\{(1),(12)\}\)</span>. Tunjukkan bahwa <span class="math inline">\((13)H(23)H\ne(13)(23)H\)</span>.</p></li>
+<li><p>Berikan contoh grup faktor <span class="math inline">\(G/H\)</span> dengan <span class="math inline">\(aH=bH\)</span> tetapi <span class="math inline">\(|a|\ne|b|\)</span>.</p></li>
+<li><p>Buktikan bahwa untuk setiap bilangan bulat positif <span class="math inline">\(n\)</span>, <span class="math inline">\(Q/Z\)</span> mempunyai unsur berorde <span class="math inline">\(n\)</span>.</p></li>
+<li><p>Tentukan orde <span class="math inline">\((Z\oplus Z)/\langle (2,2)\rangle\)</span>. Apakah grup ini siklik?</p></li>
+<li><p>Buatlah tabel Cayley <span class="math inline">\(U(30)/\{1,11\}\)</span>. Apakah grup ini siklik?</p></li>
+<li><p>Tentukan semua unsur <span class="math inline">\((Z_3\oplus Z_4)/\langle (1,2)\rangle\)</span>, lalu buat tabel Cayley-nya.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 47–51: Sifat Grup Faktor (1/2)</p>
+<ol start="47">
+<li><p>Misalkan <span class="math inline">\(H\triangleleft G\)</span>, <span class="math inline">\(G\)</span> berhingga, dan <span class="math inline">\(a\in G\)</span>. Lengkapilah: orde <span class="math inline">\(aH\)</span> di <span class="math inline">\(G/H\)</span> adalah bilangan bulat positif terkecil <span class="math inline">\(n\)</span> sehingga <span class="math inline">\(a^n\)</span> …</p></li>
+
+<li><p>Misalkan <span class="math inline">\(G\)</span> berhingga dan <span class="math inline">\(H\triangleleft G\)</span>. Buktikan bahwa orde <span class="math inline">\(gH\)</span> di <span class="math inline">\(G/H\)</span> membagi orde <span class="math inline">\(g\)</span> di <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> berhingga dan <span class="math inline">\(H\triangleleft G\)</span>. Jika <span class="math inline">\(G/H\)</span> mempunyai unsur berorde <span class="math inline">\(n\)</span>, tunjukkan bahwa <span class="math inline">\(G\)</span> mempunyai unsur berorde <span class="math inline">\(n\)</span>. Berikan contoh bahwa syarat berhingga diperlukan.</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> berhingga, <span class="math inline">\(H\triangleleft G\)</span>, dan <span class="math inline">\(x\in G\)</span>. Jika <span class="math inline">\(\gcd(|x|,|G/H|)=1\)</span>, tunjukkan bahwa <span class="math inline">\(x\in H\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(H\triangleleft G\)</span> dan <span class="math inline">\(H\le K\le G\)</span>. Buktikan bahwa <span class="math inline">\(K\triangleleft G\)</span> jika dan hanya jika <span class="math inline">\(K/H\triangleleft G/H\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 52–55: Sifat Grup Faktor (2/2)</p>
+<ol start="52">
+<li><p>Buktikan bahwa grup Abelian berorde <span class="math inline">\(33\)</span> siklik. Apakah bukti Anda berlaku jika <span class="math inline">\(33\)</span> diganti <span class="math inline">\(pq\)</span> dengan <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span> prima berbeda?</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> grup Abelian dan <span class="math inline">\(H\le G\)</span>. Unsur berbentuk <span class="math inline">\(b^2\)</span> disebut <em>kuadrat</em>. Jika setiap unsur <span class="math inline">\(H\)</span> dan setiap unsur <span class="math inline">\(G/H\)</span> kuadrat, buktikan bahwa setiap unsur <span class="math inline">\(G\)</span> kuadrat.</p></li>
+
+<li><p>Misalkan <span class="math inline">\(G\)</span> grup Abelian dan <span class="math inline">\(H\)</span> subgrup semua unsur <span class="math inline">\(G\)</span> yang berorde berhingga. Buktikan bahwa setiap unsur <span class="math inline">\(G/H\)</span> selain identitas berorde tak berhingga.</p></li>
+<li><p>Misalkan <span class="math inline">\(G&#39;\)</span> subgrup dari <span class="math inline">\(G\)</span> yang dibangun oleh <span class="math inline">\(\{x^{-1}y^{-1}xy\mid x,y\in G\}\)</span>. Buktikan: (a) <span class="math inline">\(G&#39;\triangleleft G\)</span>; (b) <span class="math inline">\(G/G&#39;\)</span> Abelian; (c) jika <span class="math inline">\(G/N\)</span> Abelian, maka <span class="math inline">\(G&#39;\le N\)</span>; (d) jika <span class="math inline">\(H\le G\)</span> dan <span class="math inline">\(G&#39;\le H\)</span>, maka <span class="math inline">\(H\triangleleft G\)</span>.</p></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Bab 9.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="aa-koset-lagrange.html"><small>Sebelumnya</small>Koset dan Teorema Lagrange</a><a class="nx" href="aa-homomorfisme.html"><small>Berikutnya</small>Homomorfisme</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor – Kalkulus Vektor | kalkhuℓuqs</title>
+<meta name="description" content="Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/kv-gradien.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor – Kalkulus Vektor | kalkhuℓuqs">
+<meta property="og:description" content="Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/kv-gradien.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor", "description": "Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Kalkulus Vektor", "description": "Materi Kalkulus Vektor", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/kv-gradien.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-kv">Kalkulus Vektor</a></p><h1><span>Bab 5</span><b style="font-weight:600">Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="kv-kurva.html">1. Kurva di Ruang, Panjang Busur, dan Kelengkungan</a><a href="kv-fungsi-peubah.html">2. Fungsi Beberapa Peubah, Limit, dan Kekontinuan</a><a href="kv-turunan-parsial.html">3. Turunan Parsial dan Keterdiferensialan</a><a href="kv-aturan-rantai.html">4. Aturan Rantai</a><a href="kv-gradien.html" class="on" aria-current="page">5. Gradien, Turunan Tingkat Tinggi, dan Teorema Taylor</a><a href="kv-ekstrem.html">6. Nilai Ekstrem dan Titik Pelana</a><a href="kv-lagrange.html">7. Pengali Lagrange</a><a href="kv-implisit.html">8. Teorema Fungsi Implisit dan Teorema Fungsi Invers</a><a href="kv-medan-vektor.html">9. Medan Vektor, Divergensi, dan Curl</a><a href="kv-integral-dua.html">10. Integral Lipat Dua</a><a href="kv-integral-tiga.html">11. Integral Lipat Tiga</a><a href="kv-ganti-peubah.html">12. Penggantian Peubah dalam Integral Lipat</a><a href="kv-penerapan.html">13. Penerapan Integral Lipat dan Integral Tak Wajar</a><a href="kv-integral-garis.html">14. Integral Lintasan dan Integral Garis</a><a href="kv-permukaan.html">15. Permukaan Terparameter dan Luas Permukaan</a><a href="kv-integral-permukaan.html">16. Integral Permukaan</a><a href="kv-green.html">17. Teorema Green dan Medan Konservatif</a><a href="kv-stokes.html">18. Teorema Stokes</a><a href="kv-divergensi.html">19. Teorema Divergensi dan Bentuk Diferensial</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#kv-gradien">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Gradien dan Turunan Berarah</a><a href="#s-2">Gradien Tegak Lurus Permukaan Level</a><a href="#s-3">Taksiran Perubahan</a><a href="#s-4">Turunan Parsial Tingkat Tinggi</a><a href="#s-5">Persamaan Diferensial Parsial</a><a href="#s-6">Teorema Taylor</a><a href="#s-7">Latihan</a></nav>
+<article class="isi"><p class="intro">Turunan parsial hanya mengukur perubahan searah sumbu koordinat. Turunan berarah mengukur perubahan ke arah mana pun, dan semuanya dikendalikan oleh gradien. Turunan parsial juga dapat diturunkan lagi, dan turunan tingkat tinggi itu membentuk rumus Taylor, yang menghampiri fungsi dengan polinom.</p>
+<h2 id="s-1">Gradien dan Turunan Berarah</h2>
+<p class="lead">Turunan berarah adalah laju perubahan per satuan jarak ke arah tertentu.</p>
+<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Gradien dan turunan berarah)</p>
+<p><b>Gradien</b> <span class="math inline">\(f\)</span> adalah <span class="math inline">\(\nabla f=(f_x,f_y,f_z)\)</span>. <b>Turunan berarah</b> <span class="math inline">\(f\)</span> di <span class="math inline">\(\mathbf x\)</span> ke arah vektor satuan <span class="math inline">\(\mathbf v\)</span> adalah
+<span class="math display">\[D_{\mathbf v}f(\mathbf x)=\left.\frac{d}{dt}f(\mathbf x+t\mathbf v)\right|_{t=0}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Rumus turunan berarah)</p>
+<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan, maka <span class="math inline">\(D_{\mathbf v}f(\mathbf x)=\nabla f(\mathbf x)\cdot\mathbf v\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Terapkan <a class="xr" href="kv-aturan-rantai.html#teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">aturan rantai</a> pada <span class="math inline">\(f(\mathbf c(t))\)</span> dengan <span class="math inline">\(\mathbf c(t)=\mathbf x+t\mathbf v\)</span> dan <span class="math inline">\(\mathbf c'(t)=\mathbf v\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<p>Tentukan turunan berarah <span class="math inline">\(f(x,y,z)=x^2e^{-yz}\)</span> di <span class="math inline">\((1,0,0)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla f=(2xe^{-yz},-x^2ze^{-yz},-x^2ye^{-yz})=(2,0,0)\)</span> di titik itu. Vektor satuannya <span class="math inline">\(\tfrac{1}{\sqrt3}(1,1,1)\)</span>, sehingga <span class="math inline">\(D_{\mathbf v}f=2/\sqrt3\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Arah naik tercepat)</p>
+<p>Jika <span class="math inline">\(\nabla f(\mathbf x)\neq\mathbf0\)</span>, maka <span class="math inline">\(f\)</span> bertambah paling cepat ke arah <span class="math inline">\(\nabla f\)</span> dengan laju <span class="math inline">\(\|\nabla f\|\)</span>, dan berkurang paling cepat ke arah <span class="math inline">\(-\nabla f\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(D_{\mathbf v}f=\|\nabla f\|\cos\theta\)</span>, dengan <span class="math inline">\(\theta\)</span> sudut antara <span class="math inline">\(\nabla f\)</span> dan <span class="math inline">\(\mathbf v\)</span>.</p>
+</div>
+<p>Sifat aljabar gradien mengikuti aturan turunan: <span class="math inline">\(\nabla(f+g)=\nabla f+\nabla g\)</span> dan <span class="math inline">\(\nabla(fg)=f\,\nabla g+g\,\nabla f\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3 (Sifat gradien)</p>
+<p>Untuk <span class="math inline">\(f,g\)</span> terdiferensialkan, konstanta <span class="math inline">\(a,b\)</span>, dan <span class="math inline">\(h\)</span> fungsi satu peubah yang terturunkan:</p><ol><li><span class="math inline">\(\nabla(af+bg)=a\,\nabla f+b\,\nabla g\)</span>;</li><li><span class="math inline">\(\nabla(fg)=f\,\nabla g+g\,\nabla f\)</span>;</li><li><span class="math inline">\(\nabla(f/g)=(g\,\nabla f-f\,\nabla g)/g^2\)</span>, jika <span class="math inline">\(g\neq0\)</span>;</li><li><span class="math inline">\(\nabla(h\circ f)=h'(f)\,\nabla f\)</span>;</li><li>pada daerah terhubung, <span class="math inline">\(\nabla f=\mathbf0\)</span> di mana-mana tepat ketika <span class="math inline">\(f\)</span> konstan.</li></ol>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4 (Sifat turunan berarah)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> terdiferensialkan dan <span class="math inline">\(\mathbf v\)</span> vektor satuan. Maka:</p><ol><li><span class="math inline">\(D_{-\mathbf v}f=-D_{\mathbf v}f\)</span>;</li><li><span class="math inline">\(D_{\mathbf v}(af+bg)=a\,D_{\mathbf v}f+b\,D_{\mathbf v}g\)</span>;</li><li><span class="math inline">\(D_{\mathbf v}(fg)=f\,D_{\mathbf v}g+g\,D_{\mathbf v}f\)</span>;</li><li><span class="math inline">\(|D_{\mathbf v}f|\le\|\nabla f\|\)</span>;</li><li><span class="math inline">\(D_{\mathbf v}f=0\)</span> tepat ketika <span class="math inline">\(\mathbf v\perp\nabla f\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<p>Hitung <span class="math inline">\(\nabla(r^n)\)</span> dengan <span class="math inline">\(r=\|\mathbf r\|\)</span>, lalu <span class="math inline">\(\nabla\ln(x^2+y^2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(\nabla r=\mathbf r/r\)</span>, sifat rantai memberi <span class="math inline">\(\nabla(r^n)=n\,r^{n-2}\,\mathbf r\)</span>. Selanjutnya
+<span class="math display">\[\nabla\ln(x^2+y^2)=\frac{(2x,\,2y)}{x^2+y^2}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Ke arah mana <span class="math inline">\(f=x^2-xy+y^2\)</span> tidak berubah (orde pertama) di <span class="math inline">\((1,1)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla f(1,1)=(1,1)\)</span>. Arah yang tegak lurus gradien adalah <span class="math inline">\(\pm\tfrac{1}{\sqrt2}(1,-1)\)</span>.</p>
+</details>
+</div>
+<h2 id="s-2">Gradien Tegak Lurus Permukaan Level</h2>
+<p class="lead">Di sepanjang permukaan level, fungsi tidak berubah.</p>
+<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5 (Gradien normal terhadap permukaan level)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^1\)</span> dan <span class="math inline">\(S=\{f=k\}\)</span>. Di setiap titik <span class="math inline">\(\mathbf x_0\in S\)</span>, <span class="math inline">\(\nabla f(\mathbf x_0)\)</span> tegak lurus terhadap vektor singgung setiap kurva di <span class="math inline">\(S\)</span> yang melalui <span class="math inline">\(\mathbf x_0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(\mathbf c(t)\)</span> berada di <span class="math inline">\(S\)</span> dengan <span class="math inline">\(\mathbf c(0)=\mathbf x_0\)</span>, maka <span class="math inline">\(f(\mathbf c(t))=k\)</span>. Turunannya di <span class="math inline">\(t=0\)</span> adalah <span class="math inline">\(\nabla f(\mathbf x_0)\cdot\mathbf c'(0)=0\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/kv06-1.svg" alt="Kurva level fungsi dengan vektor gradien tegak lurus di beberapa titik"><figcaption>Vektor gradien tegak lurus terhadap kurva level dan menunjuk ke nilai yang lebih besar.</figcaption></figure>
+<div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Bidang singgung permukaan level)</p>
+<p>Jika <span class="math inline">\(\nabla f(\mathbf x_0)\neq\mathbf0\)</span>, <b>bidang singgung</b> <span class="math inline">\(S\)</span> di <span class="math inline">\(\mathbf x_0\)</span> adalah
+<span class="math display">\[\nabla f(\mathbf x_0)\cdot(\mathbf x-\mathbf x_0)=0,\]</span>
+dan <b>garis normalnya</b> <span class="math inline">\(\mathbf x_0+t\,\nabla f(\mathbf x_0)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
+<p>Tentukan bidang singgung dan garis normal elipsoid <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla f=(2x,4y,6z)=(2,4,6)\)</span>. Bidang singgungnya <span class="math inline">\((x-1)+2(y-1)+3(z-1)=0\)</span>, yaitu <span class="math inline">\(x+2y+3z=6\)</span>. Garis normalnya <span class="math inline">\((1,1,1)+t(2,4,6)\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p>
+<p>Tentukan garis singgung kurva potong <span class="math inline">\(x^2+y^2-2=0\)</span> dan <span class="math inline">\(x+z-4=0\)</span> di <span class="math inline">\((1,1,3)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Arah garis tegak lurus kedua gradien: <span class="math inline">\((2,2,0)\times(1,0,1)=(2,-2,-2)\)</span>. Garisnya <span class="math inline">\((1,1,3)+t(1,-1,-1)\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6 (Bidang singgung grafik)</p>
+<p>Bidang singgung <span class="math inline">\(z=f(x,y)\)</span> di <span class="math inline">\((x_0,y_0,z_0)\)</span> adalah
+<span class="math display">\[z=z_0+f_x\,(x-x_0)+f_y\,(y-y_0).\]</span>
+Rumus ini kasus khusus bidang singgung permukaan level dengan <span class="math inline">\(F(x,y,z)=f(x,y)-z\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p>
+<p>Tentukan titik pada <span class="math inline">\(z=x^2+y^2\)</span> yang bidang singgungnya sejajar dengan <span class="math inline">\(z=4x-2y\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Harus berlaku <span class="math inline">\(f_x=2x=4\)</span> dan <span class="math inline">\(f_y=2y=-2\)</span>. Jadi titiknya <span class="math inline">\((2,-1,5)\)</span>.</p>
+</details>
+</div>
+<h2 id="s-3">Taksiran Perubahan</h2>
+<p class="lead">Gradien menaksir perubahan untuk langkah kecil ke arah tertentu.</p>
+<p>Untuk langkah sejauh <span class="math inline">\(ds\)</span> ke arah <span class="math inline">\(\mathbf v\)</span>, perubahan <span class="math inline">\(f\)</span> kira-kira <span class="math inline">\(df=(\nabla f\cdot\mathbf v)\,ds\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p>
+<p>Potensial gravitasi <span class="math inline">\(V(\mathbf r)=-GMm/r\)</span> dengan <span class="math inline">\(r=\|\mathbf r\|\)</span>. Hitung <span class="math inline">\(-\nabla V\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\nabla r=\mathbf r/r\)</span>, sehingga <span class="math inline">\(\nabla V=\dfrac{GMm}{r^2}\,\dfrac{\mathbf r}{r}\)</span>. Jadi <span class="math inline">\(\mathbf F=-\nabla V=-\dfrac{GMm}{r^3}\mathbf r\)</span>, yaitu gaya gravitasi yang menuju pusat dan berbanding terbalik dengan kuadrat jarak.</p>
+</details>
+</div>
+<h2 id="s-4">Turunan Parsial Tingkat Tinggi</h2>
+<p class="lead">Ada empat turunan kedua untuk fungsi dua peubah.</p>
+<p>Turunan kedua ditulis <span class="math inline">\(f_{xx}\)</span>, <span class="math inline">\(f_{xy}=\dfrac{\partial^2f}{\partial y\,\partial x}\)</span>, <span class="math inline">\(f_{yx}\)</span>, dan <span class="math inline">\(f_{yy}\)</span>. Fungsi disebut kelas <span class="math inline">\(C^2\)</span> jika semua turunan keduanya ada dan kontinu.</p>
+<div class="box thm"><p class="lb" id="teorema-5-7">Teorema 5.7 (Kesamaan turunan campuran)</p>
+<p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^2\)</span>, maka <span class="math inline">\(f_{xy}=f_{yx}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Perhatikan selisih ganda
+<span class="math display">\[\begin{aligned}S(h,k)=\;&amp;f(x+h,y+k)-f(x+h,y)\\&amp;-f(x,y+k)+f(x,y).\end{aligned}\]</span>
+Dua kali teorema nilai rata-rata dalam urutan <span class="math inline">\(x\)</span> lalu <span class="math inline">\(y\)</span> memberi <span class="math inline">\(S=hk\,f_{xy}\)</span> di suatu titik dekat <span class="math inline">\((x,y)\)</span>. Dalam urutan sebaliknya diperoleh <span class="math inline">\(S=hk\,f_{yx}\)</span> di titik lain. Bagi dengan <span class="math inline">\(hk\)</span> dan ambil limit dengan memakai kekontinuan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p>
+<p>Verifikasi <span class="math inline">\(f_{xy}=f_{yx}\)</span> untuk <span class="math inline">\(f(x,y)=x^3y^2+e^{xy}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f_x=3x^2y^2+ye^{xy}\)</span>, sehingga <span class="math inline">\(f_{xy}=6x^2y+(1+xy)e^{xy}\)</span>. Dari <span class="math inline">\(f_y=2x^3y+xe^{xy}\)</span> diperoleh <span class="math inline">\(f_{yx}=6x^2y+(1+xy)e^{xy}\)</span>.</p>
+</details>
+</div>
+<p>Tanpa kekontinuan, kesamaan dapat gagal. Untuk <span class="math inline">\(f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}\)</span> dengan <span class="math inline">\(f(0,0)=0\)</span> berlaku <span class="math inline">\(f_{xy}(0,0)=-1\)</span> tetapi <span class="math inline">\(f_{yx}(0,0)=1\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-8">Teorema 5.8 (Sifat turunan tingkat tinggi)</p>
+<ol><li>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^k\)</span>, turunan campuran sampai orde <span class="math inline">\(k\)</span> tidak bergantung pada urutan penurunan.</li><li>Penurunan bersifat linear: <span class="math inline">\((af+bg)_{xy}=a f_{xy}+b g_{xy}\)</span>.</li><li>Operator Laplace <span class="math inline">\(\nabla^2\)</span> juga linear, sehingga kombinasi linear fungsi harmonik tetap harmonik.</li><li>Aturan Leibniz: <span class="math inline">\((fg)_{xx}=f_{xx}g+2f_xg_x+fg_{xx}\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-9">Contoh 5.9</p>
+<p>Hitung <span class="math inline">\(f_{xxy}\)</span> untuk <span class="math inline">\(f(x,y)=x^3\sin y\)</span> dalam dua urutan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f_x=3x^2\sin y\)</span>, <span class="math inline">\(f_{xx}=6x\sin y\)</span>, <span class="math inline">\(f_{xxy}=6x\cos y\)</span>. Lewat urutan lain: <span class="math inline">\(f_y=x^3\cos y\)</span>, <span class="math inline">\(f_{yx}=3x^2\cos y\)</span>, <span class="math inline">\(f_{yxx}=6x\cos y\)</span>.</p>
+</details>
+</div>
+<h2 id="s-5">Persamaan Diferensial Parsial</h2>
+<p class="lead">Banyak hukum fisika dinyatakan dengan turunan kedua.</p>
+<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Persamaan Laplace, panas, dan gelombang)</p>
+<p>Persamaan <b>Laplace</b> <span class="math inline">\(u_{xx}+u_{yy}=0\)</span> (penyelesaiannya disebut fungsi harmonik), persamaan <b>panas</b> <span class="math inline">\(u_t=k\,u_{xx}\)</span>, dan persamaan <b>gelombang</b> <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-10">Contoh 5.10</p>
+<p>Tunjukkan <span class="math inline">\(u(x,t)=\sin(x-ct)\)</span> memenuhi persamaan gelombang dan <span class="math inline">\(v(x,y)=\ln(x^2+y^2)\)</span> harmonik di luar titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(u_{tt}=-c^2\sin(x-ct)\)</span> dan <span class="math inline">\(u_{xx}=-\sin(x-ct)\)</span>. Untuk <span class="math inline">\(v\)</span>: <span class="math inline">\(v_{xx}=\dfrac{2(y^2-x^2)}{(x^2+y^2)^2}\)</span> dan <span class="math inline">\(v_{yy}=\dfrac{2(x^2-y^2)}{(x^2+y^2)^2}\)</span>, sehingga jumlahnya nol.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-11">Contoh 5.11</p>
+<p>Tunjukkan <span class="math inline">\(u=\dfrac{x}{x^2+y^2}\)</span> harmonik di luar titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}u_{xx}&amp;=\frac{2x^3-6xy^2}{(x^2+y^2)^3},\\ u_{yy}&amp;=\frac{6xy^2-2x^3}{(x^2+y^2)^3}.\end{aligned}\]</span>
+Jumlah keduanya nol.</p>
+</details>
+</div>
+<h2 id="s-6">Teorema Taylor</h2>
+<p class="lead">Fungsi mulus tampak seperti polinom di sekitar sebuah titik.</p>
+<div class="box thm"><p class="lb" id="teorema-5-9">Teorema 5.9 (Taylor orde satu)</p>
+<p>Jika <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(\mathbf x_0\)</span>, maka
+<span class="math display">\[\begin{aligned}f(\mathbf x_0+\mathbf h)&amp;=f(\mathbf x_0)+\nabla f(\mathbf x_0)\cdot\mathbf h\\ &amp;\quad+R_1(\mathbf h),\end{aligned}\]</span>
+dengan <span class="math inline">\(R_1(\mathbf h)/\|\mathbf h\|\to0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-10">Teorema 5.10 (Taylor orde dua)</p>
+<p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^3\)</span>, maka
+<span class="math display">\[\begin{aligned}f(\mathbf x_0+\mathbf h)&amp;=f(\mathbf x_0)+\sum_ih_if_{x_i} \\ &amp;\quad+\frac12\sum_{i,j}h_ih_jf_{x_ix_j}+R_2(\mathbf h),\end{aligned}\]</span>
+dengan turunan dihitung di <span class="math inline">\(\mathbf x_0\)</span> dan <span class="math inline">\(R_2(\mathbf h)/\|\mathbf h\|^2\to0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Terapkan teorema Taylor satu peubah pada <span class="math inline">\(g(t)=f(\mathbf x_0+t\mathbf h)\)</span> di <span class="math inline">\([0,1]\)</span>. <a class="xr" href="kv-aturan-rantai.html#teorema-4-2" title="Teorema 4.2, Kalkulus Vektor, Bab 4: Aturan Rantai">Aturan rantai</a> memberi <span class="math inline">\(g'(t)=\sum_ih_if_{x_i}\)</span> dan <span class="math inline">\(g''(t)=\sum_{i,j}h_ih_jf_{x_ix_j}\)</span>.</p>
+</div>
+<p>Matriks <span class="math inline">\(Hf=(f_{x_ix_j})\)</span> disebut <b>matriks Hessian</b>, sehingga suku kuadratnya <span class="math inline">\(\tfrac12\,\mathbf h^{T}Hf\,\mathbf h\)</span>. Untuk orde lebih tinggi pada dua peubah, sukunya berbentuk
+<span class="math display">\[\frac{1}{n!}\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{n}f(x_0,y_0).\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-5-12">Contoh 5.12</p>
+<p>Tentukan hampiran kuadrat <span class="math inline">\(f(x,y)=e^x\cos y\)</span> di titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f=1\)</span>, <span class="math inline">\(f_x=1\)</span>, <span class="math inline">\(f_y=0\)</span>, <span class="math inline">\(f_{xx}=1\)</span>, <span class="math inline">\(f_{xy}=0\)</span>, <span class="math inline">\(f_{yy}=-1\)</span>. Jadi
+<span class="math display">\[f(x,y)\approx1+x+\tfrac12(x^2-y^2).\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-13">Contoh 5.13</p>
+<p>Hampiri <span class="math inline">\(\sin x\sin y\)</span> di sekitar titik asal dengan polinom kuadrat, lalu taksir galatnya untuk <span class="math inline">\(|x|,|y|\le0{,}1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hampirannya <span class="math inline">\(xy\)</span>. Sisa Taylor berorde tiga, dan setiap turunan ketiga bernilai mutlak tidak lebih dari <span class="math inline">\(1\)</span>, sehingga
+<span class="math display">\[|R_2|\le\tfrac16(|x|+|y|)^3\le\tfrac16(0{,}2)^3\approx0{,}00134.\]</span></p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-11">Teorema 5.11 (Taylor dengan sisa Lagrange)</p>
+<p>Jika <span class="math inline">\(f\)</span> kelas <span class="math inline">\(C^{n+1}\)</span> di cakram yang memuat ruas dari <span class="math inline">\((x_0,y_0)\)</span> ke <span class="math inline">\((x_0+h,y_0+k)\)</span>, dan <span class="math inline">\(\mathcal D=h\,\partial_x+k\,\partial_y\)</span>, maka
+<span class="math display">\[\begin{aligned}f(x_0+h,&amp;\,y_0+k)\\ &amp;=\sum_{m=0}^{n}\frac{\mathcal D^mf(x_0,y_0)}{m!}+R_n,\end{aligned}\]</span>
+dengan
+<span class="math display">\[\begin{gathered}R_n=\frac{\mathcal D^{n+1}f(x_0+ch,\,y_0+ck)}{(n+1)!},\\ 0&lt;c&lt;1.\end{gathered}\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-12">Teorema 5.12 (Sifat polinom Taylor)</p>
+<ol><li>Polinom Taylor orde <span class="math inline">\(n\)</span> adalah satu-satunya polinom berderajat paling besar <span class="math inline">\(n\)</span> dengan galat <span class="math inline">\(o(\|\mathbf h\|^n)\)</span>.</li><li>Polinom Taylor jumlah adalah jumlah polinom Taylor.</li><li>Polinom Taylor hasil kali adalah hasil kali polinom Taylor yang dipotong pada orde <span class="math inline">\(n\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-14">Contoh 5.14</p>
+<p>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> dari <span class="math inline">\(e^x\ln(1+y)\)</span> di titik asal.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kalikan <span class="math inline">\(1+x+\tfrac{x^2}{2}\)</span> dengan <span class="math inline">\(y-\tfrac{y^2}{2}\)</span> dan buang suku berderajat di atas dua. Hasilnya
+<span class="math display">\[y+xy-\tfrac12y^2.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-15">Contoh 5.15</p>
+<p>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> dari <span class="math inline">\(f=xy^2\)</span> di <span class="math inline">\((1,2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tulis <span class="math inline">\(x=1+h\)</span> dan <span class="math inline">\(y=2+k\)</span>, lalu uraikan <span class="math inline">\((1+h)(2+k)^2\)</span>. Sampai orde dua:
+<span class="math display">\[4+4h+4k+4hk+k^2.\]</span></p>
+</details>
+</div>
+<h2 id="s-7">Latihan</h2>
+<p class="lead">Gradien memberi arah, turunan tingkat tinggi memberi bentuk.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Turunan berarah dan gradien</p><ol start="1"><li>Hitung turunan berarah <span class="math inline">\(f=x^2y\)</span> di <span class="math inline">\((1,2)\)</span> ke arah <span class="math inline">\((3,4)\)</span>.</li><li>Hitung turunan berarah <span class="math inline">\(f=xe^y+z\)</span> di <span class="math inline">\((2,0,1)\)</span> ke arah <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan arah kenaikan tercepat <span class="math inline">\(f=x^2+3y^2\)</span> di <span class="math inline">\((2,1)\)</span> dan lajunya.</li><li>Tentukan arah penurunan tercepat suhu <span class="math inline">\(T=100-x^2-2y^2-z^2\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Apakah ada arah dengan turunan berarah <span class="math inline">\(3\)</span> untuk <span class="math inline">\(f=x+2y\)</span>? Jelaskan.</li><li>Tentukan <span class="math inline">\(f\)</span> jika <span class="math inline">\(\nabla f=(2xy,\,x^2+3y^2)\)</span> dan <span class="math inline">\(f(0,0)=1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–10: Bidang singgung dan garis normal</p><ol start="7"><li>Tentukan bidang singgung dan garis normal <span class="math inline">\(x^2+2y^2+3z^2=6\)</span> di <span class="math inline">\((1,1,1)\)</span>.</li><li>Tentukan titik pada elipsoid <span class="math inline">\(x^2+2y^2+z^2=1\)</span> yang bidang singgungnya sejajar <span class="math inline">\(x-y+z=0\)</span>.</li><li>Tunjukkan bola <span class="math inline">\(x^2+y^2+z^2=18\)</span> dan kerucut <span class="math inline">\(z^2=x^2+y^2\)</span> berpotongan tegak lurus di <span class="math inline">\((3,0,3)\)</span>.</li><li>Tentukan garis singgung perpotongan <span class="math inline">\(x^2+y^2=2\)</span> dan <span class="math inline">\(x+z=4\)</span> di <span class="math inline">\((1,1,3)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Turunan tingkat tinggi</p><ol start="11"><li>Hitung semua turunan parsial kedua <span class="math inline">\(f=x^3y+e^{xy}\)</span>.</li><li>Hitung <span class="math inline">\(f_{xyz}\)</span> untuk <span class="math inline">\(f=e^{xyz}\)</span>.</li><li>Tunjukkan <span class="math inline">\(u=f(x-ct)+g(x+ct)\)</span> memenuhi persamaan gelombang.</li><li>Tunjukkan <span class="math inline">\(u=e^{-k^2t}\sin kx\)</span> memenuhi persamaan panas <span class="math inline">\(u_t=u_{xx}\)</span>.</li><li>Adakah <span class="math inline">\(f\)</span> dengan <span class="math inline">\(f_x=y\)</span> dan <span class="math inline">\(f_y=2x\)</span>? Jelaskan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Teorema Taylor dan hampiran</p><ol start="16"><li>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> <span class="math inline">\(f=e^x\cos y\)</span> di <span class="math inline">\((0,0)\)</span>.</li><li>Tentukan polinom Taylor orde <span class="math inline">\(2\)</span> <span class="math inline">\(f=x^2y+y^3\)</span> di <span class="math inline">\((1,1)\)</span>.</li><li>Tentukan polinom Taylor orde <span class="math inline">\(3\)</span> <span class="math inline">\(f=\sin(xy)\)</span> di <span class="math inline">\((0,0)\)</span>.</li><li>Taksir <span class="math inline">\(e^{0{,}1}\cos0{,}2\)</span> dengan polinom orde <span class="math inline">\(2\)</span> dan batasi galatnya.</li><li>Buktikan bahwa galat orde pertama dibatasi <span class="math inline">\(\tfrac12M(|h|+|k|)^2\)</span> jika <span class="math inline">\(|f_{xx}|,|f_{xy}|,|f_{yy}|\le M\)</span>.</li></ol></div>
+<p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 14.5–14.6 dan 14.9; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 2.6, 3.1–3.2.</p></article>
+<div class="pn"><a href="kv-aturan-rantai.html"><small>Sebelumnya</small>Aturan Rantai</a><a class="nx" href="kv-ekstrem.html"><small>Berikutnya</small>Nilai Ekstrem dan Titik Pelana</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

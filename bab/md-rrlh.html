@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relasi Rekurensi Linear Homogen – Matematika Diskret | kalkhuℓuqs</title>
+<meta name="description" content="Banyak persoalan pencacahan lebih mudah dipecahkan jika jawabannya untuk ukuran n dikaitkan dengan jawaban untuk ukuran yang lebih kecil. Hubungan seperti …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/md-rrlh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Relasi Rekurensi Linear Homogen – Matematika Diskret | kalkhuℓuqs">
+<meta property="og:description" content="Banyak persoalan pencacahan lebih mudah dipecahkan jika jawabannya untuk ukuran n dikaitkan dengan jawaban untuk ukuran yang lebih kecil. Hubungan seperti …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/md-rrlh.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Relasi Rekurensi Linear Homogen", "description": "Banyak persoalan pencacahan lebih mudah dipecahkan jika jawabannya untuk ukuran n dikaitkan dengan jawaban untuk ukuran yang lebih kecil. Hubungan seperti …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Matematika Diskret", "description": "Materi Matematika Diskret", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/md-rrlh.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-md">Matematika Diskret</a></p><h1><span>Bab 7</span><b style="font-weight:600">Relasi Rekurensi Linear Homogen</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="md-pencacahan.html">1. Dasar Pencacahan</a><a href="md-permutasi.html">2. Permutasi dan Kombinasi</a><a href="md-binomial.html">3. Koefisien Binomial</a><a href="md-sarang.html">4. Prinsip Sarang Merpati</a><a href="md-fp.html">5. Fungsi Pembangkit</a><a href="md-aplikasi-fp.html">6. Aplikasi Fungsi Pembangkit</a><a href="md-rrlh.html" class="on" aria-current="page">7. Relasi Rekurensi Linear Homogen</a><a href="md-rrln.html">8. Relasi Rekurensi Linear Nonhomogen</a><a href="md-rrfp.html">9. Relasi Rekurensi dengan Fungsi Pembangkit</a><a href="md-srr.html">10. Sistem Relasi Rekurensi</a><a href="md-pie.html">11. Prinsip Inklusi dan Eksklusi</a><a href="md-gpie.html">12. Generalisasi Prinsip Inklusi dan Eksklusi</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#md-rrlh">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Memodelkan dengan Relasi Rekurensi</a><a href="#s-2">Relasi Rekurensi dan Penyelesaiannya</a><a href="#s-3">Relasi Rekurensi Linear Homogen</a><a href="#s-4">Akar Karakteristik Kembar</a><a href="#s-5">Akar Karakteristik Kompleks</a><a href="#s-6">Latihan</a></nav>
+<article class="isi"><p class="intro">Banyak persoalan pencacahan lebih mudah dipecahkan jika jawabannya untuk ukuran <span class="math inline">\(n\)</span> dikaitkan dengan jawaban untuk ukuran yang lebih kecil. Hubungan seperti itu disebut relasi rekurensi. Bab ini memperlihatkan bagaimana relasi rekurensi muncul dari persoalan menyusun ubin, memindahkan cakram pada menara Hanoi, dan mencacah untai biner, lalu membahas cara menyelesaikan kelas yang paling penting, yaitu relasi rekurensi linear homogen dengan koefisien konstan, melalui akar-akar persamaan karakteristiknya.</p>
+<h2 id="s-1">Memodelkan dengan Relasi Rekurensi</h2>
+<p class="lead">Kunci pemodelan adalah memperhatikan langkah pertama atau langkah terakhir suatu susunan, lalu melihat sisa susunan sebagai persoalan yang sama dengan ukuran lebih kecil.</p>
+<h3>Relasi Rekurensi</h3>
+<ul>
+<li><p>Bagaimana menghitung banyaknya susunan ketika pencacahan langsung menjadi sulit?</p></li>
+<li><p>Kita memulai dari masalah penutupan papan dengan ubin, lalu menghubungkan masalah berukuran <span class="math inline">\(n\)</span> dengan masalah berukuran lebih kecil.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="298" src="../fig/pmd07-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/md07-001.svg" alt="Sebuah papan yang ditutup ubin berwarna"><figcaption>Dari susunan ubin menuju relasi rekurensi.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
+<p>Sebuah papan berbentuk persegi panjang <span class="math inline">\(ABCD\)</span> berukuran <span class="math inline">\(1\times n\)</span> akan ditutup seluruhnya dengan ubin berukuran <span class="math inline">\(1\times1\)</span> dan <span class="math inline">\(1\times2\)</span>. Berapa banyak cara menutup papan tersebut tanpa celah dan tanpa tumpang tindih?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<figure class="tzf"><img class="tz" width="464" src="../fig/pmd07-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Jawaban umum belum langsung terlihat. Kita mulai dengan beberapa ukuran papan yang kecil.</p></li>
+</ul>
+<ul>
+<li><p>Untuk <span class="math inline">\(n=1\)</span>, hanya ada satu cara, yaitu menggunakan satu ubin tipe 1.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="87" src="../fig/pmd07-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Untuk <span class="math inline">\(n=2\)</span>, ada dua cara: dua ubin tipe 1 atau satu ubin tipe 2.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="270" src="../fig/pmd07-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Untuk <span class="math inline">\(n=3\)</span>, terdapat tiga susunan ubin yang berbeda.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="418" src="../fig/pmd07-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Misalkan <span class="math inline">\(a_n\)</span> menyatakan banyaknya cara menutup papan <span class="math inline">\(1\times n\)</span>. Dari gambar, diperoleh <span class="math inline">\(a_1=1\)</span>, <span class="math inline">\(a_2=2\)</span>, dan <span class="math inline">\(a_3=3\)</span>.</p></li>
+<li><p>Dengan melanjutkan pencacahan, kita memperoleh <span class="math inline">\(a_4=5\)</span> dan <span class="math inline">\(a_5=8\)</span>.</p></li>
+<li><p>Untuk memperoleh hubungan yang berlaku umum, perhatikan ubin pertama dari sebelah kiri.</p></li>
+</ul>
+<ul>
+<li><p><strong>Kasus (i): ubin tipe 1.</strong></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="159" src="../fig/pmd07-006.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Tersisa papan <span class="math inline">\(1\times2\)</span>.</p></li>
+<li><p>Ada <span class="math inline">\(a_2=2\)</span> cara melengkapi penutupannya.</p></li>
+</ul>
+<ul>
+<li><p><strong>Kasus (ii): ubin tipe 2.</strong></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="159" src="../fig/pmd07-007.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Tersisa papan <span class="math inline">\(1\times1\)</span>.</p></li>
+<li><p>Ada <span class="math inline">\(a_1=1\)</span> cara melengkapi penutupannya.</p></li>
+</ul>
+<ul>
+<li><p>Kedua kasus saling lepas dan mencakup seluruh kemungkinan. Dengan prinsip penjumlahan, <span class="math inline">\(a_3=a_2+a_1=2+1=3\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Untuk <span class="math inline">\(n\geq3\)</span>, ubin pertama tetap memiliki dua kemungkinan.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="383" src="../fig/pmd07-008.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Ubin tipe 1 menyisakan papan <span class="math inline">\(1\times(n-1)\)</span>, sedangkan ubin tipe 2 menyisakan papan <span class="math inline">\(1\times(n-2)\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Jika diawali ubin tipe 1, terdapat <span class="math inline">\(a_{n-1}\)</span> cara mengisi sisanya. Jika diawali ubin tipe 2, terdapat <span class="math inline">\(a_{n-2}\)</span> cara mengisi sisanya.</p></li>
+<li><p>Kedua kelompok tidak beririsan. Prinsip penjumlahan memberikan <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span>.</p></li>
+<li><p>Hubungan ini memungkinkan kita menghitung <span class="math inline">\(a_n\)</span> dari dua suku sebelumnya, meskipun rumus langsung dalam <span class="math inline">\(n\)</span> belum diperoleh.</p></li>
+</ul>
+<ul>
+<li><p>Dari <span class="math inline">\(a_1=1\)</span>, <span class="math inline">\(a_2=2\)</span>, dan <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span> untuk <span class="math inline">\(n\geq3\)</span>, diperoleh <span class="math display">\[\begin{aligned}
+        a_3&amp;=a_2+a_1=2+1=3,\\
+        a_4&amp;=a_3+a_2=3+2=5,\\
+        a_5&amp;=a_4+a_3=5+3=8.
+      \end{aligned}\]</span></p></li>
+<li><p>Perhitungan dapat diteruskan dengan aturan yang sama.</p></li>
+<li><p>Hasil ini sesuai dengan pencacahan susunan ubin untuk ukuran papan yang kecil.</p></li>
+</ul>
+</details>
+</div>
+<p>Contoh klasik berikutnya adalah teka-teki menara Hanoi. Terdapat tiga tiang <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, dan <span class="math inline">\(R\)</span>, dan <span class="math inline">\(n\)</span> cakram dengan ukuran berbeda yang semula tersusun di tiang <span class="math inline">\(P\)</span>, terbesar di bawah. Cakram harus dipindahkan ke tiang lain satu per satu, dan cakram yang lebih besar tidak boleh diletakkan di atas cakram yang lebih kecil.</p>
+<h3>Peran relasi rekurensi dalam pencacahan</h3>
+<ul>
+<li><p>Banyak masalah kombinatorika sulit dihitung secara langsung, seperti masalah penutupan papan dengan ubin.</p></li>
+<li><p>Relasi rekurensi membantu kita menghubungkan masalah tersebut dengan masalah sejenis yang berukuran lebih kecil.</p></li>
+<li><p>Menyusun relasi rekurensi merupakan langkah awal penting menuju penyelesaian.</p></li>
+<li><p>Pembahasan selanjutnya mengembangkan keterampilan menyusun relasi melalui berbagai contoh.</p></li>
+<li><p>Kita juga akan mempelajari metode untuk mencari solusi beberapa bentuk relasi rekurensi.</p></li>
+</ul>
+<h3>Penerapan relasi rekurensi</h3>
+<ul>
+<li><p>Dua masalah pencacahan berikut dapat diselesaikan dengan bantuan relasi rekurensi: Menara Hanoi dan pencacahan jajargenjang dalam subdivisi segitiga sama sisi.</p></li>
+<li><p>Menara Hanoi diperkenalkan dan dikaji oleh matematikawan Prancis, Edouard Lucas (1842-1891), pada tahun 1883.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="170" src="../fig/pmd07-009.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Pada Menara Hanoi, kita mencari banyaknya langkah <strong>minimum</strong> untuk memindahkan seluruh tumpukan cakram.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2 (Menara Hanoi)</p>
+<p>Sebanyak <span class="math inline">\(n\)</span> cakram dengan ukuran berbeda ditumpuk pada salah satu dari tiga tiang. Cakram terbesar berada di bawah dan cakram terkecil di atas. Pindahkan seluruh tumpukan ke tiang lain dengan aturan:</p>
+<ul>
+<li><p>Setiap langkah memindahkan tepat satu cakram yang berada paling atas pada suatu tiang.</p></li>
+<li><p>Cakram yang lebih besar tidak boleh diletakkan di atas cakram yang lebih kecil.</p></li>
+</ul>
+<p>Untuk <span class="math inline">\(n\geq1\)</span>, misalkan <span class="math inline">\(a_n\)</span> adalah banyaknya langkah minimum. Tunjukkan bahwa <span class="math inline">\(a_1=1\)</span>, <span class="math inline">\(a_2=3\)</span>, <span class="math inline">\(a_3=7\)</span>, dan <span class="math inline">\(a_n=2a_{n-1}+1,n\geq2\)</span>. Tentukan pula solusi relasi rekurensinya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Untuk satu cakram, cukup satu langkah, sehingga <span class="math inline">\(a_1=1\)</span>.</p></li>
+<li><p>Untuk dua cakram, urutan berikut memindahkan tumpukan dari <span class="math inline">\(P\)</span> ke <span class="math inline">\(R\)</span>.</p></li>
+</ul>
+<div class="center">
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-010.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-011.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-012.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-013.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Jadi, <span class="math inline">\(a_2=3\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Tiga cakram dipindahkan dari <span class="math inline">\(P\)</span> ke <span class="math inline">\(Q\)</span> dengan bantuan <span class="math inline">\(R\)</span>.</p></li>
+</ul>
+<div class="center">
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-014.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-015.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-016.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-017.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Tiga langkah pertama memindahkan dua cakram teratas ke <span class="math inline">\(R\)</span>. Langkah keempat memindahkan cakram terbesar ke <span class="math inline">\(Q\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Tiga cakram dipindahkan dari <span class="math inline">\(P\)</span> ke <span class="math inline">\(Q\)</span> dengan bantuan <span class="math inline">\(R\)</span>.</p></li>
+</ul>
+<div class="center">
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-018.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-019.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-020.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="166" src="../fig/pmd07-021.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Tujuh langkah menyelesaikan pemindahan. Batas bawah berikut menjelaskan mengapa enam langkah tidak cukup. Jadi, <span class="math inline">\(a_3=7\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Untuk <span class="math inline">\(n\geq2\)</span>, pindahkan tumpukan dari <span class="math inline">\(P\)</span> ke <span class="math inline">\(Q\)</span> melalui tiga tahap berikut.</p></li>
+<li><p><strong>Tahap 1.</strong> Pindahkan <span class="math inline">\(n-1\)</span> cakram teratas dari <span class="math inline">\(P\)</span> ke <span class="math inline">\(R\)</span> menggunakan <span class="math inline">\(a_{n-1}\)</span> langkah.</p></li>
+<li><p><strong>Tahap 2.</strong> Pindahkan cakram terbesar dari <span class="math inline">\(P\)</span> ke <span class="math inline">\(Q\)</span> yang kosong menggunakan satu langkah.</p></li>
+<li><p><strong>Tahap 3.</strong> Pindahkan <span class="math inline">\(n-1\)</span> cakram dari <span class="math inline">\(R\)</span> ke <span class="math inline">\(Q\)</span> menggunakan <span class="math inline">\(a_{n-1}\)</span> langkah.</p></li>
+<li><p>Strategi ini memberikan penyelesaian dengan banyak langkah <span class="math display">\[a_{n-1}+1+a_{n-1}=2a_{n-1}+1.\]</span></p></li>
+<li><p>Karena <span class="math inline">\(a_n\)</span> menyatakan banyak langkah minimum, diperoleh <span class="math inline">\(a_n\leq2a_{n-1}+1\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Sebelum perpindahan pertama cakram terbesar, seluruh <span class="math inline">\(n-1\)</span> cakram kecil harus berada pada satu tiang lain. Ini memerlukan sedikitnya <span class="math inline">\(a_{n-1}\)</span> langkah.</p></li>
+<li><p>Setelah perpindahan terakhir cakram terbesar ke tiang tujuan, seluruh cakram kecil berada pada tiang lain. Memindahkannya ke tujuan memerlukan sedikitnya <span class="math inline">\(a_{n-1}\)</span> langkah lagi.</p></li>
+<li><p>Cakram terbesar berpindah sedikitnya satu kali. Maka setiap penyelesaian memerlukan sedikitnya <span class="math inline">\(2a_{n-1}+1\)</span> langkah, sehingga <span class="math inline">\(a_n\geq2a_{n-1}+1\)</span>.</p></li>
+</ul>
+
+<ul>
+<li><p>Ganti suku sebelumnya secara berulang dengan relasi yang sama: <span class="math display">\[\begin{aligned}
+      a_n&amp;=2a_{n-1}+1\\
+         &amp;=2(2a_{n-2}+1)+1\\
+         &amp;=2^2a_{n-2}+2+1\\
+         &amp;\;\vdots\\
+         &amp;=2^{n-1}a_1+2^{n-2}+\cdots+2+1\\
+         &amp;=2^{n-1}+2^{n-2}+\cdots+2+1
+          =\frac{2^n-1}{2-1}.
+    \end{aligned}\]</span></p></li>
+<li><p>Metode ini disebut <strong>substitusi mundur</strong>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3 (Pencacahan jajargenjang)</p>
+<p>Misalkan <span class="math inline">\(a_n\)</span> adalah banyaknya jajargenjang yang sisi-sisinya mengikuti garis pada subdivisi ke-<span class="math inline">\(n\)</span> sebuah segitiga sama sisi. Tentukan relasi rekurensi untuk <span class="math inline">\(a_n\)</span> dan selesaikan relasi tersebut.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Pada penomoran subdivisi ini, tiap sisi dibagi menjadi <span class="math inline">\(n+1\)</span> bagian yang sama panjang.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="172" src="../fig/pmd07-022.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Setiap titik perpotongan garis pada subdivisi disebut <strong>simpul</strong>.</p></li>
+<li><p>Terdapat <span class="math inline">\(n+2\)</span> baris simpul. Jumlahnya adalah <span class="math display">\[1+2+\cdots+(n+2)=\frac{(n+2)(n+3)}2.\]</span></p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="192" src="../fig/pmd07-023.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Daerah berwarna menunjukkan subdivisi satu tingkat lebih kecil.</p></li>
+</ul>
+<ul>
+<li><p>Untuk <span class="math inline">\(n\geq2\)</span>, misalkan <span class="math inline">\(X\)</span> adalah himpunan jajargenjang yang mempunyai sedikitnya satu titik sudut pada <span class="math inline">\(BC\)</span>.</p></li>
+<li><p>Jajargenjang yang tidak mempunyai titik sudut pada <span class="math inline">\(BC\)</span> seluruhnya berada pada subdivisi ke-<span class="math inline">\((n-1)\)</span> di bagian atas. Banyaknya adalah <span class="math inline">\(a_{n-1}\)</span>.</p></li>
+<li><p>Kedua kelompok saling lepas dan mencakup seluruh jajargenjang.</p></li>
+<li><p>Prinsip penjumlahan memberikan <span class="math display">\[a_n=a_{n-1}+|X|.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Misalkan <span class="math inline">\(Y\)</span> adalah himpunan pasangan simpul <span class="math inline">\(\{u,v\}\)</span> dengan <span class="math inline">\(u\)</span> pada <span class="math inline">\(BC\)</span>, <span class="math inline">\(v\)</span> di luar <span class="math inline">\(BC\)</span>, serta keduanya tidak terletak pada satu garis kisi yang sama.</p></li>
+<li><p>Dari setiap jajargenjang dalam <span class="math inline">\(X\)</span>, pilih dua titik sudut berhadapan yang sudutnya lancip. Titik pada <span class="math inline">\(BC\)</span> dinamai <span class="math inline">\(u\)</span>, pasangannya dinamai <span class="math inline">\(v\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="532" src="../fig/pmd07-024.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Setiap pasangan dalam <span class="math inline">\(Y\)</span> menentukan tepat satu jajargenjang tersebut. Korespondensi ini bijektif, sehingga <span class="math inline">\(|X|=|Y|\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Ada <span class="math inline">\(n+2\)</span> pilihan simpul <span class="math inline">\(u\)</span> pada <span class="math inline">\(BC\)</span>.</p></li>
+<li><p>Ada <span class="math inline">\(1+2+\cdots+(n+1)=\frac12(n+1)(n+2)\)</span> pilihan simpul <span class="math inline">\(v\)</span> di luar <span class="math inline">\(BC\)</span>.</p></li>
+<li><p>Untuk setiap <span class="math inline">\(v\)</span>, tepat dua garis kisi miring melalui <span class="math inline">\(v\)</span> memotong <span class="math inline">\(BC\)</span> pada dua simpul. Kedua pasangan ini tidak diperbolehkan.</p></li>
+<li><p>Banyak pasangan yang tidak diperbolehkan adalah <span class="math inline">\(2\cdot\frac12(n+1)(n+2)=(n+1)(n+2)\)</span>.</p></li>
+<li><p>Dengan prinsip perkalian dan mengurangi pasangan yang tidak diperbolehkan, <span class="math display">\[\begin{aligned}
+      |Y|&amp;=(n+2)\frac{(n+1)(n+2)}2-(n+1)(n+2)\\
+         &amp;=\frac12(n+1)(n+2)(n+2-2)\\
+         &amp;=\frac12n(n+1)(n+2)=3\binom{n+2}{3}.
+    \end{aligned}\]</span></p></li>
+</ul>
+<ul>
+<li><p>Jajargenjang yang tidak memiliki titik sudut pada <span class="math inline">\(BC\)</span> berjumlah <span class="math inline">\(a_{n-1}\)</span>.</p></li>
+<li><p>Jajargenjang yang memiliki titik sudut pada <span class="math inline">\(BC\)</span> berjumlah <span class="math inline">\(|X|=|Y|=3\binom{n+2}{3}\)</span>.</p></li>
+<li><p>Kedua kelompok saling lepas dan mencakup seluruh jajargenjang. Menjumlahkan keduanya menghasilkan relasi di atas.</p></li>
+<li><p>Sebagai pemeriksaan awal, <span class="math inline">\(a_2=3+3\binom43=15\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>Dari <span class="math inline">\(a_1=3\)</span> dan <span class="math inline">\(a_n=a_{n-1}+3\binom{n+2}{3}\)</span>, diperoleh <span class="math display">\[\begin{aligned}
+      a_n&amp;=a_{n-2}+3\binom{n+1}{3}+3\binom{n+2}{3}\\
+         &amp;=a_1+3\binom43+\cdots+3\binom{n+2}{3}\\
+         &amp;=3\left[\binom33+\binom43+\cdots+\binom{n+2}{3}\right].
+    \end{aligned}\]</span></p></li>
+<li><p>Kita menggunakan identitas penjumlahan koefisien binomial untuk menyederhanakan hasilnya.</p></li>
+</ul>
+<ul>
+<li><p><a class="xr" href="md-binomial.html#teorema-3-2" title="Teorema 3.2, Matematika Diskret, Bab 3: Koefisien Binomial">Identitas Pascal</a> memberikan <span class="math inline">\(\binom{k+2}{3}=\binom{k+3}{4}-\binom{k+2}{4}\)</span>.</p></li>
+<li><p>Dengan <span class="math inline">\(\binom34=0\)</span>, penjumlahan suku-sukunya menghasilkan <span class="math display">\[a_n=3\sum_{k=1}^n\binom{k+2}{3}=3\binom{n+3}{4}.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Relasi ini memiliki suku tambahan yang bergantung pada <span class="math inline">\(n\)</span>, sehingga tidak berbentuk <span class="math inline">\(a_n=pa_{n-1}+q\)</span> dengan <span class="math inline">\(q\)</span> konstan.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-2">Relasi Rekurensi dan Penyelesaiannya</h2>
+<p class="lead">Setelah contoh-contoh di atas, pengertian relasi rekurensi dapat dirumuskan dengan tepat.</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Relasi rekurensi)</p>
+<p><b>Relasi rekurensi</b> untuk barisan <span class="math inline">\((a_n)\)</span> adalah persamaan yang menyatakan <span class="math inline">\(a_n\)</span> dalam satu atau lebih suku sebelumnya <span class="math inline">\(a_0,\ldots,a_{n-1}\)</span> untuk setiap <span class="math inline">\(n\ge n_0\)</span>. Nilai-nilai suku awal yang diberikan disebut <b>kondisi awal</b>. Barisan yang memenuhi relasi rekurensi disebut <b>penyelesaian</b> relasi tersebut.</p>
+</div>
+<p>Sebuah relasi rekurensi umumnya memiliki banyak penyelesaian; kondisi awal memilih satu di antaranya. Untuk relasi yang menyatakan <span class="math inline">\(a_n\)</span> dalam <span class="math inline">\(k\)</span> suku sebelumnya, <span class="math inline">\(k\)</span> kondisi awal yang berurutan menentukan barisan secara tunggal, karena suku-suku berikutnya dapat dihitung satu per satu. Tujuan bab ini adalah memperoleh <b>bentuk tertutup</b>, yaitu rumus <span class="math inline">\(a_n\)</span> yang langsung dalam <span class="math inline">\(n\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
+<p>Berikut beberapa persamaan yang menghubungkan suatu suku dengan suku-suku sebelumnya: <span class="math display">\[\begin{aligned}
+      a_n&amp;=a_{n-1}+1,\\[1mm]
+      a_n-5a_{n-1}+6a_{n-2}&amp;=0,\\[1mm]
+      a_n+7a_{n-1}+12a_{n-2}&amp;=2^n,\\[1mm]
+      n(n-1)a_n&amp;=(n-1)(n-2)a_{n-1}-(n-3)a_{n-2},\\[1mm]
+      a_n&amp;=\frac{a_{n-1}}{(2n-1)a_{n-1}+1}.
+    \end{aligned}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Setiap persamaan digunakan pada indeks yang sesuai dan ketika semua ruasnya terdefinisi.</p></li>
+</ul>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Kondisi awal)</p><p><strong>Kondisi awal</strong> adalah nilai beberapa suku awal barisan yang diberikan untuk memulai perhitungan menggunakan relasi rekurensi.</p>
+</div>
+<ul>
+<li><p>Pada masalah ubin, relasi yang digunakan adalah <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span> untuk <span class="math inline">\(n\geq3\)</span>.</p></li>
+<li><p>Sebelum menghitung suku berikutnya, kita perlu mengetahui <span class="math inline">\(a_1\)</span> dan <span class="math inline">\(a_2\)</span>.</p></li>
+<li><p>Kondisi awalnya adalah <span class="math inline">\(a_1=1\)</span> dan <span class="math inline">\(a_2=2\)</span>.</p></li>
+<li><p>Nilai-nilai tersebut berasal dari pencacahan langsung pada papan <span class="math inline">\(1\times1\)</span> dan <span class="math inline">\(1\times2\)</span>.</p></li>
+</ul>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Solusi relasi rekurensi)</p><p><strong>Solusi relasi rekurensi</strong> adalah suatu rumus <span class="math inline">\(a_n=g(n)\)</span>, dengan <span class="math inline">\(g\)</span> fungsi dari <span class="math inline">\(n\)</span>, yang memenuhi relasi rekurensi tersebut. Jika kondisi awal diberikan, solusi juga harus memenuhi kondisi awal itu.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
+<p>Rumus <span class="math inline">\(a_n=n\)</span> untuk <span class="math inline">\(n\geq1\)</span> merupakan solusi dari <span class="math display">\[a_n=a_{n-1}+1,\qquad n\geq2,
+      \qquad\text{dengan }a_1=1.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Kondisi awal terpenuhi karena <span class="math inline">\(a_1=1\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(n\geq2\)</span>, diperoleh <span class="math inline">\(a_{n-1}+1=(n-1)+1=n=a_n\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-3">Relasi Rekurensi Linear Homogen</h2>
+<p class="lead">Untuk kelas relasi yang paling penting, penyelesaiannya dapat dicari dengan menebak bentuk <span class="math inline">\(r^n\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-7-4">Definisi 7.4 (Relasi rekurensi linear homogen)</p>
+<p><b>Relasi rekurensi linear homogen berderajat <span class="math inline">\(k\)</span> dengan koefisien konstan</b> berbentuk
+<span class="math display">\[a_n=c_1a_{n-1}+c_2a_{n-2}+\cdots+c_ka_{n-k},\]</span>
+dengan <span class="math inline">\(c_1,\ldots,c_k\)</span> bilangan real dan <span class="math inline">\(c_k\ne0\)</span>. Persamaan
+<span class="math display">\[r^k-c_1r^{k-1}-c_2r^{k-2}-\cdots-c_k=0\]</span>
+disebut <b>persamaan karakteristik</b>, dan akar-akarnya disebut <b>akar karakteristik</b>.</p>
+</div>
+<p>Relasi ini <b>linear</b> karena ruas kanannya kombinasi linear dari suku-suku sebelumnya, dan <b>homogen</b> karena tidak ada suku yang tidak memuat <span class="math inline">\(a_j\)</span>. Relasi <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span> adalah contohnya, sedangkan <span class="math inline">\(H_n=2H_{n-1}+1\)</span> dan <span class="math inline">\(a_n=a_{n-1}^2\)</span> bukan. Dua sifat sederhana menjadi dasar seluruh metode: barisan <span class="math inline">\(a_n=r^n\)</span> dengan <span class="math inline">\(r\ne0\)</span> adalah penyelesaian tepat ketika <span class="math inline">\(r\)</span> akar karakteristik, karena substitusi lalu pembagian dengan <span class="math inline">\(r^{n-k}\)</span> menghasilkan persamaan karakteristik; dan kombinasi linear dari penyelesaian-penyelesaian juga merupakan penyelesaian.</p>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
+<ul>
+<li><p>Orde 2: <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span>.</p></li>
+<li><p>Orde 3: <span class="math inline">\(a_n-2a_{n-1}+3a_{n-2}-5a_{n-3}=0\)</span>.</p></li>
+</ul>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Substitusi mundur tidak selalu praktis. Persamaan karakteristik menyediakan metode penyelesaian untuk kelas relasi ini.</p></li>
+</ul>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p>
+<p>Jika persamaan karakteristik memiliki <span class="math inline">\(k\)</span> akar berbeda <span class="math inline">\(r_1,\ldots,r_k\)</span>, maka setiap penyelesaian relasi rekurensi linear homogen berbentuk
+<span class="math display">\[a_n=\alpha_1r_1^n+\alpha_2r_2^n+\cdots+\alpha_kr_k^n\]</span>
+untuk konstanta-konstanta <span class="math inline">\(\alpha_1,\ldots,\alpha_k\)</span> yang ditentukan oleh kondisi awal.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap barisan berbentuk tersebut adalah penyelesaian menurut kedua sifat di atas. Sebaliknya, untuk kondisi awal <span class="math inline">\(a_0,\ldots,a_{k-1}\)</span> sembarang, sistem persamaan <span class="math inline">\(\sum_i\alpha_ir_i^j=a_j\)</span> untuk <span class="math inline">\(j=0,\ldots,k-1\)</span> memiliki matriks Vandermonde yang determinannya <span class="math inline">\(\prod_{i&lt;j}(r_j-r_i)\ne0\)</span>, sehingga selalu dapat diselesaikan. Penyelesaian yang diperoleh dan penyelesaian yang diberikan memiliki kondisi awal yang sama, sehingga keduanya sama untuk semua <span class="math inline">\(n\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-7">Contoh 7.7</p>
+<p>Selesaikan <span class="math inline">\(a_n=a_{n-1}+a_{n-2}\)</span> untuk <span class="math inline">\(n\geq2\)</span>, dengan <span class="math inline">\(a_0=a_1=1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Relasi berorde 2 memerlukan dua kondisi awal.</p></li>
+<li><p>Pada masalah ubin, kondisi semula adalah <span class="math inline">\(a_1=1\)</span> dan <span class="math inline">\(a_2=2\)</span>.</p></li>
+<li><p>Kondisi <span class="math inline">\(a_0=a_1=1\)</span> menghasilkan barisan yang sama karena <span class="math inline">\(a_2=a_1+a_0=2\)</span>.</p></li>
+<li><p>Pemilihan indeks awal <span class="math inline">\(0\)</span> mempermudah penentuan konstanta tanpa mengubah suku-suku barisan yang telah diperoleh.</p></li>
+</ul>
+<ul>
+<li><p>Relasi pada Contoh 7.7 dapat ditulis sebagai <span class="math inline">\(a_n-a_{n-1}-a_{n-2}=0\)</span>.</p></li>
+<li><p>Persamaan karakteristiknya adalah <span class="math inline">\(x^2-x-1=0\)</span>, dengan dua akar berbeda: <span class="math display">\[\phi=\frac{1+\sqrt5}{2},\qquad \psi=\frac{1-\sqrt5}{2}.\]</span></p></li>
+<li><p>Menurut <a class="xr" href="md-rrlh.html#teorema-7-1" title="Teorema 7.1, Matematika Diskret, Bab 7: Relasi Rekurensi Linear Homogen">Teorema 7.1</a>, solusi umumnya adalah <span class="math display">\[a_n=A\phi^n+B\psi^n.\]</span></p></li>
+<li><p>Selanjutnya, kondisi <span class="math inline">\(a_0=a_1=1\)</span> digunakan untuk menentukan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span>.</p></li>
+</ul>
+
+<ul>
+<li><p>Substitusi <span class="math inline">\(n=0\)</span> dan <span class="math inline">\(n=1\)</span> memberikan sistem <span class="math display">\[\begin{cases}
+      A+B=1,\\
+      A\phi+B\psi=1.
+    \end{cases}\]</span></p></li>
+<li><p>Dengan <span class="math inline">\(B=1-A\)</span> dan <span class="math inline">\(\phi-\psi=\sqrt5\)</span>, diperoleh <span class="math display">\[A=\frac{1-\psi}{\phi-\psi}=\frac{1+\sqrt5}{2\sqrt5}
+       =\frac{\phi}{\sqrt5},
+    \qquad
+    B=-\frac{1-\sqrt5}{2\sqrt5}=-\frac{\psi}{\sqrt5}.\]</span></p></li>
+<li><p>Untuk <span class="math inline">\(n\geq0\)</span>, solusi masalah ubin adalah <span class="math display">\[a_n=\frac1{\sqrt5}\left[
+      \left(\frac{1+\sqrt5}{2}\right)^{n+1}
+      -\left(\frac{1-\sqrt5}{2}\right)^{n+1}
+    \right].\]</span></p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-4">Akar Karakteristik Kembar</h2>
+<p class="lead">Jika akar karakteristik berulang, bentuk <span class="math inline">\(r^n\)</span> tidak lagi menghasilkan cukup banyak penyelesaian yang berbeda. Kekurangannya ditutup dengan mengalikan <span class="math inline">\(r^n\)</span> dengan pangkat-pangkat <span class="math inline">\(n\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p>
+<p>Misalkan persamaan karakteristik memiliki akar-akar berbeda <span class="math inline">\(r_1,\ldots,r_t\)</span> dengan multiplisitas <span class="math inline">\(m_1,\ldots,m_t\)</span>, <span class="math inline">\(m_1+\cdots+m_t=k\)</span>. Maka setiap penyelesaian berbentuk
+<span class="math display">\[a_n=\sum_{i=1}^{t}\bigl(\alpha_{i,0}+\alpha_{i,1}n+\cdots+\alpha_{i,m_i-1}n^{m_i-1}\bigr)r_i^n.\]</span></p>
+</div>
+<p>Untuk kasus derajat dua dengan akar kembar <span class="math inline">\(r\)</span>, persamaan karakteristiknya <span class="math inline">\((x-r)^2=x^2-2rx+r^2\)</span>, sehingga relasinya <span class="math inline">\(a_n=2ra_{n-1}-r^2a_{n-2}\)</span>. Barisan <span class="math inline">\(nr^n\)</span> memenuhi relasi ini, karena
+<span class="math display">\[2r(n-1)r^{n-1}-r^2(n-2)r^{n-2}=(2n-2-n+2)r^n=nr^n.\]</span>
+Kasus umum dibuktikan dengan cara yang serupa.</p>
+<div class="box ex"><p class="lb" id="contoh-7-8">Contoh 7.8</p>
+<p>Selesaikan <span class="math inline">\(a_n-7a_{n-1}+15a_{n-2}-9a_{n-3}=0\)</span>, <span class="math inline">\(n\geq3\)</span>, dengan <span class="math inline">\(a_0=1\)</span>, <span class="math inline">\(a_1=2\)</span>, dan <span class="math inline">\(a_2=3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Persamaan karakteristiknya adalah <span class="math display">\[x^3-7x^2+15x-9=(x-3)^2(x-1)=0.\]</span></p></li>
+<li><p>Akar 3 memiliki multiplisitas 2 dan akar 1 memiliki multiplisitas 1.</p></li>
+<li><p>Menurut <a class="xr" href="md-rrlh.html#teorema-7-2" title="Teorema 7.2, Matematika Diskret, Bab 7: Relasi Rekurensi Linear Homogen">Teorema 7.2</a>, solusi umumnya <span class="math inline">\(a_n=(A+Bn)3^n+C\)</span>.</p></li>
+</ul>
+
+<ul>
+<li><p>Kondisi awal pada Contoh 7.8 menghasilkan <span class="math display">\[\begin{cases}
+      A+C=1,\\
+      3A+3B+C=2,\\
+      9A+18B+C=3.
+    \end{cases}\]</span></p></li>
+<li><p>Eliminasi memberi <span class="math inline">\(2A+3B=1\)</span> dan <span class="math inline">\(8A+18B=2\)</span>, sehingga <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=-\frac13\)</span>, dan <span class="math inline">\(C=0\)</span>.</p></li>
+<li><p>Dengan demikian, untuk <span class="math inline">\(n\geq0\)</span>, <span class="math display">\[a_n=\left(1-\frac n3\right)3^n=(3-n)3^{n-1}.\]</span></p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-5">Akar Karakteristik Kompleks</h2>
+<p class="lead">Persamaan karakteristik dengan koefisien real dapat memiliki akar kompleks yang muncul berpasangan. Penyelesaiannya tetap real dan dapat ditulis dengan fungsi trigonometri.</p>
+<p>Teorema akar berbeda tetap berlaku untuk akar kompleks; konstanta <span class="math inline">\(\alpha_i\)</span> yang diperoleh juga kompleks, tetapi suku-suku barisan tetap real. Jika akar-akarnya <span class="math inline">\(\rho e^{\pm i\theta}=\rho(\cos\theta\pm i\sin\theta)\)</span>, maka dengan rumus de Moivre penyelesaian umumnya dapat ditulis tanpa bilangan kompleks:
+<span class="math display">\[a_n=\rho^n\bigl(\beta_1\cos n\theta+\beta_2\sin n\theta\bigr).\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-7-9">Contoh 7.9</p>
+<p>Selesaikan <span class="math inline">\(a_n=2(a_{n-1}-a_{n-2})\)</span>, <span class="math inline">\(n\geq2\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Persamaan karakteristik: <span class="math inline">\(x^2-2x+2=0\)</span>. Akarnya <span class="math inline">\(\alpha=1+i\)</span> dan <span class="math inline">\(\overline\alpha=1-i\)</span>.</p></li>
+<li><p>Di sini <span class="math inline">\(\rho=\sqrt2\)</span> dan <span class="math inline">\(\theta=\pi/4\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="138" src="../fig/pmd07-025.svg" alt="Ilustrasi" loading="lazy"></figure>
+
+<ul>
+<li><p>Untuk relasi pada Contoh 7.9, akar-akar berbeda memberikan <span class="math inline">\(a_n=A\alpha^n+B\overline\alpha^{\,n}\)</span>. Bentuk trigonometrinya adalah <span class="math display">\[\begin{aligned}
+      a_n&amp;=(\sqrt2)^n\left[
+        A\left(\cos\frac{n\pi}4+i\sin\frac{n\pi}4\right)
+       +B\left(\cos\frac{n\pi}4-i\sin\frac{n\pi}4\right)\right]\\
+         &amp;=(\sqrt2)^n\left(C\cos\frac{n\pi}4+D\sin\frac{n\pi}4\right),
+           \qquad C=A+B,\quad D=i(A-B).
+    \end{aligned}\]</span></p></li>
+</ul>
+
+
+<ul>
+<li><p>Kondisi awal memberikan <span class="math display">\[\begin{cases}
+      C=1,\\
+      \sqrt2\left(\frac{\sqrt2}2C+\frac{\sqrt2}2D\right)=0.
+    \end{cases}\]</span></p></li>
+<li><p>Persamaan kedua menjadi <span class="math inline">\(C+D=0\)</span>, sehingga <span class="math inline">\(C=1\)</span> dan <span class="math inline">\(D=-1\)</span>.</p></li>
+<li><p>Solusi yang memenuhi <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=0\)</span> adalah <span class="math display">\[a_n=(\sqrt2)^n\left(\cos\frac{n\pi}4-\sin\frac{n\pi}4\right),
+    \qquad n\geq0.\]</span></p></li>
+<li><p>Walaupun akar karakteristiknya kompleks, rumus akhir bernilai real.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-6">Latihan</h2>
+<p class="lead">Sebanyak 21 soal berikut dikelompokkan menurut pokok bahasan bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Memodelkan dengan relasi rekurensi</p><ol start="1"><li>Misalkan <span class="math inline">\(p_n\)</span> banyak permutasi himpunan dengan <span class="math inline">\(n\)</span> unsur. Bentuklah relasi rekurensi untuk <span class="math inline">\(p_n\)</span>, tentukan kondisi awalnya dengan konvensi bahwa himpunan kosong memiliki satu permutasi, lalu peroleh rumus eksplisitnya dengan iterasi.</li><li>Suatu negara memakai uang logam bernilai <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(10\)</span> peso dan uang kertas bernilai <span class="math inline">\(5\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(20\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(100\)</span> peso, masing-masing tersedia tak terbatas. Misalkan <span class="math inline">\(a_n\)</span> banyak cara membayar tepat <span class="math inline">\(n\)</span> peso dengan memperhatikan urutan penyerahan, dan uang logam serta uang kertas yang bernilai sama dianggap berbeda. Bentuklah relasi rekurensi untuk <span class="math inline">\(a_n\)</span>, tentukan kondisi awalnya, lalu hitung <span class="math inline">\(a_{17}\)</span>.</li><li>Misalkan <span class="math inline">\(a_n\)</span> banyak barisan naik tegas bilangan bulat positif yang suku pertamanya <span class="math inline">\(1\)</span> dan suku terakhirnya <span class="math inline">\(n\)</span>. Bentuklah relasi rekurensi untuk <span class="math inline">\(a_n\)</span>, tentukan kondisi awalnya, lalu tentukan rumus eksplisitnya.</li><li>Misalkan <span class="math inline">\(a_n\)</span> banyak untai biner dengan panjang <span class="math inline">\(n\)</span> yang memuat <span class="math inline">\(000\)</span>. Bentuklah relasi rekurensi beserta kondisi awalnya, lalu hitung <span class="math inline">\(a_7\)</span>.</li><li>Misalkan <span class="math inline">\(a_n\)</span> banyak untai biner dengan panjang <span class="math inline">\(n\)</span> yang memuat <span class="math inline">\(01\)</span>. Bentuklah relasi rekurensi beserta kondisi awalnya, lalu hitung <span class="math inline">\(a_7\)</span>.</li><li>Misalkan <span class="math inline">\(a_n\)</span> banyak untai terner (atas <span class="math inline">\(\{0,1,2\}\)</span>) dengan panjang <span class="math inline">\(n\)</span> yang memuat <span class="math inline">\(00\)</span> atau <span class="math inline">\(11\)</span>. Bentuklah relasi rekurensi, jika perlu dengan barisan bantu, lalu hitung <span class="math inline">\(a_6\)</span>.</li><li>Sebuah saluran mengirim dua jenis sinyal yang masing-masing memerlukan <span class="math inline">\(1\)</span> dan <span class="math inline">\(2\)</span> mikrodetik, tanpa jeda di antara sinyal. Misalkan <span class="math inline">\(a_n\)</span> banyak pesan yang memerlukan tepat <span class="math inline">\(n\)</span> mikrodetik. Bentuklah relasi rekurensi untuk <span class="math inline">\(a_n\)</span> dan hitung <span class="math inline">\(a_{10}\)</span>.</li><li>Misalkan <span class="math inline">\(r_n\)</span> banyak daerah yang terbentuk ketika <span class="math inline">\(n\)</span> garis pada bidang diletakkan sehingga tidak ada dua garis yang sejajar dan tidak ada tiga garis yang melalui satu titik. Bentuklah relasi rekurensi untuk <span class="math inline">\(r_n\)</span> dan selesaikan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–13: Relasi rekurensi linear homogen berorde dua</p><ol start="9"><li><span class="math inline">\(a_n=3a_{n-1}-2a_{n-2}\)</span>, dengan <span class="math inline">\(a_0=2\)</span> dan <span class="math inline">\(a_1=3\)</span>.</li><li><span class="math inline">\(a_n-6a_{n-1}+9a_{n-2}=0\)</span>, dengan <span class="math inline">\(a_0=2\)</span> dan <span class="math inline">\(a_1=3\)</span>.</li><li><span class="math inline">\(a_n=\tfrac12\left(a_{n-1}+a_{n-2}\right)\)</span>, dengan <span class="math inline">\(a_0=0\)</span> dan <span class="math inline">\(a_1=1\)</span>.</li><li><span class="math inline">\(a_n-4a_{n-1}+4a_{n-2}=0\)</span>, dengan <span class="math inline">\(a_0=-\tfrac14\)</span> dan <span class="math inline">\(a_1=1\)</span>.</li><li><span class="math inline">\(a_n=2a_{n-1}-5a_{n-2}\)</span>, dengan <span class="math inline">\(a_0=1\)</span> dan <span class="math inline">\(a_1=1\)</span>. Nyatakan jawabannya dalam fungsi trigonometri.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–17: Relasi rekurensi linear homogen berorde tinggi</p><ol start="14"><li><span class="math inline">\(2a_n=a_{n-1}+2a_{n-2}-a_{n-3}\)</span>, dengan <span class="math inline">\(a_0=0\)</span>, <span class="math inline">\(a_1=1\)</span>, dan <span class="math inline">\(a_2=2\)</span>.</li><li><span class="math inline">\(a_n-6a_{n-1}+11a_{n-2}-6a_{n-3}=0\)</span>, dengan <span class="math inline">\(a_0=\tfrac13\)</span>, <span class="math inline">\(a_1=1\)</span>, dan <span class="math inline">\(a_2=2\)</span>.</li><li><span class="math inline">\(a_n=-a_{n-1}+16a_{n-2}-20a_{n-3}\)</span>, dengan <span class="math inline">\(a_0=0\)</span>, <span class="math inline">\(a_1=1\)</span>, dan <span class="math inline">\(a_2=-1\)</span>.</li><li>Tentukan bentuk umum penyelesaian <span class="math inline">\(a_n+a_{n-1}-3a_{n-2}-5a_{n-3}-2a_{n-4}=0\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 18–20: Sifat penyelesaian</p><ol start="18"><li>Buktikan bahwa jika <span class="math inline">\(\{a_n\}\)</span> dan <span class="math inline">\(\{b_n\}\)</span> memenuhi relasi rekurensi linear homogen yang sama, maka setiap kombinasi linear <span class="math inline">\(\alpha a_n+\beta b_n\)</span> juga memenuhinya.</li><li>Buktikan bahwa bilangan Fibonacci memenuhi <span class="math inline">\(F_{n+1}F_{n-1}-F_n^2=(-1)^n\)</span> dengan memakai rumus eksplisitnya atau dengan induksi.</li><li>Tentukan relasi rekurensi linear homogen berkoefisien konstan dengan orde terkecil yang dipenuhi oleh <span class="math inline">\(a_n=n2^n+3^n\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21: Soal tambahan</p>
+<ol start="21">
+<li><p>Selesaikan relasi rekurensi \(a_n=\tfrac12a_{n-1}-3\) dengan \(a_0=2(3+\sqrt3)\).</p></li>
+
+
+
+
+
+
+
+</ol>
+</div>
+<p class="note">Rujukan pada referensi utama: Rosen (2019), Subbab 8.1 dan 8.2; Chen dan Koh (1992), Subbab 6.1–6.3.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="md-aplikasi-fp.html"><small>Sebelumnya</small>Aplikasi Fungsi Pembangkit</a><a class="nx" href="md-rrln.html"><small>Berikutnya</small>Relasi Rekurensi Linear Nonhomogen</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

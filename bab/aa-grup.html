@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grup – Aljabar Abstrak I | kalkhuℓuqs</title>
+<meta name="description" content="Aljabar abstrak mempelajari struktur yang muncul ketika sebuah himpunan dilengkapi dengan operasi yang memenuhi aturan tertentu. Struktur pertama dan …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/aa-grup.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grup – Aljabar Abstrak I | kalkhuℓuqs">
+<meta property="og:description" content="Aljabar abstrak mempelajari struktur yang muncul ketika sebuah himpunan dilengkapi dengan operasi yang memenuhi aturan tertentu. Struktur pertama dan …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/aa-grup.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Grup", "description": "Aljabar abstrak mempelajari struktur yang muncul ketika sebuah himpunan dilengkapi dengan operasi yang memenuhi aturan tertentu. Struktur pertama dan …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Aljabar Abstrak I", "description": "Materi Aljabar Abstrak I", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/aa-grup.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-aa">Aljabar Abstrak I</a></p><h1><span>Bab 1</span><b style="font-weight:600">Grup</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="aa-grup.html" class="on" aria-current="page">1. Grup</a><a href="aa-subgrup.html">2. Grup Hingga dan Subgrup</a><a href="aa-grup-siklik.html">3. Grup Siklik</a><a href="aa-permutasi.html">4. Grup Permutasi</a><a href="aa-koset-lagrange.html">5. Koset dan Teorema Lagrange</a><a href="aa-subgrup-normal.html">6. Subgrup Normal dan Grup Faktor</a><a href="aa-homomorfisme.html">7. Homomorfisme</a><a href="aa-isomorfisme.html">8. Isomorfisme</a><a href="aa-hasil-kali-langsung.html">9. Hasil Kali Langsung</a><a href="aa-grup-abelian-hingga.html">10. Teorema Fundamental Grup Abelian Hingga</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#aa-grup">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Simetri dan Grup Dihedral</a><a href="#s-2">Definisi Grup</a><a href="#s-3">Contoh-Contoh Grup</a><a href="#s-4">Sifat-Sifat Dasar Grup</a><a href="#s-5">Latihan</a></nav>
+<article class="isi"><p class="intro">Aljabar abstrak mempelajari struktur yang muncul ketika sebuah himpunan dilengkapi dengan operasi yang memenuhi aturan tertentu. Struktur pertama dan terpenting adalah grup. Bab ini dimulai dengan simetri bangun datar sebagai motivasi, kemudian merumuskan definisi grup, menyajikan contoh-contoh baku yang akan dipakai sepanjang mata kuliah, dan membuktikan sifat-sifat dasar yang berlaku pada setiap grup.</p>
+<h2 id="s-1">Simetri dan Grup Dihedral</h2>
+<p class="lead">Gerakan-gerakan yang mempertahankan sebuah bangun membentuk struktur aljabar yang kaya.</p>
+<p>Bayangkan sebuah persegi yang diletakkan pada bidang. Sebuah <b>simetri</b> persegi adalah gerakan kaku yang memindahkan persegi itu kembali ke posisi yang ditempatinya semula, walaupun titik-titik sudutnya mungkin bertukar tempat. Persegi memiliki delapan simetri: empat rotasi berlawanan arah jarum jam terhadap pusatnya, yaitu <span class="math inline">\(R_0\)</span>, <span class="math inline">\(R_{90}\)</span>, <span class="math inline">\(R_{180}\)</span>, dan <span class="math inline">\(R_{270}\)</span>, serta empat pencerminan, yaitu terhadap garis mendatar <span class="math inline">\(H\)</span>, garis tegak <span class="math inline">\(V\)</span>, diagonal utama <span class="math inline">\(D\)</span>, dan diagonal lainnya <span class="math inline">\(D'\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/aa01-1.svg" alt="Persegi dengan titik sudut berlabel 1 sampai 4, sumbu pencerminan mendatar, tegak, dan dua diagonal, serta panah rotasi"><figcaption>Delapan simetri persegi: empat rotasi terhadap pusat dan empat pencerminan terhadap sumbu yang digambar putus-putus.</figcaption></figure>
+<p>Dua simetri dapat <b>dikomposisikan</b>: <span class="math inline">\(AB\)</span> berarti lakukan <span class="math inline">\(B\)</span> terlebih dahulu, kemudian <span class="math inline">\(A\)</span>. Komposisi dua simetri selalu menghasilkan simetri lagi, sehingga diperoleh tabel operasi <span class="math inline">\(8\times8\)</span>. Tabel tersebut memperlihatkan beberapa hal penting:</p>
+<h3>Delapan Gerakan Persegi</h3>
+<div class="center">
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-006.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-007.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-008.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-009.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(R_0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(R_{90}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(R_{180}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(R_{270}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">rotasi <span class="math inline">\(0^\circ\)</span></td>
+<td style="text-align: center;">rotasi <span class="math inline">\(90^\circ\)</span></td>
+<td style="text-align: center;">rotasi <span class="math inline">\(180^\circ\)</span></td>
+<td style="text-align: center;">rotasi <span class="math inline">\(270^\circ\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-010.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-011.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-012.svg" alt="Ilustrasi" loading="lazy"></td>
+<td style="text-align: center;"><img class="tz" width="59" src="../fig/paa01-013.svg" alt="Ilustrasi" loading="lazy"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(H\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(V\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(D&#39;\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">pencerminan terhadap</td>
+<td style="text-align: center;">pencerminan terhadap</td>
+<td style="text-align: center;">pencerminan terhadap</td>
+<td style="text-align: center;">pencerminan terhadap</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">sumbu horizontal</td>
+<td style="text-align: center;">sumbu vertikal</td>
+<td style="text-align: center;">diagonal utama</td>
+<td style="text-align: center;">diagonal lainnya</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Rotasi selalu berlawanan arah jarum jam. Gambar menunjukkan <strong>posisi akhir</strong> persegi.</p>
+<ol><li>setiap komposisi tetap berada di antara kedelapan simetri;</li><li><span class="math inline">\(R_0\)</span> tidak mengubah simetri apa pun yang dikomposisikan dengannya;</li><li>setiap simetri memiliki simetri yang "membatalkannya", misalnya <span class="math inline">\(R_{90}R_{270}=R_0\)</span> dan <span class="math inline">\(HH=R_0\)</span>;</li><li>urutan komposisi penting: secara umum <span class="math inline">\(AB\neq BA\)</span>, misalnya <span class="math inline">\(HR_{90}\neq R_{90}H\)</span>.</li></ol>
+<p>Secara umum, himpunan simetri segi-<span class="math inline">\(n\)</span> beraturan, <span class="math inline">\(n\ge3\)</span>, terdiri atas <span class="math inline">\(n\)</span> rotasi dan <span class="math inline">\(n\)</span> pencerminan. Himpunan ini disebut <b>grup dihedral</b> berorde <span class="math inline">\(2n\)</span> dan ditulis <span class="math inline">\(D_n\)</span>. Grup dihedral muncul secara alami dalam kimia (simetri molekul), seni (pola hias), dan alam (bunga dan kristal).</p>
+<h3>Tabel Hasil Penggabungan</h3>
+<p>Tulis <span class="math inline">\(D_4=\{R_0,R_{90},R_{180},R_{270},H,V,D,D&#39;\}\)</span> untuk himpunan kedelapan gerakan persegi. <span class="math display">\[\begin{array}{c|cccccccc}
+ &amp; R_0 &amp; R_{90} &amp; R_{180} &amp; R_{270} &amp; H &amp; V &amp; D &amp; D&#39; \\ \hline
+        R_0 &amp; R_0 &amp; R_{90} &amp; R_{180} &amp; R_{270} &amp; H &amp; V &amp; D &amp; D&#39; \\
+        R_{90} &amp; R_{90} &amp; R_{180} &amp; R_{270} &amp; R_0 &amp; D&#39; &amp; D &amp; H &amp; V \\
+        R_{180} &amp; R_{180} &amp; R_{270} &amp; R_0 &amp; R_{90} &amp; V &amp; H &amp; D&#39; &amp; D \\
+        R_{270} &amp; R_{270} &amp; R_0 &amp; R_{90} &amp; R_{180} &amp; D &amp; D&#39; &amp; V &amp; H \\
+        H &amp; H &amp; \textcolor{#A4161A}{\mathbf{D}} &amp; V &amp; D&#39; &amp; R_0 &amp; R_{180} &amp; R_{90} &amp; R_{270} \\
+        V &amp; V &amp; D&#39; &amp; H &amp; D &amp; R_{180} &amp; R_0 &amp; R_{270} &amp; R_{90} \\
+        D &amp; D &amp; V &amp; D&#39; &amp; H &amp; R_{270} &amp; R_{90} &amp; R_0 &amp; R_{180} \\
+        D&#39; &amp; D&#39; &amp; H &amp; D &amp; V &amp; R_{90} &amp; R_{270} &amp; R_{180} &amp; R_0 \\
+        \end{array}\]</span> Isi pada baris <span class="math inline">\(a\)</span> dan kolom <span class="math inline">\(b\)</span> adalah <span class="math inline">\(ab\)</span>. Tabel seperti ini disebut <em>tabel Cayley</em>.</p>
+<ul>
+<li><p>Dua gerakan yang digabungkan selalu menghasilkan <strong>satu</strong> gerakan yang juga di <span class="math inline">\(D_4\)</span>. Aturan seperti ini disebut <strong>operasi biner</strong>.</p></li>
+<li><p>Urutannya berpengaruh: <span class="math inline">\(HD=R_{90}\)</span>, tetapi <span class="math inline">\(DH=R_{270}\)</span>.</p></li>
+</ul>
+<h3>Grup Dihedral</h3>
+<p>Cara yang sama berlaku untuk segitiga sama sisi, segi lima beraturan, dan segi-<span class="math inline">\(n\)</span> beraturan.</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Grup Dihedral)</p><p>Untuk <span class="math inline">\(n\ge3\)</span>, grup semua gerakan yang mengembalikan segi-<span class="math inline">\(n\)</span> beraturan ke tempatnya, dengan operasi komposisi, disebut <em>grup dihedral berorde <span class="math inline">\(2n\)</span></em> dan ditulis <span class="math inline">\(D_n\)</span>. Unsurnya terdiri dari <span class="math inline">\(n\)</span> rotasi dan <span class="math inline">\(n\)</span> pencerminan.</p>
+</div>
+<p>Misalkan <span class="math inline">\(R=R_{360/n}\)</span> dan <span class="math inline">\(F\)</span> sembarang pencerminan. Maka <span class="math display">\[D_n=\{R_0,R,R^2,\dots,R^{n-1},\;F,RF,R^2F,\dots,R^{n-1}F\},\qquad R^n=F^2=(RF)^2=R_0.\]</span> Pada <span class="math inline">\(D_4\)</span> dengan <span class="math inline">\(R=R_{90}\)</span> dan <span class="math inline">\(F=H\)</span>: <span class="math inline">\(\;RF=D&#39;\)</span>, <span class="math inline">\(\;R^2F=V\)</span>, dan <span class="math inline">\(R^3F=D\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p><span class="math inline">\(D_3\)</span> adalah grup simetri segitiga sama sisi. Misalkan <span class="math inline">\(R=R_{120}\)</span> dan <span class="math inline">\(F\)</span> pencerminan terhadap sumbu tegak. Tuliskan unsur-unsurnya dan buat tabel Cayley-nya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><img class="tz" width="112" src="../fig/paa01-004.svg" alt="Ilustrasi" loading="lazy"><br />
+Dari <span class="math inline">\((RF)^2=R_0\)</span> diperoleh<br />
+<span class="math inline">\(FR=R^{-1}F=R^2F\)</span>.</p>
+<p><span class="math display">\[\begin{array}{c|cccccc}
+                    &amp; R_0 &amp; R &amp; R^2 &amp; F &amp; RF &amp; R^2F\\\hline
+                R_0   &amp; R_0 &amp; R &amp; R^2 &amp; F &amp; RF &amp; R^2F\\
+                R   &amp; R &amp; R^2 &amp; R_0 &amp; RF &amp; R^2F &amp; F\\
+                R^2 &amp; R^2 &amp; R_0 &amp; R &amp; R^2F &amp; F &amp; RF\\
+                F   &amp; F &amp; R^2F &amp; RF &amp; R_0 &amp; R^2 &amp; R\\
+                RF  &amp; RF &amp; F &amp; R^2F &amp; R &amp; R_0 &amp; R^2\\
+                R^2F&amp; R^2F &amp; RF &amp; F &amp; R^2 &amp; R &amp; R_0
+            \end{array}\]</span></p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Grup Simetri)</p><p><em>Simetri</em> suatu bangun datar <span class="math inline">\(F\)</span> adalah fungsi dari bidang ke dirinya sendiri yang memetakan <span class="math inline">\(F\)</span> tepat ke <span class="math inline">\(F\)</span> dan <strong>mempertahankan jarak</strong>. Himpunan semua simetri <span class="math inline">\(F\)</span> disebut <em>grup simetri</em> <span class="math inline">\(F\)</span>.</p>
+</div>
+<ul>
+<li><p>Rotasi, translasi, dan pencerminan mempertahankan jarak.</p></li>
+<li><p>Bintang bersudut lima dan bintang laut: <span class="math inline">\(D_5\)</span>. Molekul amonia (<span class="math inline">\(\mathrm{NH_3}\)</span>): <span class="math inline">\(D_3\)</span>.</p></li>
+<li><p>Bangun yang simetrinya hanya rotasi <span class="math inline">\(0^\circ,\frac{360^\circ}{n},\dots,\frac{(n-1)360^\circ}{n}\)</span> mempunyai <em>grup rotasi siklik berorde <span class="math inline">\(n\)</span></em>, ditulis <span class="math inline">\(\langle R_{360/n}\rangle\)</span>. Lengkung baling-baling di samping merusak simetri pencerminannya.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="177" src="../fig/paa01-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h2 id="s-2">Definisi Grup</h2>
+<p class="lead">Grup adalah himpunan dengan satu operasi biner yang asosiatif, memiliki unsur identitas, dan setiap unsurnya memiliki invers.</p>
+<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3 (Operasi biner)</p>
+<p><b>Operasi biner</b> pada himpunan <span class="math inline">\(G\)</span> adalah fungsi yang memasangkan setiap pasangan terurut <span class="math inline">\((a,b)\)</span> di <span class="math inline">\(G\times G\)</span> dengan tepat satu unsur di <span class="math inline">\(G\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Penjumlahan, pengurangan, dan perkalian adalah operasi biner pada <span class="math inline">\(Z\)</span>. Pembagian <strong>bukan</strong> operasi biner pada <span class="math inline">\(Z\)</span>, karena <span class="math inline">\(1\div2\notin Z\)</span> dan pembagian dengan <span class="math inline">\(0\)</span> tidak terdefinisi.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Periksa apakah aturan berikut merupakan operasi biner pada himpunan yang diberikan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Himpunan</th>
+<th style="text-align: left;">Aturan</th>
+<th style="text-align: left;">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bilangan bulat positif</td>
+<td style="text-align: left;"><span class="math inline">\(a*b=a-b\)</span></td>
+<td style="text-align: left;"><strong>Bukan</strong>, karena <span class="math inline">\(1-2=-1\)</span> tidak positif</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Q\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a* b=\frac{a+b}{2}\)</span></td>
+<td style="text-align: left;">Ya, rata-rata dua bilangan rasional tetap rasional</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(M_2(\mathbf{R})\)</span></td>
+<td style="text-align: left;">perkalian matriks</td>
+<td style="text-align: left;">Ya, hasilnya matriks <span class="math inline">\(2\times2\)</span> yang tunggal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bilangan ganjil</td>
+<td style="text-align: left;">penjumlahan</td>
+<td style="text-align: left;"><strong>Bukan</strong>, karena <span class="math inline">\(1+3=4\)</span> genap</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a* b=a^b\)</span></td>
+<td style="text-align: left;"><strong>Bukan</strong>, karena <span class="math inline">\(2^{-1}=\frac12\notin Z\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</details>
+</div>
+<h3>Penjumlahan dan Perkalian Modulo \(n\)</h3>
+<p>Untuk bilangan bulat positif <span class="math inline">\(n\)</span> dan bilangan bulat <span class="math inline">\(a\)</span>, <span class="math inline">\(a\bmod n\)</span> adalah sisa pembagian <span class="math inline">\(a\)</span> oleh <span class="math inline">\(n\)</span>, yaitu <span class="math inline">\(r\)</span> yang memenuhi <span class="math inline">\(a=qn+r\)</span> dengan <span class="math inline">\(0\le r&lt;n\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-1-4">Definisi 1.4</p><p>Pada <span class="math inline">\(Z_n=\{0,1,\dots,n-1\}\)</span>, <em>penjumlahan modulo <span class="math inline">\(n\)</span></em> mengaitkan <span class="math inline">\((a,b)\)</span> dengan <span class="math inline">\((a+b)\bmod n\)</span>, dan <em>perkalian modulo <span class="math inline">\(n\)</span></em> mengaitkan <span class="math inline">\((a,b)\)</span> dengan <span class="math inline">\((ab)\bmod n\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Pada <span class="math inline">\(Z_{10}\)</span>: <span class="math inline">\(\;(7+8)\bmod10=5\)</span> karena <span class="math inline">\(15=1\cdot10+5\)</span>, dan <span class="math inline">\((7\cdot8)\bmod10=6\)</span> karena <span class="math inline">\(56=5\cdot10+6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Keduanya operasi biner pada <span class="math inline">\(Z_n\)</span>, karena sisa pembagian oleh <span class="math inline">\(n\)</span> selalu salah satu dari <span class="math inline">\(0,1,\dots,n-1\)</span>. Di <span class="math inline">\(Z_n\)</span>, hasil penjumlahan cukup ditulis <span class="math inline">\(a+b\)</span>. Contohnya, di <span class="math inline">\(Z_{10}\)</span> ditulis <span class="math inline">\(7+8=5\)</span>.</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-1-5">Definisi 1.5</p><p>Misalkan <span class="math inline">\(*\)</span> operasi biner pada <span class="math inline">\(G\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(*\)</span> <em>asosiatif</em> jika <span class="math inline">\((a* b)* c=a*(b* c)\)</span> untuk setiap <span class="math inline">\(a,b,c\in G\)</span>.</p></li>
+<li><p><span class="math inline">\(*\)</span> <em>komutatif</em> jika <span class="math inline">\(a* b=b* a\)</span> untuk setiap <span class="math inline">\(a,b\in G\)</span>.</p></li>
+<li><p><span class="math inline">\(e\in G\)</span> disebut <em>unsur identitas</em> jika <span class="math inline">\(a* e=a=e* a\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(e\)</span> unsur identitas, <span class="math inline">\(b\)</span> disebut <em>invers</em> dari <span class="math inline">\(a\)</span> jika <span class="math inline">\(a* b=e=b* a\)</span>.</p></li>
+</ol>
+</div>
+<ul>
+<li><p>Sifat 1 dan 2 cukup digugurkan dengan <strong>satu</strong> contoh. Pengurangan pada <span class="math inline">\(Z\)</span> tidak asosiatif, karena <span class="math inline">\((5-3)-1=1\)</span> sedangkan <span class="math inline">\(5-(3-1)=3\)</span>. Pengurangan juga tidak komutatif.</p></li>
+<li><p>Pada sifat 3, unsur <span class="math inline">\(e\)</span> yang sama harus berlaku untuk semua <span class="math inline">\(a\)</span>. Pada sifat 4, <span class="math inline">\(b\)</span> boleh berbeda untuk setiap <span class="math inline">\(a\)</span>.</p></li>
+</ul>
+<p>Syarat bahwa hasilnya berada di <span class="math inline">\(G\)</span> disebut sifat <b>ketertutupan</b>. Pengurangan merupakan operasi biner pada <span class="math inline">\(\mathbb Z\)</span> tetapi bukan pada himpunan bilangan asli, karena <span class="math inline">\(1-2\notin\mathbb N\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-1-6">Definisi 1.6 (Grup)</p>
+<p>Misalkan <span class="math inline">\(G\)</span> himpunan tak kosong dengan operasi biner yang ditulis sebagai perkalian <span class="math inline">\(ab\)</span>. Pasangan ini disebut <b>grup</b> jika ketiga sifat berikut dipenuhi.</p><ol><li><b>Asosiatif</b>: <span class="math inline">\((ab)c=a(bc)\)</span> untuk semua <span class="math inline">\(a,b,c\in G\)</span>.</li><li><b>Identitas</b>: terdapat <span class="math inline">\(e\in G\)</span> sehingga <span class="math inline">\(ae=ea=a\)</span> untuk semua <span class="math inline">\(a\in G\)</span>.</li><li><b>Invers</b>: untuk setiap <span class="math inline">\(a\in G\)</span> terdapat <span class="math inline">\(b\in G\)</span> sehingga <span class="math inline">\(ab=ba=e\)</span>.</li></ol>
+<p>Jika selain itu <span class="math inline">\(ab=ba\)</span> untuk semua <span class="math inline">\(a,b\in G\)</span>, grup tersebut disebut <b>abelian</b> atau komutatif. Grup yang tidak abelian disebut <b>nonabelian</b>.</p>
+</div>
+<h3>Sekilas Sejarah dan Grup Abelian</h3>
+<ul>
+<li><p>Istilah <em>grup</em> dipakai Galois sekitar tahun 1830 untuk himpunan fungsi satu-satu pada himpunan berhingga yang tertutup terhadap komposisi.</p></li>
+<li><p>Definisi modern diberikan oleh Heinrich Weber dan Walther von Dyck pada tahun 1882, tetapi baru diterima secara umum pada abad ke-20.</p></li>
+</ul>
+<p>Definisi grup <strong>tidak</strong> menuntut sifat komutatif. Nama <em>Abelian</em> berasal dari Niels Abel, matematikawan Norwegia.</p>
+<div class="box def"><p class="lb" id="definisi-1-7">Definisi 1.7 (Grup Abelian)</p><p>Grup <span class="math inline">\(G\)</span> disebut <em>grup Abelian</em> jika <span class="math inline">\(ab=ba\)</span> untuk setiap <span class="math inline">\(a,b\in G\)</span>. Grup disebut <em>tidak Abelian</em> jika ada <span class="math inline">\(a,b\in G\)</span> dengan <span class="math inline">\(ab\ne ba\)</span>.</p>
+</div>
+<p>Setiap kali bertemu grup baru, periksa dahulu apakah grup itu Abelian.</p>
+<p>Notasi perkalian dipakai untuk grup umum. Untuk grup yang operasinya penjumlahan, unsur identitas ditulis 0, invers <span class="math inline">\(a\)</span> ditulis <span class="math inline">\(-a\)</span>, dan <span class="math inline">\(a+a+\dots+a\)</span> (<span class="math inline">\(n\)</span> suku) ditulis <span class="math inline">\(na\)</span>. Notasi penjumlahan hanya dipakai untuk grup abelian.</p>
+<h2 id="s-3">Contoh-Contoh Grup</h2>
+<p class="lead">Grup muncul dalam bilangan, matriks, aritmetika modular, dan simetri.</p>
+<p>Contoh-contoh berikut akan dipakai berulang kali.</p>
+<ol><li><span class="math inline">\(\mathbb Z\)</span>, <span class="math inline">\(\mathbb Q\)</span>, <span class="math inline">\(\mathbb R\)</span>, dan <span class="math inline">\(\mathbb C\)</span> dengan penjumlahan adalah grup abelian dengan identitas 0.</li><li><span class="math inline">\(\mathbb Q^{\ast}=\mathbb Q\setminus\{0\}\)</span> dan <span class="math inline">\(\mathbb R^{\ast}=\mathbb R\setminus\{0\}\)</span> dengan perkalian adalah grup abelian dengan identitas 1. Himpunan <span class="math inline">\(\mathbb Z\setminus\{0\}\)</span> dengan perkalian bukan grup, karena 2 tidak memiliki invers bilangan bulat.</li><li><span class="math inline">\(\mathbb Z_n=\{0,1,\dots,n-1\}\)</span> dengan penjumlahan modulo <span class="math inline">\(n\)</span> adalah grup abelian. Invers <span class="math inline">\(j\neq0\)</span> adalah <span class="math inline">\(n-j\)</span>.</li><li><span class="math inline">\(U(n)\)</span>, himpunan bilangan bulat positif yang kurang dari <span class="math inline">\(n\)</span> dan relatif prima terhadap <span class="math inline">\(n\)</span>, dengan perkalian modulo <span class="math inline">\(n\)</span>, adalah grup abelian. Misalnya <span class="math inline">\(U(10)=\{1,3,7,9\}\)</span> dengan <span class="math inline">\(3\cdot7=21\equiv1\)</span>, sehingga <span class="math inline">\(3^{-1}=7\)</span>.</li><li><span class="math inline">\(GL(2,\mathbb R)\)</span>, himpunan matriks <span class="math inline">\(2\times2\)</span> real yang determinannya tidak nol, dengan perkalian matriks, adalah grup nonabelian. Invers <span class="math inline">\(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span> adalah <span class="math inline">\(\dfrac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\)</span>. Himpunan matriks yang determinannya 1 juga grup, ditulis <span class="math inline">\(SL(2,\mathbb R)\)</span>.</li><li>Himpunan matriks <span class="math inline">\(2\times2\)</span> real dengan penjumlahan matriks adalah grup abelian, ditulis <span class="math inline">\(M_2(\mathbb R)\)</span>.</li><li><span class="math inline">\(D_n\)</span> dengan komposisi adalah grup nonabelian berorde <span class="math inline">\(2n\)</span>.</li></ol>
+<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
+<ul>
+<li><p><span class="math inline">\(Z\)</span>, <span class="math inline">\(Q\)</span>, dan <span class="math inline">\(\mathbf{R}\)</span> grup Abelian terhadap <strong>penjumlahan</strong>. Identitasnya <span class="math inline">\(0\)</span> dan invers dari <span class="math inline">\(a\)</span> adalah <span class="math inline">\(-a\)</span>.</p></li>
+<li><p><span class="math inline">\(Q^+\)</span>, <span class="math inline">\(\mathbf{R}^+\)</span>, <span class="math inline">\(Q^*=Q\setminus\{0\}\)</span>, dan <span class="math inline">\(\mathbf{R}^*=\mathbf{R}\setminus\{0\}\)</span> grup Abelian terhadap <strong>perkalian</strong>. Identitasnya <span class="math inline">\(1\)</span> dan invers dari <span class="math inline">\(a\)</span> adalah <span class="math inline">\(\frac1a\)</span>.</p></li>
+</ul>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6 (Bukan Grup)</p>
+<ul>
+<li><p><span class="math inline">\(Z\)</span> terhadap perkalian: tidak ada bilangan bulat <span class="math inline">\(b\)</span> dengan <span class="math inline">\(5b=1\)</span>.</p></li>
+<li><p><span class="math inline">\(Z\)</span> terhadap pengurangan: operasinya tidak asosiatif.</p></li>
+<li><p><span class="math inline">\(Q\)</span> dan <span class="math inline">\(\mathbf{R}\)</span> terhadap perkalian: <span class="math inline">\(0\)</span> tidak mempunyai invers.</p></li>
+<li><p>Bilangan irasional positif bersama <span class="math inline">\(1\)</span> terhadap perkalian: <span class="math inline">\(\sqrt2\cdot\sqrt2=2\)</span> tidak termuat, jadi <strong>tidak tertutup</strong>.</p></li>
+</ul>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p>
+<p><span class="math inline">\(\{1,-1\}\)</span> dan <span class="math inline">\(G=\{1,-1,i,-i\}\)</span>, dengan <span class="math inline">\(i^2=-1\)</span>, merupakan grup terhadap perkalian.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                \cdot &amp; 1 &amp; -1 &amp; i &amp; -i\\\hline
+                1 &amp; 1 &amp; -1 &amp; i &amp; -i\\
+                -1 &amp; -1 &amp; 1 &amp; -i &amp; i\\
+                i &amp; i &amp; -i &amp; -1 &amp; 1\\
+                -i &amp; -i &amp; i &amp; 1 &amp; -1
+            \end{array}\]</span></p>
+<ul>
+<li><p>Isi tabel hanya <span class="math inline">\(1,-1,i,-i\)</span>, jadi <strong>tertutup</strong>.</p></li>
+<li><p>Perkalian bilangan kompleks <strong>asosiatif</strong>.</p></li>
+<li><p><strong>Identitas</strong>: <span class="math inline">\(1\)</span>.</p></li>
+<li><p><strong>Invers</strong>: <span class="math inline">\(1\)</span> dan <span class="math inline">\(-1\)</span> invers dari dirinya sendiri, sedangkan <span class="math inline">\(i\)</span> dan <span class="math inline">\(-i\)</span> saling invers karena <span class="math inline">\(i(-i)=1\)</span>.</p></li>
+<li><p>Tabelnya simetris terhadap diagonal, jadi <span class="math inline">\(G\)</span> <strong>Abelian</strong>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p>
+<p>Untuk <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(Z_n=\{0,1,\dots,n-1\}\)</span> merupakan grup Abelian terhadap penjumlahan modulo <span class="math inline">\(n\)</span>. Identitasnya <span class="math inline">\(0\)</span>, dan invers dari <span class="math inline">\(j\ne0\)</span> adalah <span class="math inline">\(n-j\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                + &amp; 0 &amp; 1 &amp; 2 &amp; 3\\\hline
+                0 &amp; 0 &amp; 1 &amp; 2 &amp; 3\\
+                1 &amp; 1 &amp; 2 &amp; 3 &amp; 0\\
+                2 &amp; 2 &amp; 3 &amp; 0 &amp; 1\\
+                3 &amp; 3 &amp; 0 &amp; 1 &amp; 2
+            \end{array}\]</span></p>
+<p>Di <span class="math inline">\(Z_4\)</span>: <span class="math inline">\(\;-1=3\)</span>, <span class="math inline">\(\;-2=2\)</span>, dan <span class="math inline">\(-3=1\)</span>.</p>
+<p>Di <span class="math inline">\(Z_{12}\)</span>, yang bekerja seperti jam dinding, <span class="math inline">\(9+5=2\)</span> dan <span class="math inline">\(-5=7\)</span>.</p>
+<p>Grup ini disebut <em>grup bilangan bulat modulo <span class="math inline">\(n\)</span></em>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9 (Bukan Grup)</p>
+<p>Untuk <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(Z_n\)</span> terhadap perkalian modulo <span class="math inline">\(n\)</span> bukan grup, karena <span class="math inline">\(0\)</span> tidak mempunyai invers. Pada <span class="math inline">\(Z_4\)</span>, unsur <span class="math inline">\(2\)</span> juga tidak mempunyai invers: <span class="math inline">\(2a\bmod4\)</span> selalu <span class="math inline">\(0\)</span> atau <span class="math inline">\(2\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-10">Contoh 1.10</p>
+<p>Untuk <span class="math inline">\(n&gt;1\)</span>, himpunan <span class="math inline">\(\{1,2,\dots,n-1\}\)</span> merupakan grup terhadap perkalian modulo <span class="math inline">\(n\)</span> <strong>jika dan hanya jika</strong> <span class="math inline">\(n\)</span> prima.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Jika <span class="math inline">\(n=ab\)</span> dengan <span class="math inline">\(1&lt;a,b&lt;n\)</span>, maka <span class="math inline">\(ab\bmod n=0\)</span>. Himpunannya tidak tertutup.</p></li>
+<li><p>Jika <span class="math inline">\(n\)</span> prima dan <span class="math inline">\(1\le a&lt;n\)</span>, maka <span class="math inline">\(\gcd(a,n)=1\)</span>. Jadi, ada bilangan bulat <span class="math inline">\(s,t\)</span> dengan <span class="math inline">\(as+nt=1\)</span>, sehingga <span class="math inline">\(s\bmod n\)</span> invers dari <span class="math inline">\(a\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-11">Contoh 1.11 (L. Euler, 1761)</p>
+<p>Untuk <span class="math inline">\(n&gt;1\)</span>, himpunan <span class="math display">\[U(n)=\{k\mid 1\le k&lt;n,\;\gcd(k,n)=1\}\]</span> merupakan grup Abelian terhadap perkalian modulo <span class="math inline">\(n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                \bmod10 &amp; 1 &amp; 3 &amp; 7 &amp; 9\\\hline
+                1 &amp; 1 &amp; 3 &amp; 7 &amp; 9\\
+                3 &amp; 3 &amp; 9 &amp; 1 &amp; 7\\
+                7 &amp; 7 &amp; 1 &amp; 9 &amp; 3\\
+                9 &amp; 9 &amp; 7 &amp; 3 &amp; 1
+            \end{array}\]</span></p>
+<ul>
+<li><p>Bilangan <span class="math inline">\(a\)</span> mempunyai invers perkalian modulo <span class="math inline">\(n\)</span> jika dan hanya jika <span class="math inline">\(\gcd(a,n)=1\)</span>. Itulah sebabnya hanya bilangan yang relatif prima dengan <span class="math inline">\(n\)</span> yang diambil.</p></li>
+<li><p><span class="math inline">\(U(10)=\{1,3,7,9\}\)</span>. Di sini <span class="math inline">\(3^{-1}=7\)</span> karena <span class="math inline">\(21\bmod10=1\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(p\)</span> prima, <span class="math inline">\(U(p)=\{1,2,\dots,p-1\}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-12">Contoh 1.12</p>
+<p><span class="math inline">\(\mathbf{R}^n=\{(a_1,a_2,\dots,a_n)\mid a_1,a_2,\dots,a_n\in\mathbf{R}\}\)</span> grup Abelian terhadap penjumlahan vektor <span class="math display">\[(a_1,a_2,\dots,a_n)+(b_1,b_2,\dots,b_n)=(a_1+b_1,\,a_2+b_2,\dots,a_n+b_n).\]</span> Identitasnya <span class="math inline">\((0,0,\dots,0)\)</span>, dan invers dari <span class="math inline">\((a_1,a_2,\dots,a_n)\)</span> adalah <span class="math inline">\((-a_1,-a_2,\dots,-a_n)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-13">Contoh 1.13</p>
+<p>Himpunan semua matriks <span class="math inline">\(2\times2\)</span> berentri real grup Abelian terhadap penjumlahan matriks. Identitasnya <span class="math inline">\(\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\)</span>, dan invers dari <span class="math inline">\(\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\)</span> adalah <span class="math inline">\(\begin{bmatrix}-a&amp;-b\\-c&amp;-d\end{bmatrix}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Terhadap <strong>perkalian</strong>, himpunan matriks itu <strong>bukan</strong> grup, karena matriks berdeterminan <span class="math inline">\(0\)</span> tidak mempunyai invers.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-14">Contoh 1.14</p>
+<p>Himpunan <span class="math inline">\(GL(2,\mathbf{R})=\left\{\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\;\middle|\;a,b,c,d\in\mathbf{R},\;ad-bc\ne0\right\}\)</span> merupakan grup <strong>tidak Abelian</strong> terhadap perkalian matriks.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><strong>Tertutup</strong>: <span class="math inline">\(\det(AB)=\det(A)\det(B)\ne0\)</span> jika <span class="math inline">\(\det(A)\ne0\)</span> dan <span class="math inline">\(\det(B)\ne0\)</span>.</p></li>
+<li><p><strong>Asosiatif</strong>: perkalian matriks selalu asosiatif.</p></li>
+<li><p><strong>Identitas</strong>: <span class="math inline">\(I=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\)</span>.</p></li>
+<li><p><strong>Invers</strong>: <span class="math display">\[\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\left[\begin{array}{rr}d&amp;-b\\-c&amp;a\end{array}\right]\]</span>, dan <span class="math inline">\(\det(A^{-1})=\frac{1}{\det(A)}\ne0\)</span>.</p></li>
+<li><p><strong>Tidak Abelian</strong>: <span class="math inline">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix}\)</span>, tetapi <span class="math inline">\(\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}=\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-15">Contoh 1.15</p>
+<p>Misalkan <span class="math inline">\(F\)</span> salah satu dari <span class="math inline">\(Q\)</span>, <span class="math inline">\(\mathbf{R}\)</span>, <span class="math inline">\(\mathbf{C}\)</span>, atau <span class="math inline">\(Z_p\)</span> dengan <span class="math inline">\(p\)</span> prima. Himpunan <span class="math inline">\(SL(2,F)\)</span> semua matriks <span class="math inline">\(2\times2\)</span> atas <span class="math inline">\(F\)</span> yang berdeterminan <span class="math inline">\(1\)</span> merupakan grup tidak Abelian terhadap perkalian matriks, yang disebut <em>grup linear khusus</em>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><strong>Tertutup</strong>: jika <span class="math inline">\(\det(A)=\det(B)=1\)</span>, maka <span class="math inline">\(\det(AB)=1\cdot1=1\)</span>.</p></li>
+<li><p><strong>Invers</strong>: karena <span class="math inline">\(ad-bc=1\)</span>, <span class="math display">\[\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\left[\begin{array}{rr}d&amp;-b\\-c&amp;a\end{array}\right]\]</span>, yang juga berdeterminan <span class="math inline">\(1\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(F=Z_p\)</span>, semua perhitungan dilakukan modulo <span class="math inline">\(p\)</span>. Contohnya, <span class="math inline">\(A=\begin{bmatrix}3&amp;4\\4&amp;4\end{bmatrix}\in SL(2,Z_5)\)</span>, karena <span class="math inline">\(\det(A)=12-16=-4\)</span> dan <span class="math inline">\(-4\bmod5=1\)</span>. Inversnya <span class="math display">\[A^{-1}=\left[\begin{array}{rr}4&amp;-4\\-4&amp;3\end{array}\right]=\begin{bmatrix}4&amp;1\\1&amp;3\end{bmatrix}\]</span> (modulo <span class="math inline">\(5\)</span>).</p></li>
+</ul>
+<p>Untuk <span class="math inline">\(F=Q,\mathbf{R},\mathbf{C}\)</span>, atau <span class="math inline">\(Z_p\)</span>, himpunan <span class="math inline">\(GL(2,F)\)</span> semua matriks <span class="math inline">\(2\times2\)</span> atas <span class="math inline">\(F\)</span> dengan determinan <strong>tak nol</strong> merupakan grup tidak Abelian. Secara umum, <span class="math inline">\(GL(n,F)\)</span> disebut <em>grup linear umum</em>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-16">Contoh 1.16</p>
+<p>Tentukan invers dari <span class="math inline">\(A=\begin{bmatrix}4&amp;5\\6&amp;3\end{bmatrix}\)</span> di <span class="math inline">\(GL(2,Z_7)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Membagi dengan <span class="math inline">\(ad-bc\)</span> berarti <strong>mengalikan dengan inversnya</strong> modulo <span class="math inline">\(7\)</span>. Di sini <span class="math inline">\(\det(A)=12-30=-18\equiv3\)</span>, dan <span class="math inline">\(3^{-1}=5\)</span> karena <span class="math inline">\(3\cdot5=15\equiv1\)</span>.</p></li>
+<li><p>Karena <span class="math inline">\(-5\equiv2\)</span> dan <span class="math inline">\(-6\equiv1\)</span>, <span class="math inline">\(\;A^{-1}=5\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix}=\begin{bmatrix}15&amp;10\\5&amp;20\end{bmatrix}\equiv\begin{bmatrix}1&amp;3\\5&amp;6\end{bmatrix}\pmod7\)</span>.</p></li>
+<li><p>Periksa: <span class="math inline">\(\begin{bmatrix}4&amp;5\\6&amp;3\end{bmatrix}\begin{bmatrix}1&amp;3\\5&amp;6\end{bmatrix}=\begin{bmatrix}29&amp;42\\21&amp;36\end{bmatrix}\equiv\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\pmod7\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-17">Contoh 1.17</p>
+<p><span class="math inline">\(\mathbf{C}=\{a+bi\mid a,b\in\mathbf{R}\}\)</span>, dengan <span class="math inline">\(i^2=-1\)</span>, merupakan grup terhadap penjumlahan. Invers dari <span class="math inline">\(a+bi\)</span> adalah <span class="math inline">\(-a-bi\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-18">Contoh 1.18</p>
+<p><span class="math inline">\(\mathbf{C}^*=\mathbf{C}\setminus\{0\}\)</span> merupakan grup terhadap perkalian <span class="math inline">\((a+bi)(c+di)=(ac-bd)+(ad+bc)i\)</span>. Inversnya diperoleh dengan mengalikan sekawannya: <span class="math display">\[(a+bi)^{-1}=\frac{1}{a+bi}\cdot\frac{a-bi}{a-bi}=\frac{a}{a^2+b^2}-\frac{b}{a^2+b^2}\,i.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Contohnya, <span class="math inline">\((3+4i)^{-1}=\frac{3}{25}-\frac{4}{25}i\)</span>. Periksa: <span class="math inline">\((3+4i)\left(\frac{3}{25}-\frac{4}{25}i\right)=\frac{9+16}{25}+\frac{12-12}{25}i=1\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-19">Contoh 1.19</p>
+<p>Untuk <span class="math inline">\(n\ge1\)</span>, himpunan akar kompleks dari <span class="math inline">\(x^n=1\)</span>, yaitu <span class="math display">\[\left\{\cos\tfrac{k\cdot360^\circ}{n}+i\sin\tfrac{k\cdot360^\circ}{n}\;\middle|\;k=0,1,\dots,n-1\right\},\]</span> merupakan grup Abelian terhadap perkalian.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Tertutup: jika <span class="math inline">\(x^n=1\)</span> dan <span class="math inline">\(y^n=1\)</span>, maka <span class="math inline">\((xy)^n=x^ny^n=1\)</span>. Invers dari <span class="math inline">\(x\)</span> juga akar, karena <span class="math inline">\((x^{-1})^n=1\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(n=4\)</span> diperoleh <span class="math inline">\(\{1,i,-1,-i\}\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(n=6\)</span>, keenam akar berjarak <span class="math inline">\(60^\circ\)</span> pada lingkaran satuan. Akar pertamanya <span class="math inline">\(\frac12+\frac{\sqrt3}{2}i\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="184" src="../fig/paa01-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-20">Contoh 1.20</p>
+<p>Himpunan delapan gerakan persegi, <span class="math inline">\(D_4\)</span>, grup <strong>tidak Abelian</strong> terhadap komposisi.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><strong>Tertutup</strong>: semua isi tabel Cayley-nya termuat di <span class="math inline">\(D_4\)</span>.</p></li>
+<li><p><strong>Asosiatif</strong>: tidak perlu memeriksa <span class="math inline">\(8^3=512\)</span> pilihan. Unsur <span class="math inline">\(D_4\)</span> adalah fungsi, dan komposisi fungsi selalu asosiatif.</p></li>
+<li><p><strong>Identitas</strong>: <span class="math inline">\(AR_0=R_0A=A\)</span> untuk setiap <span class="math inline">\(A\in D_4\)</span>.</p></li>
+<li><p><strong>Invers</strong>: <span class="math inline">\(R_{90}\)</span> dan <span class="math inline">\(R_{270}\)</span> saling invers. Unsur lainnya invers dari dirinya sendiri.</p></li>
+<li><p><strong>Tidak Abelian</strong>: <span class="math inline">\(HD=R_{90}\ne R_{270}=DH\)</span>. Sesama rotasi komutatif, karena sudutnya tinggal dijumlahkan.</p></li>
+</ul>
+<p>Grup ini disebut <em>grup dihedral berorde <span class="math inline">\(8\)</span></em>, karena mempunyai <span class="math inline">\(8\)</span> unsur.</p>
+</details>
+</div>
+<h3>Membaca Tabel Cayley</h3>
+<p>Isi <em>tabel Cayley</em> pada baris <span class="math inline">\(a\)</span> dan kolom <span class="math inline">\(b\)</span> adalah <span class="math inline">\(ab\)</span>. Agar tabel menyatakan sebuah grup, syarat <strong>perlu</strong>-nya sebagai berikut.</p>
+<ol>
+<li><p>Ada baris dan kolom yang merupakan salinan baris kepala dan kolom kepala. Unsurnya adalah <strong>identitas</strong>.</p></li>
+<li><p>Setiap unsur muncul tepat satu kali pada setiap baris dan setiap kolom.</p></li>
+<li><p>Letak <span class="math inline">\(e\)</span> di dalam tabel simetris terhadap diagonal utama.</p></li>
+</ol>
+<p><span class="math display">\[\begin{array}{c|cccc}
+                  &amp; e &amp; a &amp; b &amp; c\\\hline
+                e &amp; \textcolor{#A4161A}{\mathbf{e}} &amp; a &amp; b &amp; c\\
+                a &amp; a &amp; b &amp; c &amp; \textcolor{#A4161A}{\mathbf{e}}\\
+                b &amp; b &amp; c &amp; \textcolor{#A4161A}{\mathbf{e}} &amp; a\\
+                c &amp; c &amp; \textcolor{#A4161A}{\mathbf{e}} &amp; a &amp; b
+            \end{array}\]</span></p>
+<ul>
+<li><p>Operasinya komutatif jika dan hanya jika tabel simetris terhadap diagonal utama.</p></li>
+<li><p>Ketiga syarat itu <strong>belum cukup</strong>. Sifat asosiatif tidak terlihat dari bentuk tabel dan tetap harus diperiksa.</p></li>
+</ul>
+<h3>Rangkuman Contoh Grup</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Grup</th>
+<th style="text-align: left;">Operasi</th>
+<th style="text-align: left;">Identitas</th>
+<th style="text-align: left;">Bentuk unsur</th>
+<th style="text-align: left;">Invers</th>
+<th style="text-align: center;">Abelian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Z\)</span></td>
+<td style="text-align: left;">penjumlahan</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-k\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Q^+\)</span></td>
+<td style="text-align: left;">perkalian</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac mn\)</span>, <span class="math inline">\(m,n&gt;0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac nm\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Z_n\)</span></td>
+<td style="text-align: left;">penjumlahan mod <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n-k\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^*\)</span></td>
+<td style="text-align: left;">perkalian</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x\ne0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac1x\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{C}^*\)</span></td>
+<td style="text-align: left;">perkalian</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a+bi\ne0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{a-bi}{a^2+b^2}\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(U(n)\)</span></td>
+<td style="text-align: left;">perkalian mod <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span>, <span class="math inline">\(\gcd(k,n)=1\)</span></td>
+<td style="text-align: left;">solusi <span class="math inline">\(kx\bmod n=1\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{R}^n\)</span></td>
+<td style="text-align: left;">penjumlahan vektor</td>
+<td style="text-align: left;"><span class="math inline">\((0,\dots,0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((a_1,\dots,a_n)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-a_1,\dots,-a_n)\)</span></td>
+<td style="text-align: center;">Ya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(GL(2,F)\)</span></td>
+<td style="text-align: left;">perkalian matriks</td>
+<td style="text-align: left;"><span class="math inline">\(I\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(ad-bc\ne0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{ad-bc}\left[\begin{smallmatrix}d&amp;-b\\-c&amp;a\end{smallmatrix}\right]\)</span></td>
+<td style="text-align: center;">Tidak</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(SL(2,F)\)</span></td>
+<td style="text-align: left;">perkalian matriks</td>
+<td style="text-align: left;"><span class="math inline">\(I\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(ad-bc=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{smallmatrix}d&amp;-b\\-c&amp;a\end{smallmatrix}\right]\)</span></td>
+<td style="text-align: center;">Tidak</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(D_n\)</span></td>
+<td style="text-align: left;">komposisi</td>
+<td style="text-align: left;"><span class="math inline">\(R_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_\alpha\)</span> atau cermin <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_{360-\alpha}\)</span> atau <span class="math inline">\(L\)</span></td>
+<td style="text-align: center;">Tidak</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Di sini <span class="math inline">\(F\)</span> salah satu dari <span class="math inline">\(Q\)</span>, <span class="math inline">\(\mathbf{R}\)</span>, <span class="math inline">\(\mathbf{C}\)</span>, atau <span class="math inline">\(Z_p\)</span> dengan <span class="math inline">\(p\)</span> prima.</p>
+<div class="box ex"><p class="lb" id="contoh-1-21">Contoh 1.21</p>
+<p>Buktikan bahwa <span class="math inline">\(Z\)</span> dengan operasi <span class="math inline">\(a* b=a+b-1\)</span> merupakan grup Abelian.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<div class="box pf-b"><p><i>Bukti.</i></p>
+<ol>
+<li><p><strong>Tertutup</strong>. Untuk <span class="math inline">\(a,b\in Z\)</span>, <span class="math inline">\(a+b-1\)</span> bilangan bulat, jadi <span class="math inline">\(a* b\in Z\)</span>.</p></li>
+<li><p><strong>Asosiatif</strong>. <span class="math inline">\((a* b)* c=a+b+c-2=a*(b* c)\)</span> untuk setiap <span class="math inline">\(a,b,c\in Z\)</span>.</p></li>
+<li><p><strong>Identitas</strong>. Pilih <span class="math inline">\(e=1\in Z\)</span>. Maka <span class="math inline">\(a*1=a+1-1=a\)</span> dan <span class="math inline">\(1* a=1+a-1=a\)</span>.</p></li>
+<li><p><strong>Invers</strong>. Ambil <span class="math inline">\(a\in Z\)</span> dan pilih <span class="math inline">\(a^{-1}=2-a\in Z\)</span>. Maka <span class="math inline">\(a*(2-a)=a+2-a-1=1\)</span> dan <span class="math inline">\((2-a)* a=1\)</span>.</p></li>
+</ol>
+<p>Selain itu, <span class="math inline">\(a* b=a+b-1=b+a-1=b* a\)</span>. Jadi, <span class="math inline">\(Z\)</span> dengan operasi <span class="math inline">\(*\)</span> merupakan grup Abelian.</p>
+</div>
+<p>Perhatikan bahwa identitasnya <span class="math inline">\(1\)</span>, bukan <span class="math inline">\(0\)</span>, dan invers dari <span class="math inline">\(a\)</span> bukan <span class="math inline">\(-a\)</span>.</p>
+</details>
+</div>
+<h2 id="s-4">Sifat-Sifat Dasar Grup</h2>
+<p class="lead">Ketiga aksioma grup sudah cukup untuk menurunkan sejumlah sifat yang berlaku di setiap grup.</p>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Ketunggalan identitas)</p>
+<p>Setiap grup memiliki tepat satu unsur identitas.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(e\)</span> dan <span class="math inline">\(e'\)</span> keduanya identitas. Karena <span class="math inline">\(e\)</span> identitas, <span class="math inline">\(ee'=e'\)</span>; karena <span class="math inline">\(e'\)</span> identitas, <span class="math inline">\(ee'=e\)</span>. Jadi <span class="math inline">\(e=e'\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Hukum kanselasi)</p>
+<p>Dalam grup <span class="math inline">\(G\)</span>, jika <span class="math inline">\(ba=ca\)</span> maka <span class="math inline">\(b=c\)</span>, dan jika <span class="math inline">\(ab=ac\)</span> maka <span class="math inline">\(b=c\)</span>.</p>
+</div>
+<h3>Perhatikan Sisi yang Dicoret</h3>
+<p>Hukum kanselasi hanya berlaku jika unsur yang dicoret berada di <strong>sisi yang sama</strong>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Kalikan kedua ruas <span class="math inline">\(ba=ca\)</span> dari kanan dengan <span class="math inline">\(a'\)</span>, invers <span class="math inline">\(a\)</span>: <span class="math inline">\((ba)a'=(ca)a'\)</span>. Dengan asosiativitas, <span class="math inline">\(b(aa')=c(aa')\)</span>, sehingga <span class="math inline">\(be=ce\)</span> dan <span class="math inline">\(b=c\)</span>. Kanselasi kiri dibuktikan serupa.</p>
+</div>
+<p>Akibat langsung hukum kanselasi: setiap baris dan setiap kolom tabel Cayley sebuah grup hingga memuat setiap unsur grup tepat satu kali.</p>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Ketunggalan invers)</p>
+<p>Setiap unsur <span class="math inline">\(a\)</span> dalam grup memiliki tepat satu invers, yang ditulis <span class="math inline">\(a^{-1}\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-22">Contoh 1.22</p>
+<p>Di <span class="math inline">\(D_4\)</span>, dari tabel Cayley diperoleh <span class="math inline">\(HR_{90}=D\)</span> dan <span class="math inline">\(R_{270}H=D\)</span>. Jadi, <span class="math display">\[HR_{90}=R_{270}H,\qquad\text{padahal}\qquad R_{90}\ne R_{270}.\]</span> <span class="math inline">\(H\)</span> berada di kiri pada satu ruas dan di kanan pada ruas lain, sehingga tidak boleh dicoret.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-23">Contoh 1.23</p>
+<p>Kanselasi dapat gagal jika himpunannya bukan grup. Di <span class="math inline">\(Z_6\)</span> dengan perkalian modulo <span class="math inline">\(6\)</span>, <span class="math display">\[2\cdot1\bmod6=2=2\cdot4\bmod6,\qquad\text{padahal}\qquad 1\ne4.\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-1-1">Akibat 1.1</p><p>Pada tabel Cayley suatu grup berhingga, setiap unsur grup muncul tepat satu kali pada setiap baris dan setiap kolom.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Perhatikan baris <span class="math inline">\(a\)</span>, yang berisi <span class="math inline">\(ax\)</span> untuk semua <span class="math inline">\(x\in G\)</span>.</p>
+<ul>
+<li><p><strong>Tidak ada yang berulang</strong>. Jika <span class="math inline">\(ax=ay\)</span>, maka <span class="math inline">\(x=y\)</span> menurut <a class="xr" href="aa-grup.html#teorema-1-2" title="Teorema 1.2, Aljabar Abstrak I, Bab 1: Grup">hukum kanselasi</a>.</p></li>
+<li><p><strong>Tidak ada yang tertinggal</strong>. Untuk <span class="math inline">\(g\in G\)</span>, pilih <span class="math inline">\(x=a^{-1}g\)</span>. Maka <span class="math inline">\(ax=a(a^{-1}g)=g\)</span>.</p></li>
+</ul>
+<p>Untuk kolom, buktinya serupa dengan kanselasi dari kanan.</p>
+</div>
+<p>Tabel dengan sifat ini disebut <em>bujur sangkar Latin</em>. Sifat ini memudahkan kita melengkapi tabel Cayley yang belum penuh.</p>
+<div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4</p><p>Misalkan <span class="math inline">\(G\)</span> grup dan <span class="math inline">\(a,b\in G\)</span>. Persamaan <span class="math inline">\(ax=b\)</span> mempunyai <strong>tepat satu</strong> solusi di <span class="math inline">\(G\)</span>, yaitu <span class="math inline">\(x=a^{-1}b\)</span>. Persamaan <span class="math inline">\(ya=b\)</span> juga mempunyai tepat satu solusi, yaitu <span class="math inline">\(y=ba^{-1}\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> <em>Ada</em>: <span class="math inline">\(a(a^{-1}b)=(aa^{-1})b=eb=b\)</span>, jadi <span class="math inline">\(x=a^{-1}b\)</span> solusi. <em>Tunggal</em>: jika <span class="math inline">\(ax_1=b=ax_2\)</span>, maka <span class="math inline">\(x_1=x_2\)</span> menurut <a class="xr" href="aa-grup.html#teorema-1-2" title="Teorema 1.2, Aljabar Abstrak I, Bab 1: Grup">hukum kanselasi</a>. Bukti untuk <span class="math inline">\(ya=b\)</span> serupa.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(b\)</span> dan <span class="math inline">\(c\)</span> keduanya invers <span class="math inline">\(a\)</span>. Maka <span class="math inline">\(ab=e=ac\)</span>, dan menurut hukum kanselasi <span class="math inline">\(b=c\)</span>.</p>
+</div>
+<p>Untuk bilangan bulat positif <span class="math inline">\(n\)</span>, didefinisikan <span class="math inline">\(a^n=aa\cdots a\)</span> (<span class="math inline">\(n\)</span> faktor), <span class="math inline">\(a^0=e\)</span>, dan <span class="math inline">\(a^{-n}=(a^{-1})^n\)</span>. Dengan definisi ini, hukum eksponen <span class="math inline">\(a^ma^n=a^{m+n}\)</span> dan <span class="math inline">\((a^m)^n=a^{mn}\)</span> berlaku untuk semua bilangan bulat <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>. Namun <span class="math inline">\((ab)^n=a^nb^n\)</span> secara umum hanya berlaku pada grup abelian.</p>
+<h3>Pangkat Bulat</h3>
+<p>Untuk <span class="math inline">\(g\in G\)</span> dan bilangan bulat positif <span class="math inline">\(n\)</span>, didefinisikan <span class="math display">\[g^n=\underbrace{gg\cdots g}_{n\text{ faktor}},\qquad g^0=e,\qquad g^{-n}=(g^{-1})^n=\underbrace{g^{-1}g^{-1}\cdots g^{-1}}_{n\text{ faktor}}.\]</span></p>
+<div class="box thm"><p class="lb" id="proposisi-1-1">Proposisi 1.1 (Aturan Pangkat)</p><p>Misalkan <span class="math inline">\(G\)</span> grup, <span class="math inline">\(g\in G\)</span>, dan <span class="math inline">\(m,n\in Z\)</span>. Maka <span class="math display">\[g^mg^n=g^{m+n},\qquad (g^m)^n=g^{mn},\qquad g^{-n}=(g^{-1})^n=(g^n)^{-1}.\]</span></p>
+</div>
+<div class="box cat"><p class="lb">Catatan 1.2</p>
+<ul>
+<li><p>Pangkat pecahan seperti <span class="math inline">\(g^{1/2}\)</span> tidak didefinisikan di grup sembarang.</p></li>
+<li><p>Secara umum <span class="math inline">\((ab)^n\ne a^nb^n\)</span>. Di <span class="math inline">\(D_4\)</span>, <span class="math inline">\((R_{90}H)^2=(D&#39;)^2=R_0\)</span>, tetapi <span class="math inline">\(R_{90}^2H^2=R_{180}R_0=R_{180}\)</span>.</p></li>
+</ul>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-5">Teorema 1.5 (Invers hasil kali)</p>
+<p>Untuk unsur <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> dalam grup, <span class="math inline">\((ab)^{-1}=b^{-1}a^{-1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\((ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=aea^{-1}=e\)</span>, dan dengan cara serupa <span class="math inline">\((b^{-1}a^{-1})(ab)=e\)</span>. Menurut ketunggalan invers, <span class="math inline">\((ab)^{-1}=b^{-1}a^{-1}\)</span>.</p>
+</div>
+<p>Urutan yang terbalik ini mudah dipahami dengan analogi sehari-hari: untuk membatalkan "memakai kaus kaki lalu sepatu", kita harus "melepas sepatu lalu kaus kaki".</p>
+<h3>Notasi Perkalian dan Notasi Penjumlahan</h3>
+<p>Sifat-sifat grup ditulis dengan notasi perkalian. Jika operasinya <span class="math inline">\(+\)</span>, notasinya harus diterjemahkan.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th colspan="2" style="text-align: left;">Grup perkalian</th>
+<th colspan="2" style="text-align: left;">Grup penjumlahan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Operasi</td>
+<td style="text-align: left;"><span class="math inline">\(ab\)</span></td>
+<td style="text-align: left;">hasil kali</td>
+<td style="text-align: left;"><span class="math inline">\(a+b\)</span></td>
+<td style="text-align: left;">jumlah</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Identitas</td>
+<td style="text-align: left;"><span class="math inline">\(e\)</span> atau <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">satuan</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">nol</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Invers</td>
+<td style="text-align: left;"><span class="math inline">\(a^{-1}\)</span></td>
+<td style="text-align: left;">invers perkalian</td>
+<td style="text-align: left;"><span class="math inline">\(-a\)</span></td>
+<td style="text-align: left;">invers penjumlahan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pangkat</td>
+<td style="text-align: left;"><span class="math inline">\(a^n\)</span></td>
+<td style="text-align: left;">pangkat dari <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(na\)</span></td>
+<td style="text-align: left;">kelipatan dari <span class="math inline">\(a\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gabungan</td>
+<td style="text-align: left;"><span class="math inline">\(ab^{-1}\)</span></td>
+<td style="text-align: left;">hasil bagi</td>
+<td style="text-align: left;"><span class="math inline">\(a-b\)</span></td>
+<td style="text-align: left;">selisih</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><span class="math inline">\(g^3\)</span> menjadi <span class="math inline">\(3g=g+g+g\)</span>, dan <span class="math inline">\(g^{-3}\)</span> menjadi <span class="math inline">\(-3g=(-g)+(-g)+(-g)\)</span>.</p></li>
+<li><p>Pada <span class="math inline">\(ng\)</span>, bilangan <span class="math inline">\(n\)</span> <strong>bukan</strong> unsur grup. <span class="math inline">\(ng\)</span> singkatan dari penjumlahan berulang.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-1-24">Contoh 1.24</p>
+<ul>
+<li><p>Di <span class="math inline">\(U(10)\)</span>, <span class="math inline">\(3x=9\)</span> mempunyai solusi tunggal <span class="math inline">\(x=3^{-1}\cdot9=7\cdot9\bmod10=3\)</span>.</p></li>
+<li><p>Pada <span class="math inline">\(\{0,1,2,3,4,5\}\)</span> dengan perkalian modulo <span class="math inline">\(6\)</span>, <span class="math inline">\(2x=4\)</span> mempunyai <strong>dua</strong> solusi, <span class="math inline">\(x=2\)</span> dan <span class="math inline">\(x=5\)</span>. Himpunan ini memang bukan grup terhadap perkalian modulo <span class="math inline">\(6\)</span>.</p></li>
+</ul>
+</div>
+<h2 id="s-5">Latihan</h2>
+<p class="lead">Sebanyak 58 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada bab yang bersesuaian di <i>Contemporary Abstract Algebra</i> karya Gallian. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Simetri dan grup dihedral</p><ol start="1"><li>Tuliskan semua simetri segitiga sama sisi dan susun tabel Cayley <span class="math inline">\(D_3\)</span>.</li><li>Di <span class="math inline">\(D_4\)</span>, hitung <span class="math inline">\(R_{90}H\)</span>, <span class="math inline">\(HR_{90}\)</span>, <span class="math inline">\(DV\)</span>, dan <span class="math inline">\(R_{270}D'R_{90}\)</span> dengan menelusuri posisi titik sudut persegi.</li><li>Tunjukkan bahwa di <span class="math inline">\(D_n\)</span> berlaku <span class="math inline">\(R^kF=FR^{-k}\)</span> untuk setiap bilangan bulat <span class="math inline">\(k\)</span>.</li><li>Tentukan banyaknya pencerminan dan rotasi di <span class="math inline">\(D_n\)</span>, lalu tunjukkan bahwa hasil kali dua pencerminan adalah rotasi.</li><li>Tentukan grup simetri sebuah persegi panjang yang bukan persegi, dan tentukan apakah grup itu abelian.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Memeriksa aksioma grup</p><ol start="6"><li>Periksa apakah <span class="math inline">\(\mathbb Z\)</span> dengan operasi <span class="math inline">\(a\ast b=a-b\)</span> merupakan grup.</li><li>Tunjukkan bahwa <span class="math inline">\(\{4,8,12,16\}\)</span> dengan perkalian modulo 20 adalah grup, dan tentukan identitasnya.</li><li>Periksa apakah himpunan bilangan rasional positif dengan operasi <span class="math inline">\(a\ast b=ab/2\)</span> merupakan grup.</li><li>Tunjukkan bahwa himpunan matriks <span class="math inline">\(\begin{pmatrix}1&amp;a\\0&amp;1\end{pmatrix}\)</span> dengan <span class="math inline">\(a\in\mathbb R\)</span> membentuk grup terhadap perkalian matriks, dan tentukan apakah grup ini abelian.</li><li>Jelaskan mengapa himpunan matriks <span class="math inline">\(2\times2\)</span> real dengan perkalian matriks bukan grup.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Grup <span class="math inline">\(\mathbb Z_n\)</span>, <span class="math inline">\(U(n)\)</span>, dan grup matriks</p><ol start="11"><li>Tuliskan unsur-unsur <span class="math inline">\(U(20)\)</span> dan tentukan invers setiap unsurnya.</li><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}3&amp;1\\4&amp;2\end{pmatrix}\)</span> di <span class="math inline">\(GL(2,\mathbb Z_{7})\)</span>.</li><li>Tentukan banyaknya unsur <span class="math inline">\(GL(2,\mathbb Z_2)\)</span> dan tuliskan semuanya.</li><li>Di <span class="math inline">\(\mathbb Z_{12}\)</span>, selesaikan persamaan <span class="math inline">\(x+7=3\)</span> dan <span class="math inline">\(3x=6\)</span>; jelaskan mengapa persamaan kedua tidak memiliki penyelesaian tunggal.</li><li>Tunjukkan bahwa <span class="math inline">\(U(n)\)</span> memang grup, dengan memakai fakta bahwa <span class="math inline">\(\gcd(a,n)=1\)</span> jika dan hanya jika ada bilangan bulat <span class="math inline">\(s,t\)</span> dengan <span class="math inline">\(as+nt=1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Sifat-sifat dasar grup</p><ol start="16"><li>Buktikan bahwa <span class="math inline">\((a^{-1})^{-1}=a\)</span> dan <span class="math inline">\((abc)^{-1}=c^{-1}b^{-1}a^{-1}\)</span> untuk unsur-unsur sebarang grup.</li><li>Buktikan bahwa grup <span class="math inline">\(G\)</span> abelian jika dan hanya jika <span class="math inline">\((ab)^{-1}=a^{-1}b^{-1}\)</span> untuk semua <span class="math inline">\(a,b\in G\)</span>.</li><li>Buktikan bahwa grup <span class="math inline">\(G\)</span> abelian jika dan hanya jika <span class="math inline">\((ab)^2=a^2b^2\)</span> untuk semua <span class="math inline">\(a,b\in G\)</span>.</li><li>Tunjukkan bahwa dalam tabel Cayley grup hingga, setiap unsur muncul tepat satu kali di setiap baris dan setiap kolom.</li><li>Misalkan <span class="math inline">\(G\)</span> grup hingga berorde genap. Tunjukkan bahwa ada <span class="math inline">\(a\neq e\)</span> di <span class="math inline">\(G\)</span> dengan <span class="math inline">\(a=a^{-1}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Operasi Biner</p>
+<ol start="21">
+<li><p>Himpunan mana yang tertutup terhadap operasi yang diberikan?</p>
+<p>(a) <span class="math inline">\(\{0,4,8,12\}\)</span>, penjumlahan mod <span class="math inline">\(16\)</span>     (b) <span class="math inline">\(\{0,4,8,12\}\)</span>, penjumlahan mod <span class="math inline">\(15\)</span><br />
+(c) <span class="math inline">\(\{1,4,7,13\}\)</span>, perkalian mod <span class="math inline">\(15\)</span>        (d) <span class="math inline">\(\{1,4,5,7\}\)</span>, perkalian mod <span class="math inline">\(9\)</span></p></li>
+<li><p>Tentukan invers dari: (a) <span class="math inline">\(13\)</span> di <span class="math inline">\(Z_{20}\)</span>; (b) <span class="math inline">\(13\)</span> di <span class="math inline">\(U(14)\)</span>; (c) <span class="math inline">\(n-1\)</span> di <span class="math inline">\(U(n)\)</span>, <span class="math inline">\(n&gt;2\)</span>; (d) <span class="math inline">\(3-2i\)</span> di <span class="math inline">\(\mathbf{C}^*\)</span>.</p></li>
+<li><p>Tabel berikut adalah tabel suatu grup. Lengkapilah isinya. <span class="math display">\[\footnotesize
+        \begin{array}{c|ccccc}
+              &amp; e &amp; a &amp; b &amp; c &amp; d\\\hline
+            e &amp; e &amp; - &amp; - &amp; - &amp; -\\
+            a &amp; - &amp; b &amp; - &amp; - &amp; e\\
+            b &amp; - &amp; c &amp; d &amp; e &amp; -\\
+            c &amp; - &amp; d &amp; - &amp; a &amp; b\\
+            d &amp; - &amp; - &amp; - &amp; - &amp; -
+        \end{array}\]</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 24–29: Membuktikan Grup (1/4)</p>
+<ol start="24">
+<li><p>Tentukan mana yang grup. Buktikan jawaban Anda.<br />
+</p>
+<p>(a) <span class="math inline">\(\{3k\mid k\in Z\}\)</span>, penjumlahan<br />
+(b) <span class="math inline">\(\{2k+1\mid k\in Z\}\)</span>, penjumlahan<br />
+(c) <span class="math inline">\(\{x\in\mathbf{R}\mid x\ge1\}\)</span>, perkalian</p>
+<p>(d) <span class="math inline">\(\{z\in\mathbf{C}\mid|z|=1\}\)</span>, perkalian<br />
+(e) <span class="math inline">\(Q^+\)</span> dengan <span class="math inline">\(a*b=\frac ab\)</span></p></li>
+<li><p>Pada <span class="math inline">\(S=\mathbf{R}\setminus\{-1\}\)</span> didefinisikan <span class="math inline">\(a*b=a+b+ab\)</span>. Buktikan bahwa <span class="math inline">\(S\)</span> grup Abelian.</p></li>
+<li><p>Pada <span class="math inline">\(Q^+\)</span> didefinisikan <span class="math inline">\(a*b=\frac{ab}{2}\)</span>. Buktikan bahwa <span class="math inline">\(Q^+\)</span> grup Abelian terhadap <span class="math inline">\(*\)</span>.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(\{a+b\sqrt2\mid a,b\in Q,\;a\text{ dan }b\text{ tidak keduanya }0\}\)</span> grup terhadap perkalian.</p></li>
+<li><p>Buktikan bahwa <span class="math inline">\(\{2^m3^n\mid m,n\in Z\}\)</span> grup terhadap perkalian.</p></li>
+<li><p>Pada <span class="math inline">\(G=\{x\in\mathbf{R}\mid0\le x&lt;1\}\)</span>, <span class="math inline">\(x*y\)</span> adalah bagian pecahan dari <span class="math inline">\(x+y\)</span>. Contohnya, <span class="math inline">\(0{,}7*0{,}5=0{,}2\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> grup Abelian.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 30–35: Membuktikan Grup (2/4)</p>
+<ol start="30">
+<li><p>Tunjukkan bahwa <span class="math inline">\(\{1,2,3\}\)</span> bukan grup terhadap perkalian modulo <span class="math inline">\(4\)</span>, tetapi <span class="math inline">\(\{1,2,3,4\}\)</span> grup terhadap perkalian modulo <span class="math inline">\(5\)</span>.</p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\(\{5,15,25,35\}\)</span> grup terhadap perkalian modulo <span class="math inline">\(40\)</span>. Apa identitasnya? Apa hubungannya dengan <span class="math inline">\(U(8)\)</span>?</p></li>
+<li><p>Misalkan <span class="math inline">\(n&gt;1\)</span>. Buktikan bahwa jika <span class="math inline">\(a,b\in U(n)\)</span>, maka <span class="math inline">\(ab\bmod n\in U(n)\)</span>. Buktikan pula bahwa setiap <span class="math inline">\(a\in U(n)\)</span> mempunyai invers di <span class="math inline">\(U(n)\)</span>.</p></li>
+<li><p>Seorang dosen hendak menuliskan sembilan bilangan bulat yang membentuk grup terhadap perkalian modulo <span class="math inline">\(91\)</span>. Satu bilangan terlewat, sehingga yang tertulis hanya <span class="math inline">\(1\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(22\)</span>, <span class="math inline">\(53\)</span>, <span class="math inline">\(74\)</span>, <span class="math inline">\(79\)</span>, <span class="math inline">\(81\)</span>. Bilangan mana yang terlewat?</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> himpunan semua fungsi <span class="math inline">\(f:\mathbf{R}\to\mathbf{R}\)</span> yang berbentuk <span class="math inline">\(f(x)=ax+b\)</span> dengan <span class="math inline">\(a,b\in\mathbf{R}\)</span> dan <span class="math inline">\(a\ne0\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> grup terhadap komposisi. Apakah <span class="math inline">\(G\)</span> Abelian?</p></li>
+<li><p>Misalkan <span class="math inline">\(X\)</span> himpunan dan <span class="math inline">\(G\)</span> himpunan semua himpunan bagian <span class="math inline">\(X\)</span>. Untuk <span class="math inline">\(A,B\in G\)</span>, tetapkan <span class="math inline">\(A*B=(A\cup B)\setminus(A\cap B)\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> grup Abelian.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 36–40: Membuktikan Grup (3/4)</p>
+<p>Buktikan bahwa himpunan matriks berikut grup terhadap perkalian matriks. Tentukan juga apakah grup itu Abelian.</p>
+<ol start="36">
+<li><p>Himpunan semua matriks <span class="math inline">\(2\times2\)</span> berentri real dengan determinan <span class="math inline">\(1\)</span>.</p></li>
+<li><p><span class="math display">\[\left\{\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix},\left[\begin{array}{rr}1&amp;0\\0&amp;-1\end{array}\right],\left[\begin{array}{rr}-1&amp;0\\0&amp;1\end{array}\right],\left[\begin{array}{rr}-1&amp;0\\0&amp;-1\end{array}\right]\right\}\]</span>. Pakai tabel Cayley.</p></li>
+<li><p><span class="math inline">\(\left\{\begin{bmatrix}1&amp;a&amp;b\\0&amp;1&amp;c\\0&amp;0&amp;1\end{bmatrix}\;\middle|\;a,b,c\in\mathbf{R}\right\}\)</span>, yang disebut <em>grup Heisenberg</em>.</p></li>
+<li><p><span class="math inline">\(\left\{\begin{bmatrix}a&amp;a\\a&amp;a\end{bmatrix}\;\middle|\;a\in\mathbf{R},\;a\ne0\right\}\)</span>. Mengapa setiap unsurnya mempunyai invers, padahal determinannya <span class="math inline">\(0\)</span>?</p></li>
+<li><p><span class="math display">\[\left\{\left[\begin{array}{rr}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{array}\right]\;\middle|\;\theta\in\mathbf{R}\right\}\]</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 41–45: Membuktikan Grup (4/4)</p>
+<p>Pada soal-soal berikut, <span class="math inline">\(G\)</span> himpunan tak kosong dengan operasi biner yang <strong>asosiatif</strong>. Buktikan bahwa <span class="math inline">\(G\)</span> grup jika memenuhi syarat yang disebutkan.</p>
+<ol start="41">
+<li><p>Misalkan <span class="math inline">\(G\)</span> grup dan <span class="math inline">\(a\in G\)</span>. Pada <span class="math inline">\(G\)</span> didefinisikan <span class="math inline">\(x*y=xay\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> grup terhadap <span class="math inline">\(*\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(G\)</span> dan <span class="math inline">\(H\)</span> grup. Buktikan bahwa <span class="math inline">\(\{(g,h)\mid g\in G,\,h\in H\}\)</span> grup terhadap operasi <span class="math inline">\((g,h)(g&#39;,h&#39;)=(gg&#39;,hh&#39;)\)</span>.</p></li>
+<li><p>Ada <span class="math inline">\(e\in G\)</span> dengan <span class="math inline">\(ae=a\)</span> untuk setiap <span class="math inline">\(a\in G\)</span>, dan untuk setiap <span class="math inline">\(a\in G\)</span> ada <span class="math inline">\(b\in G\)</span> dengan <span class="math inline">\(ab=e\)</span>.</p></li>
+<li><p>Untuk setiap <span class="math inline">\(a,b\in G\)</span>, persamaan <span class="math inline">\(ax=b\)</span> dan <span class="math inline">\(ya=b\)</span> mempunyai solusi di <span class="math inline">\(G\)</span>.</p></li>
+<li><p><span class="math inline">\(G\)</span> <strong>berhingga</strong>, dan <a class="xr" href="aa-grup.html#teorema-1-2" title="Teorema 1.2, Aljabar Abstrak I, Bab 1: Grup">hukum kanselasi</a> kiri serta kanan berlaku. Tunjukkan pula dengan contoh bahwa syarat <em>berhingga</em> tidak boleh dihilangkan.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 46–52: Grup Dihedral</p>
+<ol start="46">
+<li><p>Jelaskan secara geometris mengapa di <span class="math inline">\(D_n\)</span>: (a) hasil kali dua pencerminan adalah rotasi; (b) hasil kali dua rotasi adalah rotasi; (c) hasil kali rotasi dan pencerminan, dalam urutan apa pun, adalah pencerminan.</p></li>
+<li><p>Tentukan grup simetri persegi panjang yang bukan persegi dan belah ketupat yang bukan persegi. Buat tabel Cayley-nya.</p></li>
+<li><p>Di <span class="math inline">\(D_4\)</span> berlaku <span class="math inline">\(X^2Y=R_{90}\)</span> dengan <span class="math inline">\(Y\ne R_{90}\)</span>. Tentukan <span class="math inline">\(Y\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(F_1\)</span> dan <span class="math inline">\(F_2\)</span> pencerminan berbeda di <span class="math inline">\(D_n\)</span> dengan <span class="math inline">\(F_1F_2=F_2F_1\)</span>. Buktikan bahwa <span class="math inline">\(F_1F_2=R_{180}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(R\)</span> rotasi dan <span class="math inline">\(F\)</span> pencerminan di <span class="math inline">\(D_n\)</span>. Buktikan bahwa <span class="math inline">\(FR^kF=R^{-k}\)</span>.</p></li>
+<li><p>Dengan <span class="math inline">\(R=R_{360/n}\)</span> dan <span class="math inline">\(F\)</span> pencerminan, tuliskan dalam bentuk <span class="math inline">\(R^i\)</span> atau <span class="math inline">\(R^iF\)</span>, <span class="math inline">\(0\le i&lt;n\)</span>.</p>
+<p>(a) <span class="math inline">\(FR^{-2}FR^5\)</span> di <span class="math inline">\(D_4\)</span>     (b) <span class="math inline">\(R^{-3}FR^4FR^{-2}\)</span> di <span class="math inline">\(D_5\)</span>     (c) <span class="math inline">\(FR^5FR^{-2}F\)</span> di <span class="math inline">\(D_6\)</span></p></li>
+<li><p>Misalkan <span class="math inline">\(G=\{e,R,R^2,R^3,F,RF,R^2F,R^3F\}\)</span> dengan <span class="math inline">\(R^4=F^2=e\)</span> dan <span class="math inline">\(FRF=R^{-1}\)</span>. Buatlah tabel Cayley-nya hanya dari hubungan itu.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 53–58: Sifat-Sifat Grup</p>
+<ol start="53">
+<li><p>Grup <span class="math inline">\(G\)</span> mempunyai sifat: untuk setiap <span class="math inline">\(x,y,z\in G\)</span>, <span class="math inline">\(xy=zx\)</span> mengakibatkan <span class="math inline">\(y=z\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> Abelian.</p></li>
+
+<li><p>Buktikan bahwa <span class="math inline">\((ab)^2=a^2b^2\)</span> jika dan hanya jika <span class="math inline">\(ab=ba\)</span>.</p></li>
+<li><p>Buktikan bahwa jika kuadrat setiap unsur <span class="math inline">\(G\)</span> sama dengan identitas, maka <span class="math inline">\(G\)</span> Abelian.</p></li>
+<li><p>Pada grup <span class="math inline">\(G\)</span> berlaku: <span class="math inline">\(axb=cxd\)</span> mengakibatkan <span class="math inline">\(ab=cd\)</span>, untuk setiap pilihan unsurnya. Buktikan bahwa <span class="math inline">\(G\)</span> Abelian.</p></li>
+<li><p>Tunjukkan bahwa pada grup berhingga, banyaknya unsur bukan identitas yang memenuhi <span class="math inline">\(x^5=e\)</span> adalah kelipatan <span class="math inline">\(4\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\((xy)^3=x^3y^3\)</span> dan <span class="math inline">\((xy)^5=x^5y^5\)</span> untuk setiap <span class="math inline">\(x,y\in G\)</span>. Buktikan bahwa <span class="math inline">\(G\)</span> Abelian.</p></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku J. A. Gallian, <i>Contemporary Abstract Algebra</i>, edisi ke-9, Bab 1 dan Bab 2.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a class="nx" href="aa-subgrup.html"><small>Berikutnya</small>Grup Hingga dan Subgrup</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

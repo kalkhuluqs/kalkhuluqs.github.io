@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumus Integrasi Dasar – Kalkulus Integral | kalkhuℓuqs</title>
+<meta name="description" content="Bagian terakhir buku ini membahas teknik-teknik integrasi. Sebelum mempelajari teknik yang lebih canggih, kita perlu memperluas tabel integral dasar dan …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/ki-rumus-dasar.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rumus Integrasi Dasar – Kalkulus Integral | kalkhuℓuqs">
+<meta property="og:description" content="Bagian terakhir buku ini membahas teknik-teknik integrasi. Sebelum mempelajari teknik yang lebih canggih, kita perlu memperluas tabel integral dasar dan …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/ki-rumus-dasar.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Rumus Integrasi Dasar", "description": "Bagian terakhir buku ini membahas teknik-teknik integrasi. Sebelum mempelajari teknik yang lebih canggih, kita perlu memperluas tabel integral dasar dan …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Kalkulus Integral", "description": "Materi Kalkulus Integral", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/ki-rumus-dasar.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-ki">Kalkulus Integral</a></p><h1><span>Bab 14</span><b style="font-weight:600">Rumus Integrasi Dasar</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="ki-antiturunan.html">1. Antiturunan</a><a href="ki-jumlah-berhingga.html">2. Jumlah Berhingga</a><a href="ki-integral-tentu.html">3. Integral Tertentu</a><a href="ki-tfk.html">4. Teorema Fundamental Kalkulus</a><a href="ki-integral-tak-tentu.html">5. Integral Tak Tentu</a><a href="ki-substitusi.html">6. Metode Substitusi</a><a href="ki-luas-dua-kurva.html">7. Luas Daerah di antara Dua Kurva</a><a href="ki-volume-irisan.html">8. Volume dengan Irisan Melintang</a><a href="ki-volume-kulit.html">9. Volume dengan Kulit Tabung</a><a href="ki-panjang-kurva.html">10. Panjang Kurva</a><a href="ki-luas-permukaan.html">11. Luas Permukaan Benda Putar</a><a href="ki-kerja-fluida.html">12. Kerja dan Gaya Fluida</a><a href="ki-momen.html">13. Momen dan Pusat Massa</a><a href="ki-rumus-dasar.html" class="on" aria-current="page">14. Rumus Integrasi Dasar</a><a href="ki-parsial.html">15. Integral Parsial</a><a href="ki-trigonometri.html">16. Integral Fungsi Trigonometri</a><a href="ki-substitusi-trig.html">17. Substitusi Trigonometri</a><a href="ki-rasional.html">18. Integral Fungsi Rasional</a><a href="ki-tak-wajar.html">19. Integral Tak Wajar</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#ki-rumus-dasar">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Tabel Integral Dasar yang Diperluas</a><a href="#s-2">Integral yang Menghasilkan Invers Trigonometri</a><a href="#s-3">Integral Fungsi Hiperbolik</a><a href="#s-4">Langkah-Langkah Penyederhanaan</a><a href="#s-5">Latihan</a></nav>
+<article class="isi"><p class="intro">Bagian terakhir buku ini membahas teknik-teknik integrasi. Sebelum mempelajari teknik yang lebih canggih, kita perlu memperluas tabel integral dasar dan menguasai beberapa langkah aljabar sederhana yang dapat mengubah integran menjadi bentuk yang sudah ada di tabel. Banyak integral yang tampak sulit ternyata hanya memerlukan satu langkah penyederhanaan yang tepat.</p>
+<h2 id="s-1">Tabel Integral Dasar yang Diperluas</h2>
+<p class="lead">Selain rumus pada bab integral tak tentu, beberapa integral fungsi trigonometri dan bentuk akar perlu ditambahkan ke dalam tabel.</p>
+<p>Pada tabel berikut, <span class="math inline">\(a\)</span> adalah konstanta positif.</p>
+<div class="scroll"><table><thead><tr><th>Integral</th><th>Hasil</th></tr></thead><tbody><tr><td><span class="math inline">\(\displaystyle\int\tan x\,dx\)</span></td><td><span class="math inline">\(\ln\lvert\sec x\rvert+C\)</span></td></tr><tr><td><span class="math inline">\(\displaystyle\int\cot x\,dx\)</span></td><td><span class="math inline">\(\ln\lvert\sin x\rvert+C\)</span></td></tr><tr><td><span class="math inline">\(\displaystyle\int\sec x\,dx\)</span></td><td><span class="math inline">\(\ln\lvert\sec x+\tan x\rvert+C\)</span></td></tr><tr><td><span class="math inline">\(\displaystyle\int\csc x\,dx\)</span></td><td><span class="math inline">\(-\ln\lvert\csc x+\cot x\rvert+C\)</span></td></tr><tr><td><span class="math inline">\(\displaystyle\int\frac{dx}{a^2+x^2}\)</span></td><td><span class="math inline">\(\dfrac1a\tan^{-1}\dfrac xa+C\)</span></td></tr><tr><td><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{a^2-x^2}}\)</span></td><td><span class="math inline">\(\sin^{-1}\dfrac xa+C\)</span></td></tr><tr><td><span class="math inline">\(\displaystyle\int\frac{dx}{x\sqrt{x^2-a^2}}\)</span></td><td><span class="math inline">\(\dfrac1a\sec^{-1}\left\lvert\dfrac xa\right\rvert+C\)</span></td></tr></tbody></table></div>
+<p>Dua rumus pertama diperoleh dengan substitusi. Misalnya, dengan <span class="math inline">\(u=\cos x\)</span> dan <span class="math inline">\(du=-\sin x\,dx\)</span>,
+<span class="math display">\[\int\tan x\,dx=\int\frac{\sin x}{\cos x}\,dx=-\int\frac{du}{u}=-\ln\lvert\cos x\rvert+C=\ln\lvert\sec x\rvert+C.\]</span></p>
+<p class="lead">Rumus integral secan diperoleh dengan cara yang cerdik, yaitu mengalikan integran dengan bentuk yang bernilai satu.</p>
+<div class="box thm"><p class="lb" id="teorema-14-1">Teorema 14.1</p><p>Jika <span class="math inline">\(u\)</span> fungsi terdiferensialkan yang tidak pernah nol, maka <span class="math inline">\(\displaystyle\int\frac{du}u=\ln|u|+C\)</span>. Jadi, <span class="math display">\[\int\frac{f&#39;(x)}{f(x)}\,dx=\ln|f(x)|+C.\]</span></p>
+</div>
+<ul>
+<li><p>Rumus ini melengkapi rumus pangkat <span class="math inline">\(\int u^n\,du=\frac{u^{n+1}}{n+1}+C\)</span>, yang tidak berlaku untuk <span class="math inline">\(n=-1\)</span>.</p></li>
+<li><p>Tandanya: pembilang adalah <strong>turunan penyebut</strong>, atau kelipatan konstantanya.</p></li>
+<li><p>Nilai mutlak boleh dihilangkan jika <span class="math inline">\(u\)</span> selalu positif.</p></li>
+</ul>
+<p><strong>Contoh sederhana</strong>: <span class="math inline">\(\displaystyle\int\frac{x^2}{x^3+1}\,dx=\frac13\int\frac{3x^2}{x^3+1}\,dx=\frac13\ln|x^3+1|+C\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p>
+<p>Hitunglah (a) <span class="math inline">\(\displaystyle\int_0^2\frac{2x}{x^2-5}\,dx\)</span>   dan   (b) <span class="math inline">\(\displaystyle\int_{-\pi/2}^{\pi/2}\frac{4\cos\theta}{3+2\sin\theta}\,d\theta\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p>Misalkan <span class="math inline">\(u=x^2-5\)</span>, <span class="math inline">\(du=2x\,dx\)</span>. Batasnya menjadi <span class="math inline">\(u(0)=-5\)</span> dan <span class="math inline">\(u(2)=-1\)</span>: <span class="math display">\[\int_0^2\frac{2x}{x^2-5}\,dx=\int_{-5}^{-1}\frac{du}u=\left[\,\ln|u|\,\right]_{-5}^{-1}=\ln1-\ln5=-\ln5.\]</span></p></li>
+<li><p>Misalkan <span class="math inline">\(u=3+2\sin\theta\)</span>, <span class="math inline">\(du=2\cos\theta\,d\theta\)</span>. Batasnya menjadi <span class="math inline">\(1\)</span> dan <span class="math inline">\(5\)</span>: <span class="math display">\[\int_{-\pi/2}^{\pi/2}\frac{4\cos\theta}{3+2\sin\theta}\,d\theta=\int_1^5\frac{2\,du}u=2\left[\,\ln|u|\,\right]_{1}^{5}=2\ln5.\]</span></p></li>
+</ol>
+<p>Pada (a), <span class="math inline">\(u\)</span> negatif di seluruh interval, sehingga nilai mutlaknya diperlukan.</p>
+</details>
+</div>
+<h3>Integral \(\tan x\) , \(\cot x\) , \(\sec x\) , dan \(\csc x\)</h3>
+<p>Rumus ini diperoleh dari <span class="math inline">\(\int\frac{du}u\)</span>. Misalnya, <span class="math inline">\(\int\cot x\,dx=\int\frac{\cos x}{\sin x}\,dx=\ln|\sin x|+C\)</span>.</p>
+<div class="box blk">
+<p><strong>Rumus umum dengan <span class="math inline">\(u=g(x)\)</span></strong></p>
+<p><span class="math display">\[\begin{array}{ll}
+        \int\tan u\,du=\ln|\sec u|+C&amp;\int\sec u\,du=\ln|\sec u+\tan u|+C\\
+        \int\cot u\,du=\ln|\sin u|+C&amp;\int\csc u\,du=-\ln|\csc u+\cot u|+C
+        \end{array}\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int_0^{\pi/6}\tan2x\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan <span class="math inline">\(u=2x\)</span>, <span class="math inline">\(dx=\frac12\,du\)</span>, dan batas <span class="math inline">\(0\)</span> sampai <span class="math inline">\(\frac\pi3\)</span>, <span class="math display">\[\frac12\int_0^{\pi/3}\tan u\,du=\frac12\left[\,\ln|\sec u|\,\right]_{0}^{\pi/3}=\frac12(\ln2-\ln1)=\frac12\ln2.\]</span></p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-2">Teorema 14.2</p><p>Jika <span class="math inline">\(u\)</span> fungsi terdiferensialkan dan <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\neq1\)</span>, maka <span class="math display">\[\int e^u\,du=e^u+C\qquad\text{dan}\qquad\int a^u\,du=\frac{a^u}{\ln a}+C.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p>
+<p>Hitunglah   (a) <span class="math inline">\(\displaystyle\int_0^{\ln2}e^{3x}\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int_0^{\pi/2}e^{\sin x}\cos x\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(u=3x\)</span>: <span class="math inline patah">\(\;\displaystyle\int_0^{\ln2}e^{3x}\,dx=\frac13\int_0^{\ln8}e^u\,du=\frac13\left[\,e^u\,\right]_{0}^{\ln8}=\frac13(8-1)=\frac73\)</span>.</p></li>
+<li><p><span class="math inline">\(u=\sin x\)</span>: <span class="math inline">\(\;\displaystyle\int_0^{\pi/2}e^{\sin x}\cos x\,dx=\left[\,e^{\sin x}\,\right]_{0}^{\pi/2}=e^1-e^0=e-1\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p>
+<p>Hitunglah   (a) <span class="math inline">\(\displaystyle\int2^x\,dx\)</span>     (b) <span class="math inline">\(\displaystyle\int2^{\sin x}\cos x\,dx\)</span>     (c) <span class="math inline">\(\displaystyle\int\frac{\log_2x}x\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int2^x\,dx=\frac{2^x}{\ln2}+C\)</span>   (rumus <span class="math inline">\(a^x\)</span> dengan <span class="math inline">\(a=2\)</span>)</p></li>
+<li><p><span class="math inline">\(u=\sin x\)</span>: <span class="math inline">\(\;\displaystyle\int2^{\sin x}\cos x\,dx=\int2^u\,du=\frac{2^u}{\ln2}+C=\frac{2^{\sin x}}{\ln2}+C\)</span></p></li>
+<li><p>Ubah basisnya dengan <span class="math inline">\(\log_2x=\dfrac{\ln x}{\ln2}\)</span>, lalu <span class="math inline">\(u=\ln x\)</span>, <span class="math inline">\(du=\frac1x\,dx\)</span>: <span class="math display">\[\int\frac{\log_2x}x\,dx=\frac1{\ln2}\int\frac{\ln x}x\,dx=\frac1{\ln2}\int u\,du=\frac{(\ln x)^2}{2\ln2}+C.\]</span></p></li>
+</ol>
+</details>
+</div>
+<h2 id="s-2">Integral yang Menghasilkan Invers Trigonometri</h2>
+<div class="box thm"><p class="lb" id="teorema-14-3">Teorema 14.3</p><p>Untuk konstanta <span class="math inline">\(a&gt;0\)</span>,</p>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\left(\frac ua\right)+C\)</span>   (berlaku untuk <span class="math inline">\(u^2&lt;a^2\)</span>)</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{du}{a^2+u^2}=\frac1a\arctan\left(\frac ua\right)+C\)</span>   (berlaku untuk semua <span class="math inline">\(u\)</span>)</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{du}{u\sqrt{u^2-a^2}}=\frac1a\operatorname{arcsec}\left|\frac ua\right|+C\)</span>   (berlaku untuk <span class="math inline">\(|u|&gt;a\)</span>)</p></li>
+</ol>
+</div>
+<p><strong>Alasan</strong> (a): <span class="math inline">\(\dfrac{d}{du}\arcsin\dfrac ua=\dfrac1{\sqrt{1-(u/a)^2}}\cdot\dfrac1a=\dfrac1{\sqrt{a^2-u^2}}\)</span> untuk <span class="math inline">\(a&gt;0\)</span>. Rumus lainnya diperiksa dengan cara yang sama.</p>
+<div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int_{\sqrt2/2}^{\sqrt3/2}\frac{dx}{\sqrt{1-x^2}}=\left[\,\arcsin x\,\right]_{\sqrt2/2}^{\sqrt3/2}=\frac\pi3-\frac\pi4=\frac\pi{12}\)</span></p></li>
+<li><p><span class="math inline">\(\displaystyle\int_0^1\frac{dx}{1+x^2}=\left[\,\arctan x\,\right]_{0}^{1}=\frac\pi4-0=\frac\pi4\)</span></p></li>
+<li><p><span class="math inline">\(\displaystyle\int_{2/\sqrt3}^{\sqrt2}\frac{dx}{x\sqrt{x^2-1}}=\left[\,\operatorname{arcsec}|x|\,\right]_{2/\sqrt3}^{\sqrt2}=\frac\pi4-\frac\pi6=\frac\pi{12}\)</span></p></li>
+</ol>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pilih rumusnya dengan melihat bentuk penyebut: akar dari <span class="math inline">\(a^2-u^2\)</span>, jumlah <span class="math inline">\(a^2+u^2\)</span> tanpa akar, atau <span class="math inline">\(u\)</span> dikali akar dari <span class="math inline">\(u^2-a^2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-6">Contoh 14.6</p>
+<p>Hitunglah   (a) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{3-4x^2}}\)</span>     (b) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{e^{2x}-6}}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(a=\sqrt3\)</span> dan <span class="math inline">\(u=2x\)</span>, <span class="math inline">\(du=2\,dx\)</span>: <span class="math display">\[\int\frac{dx}{\sqrt{3-4x^2}}=\frac12\int\frac{du}{\sqrt{a^2-u^2}}=\frac12\arcsin\left(\frac{2x}{\sqrt3}\right)+C.\]</span></p></li>
+<li><p><span class="math inline">\(a=\sqrt6\)</span> dan <span class="math inline">\(u=e^x\)</span>, <span class="math inline">\(du=e^x\,dx\)</span>, sehingga <span class="math inline">\(dx=\dfrac{du}{e^x}=\dfrac{du}u\)</span>: <span class="math display">\[\int\frac{dx}{\sqrt{e^{2x}-6}}=\int\frac{du}{u\sqrt{u^2-a^2}}=\frac1{\sqrt6}\operatorname{arcsec}\left(\frac{e^x}{\sqrt6}\right)+C.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-7">Contoh 14.7</p>
+<p>Hitunglah   (a) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{4x-x^2}}\)</span>     (b) <span class="math inline">\(\displaystyle\int\frac{dx}{4x^2+4x+2}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(4x-x^2=4-(x^2-4x+4)=4-(x-2)^2\)</span>. Dengan <span class="math inline">\(a=2\)</span> dan <span class="math inline">\(u=x-2\)</span>, <span class="math display">\[\int\frac{dx}{\sqrt{4x-x^2}}=\int\frac{dx}{\sqrt{4-(x-2)^2}}=\arcsin\left(\frac{x-2}2\right)+C.\]</span></p></li>
+<li><p><span class="math inline">\(4x^2+4x+2=(2x+1)^2+1\)</span>. Dengan <span class="math inline">\(a=1\)</span> dan <span class="math inline">\(u=2x+1\)</span>, <span class="math inline">\(du=2\,dx\)</span>, <span class="math display">\[\int\frac{dx}{4x^2+4x+2}=\frac12\int\frac{du}{u^2+1}=\frac12\arctan(2x+1)+C.\]</span></p></li>
+</ol>
+</details>
+</div>
+<h2 id="s-3">Integral Fungsi Hiperbolik</h2>
+<h3>Rumus Integral Fungsi Hiperbolik</h3>
+<p>Ingat kembali <span class="math inline">\(\sinh u=\dfrac{e^u-e^{-u}}2\)</span>, <span class="math inline">\(\;\cosh u=\dfrac{e^u+e^{-u}}2\)</span>, dan <span class="math inline">\(\cosh^2u-\sinh^2u=1\)</span>.</p>
+<div class="box blk">
+<p><strong>Enam rumus dasar</strong></p>
+<p><span class="math display">\[\begin{array}{ll}
+        \int\sinh u\,du=\cosh u+C&amp;\int\operatorname{csch}^2u\,du=-\coth u+C\\[4pt]
+        \int\cosh u\,du=\sinh u+C&amp;\int\operatorname{sech} u\tanh u\,du=-\operatorname{sech} u+C\\[4pt]
+        \int\operatorname{sech}^2u\,du=\tanh u+C&amp;\int\operatorname{csch} u\coth u\,du=-\operatorname{csch} u+C
+        \end{array}\]</span></p>
+</div>
+<ul>
+<li><p>Rumusnya mirip dengan rumus trigonometri, tetapi beberapa <strong>tandanya</strong> berbeda. Bandingkan <span class="math inline">\(\int\sinh u\,du=\cosh u+C\)</span> dengan <span class="math inline">\(\int\sin u\,du=-\cos u+C\)</span>.</p></li>
+<li><p>Identitas yang sering dipakai: <span class="math inline">\(\sinh^2u=\dfrac{\cosh2u-1}2\)</span> dan <span class="math inline">\(\cosh^2u=\dfrac{\cosh2u+1}2\)</span>.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-14-8">Contoh 14.8</p>
+<p>Hitunglah   (a) <span class="math inline">\(\displaystyle\int\coth5x\,dx\)</span>   (b) <span class="math inline">\(\displaystyle\int_0^1\sinh^2x\,dx\)</span>   (c) <span class="math inline">\(\displaystyle\int_0^{\ln2}4e^x\sinh x\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int\frac{\cosh5x}{\sinh5x}\,dx=\frac15\int\frac{du}u=\frac15\ln|\sinh5x|+C\)</span>   (<span class="math inline">\(u=\sinh5x\)</span>)</p></li>
+<li><p><span class="math inline">\(\displaystyle\int_0^1\frac{\cosh2x-1}2\,dx=\frac12\left[\,\frac{\sinh2x}2-x\,\right]_{0}^{1}=\frac{\sinh2}4-\frac12\approx0{,}40672\)</span></p></li>
+<li><p>Tulis <span class="math inline">\(\sinh x\)</span> dengan eksponensial: <span class="math display">\[\int_0^{\ln2}4e^x\cdot\frac{e^x-e^{-x}}2\,dx=\int_0^{\ln2}(2e^{2x}-2)\,dx=\left[\,e^{2x}-2x\,\right]_{0}^{\ln2}=3-2\ln2\approx1{,}6137.\]</span></p></li>
+</ol>
+</details>
+</div>
+<h3>Integral yang Menghasilkan Invers Hiperbolik</h3>
+<div class="center">
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1.</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\int\frac{du}{\sqrt{a^2+u^2}}=\sinh^{-1}\left(\frac ua\right)+C,\quad a&gt;0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2.</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\int\frac{du}{\sqrt{u^2-a^2}}=\cosh^{-1}\left(\frac ua\right)+C,\quad u&gt;a&gt;0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3.</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\int\frac{du}{a^2-u^2}=\frac1a\tanh^{-1}\left(\frac ua\right)+C\)</span> jika <span class="math inline">\(u^2&lt;a^2\)</span>,   dan <span class="math inline">\(\frac1a\coth^{-1}\left(\frac ua\right)+C\)</span> jika <span class="math inline">\(u^2&gt;a^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4.</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\int\frac{du}{u\sqrt{a^2-u^2}}=-\frac1a\operatorname{sech}^{-1}\left(\frac ua\right)+C,\quad 0&lt;u&lt;a\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5.</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\int\frac{du}{u\sqrt{a^2+u^2}}=-\frac1a\operatorname{csch}^{-1}\left|\frac ua\right|+C,\quad u\neq0,\;a&gt;0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-9">Contoh 14.9</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int_0^1\frac{2\,dx}{\sqrt{3+4x^2}}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(u=2x\)</span>, <span class="math inline">\(du=2\,dx\)</span>, dan <span class="math inline">\(a=\sqrt3\)</span>. Menurut rumus 1, <span class="math display">\[\int_0^1\frac{2\,dx}{\sqrt{3+4x^2}}=\left[\,\sinh^{-1}\left(\frac{2x}{\sqrt3}\right)\,\right]_{0}^{1}=\sinh^{-1}\left(\frac2{\sqrt3}\right)-0\approx0{,}98665.\]</span></p>
+</details>
+</div>
+<div class="box cat"><p class="lb">Catatan 5.1 (Bentuk logaritma)</p><p>Karena <span class="math inline">\(\sinh^{-1}t=\ln\left(t+\sqrt{t^2+1}\right)\)</span>, nilai ini dapat ditulis <span class="math inline">\(\ln\left(\frac2{\sqrt3}+\sqrt{\frac73}\right)=\ln\dfrac{2+\sqrt7}{\sqrt3}\)</span>.</p>
+</div>
+<h2 id="s-4">Langkah-Langkah Penyederhanaan</h2>
+<p class="lead">Bagian ini menghimpun langkah-langkah aljabar yang paling sering dipakai untuk mengubah integran menjadi bentuk dasar. Setiap langkah disertai contoh.</p>
+<h3>Substitusi yang menyederhanakan</h3>
+<p class="lead">Jika pembilang hampir sama dengan turunan penyebut, substitusi langsung menghasilkan logaritma.</p>
+<div class="box ex"><p class="lb" id="contoh-14-10">Contoh 14.10</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int_3^5\frac{2x-3}{\sqrt{x^2-3x+1}}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pembilang adalah turunan bentuk di dalam akar. Misalkan <span class="math inline">\(u=x^2-3x+1\)</span>, <span class="math inline">\(du=(2x-3)\,dx\)</span>. Untuk <span class="math inline">\(x=3\)</span>, <span class="math inline">\(u=1\)</span>. Untuk <span class="math inline">\(x=5\)</span>, <span class="math inline">\(u=11\)</span>. Jadi, <span class="math display">\[\int_3^5\frac{2x-3}{\sqrt{x^2-3x+1}}\,dx=\int_1^{11}u^{-1/2}\,du=\left[\,2\sqrt u\,\right]_{1}^{11}=2\left(\sqrt{11}-1\right)\approx4{,}63.\]</span></p>
+</details>
+</div>
+<h3>Melengkapkan kuadrat</h3>
+<p class="lead">Bentuk kuadrat di penyebut atau di bawah akar dapat diubah menjadi bentuk <span class="math inline">\(a^2\pm u^2\)</span> dengan melengkapkan kuadrat.</p>
+<div class="box ex"><p class="lb" id="contoh-14-11">Contoh 14.11</p>
+<p>Hitung
+<span class="math display">\[\text{(a)}\ \int\frac{dx}{x^2+4x+13},\qquad\text{(b)}\ \int\frac{dx}{\sqrt{6x-x^2}}.\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Lengkapkan kuadrat: <span class="math inline">\(x^2+4x+13=(x+2)^2+9\)</span>. Dengan <span class="math inline">\(u=x+2\)</span> dan rumus arctan dengan <span class="math inline">\(a=3\)</span>,
+<span class="math display">\[\int\frac{du}{u^2+9}=\frac13\tan^{-1}\frac{x+2}{3}+C.\]</span>
+(b) Lengkapkan kuadrat: <span class="math inline">\(6x-x^2=9-(x-3)^2\)</span>. Dengan <span class="math inline">\(u=x-3\)</span> dan rumus arcsin dengan <span class="math inline">\(a=3\)</span>,
+<span class="math display">\[\int\frac{du}{\sqrt{9-u^2}}=\sin^{-1}\frac{x-3}{3}+C.\]</span></p>
+</details>
+</div>
+<h3>Memisahkan pecahan</h3>
+<p class="lead">Pecahan dengan pembilang berupa jumlahan dapat dipisah menjadi beberapa pecahan yang masing-masing mudah diintegralkan.</p>
+<div class="box ex"><p class="lb" id="contoh-14-12">Contoh 14.12</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{3x+2}{\sqrt{1-x^2}}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pisahkan menjadi dua integral: <span class="math display">\[\int\frac{3x+2}{\sqrt{1-x^2}}\,dx=3\int\frac{x\,dx}{\sqrt{1-x^2}}+2\int\frac{dx}{\sqrt{1-x^2}}.\]</span></p>
+<ul>
+<li><p>Pada integral pertama, misalkan <span class="math inline">\(u=1-x^2\)</span>, <span class="math inline">\(x\,dx=-\frac12\,du\)</span>: <span class="math display">\[3\int\frac{x\,dx}{\sqrt{1-x^2}}=3\int\frac{-\frac12\,du}{\sqrt u}=-3\sqrt u+C_1=-3\sqrt{1-x^2}+C_1.\]</span></p></li>
+<li><p>Integral kedua rumus baku: <span class="math inline">\(2\arcsin x+C_2\)</span>.</p></li>
+</ul>
+<p>Jadi, integralnya <span class="math inline">\(-3\sqrt{1-x^2}+2\arcsin x+C\)</span>.</p>
+</details>
+</div>
+<h3>Mengurangi derajat pembilang</h3>
+<p class="lead">Jika derajat pembilang tidak kurang dari derajat penyebut, lakukan pembagian terlebih dahulu.</p>
+<div class="box ex"><p class="lb" id="contoh-14-13">Contoh 14.13</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{3x^2-7x}{3x+2}\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Derajat pembilang lebih besar daripada derajat penyebut. Lakukan <strong>pembagian</strong> dahulu: <span class="math display">\[3x^2-7x=(3x+2)(x-3)+6\qquad\Rightarrow\qquad\frac{3x^2-7x}{3x+2}=x-3+\frac6{3x+2}.\]</span> Jadi, <span class="math display">\[\int\frac{3x^2-7x}{3x+2}\,dx=\int\left(x-3+\frac6{3x+2}\right)dx=\frac{x^2}2-3x+2\ln|3x+2|+C.\]</span> Pecahan tak sejati selalu dapat diubah menjadi polinomial ditambah pecahan sejati.</p>
+</details>
+</div>
+<h3>Memakai identitas trigonometri</h3>
+<p class="lead">Identitas trigonometri dapat menghilangkan akar atau mengubah pecahan menjadi suku-suku dasar.</p>
+<div class="box ex"><p class="lb" id="contoh-14-14">Contoh 14.14</p>
+<p>Hitunglah   (a) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{8x-x^2}}\)</span>     (b) <span class="math inline">\(\displaystyle\int(\cos x\sin2x+\sin x\cos2x)\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(8x-x^2=16-(x^2-8x+16)=16-(x-4)^2\)</span>. Dengan <span class="math inline">\(a=4\)</span> dan <span class="math inline">\(u=x-4\)</span>, <span class="math display">\[\int\frac{dx}{\sqrt{8x-x^2}}=\int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\left(\frac{x-4}4\right)+C.\]</span></p></li>
+<li><p>Integrannya adalah rumus sinus jumlah sudut, <span class="math inline">\(\sin(x+2x)=\sin3x\)</span>: <span class="math display">\[\int(\cos x\sin2x+\sin x\cos2x)\,dx=\int\sin3x\,dx=-\frac13\cos3x+C.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-15">Contoh 14.15</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int_{-\pi/2}^{\pi/2}x^3\cos x\,dx\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(f(x)=x^3\cos x\)</span>, <span class="math display">\[f(-x)=(-x)^3\cos(-x)=-x^3\cos x=-f(x).\]</span> Jadi, <span class="math inline">\(f\)</span> fungsi ganjil dan interval integrasinya simetris terhadap <span class="math inline">\(0\)</span>. Akibatnya, <span class="math display">\[\int_{-\pi/2}^{\pi/2}x^3\cos x\,dx=0.\]</span> Antiturunannya tidak perlu dicari.</p>
+<figure class="tzf"><img class="tz" width="240" src="../fig/pki05-001.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<h3>Mengalikan dengan bentuk satu</h3>
+<p class="lead">Mengalikan pembilang dan penyebut dengan bentuk sekawan sering mengubah penyebut menjadi kuadrat sinus atau kosinus.</p>
+<div class="box ex"><p class="lb" id="contoh-14-16">Contoh 14.16</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int_0^{\pi/4}\frac{dx}{1-\sin x}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Kalikan pembilang dan penyebut dengan <span class="math inline">\(1+\sin x\)</span>: <span class="math display">\[\begin{aligned}
+        \int_0^{\pi/4}\frac{dx}{1-\sin x}&amp;=\int_0^{\pi/4}\frac{1+\sin x}{1-\sin^2x}\,dx=\int_0^{\pi/4}\frac{1+\sin x}{\cos^2x}\,dx\\
+        &amp;=\int_0^{\pi/4}\left(\sec^2x+\sec x\tan x\right)dx\\
+        &amp;=\left[\,\tan x+\sec x\,\right]_{0}^{\pi/4}=\left(1+\sqrt2\right)-(0+1)=\sqrt2.
+    
+\end{aligned}\]</span> Cara ini mengubah penyebut dua suku menjadi <strong>satu suku</strong>, sehingga pecahannya dapat dipecah.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-17">Contoh 14.17</p>
+<p>Hitunglah <span class="math inline">\(\displaystyle\int\frac{dx}{(1+\sqrt x)^3}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Coba <span class="math inline">\(u=1+\sqrt x\)</span>. Maka <span class="math inline">\(x=(u-1)^2\)</span> dan <span class="math inline">\(dx=2(u-1)\,du\)</span>. <span class="math display">\[\begin{aligned}
+        \int\frac{dx}{(1+\sqrt x)^3}&amp;=\int\frac{2(u-1)}{u^3}\,du=\int\left(\frac2{u^2}-\frac2{u^3}\right)du\\
+        &amp;=-\frac2u+\frac1{u^2}+C=\frac{1-2u}{u^2}+C=-\frac{1+2\sqrt x}{(1+\sqrt x)^2}+C.
+    
+\end{aligned}\]</span> Substitusi <span class="math inline">\(u=\sqrt x\)</span> atau <span class="math inline">\(u=\frac1{1+\sqrt x}\)</span> juga dapat dicoba. Hasilnya sama.</p>
+</details>
+</div>
+<div class="box blk"><p><strong>Strategi umum</strong></p>
+<p>Ketika menghadapi integral baru, periksa terlebih dahulu apakah integran sudah ada di tabel. Jika belum, coba substitusi yang sederhana, lalu langkah-langkah aljabar di atas. Jika semuanya gagal, integran mungkin memerlukan teknik khusus pada bab-bab berikutnya: integral parsial untuk hasil kali fungsi, identitas trigonometri untuk pangkat fungsi trigonometri, dan pecahan parsial untuk fungsi rasional.</p>
+</div>
+<h3>Rangkuman Cara Menyesuaikan Integran</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Cara</strong></th>
+<th style="text-align: left;"><strong>Contoh</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Substitusi</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{2x-3}{\sqrt{x^2-3x+1}}\,dx=\frac{du}{\sqrt u}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Melengkapkan kuadrat</td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt{8x-x^2}=\sqrt{16-(x-4)^2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Identitas trigonometri</td>
+<td style="text-align: left;"><span class="math inline">\(\cos x\sin2x+\sin x\cos2x=\sin3x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mengalikan bentuk sekawan</td>
+<td style="text-align: left;"><span class="math inline">\(\frac1{1-\sin x}=\frac{1+\sin x}{\cos^2x}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pembagian polinomial</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{3x^2-7x}{3x+2}=x-3+\frac6{3x+2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Memisahkan pecahan</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{3x+2}{\sqrt{1-x^2}}=\frac{3x}{\sqrt{1-x^2}}+\frac2{\sqrt{1-x^2}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kesimetrian</td>
+<td style="text-align: left;"><span class="math inline">\(f\)</span> ganjil <span class="math inline">\(\Rightarrow\int_{-a}^af(x)\,dx=0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="s-5">Latihan</h2>
+<p class="lead">Sebanyak 26 soal berikut dikelompokkan berdasarkan langkah penyederhanaan yang diperlukan, mengikuti ragam soal pada subbab yang bersesuaian di Thomas’ Calculus. Pada soal campuran yang sebenarnya, Anda harus menentukan sendiri langkah mana yang tepat.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Substitusi yang menyederhanakan</p><ol start="1"><li><span class="math inline">\(\displaystyle\int\frac{4x+2}{x^2+x+3}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{\sec^2x}{3+\tan x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{e^x}{1+e^{2x}}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{x\left(1+(\ln x)^2\right)}\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–8: Melengkapkan kuadrat</p><ol start="5"><li><span class="math inline">\(\displaystyle\int\frac{dx}{x^2-6x+10}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{3-2x-x^2}}\)</span></li><li><span class="math inline">\(\displaystyle\int_1^3\frac{dx}{x^2-2x+5}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{4x^2+4x+2}\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–12: Memisahkan pecahan</p><ol start="9"><li><span class="math inline">\(\displaystyle\int\frac{2x+5}{x^2+9}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{1-x}{\sqrt{1-x^2}}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{3+\sin x}{\cos^2x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{e^x+1}{e^x}\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–16: Identitas trigonometri dan perkalian dengan bentuk satu</p><ol start="13"><li><span class="math inline">\(\displaystyle\int\frac{dx}{1-\cos x}\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{1-\sin x}{\cos x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int_0^{2\pi}\sqrt{1-\cos^2x}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{dx}{\sec x+\tan x}\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–20: Mengurangi derajat pembilang</p><ol start="17"><li><span class="math inline">\(\displaystyle\int\frac{x^2+1}{x+1}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{2x^3-x}{x^2+1}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x}{x+2}\,dx\)</span></li><li><span class="math inline">\(\displaystyle\int\frac{x^4+1}{x^2+1}\,dx\)</span></li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–22: Logaritma, Eksponensial, dan Hiperbolik</p>
+<ol start="21">
+<li><p>Hitunglah integral berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int_{-3}^{-2}\frac{dx}x\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int\frac{2y\,dy}{y^2-25}\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int_0^\pi\frac{\sin t}{2-\cos t}\,dt\)</span></p>
+<p>(d) <span class="math inline">\(\displaystyle\int\frac{\sec y\tan y}{2+\sec y}\,dy\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int_{\ln2}^{\ln3}e^x\,dx\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{e^{\sqrt r}}{\sqrt r}\,dr\)</span></p>
+<p>(g) <span class="math inline">\(\displaystyle\int_0^1 2^{-\theta}\,d\theta\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int x\,2^{x^2}\,dx\)</span><br />
+(i) <span class="math inline">\(\displaystyle\int\sinh\frac x5\,dx\)</span></p></li>
+<li><p>Hitunglah <span class="math inline">\(\displaystyle\int_0^{\ln2}\tanh2x\,dx\)</span> dan <span class="math inline">\(\displaystyle\int_0^{2\sqrt3}\frac{dx}{\sqrt{4+x^2}}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 23: Invers Trigonometri dan Melengkapkan Kuadrat</p>
+<ol start="23">
+<li><p>Hitunglah integral berikut.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{9-x^2}}\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int\frac{dx}{17+x^2}\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int\frac{dx}{x\sqrt{25x^2-2}}\)</span></p>
+<p>(d) <span class="math inline">\(\displaystyle\int_0^1\frac{4\,ds}{\sqrt{4-s^2}}\)</span><br />
+(e) <span class="math inline">\(\displaystyle\int_0^2\frac{dt}{8+2t^2}\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{y\,dy}{\sqrt{1-y^4}}\)</span></p>
+<p>(g) <span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{-x^2+4x-3}}\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int\frac{dy}{y^2-2y+5}\)</span><br />
+(i) <span class="math inline">\(\displaystyle\int\frac{x+4}{x^2+4}\,dx\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 24–25: Memilih Cara yang Tepat</p>
+<ol start="24">
+<li><p>Hitunglah integral berikut dengan menyesuaikannya ke rumus dasar.<br />
+</p>
+<p>(a) <span class="math inline">\(\displaystyle\int_0^1\frac{16x}{8x^2+2}\,dx\)</span><br />
+(b) <span class="math inline">\(\displaystyle\int(\sec x-\tan x)^2\,dx\)</span><br />
+(c) <span class="math inline">\(\displaystyle\int\frac{dz}{e^z+e^{-z}}\)</span><br />
+(d) <span class="math inline">\(\displaystyle\int\frac{1-x}{\sqrt{1-x^2}}\,dx\)</span></p>
+<p>  </p>
+<p>(e) <span class="math inline">\(\displaystyle\int\frac{x^2}{x^2+1}\,dx\)</span><br />
+(f) <span class="math inline">\(\displaystyle\int\frac{4x^3-x^2+16x}{x^2+4}\,dx\)</span><br />
+(g) <span class="math inline">\(\displaystyle\int_0^{\pi/2}\sqrt{1-\cos\theta}\,d\theta\)</span><br />
+(h) <span class="math inline">\(\displaystyle\int\frac{dx}{1+\sin x}\)</span></p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\(\displaystyle\int\csc x\,dx=-\ln|\csc x+\cot x|+C\)</span> dengan mengalikan integran dengan <span class="math inline">\(\dfrac{\csc x+\cot x}{\csc x+\cot x}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 26: Benar atau Salah</p>
+<ol start="26">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p><span class="math inline">\(\displaystyle\int\frac{dx}{x^2+4}=\ln(x^2+4)+C\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\frac{dx}{\sqrt{x^2+4x+5}}=\sinh^{-1}(x+2)+C\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int e^{x^2}\,dx=\frac{e^{x^2}}{2x}+C\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\pi^x\,dx=\frac{\pi^{x+1}}{x+1}+C\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int\sinh x\,dx=\cosh x+C\)</span>, tanpa tanda negatif.</p></li>
+<li><p><span class="math inline">\(\arcsin x+C\)</span> dan <span class="math inline">\(-\arccos x+C\)</span> keduanya antiturunan umum dari <span class="math inline">\(\dfrac1{\sqrt{1-x^2}}\)</span>.</p></li>
+</ol></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 8.1.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="ki-momen.html"><small>Sebelumnya</small>Momen dan Pusat Massa</a><a class="nx" href="ki-parsial.html"><small>Berikutnya</small>Integral Parsial</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

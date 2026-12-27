@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumlah Berhingga – Kalkulus Integral | kalkhuℓuqs</title>
+<meta name="description" content="Luas persegi panjang, segitiga, dan lingkaran sudah dikenal sejak sekolah dasar. Namun, bagaimana menghitung luas daerah yang dibatasi oleh sebuah kurva? …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/ki-jumlah-berhingga.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jumlah Berhingga – Kalkulus Integral | kalkhuℓuqs">
+<meta property="og:description" content="Luas persegi panjang, segitiga, dan lingkaran sudah dikenal sejak sekolah dasar. Namun, bagaimana menghitung luas daerah yang dibatasi oleh sebuah kurva? …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/ki-jumlah-berhingga.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Jumlah Berhingga", "description": "Luas persegi panjang, segitiga, dan lingkaran sudah dikenal sejak sekolah dasar. Namun, bagaimana menghitung luas daerah yang dibatasi oleh sebuah kurva? …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Kalkulus Integral", "description": "Materi Kalkulus Integral", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/ki-jumlah-berhingga.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-ki">Kalkulus Integral</a></p><h1><span>Bab 2</span><b style="font-weight:600">Jumlah Berhingga</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="ki-antiturunan.html">1. Antiturunan</a><a href="ki-jumlah-berhingga.html" class="on" aria-current="page">2. Jumlah Berhingga</a><a href="ki-integral-tentu.html">3. Integral Tertentu</a><a href="ki-tfk.html">4. Teorema Fundamental Kalkulus</a><a href="ki-integral-tak-tentu.html">5. Integral Tak Tentu</a><a href="ki-substitusi.html">6. Metode Substitusi</a><a href="ki-luas-dua-kurva.html">7. Luas Daerah di antara Dua Kurva</a><a href="ki-volume-irisan.html">8. Volume dengan Irisan Melintang</a><a href="ki-volume-kulit.html">9. Volume dengan Kulit Tabung</a><a href="ki-panjang-kurva.html">10. Panjang Kurva</a><a href="ki-luas-permukaan.html">11. Luas Permukaan Benda Putar</a><a href="ki-kerja-fluida.html">12. Kerja dan Gaya Fluida</a><a href="ki-momen.html">13. Momen dan Pusat Massa</a><a href="ki-rumus-dasar.html">14. Rumus Integrasi Dasar</a><a href="ki-parsial.html">15. Integral Parsial</a><a href="ki-trigonometri.html">16. Integral Fungsi Trigonometri</a><a href="ki-substitusi-trig.html">17. Substitusi Trigonometri</a><a href="ki-rasional.html">18. Integral Fungsi Rasional</a><a href="ki-tak-wajar.html">19. Integral Tak Wajar</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#ki-jumlah-berhingga">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Luas Daerah di Bawah Kurva</a><a href="#s-2">Jarak Tempuh</a><a href="#s-3">Nilai Rata-Rata Fungsi</a><a href="#s-4">Notasi Sigma</a><a href="#s-5">Limit Jumlah Berhingga</a><a href="#s-6">Jumlah Riemann</a><a href="#s-7">Latihan</a></nav>
+<article class="isi"><p class="intro">Luas persegi panjang, segitiga, dan lingkaran sudah dikenal sejak sekolah dasar. Namun, bagaimana menghitung luas daerah yang dibatasi oleh sebuah kurva? Bab ini menjawabnya dengan gagasan yang sederhana: daerah tersebut diaproksimasi oleh sejumlah persegi panjang, lalu aproksimasinya diperhalus. Gagasan yang sama dipakai untuk menaksir jarak tempuh dan nilai rata-rata fungsi. Untuk menuliskan jumlah dengan banyak suku secara ringkas dan menghitung limitnya, bab ini juga memperkenalkan notasi sigma beserta rumus-rumus jumlah, dan ditutup dengan konsep jumlah Riemann, yaitu bentuk umum dari semua taksiran persegi panjang.</p>
+<h2 id="s-1">Luas Daerah di Bawah Kurva</h2>
+<p class="lead">Kita mulai dari satu masalah konkret, yaitu menaksir luas daerah di bawah sebuah parabola, lalu membandingkan beberapa cara memilih tinggi persegi panjang.</p>
+<p>Misalkan <span class="math inline">\(R\)</span> adalah daerah yang dibatasi oleh kurva <span class="math inline">\(y=x^2+1\)</span>, sumbu <span class="math inline">\(x\)</span>, dan garis <span class="math inline">\(x=0\)</span> serta <span class="math inline">\(x=2\)</span>. Tidak ada rumus geometri yang langsung memberikan luas <span class="math inline">\(R\)</span>. Namun, jika interval <span class="math inline">\([0,2]\)</span> dibagi menjadi beberapa bagian dan di atas setiap bagian diletakkan sebuah persegi panjang, jumlah luas persegi panjang tersebut menjadi taksiran bagi luas <span class="math inline">\(R\)</span>.</p>
+<p>Bagi interval <span class="math inline">\([0,2]\)</span> menjadi <span class="math inline">\(n\)</span> subinterval yang sama panjang, masing-masing selebar <span class="math inline">\(\Delta x=2/n\)</span>. Tinggi setiap persegi panjang adalah nilai fungsi pada satu titik di subinterval tersebut. Tiga pilihan yang paling umum adalah:</p>
+<ul><li><b>titik ujung kiri</b>, yang menghasilkan jumlah <span class="math inline">\(L_n\)</span>;</li><li><b>titik ujung kanan</b>, yang menghasilkan jumlah <span class="math inline">\(R_n\)</span>;</li><li><b>titik tengah</b>, yang menghasilkan jumlah <span class="math inline">\(M_n\)</span>.</li></ul>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/ki02-1.svg" alt="Aproksimasi luas di bawah y = x² + 1 pada [0, 2] dengan empat persegi panjang menggunakan titik ujung kiri, titik ujung kanan, dan titik tengah"><figcaption>Tiga cara mengaproksimasi luas di bawah <span class="math inline">\(y=x^2+1\)</span> pada <span class="math inline">\([0,2]\)</span> dengan <span class="math inline">\(n=4\)</span>.</figcaption></figure>
+<p class="lead">Untuk melihat seberapa dekat ketiga taksiran tersebut, kita hitung nilainya secara langsung untuk empat persegi panjang.</p>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<p>Hitung <span class="math inline">\(L_4\)</span>, <span class="math inline">\(R_4\)</span>, dan <span class="math inline">\(M_4\)</span> untuk luas daerah di bawah <span class="math inline">\(y=x^2+1\)</span> pada <span class="math inline">\([0,2]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan <span class="math inline">\(n=4\)</span>, lebar setiap persegi panjang <span class="math inline">\(\Delta x=0{,}5\)</span> dan titik-titik pembaginya <span class="math inline">\(0;\ 0{,}5;\ 1;\ 1{,}5;\ 2\)</span>. Nilai fungsi di titik-titik tersebut berturut-turut <span class="math inline">\(1;\ 1{,}25;\ 2;\ 3{,}25;\ 5\)</span>. Maka
+<span class="math display">\[L_4=0{,}5\,(1+1{,}25+2+3{,}25)=3{,}75,\]</span>
+<span class="math display">\[R_4=0{,}5\,(1{,}25+2+3{,}25+5)=5{,}75.\]</span>
+Untuk <span class="math inline">\(M_4\)</span>, titik tengahnya <span class="math inline">\(0{,}25;\ 0{,}75;\ 1{,}25;\ 1{,}75\)</span> dengan nilai fungsi <span class="math inline">\(1{,}0625;\ 1{,}5625;\ 2{,}5625;\ 4{,}0625\)</span>. Jadi
+<span class="math display">\[M_4=0{,}5\,(9{,}25)=4{,}625.\]</span>
+Pada bab-bab berikutnya akan ditunjukkan bahwa luas sebenarnya adalah <span class="math inline">\(14/3\approx 4{,}6667\)</span>. Taksiran titik tengah ternyata jauh lebih akurat daripada kedua taksiran lainnya.</p>
+</details>
+</div>
+<p>Karena <span class="math inline">\(f(x)=x^2+1\)</span> naik pada <span class="math inline">\([0,2]\)</span>, titik ujung kiri selalu memberikan nilai terkecil pada setiap subinterval dan titik ujung kanan memberikan nilai terbesar. Persegi panjang kiri seluruhnya berada di dalam daerah <span class="math inline">\(R\)</span>, sedangkan persegi panjang kanan menutupi <span class="math inline">\(R\)</span>. Akibatnya <span class="math inline">\(L_n\le \text{Luas}(R)\le R_n\)</span>. Pengamatan ini dirumuskan secara umum sebagai berikut.</p>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Jumlah bawah dan jumlah atas)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> kontinu dan tak negatif pada <span class="math inline">\([a,b]\)</span>, dan interval tersebut dibagi menjadi subinterval-subinterval selebar <span class="math inline">\(\Delta x\)</span>. Jika tinggi setiap persegi panjang adalah nilai <b>minimum</b> <span class="math inline">\(f\)</span> pada subintervalnya, jumlah luasnya disebut <b>jumlah bawah</b>. Jika tingginya adalah nilai <b>maksimum</b> <span class="math inline">\(f\)</span>, jumlahnya disebut <b>jumlah atas</b>. Luas daerah di bawah kurva selalu terletak di antara jumlah bawah dan jumlah atas.</p>
+</div>
+<p>Semakin banyak persegi panjang yang dipakai, semakin kecil selisih antara jumlah bawah dan jumlah atas. Tabel berikut memperlihatkan hal tersebut untuk daerah <span class="math inline">\(R\)</span> di atas.</p>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(n\)</span></th><th><span class="math inline">\(L_n\)</span></th><th><span class="math inline">\(M_n\)</span></th><th><span class="math inline">\(R_n\)</span></th></tr></thead><tbody><tr><td>4</td><td>3,7500</td><td>4,6250</td><td>5,7500</td></tr><tr><td>10</td><td>4,2800</td><td>4,6600</td><td>5,0800</td></tr><tr><td>50</td><td>4,5872</td><td>4,6664</td><td>4,7472</td></tr><tr><td>100</td><td>4,6268</td><td>4,6666</td><td>4,7068</td></tr></tbody></table></div>
+<p>Ketiga barisan taksiran tampak menuju bilangan yang sama, yaitu sekitar <span class="math inline">\(4{,}6667\)</span>. Bagian Limit Jumlah Berhingga pada bab ini membahas cara menghitung limit tersebut secara eksak.</p>
+<h3>Jumlah Atas dan Jumlah Bawah</h3>
+<figure class="tzf"><img class="tz" width="600" src="../fig/pki02-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Dengan <span class="math inline">\(4\)</span> subinterval selebar <span class="math inline">\(\frac14\)</span>: <span class="math display">\[\begin{aligned}
+        \text{atas}&amp;:\;1\cdot\tfrac14+\tfrac{15}{16}\cdot\tfrac14+\tfrac34\cdot\tfrac14+\tfrac7{16}\cdot\tfrac14=\tfrac{25}{32}=0{,}78125,\\
+        \text{bawah}&amp;:\;\tfrac{15}{16}\cdot\tfrac14+\tfrac34\cdot\tfrac14+\tfrac7{16}\cdot\tfrac14+0\cdot\tfrac14=\tfrac{17}{32}=0{,}53125.
+    
+\end{aligned}\]</span> Jadi, <span class="math inline">\(0{,}53125&lt;\text{luas }R&lt;0{,}78125\)</span>. Jumlah titik tengahnya <span class="math inline">\(\frac{43}{64}=0{,}671875\)</span>.</p>
+<h3>Menambah Banyaknya Subinterval</h3>
+<p>Ketiga jumlah itu mendekati nilai yang sama ketika banyaknya subinterval diperbesar.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><strong>Banyak subinterval</strong></th>
+<th style="text-align: center;"><strong>Jumlah bawah</strong></th>
+<th style="text-align: center;"><strong>Titik tengah</strong></th>
+<th style="text-align: center;"><strong>Jumlah atas</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}375\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6875\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}875\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}53125\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}671875\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}78125\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}634765625\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6669921875\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}697265625\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6566\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6667\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6766\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}66165\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}666675\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}67165\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(1000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6661665\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}66666675\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}6671665\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Dugaan yang wajar: luas <span class="math inline">\(R\)</span> adalah <span class="math inline">\(\frac23\)</span>. Dugaan ini dibuktikan nanti dengan limit.</p></li>
+<li><p>Untuk fungsi turun seperti ini, jumlah atas memakai ujung <strong>kiri</strong> subinterval dan jumlah bawah memakai ujung <strong>kanan</strong>.</p></li>
+</ul>
+<h2 id="s-2">Jarak Tempuh</h2>
+<p class="lead">Persegi panjang tidak hanya mewakili luas. Jika tinggi persegi panjang adalah kecepatan dan lebarnya adalah selang waktu, luasnya adalah jarak yang ditempuh.</p>
+<p>Jika sebuah benda bergerak dengan kecepatan tetap <span class="math inline">\(v\)</span> selama waktu <span class="math inline">\(t\)</span>, jarak tempuhnya adalah <span class="math inline">\(vt\)</span>. Ketika kecepatannya berubah-ubah, selang waktu dapat dibagi menjadi bagian-bagian kecil. Pada setiap bagian, kecepatan dianggap hampir tetap, sehingga jarak pada bagian itu kira-kira kecepatan dikalikan lamanya. Jumlah semua bagian menghasilkan taksiran jarak total.</p>
+<p class="lead">Contoh berikut menaksir jarak tempuh dari data kecepatan yang dicatat secara berkala.</p>
+<p>Misalkan kecepatan benda <span class="math inline">\(v(t)&gt;0\)</span> dan <span class="math inline">\([a,b]\)</span> dibagi menjadi <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(\Delta t\)</span>. Pada subinterval yang pendek, kecepatannya hampir konstan, sehingga <span class="math display">\[\text{jarak}\approx v(t_1)\,\Delta t+v(t_2)\,\Delta t+\dots+v(t_n)\,\Delta t,\]</span> dengan <span class="math inline">\(t_k\)</span> sebuah titik di subinterval ke-<span class="math inline">\(k\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<p>Sebuah peluru ditembakkan lurus ke atas dengan kecepatan <span class="math inline">\(f(t)=160-9{,}8t\)</span> m/s. Taksirlah ketinggian yang dicapai selama <span class="math inline">\(3\)</span> detik pertama. Seberapa dekat hasilnya dengan nilai sebenarnya, yaitu <span class="math inline">\(435{,}9\)</span> m?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bagi <span class="math inline">\([0,3]\)</span> menjadi beberapa subinterval, lalu hitung jumlahnya dengan titik ujung kiri, ujung kanan, atau titik tengah.</p>
+
+<p>Dengan tiga subinterval selebar <span class="math inline">\(\Delta t=1\)</span>:</p>
+<ol>
+<li><p><strong>Ujung kiri</strong> <span class="math inline">\(t=0,1,2\)</span> (jumlah atas): <span class="math display">\[f(0)+f(1)+f(2)=160+150{,}2+140{,}4=450{,}6.\]</span></p></li>
+<li><p><strong>Ujung kanan</strong> <span class="math inline">\(t=1,2,3\)</span> (jumlah bawah): <span class="math display">\[f(1)+f(2)+f(3)=150{,}2+140{,}4+130{,}6=421{,}2.\]</span></p></li>
+<li><p><strong>Titik tengah</strong> <span class="math inline">\(t=0{,}5;\;1{,}5;\;2{,}5\)</span>: <span class="math display">\[155{,}1+145{,}3+135{,}5=435{,}9.\]</span></p></li>
+</ol>
+<p>Titik tengah memberikan nilai yang tepat karena <span class="math inline">\(f\)</span> <strong>linear</strong>. Dengan <span class="math inline">\(6\)</span> subinterval selebar <span class="math inline">\(\frac12\)</span>, ujung kiri memberikan <span class="math inline">\(443{,}25\)</span> dan ujung kanan <span class="math inline">\(428{,}55\)</span>. Keduanya makin dekat ke <span class="math inline">\(435{,}9\)</span>.</p>
+</details>
+</div>
+<div class="box blk"><p><strong>Jarak dan perpindahan</strong></p>
+<p>Jika kecepatan bernilai negatif pada sebagian waktu, jumlah <span class="math inline">\(\sum v(t_k)\Delta t\)</span> menaksir <b>perpindahan</b>, yaitu selisih posisi akhir dan posisi awal. Untuk menaksir <b>jarak total</b>, gunakan laju <span class="math inline">\(\lvert v(t)\rvert\)</span>. Misalnya, benda dengan kecepatan <span class="math inline">\(v(t)=2t-4\)</span> selama <span class="math inline">\(0\le t\le 4\)</span> bergerak mundur sejauh 4 satuan lalu maju sejauh 4 satuan. Perpindahannya 0, sedangkan jarak totalnya 8.</p>
+</div>
+<h3>Perpindahan dan Jarak Tempuh Total</h3>
+<ul>
+<li><p><em>Perpindahan</em> adalah selisih posisi akhir dan posisi awal, <span class="math inline">\(s(b)-s(a)\)</span>. <em>Jarak tempuh total</em> menghitung seluruh lintasan.</p></li>
+<li><p>Jika kecepatan berganti tanda, jumlah <span class="math inline">\(\sum v(t_k)\Delta t\)</span> menaksir perpindahan, sedangkan <span class="math inline">\(\sum|v(t_k)|\Delta t\)</span> menaksir jarak tempuh.</p></li>
+</ul>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<p>Ledakan dinamit melontarkan sebuah batu lurus ke atas. Kecepatannya <span class="math inline">\(v(t)=160-32t\)</span> ft/s dan ketinggiannya <span class="math inline">\(s(t)=160t-16t^2\)</span> ft. Bandingkan perpindahan dan jarak tempuhnya selama <span class="math inline">\(8\)</span> detik pertama.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(s(8)=1280-1024=256\)</span>, jadi perpindahannya <span class="math inline">\(256\)</span> ft. Batu berhenti sesaat ketika <span class="math inline">\(v=0\)</span>, yaitu <span class="math inline">\(t=5\)</span>, pada ketinggian <span class="math inline">\(s(5)=400\)</span> ft. Jadi, batu naik <span class="math inline">\(400\)</span> ft lalu turun <span class="math inline">\(400-256=144\)</span> ft. Jarak tempuhnya <span class="math inline">\(400+144=\textcolor{#A4161A}{544}\)</span> ft.</p>
+</details>
+</div>
+<h3>Menaksir Perpindahan dan Jarak dari Kecepatan</h3>
+<p>Untuk batu tadi, ambil <span class="math inline">\(16\)</span> subinterval selebar <span class="math inline">\(\frac12\)</span> pada <span class="math inline">\([0,8]\)</span> dengan titik ujung kiri.</p>
+<ul>
+<li><p><span class="math inline">\(\displaystyle\sum v(t_k)\cdot\tfrac12=320\)</span>, menaksir perpindahan <span class="math inline">\(256\)</span> ft.</p></li>
+<li><p><span class="math inline">\(\displaystyle\sum|v(t_k)|\cdot\tfrac12=560\)</span>, menaksir jarak <span class="math inline">\(544\)</span> ft.</p></li>
+</ul>
+<p>Dengan titik tengah, hasilnya tepat: <span class="math inline">\(256\)</span> dan <span class="math inline">\(544\)</span>.</p>
+<p>Suku-suku setelah <span class="math inline">\(t=5\)</span> bernilai <strong>negatif</strong>, karena batu bergerak turun.</p>
+<figure class="tzf"><img class="tz" width="250" src="../fig/pki02-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+<h2 id="s-3">Nilai Rata-Rata Fungsi</h2>
+<p class="lead">Rata-rata sejumlah berhingga bilangan sudah dikenal. Untuk fungsi yang terdefinisi pada sebuah interval, nilai rata-ratanya dapat ditaksir dengan mengambil sampel nilai fungsi secara merata.</p>
+<p>Bagi <span class="math inline">\([a,b]\)</span> menjadi <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(\Delta x=(b-a)/n\)</span> dan pilih satu titik <span class="math inline">\(c_k\)</span> pada setiap subinterval. Rata-rata dari <span class="math inline">\(n\)</span> nilai sampel adalah
+<span class="math display">\[\frac{f(c_1)+f(c_2)+\cdots+f(c_n)}{n}=\frac{1}{b-a}\bigl(f(c_1)+\cdots+f(c_n)\bigr)\Delta x.\]</span>
+Bagian di dalam kurung yang dikalikan <span class="math inline">\(\Delta x\)</span> adalah taksiran luas di bawah grafik. Jadi untuk fungsi tak negatif,
+<span class="math display">\[\text{nilai rata-rata}\approx\frac{\text{luas di bawah grafik}}{\text{panjang interval}}.\]</span>
+Secara geometris, nilai rata-rata adalah tinggi persegi panjang di atas <span class="math inline">\([a,b]\)</span> yang luasnya sama dengan luas daerah di bawah grafik.</p>
+<p class="lead">Taksiran luas pada contoh pertama dapat langsung dipakai untuk menaksir nilai rata-rata.</p>
+<h3>Nilai Rata-Rata Fungsi Taknegatif</h3>
+<p>Nilai rata-rata <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span> adalah tinggi persegi panjang yang luasnya sama dengan luas di bawah kurva: <span class="math display">\[\text{nilai rata-rata}=\frac{\text{luas daerah di bawah kurva}}{b-a}.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
+<p>Taksirlah nilai rata-rata <span class="math inline">\(f(x)=\sin x\)</span> pada <span class="math inline">\([0,\pi]\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(8\)</span> persegi panjang selebar <span class="math inline">\(\frac\pi8\)</span> dengan jumlah atas: <span class="math display">\[\text{luas}\approx\left(\sin\tfrac\pi8+\sin\tfrac\pi4+\dots\right)\tfrac\pi8\approx2{,}367.\]</span> Taksiran rata-ratanya <span class="math inline">\(\frac{2{,}367}{\pi}\approx0{,}753\)</span>.</p>
+<figure class="tzf"><img class="tz" width="264" src="../fig/pki02-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>Nilai sebenarnya <span class="math inline">\(\frac2\pi\approx0{,}637\)</span>. Dengan <span class="math inline">\(1000\)</span> subinterval, jumlah atasnya kira-kira <span class="math inline">\(2{,}003\)</span>.</p>
+</details>
+</div>
+<h2 id="s-4">Notasi Sigma</h2>
+<p class="lead">Tabel taksiran di atas memperlihatkan bahwa taksiran makin akurat ketika banyak persegi panjangnya diperbesar. Jumlah dengan puluhan atau ratusan suku sangat tidak praktis jika ditulis satu per satu, sehingga kita memerlukan notasi sigma.</p>
+<div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Notasi sigma)</p>
+<p>Jumlah <span class="math inline">\(a_1+a_2+\cdots+a_n\)</span> ditulis
+<span class="math display">\[\sum_{k=1}^{n}a_k.\]</span>
+Huruf <span class="math inline">\(k\)</span> disebut <b>indeks penjumlahan</b>, <span class="math inline">\(a_k\)</span> disebut <b>suku ke-<span class="math inline">\(k\)</span></b>, sedangkan <span class="math inline">\(1\)</span> dan <span class="math inline">\(n\)</span> berturut-turut adalah batas bawah dan batas atas penjumlahan.</p>
+</div>
+<p>Indeks penjumlahan hanyalah variabel bantu, sehingga dapat diganti dengan huruf lain tanpa mengubah nilai jumlahnya. Batas bawah juga tidak harus 1. Sebagai contoh,
+<span class="math display">\[\sum_{k=1}^{5}k^2=1+4+9+16+25=55,\qquad \sum_{j=0}^{3}2^j=1+2+4+8=15,\qquad \sum_{k=1}^{4}(-1)^k k=-1+2-3+4=2.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Sigma</strong></th>
+<th style="text-align: left;"><strong>Suku-suku</strong></th>
+<th style="text-align: left;"><strong>Nilai</strong></th>
+<th style="text-align: left;"><strong>Sigma</strong></th>
+<th style="text-align: left;"><strong>Suku-suku</strong></th>
+<th style="text-align: left;"><strong>Nilai</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^5k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1+2+3+4+5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^2\frac{k}{k+1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac12+\frac23\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac76\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^3(-1)^kk\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1+2-3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=4}^5\frac{k^2}{k-1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{16}3+\frac{25}4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{139}{12}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
+<p>Tuliskan <span class="math inline">\(1+3+5+7+9\)</span> dengan notasi sigma.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Rumus suku bergantung pada indeks awalnya.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Mulai dari</strong></th>
+<th style="text-align: left;"><strong>Notasi sigma</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k=0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=0}^4(2k+1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^5(2k-1)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k=2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=2}^6(2k-3)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k=-3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=-3}^1(2k+7)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Semuanya bernilai <span class="math inline">\(25\)</span>. Indeks awal <span class="math inline">\(0\)</span> atau <span class="math inline">\(1\)</span> biasanya paling sederhana.</p>
+</details>
+</div>
+<p>Sifat-sifat penjumlahan biasa langsung berlaku untuk notasi sigma.</p>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Sifat aljabar notasi sigma)</p>
+<p>Untuk setiap bilangan bulat positif <span class="math inline">\(n\)</span> dan konstanta <span class="math inline">\(c\)</span>,</p><ol><li><span class="math inline">\(\displaystyle\sum_{k=1}^{n}(a_k\pm b_k)=\sum_{k=1}^{n}a_k\pm\sum_{k=1}^{n}b_k\)</span>;</li><li><span class="math inline">\(\displaystyle\sum_{k=1}^{n}c\,a_k=c\sum_{k=1}^{n}a_k\)</span>;</li><li><span class="math inline">\(\displaystyle\sum_{k=1}^{n}c=nc\)</span>.</li></ol>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
+<ol>
+<li><p><span class="math inline">\(\sum_{k=1}^n(3k-k^2)=3\sum_{k=1}^nk-\sum_{k=1}^nk^2\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^n(-a_k)=-\sum_{k=1}^na_k\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^3(k+4)=\sum_{k=1}^3k+\sum_{k=1}^34=(1+2+3)+3\cdot4=18\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{k=1}^n\frac1n=n\cdot\frac1n=1\)</span>   (<span class="math inline">\(\frac1n\)</span> konstan terhadap <span class="math inline">\(k\)</span>)</p></li>
+</ol>
+</div>
+<p>Selain sifat aljabar, kita memerlukan rumus untuk jumlah pangkat bilangan asli yang pertama.</p>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2 (Jumlah pangkat bilangan asli)</p>
+<p>Untuk setiap bilangan bulat positif <span class="math inline">\(n\)</span>,
+<span class="math display">\[\sum_{k=1}^{n}k=\frac{n(n+1)}{2},\qquad \sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6},\qquad \sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}{2}\right)^2.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Kita buktikan rumus kedua; rumus lainnya dapat dibuktikan dengan cara serupa atau dengan induksi matematika. Perhatikan jumlah teleskopik
+<span class="math display">\[\sum_{k=1}^{n}\bigl[(k+1)^3-k^3\bigr]=(n+1)^3-1,\]</span>
+karena suku-suku di tengah saling menghapus. Di sisi lain, <span class="math inline">\((k+1)^3-k^3=3k^2+3k+1\)</span>, sehingga jumlah yang sama bernilai
+<span class="math display">\[3\sum_{k=1}^{n}k^2+3\cdot\frac{n(n+1)}{2}+n.\]</span>
+Menyamakan kedua bentuk lalu menyederhanakan menghasilkan <span class="math inline">\(3\sum k^2=\tfrac12 n(n+1)(2n+1)\)</span>, yaitu rumus yang diminta.</p>
+</div>
+<p class="lead">Dengan sifat aljabar dan rumus jumlah, jumlah yang tampak rumit dapat dihitung tanpa menjumlahkan suku satu per satu.</p>
+<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p>
+<p>Hitung <span class="math inline">\(\displaystyle\sum_{k=1}^{10}(3k^2-2k+1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan sifat aljabar,
+<span class="math display">\[\sum_{k=1}^{10}(3k^2-2k+1)=3\sum_{k=1}^{10}k^2-2\sum_{k=1}^{10}k+\sum_{k=1}^{10}1.\]</span>
+Rumus jumlah memberikan <span class="math inline">\(\sum k^2=\tfrac{10\cdot11\cdot21}{6}=385\)</span> dan <span class="math inline">\(\sum k=55\)</span>. Jadi nilainya <span class="math inline">\(3(385)-2(55)+10=1055\)</span>.</p>
+</details>
+</div>
+<p class="lead">Rumus jumlah juga dapat dipakai untuk menemukan pola umum.</p>
+<div class="box ex"><p class="lb" id="contoh-2-9">Contoh 2.9</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\sum_{k=1}^nk=\frac{n(n+1)}2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tulis jumlah itu dua kali, yang kedua dengan urutan terbalik: <span class="math display">\[\begin{array}{ccccccc}
+    1&amp;{\;+\;}&amp;2&amp;{\;+\;}&amp;3&amp;{\;+\cdots+\;}&amp;n\\
+    n&amp;{\;+\;}&amp;(n-1)&amp;{\;+\;}&amp;(n-2)&amp;{\;+\cdots+\;}&amp;1
+    \end{array}\]</span> Setiap kolom berjumlah <span class="math inline">\(n+1\)</span> dan ada <span class="math inline">\(n\)</span> kolom. Jadi, dua kali jumlah itu <span class="math inline">\(n(n+1)\)</span>.</p>
+<div class="box blk">
+<p><strong>Rumus jumlah kuadrat dan pangkat tiga (dibuktikan dengan induksi)</strong></p>
+<p><span class="math display">\[\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad\qquad\sum_{k=1}^nk^3=\left(\frac{n(n+1)}2\right)^2\]</span></p>
+</div>
+</details>
+</div>
+<h2 id="s-5">Limit Jumlah Berhingga</h2>
+<p class="lead">Sekarang kita dapat menyelesaikan masalah yang tertunda pada awal bab ini, yaitu menghitung luas eksak daerah di bawah <span class="math inline">\(y=x^2+1\)</span> pada <span class="math inline">\([0,2]\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-2-10">Contoh 2.10</p>
+<p>Tentukan nilai limit jumlah bawah untuk luas daerah <span class="math inline">\(R\)</span> di bawah <span class="math inline">\(y=1-x^2\)</span> dan di atas <span class="math inline">\([0,1]\)</span>, dengan <span class="math inline">\(n\)</span> persegi panjang yang lebarnya sama dan <span class="math inline">\(n\to\infty\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bagi <span class="math inline">\([0,1]\)</span> menjadi <span class="math inline">\(n\)</span> subinterval selebar <span class="math inline">\(\Delta x=\frac{1-0}n=\frac1n\)</span>, yaitu <span class="math display">\[\left[0,\tfrac1n\right],\left[\tfrac1n,\tfrac2n\right],\dots,\left[\tfrac{n-1}n,1\right].\]</span> Karena <span class="math inline">\(f(x)=1-x^2\)</span> turun, nilai terkecil pada subinterval ke-<span class="math inline">\(k\)</span> terjadi di ujung kanan <span class="math inline">\(c_k=\frac kn\)</span>. Jumlah bawahnya <span class="math display">\[\begin{aligned}
+        \sum_{k=1}^nf\!\left(\frac kn\right)\frac1n&amp;=\sum_{k=1}^n\left(1-\frac{k^2}{n^2}\right)\frac1n=\sum_{k=1}^n\left(\frac1n-\frac{k^2}{n^3}\right).
+    
+\end{aligned}\]</span></p>
+
+<p><span class="math display">\[\begin{aligned}
+        \sum_{k=1}^n\left(\frac1n-\frac{k^2}{n^3}\right)&amp;=\sum_{k=1}^n\frac1n-\frac1{n^3}\sum_{k=1}^nk^2=1-\frac1{n^3}\cdot\frac{n(n+1)(2n+1)}6\\
+        &amp;=1-\frac{2n^3+3n^2+n}{6n^3}.
+    
+\end{aligned}\]</span> Ketika <span class="math inline">\(n\to\infty\)</span>, <span class="math display">\[\lim_{n\to\infty}\left(1-\frac{2n^3+3n^2+n}{6n^3}\right)=1-\frac26=\frac23.\]</span></p>
+<ul>
+<li><p>Limit jumlah atas juga <span class="math inline">\(\frac23\)</span>. Bahkan, untuk pilihan titik <span class="math inline">\(c_k\)</span> mana pun di setiap subinterval, limitnya sama.</p></li>
+<li><p>Karena itu, luas <span class="math inline">\(R\)</span> <em>didefinisikan</em> sebagai nilai limit bersama itu, yaitu <strong><span class="math inline">\(\frac23\)</span></strong>.</p></li>
+</ul>
+</details>
+</div>
+<p>Contoh ini memperlihatkan pola yang akan terus muncul: jumlah berhingga dituliskan dalam notasi sigma, disederhanakan dengan rumus jumlah, lalu dihitung limitnya ketika banyak subinterval menuju tak hingga.</p>
+<h2 id="s-6">Jumlah Riemann</h2>
+<p class="lead">Taksiran <span class="math inline">\(L_n\)</span>, <span class="math inline">\(R_n\)</span>, dan <span class="math inline">\(M_n\)</span> hanyalah kasus khusus. Secara umum, subinterval tidak harus sama lebar dan titik sampelnya boleh dipilih di mana saja.</p>
+<div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Partisi)</p>
+<p><b>Partisi</b> dari interval <span class="math inline">\([a,b]\)</span> adalah himpunan berhingga
+<span class="math display">\[P=\{x_0,x_1,\ldots,x_n\}\quad\text{dengan}\quad a=x_0\lt x_1\lt\cdots\lt x_n=b.\]</span>
+Partisi ini membagi <span class="math inline">\([a,b]\)</span> menjadi <span class="math inline">\(n\)</span> subinterval <span class="math inline">\([x_{k-1},x_k]\)</span> dengan panjang <span class="math inline">\(\Delta x_k=x_k-x_{k-1}\)</span>. Panjang subinterval terbesar disebut <b>norma</b> partisi dan ditulis <span class="math inline">\(\lVert P\rVert\)</span>.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-2-4">Definisi 2.4 (Jumlah Riemann)</p>
+<p>Misalkan <span class="math inline">\(f\)</span> terdefinisi pada <span class="math inline">\([a,b]\)</span> dan <span class="math inline">\(P\)</span> sebuah partisi dari <span class="math inline">\([a,b]\)</span>. Untuk setiap <span class="math inline">\(k\)</span>, pilih titik <span class="math inline">\(c_k\in[x_{k-1},x_k]\)</span>. Jumlah
+<span class="math display">\[S_P=\sum_{k=1}^{n}f(c_k)\,\Delta x_k\]</span>
+disebut <b>jumlah Riemann</b> untuk <span class="math inline">\(f\)</span> pada <span class="math inline">\([a,b]\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/ki03-1.svg" alt="Jumlah Riemann dengan subinterval yang tidak sama lebar; ada persegi panjang di bawah sumbu x ketika nilai fungsi negatif"><figcaption>Jumlah Riemann dengan subinterval yang tidak sama lebar. Persegi panjang di bawah sumbu <span class="math inline">\(x\)</span> memberi sumbangan negatif.</figcaption></figure>
+<p>Jika <span class="math inline">\(f(c_k)\)</span> negatif, suku <span class="math inline">\(f(c_k)\Delta x_k\)</span> juga negatif. Jadi jumlah Riemann tidak selalu menyatakan luas; ia menyatakan selisih antara luas persegi panjang di atas sumbu <span class="math inline">\(x\)</span> dan luas persegi panjang di bawahnya.</p>
+<p class="lead">Contoh berikut menghitung jumlah Riemann untuk partisi yang tidak seragam.</p>
+<div class="box ex"><p class="lb" id="contoh-2-11">Contoh 2.11</p>
+<p>Hitung jumlah Riemann untuk <span class="math inline">\(f(x)=x^2\)</span> pada <span class="math inline">\([0,3]\)</span> dengan partisi <span class="math inline">\(P=\{0;\ 1;\ 1{,}5;\ 2;\ 3\}\)</span>, memakai titik tengah setiap subinterval sebagai <span class="math inline">\(c_k\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Subintervalnya <span class="math inline">\([0,1]\)</span>, <span class="math inline">\([1;1{,}5]\)</span>, <span class="math inline">\([1{,}5;2]\)</span>, dan <span class="math inline">\([2,3]\)</span>, dengan panjang <span class="math inline">\(1;\ 0{,}5;\ 0{,}5;\ 1\)</span>. Titik tengahnya <span class="math inline">\(0{,}5;\ 1{,}25;\ 1{,}75;\ 2{,}5\)</span>. Maka
+<span class="math display">\[S_P=(0{,}25)(1)+(1{,}5625)(0{,}5)+(3{,}0625)(0{,}5)+(6{,}25)(1)=8{,}8125.\]</span>
+Nilai ini dekat dengan luas eksaknya, yaitu 9, meskipun partisinya hanya terdiri atas empat subinterval dan normanya 1.</p>
+</details>
+</div>
+<p class="lead">Untuk fungsi yang bernilai negatif pada sebagian interval, limit jumlah Riemann menghasilkan luas bertanda, seperti pada contoh berikut.</p>
+<h3>Tafsiran Geometris Jumlah Riemann</h3>
+<ul>
+<li><p>Jika <span class="math inline">\(f(c_k)&gt;0\)</span>, suku <span class="math inline">\(f(c_k)\Delta x_k\)</span> adalah luas persegi panjang di atas sumbu-<span class="math inline">\(x\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(f(c_k)&lt;0\)</span>, suku itu <strong>negatif</strong> luas persegi panjang di bawah sumbu-<span class="math inline">\(x\)</span>.</p></li>
+<li><p>Lebar subinterval tidak harus sama.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="279" src="../fig/pki02-005.svg" alt="Ilustrasi" loading="lazy"></figure>
+<div class="box ex"><p class="lb" id="contoh-2-12">Contoh 2.12</p>
+<p>Himpunan <span class="math inline">\(P=\{0;\,0{,}2;\,0{,}6;\,1;\,1{,}5;\,2\}\)</span> partisi dari <span class="math inline">\([0,2]\)</span> dengan lima subinterval. Lebarnya berturut-turut <span class="math inline">\(0{,}2\)</span>; <span class="math inline">\(0{,}4\)</span>; <span class="math inline">\(0{,}4\)</span>; <span class="math inline">\(0{,}5\)</span>; <span class="math inline">\(0{,}5\)</span>. Jadi, <span class="math inline">\(\|P\|=0{,}5\)</span>.</p>
+</div>
+<p>Ketika norma partisi menuju nol, persegi panjang menjadi makin sempit dan jumlah Riemann makin mendekati luas bertanda daerah di antara grafik dan sumbu <span class="math inline">\(x\)</span>. Limit inilah yang pada <a class="xr" href="ki-integral-tentu.html" title="Kalkulus Integral, Bab 3: Integral Tertentu">bab berikutnya</a> didefinisikan sebagai integral tertentu.</p>
+<div class="viz" data-v="riemann"></div>
+<h2 id="s-7">Latihan</h2>
+<p class="lead">Sebanyak 29 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di Thomas’ Calculus. Gunakan kalkulator untuk perhitungan numerik bila perlu.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Menaksir luas dengan persegi panjang</p><ol start="1"><li>Taksir luas di bawah <span class="math inline">\(f(x)=x^2\)</span> pada <span class="math inline">\([0,2]\)</span> dengan <span class="math inline">\(L_4\)</span> dan <span class="math inline">\(R_4\)</span>.</li><li>Taksir luas di bawah <span class="math inline">\(f(x)=1/x\)</span> pada <span class="math inline">\([1,3]\)</span> dengan <span class="math inline">\(L_4\)</span>, <span class="math inline">\(R_4\)</span>, dan <span class="math inline">\(M_4\)</span>. Taksiran mana yang lebih besar daripada luas sebenarnya?</li><li>Taksir luas di bawah <span class="math inline">\(f(x)=\sin x\)</span> pada <span class="math inline">\([0,\pi]\)</span> dengan <span class="math inline">\(M_4\)</span>.</li><li>Jelaskan mengapa untuk fungsi yang turun pada <span class="math inline">\([a,b]\)</span> berlaku <span class="math inline">\(R_n\le\text{luas}\le L_n\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–9: Menaksir jarak dan nilai rata-rata</p><ol start="5"><li>Kecepatan sebuah benda (m/s) dicatat setiap 2 detik: <span class="math inline">\(0,\,4,\,7,\,9,\,10,\,10{,}5\)</span> pada <span class="math inline">\(t=0,2,4,6,8,10\)</span>. Taksir jarak tempuhnya dengan titik ujung kiri dan titik ujung kanan.</li><li>Laju kebocoran minyak (liter/jam) menurun: <span class="math inline">\(50,\,46,\,41,\,37,\,34,\,30\)</span> pada <span class="math inline">\(t=0,1,\ldots,5\)</span>. Tentukan batas bawah dan batas atas banyaknya minyak yang bocor dalam 5 jam.</li><li>Sebuah partikel bergerak dengan <span class="math inline">\(v(t)=3-t\)</span> m/s untuk <span class="math inline">\(0\le t\le5\)</span>. Dengan menafsirkan luas segitiga, tentukan perpindahan dan jarak totalnya.</li><li>Taksir nilai rata-rata <span class="math inline">\(f(x)=\cos x\)</span> pada <span class="math inline">\([0,\pi/2]\)</span> dengan empat subinterval dan titik tengah.</li><li>Suhu udara (°C) dicatat setiap 3 jam: <span class="math inline">\(24,\,23,\,25,\,29,\,32,\,31,\,28,\,26,\,24\)</span> pada <span class="math inline">\(t=0,3,\ldots,24\)</span>. Taksir suhu rata-rata dalam sehari dengan titik ujung kiri.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–12: Notasi sigma</p><ol start="10"><li>Tuliskan <span class="math inline">\(\displaystyle\sum_{k=0}^{4}(-1)^k2^k\)</span> tanpa notasi sigma, lalu hitung nilainya.</li><li>Nyatakan <span class="math inline">\(\tfrac12+\tfrac23+\tfrac34+\cdots+\tfrac{9}{10}\)</span> dalam notasi sigma.</li><li>Nyatakan <span class="math inline">\(2-4+6-8+10-12\)</span> dalam notasi sigma.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–16: Menghitung nilai jumlah berhingga</p><ol start="13"><li><span class="math inline">\(\displaystyle\sum_{k=1}^{20}(4k-3)\)</span></li><li><span class="math inline">\(\displaystyle\sum_{k=1}^{n}\left(6k^2-2k\right)\)</span>, dinyatakan dalam <span class="math inline">\(n\)</span></li><li><span class="math inline">\(\displaystyle\sum_{k=1}^{n}\left(\frac1k-\frac{1}{k+1}\right)\)</span> (petunjuk: jumlah teleskopik)</li><li>Diketahui <span class="math inline">\(\sum_{k=1}^{10}a_k=8\)</span> dan <span class="math inline">\(\sum_{k=1}^{10}b_k=-3\)</span>. Hitung <span class="math inline">\(\sum_{k=1}^{10}\left(2a_k-5b_k+1\right)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–20: Jumlah Riemann dan limitnya</p><ol start="17"><li>Hitung jumlah Riemann untuk <span class="math inline">\(f(x)=2x+1\)</span> pada <span class="math inline">\([1,3]\)</span> dengan partisi <span class="math inline">\(\{1;\ 1{,}5;\ 2{,}5;\ 3\}\)</span> dan titik ujung kiri.</li><li>Tentukan rumus <span class="math inline">\(R_n\)</span> untuk <span class="math inline">\(f(x)=x^2+2x\)</span> pada <span class="math inline">\([0,1]\)</span>, lalu hitung limitnya.</li><li>Tentukan rumus <span class="math inline">\(R_n\)</span> untuk <span class="math inline">\(f(x)=x^3\)</span> pada <span class="math inline">\([0,1]\)</span>, lalu hitung limitnya.</li><li>Tentukan rumus <span class="math inline">\(L_n\)</span> untuk <span class="math inline">\(f(x)=2x^2\)</span> pada <span class="math inline">\([1,3]\)</span>, lalu hitung limitnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–24: Hampiran dengan Jumlah Berhingga</p>
+<ol start="21">
+<li><p>Taksirlah luas di bawah <span class="math inline">\(f(x)=x^2\)</span> antara <span class="math inline">\(x=0\)</span> dan <span class="math inline">\(x=1\)</span> dengan jumlah atas dan jumlah bawah, memakai (a) dua dan (b) empat persegi panjang yang sama lebar.</p></li>
+<li><p>Ulangi soal sebelumnya dengan titik tengah, lalu bandingkan dengan <span class="math inline">\(\frac13\)</span>.</p></li>
+<li><p>Kecepatan sebuah model kereta dicatat setiap detik.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(t\)</span> (s)</th>
+<th style="text-align: center;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(v\)</span> (cm/s)</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Taksirlah jarak tempuhnya selama <span class="math inline">\(6\)</span> detik dengan titik ujung kiri dan dengan titik ujung kanan.</p></li>
+<li><p>Taksirlah nilai rata-rata <span class="math inline">\(f(x)=x^3\)</span> pada <span class="math inline">\([0,2]\)</span> dengan empat subinterval yang sama lebar dan titik tengah.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 25–29: Notasi Sigma dan Limit</p>
+<ol start="25">
+<li><p>Hitunglah (a) <span class="math inline">\(\displaystyle\sum_{k=1}^2\frac{6k}{k+1}\)</span>   (b) <span class="math inline">\(\displaystyle\sum_{k=1}^4\cos k\pi\)</span>   (c) <span class="math inline">\(\displaystyle\sum_{k=1}^{10}k^3\)</span>   (d) <span class="math inline">\(\displaystyle\sum_{k=1}^6(3-k^2)\)</span></p></li>
+<li><p>Tuliskan dengan notasi sigma: (a) <span class="math inline">\(2+4+6+8+10\)</span>   (b) <span class="math inline">\(1-\frac12+\frac13-\frac14+\frac15\)</span></p></li>
+<li><p>Misalkan <span class="math inline">\(\sum_{k=1}^na_k=-5\)</span> dan <span class="math inline">\(\sum_{k=1}^nb_k=6\)</span>. Tentukan <span class="math inline">\(\sum_{k=1}^n3a_k\)</span> dan <span class="math inline">\(\sum_{k=1}^n(b_k-2a_k)\)</span>.</p></li>
+<li><p>Tentukan rumus jumlah Riemann dengan <span class="math inline">\(n\)</span> subinterval sama lebar dan <span class="math inline">\(c_k\)</span> ujung kanan, lalu limitnya untuk <span class="math inline">\(n\to\infty\)</span>.<br />
+(a) <span class="math inline">\(f(x)=2x\)</span> pada <span class="math inline">\([0,3]\)</span>     (b) <span class="math inline">\(f(x)=x^2+1\)</span> pada <span class="math inline">\([0,3]\)</span>     (c) <span class="math inline">\(f(x)=x+x^2\)</span> pada <span class="math inline">\([0,1]\)</span></p></li>
+<li><p>Tentukan norma partisi <span class="math inline">\(\{-2;\,-1{,}6;\,-0{,}5;\,0;\,0{,}8;\,1\}\)</span>.</p></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku Thomas’ Calculus edisi ke-14, Subbab 5.1 dan 5.2.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="ki-antiturunan.html"><small>Sebelumnya</small>Antiturunan</a><a class="nx" href="ki-integral-tentu.html"><small>Berikutnya</small>Integral Tertentu</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

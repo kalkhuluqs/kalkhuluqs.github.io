@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagonalisasi – Aljabar Linear Elementer | kalkhuℓuqs</title>
+<meta name="description" content="Matriks diagonal adalah matriks yang paling mudah dihitung: pangkatnya, determinannya, dan nilai eigennya dapat dibaca langsung. Bab ini membahas kapan …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/al-diagonalisasi.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Diagonalisasi – Aljabar Linear Elementer | kalkhuℓuqs">
+<meta property="og:description" content="Matriks diagonal adalah matriks yang paling mudah dihitung: pangkatnya, determinannya, dan nilai eigennya dapat dibaca langsung. Bab ini membahas kapan …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/al-diagonalisasi.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Diagonalisasi", "description": "Matriks diagonal adalah matriks yang paling mudah dihitung: pangkatnya, determinannya, dan nilai eigennya dapat dibaca langsung. Bab ini membahas kapan …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Aljabar Linear Elementer", "description": "Materi Aljabar Linear Elementer", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/al-diagonalisasi.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-al">Aljabar Linear Elementer</a></p><h1><span>Bab 15</span><b style="font-weight:600">Diagonalisasi</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="al-spl.html">1. Sistem Persamaan Linear</a><a href="al-matriks.html">2. Matriks, Operasi Matriks, dan Jenis Matriks</a><a href="al-invers.html">3. Invers Matriks</a><a href="al-determinan.html">4. Determinan</a><a href="al-ruang-euclid.html">5. Ruang Vektor Euclid</a><a href="al-ruang-vektor.html">6. Ruang Vektor Umum dan Subruang</a><a href="al-bebas-linear.html">7. Bebas Linear dan Kombinasi Linear</a><a href="al-basis-dimensi.html">8. Basis dan Dimensi</a><a href="al-koordinat.html">9. Vektor Koordinat dan Perubahan Basis</a><a href="al-ruang-matriks.html">10. Ruang Baris, Ruang Kolom, dan Ruang Solusi</a><a href="al-rank-nolitas.html">11. Rank dan Nolitas</a><a href="al-hasil-kali-dalam.html">12. Ruang Hasil Kali Dalam</a><a href="al-gram-schmidt.html">13. Sudut dan Keortogonalan; Proses Gram–Schmidt</a><a href="al-nilai-eigen.html">14. Nilai Eigen dan Vektor Eigen</a><a href="al-diagonalisasi.html" class="on" aria-current="page">15. Diagonalisasi</a><a href="al-diagonalisasi-ortogonal.html">16. Matriks Ortogonal dan Diagonalisasi Ortogonal</a><a href="al-transformasi-linear.html">17. Transformasi Linear</a><a href="al-kernel-image.html">18. Kernel dan Image; Invers dan Komposisi</a><a href="al-matriks-transformasi.html">19. Matriks Transformasi</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#al-diagonalisasi">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Keserupaan Matriks</a><a href="#s-2">Matriks yang Dapat Didiagonalkan</a><a href="#s-3">Multiplisitas dan Pangkat Matriks</a><a href="#s-4">Latihan</a></nav>
+<article class="isi"><p class="intro">Matriks diagonal adalah matriks yang paling mudah dihitung: pangkatnya, determinannya, dan nilai eigennya dapat dibaca langsung. Bab ini membahas kapan suatu matriks dapat diubah menjadi matriks diagonal melalui perubahan basis, yaitu kapan matriks itu dapat didiagonalkan. Jawabannya terletak pada vektor-vektor eigen: matriks dapat didiagonalkan tepat ketika memiliki cukup banyak vektor eigen yang bebas linear.</p>
+<h2 id="s-1">Keserupaan Matriks</h2>
+<p class="lead">Matriks-matriks serupa memiliki banyak sifat bersama.</p>
+<div class="box def"><p class="lb" id="definisi-15-1">Definisi 15.1 (Matriks serupa)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> disebut <b>serupa</b> jika ada matriks <span class="math inline">\(P\)</span> yang dapat dibalik sehingga <span class="math inline">\(B=P^{-1}AP\)</span>.</p>
+</div>
+<p>Keserupaan bersifat refleksif, simetrik, dan transitif. Sifat yang dimiliki bersama oleh semua matriks yang serupa disebut <b>invarian keserupaan</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-15-1">Contoh 15.1</p>
+<p>Gunakan <span class="math inline">\(P=\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}\)</span> untuk mengubah <span class="math display">\[A=\left[\begin{array}{rr}7&amp;-10\\3&amp;-4\end{array}\right]\]</span> menjadi matriks <span class="math inline">\(B\)</span> yang serupa dengan <span class="math inline">\(A\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(\det(P)=1\)</span>, <span class="math display">\[P^{-1}=\left[\begin{array}{rr}3&amp;-5\\-1&amp;2\end{array}\right]\]</span>. Jadi, <span class="math display">\[\begin{aligned}
+        B=P^{-1}AP&amp;=\left[\begin{array}{rr}3&amp;-5\\-1&amp;2\end{array}\right]\left[\begin{array}{rr}7&amp;-10\\3&amp;-4\end{array}\right]\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}\\
+        &amp;=\left[\begin{array}{rr}6&amp;-10\\-1&amp;2\end{array}\right]\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}=\begin{bmatrix}2&amp;0\\0&amp;1\end{bmatrix}.
+    \end{aligned}\]</span> Matriks <span class="math inline">\(A\)</span> serupa dengan matriks <strong>diagonal</strong>. Mencari <span class="math inline">\(P\)</span> yang menghasilkan matriks diagonal adalah tujuan utama bab ini.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-15-1">Teorema 15.1 (Invarian keserupaan)</p>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B=P^{-1}AP\)</span> serupa, maka keduanya memiliki determinan, trace, rank, nolitas, polinomial karakteristik, dan nilai eigen yang sama; keduanya sama-sama dapat dibalik atau sama-sama tidak. Selain itu, jika <span class="math inline">\(\mathbf x\)</span> vektor eigen <span class="math inline">\(B\)</span> untuk <span class="math inline">\(\lambda\)</span>, maka <span class="math inline">\(P\mathbf x\)</span> vektor eigen <span class="math inline">\(A\)</span> untuk <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(\det(B)=\det(P)^{-1}\det(A)\det(P)=\det(A)\)</span>. Untuk polinomial karakteristik, <span class="math inline">\(\lambda I-B=P^{-1}(\lambda I-A)P\)</span>, sehingga determinannya sama. Jika <span class="math inline">\(B\mathbf x=\lambda\mathbf x\)</span>, maka <span class="math inline">\(AP\mathbf x=PB\mathbf x=\lambda P\mathbf x\)</span>.</p>
+</div>
+<p>Walaupun nilai eigennya sama, ruang-ruang eigen matriks serupa secara umum berbeda; yang sama adalah dimensinya.</p>
+<div class="box ex"><p class="lb" id="contoh-15-2">Contoh 15.2</p>
+<p>Tentukan apakah kedua matriks berikut serupa. <span class="math display">\[\text{(a) }A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix},\;B=\begin{bmatrix}1&amp;1\\2&amp;4\end{bmatrix}\qquad\quad\text{(b) }C=\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix},\;D=\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ol>
+<li><p><span class="math inline">\(\operatorname{tr}(A)=\operatorname{tr}(B)=5\)</span>, tetapi <span class="math inline">\(\det(A)=-2\)</span> dan <span class="math inline">\(\det(B)=2\)</span>. Jadi, <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> <strong>tidak serupa</strong>.</p></li>
+<li><p>Determinan, trace, rank, dan nilai eigennya sama. Namun, <span class="math inline">\(C=2I\)</span>, sehingga <span class="math inline">\(P^{-1}CP=2P^{-1}P=2I=C\)</span> untuk setiap <span class="math inline">\(P\)</span>. Jadi, <span class="math inline">\(C\)</span> hanya serupa dengan dirinya sendiri dan <strong>tidak serupa</strong> dengan <span class="math inline">\(D\)</span>.</p></li>
+</ol>
+<ul>
+<li><p>Jika suatu invarian berbeda, kedua matriks pasti tidak serupa. Jika beberapa invarian sama, kedua matriks <strong>belum tentu</strong> serupa.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-2">Matriks yang Dapat Didiagonalkan</h2>
+<p class="lead">Matriks <span class="math inline">\(n\times n\)</span> dapat didiagonalkan jika dan hanya jika memiliki <span class="math inline">\(n\)</span> vektor eigen yang bebas linear.</p>
+<div class="box def"><p class="lb" id="definisi-15-2">Definisi 15.2 (Dapat didiagonalkan)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> disebut <b>dapat didiagonalkan</b> jika <span class="math inline">\(A\)</span> serupa dengan matriks diagonal, yaitu ada <span class="math inline">\(P\)</span> yang dapat dibalik sehingga <span class="math inline">\(P^{-1}AP=D\)</span> diagonal. Matriks <span class="math inline">\(P\)</span> dikatakan <b>mendiagonalkan</b> <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-15-2">Teorema 15.2 (Syarat dapat didiagonalkan)</p>
+<p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> dapat didiagonalkan jika dan hanya jika <span class="math inline">\(A\)</span> memiliki <span class="math inline">\(n\)</span> vektor eigen yang bebas linear. Dalam hal itu, jika <span class="math inline">\(\mathbf p_1,\dots,\mathbf p_n\)</span> vektor-vektor eigen tersebut dengan nilai eigen <span class="math inline">\(\lambda_1,\dots,\lambda_n\)</span>, maka <span class="math inline">\(P=[\mathbf p_1\mid\cdots\mid\mathbf p_n]\)</span> dan <span class="math inline">\(P^{-1}AP=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(P=[\mathbf p_1\mid\cdots\mid\mathbf p_n]\)</span> dan <span class="math inline">\(D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\)</span>, kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(AP\)</span> adalah <span class="math inline">\(A\mathbf p_j\)</span> dan kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(PD\)</span> adalah <span class="math inline">\(\lambda_j\mathbf p_j\)</span>. Jadi <span class="math inline">\(AP=PD\)</span> jika dan hanya jika <span class="math inline">\(A\mathbf p_j=\lambda_j\mathbf p_j\)</span> untuk setiap <span class="math inline">\(j\)</span>. Matriks <span class="math inline">\(P\)</span> dapat dibalik jika dan hanya jika kolom-kolomnya bebas linear. Jadi <span class="math inline">\(P^{-1}AP=D\)</span> dengan <span class="math inline">\(P\)</span> yang dapat dibalik tepat ketika kolom-kolom <span class="math inline">\(P\)</span> adalah <span class="math inline">\(n\)</span> vektor eigen yang bebas linear.</p>
+</div>
+<p><b>Prosedur mendiagonalkan</b> matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>:</p>
+<ol><li>tentukan nilai-nilai eigen <span class="math inline">\(A\)</span> dari persamaan karakteristik;</li><li>untuk setiap nilai eigen, tentukan basis ruang eigennya;</li><li>jika total vektor basis yang diperoleh kurang dari <span class="math inline">\(n\)</span>, maka <span class="math inline">\(A\)</span> tidak dapat didiagonalkan;</li><li>jika tepat <span class="math inline">\(n\)</span>, susun vektor-vektor itu sebagai kolom-kolom <span class="math inline">\(P\)</span>; maka <span class="math inline">\(P^{-1}AP\)</span> diagonal dengan nilai eigen pada diagonal, sesuai urutan kolom <span class="math inline">\(P\)</span>.</li></ol>
+<div class="box ex"><p class="lb" id="contoh-15-3">Contoh 15.3</p>
+<p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> dapat didiagonalkan. Tentukan <span class="math inline">\(P\)</span> dan <span class="math inline">\(D\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada <a class="xr" href="al-nilai-eigen.html" title="Aljabar Linear Elementer, Bab 14: Nilai Eigen dan Vektor Eigen">bab sebelumnya</a> diperoleh <span class="math inline">\(\lambda_1=2\)</span> dengan <span class="math inline">\(\mathbf{v}_1=(-1,1)\)</span> dan <span class="math inline">\(\lambda_2=-1\)</span> dengan <span class="math inline">\(\mathbf{v}_2=(-2,1)\)</span>. Kedua vektor ini bebas linear, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Ambil <span class="math display">\[P=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right],\qquad P^{-1}=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right].\]</span> Pemeriksaan: <span class="math display">\[P^{-1}AP=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}2&amp;4\\1&amp;1\end{array}\right]\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]=\left[\begin{array}{rr}2&amp;0\\0&amp;-1\end{array}\right]=D.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-4">Contoh 15.4</p>
+<p>Tentukan matriks <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math display">\[A=\left[\begin{array}{rrr}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada <a class="xr" href="al-nilai-eigen.html" title="Aljabar Linear Elementer, Bab 14: Nilai Eigen dan Vektor Eigen">bab sebelumnya</a> diperoleh persamaan karakteristik <span class="math inline">\((\lambda-1)(\lambda-2)^2=0\)</span>. Basis ruang eigennya <span class="math display">\[\lambda=2:\;\;\mathbf{p}_1=(-1,0,1),\;\;\mathbf{p}_2=(0,1,0);\qquad\quad\lambda=1:\;\;\mathbf{p}_3=(-2,1,1).\]</span> Ada tiga vektor basis, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Jadi, <span class="math display">\[P=\left[\begin{array}{rrr}-1&amp;0&amp;-2\\0&amp;1&amp;1\\1&amp;0&amp;1\end{array}\right],\qquad D=P^{-1}AP=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{bmatrix}.\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-5">Contoh 15.5</p>
+<p>Untuk <span class="math display">\[A=\left[\begin{array}{rrr}3&amp;-2&amp;0\\-2&amp;3&amp;0\\0&amp;0&amp;5\end{array}\right]\]</span>, basis ruang eigennya <span class="math inline">\(\{(1,1,0)\}\)</span> untuk <span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(\{(-1,1,0),(0,0,1)\}\)</span> untuk <span class="math inline">\(\lambda=5\)</span>. Kedua pilihan berikut memenuhi <span class="math inline">\(P_i^{-1}AP_i=D_i\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[P_1=\left[\begin{array}{rrr}1&amp;-1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right],\;\;D_1=\begin{bmatrix}1&amp;0&amp;0\\0&amp;5&amp;0\\0&amp;0&amp;5\end{bmatrix}\qquad\quad
+    P_2=\left[\begin{array}{rrr}0&amp;1&amp;-1\\0&amp;1&amp;1\\1&amp;0&amp;0\end{array}\right],\;\;D_2=\begin{bmatrix}5&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;5\end{bmatrix}\]</span></p>
+<ul>
+<li><p>Jika urutan kolom <span class="math inline">\(P\)</span> diubah, urutan nilai eigen pada <span class="math inline">\(D\)</span> <strong>ikut berubah</strong>.</p></li>
+<li><p>Setiap kolom <span class="math inline">\(P\)</span> juga boleh dikalikan skalar tak nol, dan basis ruang eigen boleh diganti dengan basis lain.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-6">Contoh 15.6</p>
+<p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rr}5&amp;-3\\3&amp;-1\end{array}\right]\]</span> tidak dapat didiagonalkan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Persamaan karakteristiknya <span class="math display">\[|A-\lambda I|=(5-\lambda)(-1-\lambda)+9=\lambda^2-4\lambda+4=(\lambda-2)^2=0.\]</span> Jadi, satu-satunya nilai eigen adalah <span class="math inline">\(\lambda=2\)</span>.</p></li>
+<li><p>SPL <span class="math inline">\((A-2I)\mathbf{x}=\mathbf{0}\)</span> adalah <span class="math display">\[\left[\begin{array}{rr}3&amp;-3\\3&amp;-3\end{array}\right]\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix},\qquad\text{sehingga}\qquad x_1=x_2.\]</span></p></li>
+<li><p>Ruang eigennya <span class="math inline">\(E_2=\operatorname{span}\{(1,1)\}\)</span> berdimensi satu. Jadi, <span class="math inline">\(A\)</span> tidak mempunyai dua vektor eigen yang bebas linear, sehingga <strong>tidak dapat</strong> didiagonalkan.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-7">Contoh 15.7</p>
+<p>Tunjukkan bahwa <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;0&amp;0\\1&amp;2&amp;0\\-3&amp;5&amp;2\end{array}\right]\]</span> tidak dapat didiagonalkan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><span class="math inline">\(A\)</span> segitiga bawah, sehingga <span class="math inline">\(|A-\lambda I|=(1-\lambda)(2-\lambda)^2\)</span>. Nilai eigennya <span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(\lambda=2\)</span>.</p></li>
+<li><p>Basis ruang eigennya <span class="math display">\[\lambda=1:\;\;\mathbf{p}_1=(1,-1,8),\qquad\qquad\lambda=2:\;\;\mathbf{p}_2=(0,0,1).\]</span></p></li>
+<li><p>Untuk mendiagonalkan <span class="math inline">\(A\)</span> diperlukan <span class="math inline">\(3\)</span> vektor eigen yang bebas linear, tetapi hanya ada <strong>dua</strong> vektor basis.</p></li>
+</ul>
+<p>Jadi, <span class="math inline">\(A\)</span> tidak dapat didiagonalkan. Penyebabnya, <span class="math inline">\(\lambda=2\)</span> adalah akar ganda, tetapi ruang eigennya hanya berdimensi satu.</p>
+</details>
+</div>
+<h2 id="s-3">Multiplisitas dan Pangkat Matriks</h2>
+<p class="lead">Matriks dengan <span class="math inline">\(n\)</span> nilai eigen berbeda pasti dapat didiagonalkan; secara umum yang menentukan adalah dimensi ruang-ruang eigen.</p>
+<div class="box thm"><p class="lb" id="teorema-15-3">Teorema 15.3 (Vektor eigen dari nilai eigen berbeda)</p>
+<p>Jika <span class="math inline">\(\mathbf v_1,\dots,\mathbf v_k\)</span> vektor-vektor eigen <span class="math inline">\(A\)</span> yang bersesuaian dengan nilai-nilai eigen berbeda <span class="math inline">\(\lambda_1,\dots,\lambda_k\)</span>, maka <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_k\}\)</span> bebas linear. Akibatnya, matriks <span class="math inline">\(n\times n\)</span> yang memiliki <span class="math inline">\(n\)</span> nilai eigen berbeda dapat didiagonalkan.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-15-1">Akibat 15.1</p><p>Jika matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> mempunyai <span class="math inline">\(n\)</span> nilai eigen yang <strong>berbeda</strong>, maka <span class="math inline">\(A\)</span> dapat didiagonalkan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-8">Contoh 15.8</p>
+<p><span class="math inline">\(A=\begin{bmatrix}1&amp;2&amp;3\\0&amp;4&amp;5\\0&amp;0&amp;6\end{bmatrix}\)</span> segitiga atas dengan nilai eigen <span class="math inline">\(1\)</span>, <span class="math inline">\(4\)</span>, dan <span class="math inline">\(6\)</span>. Ketiganya berbeda, sehingga <span class="math inline">\(A\)</span> dapat didiagonalkan. Matriks diagonalnya <span class="math inline">\(D=\operatorname{diag}(1,4,6)\)</span>.</p>
+</div>
+<div class="box cat"><p class="lb">Catatan 11.1</p><p>Kebalikannya tidak benar. Matriks <span class="math inline">\(I_3\)</span> hanya mempunyai nilai eigen <span class="math inline">\(1\)</span>, tetapi sudah diagonal. Jika ada nilai eigen berulang, hitunglah <strong>dimensi ruang eigennya</strong>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Andaikan himpunan itu bergantung linear, dan misalkan <span class="math inline">\(r\)</span> bilangan terkecil sehingga <span class="math inline">\(\mathbf v_{r+1}=c_1\mathbf v_1+\dots+c_r\mathbf v_r\)</span>, dengan <span class="math inline">\(\{\mathbf v_1,\dots,\mathbf v_r\}\)</span> bebas linear. Kalikan dengan <span class="math inline">\(A\)</span>: <span class="math inline">\(\lambda_{r+1}\mathbf v_{r+1}=c_1\lambda_1\mathbf v_1+\dots+c_r\lambda_r\mathbf v_r\)</span>. Kurangkan <span class="math inline">\(\lambda_{r+1}\)</span> kali persamaan semula: <span class="math inline">\(\mathbf0=\sum c_i(\lambda_i-\lambda_{r+1})\mathbf v_i\)</span>. Karena bebas linear dan <span class="math inline">\(\lambda_i\neq\lambda_{r+1}\)</span>, semua <span class="math inline">\(c_i=0\)</span>, sehingga <span class="math inline">\(\mathbf v_{r+1}=\mathbf0\)</span>, kontradiksi.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-15-3">Definisi 15.3 (Multiplisitas aljabar dan geometri)</p>
+<p>Jika <span class="math inline">\(\lambda_0\)</span> nilai eigen <span class="math inline">\(A\)</span>, <b>multiplisitas aljabar</b> <span class="math inline">\(\lambda_0\)</span> adalah banyaknya faktor <span class="math inline">\(\lambda-\lambda_0\)</span> dalam polinomial karakteristik, dan <b>multiplisitas geometri</b> <span class="math inline">\(\lambda_0\)</span> adalah dimensi ruang eigennya.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-15-4">Teorema 15.4 (Multiplisitas dan diagonalisasi)</p>
+<p>Untuk setiap nilai eigen, multiplisitas geometri tidak melebihi multiplisitas aljabar. Matriks persegi <span class="math inline">\(A\)</span> dapat didiagonalkan jika dan hanya jika polinomial karakteristiknya terfaktorkan menjadi faktor-faktor linear real dan, untuk setiap nilai eigen, multiplisitas geometri sama dengan multiplisitas aljabar.</p>
+</div>
+<h3>Membandingkan Kedua Multiplisitas</h3>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Matriks</strong></th>
+<th style="text-align: center;"><strong>Nilai eigen</strong></th>
+<th style="text-align: center;"><strong>Aljabar</strong></th>
+<th style="text-align: center;"><strong>Geometrik</strong></th>
+<th style="text-align: center;"><strong>Didiagonalkan?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{smallmatrix}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{smallmatrix}\right]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lambda=1\)</span>, <span class="math inline">\(\lambda=2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span></td>
+<td style="text-align: center;">dapat</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{smallmatrix}5&amp;-3\\3&amp;-1\end{smallmatrix}\right]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lambda=2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="hl"><span class="math inline">\(1\)</span></span></td>
+<td style="text-align: center;">tidak dapat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{smallmatrix}1&amp;0&amp;0\\1&amp;2&amp;0\\-3&amp;5&amp;2\end{smallmatrix}\right]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lambda=1\)</span>, <span class="math inline">\(\lambda=2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span>, <span class="hl"><span class="math inline">\(1\)</span></span></td>
+<td style="text-align: center;">tidak dapat</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>Polinomial karakteristik matriks pertama dan ketiga <span class="hl">sama</span>, yaitu <span class="math inline">\((\lambda-1)(\lambda-2)^2\)</span>. Namun, hanya matriks pertama yang dapat didiagonalkan.</p></li>
+<li><p>Jadi, kedua matriks itu tidak serupa, walaupun polinomial karakteristiknya sama.</p></li>
+</ul>
+<p>Pada contoh matriks <span class="math inline">\(3\times3\)</span> di atas, <span class="math inline">\(\lambda=2\)</span> memiliki multiplisitas aljabar dan geometri 2, dan <span class="math inline">\(\lambda=1\)</span> keduanya 1, sehingga dapat didiagonalkan. Pada matriks <span class="math inline">\(\begin{pmatrix}3&amp;1\\0&amp;3\end{pmatrix}\)</span>, <span class="math inline">\(\lambda=3\)</span> memiliki multiplisitas aljabar 2 tetapi multiplisitas geometri 1.</p>
+<p>Diagonalisasi sangat berguna untuk menghitung <b>pangkat matriks</b>. Jika <span class="math inline">\(A=PDP^{-1}\)</span>, maka
+<span class="math display">\[A^k=PD^kP^{-1},\]</span>
+karena faktor-faktor <span class="math inline">\(P^{-1}P\)</span> di tengah saling meniadakan, dan <span class="math inline">\(D^k\)</span> cukup dihitung dengan memangkatkan entri diagonalnya.</p>
+<h3>Menghitung Pangkat Matriks</h3>
+<p>Misalkan <span class="math inline">\(A\)</span> dapat didiagonalkan dan <span class="math inline">\(P^{-1}AP=D\)</span>. Maka <span class="math display">\[D^k=\underbrace{(P^{-1}AP)(P^{-1}AP)\cdots(P^{-1}AP)}_{k\text{ kali}}=P^{-1}A(PP^{-1})A(PP^{-1})\cdots AP=P^{-1}A^kP.\]</span> Kalikan dengan <span class="math inline">\(P\)</span> dari kiri dan <span class="math inline">\(P^{-1}\)</span> dari kanan.</p>
+<div class="box thm"><p class="lb" id="teorema-15-5">Teorema 15.5</p><p>Jika <span class="math inline">\(P^{-1}AP=D\)</span> matriks diagonal, maka untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>, <span class="math display">\[A^k=PD^kP^{-1}=P\begin{bmatrix}\lambda_1^k&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n^k\end{bmatrix}P^{-1}.\]</span></p>
+</div>
+<p>Dengan rumus ini, menghitung <span class="math inline">\(A^{100}\)</span> sama mudahnya dengan <span class="math inline">\(A^2\)</span>. Jika <span class="math inline">\(A\)</span> invertible, rumus ini juga berlaku untuk <span class="math inline">\(k\)</span> bulat negatif.</p>
+<div class="box ex"><p class="lb" id="contoh-15-9">Contoh 15.9</p>
+<p>Hitung <span class="math inline">\(A^9\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dari contoh sebelumnya, <span class="math display">\[P=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]\]</span>, <span class="math display">\[\;P^{-1}=\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\]</span>, dan <span class="math display">\[D=\left[\begin{array}{rr}2&amp;0\\0&amp;-1\end{array}\right]\]</span>. Karena <span class="math inline">\(2^9=512\)</span> dan <span class="math inline">\((-1)^9=-1\)</span>, <span class="math display">\[D^9=\left[\begin{array}{rr}512&amp;0\\0&amp;-1\end{array}\right]\]</span>. Jadi, <span class="math display">\[\begin{aligned}
+        A^9=PD^9P^{-1}&amp;=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]\left[\begin{array}{rr}512&amp;0\\0&amp;-1\end{array}\right]\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\\
+        &amp;=\left[\begin{array}{rr}-512&amp;2\\512&amp;-1\end{array}\right]\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]=\left[\begin{array}{rr}-514&amp;-1026\\513&amp;1025\end{array}\right].
+    \end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-10">Contoh 15.10</p>
+<p>Tentukan rumus <span class="math inline">\(A^k\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> dan setiap bilangan bulat positif <span class="math inline">\(k\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+        A^k=PD^kP^{-1}&amp;=\left[\begin{array}{rr}-1&amp;-2\\1&amp;1\end{array}\right]\begin{bmatrix}2^k&amp;0\\0&amp;(-1)^k\end{bmatrix}\left[\begin{array}{rr}1&amp;2\\-1&amp;-1\end{array}\right]\\[2pt]
+        &amp;=\begin{bmatrix}-2^k+2(-1)^k&amp;\;-2^{k+1}+2(-1)^k\\2^k-(-1)^k&amp;\;2^{k+1}-(-1)^k\end{bmatrix}.
+    \end{aligned}\]</span> <strong>Pemeriksaan</strong></p>
+<ul>
+<li><p><span class="math inline">\(k=1\)</span>: <span class="math display">\[\;\begin{bmatrix}-2-2&amp;-4-2\\2+1&amp;4+1\end{bmatrix}=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]=A\]</span>.</p></li>
+<li><p><span class="math inline">\(k=9\)</span>: entri kiri atas <span class="math inline">\(-512-2=-514\)</span>, sama dengan contoh sebelumnya.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-15-11">Contoh 15.11</p>
+<p>Setiap tahun, <span class="math inline">\(10\%\)</span> penduduk kota pindah ke desa dan <span class="math inline">\(20\%\)</span> penduduk desa pindah ke kota. Jika <span class="math inline">\(\mathbf{x}_k\)</span> memuat proporsi penduduk kota dan desa pada tahun ke-<span class="math inline">\(k\)</span>, maka <span class="math display">\[\mathbf{x}_{k}=A^k\mathbf{x}_0,\qquad A=\begin{bmatrix}0{,}9&amp;0{,}2\\0{,}1&amp;0{,}8\end{bmatrix}.\]</span> Bagaimana proporsinya setelah waktu yang lama?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Nilai eigennya <span class="math inline">\(1\)</span> dan <span class="math inline">\(0{,}7\)</span> dengan vektor eigen <span class="math inline">\((2,1)\)</span> dan <span class="math inline">\((1,-1)\)</span>. Jadi, <span class="math display">\[A^k=\left[\begin{array}{rr}2&amp;1\\1&amp;-1\end{array}\right]\begin{bmatrix}1&amp;0\\0&amp;(0{,}7)^k\end{bmatrix}\cdot\frac13\left[\begin{array}{rr}1&amp;1\\1&amp;-2\end{array}\right]\longrightarrow\frac13\begin{bmatrix}2&amp;2\\1&amp;1\end{bmatrix},\qquad\text{karena }(0{,}7)^k\to0.\]</span> Apa pun proporsi awalnya, penduduk kota menuju <span class="math inline">\(\frac23\)</span> dan penduduk desa menuju <span class="math inline">\(\frac13\)</span>. Proporsi ini sebanding dengan <span class="hl">vektor eigen untuk <span class="math inline">\(\lambda=1\)</span></span>.</p>
+</details>
+</div>
+<h2 id="s-4">Latihan</h2>
+<p class="lead">Sebanyak 39 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Keserupaan</p><ol start="1"><li>Tunjukkan bahwa <span class="math inline">\(\begin{pmatrix}1&amp;2\\0&amp;3\end{pmatrix}\)</span> dan <span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;3\end{pmatrix}\)</span> serupa dengan menemukan matriks <span class="math inline">\(P\)</span> yang sesuai.</li><li>Jelaskan mengapa <span class="math inline">\(\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)</span> dan <span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;4\end{pmatrix}\)</span> tidak serupa.</li><li>Jelaskan mengapa <span class="math inline">\(\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}\)</span> dan <span class="math inline">\(2I\)</span> tidak serupa walaupun memiliki polinomial karakteristik yang sama.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa, maka <span class="math inline">\(A^k\)</span> dan <span class="math inline">\(B^k\)</span> serupa untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>. Buktikan pula bahwa \(A^T\) dan \(B^T\) serupa.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa dan <span class="math inline">\(A\)</span> dapat dibalik, maka <span class="math inline">\(A^{-1}\)</span> dan <span class="math inline">\(B^{-1}\)</span> serupa.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–11: Mendiagonalkan matriks</p><ol start="6"><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span>: tentukan <span class="math inline">\(P\)</span> dan <span class="math inline">\(D\)</span>, lalu periksa <span class="math inline">\(P^{-1}AP=D\)</span>.</li><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}6&amp;-2\\6&amp;-1\end{pmatrix}\)</span>.</li><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;2\\0&amp;3&amp;0\\2&amp;0&amp;1\end{pmatrix}\)</span>.</li><li>Diagonalkan <span class="math inline">\(\begin{pmatrix}2&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;3\end{pmatrix}\)</span>.</li><li>Tentukan apakah <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;1\\0&amp;2&amp;1\\0&amp;0&amp;3\end{pmatrix}\)</span> dapat didiagonalkan.</li><li>Tentukan apakah <span class="math inline">\(\begin{pmatrix}4&amp;0&amp;0\\1&amp;4&amp;0\\0&amp;0&amp;5\end{pmatrix}\)</span> dapat didiagonalkan, dengan membandingkan multiplisitas aljabar dan geometri.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 12–15: Syarat dapat didiagonalkan</p><ol start="12"><li>Tanpa menghitung vektor eigen, jelaskan mengapa <span class="math inline">\(\begin{pmatrix}1&amp;5&amp;-2\\0&amp;2&amp;7\\0&amp;0&amp;3\end{pmatrix}\)</span> dapat didiagonalkan.</li><li>Tentukan semua nilai <span class="math inline">\(a,b\)</span> sehingga <span class="math inline">\(\begin{pmatrix}1&amp;a\\0&amp;b\end{pmatrix}\)</span> dapat didiagonalkan.</li><li>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times4\)</span> memiliki nilai eigen 1, 2, dan 3, dengan ruang eigen berdimensi 1, 1, dan 2. Apakah <span class="math inline">\(A\)</span> dapat didiagonalkan?</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan, maka <span class="math inline">\(A^T\)</span> juga dapat didiagonalkan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Pangkat matriks</p><ol start="16"><li>Hitung <span class="math inline">\(A^8\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span> dengan diagonalisasi.</li><li>Hitung <span class="math inline">\(A^n\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}0&amp;1\\-2&amp;3\end{pmatrix}\)</span> dalam bentuk umum.</li><li>Barisan <span class="math inline">\(x_0=0\)</span>, <span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_{n+1}=x_n+2x_{n-1}\)</span> dapat ditulis <span class="math inline">\(\begin{pmatrix}x_{n+1}\\x_n\end{pmatrix}=A\begin{pmatrix}x_n\\x_{n-1}\end{pmatrix}\)</span>. Tentukan <span class="math inline">\(A\)</span>, diagonalkan, lalu tentukan rumus eksplisit <span class="math inline">\(x_n\)</span>.</li><li>Tentukan matriks <span class="math inline">\(B\)</span> dengan <span class="math inline">\(B^2=A\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}5&amp;4\\4&amp;5\end{pmatrix}\)</span> dengan memakai diagonalisasi.</li><li>Untuk matriks yang dapat didiagonalkan <span class="math inline">\(A=PDP^{-1}\)</span>, jelaskan bagaimana menghitung <span class="math inline">\(e^A\)</span> dan hitung untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;0\\1&amp;2\end{pmatrix}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Keserupaan (1/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
+<ol start="21">
+<li><p>Tunjukkan bahwa <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> <strong>tidak</strong> serupa.</p>
+<ol>
+<li><p><span class="math display">\[A=\begin{bmatrix}1&amp;1\\3&amp;2\end{bmatrix},\qquad B=\left[\begin{array}{rr}1&amp;0\\3&amp;-2\end{array}\right]\]</span></p></li>
+<li><p><span class="math display">\[A=\left[\begin{array}{rr}4&amp;-1\\2&amp;4\end{array}\right],\qquad B=\begin{bmatrix}4&amp;1\\2&amp;4\end{bmatrix}\]</span></p></li>
+</ol></li>
+<li><p>Tunjukkan bahwa kedua matriks berikut serupa. <span class="math display">\[A=\begin{bmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{bmatrix},\qquad B=\begin{bmatrix}3&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</span></p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\(\begin{bmatrix}2&amp;1\\0&amp;3\end{bmatrix}\)</span> dan <span class="math inline">\(\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix}\)</span> serupa dengan mencari matriks <span class="math inline">\(P\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 24: Keserupaan (2/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
+<ol start="24">
+<li><p>Matriks <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa. Lengkapi yang belum diketahui: <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4\times4\)</span>, <span class="math inline">\(\det(A)=6\)</span>, <span class="math inline">\(\operatorname{tr}(B)=3\)</span>, dan <span class="math inline">\(\operatorname{nolitas}(A-2I)=1\)</span>. Tentukan <span class="math inline">\(\det(B)\)</span>, <span class="math inline">\(\operatorname{tr}(A)\)</span>, <span class="math inline">\(\operatorname{rank}(B)\)</span>, dan <span class="math inline">\(\operatorname{nolitas}(B-2I)\)</span>.</p></li>
+
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 25–26: Diagonalisasi (1/3)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
+<ol start="25">
+<li><p>Tentukan matriks <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math inline">\(A\)</span>, lalu periksa dengan menghitung <span class="math inline">\(P^{-1}AP\)</span>.<br />
+</p>
+<p>(a) <span class="math display">\[A=\left[\begin{array}{rr}1&amp;0\\6&amp;-1\end{array}\right]\]</span><br />
+(b) <span class="math display">\[A=\left[\begin{array}{rrr}2&amp;0&amp;-2\\0&amp;3&amp;0\\0&amp;0&amp;3\end{array}\right]\]</span></p>
+<p>(c) <span class="math display">\[A=\left[\begin{array}{rr}-14&amp;12\\-20&amp;17\end{array}\right]\]</span><br />
+(d) <span class="math inline">\(A=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;1&amp;1\end{bmatrix}\)</span></p></li>
+<li><p>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(A=\begin{bmatrix}1&amp;k\\0&amp;1\end{bmatrix}\)</span> dapat didiagonalkan? Bagaimana dengan <span class="math inline">\(B=\begin{bmatrix}1&amp;k\\0&amp;2\end{bmatrix}\)</span>?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 27–28: Diagonalisasi (2/3)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
+<ol start="27">
+<li><p>Untuk setiap matriks berikut:</p>
+<ul>
+<li><p>tentukan semua nilai eigennya;</p></li>
+<li><p>untuk setiap nilai eigen <span class="math inline">\(\lambda\)</span>, tentukan rank dari <span class="math inline">\(\lambda I-A\)</span>;</p></li>
+<li><p>jelaskan apakah <span class="math inline">\(A\)</span> dapat didiagonalkan, dan jika dapat, tentukan <span class="math inline">\(P\)</span>.</p></li>
+</ul>
+<p>(a) <span class="math inline">\(A=\begin{bmatrix}4&amp;0&amp;1\\2&amp;3&amp;2\\1&amp;0&amp;4\end{bmatrix}\)</span>          (b) <span class="math inline">\(A=\begin{bmatrix}3&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;1&amp;2\end{bmatrix}\)</span></p></li>
+<li><p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(6\times6\)</span> mempunyai polinomial karakteristik <span class="math inline">\(\lambda^2(\lambda-1)(\lambda-2)^3\)</span>. Berapa saja dimensi yang mungkin untuk setiap ruang eigen? Kapan <span class="math inline">\(A\)</span> dapat didiagonalkan?</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 29–31: Diagonalisasi (3/3)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
+<ol start="29">
+<li><p>Tentukan multiplisitas geometrik dan aljabar setiap nilai eigen <span class="math inline">\(A\)</span>. Tentukan apakah <span class="math inline">\(A\)</span> dapat didiagonalkan. Jika dapat, carilah <span class="math inline">\(P\)</span> yang mendiagonalkan <span class="math inline">\(A\)</span> dan tentukan <span class="math inline">\(P^{-1}AP\)</span>.<br />
+(a) <span class="math display">\[A=\left[\begin{array}{rrr}-1&amp;4&amp;-2\\-3&amp;4&amp;0\\-3&amp;1&amp;3\end{array}\right]\]</span>          (b) <span class="math display">\[A=\left[\begin{array}{rrr}19&amp;-9&amp;-6\\25&amp;-11&amp;-9\\17&amp;-9&amp;-4\end{array}\right]\]</span></p></li>
+<li><p>Tentukan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2\times2\)</span> dengan nilai eigen <span class="math inline">\(3\)</span> dan <span class="math inline">\(-2\)</span> serta vektor eigen berturut-turut <span class="math inline">\((1,1)\)</span> dan <span class="math inline">\((2,1)\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(T\colon P_2\to P_2\)</span> dengan <span class="math inline">\(T(p)=p(x)+x\,p&#39;(x)\)</span>. Tentukan basis <span class="math inline">\(P_2\)</span> sehingga matriks <span class="math inline">\(T\)</span> terhadap basis itu diagonal.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 32–34: Pangkat Matriks</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2</em></p>
+<ol start="32">
+<li><p>Hitung <span class="math inline">\(A^{10}\)</span>.<br />
+</p>
+<p>(a) <span class="math display">\[A=\left[\begin{array}{rr}0&amp;3\\2&amp;-1\end{array}\right]\]</span><br />
+(b) <span class="math display">\[A=\left[\begin{array}{rr}1&amp;0\\-1&amp;2\end{array}\right]\]</span></p>
+<p>(c) <span class="math display">\[A=\left[\begin{array}{rrr}-1&amp;7&amp;-1\\0&amp;1&amp;0\\0&amp;15&amp;-2\end{array}\right]\]</span><br />
+(d) <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;-2&amp;8\\0&amp;-1&amp;0\\0&amp;0&amp;-1\end{array}\right]\]</span></p></li>
+<li><p>Tentukan rumus <span class="math inline">\(A^k\)</span> untuk <span class="math inline">\(A=\begin{bmatrix}1&amp;1\\0&amp;2\end{bmatrix}\)</span> dan setiap bilangan bulat positif <span class="math inline">\(k\)</span>.</p></li>
+<li><p>Pada contoh perpindahan penduduk, misalkan <span class="math inline">\(20\%\)</span> penduduk kota pindah ke desa dan <span class="math inline">\(30\%\)</span> penduduk desa pindah ke kota setiap tahun. Tentukan proporsi jangka panjangnya.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 35–38: Pembuktian</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2, 7.1, dan 7.2</em></p>
+<ol start="35">
+<li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan dan invertible, maka <span class="math inline">\(A^{-1}\)</span> dapat didiagonalkan.</p></li>
+
+<li><p>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat didiagonalkan dan satu-satunya nilai eigennya <span class="math inline">\(\lambda_0\)</span>, maka <span class="math inline">\(A=\lambda_0I\)</span>.</p></li>
+<li><p>Buktikan bahwa jika <span class="math inline">\(\lambda\)</span> nilai eigen real dari matriks ortogonal, maka <span class="math inline">\(\lambda=1\)</span> atau <span class="math inline">\(\lambda=-1\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(B\)</span> matriks real berukuran <span class="math inline">\(m\times n\)</span>. Buktikan bahwa <span class="math inline">\(B^TB\)</span> dapat didiagonalkan secara ortogonal dan semua nilai eigennya <span class="math inline">\(\geq0\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 39: Benar atau Salah</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.2, 7.1, dan 7.2</em></p>
+<ol start="39">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>Dua matriks yang determinan dan trace-nya sama pasti serupa.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> dapat didiagonalkan, maka ada tepat satu matriks <span class="math inline">\(P\)</span> sehingga <span class="math inline">\(P^{-1}AP\)</span> diagonal.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3\times3\)</span> dengan tiga nilai eigen berbeda, maka <span class="math inline">\(A\)</span> dapat didiagonalkan.</p></li>
+<li><p>Setiap matriks invertible dapat didiagonalkan.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> dapat didiagonalkan, maka <span class="math inline">\(A\)</span> simetris.</p></li>
+<li><p>Jika kolom-kolom matriks persegi saling ortogonal, maka matriks itu ortogonal.</p></li>
+<li><p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> serupa dan <span class="math inline">\(A\)</span> dapat didiagonalkan, maka <span class="math inline">\(B\)</span> dapat didiagonalkan.</p></li>
+</ol></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 5.2.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="al-nilai-eigen.html"><small>Sebelumnya</small>Nilai Eigen dan Vektor Eigen</a><a class="nx" href="al-diagonalisasi-ortogonal.html"><small>Berikutnya</small>Matriks Ortogonal dan Diagonalisasi Ortogonal</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

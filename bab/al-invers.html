@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invers Matriks – Aljabar Linear Elementer | kalkhuℓuqs</title>
+<meta name="description" content="Bilangan tak nol memiliki kebalikan, sehingga persamaan ax=b dapat diselesaikan dengan x=a^-1b. Untuk matriks, peran ini dimainkan oleh invers matriks, …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/al-invers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Invers Matriks – Aljabar Linear Elementer | kalkhuℓuqs">
+<meta property="og:description" content="Bilangan tak nol memiliki kebalikan, sehingga persamaan ax=b dapat diselesaikan dengan x=a^-1b. Untuk matriks, peran ini dimainkan oleh invers matriks, …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/al-invers.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Invers Matriks", "description": "Bilangan tak nol memiliki kebalikan, sehingga persamaan ax=b dapat diselesaikan dengan x=a^-1b. Untuk matriks, peran ini dimainkan oleh invers matriks, …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Aljabar Linear Elementer", "description": "Materi Aljabar Linear Elementer", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/al-invers.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-al">Aljabar Linear Elementer</a></p><h1><span>Bab 3</span><b style="font-weight:600">Invers Matriks</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="al-spl.html">1. Sistem Persamaan Linear</a><a href="al-matriks.html">2. Matriks, Operasi Matriks, dan Jenis Matriks</a><a href="al-invers.html" class="on" aria-current="page">3. Invers Matriks</a><a href="al-determinan.html">4. Determinan</a><a href="al-ruang-euclid.html">5. Ruang Vektor Euclid</a><a href="al-ruang-vektor.html">6. Ruang Vektor Umum dan Subruang</a><a href="al-bebas-linear.html">7. Bebas Linear dan Kombinasi Linear</a><a href="al-basis-dimensi.html">8. Basis dan Dimensi</a><a href="al-koordinat.html">9. Vektor Koordinat dan Perubahan Basis</a><a href="al-ruang-matriks.html">10. Ruang Baris, Ruang Kolom, dan Ruang Solusi</a><a href="al-rank-nolitas.html">11. Rank dan Nolitas</a><a href="al-hasil-kali-dalam.html">12. Ruang Hasil Kali Dalam</a><a href="al-gram-schmidt.html">13. Sudut dan Keortogonalan; Proses Gram–Schmidt</a><a href="al-nilai-eigen.html">14. Nilai Eigen dan Vektor Eigen</a><a href="al-diagonalisasi.html">15. Diagonalisasi</a><a href="al-diagonalisasi-ortogonal.html">16. Matriks Ortogonal dan Diagonalisasi Ortogonal</a><a href="al-transformasi-linear.html">17. Transformasi Linear</a><a href="al-kernel-image.html">18. Kernel dan Image; Invers dan Komposisi</a><a href="al-matriks-transformasi.html">19. Matriks Transformasi</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#al-invers">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Invers dan Sifat-Sifatnya</a><a href="#s-2">Matriks Elementer dan Metode Mencari Invers</a><a href="#s-3">Sistem Linear dan Matriks yang Dapat Dibalik</a><a href="#s-4">Latihan</a></nav>
+<article class="isi"><p class="intro">Bilangan tak nol memiliki kebalikan, sehingga persamaan <span class="math inline">\(ax=b\)</span> dapat diselesaikan dengan <span class="math inline">\(x=a^{-1}b\)</span>. Untuk matriks, peran ini dimainkan oleh invers matriks, tetapi tidak setiap matriks tak nol memilikinya. Bab ini membahas invers matriks dan sifat-sifatnya, matriks elementer dan cara praktis menghitung invers dengan reduksi baris, serta hubungan antara keterbalikan matriks dan penyelesaian sistem persamaan linear.</p>
+<h2 id="s-1">Invers dan Sifat-Sifatnya</h2>
+<p class="lead">Matriks persegi <span class="math inline">\(A\)</span> dapat dibalik jika ada matriks <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB=BA=I\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Invers matriks)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> disebut <b>dapat dibalik</b> (invertibel atau nonsingular) jika ada matriks <span class="math inline">\(B\)</span> berukuran sama dengan <span class="math inline">\(AB=BA=I\)</span>. Matriks <span class="math inline">\(B\)</span> disebut <b>invers</b> <span class="math inline">\(A\)</span>. Matriks yang tidak memiliki invers disebut <b>singular</b>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<p>Tunjukkan bahwa <span class="math display">\[B=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\]</span> adalah invers dari <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[AB=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)=\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix},\qquad
+          BA=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}=\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}\]</span> Karena <span class="math inline">\(AB=BA=I_2\)</span>, matriks <span class="math inline">\(B\)</span> adalah invers dari <span class="math inline">\(A\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Ketunggalan invers)</p>
+<p>Jika <span class="math inline">\(B\)</span> dan <span class="math inline">\(C\)</span> keduanya invers <span class="math inline">\(A\)</span>, maka <span class="math inline">\(B=C\)</span>. Invers <span class="math inline">\(A\)</span> ditulis <span class="math inline">\(A^{-1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(B=BI=B(AC)=(BA)C=IC=C\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Invers matriks <span class="math inline">\(2\times2\)</span>)</p>
+<p>Matriks <span class="math inline">\(A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span> dapat dibalik jika dan hanya jika <span class="math inline">\(ad-bc\neq0\)</span>, dan dalam hal itu
+<span class="math display">\[A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}.\]</span></p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Sifat-sifat invers)</p>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dapat dibalik dan berukuran sama, maka</p><ol><li><span class="math inline">\(AB\)</span> dapat dibalik dan <span class="math inline">\((AB)^{-1}=B^{-1}A^{-1}\)</span>;</li><li><span class="math inline">\((A^{-1})^{-1}=A\)</span>, dan <span class="math inline">\(A^n\)</span> dapat dibalik dengan <span class="math inline">\((A^n)^{-1}=(A^{-1})^n\)</span>;</li><li>untuk skalar <span class="math inline">\(k\neq0\)</span>, <span class="math inline">\((kA)^{-1}=k^{-1}A^{-1}\)</span>;</li><li><span class="math inline">\(A^T\)</span> dapat dibalik dan <span class="math inline">\((A^T)^{-1}=(A^{-1})^T\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk butir 1, <span class="math inline">\((AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I\)</span>, dan serupa dari sisi lain. Untuk butir 4, <span class="math inline">\(A^T(A^{-1})^T=(A^{-1}A)^T=I^T=I\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
+<ol>
+<li><p><span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span>: <span class="math inline">\(\;ad-bc=-2\)</span>, sehingga <span class="math display">\[A^{-1}=-\frac12\left(\begin{array}{rr} 4&amp;-2\\ -3&amp;1\end{array}\right)=\left(\begin{array}{rr} -2&amp;1\\ \frac32&amp;-\frac12\end{array}\right)\]</span>.</p></li>
+<li><p><span class="math display">\[B=\left(\begin{array}{rr} -1&amp;2\\ 3&amp;-6\end{array}\right)\]</span>: <span class="math inline">\(\;ad-bc=6-6=0\)</span>, sehingga <span class="math inline">\(B\)</span> singular.</p></li>
+</ol>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bilangan <span class="math inline">\(ad-bc\)</span> disebut <em>determinan</em> dari <span class="math inline">\(A\)</span> dan dibahas pada <a class="xr" href="al-determinan.html" title="Aljabar Linear Elementer, Bab 4: Determinan">bab berikutnya</a>.</p>
+</details>
+</div>
+<h2 id="s-2">Matriks Elementer dan Metode Mencari Invers</h2>
+<p class="lead">Operasi baris elementer dapat diwujudkan sebagai perkalian dengan matriks elementer.</p>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Matriks elementer)</p>
+<p>Matriks <span class="math inline">\(n\times n\)</span> yang diperoleh dari <span class="math inline">\(I_n\)</span> dengan <b>satu</b> operasi baris elementer disebut <b>matriks elementer</b>.</p>
+</div>
+<h3>Matriks Elementer</h3>
+<p>Setiap matriks berikut adalah matriks elementer.</p>
+<p><span class="math inline">\(\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-3\end{array}\right)\)</span></p>
+<p>  </p>
+<p><span class="math inline">\(\begin{pmatrix} 1&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;1\\ 0&amp;0&amp;1&amp;0\\ 0&amp;1&amp;0&amp;0\end{pmatrix}\)</span></p>
+<p>  </p>
+<p><span class="math inline">\(\begin{pmatrix} 1&amp;0&amp;3\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}\)</span></p>
+<p><strong><span class="math inline">\(-3b_2\)</span></strong><br />
+baris ke-2 dari <span class="math inline">\(I_2\)</span> dikalikan <span class="math inline">\(-3\)</span></p>
+<p>  </p>
+<p><strong><span class="math inline">\(b_2\leftrightarrow b_4\)</span></strong><br />
+baris ke-2 dan ke-4 dari <span class="math inline">\(I_4\)</span> ditukar</p>
+<p>  </p>
+<p><strong><span class="math inline">\(b_1+3b_3\)</span></strong><br />
+<span class="math inline">\(3\)</span> kali baris ke-3 dari <span class="math inline">\(I_3\)</span> ditambahkan ke baris ke-1</p>
+<ul>
+<li><p><span class="math inline">\(I_n\)</span> juga matriks elementer, yaitu hasil mengalikan salah satu barisnya dengan <span class="math inline">\(1\)</span>.</p></li>
+<li><p><span class="math inline">\(\begin{pmatrix} 0&amp;1\\ 2&amp;0\end{pmatrix}\)</span> <strong>bukan</strong> matriks elementer, karena memerlukan dua OBE.</p></li>
+</ul>
+<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4 (Operasi baris sebagai perkalian)</p>
+<p>Jika <span class="math inline">\(E\)</span> matriks elementer yang diperoleh dari <span class="math inline">\(I_m\)</span> dengan suatu operasi baris, dan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>, maka <span class="math inline">\(EA\)</span> adalah matriks yang diperoleh dengan menerapkan operasi baris yang sama pada <span class="math inline">\(A\)</span>.</p>
+</div>
+<h3>Invers Matriks Elementer</h3>
+<p>Setiap OBE mempunyai operasi kebalikan yang mengembalikan <span class="math inline">\(E\)</span> menjadi <span class="math inline">\(I\)</span>.</p>
+<div class="center">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>OBE dari <span class="math inline">\(I\)</span> ke <span class="math inline">\(E\)</span></strong></th>
+<th style="text-align: left;"><strong>OBE dari <span class="math inline">\(E\)</span> ke <span class="math inline">\(I\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mengalikan baris <span class="math inline">\(i\)</span> dengan <span class="math inline">\(c\neq0\)</span></td>
+<td style="text-align: left;">Mengalikan baris <span class="math inline">\(i\)</span> dengan <span class="math inline">\(1/c\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Menukar baris <span class="math inline">\(i\)</span> dan baris <span class="math inline">\(j\)</span></td>
+<td style="text-align: left;">Menukar baris <span class="math inline">\(i\)</span> dan baris <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Menambahkan <span class="math inline">\(c\)</span> kali baris <span class="math inline">\(i\)</span> ke baris <span class="math inline">\(j\)</span></td>
+<td style="text-align: left;">Menambahkan <span class="math inline">\(-c\)</span> kali baris <span class="math inline">\(i\)</span> ke baris <span class="math inline">\(j\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5</p><p>Setiap matriks elementer invertible, dan inversnya juga matriks elementer.</p>
+</div>
+<ul>
+<li><p>Contoh: <span class="math inline">\(E_1=\begin{pmatrix} 1&amp;2&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix}\)</span> <span class="math inline">\((b_1+2b_2)\)</span> mempunyai invers <span class="math display">\[E_2=\left(\begin{array}{rrr} 1&amp;-2&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{array}\right)\]</span> <span class="math inline">\((b_1-2b_2)\)</span>, karena <span class="math inline">\(E_2E_1=E_1E_2=I\)</span>.</p></li>
+</ul>
+<p>Setiap matriks elementer dapat dibalik, dan inversnya adalah matriks elementer yang bersesuaian dengan operasi kebalikannya. Misalnya, kebalikan "tambahkan 3 kali baris 1 ke baris 2" adalah "kurangkan 3 kali baris 1 dari baris 2".</p>
+<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6 (Pernyataan-pernyataan yang setara)</p>
+<p>Untuk matriks persegi <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, pernyataan berikut setara:</p><ol><li><span class="math inline">\(A\)</span> dapat dibalik;</li><li><span class="math inline">\(A\mathbf x=\mathbf 0\)</span> hanya memiliki penyelesaian trivial;</li><li>bentuk eselon baris tereduksi <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I_n\)</span>;</li><li><span class="math inline">\(A\)</span> dapat dinyatakan sebagai hasil kali matriks-matriks elementer.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> (1)⇒(2): jika <span class="math inline">\(A\mathbf x=\mathbf0\)</span>, maka <span class="math inline">\(\mathbf x=A^{-1}A\mathbf x=\mathbf0\)</span>. (2)⇒(3): jika bentuk eselon baris tereduksi <span class="math inline">\(A\)</span> bukan <span class="math inline">\(I_n\)</span>, ia memiliki baris nol, sehingga ada peubah bebas dan penyelesaian tak trivial. (3)⇒(4): ada matriks elementer dengan <span class="math inline">\(E_k\cdots E_1A=I\)</span>, sehingga <span class="math inline">\(A=E_1^{-1}\cdots E_k^{-1}\)</span>, hasil kali matriks elementer. (4)⇒(1): hasil kali matriks yang dapat dibalik dapat dibalik.</p>
+</div>
+<p>Bukti ini memberikan metode praktis: jika operasi baris <span class="math inline">\(E_k\cdots E_1\)</span> mereduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span>, maka <span class="math inline">\(A^{-1}=E_k\cdots E_1=E_k\cdots E_1I\)</span>. Jadi <b>operasi baris yang sama mengubah <span class="math inline">\(I\)</span> menjadi <span class="math inline">\(A^{-1}\)</span></b>. Dalam praktik, reduksi baris dikerjakan pada matriks yang diperbesar <span class="math inline">\([A\mid I]\)</span> sampai berbentuk <span class="math inline">\([I\mid A^{-1}]\)</span>. Jika di tengah proses muncul baris nol di bagian kiri, <span class="math inline">\(A\)</span> tidak dapat dibalik.</p>
+<h3>Algoritma Mencari Invers</h3>
+<ul>
+<li><p>Jika <span class="math inline">\(A\)</span> invertible, kedua ruas persamaan (1) dapat dikalikan dari kanan dengan <span class="math inline">\(A^{-1}\)</span>: <span class="math display">\[E_k\cdots E_2E_1A=I_n\quad\Rightarrow\quad A^{-1}=E_k\cdots E_2E_1I_n.\]</span></p></li>
+<li><p>Jadi, <strong>barisan OBE yang mereduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I_n\)</span> juga mengubah <span class="math inline">\(I_n\)</span> menjadi <span class="math inline">\(A^{-1}\)</span></strong>.</p></li>
+</ul>
+<div class="box blk">
+<p><strong>Algoritma invers</strong></p>
+<p>Bentuk matriks <span class="math inline">\((A\;|\;I_n)\)</span>, lalu lakukan OBE sampai ruas kirinya menjadi <span class="math inline">\(I_n\)</span>: <span class="math display">\[(A\;|\;I_n)\;\longrightarrow\;\cdots\;\longrightarrow\;(I_n\;|\;A^{-1}).\]</span> Jika pada suatu tahap muncul baris nol di ruas kiri, maka <span class="math inline">\(A\)</span> singular dan perhitungan dihentikan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<p>Tentukan invers dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;-1&amp;-2\\ 2&amp;-3&amp;-5\\ -1&amp;3&amp;5\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span> <span class="math display">\[\begin{aligned}
+        &amp;\left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 2&amp;-3&amp;-5&amp;0&amp;1&amp;0\\ -1&amp;3&amp;5&amp;0&amp;0&amp;1\end{array}\right)
+        \;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 0&amp;-1&amp;-1&amp;-2&amp;1&amp;0\\ 0&amp;2&amp;3&amp;1&amp;0&amp;1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{-b_2}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;-1&amp;-2&amp;1&amp;0&amp;0\\ 0&amp;1&amp;1&amp;2&amp;-1&amp;0\\ 0&amp;2&amp;3&amp;1&amp;0&amp;1\end{array}\right)
+        \;\xrightarrow{\substack{b_1+b_2\\ b_3-2b_2}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;-1&amp;3&amp;-1&amp;0\\ 0&amp;1&amp;1&amp;2&amp;-1&amp;0\\ 0&amp;0&amp;1&amp;-3&amp;2&amp;1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1+b_3\\ b_2-b_3}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;0&amp;0&amp;1&amp;1\\ 0&amp;1&amp;0&amp;5&amp;-3&amp;-1\\ 0&amp;0&amp;1&amp;-3&amp;2&amp;1\end{array}\right)
+        \quad\Rightarrow\quad
+        A^{-1}=\left(\begin{array}{rrr} 0&amp;1&amp;1\\ 5&amp;-3&amp;-1\\ -3&amp;2&amp;1\end{array}\right)
+    
+\end{aligned}\]</span></span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
+<p>Tentukan invers dari <span class="math display">\[A=\left(\begin{array}{rrr} 1&amp;1&amp;5\\ 1&amp;2&amp;7\\ 2&amp;-1&amp;4\end{array}\right)\]</span>, jika ada.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+        \left(\begin{array}{rrr|rrr} 1&amp;1&amp;5&amp;1&amp;0&amp;0\\ 1&amp;2&amp;7&amp;0&amp;1&amp;0\\ 2&amp;-1&amp;4&amp;0&amp;0&amp;1\end{array}\right)
+        &amp;\;\xrightarrow{\substack{b_2-b_1\\ b_3-2b_1}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;1&amp;5&amp;1&amp;0&amp;0\\ 0&amp;1&amp;2&amp;-1&amp;1&amp;0\\ 0&amp;-3&amp;-6&amp;-2&amp;0&amp;1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1-b_2\\ b_3+3b_2}}\;
+        \left(\begin{array}{rrr|rrr} 1&amp;0&amp;3&amp;2&amp;-1&amp;0\\ 0&amp;1&amp;2&amp;-1&amp;1&amp;0\\ \textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;\textcolor{#A4161A}{\mathbf{0}}&amp;-5&amp;3&amp;1\end{array}\right)
+    
+\end{aligned}\]</span> Ruas kiri memuat baris nol, sehingga tidak mungkin direduksi menjadi <span class="math inline">\(I_3\)</span>. Jadi, <strong><span class="math inline">\(A^{-1}\)</span> tidak ada</strong> dan <span class="math inline">\(A\)</span> adalah matriks singular.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
+<p>Nyatakan <span class="math inline">\(A=\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}\)</span> sebagai hasil kali matriks-matriks elementer.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Reduksi <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span> dan catat matriks elementer dari setiap OBE: <span class="math display">\[\begin{pmatrix} 1&amp;2\\ 3&amp;4\end{pmatrix}
+      \;\xrightarrow{\substack{b_2-3b_1}}\;\left(\begin{array}{rr} 1&amp;2\\ 0&amp;-2\end{array}\right)
+      \;\xrightarrow{\substack{-\frac12b_2}}\;\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}
+      \;\xrightarrow{\substack{b_1-2b_2}}\;\begin{pmatrix} 1&amp;0\\ 0&amp;1\end{pmatrix}\]</span> <span class="math display">\[E_1=\left(\begin{array}{rr} 1&amp;0\\ -3&amp;1\end{array}\right),\qquad E_2=\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-\frac12\end{array}\right),\qquad E_3=\left(\begin{array}{rr} 1&amp;-2\\ 0&amp;1\end{array}\right)\]</span> Karena <span class="math inline">\(E_3E_2E_1A=I\)</span>, maka <span class="math display">\[A=E_1^{-1}E_2^{-1}E_3^{-1}=\begin{pmatrix} 1&amp;0\\ 3&amp;1\end{pmatrix}\left(\begin{array}{rr} 1&amp;0\\ 0&amp;-2\end{array}\right)\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}.\]</span></p>
+</details>
+</div>
+<h2 id="s-3">Sistem Linear dan Matriks yang Dapat Dibalik</h2>
+<p class="lead">Jika <span class="math inline">\(A\)</span> dapat dibalik, sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki tepat satu penyelesaian, yaitu <span class="math inline">\(\mathbf x=A^{-1}\mathbf b\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-3-7">Teorema 3.7 (Penyelesaian tunggal)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> yang dapat dibalik, maka untuk setiap <span class="math inline">\(\mathbf b\)</span> di <span class="math inline">\(\mathbb R^n\)</span>, sistem <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki tepat satu penyelesaian, yaitu <span class="math inline">\(\mathbf x=A^{-1}\mathbf b\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(A(A^{-1}\mathbf b)=\mathbf b\)</span>, sehingga <span class="math inline">\(A^{-1}\mathbf b\)</span> penyelesaian. Jika <span class="math inline">\(\mathbf x_0\)</span> penyelesaian sebarang, maka <span class="math inline">\(\mathbf x_0=A^{-1}A\mathbf x_0=A^{-1}\mathbf b\)</span>.</p>
+</div>
+<p>Teorema ini juga melengkapi bukti bahwa setiap sistem linear memiliki nol, satu, atau tak hingga banyak penyelesaian: jika <span class="math inline">\(\mathbf x_1\neq\mathbf x_2\)</span> keduanya penyelesaian <span class="math inline">\(A\mathbf x=\mathbf b\)</span>, maka <span class="math inline">\(\mathbf x_1+k(\mathbf x_1-\mathbf x_2)\)</span> juga penyelesaian untuk setiap skalar <span class="math inline">\(k\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-3-8">Teorema 3.8 (Cukup satu sisi)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Jika ada <span class="math inline">\(B\)</span> dengan <span class="math inline">\(BA=I\)</span>, atau ada <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB=I\)</span>, maka <span class="math inline">\(A\)</span> dapat dibalik dan <span class="math inline">\(B=A^{-1}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-9">Teorema 3.9 (Pernyataan-pernyataan yang setara, lanjutan)</p>
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>, pernyataan berikut setara: (1) <span class="math inline">\(A\)</span> dapat dibalik; (2) <span class="math inline">\(A\mathbf x=\mathbf0\)</span> hanya memiliki penyelesaian trivial; (3) bentuk eselon baris tereduksi <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I_n\)</span>; (4) <span class="math inline">\(A\)</span> hasil kali matriks elementer; (5) <span class="math inline">\(A\mathbf x=\mathbf b\)</span> konsisten untuk setiap <span class="math inline">\(\mathbf b\)</span>; (6) <span class="math inline">\(A\mathbf x=\mathbf b\)</span> memiliki tepat satu penyelesaian untuk setiap <span class="math inline">\(\mathbf b\)</span>.</p>
+</div>
+<p>Daftar pernyataan setara ini akan terus diperpanjang pada bab-bab berikutnya, dengan menambahkan syarat determinan, ruang kolom, rank, nilai eigen, dan transformasi linear.</p>
+<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1-x_2-2x_3=1,\allowbreak \;\; 2x_1-3x_2-5x_3=3,\allowbreak \;\; -x_1+3x_2+5x_3=-2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dalam bentuk matriks, SPL tersebut adalah <span class="math display">\[\left(\begin{array}{rrr} 1&amp;-1&amp;-2\\ 2&amp;-3&amp;-5\\ -1&amp;3&amp;5\end{array}\right)\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}=\left(\begin{array}{r} 1\\ 3\\ -2\end{array}\right).\]</span> Invers matriks koefisiennya sudah dihitung pada bagian sebelumnya, sehingga <span class="math display">\[\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}=\left(\begin{array}{rrr} 0&amp;1&amp;1\\ 5&amp;-3&amp;-1\\ -3&amp;2&amp;1\end{array}\right)\left(\begin{array}{r} 1\\ 3\\ -2\end{array}\right)=\left(\begin{array}{r} 1\\ -2\\ 1\end{array}\right).\]</span> Jadi, solusinya adalah <span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_2=-2\)</span>, <span class="math inline">\(x_3=1\)</span>.</p>
+</details>
+</div>
+<h2 id="s-4">Latihan</h2>
+<p class="lead">Sebanyak 35 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Invers dan sifat-sifatnya</p><ol start="1"><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}3&amp;5\\1&amp;2\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}2&amp;-4\\-1&amp;3\end{pmatrix}\)</span>, dan <span class="math inline">\(\begin{pmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{pmatrix}\)</span>.</li><li>Tentukan nilai <span class="math inline">\(k\)</span> sehingga <span class="math inline">\(\begin{pmatrix}k&amp;4\\1&amp;k\end{pmatrix}\)</span> tidak dapat dibalik.</li><li>Untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)</span>, hitung <span class="math inline">\((A^T)^{-1}\)</span>, <span class="math inline">\((A^{-1})^T\)</span>, <span class="math inline">\((2A)^{-1}\)</span>, dan <span class="math inline">\((A^2)^{-1}\)</span>.</li><li>Tentukan matriks <span class="math inline">\(A\)</span> jika <span class="math inline">\((3A)^{-1}=\begin{pmatrix}2&amp;1\\5&amp;3\end{pmatrix}\)</span>, dan matriks <span class="math inline">\(B\)</span> jika <span class="math inline">\((I+2B)^{-1}=\begin{pmatrix}1&amp;-1\\0&amp;2\end{pmatrix}\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dapat dibalik dan <span class="math inline">\(AB=AC\)</span>, maka <span class="math inline">\(B=C\)</span>.</li><li>Misalkan <span class="math inline">\(A^2-3A+2I=O\)</span>. Tunjukkan bahwa <span class="math inline">\(A\)</span> dapat dibalik dan <span class="math inline">\(A^{-1}=\tfrac12(3I-A)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–9: Matriks elementer</p><ol start="7"><li>Tentukan apakah matriks berikut elementer: <span class="math inline">\(\begin{pmatrix}1&amp;0\\-5&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;3\\0&amp;0&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan matriks elementer <span class="math inline">\(E\)</span> sehingga <span class="math inline">\(EA=B\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)</span> dan <span class="math inline">\(B=\begin{pmatrix}1&amp;2\\0&amp;-2\end{pmatrix}\)</span>, lalu tentukan <span class="math inline">\(E^{-1}\)</span>.</li><li>Nyatakan <span class="math inline">\(A=\begin{pmatrix}1&amp;3\\2&amp;7\end{pmatrix}\)</span> dan <span class="math inline">\(A^{-1}\)</span> sebagai hasil kali matriks-matriks elementer.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–13: Menghitung invers dengan reduksi baris</p><ol start="10"><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;1\\2&amp;1&amp;0\\0&amp;1&amp;3\end{pmatrix}\)</span> dengan reduksi baris <span class="math inline">\([A\mid I]\)</span>.</li><li>Tentukan invers <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;0&amp;0\\1&amp;1&amp;0&amp;0\\0&amp;0&amp;3&amp;1\\0&amp;0&amp;5&amp;2\end{pmatrix}\)</span>.</li><li>Gunakan reduksi baris untuk menunjukkan bahwa <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;3\\2&amp;5&amp;7\\1&amp;3&amp;4\end{pmatrix}\)</span> tidak dapat dibalik.</li><li>Tentukan nilai <span class="math inline">\(c\)</span> sehingga <span class="math inline">\(\begin{pmatrix}1&amp;1&amp;1\\1&amp;c&amp;1\\1&amp;1&amp;c\end{pmatrix}\)</span> dapat dibalik, lalu tentukan inversnya untuk <span class="math inline">\(c=2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Sistem linear dan keterbalikan</p><ol start="14"><li>Selesaikan sistem <span class="math inline">\(x_1+x_3=2\)</span>, <span class="math inline">\(2x_1+x_2=1\)</span>, <span class="math inline">\(x_2+3x_3=-1\)</span> dengan memakai invers matriks dari soal sebelumnya.</li><li>Selesaikan sekaligus <span class="math inline">\(A\mathbf x=\mathbf b_1\)</span> dan <span class="math inline">\(A\mathbf x=\mathbf b_2\)</span> untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;2\\3&amp;5\end{pmatrix}\)</span>, <span class="math inline">\(\mathbf b_1=(1,0)^T\)</span>, <span class="math inline">\(\mathbf b_2=(4,9)^T\)</span>, dengan mereduksi satu matriks yang diperbesar.</li><li>Tentukan syarat pada <span class="math inline">\(b_1,b_2,b_3\)</span> agar sistem <span class="math inline">\(x_1-x_2+3x_3=b_1\)</span>, <span class="math inline">\(2x_1+x_2+x_3=b_2\)</span>, <span class="math inline">\(x_1+2x_2-2x_3=b_3\)</span> konsisten.</li><li>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> sehingga <span class="math inline">\(A\mathbf x=\mathbf0\)</span> hanya memiliki penyelesaian trivial. Tunjukkan bahwa <span class="math inline">\(A^k\mathbf x=\mathbf0\)</span> juga hanya memiliki penyelesaian trivial untuk setiap <span class="math inline">\(k\ge1\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> matriks persegi dengan <span class="math inline">\(AB\)</span> dapat dibalik, maka <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> keduanya dapat dibalik.</li><li>Tunjukkan bahwa matriks segitiga atas dengan semua entri diagonal tak nol dapat dibalik dengan menunjukkan bahwa bentuk eselon baris tereduksinya <span class="math inline">\(I\)</span>.</li><li>Berikan contoh matriks tak persegi <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dengan <span class="math inline">\(AB=I\)</span> tetapi <span class="math inline">\(BA\neq I\)</span>, lalu jelaskan mengapa hal ini tidak bertentangan dengan teorema "cukup satu sisi".</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–25: Invers dan Sifat Aljabar Matriks</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.4</em></p>
+<ol start="21">
+<li><p>Tentukan invers setiap matriks berikut, jika ada.<br />
+(a) <span class="math inline">\(\begin{pmatrix}3&amp;1\\5&amp;2\end{pmatrix}\)</span>     (b) <span class="math inline">\(\begin{pmatrix}4&amp;3\\2&amp;2\end{pmatrix}\)</span>     (c) <span class="math inline">\(\begin{pmatrix}6&amp;4\\3&amp;2\end{pmatrix}\)</span>     (d) <span class="math inline">\(\left(\begin{array}{rr}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{array}\right)\)</span></p></li>
+<li><p>Tentukan matriks <span class="math inline">\(A\)</span> jika   (a) <span class="math inline">\((3A)^{-1}=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\)</span>,     (b) <span class="math inline">\((I+2A)^{-1}=\begin{pmatrix}1&amp;2\\3&amp;5\end{pmatrix}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(A=\begin{pmatrix}2&amp;1\\0&amp;1\end{pmatrix}\)</span> dan <span class="math inline">\(p(x)=x^2-3x+2\)</span>. Tunjukkan bahwa <span class="math inline">\(p(A)=O\)</span>, lalu gunakan hasil itu untuk menunjukkan bahwa <span class="math inline">\(A^{-1}=\frac12(3I-A)\)</span>.</p></li>
+<li><p>Matriks persegi <span class="math inline">\(A\)</span> disebut <em>idempoten</em> jika <span class="math inline">\(A^2=A\)</span>. Buktikan bahwa jika <span class="math inline">\(A\)</span> idempoten, maka <span class="math inline">\(I-A\)</span> juga idempoten dan <span class="math inline">\((I-2A)^{-1}=I-2A\)</span>.</p></li>
+<li><p>Sederhanakan <span class="math inline">\((A^{-1}B)^{-1}A^{-1}(BC)(AC)^{-1}\)</span> jika <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, dan <span class="math inline">\(C\)</span> invertible.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 26–28: Matriks Elementer dan Algoritma Invers</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.5</em></p>
+<ol start="26">
+<li><p>Manakah yang merupakan matriks elementer? Sebutkan OBE yang menghasilkannya. <span class="math display">\[\text{(a)}\left(\begin{array}{rr}1&amp;0\\-4&amp;1\end{array}\right)\quad
+          \text{(b)}\begin{pmatrix}2&amp;0\\0&amp;5\end{pmatrix}\quad
+          \text{(c)}\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}\quad
+          \text{(d)}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;7\\0&amp;0&amp;1\end{pmatrix}\]</span></p></li>
+<li><p>Tentukan invers dengan algoritma invers, jika ada. <span class="math display">\[\text{(a)}\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}\quad
+          \text{(b)}\left(\begin{array}{rrr}1&amp;-1&amp;2\\2&amp;-1&amp;3\\3&amp;-2&amp;5\end{array}\right)\quad
+          \text{(c)}\begin{pmatrix}1&amp;1&amp;1&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1\end{pmatrix}\]</span></p></li>
+<li><p>Selidiki apakah <span class="math inline">\(\begin{pmatrix}\sqrt2&amp;3\sqrt2&amp;0\\-4\sqrt2&amp;\sqrt2&amp;0\\0&amp;0&amp;1\end{pmatrix}\)</span> invertible. Jelaskan.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 29–32: Matriks Invertible dan SPL</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.5 dan 1.6</em></p>
+<ol start="29">
+<li><p>Tentukan nilai <span class="math inline">\(k\)</span> agar <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0\\k&amp;1&amp;k\\0&amp;2&amp;1\end{pmatrix}\)</span> invertible.</p></li>
+<li><p>Nyatakan <span class="math inline">\(\begin{pmatrix}2&amp;1\\4&amp;3\end{pmatrix}\)</span> dan inversnya sebagai hasil kali matriks-matriks elementer.</p></li>
+<li><p>Gunakan hasil soal nomor 27(a) untuk menyelesaikan SPL<br />
+<span class="math inline patah">\(\;x_1+2x_2=b_1,\allowbreak \;\; 2x_1+5x_2+x_3=b_2,\allowbreak \;\; x_2+2x_3=b_3\;\)</span> untuk<br />
+(a) <span class="math inline">\((b_1,b_2,b_3)=(1,3,0)\)</span>     (b) <span class="math inline">\((b_1,b_2,b_3)=(2,0,1)\)</span>.</p></li>
+<li><p>Tentukan matriks <span class="math inline">\(X\)</span> yang memenuhi <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0\\2&amp;5&amp;1\\0&amp;1&amp;2\end{pmatrix}X=\begin{pmatrix}1&amp;2\\3&amp;1\\0&amp;4\end{pmatrix}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 33–35: Pembuktian</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.4–1.7</em></p>
+<ol start="33">
+<li><p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan SPL <span class="math inline">\(A^2\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial. Buktikan bahwa <span class="math inline">\(A\mathbf{x}=\mathbf{b}\)</span> mempunyai tepat satu solusi untuk setiap <span class="math inline">\(\mathbf{b}\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Buktikan bahwa <span class="math inline">\(A+A^T\)</span> simetris dan <span class="math inline">\(A-A^T\)</span> simetris miring. Kemudian, nyatakan <span class="math inline">\(\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span> sebagai jumlah matriks simetris dan matriks simetris miring.</p></li>
+<li><p>Misalkan <span class="math inline">\(A\)</span> simetris miring. Buktikan bahwa <span class="math inline">\(A^2\)</span> simetris, dan jika <span class="math inline">\(A\)</span> invertible, maka <span class="math inline">\(A^{-1}\)</span> simetris miring.</p></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.4–1.6.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="al-matriks.html"><small>Sebelumnya</small>Matriks, Operasi Matriks, dan Jenis Matriks</a><a class="nx" href="al-determinan.html"><small>Berikutnya</small>Determinan</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nilai Eigen dan Vektor Eigen – Aljabar Linear Elementer | kalkhuℓuqs</title>
+<meta name="description" content="Umumnya perkalian dengan matriks mengubah arah vektor. Namun untuk setiap matriks persegi ada vektor-vektor istimewa yang hanya diregangkan, dimampatkan, …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/al-nilai-eigen.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nilai Eigen dan Vektor Eigen – Aljabar Linear Elementer | kalkhuℓuqs">
+<meta property="og:description" content="Umumnya perkalian dengan matriks mengubah arah vektor. Namun untuk setiap matriks persegi ada vektor-vektor istimewa yang hanya diregangkan, dimampatkan, …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/al-nilai-eigen.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Nilai Eigen dan Vektor Eigen", "description": "Umumnya perkalian dengan matriks mengubah arah vektor. Namun untuk setiap matriks persegi ada vektor-vektor istimewa yang hanya diregangkan, dimampatkan, …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Aljabar Linear Elementer", "description": "Materi Aljabar Linear Elementer", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/al-nilai-eigen.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-al">Aljabar Linear Elementer</a></p><h1><span>Bab 14</span><b style="font-weight:600">Nilai Eigen dan Vektor Eigen</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="al-spl.html">1. Sistem Persamaan Linear</a><a href="al-matriks.html">2. Matriks, Operasi Matriks, dan Jenis Matriks</a><a href="al-invers.html">3. Invers Matriks</a><a href="al-determinan.html">4. Determinan</a><a href="al-ruang-euclid.html">5. Ruang Vektor Euclid</a><a href="al-ruang-vektor.html">6. Ruang Vektor Umum dan Subruang</a><a href="al-bebas-linear.html">7. Bebas Linear dan Kombinasi Linear</a><a href="al-basis-dimensi.html">8. Basis dan Dimensi</a><a href="al-koordinat.html">9. Vektor Koordinat dan Perubahan Basis</a><a href="al-ruang-matriks.html">10. Ruang Baris, Ruang Kolom, dan Ruang Solusi</a><a href="al-rank-nolitas.html">11. Rank dan Nolitas</a><a href="al-hasil-kali-dalam.html">12. Ruang Hasil Kali Dalam</a><a href="al-gram-schmidt.html">13. Sudut dan Keortogonalan; Proses Gram–Schmidt</a><a href="al-nilai-eigen.html" class="on" aria-current="page">14. Nilai Eigen dan Vektor Eigen</a><a href="al-diagonalisasi.html">15. Diagonalisasi</a><a href="al-diagonalisasi-ortogonal.html">16. Matriks Ortogonal dan Diagonalisasi Ortogonal</a><a href="al-transformasi-linear.html">17. Transformasi Linear</a><a href="al-kernel-image.html">18. Kernel dan Image; Invers dan Komposisi</a><a href="al-matriks-transformasi.html">19. Matriks Transformasi</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#al-nilai-eigen">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Nilai Eigen dan Persamaan Karakteristik</a><a href="#s-2">Ruang Eigen</a><a href="#s-3">Sifat-Sifat Nilai Eigen</a><a href="#s-4">Latihan</a></nav>
+<article class="isi"><p class="intro">Umumnya perkalian dengan matriks mengubah arah vektor. Namun untuk setiap matriks persegi ada vektor-vektor istimewa yang hanya diregangkan, dimampatkan, atau dibalik arahnya. Vektor-vektor ini, yaitu vektor eigen, beserta faktor skalanya, yaitu nilai eigen, menjadi kunci untuk memahami perilaku matriks: pangkatnya, sistem dinamik, getaran, hingga peringkat halaman web. Bab ini membahas definisi nilai dan vektor eigen, persamaan karakteristik, ruang eigen, dan sifat-sifat dasarnya.</p>
+<h2 id="s-1">Nilai Eigen dan Persamaan Karakteristik</h2>
+<p class="lead">Nilai eigen <span class="math inline">\(\lambda\)</span> adalah bilangan yang membuat <span class="math inline">\(A-\lambda I\)</span> singular.</p>
+<div class="box def"><p class="lb" id="definisi-14-1">Definisi 14.1 (Nilai eigen dan vektor eigen)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span>. Vektor tak nol <span class="math inline">\(\mathbf x\in\mathbb R^n\)</span> disebut <b>vektor eigen</b> <span class="math inline">\(A\)</span> jika <span class="math inline">\(A\mathbf x\)</span> kelipatan skalar dari <span class="math inline">\(\mathbf x\)</span>, yaitu
+<span class="math display">\[A\mathbf x=\lambda\mathbf x\]</span>
+untuk suatu skalar <span class="math inline">\(\lambda\)</span>. Skalar <span class="math inline">\(\lambda\)</span> disebut <b>nilai eigen</b> <span class="math inline">\(A\)</span>, dan <span class="math inline">\(\mathbf x\)</span> disebut vektor eigen yang bersesuaian dengan <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<p>Secara geometris, perkalian dengan <span class="math inline">\(A\)</span> memetakan vektor eigen ke garis yang sama melalui titik asal: diregangkan jika <span class="math inline">\(\lambda&gt;1\)</span>, dimampatkan jika <span class="math inline">\(0&lt;\lambda&lt;1\)</span>, dibalik arahnya jika <span class="math inline">\(\lambda&lt;0\)</span>, dan dipetakan ke <span class="math inline">\(\mathbf0\)</span> jika <span class="math inline">\(\lambda=0\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{x}=\begin{bmatrix}1\\2\end{bmatrix}\)</span> vektor eigen dari <span class="math display">\[A=\left[\begin{array}{rr}3&amp;0\\8&amp;-1\end{array}\right]\]</span>, dan tentukan nilai eigennya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[A\mathbf{x}=\left[\begin{array}{rr}3&amp;0\\8&amp;-1\end{array}\right]\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}3\\6\end{bmatrix}=3\begin{bmatrix}1\\2\end{bmatrix}=3\mathbf{x}.\]</span> Jadi, <span class="math inline">\(\mathbf{x}\)</span> vektor eigen yang bersesuaian dengan nilai eigen <span class="math inline">\(\lambda=3\)</span>.</p>
+<ul>
+<li><p>Setiap kelipatan tak nol dari <span class="math inline">\(\mathbf{x}\)</span> juga vektor eigen, karena <span class="math inline">\(A(c\mathbf{x})=cA\mathbf{x}=c(3\mathbf{x})=3(c\mathbf{x})\)</span>.</p></li>
+<li><p>Vektor <span class="math inline">\(\mathbf{0}\)</span> tidak dihitung sebagai vektor eigen, karena <span class="math inline">\(A\mathbf{0}=\lambda\mathbf{0}\)</span> berlaku untuk <strong>setiap</strong> <span class="math inline">\(\lambda\)</span>. Namun, <span class="math inline">\(\lambda=0\)</span> boleh menjadi nilai eigen.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p>
+<p>Untuk <span class="math inline">\(A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>, tentukan apakah <span class="math inline">\(\mathbf{x}=(1,1)\)</span>, <span class="math inline">\(\mathbf{y}=(1,-1)\)</span>, dan <span class="math inline">\(\mathbf z=(1,0)\)</span> vektor eigen.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><span class="math inline">\(A\mathbf{x}=(3,3)=3\mathbf{x}\)</span>. Jadi, <span class="math inline">\(\mathbf{x}\)</span> vektor eigen dengan <span class="math inline">\(\lambda=3\)</span>.</p></li>
+<li><p><span class="math inline">\(A\mathbf{y}=(1,-1)=1\mathbf{y}\)</span>. Jadi, <span class="math inline">\(\mathbf{y}\)</span> vektor eigen dengan <span class="math inline">\(\lambda=1\)</span>.</p></li>
+<li><p><span class="math inline">\(A\mathbf z=(2,1)\)</span> bukan kelipatan <span class="math inline">\(\mathbf z=(1,0)\)</span>. Jadi, <span class="math inline">\(\mathbf z\)</span> <strong>bukan</strong> vektor eigen. Arahnya berubah.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="151" src="../fig/pal10-002.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/al14-1.svg" alt="Vektor eigen dan vektor bukan eigen"><figcaption>Perkalian dengan <span class="math inline">\(A=\begin{pmatrix}3&amp;1\\0&amp;2\end{pmatrix}\)</span>: vektor eigen <span class="math inline">\(\mathbf x=(1,0)\)</span> dipetakan ke <span class="math inline">\(3\mathbf x\)</span> pada garis yang sama, sedangkan <span class="math inline">\(\mathbf y=(0,1)\)</span> dipetakan ke <span class="math inline">\(A\mathbf y=(1,2)\)</span> yang berbeda arah.</figcaption></figure>
+<p>Persamaan <span class="math inline">\(A\mathbf x=\lambda\mathbf x\)</span> dapat ditulis <span class="math inline">\((\lambda I-A)\mathbf x=\mathbf0\)</span>. Sistem homogen ini memiliki penyelesaian tak nol jika dan hanya jika matriks koefisiennya singular.</p>
+<div class="box thm"><p class="lb" id="teorema-14-1">Teorema 14.1 (Persamaan karakteristik)</p>
+<p>Skalar <span class="math inline">\(\lambda\)</span> adalah nilai eigen matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> jika dan hanya jika
+<span class="math display">\[\det(\lambda I-A)=0.\]</span>
+Persamaan ini disebut <b>persamaan karakteristik</b> <span class="math inline">\(A\)</span>, dan <span class="math inline">\(p(\lambda)=\det(\lambda I-A)\)</span> adalah polinomial berderajat <span class="math inline">\(n\)</span> dengan koefisien utama 1, disebut <b>polinomial karakteristik</b> <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-14-2">Definisi 14.2 (Polinomial Karakteristik)</p><p>Jika <span class="math inline">\(\det(\lambda I-A)\)</span> dijabarkan, diperoleh polinomial berderajat <span class="math inline">\(n\)</span> dalam <span class="math inline">\(\lambda\)</span>, <span class="math display">\[p(\lambda)=\det(\lambda I-A)=\lambda^n+c_1\lambda^{n-1}+\dots+c_{n-1}\lambda+c_n,\]</span> yang disebut <em>polinomial karakteristik</em> dari <span class="math inline">\(A\)</span>.</p>
+</div>
+<ul>
+<li><p>Nilai eigen dari <span class="math inline">\(A\)</span> adalah <strong>akar-akar</strong> polinomial karakteristiknya.</p></li>
+<li><p>Polinomial berderajat <span class="math inline">\(n\)</span> paling banyak mempunyai <span class="math inline">\(n\)</span> akar berbeda. Jadi, matriks <span class="math inline">\(n\times n\)</span> paling banyak mempunyai <span class="math inline">\(n\)</span> nilai eigen berbeda.</p></li>
+<li><p>Untuk <span class="math inline">\(A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\)</span> berlaku <span class="math inline">\(p(\lambda)=\lambda^2-(a+d)\lambda+(ad-bc)=\lambda^2-\operatorname{tr}(A)\,\lambda+\det(A)\)</span>.</p></li>
+</ul>
+<p>Karena polinomial berderajat <span class="math inline">\(n\)</span> memiliki paling banyak <span class="math inline">\(n\)</span> akar berbeda, matriks <span class="math inline">\(n\times n\)</span> memiliki paling banyak <span class="math inline">\(n\)</span> nilai eigen berbeda.</p>
+<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p>
+<p>Tentukan nilai eigen dari <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Bentuk <span class="math inline">\(A-\lambda I=\begin{bmatrix}-4-\lambda&amp;-6\\3&amp;5-\lambda\end{bmatrix}\)</span>.</p></li>
+<li><p>Hitung determinannya: <span class="math display">\[|A-\lambda I|=(-4-\lambda)(5-\lambda)+18=\lambda^2-\lambda-2.\]</span></p></li>
+<li><p>Selesaikan persamaan karakteristik: <span class="math display">\[\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)=0.\]</span></p></li>
+<li><p>Jadi, nilai eigen <span class="math inline">\(A\)</span> adalah <span class="math inline">\(\lambda=2\)</span> dan <span class="math inline">\(\lambda=-1\)</span>.</p></li>
+</ul>
+<p><strong>Pemeriksaan</strong>: <span class="math inline">\(\operatorname{tr}(A)=1\)</span> dan <span class="math inline">\(\det(A)=-20+18=-2\)</span>, sesuai dengan <span class="math inline">\(\lambda^2-\lambda-2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p>
+<p>Tentukan nilai eigen dari <span class="math display">\[A=\left[\begin{array}{rrr}0&amp;1&amp;0\\0&amp;0&amp;1\\4&amp;-17&amp;8\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hitung determinan <span class="math inline">\(A-\lambda I\)</span> dengan ekspansi kofaktor sepanjang baris pertama: <span class="math display">\[\begin{aligned}
+        |A-\lambda I|=\begin{vmatrix}-\lambda&amp;1&amp;0\\0&amp;-\lambda&amp;1\\4&amp;-17&amp;8-\lambda\end{vmatrix}
+        &amp;=-\lambda\bigl[-\lambda(8-\lambda)+17\bigr]-1\bigl[0-4\bigr]\\
+        &amp;=-\lambda^3+8\lambda^2-17\lambda+4.
+    \end{aligned}\]</span> Jadi, persamaan karakteristiknya <span class="math display">\[\lambda^3-8\lambda^2+17\lambda-4=0.\]</span></p>
+<p>Selesaikan <span class="math inline">\(\lambda^3-8\lambda^2+17\lambda-4=0\)</span>.</p>
+<ul>
+<li><p>Koefisiennya bulat dan koefisien <span class="math inline">\(\lambda^3\)</span> adalah <span class="math inline">\(1\)</span>. Jika ada akar bulat, akar itu membagi suku konstan <span class="math inline">\(-4\)</span>. Calonnya <span class="math inline">\(\pm1\)</span>, <span class="math inline">\(\pm2\)</span>, dan <span class="math inline">\(\pm4\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(\lambda=4\)</span> diperoleh <span class="math inline">\(64-128+68-4=0\)</span>. Jadi, <span class="math inline">\(\lambda=4\)</span> akar persamaan itu.</p></li>
+<li><p>Bagi polinomialnya dengan <span class="math inline">\(\lambda-4\)</span>: <span class="math display">\[\lambda^3-8\lambda^2+17\lambda-4=(\lambda-4)(\lambda^2-4\lambda+1)=0.\]</span></p></li>
+<li><p>Dengan rumus kuadrat, <span class="math inline">\(\lambda^2-4\lambda+1=0\)</span> memberikan <span class="math inline">\(\lambda=\dfrac{4\pm\sqrt{12}}{2}=2\pm\sqrt3\)</span>.</p></li>
+</ul>
+<p>Jadi, nilai eigen <span class="math inline">\(A\)</span> adalah <span class="math display">\[\lambda=4,\qquad\lambda=2+\sqrt3,\qquad\lambda=2-\sqrt3.\]</span></p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-2">Teorema 14.2 (Nilai eigen matriks segitiga)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks segitiga (atas, bawah, atau diagonal), maka nilai-nilai eigennya adalah entri-entri diagonal utamanya.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p>
+<p>Nilai eigen <span class="math display">\[\left[\begin{array}{rrr}2&amp;1&amp;5\\0&amp;-3&amp;4\\0&amp;0&amp;7\end{array}\right]\]</span> adalah <span class="math inline">\(2\)</span>, <span class="math inline">\(-3\)</span>, dan <span class="math inline">\(7\)</span>. Nilai eigen <span class="math display">\[\left[\begin{array}{rrr}\frac12&amp;0&amp;0\\8&amp;\frac12&amp;0\\1&amp;-4&amp;6\end{array}\right]\]</span> adalah <span class="math inline">\(\frac12\)</span> dan <span class="math inline">\(6\)</span>.</p>
+</div>
+<div class="box cat"><p class="lb">Catatan 10.2 (Hati-hati)</p><p>OBE <strong>dapat mengubah</strong> nilai eigen, sehingga <span class="math inline">\(A\)</span> tidak boleh direduksi menjadi segitiga dahulu. Misalnya, <span class="math inline">\(A=\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}\)</span> mempunyai nilai eigen <span class="math inline">\(0\)</span> dan <span class="math inline">\(2\)</span>, sedangkan bentuk eselonnya <span class="math inline">\(\begin{bmatrix}1&amp;1\\0&amp;0\end{bmatrix}\)</span> mempunyai nilai eigen <span class="math inline">\(1\)</span> dan <span class="math inline">\(0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-3">Teorema 14.3</p><p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n\times n\)</span> dan <span class="math inline">\(\lambda\)</span> bilangan real, pernyataan berikut ekuivalen.</p>
+<ol>
+<li><p><span class="math inline">\(\lambda\)</span> nilai eigen dari <span class="math inline">\(A\)</span>.</p></li>
+<li><p><span class="math inline">\(\lambda\)</span> solusi persamaan karakteristik <span class="math inline">\(\det(\lambda I-A)=0\)</span>.</p></li>
+<li><p>SPL <span class="math inline">\((\lambda I-A)\mathbf{x}=\mathbf{0}\)</span> mempunyai solusi tak trivial.</p></li>
+<li><p>Ada vektor tak nol <span class="math inline">\(\mathbf{x}\)</span> sehingga <span class="math inline">\(A\mathbf{x}=\lambda\mathbf{x}\)</span>.</p></li>
+</ol>
+</div>
+<p>Jadi, langkah untuk mencari nilai eigen dan vektor eigen adalah sebagai berikut.</p>
+<ol>
+<li><p>Cari <span class="math inline">\(\lambda\)</span> dari persamaan karakteristik, seperti pada (b).</p></li>
+<li><p>Untuk setiap <span class="math inline">\(\lambda\)</span>, cari <span class="math inline">\(\mathbf{x}\)</span> dengan menyelesaikan SPL pada (c).</p></li>
+</ol>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(\lambda I-A\)</span> juga segitiga, sehingga <span class="math inline">\(\det(\lambda I-A)=(\lambda-a_{11})(\lambda-a_{22})\cdots(\lambda-a_{nn})\)</span>.</p>
+</div>
+<p>Polinomial karakteristik dapat memiliki akar kompleks. Misalnya, matriks rotasi <span class="math inline">\(\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)</span> memiliki persamaan karakteristik <span class="math inline">\(\lambda^2+1=0\)</span>, sehingga tidak memiliki nilai eigen real; secara geometris, rotasi <span class="math inline">\(90^\circ\)</span> tidak memetakan vektor tak nol mana pun ke garisnya sendiri. Dalam bab ini nilai eigen yang dibahas adalah nilai eigen real.</p>
+<div class="box ex"><p class="lb" id="contoh-14-6">Contoh 14.6</p>
+<p>Tentukan nilai eigen dari matriks rotasi <span class="math inline">\(90^\circ\)</span>, yaitu <span class="math display">\[A=\left[\begin{array}{rr}0&amp;-1\\1&amp;0\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Persamaan karakteristiknya <span class="math display">\[\begin{vmatrix}\lambda&amp;1\\-1&amp;\lambda\end{vmatrix}=\lambda^2+1=0.\]</span> Solusinya bilangan kompleks <span class="math inline">\(\lambda=\pm i\)</span>, bukan bilangan real.</p>
+<ul>
+<li><p>Secara geometris, rotasi <span class="math inline">\(90^\circ\)</span> mengubah arah <strong>setiap</strong> vektor tak nol di <span class="math inline">\(\mathbb{R}^2\)</span>.</p></li>
+<li><p>Bab ini hanya membahas nilai eigen real.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="186" src="../fig/pal10-003.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<h2 id="s-2">Ruang Eigen</h2>
+<p class="lead">Vektor-vektor eigen untuk satu nilai eigen, bersama vektor nol, membentuk subruang.</p>
+<div class="box def"><p class="lb" id="definisi-14-3">Definisi 14.3 (Ruang eigen)</p>
+<p>Jika <span class="math inline">\(\lambda\)</span> nilai eigen <span class="math inline">\(A\)</span>, ruang penyelesaian <span class="math inline">\((\lambda I-A)\mathbf x=\mathbf0\)</span> disebut <b>ruang eigen</b> <span class="math inline">\(A\)</span> yang bersesuaian dengan <span class="math inline">\(\lambda\)</span>. Ruang ini terdiri atas vektor nol dan semua vektor eigen yang bersesuaian dengan <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-4">Teorema 14.4</p><p>Misalkan <span class="math inline">\(\lambda\)</span> nilai eigen dari matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>. Himpunan semua vektor eigen yang bersesuaian dengan <span class="math inline">\(\lambda\)</span>, <strong>bersama dengan vektor nol</strong>, adalah subruang dari <span class="math inline">\(\mathbb{R}^n\)</span>.</p>
+</div>
+<div class="box pf-b"><p><i>Bukti.</i> Misalkan <span class="math inline">\(A\mathbf{x}_1=\lambda\mathbf{x}_1\)</span>, <span class="math inline">\(A\mathbf{x}_2=\lambda\mathbf{x}_2\)</span>, dan <span class="math inline">\(c\)</span> skalar. Maka <span class="math display">\[\begin{aligned}A(\mathbf{x}_1+\mathbf{x}_2)&amp;=A\mathbf{x}_1+A\mathbf{x}_2=\lambda\mathbf{x}_1+\lambda\mathbf{x}_2=\lambda(\mathbf{x}_1+\mathbf{x}_2),\\A(c\mathbf{x}_1)&amp;=cA\mathbf{x}_1=c\lambda\mathbf{x}_1=\lambda(c\mathbf{x}_1).\end{aligned}\]</span> Jadi, himpunan itu tertutup terhadap kedua operasi.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-7">Contoh 14.7</p>
+<p>Tentukan vektor eigen dari <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Nilai eigennya sudah diperoleh, yaitu <span class="math inline">\(\lambda=2\)</span> dan <span class="math inline">\(\lambda=-1\)</span>.</p>
+<p><strong>Untuk <span class="math inline">\(\lambda=2\)</span></strong>, selesaikan <span class="math inline">\((A-2I)\mathbf{x}=\mathbf{0}\)</span>: <span class="math display">\[\left[\begin{array}{rr}-6&amp;-6\\3&amp;3\end{array}\right]\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix},\qquad\text{yaitu}\qquad\begin{aligned}-6x_1-6x_2&amp;=0\\3x_1+3x_2&amp;=0.\end{aligned}\]</span> Diperoleh <span class="math inline">\(x_1=-x_2\)</span>. Misalkan <span class="math inline">\(x_2=r\)</span>. Jadi, vektor eigen yang bersesuaian dengan <span class="math inline">\(\lambda=2\)</span> adalah <span class="math display">\[\mathbf{x}=\begin{bmatrix}-r\\r\end{bmatrix}=r\left[\begin{array}{r}-1\\1\end{array}\right],\qquad r\neq0.\]</span></p>
+<p><strong>Untuk <span class="math inline">\(\lambda=-1\)</span></strong>, selesaikan <span class="math inline">\((A+I)\mathbf{x}=\mathbf{0}\)</span>: <span class="math display">\[\left[\begin{array}{rr}-3&amp;-6\\3&amp;6\end{array}\right]\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix},\qquad\text{yaitu}\qquad\begin{aligned}-3x_1-6x_2&amp;=0\\3x_1+6x_2&amp;=0.\end{aligned}\]</span> Diperoleh <span class="math inline">\(x_1=-2x_2\)</span>. Misalkan <span class="math inline">\(x_2=s\)</span>. Jadi, vektor eigen yang bersesuaian dengan <span class="math inline">\(\lambda=-1\)</span> adalah <span class="math display">\[\mathbf{x}=\begin{bmatrix}-2s\\s\end{bmatrix}=s\left[\begin{array}{r}-2\\1\end{array}\right],\qquad s\neq0.\]</span></p>
+<ul>
+<li><p>Kedua persamaan pada setiap SPL <strong>selalu</strong> berkelipatan. Jika hanya diperoleh <span class="math inline">\(\mathbf{x}=\mathbf{0}\)</span>, berarti ada kesalahan pada nilai eigen atau reduksinya.</p></li>
+<li><p><strong>Pemeriksaan</strong>: <span class="math display">\[\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\left[\begin{array}{r}-2\\1\end{array}\right]=\left[\begin{array}{r}2\\-1\end{array}\right]=-1\left[\begin{array}{r}-2\\1\end{array}\right]\]</span>.</p></li>
+</ul>
+<p>Ruang eigen matriks <span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span>: <span class="math display">\[E_2=\operatorname{span}\{(-1,1)\},\quad E_{-1}=\operatorname{span}\{(-2,1)\}.\]</span></p>
+<ul>
+<li><p>Keduanya garis yang melalui titik asal, yaitu <span class="math inline">\(y=-x\)</span> dan <span class="math inline">\(y=-\frac12x\)</span>.</p></li>
+<li><p>Pada <span class="math inline">\(E_2\)</span>, vektor diperpanjang <span class="math inline">\(2\)</span> kali: <span class="math inline">\(A\mathbf{v}_1=2\mathbf{v}_1\)</span>.</p></li>
+<li><p>Pada <span class="math inline">\(E_{-1}\)</span>, arah vektor dibalik dan panjangnya tetap: <span class="math inline">\(A\mathbf{v}_2=-\mathbf{v}_2\)</span>.</p></li>
+</ul>
+<figure class="tzf"><img class="tz" width="230" src="../fig/pal10-004.svg" alt="Ilustrasi" loading="lazy"></figure>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-8">Contoh 14.8</p>
+<p>Tentukan nilai eigen dan basis setiap ruang eigen dari <span class="math inline">\(A=\begin{bmatrix}5&amp;4&amp;2\\4&amp;5&amp;2\\2&amp;2&amp;2\end{bmatrix}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Sederhanakan determinannya dengan operasi elementer. Kurangkan baris ke-<span class="math inline">\(2\)</span> dari baris ke-<span class="math inline">\(1\)</span>, lalu tambahkan kolom ke-<span class="math inline">\(1\)</span> ke kolom ke-<span class="math inline">\(2\)</span>: <span class="math display">\[|A-\lambda I|=\begin{vmatrix}5-\lambda&amp;4&amp;2\\4&amp;5-\lambda&amp;2\\2&amp;2&amp;2-\lambda\end{vmatrix}=\begin{vmatrix}1-\lambda&amp;-1+\lambda&amp;0\\4&amp;5-\lambda&amp;2\\2&amp;2&amp;2-\lambda\end{vmatrix}=\begin{vmatrix}1-\lambda&amp;0&amp;0\\4&amp;9-\lambda&amp;2\\2&amp;4&amp;2-\lambda\end{vmatrix}.\]</span> Ekspansi kofaktor sepanjang baris pertama memberikan <span class="math display">\[(1-\lambda)\bigl[(9-\lambda)(2-\lambda)-8\bigr]=(1-\lambda)(\lambda^2-11\lambda+10)=-(\lambda-10)(\lambda-1)^2.\]</span> Jadi, nilai eigennya <span class="math inline">\(\lambda=10\)</span> dan <span class="math inline">\(\lambda=1\)</span>.</p>
+<p><strong>Untuk <span class="math inline">\(\lambda=10\)</span></strong>, selesaikan <span class="math inline">\((A-10I)\mathbf{x}=\mathbf{0}\)</span>: <span class="math display">\[\left[\begin{array}{rrr}-5&amp;4&amp;2\\4&amp;-5&amp;2\\2&amp;2&amp;-8\end{array}\right]\longrightarrow\left[\begin{array}{rrr}\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;-2\\0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;-2\\0&amp;0&amp;0\end{array}\right].\]</span> Dengan <span class="math inline">\(x_3=r\)</span>, diperoleh <span class="math inline">\(x_1=2r\)</span> dan <span class="math inline">\(x_2=2r\)</span>. Jadi, <span class="math display">\[\mathbf{x}=r\begin{bmatrix}2\\2\\1\end{bmatrix},\qquad E_{10}=\operatorname{span}\left\{\begin{bmatrix}2\\2\\1\end{bmatrix}\right\}.\]</span></p>
+<ul>
+<li><p>Ruang eigen <span class="math inline">\(E_{10}\)</span> berdimensi satu, yaitu garis di <span class="math inline">\(\mathbb{R}^3\)</span>.</p></li>
+<li><p><strong>Pemeriksaan</strong>: <span class="math inline">\(A\begin{bmatrix}2\\2\\1\end{bmatrix}=\begin{bmatrix}10+8+2\\8+10+2\\4+4+2\end{bmatrix}=\begin{bmatrix}20\\20\\10\end{bmatrix}=10\begin{bmatrix}2\\2\\1\end{bmatrix}\)</span>.</p></li>
+</ul>
+<p><strong>Untuk <span class="math inline">\(\lambda=1\)</span></strong>, selesaikan <span class="math inline">\((A-I)\mathbf{x}=\mathbf{0}\)</span>: <span class="math display">\[\begin{bmatrix}4&amp;4&amp;2\\4&amp;4&amp;2\\2&amp;2&amp;1\end{bmatrix}\longrightarrow\begin{bmatrix}2&amp;2&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\quad\Rightarrow\quad 2x_1+2x_2+x_3=0.\]</span> Dengan <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_3=2t\)</span>, diperoleh <span class="math inline">\(x_1=-s-t\)</span>. Jadi, <span class="math display">\[\mathbf{x}=\begin{bmatrix}-s-t\\s\\2t\end{bmatrix}=s\left[\begin{array}{r}-1\\1\\0\end{array}\right]+t\left[\begin{array}{r}-1\\0\\2\end{array}\right],\qquad E_1=\operatorname{span}\left\{\left[\begin{array}{r}-1\\1\\0\end{array}\right],\left[\begin{array}{r}-1\\0\\2\end{array}\right]\right\}.\]</span></p>
+<ul>
+<li><p>Ruang eigen <span class="math inline">\(E_1\)</span> berdimensi dua, yaitu bidang <span class="math inline">\(2x+2y+z=0\)</span> di <span class="math inline">\(\mathbb{R}^3\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-9">Contoh 14.9</p>
+<p>Untuk <span class="math inline">\(A=\begin{bmatrix}5&amp;4&amp;2\\4&amp;5&amp;2\\2&amp;2&amp;2\end{bmatrix}\)</span>, polinomial karakteristiknya <span class="math inline">\((\lambda-10)(\lambda-1)^2\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(\lambda=10\)</span>: multiplisitas aljabar <span class="math inline">\(1\)</span> dan multiplisitas geometrik <span class="math inline">\(1\)</span>.</p></li>
+<li><p><span class="math inline">\(\lambda=1\)</span>: multiplisitas aljabar <span class="math inline">\(2\)</span> dan multiplisitas geometrik <span class="math inline">\(2\)</span>.</p></li>
+</ul>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-10">Contoh 14.10</p>
+<p>Untuk <span class="math inline">\(B=\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}\)</span>, polinomial karakteristiknya <span class="math inline">\((\lambda-2)^2\)</span>. SPL <span class="math inline">\((B-2I)\mathbf{x}=\mathbf{0}\)</span> menjadi <span class="math inline">\(x_2=0\)</span>, sehingga <span class="math inline">\(E_2=\operatorname{span}\{(1,0)\}\)</span>. Jadi, multiplisitas aljabarnya <span class="math inline">\(2\)</span>, tetapi multiplisitas geometriknya <span class="math inline">\(1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-11">Contoh 14.11</p>
+<p>Tentukan basis setiap ruang eigen dari <span class="math display">\[A=\left[\begin{array}{rrr}3&amp;-2&amp;0\\-2&amp;3&amp;0\\0&amp;0&amp;5\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ekspansi kofaktor sepanjang baris ketiga memberikan <span class="math display">\[|A-\lambda I|=(5-\lambda)\bigl[(3-\lambda)^2-4\bigr]=(5-\lambda)(\lambda^2-6\lambda+5)=-(\lambda-5)^2(\lambda-1).\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\lambda=5\)</span>: <span class="math inline">\(\;(A-5I)\mathbf{x}=\mathbf{0}\)</span> menjadi <span class="math inline">\(-2x_1-2x_2=0\)</span>, sehingga <span class="math inline">\(\mathbf{x}=(-t,t,s)=t(-1,1,0)+s(0,0,1)\)</span>.</p></li>
+<li><p><span class="math inline">\(\lambda=1\)</span>: <span class="math inline">\(\;(A-I)\mathbf{x}=\mathbf{0}\)</span> menjadi <span class="math inline">\(2x_1-2x_2=0\)</span> dan <span class="math inline">\(4x_3=0\)</span>, sehingga <span class="math inline">\(\mathbf{x}=(t,t,0)=t(1,1,0)\)</span>.</p></li>
+</ul>
+<p>Jadi, basis <span class="math inline">\(E_5\)</span> adalah <span class="math inline">\(\{(-1,1,0),(0,0,1)\}\)</span> dan basis <span class="math inline">\(E_1\)</span> adalah <span class="math inline">\(\{(1,1,0)\}\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-12">Contoh 14.12</p>
+<p>Tentukan basis setiap ruang eigen dari <span class="math display">\[A=\left[\begin{array}{rrr}0&amp;0&amp;-2\\1&amp;2&amp;1\\1&amp;0&amp;3\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ekspansi kofaktor sepanjang kolom kedua memberikan <span class="math display">\[\begin{aligned}
+        |A-\lambda I|=\begin{vmatrix}-\lambda&amp;0&amp;-2\\1&amp;2-\lambda&amp;1\\1&amp;0&amp;3-\lambda\end{vmatrix}
+        &amp;=(2-\lambda)\begin{vmatrix}-\lambda&amp;-2\\1&amp;3-\lambda\end{vmatrix}\\
+        &amp;=(2-\lambda)(\lambda^2-3\lambda+2)=-(\lambda-1)(\lambda-2)^2.
+    \end{aligned}\]</span> Jadi, nilai eigennya <span class="math inline">\(\lambda=1\)</span> dan <span class="math inline">\(\lambda=2\)</span>, dengan multiplisitas aljabar <span class="math inline">\(1\)</span> dan <span class="math inline">\(2\)</span>.</p>
+<p><strong>Untuk <span class="math inline">\(\lambda=2\)</span></strong>: <span class="math display">\[A-2I=\left[\begin{array}{rrr}-2&amp;0&amp;-2\\1&amp;0&amp;1\\1&amp;0&amp;1\end{array}\right]\longrightarrow\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\;\Rightarrow\;\mathbf{x}=\begin{bmatrix}-s\\t\\s\end{bmatrix}=s\left[\begin{array}{r}-1\\0\\1\end{array}\right]+t\begin{bmatrix}0\\1\\0\end{bmatrix}.\]</span> <strong>Untuk <span class="math inline">\(\lambda=1\)</span></strong>: <span class="math display">\[A-I=\left[\begin{array}{rrr}-1&amp;0&amp;-2\\1&amp;1&amp;1\\1&amp;0&amp;2\end{array}\right]\longrightarrow\left[\begin{array}{rrr}1&amp;0&amp;2\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{array}\right]\;\Rightarrow\;\mathbf{x}=\begin{bmatrix}-2s\\s\\s\end{bmatrix}=s\left[\begin{array}{r}-2\\1\\1\end{array}\right].\]</span></p>
+<ul>
+<li><p>Basis <span class="math inline">\(E_2\)</span> adalah <span class="math inline">\(\{(-1,0,1),(0,1,0)\}\)</span>, sehingga <span class="math inline">\(\dim(E_2)=2\)</span>.</p></li>
+<li><p>Basis <span class="math inline">\(E_1\)</span> adalah <span class="math inline">\(\{(-2,1,1)\}\)</span>, sehingga <span class="math inline">\(\dim(E_1)=1\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-3">Sifat-Sifat Nilai Eigen</h2>
+<p class="lead">Nilai eigen pangkat matriks adalah pangkat nilai eigennya, dan nol menjadi nilai eigen tepat ketika matriks singular.</p>
+<div class="box thm"><p class="lb" id="teorema-14-5">Teorema 14.5 (Nilai eigen pangkat matriks)</p>
+<p>Jika <span class="math inline">\(\lambda\)</span> nilai eigen <span class="math inline">\(A\)</span> dengan vektor eigen <span class="math inline">\(\mathbf x\)</span>, maka untuk setiap bilangan bulat positif <span class="math inline">\(k\)</span>, <span class="math inline">\(\lambda^k\)</span> nilai eigen <span class="math inline">\(A^k\)</span> dengan vektor eigen yang sama. Jika <span class="math inline">\(A\)</span> dapat dibalik, maka <span class="math inline">\(1/\lambda\)</span> nilai eigen <span class="math inline">\(A^{-1}\)</span> dengan vektor eigen yang sama.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-13">Contoh 14.13</p>
+<p>Tentukan nilai eigen dan basis ruang eigen dari <span class="math inline">\(A^7\)</span> jika <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;0&amp;0\\1&amp;2&amp;0\\-3&amp;5&amp;2\end{array}\right]\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p><span class="math inline">\(A\)</span> segitiga bawah, sehingga nilai eigennya <span class="math inline">\(1\)</span> dan <span class="math inline">\(2\)</span>. Vektor eigennya <span class="math display">\[\lambda=1:\;\mathbf{p}_1=\left[\begin{array}{r}\frac18\\[2pt]-\frac18\\[2pt]1\end{array}\right]\;\text{atau kelipatannya}\left[\begin{array}{r}1\\-1\\8\end{array}\right],\qquad\lambda=2:\;\mathbf{p}_2=\begin{bmatrix}0\\0\\1\end{bmatrix}.\]</span></p></li>
+<li><p>Nilai eigen <span class="math inline">\(A^7\)</span> adalah <span class="math inline">\(1^7=1\)</span> dan <span class="math inline">\(2^7=128\)</span>.</p></li>
+<li><p>Vektor <span class="math inline">\(\mathbf{p}_1\)</span> dan <span class="math inline">\(\mathbf{p}_2\)</span> tetap menjadi vektor eigen <span class="math inline">\(A^7\)</span>, berturut-turut untuk <span class="math inline">\(1\)</span> dan <span class="math inline">\(128\)</span>.</p></li>
+</ul>
+<p>Jadi, <span class="math inline">\(A^7\)</span> <strong>tidak perlu dihitung</strong> untuk menjawab soal ini.</p>
+</details>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(A^2\mathbf x=A(\lambda\mathbf x)=\lambda A\mathbf x=\lambda^2\mathbf x\)</span>, dan seterusnya dengan induksi. Jika <span class="math inline">\(A\)</span> dapat dibalik, kalikan <span class="math inline">\(A\mathbf x=\lambda\mathbf x\)</span> dengan <span class="math inline">\(A^{-1}\)</span> untuk memperoleh <span class="math inline">\(\mathbf x=\lambda A^{-1}\mathbf x\)</span>; di sini <span class="math inline">\(\lambda\neq0\)</span> menurut teorema berikut, sehingga <span class="math inline">\(A^{-1}\mathbf x=\lambda^{-1}\mathbf x\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-6">Teorema 14.6 (Nol sebagai nilai eigen)</p>
+<p>Matriks persegi <span class="math inline">\(A\)</span> dapat dibalik jika dan hanya jika <span class="math inline">\(\lambda=0\)</span> bukan nilai eigen <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-14">Contoh 14.14</p>
+<ul>
+<li><p><span class="math inline">\(\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\)</span> mempunyai nilai eigen <span class="math inline">\(2\)</span> dan <span class="math inline">\(-1\)</span>, jadi invertible.</p></li>
+<li><p><span class="math inline">\(\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\)</span> mempunyai <span class="math inline">\(p(\lambda)=\lambda^2-5\lambda\)</span>. Nilai eigennya <span class="math inline">\(0\)</span> dan <span class="math inline">\(5\)</span>, jadi tidak invertible. Ruang eigen untuk <span class="math inline">\(\lambda=0\)</span> adalah ruang null matriks itu, yaitu <span class="math inline">\(\operatorname{span}\{(-2,1)\}\)</span>.</p></li>
+</ul>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-15">Contoh 14.15</p>
+<p>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(A=\begin{bmatrix}k&amp;2\\3&amp;6\end{bmatrix}\)</span> mempunyai nilai eigen <span class="math inline">\(0\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Syaratnya <span class="math inline">\(\det(A)=6k-6=0\)</span>, jadi <span class="math inline">\(k=1\)</span>. Nilai eigen lainnya <span class="math inline">\(\operatorname{tr}(A)-0=7\)</span>.</p>
+</details>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(\lambda=0\)</span> nilai eigen jika dan hanya jika <span class="math inline">\(A\mathbf x=\mathbf0\)</span> memiliki penyelesaian tak nol, yang setara dengan <span class="math inline">\(A\)</span> tidak dapat dibalik.</p>
+</div>
+<p>Teorema ini menambah satu pernyataan lagi pada daftar pernyataan setara untuk matriks yang dapat dibalik.</p>
+<div class="box thm"><p class="lb" id="teorema-14-7">Teorema 14.7 (Trace, determinan, dan nilai eigen)</p>
+<p>Jika polinomial karakteristik <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span> terfaktorkan sebagai <span class="math inline">\((\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n)\)</span>, dengan nilai eigen dihitung sesuai multiplisitasnya, maka
+<span class="math display">\[\det(A)=\lambda_1\lambda_2\cdots\lambda_n,\qquad\operatorname{tr}(A)=\lambda_1+\lambda_2+\dots+\lambda_n.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dengan <span class="math inline">\(\lambda=0\)</span>, <span class="math inline">\(\det(-A)=(-1)^n\lambda_1\cdots\lambda_n\)</span>, dan <span class="math inline">\(\det(-A)=(-1)^n\det(A)\)</span>. Koefisien <span class="math inline">\(\lambda^{n-1}\)</span> dalam <span class="math inline">\(\det(\lambda I-A)\)</span> hanya berasal dari hasil kali entri-entri diagonal <span class="math inline">\((\lambda-a_{11})\cdots(\lambda-a_{nn})\)</span>, yaitu <span class="math inline">\(-(a_{11}+\dots+a_{nn})\)</span>; di ruas lain koefisien itu <span class="math inline">\(-(\lambda_1+\dots+\lambda_n)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-14-8">Teorema 14.8 (Teorema Cayley–Hamilton)</p><p>Setiap matriks persegi memenuhi persamaan karakteristiknya sendiri. Jika <span class="math inline">\(\lambda^n+c_1\lambda^{n-1}+\dots+c_n=0\)</span> persamaan karakteristik <span class="math inline">\(A\)</span>, maka <span class="math display">\[A^n+c_1A^{n-1}+\dots+c_nI=O.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-14-16">Contoh 14.16</p>
+<p><span class="math display">\[A=\left[\begin{array}{rr}-4&amp;-6\\3&amp;5\end{array}\right]\]</span> mempunyai persamaan karakteristik <span class="math inline">\(\lambda^2-\lambda-2=0\)</span>, sehingga <span class="math inline">\(A^2-A-2I=O\)</span>. Jadi, <span class="math display">\[A^2=A+2I=\left[\begin{array}{rr}-2&amp;-6\\3&amp;7\end{array}\right]\]</span>. Dari <span class="math inline">\(A(A-I)=2I\)</span> diperoleh <span class="math display">\[A^{-1}=\frac12(A-I)=\frac12\left[\begin{array}{rr}-5&amp;-6\\3&amp;4\end{array}\right]\]</span>.</p>
+</div>
+<h2 id="s-4">Latihan</h2>
+<p class="lead">Sebanyak 37 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Memeriksa vektor eigen</p><ol start="1"><li>Periksa apakah <span class="math inline">\((1,1)\)</span> dan <span class="math inline">\((1,2)\)</span> vektor eigen <span class="math inline">\(\begin{pmatrix}3&amp;1\\2&amp;2\end{pmatrix}\)</span>; jika ya, tentukan nilai eigennya.</li><li>Periksa apakah <span class="math inline">\((1,0,1)\)</span> vektor eigen <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;1\\0&amp;3&amp;0\\1&amp;1&amp;2\end{pmatrix}\)</span>, dan tentukan nilai eigennya.</li><li>Tanpa perhitungan, tentukan nilai eigen dan vektor eigen operator pencerminan terhadap garis <span class="math inline">\(y=x\)</span> dan operator proyeksi ortogonal pada sumbu-<span class="math inline">\(x\)</span> di <span class="math inline">\(\mathbb R^2\)</span>.</li><li>Jelaskan secara geometris mengapa rotasi <span class="math inline">\(\mathbb R^2\)</span> sejauh <span class="math inline">\(\theta\)</span> dengan <span class="math inline">\(0&lt;\theta&lt;\pi\)</span> tidak memiliki nilai eigen real.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–10: Persamaan karakteristik dan nilai eigen</p><ol start="5"><li>Tentukan polinomial karakteristik, nilai eigen, dan basis ruang eigen <span class="math inline">\(\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span>.</li><li>Tentukan nilai eigen dan basis ruang eigen <span class="math inline">\(\begin{pmatrix}5&amp;-1\\4&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan nilai eigen <span class="math inline">\(\begin{pmatrix}2&amp;-1\\1&amp;2\end{pmatrix}\)</span> dan jelaskan mengapa tidak ada vektor eigen real.</li><li>Tentukan nilai eigen dan basis ruang eigen <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;2\\0&amp;3&amp;0\\2&amp;0&amp;1\end{pmatrix}\)</span>.</li><li>Tentukan nilai eigen dan basis ruang eigen <span class="math inline">\(\begin{pmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{pmatrix}\)</span>.</li><li>Tentukan nilai eigen <span class="math inline">\(\begin{pmatrix}3&amp;0&amp;0&amp;0\\5&amp;-1&amp;0&amp;0\\2&amp;4&amp;2&amp;0\\-7&amp;1&amp;8&amp;3\end{pmatrix}\)</span> tanpa menghitung determinan secara panjang.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–15: Ruang eigen dan multiplisitas</p><ol start="11"><li>Tentukan dimensi ruang eigen <span class="math inline">\(\begin{pmatrix}2&amp;1&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;2\end{pmatrix}\)</span> untuk nilai eigen <span class="math inline">\(\lambda=2\)</span>.</li><li>Berikan contoh matriks <span class="math inline">\(3\times3\)</span> dengan satu nilai eigen <span class="math inline">\(\lambda=4\)</span> yang ruang eigennya berdimensi 1, berdimensi 2, dan berdimensi 3.</li><li>Tentukan semua nilai <span class="math inline">\(a\)</span> sehingga <span class="math inline">\(\begin{pmatrix}1&amp;a\\a&amp;1\end{pmatrix}\)</span> memiliki nilai eigen 3.</li><li>Polinomial karakteristik suatu matriks adalah <span class="math inline">\(\lambda(\lambda-2)^2(\lambda+1)^3\)</span>. Tentukan ukuran matriks, nilai-nilai eigennya, dan apakah matriks itu dapat dibalik.</li><li>Buktikan bahwa <span class="math inline">\(A\)</span> dan <span class="math inline">\(A^T\)</span> memiliki polinomial karakteristik yang sama.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–20: Sifat-sifat nilai eigen</p><ol start="16"><li>Untuk <span class="math inline">\(A=\begin{pmatrix}1&amp;4\\2&amp;3\end{pmatrix}\)</span>, tentukan nilai eigen <span class="math inline">\(A^3\)</span>, <span class="math inline">\(A^{-1}\)</span>, <span class="math inline">\(A+2I\)</span>, dan <span class="math inline">\(5A\)</span> tanpa menghitung matriks-matriks tersebut.</li><li>Gunakan trace dan determinan untuk menentukan nilai eigen matriks <span class="math inline">\(2\times2\)</span> dengan <span class="math inline">\(\operatorname{tr}(A)=7\)</span> dan <span class="math inline">\(\det(A)=10\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(A^2=O\)</span>, maka satu-satunya nilai eigen <span class="math inline">\(A\)</span> adalah 0.</li><li>Buktikan bahwa jika <span class="math inline">\(A^2=I\)</span>, maka nilai eigen <span class="math inline">\(A\)</span> hanya mungkin <span class="math inline">\(1\)</span> atau <span class="math inline">\(-1\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(\lambda\)</span> nilai eigen <span class="math inline">\(A\)</span> dengan vektor eigen <span class="math inline">\(\mathbf x\)</span> dan <span class="math inline">\(p\)</span> polinomial, maka <span class="math inline">\(p(\lambda)\)</span> nilai eigen <span class="math inline">\(p(A)\)</span> dengan vektor eigen <span class="math inline">\(\mathbf x\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–23: Memeriksa Vektor Eigen</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="21">
+<li><p>Misalkan <span class="math inline">\(A=\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\)</span>. Manakah yang merupakan vektor eigen dari <span class="math inline">\(A\)</span>?<br />
+(a) <span class="math inline">\((1,1)\)</span>          (b) <span class="math inline">\((1,2)\)</span>          (c) <span class="math inline">\((1,-2)\)</span>          (d) <span class="math inline">\((0,0)\)</span></p></li>
+<li><p>Tunjukkan bahwa <span class="math inline">\((1,2,1)\)</span> vektor eigen dari <span class="math inline">\(\begin{bmatrix}4&amp;0&amp;1\\2&amp;3&amp;2\\1&amp;0&amp;4\end{bmatrix}\)</span>, dan tentukan nilai eigennya.</p></li>
+<li><p>Tentukan nilai <span class="math inline">\(k\)</span> agar <span class="math inline">\(5\)</span> menjadi nilai eigen dari <span class="math inline">\(A=\begin{bmatrix}1&amp;2\\k&amp;4\end{bmatrix}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 24–26: Persamaan Karakteristik dan Ruang Eigen (1/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="24">
+<li><p>Tentukan persamaan karakteristik, nilai eigen, dan basis ruang eigen setiap matriks.<br />
+(a) <span class="math inline">\(\begin{bmatrix}1&amp;4\\2&amp;3\end{bmatrix}\)</span>   (b) <span class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\)</span>   (c) <span class="math inline">\(\left[\begin{array}{rr}2&amp;-3\\0&amp;2\end{array}\right]\)</span>   (d) <span class="math inline">\(\left[\begin{array}{rr}1&amp;2\\-2&amp;1\end{array}\right]\)</span></p></li>
+<li><p>Tentukan nilai eigen matriks berikut tanpa menghitung determinan.<br />
+(a) <span class="math display">\[\left[\begin{array}{rrr}3&amp;8&amp;-1\\0&amp;3&amp;2\\0&amp;0&amp;-4\end{array}\right]\]</span>     (b) <span class="math display">\[\left[\begin{array}{rrr}-1&amp;0&amp;0\\5&amp;0&amp;0\\2&amp;7&amp;\frac12\end{array}\right]\]</span></p></li>
+<li><p>Tentukan semua nilai eigen matriks <span class="math inline">\(2\times2\)</span> yang trace-nya <span class="math inline">\(5\)</span> dan determinannya <span class="math inline">\(6\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 27: Persamaan Karakteristik dan Ruang Eigen (2/2)</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="27">
+<li><p>Tentukan persamaan karakteristik, nilai eigen, basis ruang eigen, serta multiplisitas aljabar dan geometrik setiap nilai eigen.<br />
+</p>
+<p>(a) <span class="math display">\[A=\left[\begin{array}{rrr}4&amp;0&amp;1\\-2&amp;1&amp;0\\-2&amp;0&amp;1\end{array}\right]\]</span><br />
+(b) <span class="math display">\[A=\left[\begin{array}{rrr}1&amp;0&amp;-2\\0&amp;0&amp;0\\-2&amp;0&amp;4\end{array}\right]\]</span></p>
+<p>(c) <span class="math display">\[A=\left[\begin{array}{rrr}6&amp;3&amp;-8\\0&amp;-2&amp;0\\1&amp;0&amp;-3\end{array}\right]\]</span><br />
+(d) <span class="math inline">\(A=\begin{bmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{bmatrix}\)</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 28–30: Membaca Polinomial Karakteristik</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="28">
+<li><p>Tentukan <span class="math inline">\(\det(A)\)</span> jika <span class="math inline">\(A\)</span> mempunyai polinomial karakteristik berikut.<br />
+(a) <span class="math inline">\(p(\lambda)=\lambda^3-2\lambda^2+\lambda+5\)</span>          (b) <span class="math inline">\(p(\lambda)=\lambda^4-\lambda^3+7\)</span></p></li>
+<li><p>Misalkan polinomial karakteristik <span class="math inline">\(A\)</span> adalah <span class="math inline">\(p(\lambda)=(\lambda-1)(\lambda-3)^2(\lambda-4)^3\)</span>. Jawab pertanyaan berikut dan jelaskan alasannya.</p>
+<ol>
+<li><p>Berapa ukuran matriks <span class="math inline">\(A\)</span>?</p></li>
+<li><p>Apakah <span class="math inline">\(A\)</span> invertible?</p></li>
+<li><p>Berapa banyak ruang eigen yang dimiliki <span class="math inline">\(A\)</span>?</p></li>
+<li><p>Berapa <span class="math inline">\(\det(A)\)</span> dan <span class="math inline">\(\operatorname{tr}(A)\)</span>?</p></li>
+</ol></li>
+<li><p>Tentukan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3\times3\)</span> yang mempunyai nilai eigen <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span>, dan <span class="math inline">\(0\)</span> dengan vektor eigen berturut-turut <span class="math inline">\((1,-1,1)\)</span>, <span class="math inline">\((1,1,0)\)</span>, dan <span class="math inline">\((1,-1,0)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 31–33: Sifat Nilai Eigen</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="31">
+<li><p>Misalkan <span class="math inline">\(A=\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\)</span>. Tentukan nilai eigen dan basis ruang eigen dari<br />
+(a) <span class="math inline">\(A^3\)</span>          (b) <span class="math inline">\(A^{-1}\)</span>          (c) <span class="math inline">\(A-3I\)</span>          (d) <span class="math inline">\(10A\)</span></p></li>
+<li><p>Tentukan nilai eigen dan vektor eigen dari <span class="math inline">\(A^{25}\)</span> untuk <span class="math display">\[A=\left[\begin{array}{rrr}-1&amp;3&amp;5\\0&amp;1&amp;2\\0&amp;0&amp;0\end{array}\right]\]</span>.</p></li>
+<li><p>Periksa <a class="xr" href="al-nilai-eigen.html#teorema-14-8" title="Teorema 14.8, Aljabar Linear Elementer, Bab 14: Nilai Eigen dan Vektor Eigen">Teorema Cayley–Hamilton</a> untuk <span class="math inline">\(A=\begin{bmatrix}1&amp;4\\2&amp;3\end{bmatrix}\)</span>, lalu gunakan untuk menghitung <span class="math inline">\(A^{-1}\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 34–36: Pembuktian</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="34">
+<li><p>Misalkan <span class="math inline">\(\lambda\)</span> nilai eigen dari <span class="math inline">\(A\)</span>, <span class="math inline">\(\mathbf{x}\)</span> vektor eigen yang bersesuaian, dan <span class="math inline">\(s\)</span> skalar. Buktikan:</p>
+<ol>
+<li><p><span class="math inline">\(\lambda-s\)</span> nilai eigen dari <span class="math inline">\(A-sI\)</span> dengan vektor eigen <span class="math inline">\(\mathbf{x}\)</span>;</p></li>
+<li><p><span class="math inline">\(s\lambda\)</span> nilai eigen dari <span class="math inline">\(sA\)</span> dengan vektor eigen <span class="math inline">\(\mathbf{x}\)</span>.</p></li>
+</ol></li>
+
+
+<li><p>Buktikan bahwa jika <span class="math inline">\(A^k=O\)</span> untuk suatu bilangan bulat positif <span class="math inline">\(k\)</span>, maka satu-satunya nilai eigen <span class="math inline">\(A\)</span> adalah <span class="math inline">\(0\)</span>.</p></li>
+<li><p>Misalkan jumlah entri setiap baris <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(r\)</span>. Buktikan bahwa <span class="math inline">\(r\)</span> nilai eigen dari <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 37: Benar atau Salah</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 5.1</em></p>
+<ol start="37">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>Jika <span class="math inline">\(A\mathbf{x}=\lambda\mathbf{x}\)</span> untuk suatu skalar <span class="math inline">\(\lambda\)</span>, maka <span class="math inline">\(\mathbf{x}\)</span> vektor eigen dari <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Jika <span class="math inline">\(\lambda\)</span> nilai eigen dari <span class="math inline">\(A\)</span>, maka SPL <span class="math inline">\((\lambda I-A)\mathbf{x}=\mathbf{0}\)</span> hanya mempunyai solusi trivial.</p></li>
+<li><p>Jika <span class="math inline">\(p(0)=1\)</span> untuk polinomial karakteristik <span class="math inline">\(p\)</span> dari <span class="math inline">\(A\)</span>, maka <span class="math inline">\(A\)</span> invertible.</p></li>
+<li><p>Matriks dan bentuk eselon baris tereduksinya mempunyai nilai eigen yang sama.</p></li>
+<li><p>Jika <span class="math inline">\(0\)</span> nilai eigen dari <span class="math inline">\(A\)</span>, maka <span class="math inline">\(A^2\)</span> tidak invertible.</p></li>
+<li><p>Jumlah dua nilai eigen dari <span class="math inline">\(A\)</span> juga nilai eigen dari <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Setiap matriks real <span class="math inline">\(3\times3\)</span> mempunyai sedikitnya satu nilai eigen real.</p></li>
+</ol></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 5.1.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a href="al-gram-schmidt.html"><small>Sebelumnya</small>Sudut dan Keortogonalan; Proses Gram–Schmidt</a><a class="nx" href="al-diagonalisasi.html"><small>Berikutnya</small>Diagonalisasi</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>

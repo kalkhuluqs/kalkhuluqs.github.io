@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Persamaan Linear – Aljabar Linear Elementer | kalkhuℓuqs</title>
+<meta name="description" content="Sistem persamaan linear muncul di hampir setiap cabang ilmu: rangkaian listrik, keseimbangan reaksi kimia, aliran lalu lintas, hingga model ekonomi. Bab …">
+<link rel="canonical" href="https://kalkhuluqs.github.io/bab/al-spl.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sistem Persamaan Linear – Aljabar Linear Elementer | kalkhuℓuqs">
+<meta property="og:description" content="Sistem persamaan linear muncul di hampir setiap cabang ilmu: rangkaian listrik, keseimbangan reaksi kimia, aliran lalu lintas, hingga model ekonomi. Bab …">
+<meta property="og:url" content="https://kalkhuluqs.github.io/bab/al-spl.html">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="bab.css">
+<script>try{const s=localStorage,t=s.getItem('kq-theme'),z=s.getItem('kq-fz');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(z&&+z>=.8&&+z<=1.6)document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sistem Persamaan Linear", "description": "Sistem persamaan linear muncul di hampir setiap cabang ilmu: rangkaian listrik, keseimbangan reaksi kimia, aliran lalu lintas, hingga model ekonomi. Bab …", "inLanguage": "id", "isPartOf": {"@type": "Course", "name": "Aljabar Linear Elementer", "description": "Materi Aljabar Linear Elementer", "provider": {"@type": "Organization", "name": "Universitas Negeri Surabaya"}}, "author": {"@type": "Person", "name": "Muhammad Husnul Khuluq"}, "url": "https://kalkhuluqs.github.io/bab/al-spl.html"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g><g id="kq-glyph-0-0"><path d="M 5.546875 0 L 5.546875 -0.234375 C 5.234375 -0.234375 5.03125 -0.265625 4.6875 -0.734375 L 3.078125 -2.921875 C 4.84375 -4.515625 5.03125 -4.53125 5.4375 -4.546875 L 5.4375 -4.78125 C 5.21875 -4.765625 5.078125 -4.765625 4.859375 -4.765625 C 4.59375 -4.765625 4.109375 -4.78125 3.984375 -4.78125 L 3.984375 -4.546875 C 4.09375 -4.53125 4.140625 -4.484375 4.140625 -4.375 C 4.140625 -4.203125 3.984375 -4.015625 3.84375 -3.890625 L 1.734375 -2.046875 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -1.734375 L 2.640625 -2.53125 L 3.875 -0.859375 C 3.96875 -0.734375 4.078125 -0.5625 4.078125 -0.421875 C 4.078125 -0.25 3.859375 -0.234375 3.78125 -0.234375 L 3.78125 0 L 4.75 -0.03125 C 5 -0.03125 5.296875 -0.015625 5.546875 0 Z M 5.546875 0 "/></g><g id="kq-glyph-0-1"><path d="M 5.390625 0 L 5.390625 -0.234375 C 4.875 -0.234375 4.78125 -0.28125 4.671875 -0.609375 L 3.0625 -4.734375 C 3.015625 -4.890625 2.96875 -4.9375 2.859375 -4.9375 C 2.734375 -4.9375 2.703125 -4.890625 2.65625 -4.765625 L 1.15625 -0.921875 C 1.0625 -0.671875 0.90625 -0.25 0.3125 -0.234375 L 0.3125 0 C 0.515625 -0.015625 0.796875 -0.03125 1 -0.03125 L 1.765625 0 L 1.765625 -0.234375 C 1.375 -0.25 1.34375 -0.5625 1.34375 -0.65625 C 1.34375 -0.71875 1.34375 -0.75 1.671875 -1.578125 L 3.59375 -1.578125 L 3.796875 -1.046875 C 3.875 -0.859375 4 -0.546875 4 -0.5 C 4 -0.234375 3.65625 -0.234375 3.5 -0.234375 L 3.5 0 L 4.484375 -0.03125 C 4.8125 -0.03125 5.171875 -0.015625 5.390625 0 Z M 3.5 -1.8125 L 1.765625 -1.8125 L 2.640625 -4.046875 Z M 3.5 -1.8125 "/></g><g id="kq-glyph-0-2"><path d="M 4.40625 -1.8125 L 4.171875 -1.8125 C 4.09375 -1.0625 4 -0.234375 2.703125 -0.234375 L 2.109375 -0.234375 C 1.78125 -0.234375 1.734375 -0.265625 1.734375 -0.640625 L 1.734375 -4.09375 C 1.734375 -4.546875 1.875 -4.546875 2.578125 -4.546875 L 2.578125 -4.78125 L 1.4375 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 4.234375 0 Z M 4.40625 -1.8125 "/></g><g id="kq-glyph-0-3"><path d="M 5.3125 0 L 5.3125 -0.234375 C 4.6875 -0.234375 4.640625 -0.28125 4.640625 -0.671875 L 4.640625 -4.109375 C 4.640625 -4.5 4.6875 -4.546875 5.3125 -4.546875 L 5.3125 -4.78125 L 4.296875 -4.765625 L 3.296875 -4.78125 L 3.296875 -4.546875 C 3.921875 -4.546875 3.96875 -4.5 3.96875 -4.109375 L 3.96875 -2.609375 L 1.734375 -2.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.109375 L 1.078125 -0.671875 C 1.078125 -0.28125 1.03125 -0.234375 0.40625 -0.234375 L 0.40625 0 L 1.40625 -0.03125 L 2.40625 0 L 2.40625 -0.234375 C 1.78125 -0.234375 1.734375 -0.28125 1.734375 -0.671875 L 1.734375 -2.375 L 3.96875 -2.375 L 3.96875 -0.671875 C 3.96875 -0.28125 3.921875 -0.234375 3.296875 -0.234375 L 3.296875 0 L 4.296875 -0.03125 Z M 5.3125 0 "/></g><g id="kq-glyph-0-4"><path d="M 5.3125 -4.546875 L 5.3125 -4.78125 C 5.078125 -4.765625 4.578125 -4.765625 4.53125 -4.765625 C 4.265625 -4.765625 4 -4.765625 3.734375 -4.78125 L 3.734375 -4.546875 C 4.40625 -4.546875 4.40625 -4.0625 4.40625 -3.84375 L 4.40625 -1.65625 C 4.40625 -0.578125 3.609375 -0.109375 2.96875 -0.109375 C 2.6875 -0.109375 1.734375 -0.21875 1.734375 -1.609375 L 1.734375 -4.109375 C 1.734375 -4.5 1.78125 -4.546875 2.40625 -4.546875 L 2.40625 -4.78125 L 1.40625 -4.765625 L 0.40625 -4.78125 L 0.40625 -4.546875 C 1.03125 -4.546875 1.078125 -4.5 1.078125 -4.09375 L 1.078125 -2.078125 C 1.078125 -1.84375 1.078125 -1.5 1.09375 -1.375 C 1.171875 -0.625 1.921875 0.125 2.953125 0.125 C 4.03125 0.125 4.625 -0.8125 4.640625 -1.5 L 4.640625 -3.96875 C 4.640625 -4.34375 4.890625 -4.546875 5.3125 -4.546875 Z M 5.3125 -4.546875 "/></g><g id="kq-glyph-0-5"><path d="M 5.484375 0.078125 C 5.484375 0 5.484375 -0.109375 5.375 -0.109375 C 5.296875 -0.109375 5.296875 -0.03125 5.28125 0.0625 C 5.21875 0.421875 4.875 0.546875 4.640625 0.546875 C 4.5 0.546875 4.234375 0.546875 3.953125 -0.078125 C 4.640625 -0.359375 5.453125 -1.1875 5.453125 -2.375 C 5.453125 -3.765625 4.34375 -4.921875 2.96875 -4.921875 C 1.578125 -4.921875 0.46875 -3.765625 0.46875 -2.375 C 0.46875 -0.96875 1.609375 0.125 2.96875 0.125 C 3.296875 0.125 3.578125 0.0625 3.640625 0.03125 C 3.796875 0.75 3.921875 1.34375 4.578125 1.34375 C 5.265625 1.34375 5.484375 0.515625 5.484375 0.078125 Z M 4.671875 -2.375 C 4.671875 -1.59375 4.453125 -0.796875 3.8125 -0.359375 C 3.671875 -0.625 3.453125 -1.0625 2.96875 -1.0625 C 2.59375 -1.0625 2.34375 -0.78125 2.34375 -0.46875 C 2.34375 -0.3125 2.40625 -0.21875 2.40625 -0.21875 C 1.9375 -0.390625 1.25 -0.9375 1.25 -2.375 C 1.25 -4.109375 2.25 -4.6875 2.96875 -4.6875 C 3.671875 -4.6875 4.671875 -4.109375 4.671875 -2.375 Z M 3.578125 -0.234375 C 3.5625 -0.21875 3.28125 -0.109375 2.96875 -0.109375 C 2.5625 -0.109375 2.546875 -0.421875 2.546875 -0.46875 C 2.546875 -0.6875 2.71875 -0.859375 2.96875 -0.859375 C 3.265625 -0.859375 3.46875 -0.65625 3.578125 -0.234375 Z M 3.578125 -0.234375 "/></g><g id="kq-glyph-0-6"><path d="M 3.796875 -1.328125 C 3.796875 -1.90625 3.421875 -2.296875 3.421875 -2.296875 C 3.078125 -2.640625 2.9375 -2.671875 2.140625 -2.859375 C 1.953125 -2.90625 1.625 -2.984375 1.5625 -3 C 1.09375 -3.1875 0.953125 -3.546875 0.953125 -3.828125 C 0.953125 -4.25 1.328125 -4.71875 1.953125 -4.71875 C 3.125 -4.71875 3.296875 -3.625 3.328125 -3.328125 C 3.359375 -3.265625 3.359375 -3.203125 3.453125 -3.203125 C 3.578125 -3.203125 3.578125 -3.25 3.578125 -3.421875 L 3.578125 -4.6875 C 3.578125 -4.84375 3.578125 -4.921875 3.484375 -4.921875 C 3.421875 -4.921875 3.421875 -4.90625 3.28125 -4.703125 C 3.234375 -4.65625 3.140625 -4.515625 3.09375 -4.453125 C 2.75 -4.8125 2.3125 -4.921875 1.9375 -4.921875 C 1.09375 -4.921875 0.46875 -4.28125 0.46875 -3.5625 C 0.46875 -3.03125 0.765625 -2.734375 0.890625 -2.609375 C 1.15625 -2.34375 1.34375 -2.296875 2.203125 -2.109375 C 2.703125 -1.984375 2.796875 -1.96875 3.015625 -1.765625 C 3.0625 -1.734375 3.3125 -1.484375 3.3125 -1.078125 C 3.3125 -0.609375 2.953125 -0.109375 2.3125 -0.109375 C 2.0625 -0.109375 1.5625 -0.140625 1.15625 -0.46875 C 0.75 -0.796875 0.71875 -1.25 0.703125 -1.5 C 0.703125 -1.578125 0.625 -1.578125 0.59375 -1.578125 C 0.46875 -1.578125 0.46875 -1.515625 0.46875 -1.34375 L 0.46875 -0.09375 C 0.46875 0.0625 0.46875 0.125 0.5625 0.125 C 0.625 0.125 0.640625 0.125 0.765625 -0.078125 C 0.8125 -0.125 0.90625 -0.265625 0.953125 -0.328125 C 1.21875 -0.078125 1.703125 0.125 2.3125 0.125 C 3.21875 0.125 3.796875 -0.59375 3.796875 -1.328125 Z M 3.796875 -1.328125 "/></g><g id="kq-glyph-1-0"><path d="M 3.390625 -0.796875 C 3.390625 -0.8125 3.359375 -0.90625 3.28125 -0.90625 C 3.25 -0.90625 3.234375 -0.890625 3.15625 -0.8125 C 2.5625 -0.234375 2.21875 -0.09375 1.953125 -0.09375 C 1.53125 -0.09375 1.375 -0.578125 1.375 -1.296875 C 1.375 -1.359375 1.390625 -1.78125 1.421875 -1.828125 C 1.4375 -1.859375 1.4375 -1.875 1.625 -2.0625 C 2.390625 -2.828125 3.703125 -4.390625 3.703125 -5.84375 C 3.703125 -6 3.703125 -6.5625 3.15625 -6.5625 C 2.390625 -6.5625 1.6875 -5.03125 1.609375 -4.8125 C 1.15625 -3.796875 0.859375 -2.703125 0.859375 -1.609375 L 0.15625 -0.921875 C 0.125 -0.890625 0.109375 -0.859375 0.109375 -0.828125 C 0.109375 -0.78125 0.15625 -0.703125 0.21875 -0.703125 C 0.265625 -0.703125 0.28125 -0.734375 0.546875 -1 C 0.625 -1.0625 0.8125 -1.234375 0.890625 -1.3125 C 0.984375 -0.578125 1.25 0.109375 1.921875 0.109375 C 2.296875 0.109375 2.625 -0.109375 2.828125 -0.234375 C 2.953125 -0.328125 3.390625 -0.703125 3.390625 -0.796875 Z M 3.484375 -5.875 C 3.484375 -4.328125 1.921875 -2.6875 1.46875 -2.21875 C 1.484375 -2.328125 1.890625 -4.390625 2.421875 -5.484375 C 2.671875 -5.984375 2.875 -6.359375 3.171875 -6.359375 C 3.484375 -6.359375 3.484375 -6.03125 3.484375 -5.875 Z M 3.484375 -5.875 "/></g></g><clipPath id="clip-0"><path clip-rule="nonzero" d="M 40 2 L 56 2 L 56 8.742188 L 40 8.742188 Z M 40 2 "/></clipPath></defs><symbol id="kq" viewBox="2.38 0.3 54.95 8.05"><g fill="currentColor"><use href="#kq-glyph-0-0" x="2.015030" y="6.933218"/><use href="#kq-glyph-0-2" x="15.844328" y="6.933218"/><use href="#kq-glyph-0-0" x="20.625222" y="6.933218"/><use href="#kq-glyph-0-3" x="26.545223" y="6.933218"/><use href="#kq-glyph-0-4" x="32.257520" y="6.933218"/><use href="#kq-glyph-1-0" x="37.969399" y="6.933218"/><use href="#kq-glyph-0-4" x="41.850169" y="6.933218"/><use href="#kq-glyph-0-5" x="47.562467" y="6.933218"/><use href="#kq-glyph-0-6" x="53.482467" y="6.933218"/></g><g class="kqg"><g stroke="currentColor" stroke-width="0.28" stroke-linecap="round" fill="currentColor"><circle cx="11.905" cy="4.593" r="4.26" fill="none" stroke="none"/><line x1="11.905" y1="4.593" x2="11.905" y2="0.753"/><line x1="11.905" y1="4.593" x2="8.579" y2="6.513"/><line x1="11.905" y1="4.593" x2="15.231" y2="6.513"/><line x1="11.905" y1="4.593" x2="10.874" y2="3.998"/><line x1="11.905" y1="4.593" x2="11.905" y2="5.783"/><line x1="11.905" y1="4.593" x2="12.936" y2="3.998"/><line x1="11.905" y1="0.753" x2="10.874" y2="3.998"/><line x1="11.905" y1="0.753" x2="12.936" y2="3.998"/><line x1="8.579" y1="6.513" x2="10.874" y2="3.998"/><line x1="8.579" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="11.905" y2="5.783"/><line x1="15.231" y1="6.513" x2="12.936" y2="3.998"/><circle cx="11.905" cy="4.593" r="0.42"/><circle cx="11.905" cy="0.753" r="0.42"/><circle cx="8.579" cy="6.513" r="0.42"/><circle cx="15.231" cy="6.513" r="0.42"/><circle cx="10.874" cy="3.998" r="0.42"/><circle cx="11.905" cy="5.783" r="0.42"/><circle cx="12.936" cy="3.998" r="0.42"/></g></g></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../" aria-label="kalkhuluqs, ke beranda"><span class="lg"><img src="../logo.png" alt="Logo kalkhuluqs"></span><svg class="kq" viewBox="0 0 54.95 8.05" aria-hidden="true"><use href="#kq"/></svg></a><nav class="sn" aria-label="Menu"><a href="../#perkuliahan">Perkuliahan</a><a href="../#indeks">Indeks</a><a href="./">Semua bab</a></nav></div></header>
+<main>
+<section class="page bab on">
+<div class="band"><div class="in"><p class="crumb"><a href="../#perkuliahan">Perkuliahan</a> / <a href="./#mk-al">Aljabar Linear Elementer</a></p><h1><span>Bab 1</span><b style="font-weight:600">Sistem Persamaan Linear</b></h1></div></div>
+<div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="al-spl.html" class="on" aria-current="page">1. Sistem Persamaan Linear</a><a href="al-matriks.html">2. Matriks, Operasi Matriks, dan Jenis Matriks</a><a href="al-invers.html">3. Invers Matriks</a><a href="al-determinan.html">4. Determinan</a><a href="al-ruang-euclid.html">5. Ruang Vektor Euclid</a><a href="al-ruang-vektor.html">6. Ruang Vektor Umum dan Subruang</a><a href="al-bebas-linear.html">7. Bebas Linear dan Kombinasi Linear</a><a href="al-basis-dimensi.html">8. Basis dan Dimensi</a><a href="al-koordinat.html">9. Vektor Koordinat dan Perubahan Basis</a><a href="al-ruang-matriks.html">10. Ruang Baris, Ruang Kolom, dan Ruang Solusi</a><a href="al-rank-nolitas.html">11. Rank dan Nolitas</a><a href="al-hasil-kali-dalam.html">12. Ruang Hasil Kali Dalam</a><a href="al-gram-schmidt.html">13. Sudut dan Keortogonalan; Proses Gram–Schmidt</a><a href="al-nilai-eigen.html">14. Nilai Eigen dan Vektor Eigen</a><a href="al-diagonalisasi.html">15. Diagonalisasi</a><a href="al-diagonalisasi-ortogonal.html">16. Matriks Ortogonal dan Diagonalisasi Ortogonal</a><a href="al-transformasi-linear.html">17. Transformasi Linear</a><a href="al-kernel-image.html">18. Kernel dan Image; Invers dan Komposisi</a><a href="al-matriks-transformasi.html">19. Matriks Transformasi</a></nav><div>
+<p class="penuh"><a class="ixl" href="../#al-spl">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
+<nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Pengantar Sistem Persamaan Linear</a><a href="#s-2">Eliminasi Gauss dan Gauss–Jordan</a><a href="#s-3">Sistem Homogen</a><a href="#s-4">Latihan</a></nav>
+<article class="isi"><p class="intro">Sistem persamaan linear muncul di hampir setiap cabang ilmu: rangkaian listrik, keseimbangan reaksi kimia, aliran lalu lintas, hingga model ekonomi. Bab ini memperkenalkan sistem persamaan linear dan cara menuliskannya sebagai matriks yang diperbesar, kemudian membahas eliminasi Gauss dan eliminasi Gauss–Jordan, yaitu metode sistematis untuk menentukan semua penyelesaiannya.</p>
+<h2 id="s-1">Pengantar Sistem Persamaan Linear</h2>
+<p class="lead">Sistem persamaan linear dapat memiliki tepat satu penyelesaian, tak hingga banyak penyelesaian, atau tidak memiliki penyelesaian.</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Persamaan dan sistem persamaan linear)</p>
+<p><b>Persamaan linear</b> dalam peubah <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> adalah persamaan berbentuk
+<span class="math display">\[a_1x_1+a_2x_2+\dots+a_nx_n=b,\]</span>
+dengan <span class="math inline">\(a_1,\dots,a_n\)</span> dan <span class="math inline">\(b\)</span> konstanta, dan <span class="math inline">\(a_i\)</span> tidak semuanya nol. Himpunan berhingga persamaan linear disebut <b>sistem persamaan linear</b> (SPL). Barisan bilangan <span class="math inline">\(s_1,\dots,s_n\)</span> disebut <b>penyelesaian</b> sistem jika substitusi <span class="math inline">\(x_i=s_i\)</span> memenuhi setiap persamaannya.</p>
+</div>
+<p>Persamaan linear tidak memuat hasil kali atau akar peubah, dan peubahnya tidak muncul sebagai argumen fungsi trigonometri, logaritma, atau eksponensial. Jadi <span class="math inline">\(3x-2y+z=7\)</span> linear, sedangkan <span class="math inline">\(xy=1\)</span>, <span class="math inline">\(\sqrt x+y=2\)</span>, dan <span class="math inline">\(\sin x+y=0\)</span> tidak. Jika <span class="math inline">\(b=0\)</span>, persamaannya disebut <b>homogen</b>.</p>
+<p>Untuk dua persamaan dalam dua peubah, setiap persamaan menyatakan sebuah garis di bidang, dan penyelesaian sistem adalah titik potong kedua garis. Ada tepat tiga kemungkinan: kedua garis berpotongan di satu titik, sejajar dan tidak berpotongan, atau berimpit.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="../fig/al01-1.svg" alt="Tiga panel: dua garis berpotongan di satu titik, dua garis sejajar, dan dua garis berimpit"><figcaption>Tiga kemungkinan banyaknya penyelesaian sistem dua persamaan linear dua peubah.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Banyaknya penyelesaian)</p>
+<p>Setiap sistem persamaan linear memiliki tepat satu penyelesaian, tak hingga banyak penyelesaian, atau tidak memiliki penyelesaian.</p>
+</div>
+<h3>Tafsiran Geometris: Tiga Variabel</h3>
+<p>Persamaan <span class="math inline">\(ax+by+cz=d\)</span> menyatakan sebuah bidang di ruang. Kedudukan tiga bidang:</p>
+<p><img class="tz" width="105" src="../fig/pal01-001.svg" alt="Ilustrasi" loading="lazy"> <strong>Tidak ada solusi</strong>: tiga bidang sejajar</p>
+<p>   <img class="tz" width="105" src="../fig/pal01-002.svg" alt="Ilustrasi" loading="lazy"> <strong>Tidak ada solusi</strong>: dua bidang sejajar</p>
+<p>   <img class="tz" width="105" src="../fig/pal01-003.svg" alt="Ilustrasi" loading="lazy"> <strong>Tidak ada solusi</strong>: berpotongan dua-dua</p>
+<p>   <img class="tz" width="105" src="../fig/pal01-004.svg" alt="Ilustrasi" loading="lazy"> <strong>Tidak ada solusi</strong>: dua berimpit (bawah)</p>
+<p><img class="tz" width="105" src="../fig/pal01-005.svg" alt="Ilustrasi" loading="lazy"> <strong>Satu solusi</strong>: berpotongan di satu titik</p>
+<p>   <img class="tz" width="105" src="../fig/pal01-006.svg" alt="Ilustrasi" loading="lazy"> <strong>Tak hingga solusi</strong>: berpotongan di satu garis</p>
+<p>   <img class="tz" width="105" src="../fig/pal01-007.svg" alt="Ilustrasi" loading="lazy"> <strong>Tak hingga solusi</strong>: ketiganya berimpit</p>
+<p>   <img class="tz" width="105" src="../fig/pal01-008.svg" alt="Ilustrasi" loading="lazy"> <strong>Tak hingga solusi</strong>: dua berimpit (mendatar)</p>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p>Tentukan semua solusi dari persamaan <span class="math inline">\(x-2y+3z=4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Nyatakan <span class="math inline">\(x\)</span> dalam dua variabel lainnya: <span class="math inline">\(x=4+2y-3z\)</span>.</p></li>
+<li><p>Nilai <span class="math inline">\(y\)</span> dan <span class="math inline">\(z\)</span> boleh dipilih sebarang. Misalkan <span class="math inline">\(y=r\)</span> dan <span class="math inline">\(z=s\)</span>, dengan <span class="math inline">\(r,s\in\mathbb{R}\)</span>. Bilangan <span class="math inline">\(r\)</span> dan <span class="math inline">\(s\)</span> disebut <em>parameter</em>.</p></li>
+<li><p>Himpunan semua solusinya dinyatakan oleh <em>persamaan parametrik</em> <span class="math display">\[x=4+2r-3s,\qquad y=r,\qquad z=s.\]</span></p></li>
+<li><p>Solusi khusus diperoleh dengan memberi nilai pada parameter. Misalnya, <span class="math inline">\(r=1\)</span> dan <span class="math inline">\(s=0\)</span> memberikan solusi <span class="math inline">\((6,1,0)\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<p>Sistem yang memiliki paling sedikit satu penyelesaian disebut <b>konsisten</b>, dan sistem yang tidak memiliki penyelesaian disebut <b>tak konsisten</b>. Teorema ini dibuktikan pada <a class="xr" href="al-invers.html" title="Aljabar Linear Elementer, Bab 3: Invers Matriks">bab Invers Matriks</a>.</p>
+<p>Sistem <span class="math inline">\(m\)</span> persamaan dalam <span class="math inline">\(n\)</span> peubah dapat diringkas dengan <b>matriks yang diperbesar</b>, yaitu tabel koefisien dan konstanta. Sistem
+<span class="math display">\[\begin{aligned}x_1+2x_2-x_3&amp;=2\\2x_1+5x_2+x_3&amp;=15\\-x_1+x_2+4x_3&amp;=13\end{aligned}\qquad\text{ditulis}\qquad\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;2\\2&amp;5&amp;1&amp;15\\-1&amp;1&amp;4&amp;13\end{array}\right].\]</span></p>
+<p>Ada tiga <b>operasi baris elementer</b> yang tidak mengubah himpunan penyelesaian sistem:</p>
+<ol><li>mengalikan sebuah baris dengan konstanta tak nol;</li><li>menukar dua baris;</li><li>menambahkan kelipatan sebuah baris ke baris lain.</li></ol>
+<p>Ketiga operasi ini bersesuaian dengan operasi pada persamaan yang dipelajari di sekolah, dan masing-masing dapat dibalik dengan operasi sejenis.</p>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Tentukan matriks yang diperluas dari SPL berikut. <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ 2x_1&amp;{}+3x_2&amp;{}+x_3&amp; {=} &amp;3\\ x_1&amp;{}-x_2&amp;{}-2x_3&amp; {=} &amp;-6\end{array}}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Matriks yang diperluas untuk SPL tersebut adalah <span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 2&amp;3&amp;1&amp;3\\ 1&amp;-1&amp;-2&amp;-6\end{array}\right).\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Selesaikan SPL <span class="math inline">\(\;2x+3y=4,\;\;-x+2y=6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><strong>Eliminasi</strong> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} 2x&amp;{}+3y&amp; {=} &amp;4\\ -x&amp;{}+2y&amp; {=} &amp;6\end{array}}\]</span> Persamaan kedua dikalikan <span class="math inline">\(2\)</span>, lalu ditambah persamaan pertama: <span class="math display">\[7y=16\;\Rightarrow\; y=\tfrac{16}{7}.\]</span> Akibatnya <span class="math inline">\(x=2y-6=-\tfrac{10}{7}\)</span>.</p>
+<p><strong>OBE</strong> <span class="math display">\[\begin{aligned}
+                \left(\begin{array}{rr|r} 2&amp;3&amp;4\\ -1&amp;2&amp;6\end{array}\right)
+                &amp;\;\xrightarrow{\substack{b_1\leftrightarrow b_2\\ -b_1}}\;
+                \left(\begin{array}{rr|r} 1&amp;-2&amp;-6\\ 2&amp;3&amp;4\end{array}\right)\\
+                &amp;\;\xrightarrow{\substack{b_2-2b_1}}\;
+                \left(\begin{array}{rr|r} 1&amp;-2&amp;-6\\ 0&amp;7&amp;16\end{array}\right)\\
+                &amp;\;\xrightarrow{\substack{\frac17 b_2\\ b_1+2b_2}}\;
+                \left(\begin{array}{rr|r} 1&amp;0&amp;-\frac{10}{7}\\[2pt] 0&amp;1&amp;\frac{16}{7}\end{array}\right)
+            
+\end{aligned}\]</span></p>
+</details>
+</div>
+<h2 id="s-2">Eliminasi Gauss dan Gauss–Jordan</h2>
+<p class="lead">Setiap matriks dapat direduksi menjadi bentuk eselon baris, dan dari bentuk itu penyelesaian sistem langsung terbaca.</p>
+<h3>Metode Eliminasi Gauss dan Gauss-Jordan</h3>
+<figure class="tzf"><img class="tz" width="652" src="../fig/pal01-012.svg" alt="Ilustrasi" loading="lazy"></figure>
+<ul>
+<li><p>Jalur atas disebut metode <strong>eliminasi Gauss</strong>.</p></li>
+<li><p>Jalur bawah disebut metode <strong>eliminasi Gauss-Jordan</strong>.</p></li>
+</ul>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Bentuk eselon baris)</p>
+<p>Matriks berada dalam <b>bentuk eselon baris</b> jika</p><ol><li>baris yang seluruhnya nol (jika ada) terletak di bagian bawah;</li><li>pada setiap baris tak nol, entri tak nol pertama adalah 1, yang disebut <b>satu utama</b>;</li><li>satu utama pada baris yang lebih bawah terletak lebih ke kanan daripada satu utama pada baris di atasnya.</li></ol>
+<p>Jika selain itu setiap kolom yang memuat satu utama bernilai nol di semua entri lainnya, matriks itu berada dalam <b>bentuk eselon baris tereduksi</b>.</p>
+</div>
+<h3>Bentuk Eselon</h3>
+<ul>
+<li><p><strong>Bentuk eselon baris tereduksi</strong> <span class="math display">\[\left(\begin{array}{rrrr} 1&amp;0&amp;0&amp;4\\ 0&amp;1&amp;0&amp;7\\ 0&amp;0&amp;1&amp;-1\end{array}\right),\quad
+          \begin{pmatrix} 1&amp;0&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1\end{pmatrix},\quad
+          \left(\begin{array}{rrrrr} 0&amp;1&amp;-2&amp;0&amp;1\\ 0&amp;0&amp;0&amp;1&amp;3\\ 0&amp;0&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0\end{array}\right),\quad
+          \begin{pmatrix} 0&amp;0\\ 0&amp;0\end{pmatrix}\]</span></p></li>
+<li><p><strong>Bentuk eselon baris</strong> (tetapi tidak tereduksi) <span class="math display">\[\left(\begin{array}{rrrr} 1&amp;4&amp;-3&amp;7\\ 0&amp;1&amp;6&amp;2\\ 0&amp;0&amp;1&amp;5\end{array}\right),\quad
+          \begin{pmatrix} 1&amp;1&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;0\end{pmatrix},\quad
+          \left(\begin{array}{rrrrr} 0&amp;1&amp;2&amp;6&amp;0\\ 0&amp;0&amp;1&amp;-1&amp;0\\ 0&amp;0&amp;0&amp;0&amp;1\end{array}\right)\]</span></p></li>
+<li><p><strong>Bukan keduanya</strong> <span class="math display">\[\begin{pmatrix} 1&amp;0&amp;2\\ 0&amp;0&amp;0\\ 0&amp;1&amp;3\end{pmatrix}\ \text{(sifat 2 gagal)},\qquad
+          \begin{pmatrix} 0&amp;1&amp;5\\ 1&amp;0&amp;2\end{pmatrix}\ \text{(sifat 3 gagal)}\]</span></p></li>
+</ul>
+<h3>Bentuk Umum Matriks Eselon</h3>
+<p>Tanda <span class="math inline">\(*\)</span> dapat diganti bilangan real apa pun. Entri berwarna merah adalah <span class="math inline">\(1\)</span> utama.</p>
+<ul>
+<li><p><strong>Bentuk eselon baris</strong> <span class="math display">\[\begin{pmatrix} \textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*&amp;*\\ 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*\\ 0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}\end{pmatrix},\quad
+          \begin{pmatrix} \textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*&amp;*\\ 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*\\ 0&amp;0&amp;0&amp;0\end{pmatrix},\quad
+          \begin{pmatrix} \textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*&amp;*\\ 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*\\ 0&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0\end{pmatrix},\quad
+          \begin{pmatrix} 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*&amp;*&amp;*\\ 0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*\\ 0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*\\ 0&amp;0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}\end{pmatrix}\]</span></p></li>
+<li><p><strong>Bentuk eselon baris tereduksi</strong> <span class="math display">\[\begin{pmatrix} \textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;0&amp;0\\ 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;0\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0\\ 0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}\end{pmatrix},\quad
+          \begin{pmatrix} \textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;0&amp;*\\ 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;*\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*\\ 0&amp;0&amp;0&amp;0\end{pmatrix},\quad
+          \begin{pmatrix} \textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;*&amp;*\\ 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;*\\ 0&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0\end{pmatrix},\quad
+          \begin{pmatrix} 0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;*&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}\end{pmatrix}\]</span></p></li>
+</ul>
+<h3>Fakta-Fakta Matriks Eselon</h3>
+<ol>
+<li><p>Setiap matriks mempunyai <strong>tepat satu</strong> bentuk eselon baris tereduksi, apa pun urutan OBE yang dipakai.</p></li>
+<li><p>Bentuk eselon baris <strong>tidak tunggal</strong>, karena bergantung pada urutan OBE yang dipakai.</p></li>
+<li><p>Semua bentuk eselon baris dari <span class="math inline">\(A\)</span> mempunyai banyak baris nol yang sama, dan <span class="math inline">\(1\)</span> utamanya selalu berada pada posisi yang sama. Posisi itu disebut <em>posisi pivot</em>, dan kolom yang memuatnya disebut <em>kolom pivot</em> dari <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Dua bentuk eselon baris dari <span class="math inline">\(\begin{pmatrix} 1&amp;2\\ 1&amp;3\end{pmatrix}\)</span> dengan posisi pivot yang sama: <span class="math display">\[\begin{pmatrix} 1&amp;2\\ 0&amp;1\end{pmatrix}\ \text{melalui } b_2-b_1,\qquad
+          \begin{pmatrix} 1&amp;3\\ 0&amp;1\end{pmatrix}\ \text{melalui } b_1\leftrightarrow b_2,\; b_2-b_1,\; -b_2.\]</span></p>
+</div>
+<h3>Langkah Metode Eliminasi</h3>
+<p>Langkah berikut mereduksi sebarang matriks ke bentuk eselon baris (tereduksi).</p>
+<dl>
+<dt>Langkah 1.</dt>
+<dd>
+<p>Tentukan kolom paling kiri yang tidak seluruhnya nol (berwarna merah). <span class="math display">\[\left(\begin{array}{rrrrrr} \textcolor{#A4161A}{\mathbf{0}}&amp;0&amp;-2&amp;0&amp;7&amp;12\\ \textcolor{#A4161A}{\mathbf{2}}&amp;4&amp;-10&amp;6&amp;12&amp;28\\ \textcolor{#A4161A}{\mathbf{2}}&amp;4&amp;-5&amp;6&amp;-5&amp;-1\end{array}\right)\]</span></p>
+</dd>
+<dt>Langkah 2.</dt>
+<dd>
+<p>Jika perlu, tukar baris paling atas dengan baris lain agar puncak kolom itu tak nol. <span class="math display">\[\;\xrightarrow{\substack{b_1\leftrightarrow b_2}}\;\left(\begin{array}{rrrrrr} 2&amp;4&amp;-10&amp;6&amp;12&amp;28\\ 0&amp;0&amp;-2&amp;0&amp;7&amp;12\\ 2&amp;4&amp;-5&amp;6&amp;-5&amp;-1\end{array}\right)\]</span></p>
+</dd>
+</dl>
+<dl>
+<dt>Langkah 3.</dt>
+<dd>
+<p>Jika entri pada puncak kolom tersebut adalah <span class="math inline">\(a\)</span>, kalikan baris pertama dengan <span class="math inline">\(\frac1a\)</span> untuk memperoleh <span class="math inline">\(1\)</span> utama. <span class="math display">\[\;\xrightarrow{\substack{\frac12 b_1}}\;\left(\begin{array}{rrrrrr} \textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;-5&amp;3&amp;6&amp;14\\ 0&amp;0&amp;-2&amp;0&amp;7&amp;12\\ 2&amp;4&amp;-5&amp;6&amp;-5&amp;-1\end{array}\right)\]</span></p>
+</dd>
+<dt>Langkah 4.</dt>
+<dd>
+<p>Tambahkan kelipatan yang sesuai dari baris paling atas ke baris-baris di bawahnya sehingga semua entri di bawah <span class="math inline">\(1\)</span> utama menjadi nol. <span class="math display">\[\;\xrightarrow{\substack{b_3-2b_1}}\;\left(\begin{array}{rrrrrr} \textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;-5&amp;3&amp;6&amp;14\\ 0&amp;0&amp;-2&amp;0&amp;7&amp;12\\ 0&amp;0&amp;5&amp;0&amp;-17&amp;-29\end{array}\right)\]</span></p>
+</dd>
+</dl>
+<dl>
+<dt>Langkah 5.</dt>
+<dd>
+<p>Abaikan baris paling atas, lalu ulangi langkah 1–4 pada submatriks yang tersisa sampai seluruh matriks berbentuk eselon baris.</p>
+</dd>
+</dl>
+<p><span class="math display">\[\begin{aligned}
+        &amp;\left(\begin{array}{rrrrrr} \textcolor{#9C7A1C}{1}&amp;\textcolor{#9C7A1C}{2}&amp;\textcolor{#9C7A1C}{-5}&amp;\textcolor{#9C7A1C}{3}&amp;\textcolor{#9C7A1C}{6}&amp;\textcolor{#9C7A1C}{14}\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{-2}}&amp;0&amp;7&amp;12\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{5}}&amp;0&amp;-17&amp;-29\end{array}\right)
+        \;\xrightarrow{\substack{-\frac12 b_2}}\;
+        \left(\begin{array}{rrrrrr} \textcolor{#9C7A1C}{1}&amp;\textcolor{#9C7A1C}{2}&amp;\textcolor{#9C7A1C}{-5}&amp;\textcolor{#9C7A1C}{3}&amp;\textcolor{#9C7A1C}{6}&amp;\textcolor{#9C7A1C}{14}\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;-\frac72&amp;-6\\ 0&amp;0&amp;5&amp;0&amp;-17&amp;-29\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_3-5b_2}}\;
+        \left(\begin{array}{rrrrrr} \textcolor{#9C7A1C}{1}&amp;\textcolor{#9C7A1C}{2}&amp;\textcolor{#9C7A1C}{-5}&amp;\textcolor{#9C7A1C}{3}&amp;\textcolor{#9C7A1C}{6}&amp;\textcolor{#9C7A1C}{14}\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;-\frac72&amp;-6\\ 0&amp;0&amp;0&amp;0&amp;\frac12&amp;1\end{array}\right)
+        \;\xrightarrow{\substack{2b_3}}\;
+        \left(\begin{array}{rrrrrr} 1&amp;2&amp;-5&amp;3&amp;6&amp;14\\ 0&amp;0&amp;1&amp;0&amp;-\frac72&amp;-6\\ 0&amp;0&amp;0&amp;0&amp;1&amp;2\end{array}\right)
+    
+\end{aligned}\]</span> Matriks terakhir sudah berbentuk <strong>eselon baris</strong>. Untuk memperoleh bentuk eselon baris tereduksi, diperlukan satu langkah tambahan.</p>
+<dl>
+<dt>Langkah 6.</dt>
+<dd>
+<p>Mulai dari baris tak nol terakhir dan bergerak ke atas, tambahkan kelipatan yang sesuai dari tiap baris ke baris di atasnya untuk memperoleh nol di atas setiap <span class="math inline">\(1\)</span> utama.</p>
+</dd>
+</dl>
+<p><span class="math display">\[\begin{aligned}
+        \left(\begin{array}{rrrrrr} 1&amp;2&amp;-5&amp;3&amp;6&amp;14\\ 0&amp;0&amp;1&amp;0&amp;-\frac72&amp;-6\\ 0&amp;0&amp;0&amp;0&amp;1&amp;2\end{array}\right)
+        &amp;\;\xrightarrow{\substack{b_2+\frac72 b_3\\ b_1-6b_3}}\;
+        \left(\begin{array}{rrrrrr} 1&amp;2&amp;-5&amp;3&amp;0&amp;2\\ 0&amp;0&amp;1&amp;0&amp;0&amp;1\\ 0&amp;0&amp;0&amp;0&amp;1&amp;2\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1+5b_2}}\;
+        \left(\begin{array}{rrrrrr} \textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0&amp;3&amp;0&amp;7\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;0&amp;0&amp;1\\ 0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;2\end{array}\right)
+    
+\end{aligned}\]</span> Matriks terakhir berbentuk <strong>eselon baris tereduksi</strong>. Posisi pivotnya ada pada kolom 1, 3, dan 5.</p>
+<ul>
+<li><p>Prosedur sampai langkah 5 menghasilkan bentuk eselon baris dan disebut <strong>metode eliminasi Gauss</strong>. Solusi SPL kemudian dicari dengan <em>substitusi balik</em>.</p></li>
+<li><p>Prosedur sampai langkah 6 menghasilkan bentuk eselon baris tereduksi dan disebut <strong>metode eliminasi Gauss-Jordan</strong>. Solusi SPL dapat dibaca langsung.</p></li>
+<li><p>Langkah 1–5 disebut <em>fase maju</em> (membuat nol di bawah <span class="math inline">\(1\)</span> utama), sedangkan langkah 6 disebut <em>fase mundur</em> (membuat nol di atas <span class="math inline">\(1\)</span> utama).</p></li>
+</ul>
+<p>Peubah yang bersesuaian dengan kolom satu utama disebut <b>peubah utama</b>, dan peubah lainnya disebut <b>peubah bebas</b>. Jika sistem konsisten, peubah bebas dapat diberi nilai sebarang (parameter), dan peubah utama dinyatakan dengan parameter tersebut.</p>
+<div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1+x_2+x_3=2,\allowbreak \;\; 2x_1+3x_2+x_3=3,\allowbreak \;\; x_1-x_2-2x_3=-6\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><strong>Metode eliminasi</strong> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ 2x_1&amp;{}+3x_2&amp;{}+x_3&amp; {=} &amp;3\\ x_1&amp;{}-x_2&amp;{}-2x_3&amp; {=} &amp;-6\end{array}}\]</span> <span> Pers. 2 <span class="math inline">\(-\,2\,\)</span>pers. 1  dan  pers. 3 <span class="math inline">\(-\)</span> pers. 1:</span> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+x_3&amp; {=} &amp;2\\ &amp;x_2&amp;{}-x_3&amp; {=} &amp;-1\\ &amp;-2x_2&amp;{}-3x_3&amp; {=} &amp;-8\end{array}}\]</span></p>
+<div style="color:#9C7A1C">
+<hr />
+</div>
+<p><strong>Metode OBE</strong> <span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 2&amp;3&amp;1&amp;3\\ 1&amp;-1&amp;-2&amp;-6\end{array}\right)\]</span></p>
+<p><span class="math display">\[\;\xrightarrow{\substack{b_2-2b_1\\ b_3-b_1}}\;\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 0&amp;1&amp;-1&amp;-1\\ 0&amp;-2&amp;-3&amp;-8\end{array}\right)\]</span></p>
+<p><strong>Metode eliminasi</strong> <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;&amp;{}+2x_3&amp; {=} &amp;3\\ &amp;x_2&amp;{}-x_3&amp; {=} &amp;-1\\ &amp;&amp;-5x_3&amp; {=} &amp;-10\end{array}}\]</span></p>
+<p><span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;&amp;{}+2x_3&amp; {=} &amp;3\\ &amp;x_2&amp;{}-x_3&amp; {=} &amp;-1\\ &amp;&amp;x_3&amp; {=} &amp;2\end{array}}\]</span></p>
+<p><span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;\phantom{{}+x_2}&amp;\phantom{{}+2x_3}&amp; {=} &amp;-1\\ &amp;x_2&amp;&amp; {=} &amp;1\\ &amp;&amp;x_3&amp; {=} &amp;2\end{array}}\]</span></p>
+<div style="color:#9C7A1C">
+<hr />
+</div>
+<p><strong>Metode OBE</strong> <span class="math display">\[\;\xrightarrow{\substack{b_1-b_2\\ b_3+2b_2}}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;2&amp;3\\ 0&amp;1&amp;-1&amp;-1\\ 0&amp;0&amp;-5&amp;-10\end{array}\right)\]</span></p>
+<p><span class="math display">\[\;\xrightarrow{\substack{-\frac15 b_3}}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;2&amp;3\\ 0&amp;1&amp;-1&amp;-1\\ 0&amp;0&amp;1&amp;2\end{array}\right)\]</span></p>
+<p><span class="math display">\[\;\xrightarrow{\substack{b_1-2b_3\\ b_2+b_3}}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;-1\\ 0&amp;1&amp;0&amp;1\\ 0&amp;0&amp;1&amp;2\end{array}\right)\]</span></p>
+<p>Jadi, solusinya adalah <span class="math inline">\(x_1=-1,\; x_2=1,\; x_3=2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p>
+<p>Selesaikan SPL <span class="math inline patah">\(\;x_1-2x_2+4x_3=12,\allowbreak \;\; 2x_1-x_2+5x_3=18,\allowbreak \;\; -x_1+3x_2-3x_3=-8\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\begin{aligned}
+        \left(\begin{array}{rrr|r} 1&amp;-2&amp;4&amp;12\\ 2&amp;-1&amp;5&amp;18\\ -1&amp;3&amp;-3&amp;-8\end{array}\right)
+        &amp;\;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
+        \left(\begin{array}{rrr|r} 1&amp;-2&amp;4&amp;12\\ 0&amp;3&amp;-3&amp;-6\\ 0&amp;1&amp;1&amp;4\end{array}\right)
+        \;\xrightarrow{\substack{\frac13 b_2}}\;
+        \left(\begin{array}{rrr|r} 1&amp;-2&amp;4&amp;12\\ 0&amp;1&amp;-1&amp;-2\\ 0&amp;1&amp;1&amp;4\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1+2b_2\\ b_3-b_2}}\;
+        \left(\begin{array}{rrr|r} 1&amp;0&amp;2&amp;8\\ 0&amp;1&amp;-1&amp;-2\\ 0&amp;0&amp;2&amp;6\end{array}\right)
+        \;\xrightarrow{\substack{\frac12 b_3}}\;
+        \left(\begin{array}{rrr|r} 1&amp;0&amp;2&amp;8\\ 0&amp;1&amp;-1&amp;-2\\ 0&amp;0&amp;1&amp;3\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1-2b_3\\ b_2+b_3}}\;
+        \left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;2\\ 0&amp;1&amp;0&amp;1\\ 0&amp;0&amp;1&amp;3\end{array}\right)
+        \quad\Rightarrow\quad x_1=2,\; x_2=1,\; x_3=3
+    
+\end{aligned}\]</span></p>
+</details>
+</div>
+<p><b>Eliminasi Gauss</b> mereduksi matriks yang diperbesar menjadi bentuk eselon baris, lalu menyelesaikan sistem dengan substitusi mundur. <b>Eliminasi Gauss–Jordan</b> melanjutkan reduksi sampai bentuk eselon baris tereduksi, sehingga penyelesaian dapat dibaca langsung. Langkah-langkahnya:</p>
+<ol><li>tentukan kolom tak nol paling kiri;</li><li>jika perlu, tukar baris agar entri teratas kolom itu tak nol, lalu jadikan entri itu 1;</li><li>nolkan semua entri di bawahnya dengan menambahkan kelipatan baris teratas;</li><li>tutup baris teratas dan ulangi untuk submatriks yang tersisa sampai diperoleh bentuk eselon baris;</li><li>(Gauss–Jordan) mulai dari baris tak nol terbawah, nolkan entri di atas setiap satu utama.</li></ol>
+<p>Bentuk eselon baris sebuah matriks tidak tunggal, tetapi <b>bentuk eselon baris tereduksinya tunggal</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-7">Contoh 1.7</p>
+<p>Matriks berikut adalah hasil OBE dari matriks yang diperluas. Tentukan solusi SPL-nya. <span class="math display">\[\text{(a)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;5\\ 0&amp;1&amp;0&amp;-2\\ 0&amp;0&amp;1&amp;4\end{array}\right)\qquad\qquad
+          \text{(b)}\;\left(\begin{array}{rrrr|r} 1&amp;0&amp;0&amp;4&amp;-1\\ 0&amp;1&amp;0&amp;2&amp;6\\ 0&amp;0&amp;1&amp;3&amp;2\end{array}\right)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Solusinya tunggal, yaitu <span class="math inline">\(x=5\)</span>, <span class="math inline">\(y=-2\)</span>, <span class="math inline">\(z=4\)</span>.</p></li>
+<li><p>SPL-nya adalah <span class="math inline">\(x_1+4x_4=-1,\; x_2+2x_4=6,\; x_3+3x_4=2\)</span>. Variabel <span class="math inline">\(x_1,x_2,x_3\)</span> yang bersesuaian dengan <span class="math inline">\(1\)</span> utama disebut <strong>peubah utama</strong>, sedangkan <span class="math inline">\(x_4\)</span> disebut <strong>peubah bebas</strong>. Dengan <span class="math inline">\(x_4=t\)</span>, solusinya adalah <span class="math display">\[x_1=-1-4t,\quad x_2=6-2t,\quad x_3=2-3t,\quad x_4=t.\]</span></p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-8">Contoh 1.8</p>
+<p>Tentukan solusi SPL jika hasil OBE-nya adalah <span class="math display">\[\left(\begin{array}{rrrrr|r} 1&amp;6&amp;0&amp;0&amp;4&amp;-2\\ 0&amp;0&amp;1&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;1&amp;5&amp;2\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\]</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Baris terakhir menyatakan <span class="math inline">\(0=0\)</span>, sehingga dapat diabaikan. SPL-nya adalah <span class="math display">\[x_1+6x_2+4x_5=-2,\qquad x_3+3x_5=1,\qquad x_4+5x_5=2.\]</span></p></li>
+<li><p>Peubah utama: <span class="math inline">\(x_1,x_3,x_4\)</span>. Peubah bebas: <span class="math inline">\(x_2,x_5\)</span>. Jadi, <span class="math display">\[x_1=-2-6x_2-4x_5,\qquad x_3=1-3x_5,\qquad x_4=2-5x_5.\]</span></p></li>
+<li><p>Dengan <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_5=t\)</span>, solusinya adalah <span class="math display">\[x_1=-2-6s-4t,\quad x_2=s,\quad x_3=1-3t,\quad x_4=2-5t,\quad x_5=t.\]</span></p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-9">Contoh 1.9</p>
+<p><span class="math display">\[\text{(a)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;0\\ 0&amp;1&amp;2&amp;0\\ 0&amp;0&amp;0&amp;1\end{array}\right)\qquad\qquad
+          \text{(b)}\;\left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;5\\ 0&amp;0&amp;1&amp;3\\ 0&amp;0&amp;0&amp;0\end{array}\right)\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<ul>
+<li><p>Baris terakhir menyatakan <span class="math inline">\(0x_1+0x_2+0x_3=1\)</span>. Tidak ada <span class="math inline">\(x_1,x_2,x_3\)</span> yang memenuhi persamaan ini, sehingga SPL tersebut <strong>tidak mempunyai solusi</strong>.</p></li>
+<li><p>Kolom kedua tidak memuat <span class="math inline">\(1\)</span> utama, sehingga <span class="math inline">\(x_2\)</span> adalah peubah bebas. Solusinya adalah <span class="math inline">\(x_1=5\)</span>, <span class="math inline">\(x_2=r\)</span>, <span class="math inline">\(x_3=3\)</span>, dengan <span class="math inline">\(r\in\mathbb{R}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box blk">
+<p><strong>Tanda SPL tidak konsisten</strong></p>
+<p>SPL tidak konsisten tepat ketika bentuk eselon baris dari matriks yang diperluas memuat <span class="math inline">\(1\)</span> utama di kolom terakhir.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-10">Contoh 1.10</p>
+<p>Selesaikan ketiga SPL <span class="math inline patah">\(\;x_1-x_2+3x_3=b_1,\allowbreak \;\; 2x_1-x_2+4x_3=b_2,\allowbreak \;\; -x_1+2x_2-4x_3=b_3\)</span><br />
+untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class="math inline">\((0,1,2)\)</span>, dan <span class="math inline">\((3,3,-4)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena matriks koefisiennya sama, ketiga SPL dapat direduksi sekaligus. <span class="math display">\[\begin{aligned}
+        &amp;\left(\begin{array}{rrr|r|r|r} 1&amp;-1&amp;3&amp;8&amp;0&amp;3\\ 2&amp;-1&amp;4&amp;11&amp;1&amp;3\\ -1&amp;2&amp;-4&amp;-11&amp;2&amp;-4\end{array}\right)
+        \;\xrightarrow{\substack{b_2-2b_1\\ b_3+b_1}}\;
+        \left(\begin{array}{rrr|r|r|r} 1&amp;-1&amp;3&amp;8&amp;0&amp;3\\ 0&amp;1&amp;-2&amp;-5&amp;1&amp;-3\\ 0&amp;1&amp;-1&amp;-3&amp;2&amp;-1\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_1+b_2\\ b_3-b_2}}\;
+        \left(\begin{array}{rrr|r|r|r} 1&amp;0&amp;1&amp;3&amp;1&amp;0\\ 0&amp;1&amp;-2&amp;-5&amp;1&amp;-3\\ 0&amp;0&amp;1&amp;2&amp;1&amp;2\end{array}\right)
+        \;\xrightarrow{\substack{b_1-b_3\\ b_2+2b_3}}\;
+        \left(\begin{array}{rrr|r|r|r} 1&amp;0&amp;0&amp;1&amp;0&amp;-2\\ 0&amp;1&amp;0&amp;-1&amp;3&amp;1\\ 0&amp;0&amp;1&amp;2&amp;1&amp;2\end{array}\right)
+    
+\end{aligned}\]</span> Solusinya berturut-turut adalah <span class="math inline">\((1,-1,2)\)</span>, <span class="math inline">\((0,3,1)\)</span>, dan <span class="math inline">\((-2,1,2)\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-11">Contoh 1.11</p>
+<p>Selesaikan SPL berikut. <span class="math display">\[\tag{4}
+            {\def\arraycolsep{1.5pt}\begin{array}{rrrrrrcr}
+                x_1&amp;{}+3x_2&amp;{}-2x_3&amp;&amp;{}+2x_5&amp;&amp; {=} &amp;0\\
+                2x_1&amp;{}+6x_2&amp;{}-5x_3&amp;{}-2x_4&amp;{}+4x_5&amp;{}-3x_6&amp; {=} &amp;-1\\
+                &amp;&amp;5x_3&amp;{}+10x_4&amp;&amp;{}+15x_6&amp; {=} &amp;5\\
+                2x_1&amp;{}+6x_2&amp;&amp;{}+8x_4&amp;{}+4x_5&amp;{}+18x_6&amp; {=} &amp;6
+            \end{array}}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Matriks yang diperluas untuk SPL (4) adalah <span class="math display">\[\tag{5}
+        \left(\begin{array}{rrrrrr|r}
+            1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 2&amp;6&amp;-5&amp;-2&amp;4&amp;-3&amp;-1\\ 0&amp;0&amp;5&amp;10&amp;0&amp;15&amp;5\\ 2&amp;6&amp;0&amp;8&amp;4&amp;18&amp;6
+        \end{array}\right).\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+        &amp;\left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 2&amp;6&amp;-5&amp;-2&amp;4&amp;-3&amp;-1\\ 0&amp;0&amp;5&amp;10&amp;0&amp;15&amp;5\\ 2&amp;6&amp;0&amp;8&amp;4&amp;18&amp;6\end{array}\right)
+        \;\xrightarrow{\substack{b_2-2b_1\\ b_4-2b_1}}\;
+        \left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 0&amp;0&amp;-1&amp;-2&amp;0&amp;-3&amp;-1\\ 0&amp;0&amp;5&amp;10&amp;0&amp;15&amp;5\\ 0&amp;0&amp;4&amp;8&amp;0&amp;18&amp;6\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{-b_2}}\;
+        \left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 0&amp;0&amp;1&amp;2&amp;0&amp;3&amp;1\\ 0&amp;0&amp;5&amp;10&amp;0&amp;15&amp;5\\ 0&amp;0&amp;4&amp;8&amp;0&amp;18&amp;6\end{array}\right)
+        \;\xrightarrow{\substack{b_3-5b_2\\ b_4-4b_2}}\;
+        \left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 0&amp;0&amp;1&amp;2&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0&amp;6&amp;2\end{array}\right)\\
+        &amp;\;\xrightarrow{\substack{b_3\leftrightarrow b_4\\ \frac16 b_3}}\;
+        \left(\begin{array}{rrrrrr|r} \textcolor{#A4161A}{\mathbf{1}}&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;2&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;0&amp;0&amp;\textcolor{#A4161A}{\mathbf{1}}&amp;\frac13\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)
+        \qquad\text{ (bentuk eselon baris)}
+    
+\end{aligned}\]</span></p>
+<ul>
+<li><p>SPL yang bersesuaian dengan bentuk eselon baris tersebut adalah <span class="math display">\[x_1+3x_2-2x_3+2x_5=0,\qquad x_3+2x_4+3x_6=1,\qquad x_6=\tfrac13.\]</span></p></li>
+<li><p>Nyatakan setiap peubah utama dalam variabel lainnya: <span class="math display">\[x_1=-3x_2+2x_3-2x_5,\qquad x_3=1-2x_4-3x_6,\qquad x_6=\tfrac13.\]</span></p></li>
+<li><p>Substitusikan <span class="math inline">\(x_6=\frac13\)</span> ke persamaan kedua: <span class="math inline">\(\;x_3=1-2x_4-3\cdot\tfrac13=-2x_4\)</span>.</p></li>
+<li><p>Substitusikan <span class="math inline">\(x_3=-2x_4\)</span> ke persamaan pertama: <span class="math inline">\(\;x_1=-3x_2-4x_4-2x_5\)</span>.</p></li>
+<li><p>Misalkan <span class="math inline">\(x_2=r\)</span>, <span class="math inline">\(x_4=s\)</span>, dan <span class="math inline">\(x_5=t\)</span>, dengan <span class="math inline">\(r,s,t\in\mathbb{R}\)</span>. Solusinya adalah <span class="math display">\[x_1=-3r-4s-2t,\;\; x_2=r,\;\; x_3=-2s,\;\; x_4=s,\;\; x_5=t,\;\; x_6=\tfrac13.\]</span></p></li>
+</ul>
+<ul>
+<li><p>Reduksi dilanjutkan sampai diperoleh bentuk eselon baris tereduksi: <span class="math display">\[\left(\begin{array}{rrrrrr|r} 1&amp;3&amp;-2&amp;0&amp;2&amp;0&amp;0\\ 0&amp;0&amp;1&amp;2&amp;0&amp;3&amp;1\\ 0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;\frac13\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)
+        \;\xrightarrow{\substack{b_2-3b_3\\ b_1+2b_2}}\;
+        \left(\begin{array}{rrrrrr|r} 1&amp;3&amp;0&amp;4&amp;2&amp;0&amp;0\\ 0&amp;0&amp;1&amp;2&amp;0&amp;0&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;\frac13\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right).\]</span></p></li>
+<li><p>Solusi langsung terbaca tanpa substitusi balik: <span class="math display">\[x_1=-3x_2-4x_4-2x_5,\qquad x_3=-2x_4,\qquad x_6=\tfrac13,\]</span> dengan <span class="math inline">\(x_2,x_4,x_5\)</span> peubah bebas. Hasilnya sama dengan hasil eliminasi Gauss.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-12">Contoh 1.12</p>
+<p>Tentukan nilai <span class="math inline">\(a\)</span> agar SPL berikut tidak mempunyai solusi, mempunyai tepat satu solusi, dan mempunyai tak hingga banyak solusi. <span class="math display">\[x+2y-z=3,\qquad 2x+5y=7,\qquad x+3y+(a^2-3)z=a+2\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\left(\begin{array}{ccc|c} 1&amp;2&amp;-1&amp;3\\ 2&amp;5&amp;0&amp;7\\ 1&amp;3&amp;a^2-3&amp;a+2\end{array}\right)
+      \;\xrightarrow{\substack{b_2-2b_1\\ b_3-b_1}}\;
+      \left(\begin{array}{ccc|c} 1&amp;2&amp;-1&amp;3\\ 0&amp;1&amp;2&amp;1\\ 0&amp;1&amp;a^2-2&amp;a-1\end{array}\right)
+      \;\xrightarrow{\substack{b_3-b_2}}\;
+      \left(\begin{array}{ccc|c} 1&amp;2&amp;-1&amp;3\\ 0&amp;1&amp;2&amp;1\\ 0&amp;0&amp;a^2-4&amp;a-2\end{array}\right)\]</span> Baris terakhir menyatakan <span class="math inline">\((a-2)(a+2)z=a-2\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(a=-2\)</span>: diperoleh <span class="math inline">\(0=-4\)</span>, sehingga <strong>tidak ada solusi</strong>.</p></li>
+<li><p><span class="math inline">\(a=2\)</span>: diperoleh <span class="math inline">\(0=0\)</span>, sehingga <span class="math inline">\(z\)</span> bebas dan ada <strong>tak hingga banyak solusi</strong>.</p></li>
+<li><p><span class="math inline">\(a\neq\pm2\)</span>: <span class="math inline">\(z=\frac{1}{a+2}\)</span>, sehingga ada <strong>tepat satu solusi</strong>.</p></li>
+</ul>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-13">Contoh 1.13</p>
+<p>Syarat apa yang harus dipenuhi <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL berikut konsisten? <span class="math display">\[x_1+2x_2-x_3=b_1,\qquad 2x_1+3x_2+x_3=b_2,\qquad x_1+x_2+2x_3=b_3\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\left(\begin{array}{rrr|c} 1&amp;2&amp;-1&amp;b_1\\ 2&amp;3&amp;1&amp;b_2\\ 1&amp;1&amp;2&amp;b_3\end{array}\right)
+      \longrightarrow
+      \left(\begin{array}{rrr|c} 1&amp;2&amp;-1&amp;b_1\\ 0&amp;-1&amp;3&amp;b_2-2b_1\\ 0&amp;-1&amp;3&amp;b_3-b_1\end{array}\right)
+      \longrightarrow
+      \left(\begin{array}{rrr|c} 1&amp;2&amp;-1&amp;b_1\\ 0&amp;1&amp;-3&amp;2b_1-b_2\\ 0&amp;0&amp;0&amp;b_1-b_2+b_3\end{array}\right)\]</span></p>
+<ul>
+<li><p>SPL konsisten jika dan hanya jika <span class="math inline">\(b_1-b_2+b_3=0\)</span>, yaitu <span class="math inline">\(b_3=b_2-b_1\)</span>.</p></li>
+<li><p>Contoh: SPL konsisten untuk <span class="math inline">\((b_1,b_2,b_3)=(1,4,3)\)</span>, tetapi tidak konsisten untuk <span class="math inline">\((1,1,1)\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h3>Penerapan SPL</h3>
+<div class="box ex"><p class="lb" id="contoh-1-14">Contoh 1.14</p>
+<p>Tentukan polinomial <span class="math inline">\(p(x)=a_0+a_1x+a_2x^2\)</span> yang grafiknya melalui titik <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,3)\)</span>, dan <span class="math inline">\((3,6)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Substitusi ketiga titik menghasilkan SPL dalam <span class="math inline">\(a_0,a_1,a_2\)</span>: <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} a_0&amp;{}+a_1&amp;{}+a_2&amp; {=} &amp;2\\ a_0&amp;{}+2a_1&amp;{}+4a_2&amp; {=} &amp;3\\ a_0&amp;{}+3a_1&amp;{}+9a_2&amp; {=} &amp;6\end{array}}\]</span> <span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;1&amp;1&amp;2\\ 1&amp;2&amp;4&amp;3\\ 1&amp;3&amp;9&amp;6\end{array}\right)\longrightarrow
+              \left(\begin{array}{rrr|r} 1&amp;0&amp;0&amp;3\\ 0&amp;1&amp;0&amp;-2\\ 0&amp;0&amp;1&amp;1\end{array}\right)\]</span> Jadi, <span class="math inline">\(p(x)=3-2x+x^2\)</span>.</p>
+<figure class="tzf"><img class="tz" width="197" src="../fig/pal01-013.svg" alt="Ilustrasi" loading="lazy"></figure>
+<figure class="tzf"><img class="tz" width="203" src="../fig/pal01-014.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>(kendaraan per jam)</p>
+<p>Di setiap simpang, arus masuk sama dengan arus keluar: <span class="math display">\[\begin{array}{llll}
+                \text{A:}&amp; x_4+300=x_1 &amp; \text{B:}&amp; x_1=x_2+250\\
+                \text{C:}&amp; x_2=x_3+400 &amp; \text{D:}&amp; x_3+350=x_4
+            \end{array}\]</span> Dengan peubah bebas <span class="math inline">\(x_4=t\)</span>, solusinya adalah <span class="math display">\[x_1=t+300,\quad x_2=t+50,\quad x_3=t-350.\]</span> Arus tidak boleh negatif, sehingga <span class="math inline">\(t\ge350\)</span>.</p>
+<p>Jadi, arus terkecil di ruas <span class="math inline">\(D\to A\)</span> adalah <span class="math inline">\(350\)</span>. Pada saat itu <span class="math inline">\(x_3=0\)</span>, sehingga ruas <span class="math inline">\(C\to D\)</span> dapat ditutup.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-15">Contoh 1.15</p>
+<p>Setarakan reaksi pembakaran propana <span class="math inline">\(\;x_1\,\mathrm{C_3H_8}+x_2\,\mathrm{O_2}\longrightarrow x_3\,\mathrm{CO_2}+x_4\,\mathrm{H_2O}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Banyaknya atom setiap unsur di kedua ruas harus sama. Diperoleh SPL homogen: <span class="math display">\[\begin{array}{lll}
+        \text{C:}&amp;3x_1=x_3&amp;3x_1-x_3=0\\
+        \text{H:}&amp;8x_1=2x_4&amp;8x_1-2x_4=0\\
+        \text{O:}&amp;2x_2=2x_3+x_4&amp;2x_2-2x_3-x_4=0
+    \end{array}\]</span></p>
+<ul>
+<li><p>Ada 4 variabel dan 3 persamaan, sehingga pasti ada solusi tak trivial. Dengan <span class="math inline">\(x_4=t\)</span> diperoleh <span class="math display">\[x_1=\tfrac14t,\qquad x_2=\tfrac54t,\qquad x_3=\tfrac34t,\qquad x_4=t.\]</span></p></li>
+<li><p>Bilangan bulat positif terkecil diperoleh untuk <span class="math inline">\(t=4\)</span>: <span class="math display">\[\mathrm{C_3H_8}+5\,\mathrm{O_2}\longrightarrow 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}.\]</span></p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-3">Sistem Homogen</h2>
+<p class="lead">Sistem homogen selalu konsisten, dan memiliki penyelesaian tak trivial jika peubahnya lebih banyak daripada persamaannya.</p>
+<p>Sistem homogen selalu memiliki <b>penyelesaian trivial</b> <span class="math inline">\(x_1=\dots=x_n=0\)</span>. Penyelesaian lain disebut <b>tak trivial</b>.</p>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Teorema peubah bebas sistem homogen)</p>
+<p>Jika sistem homogen dengan <span class="math inline">\(n\)</span> peubah memiliki bentuk eselon baris tereduksi dengan <span class="math inline">\(r\)</span> baris tak nol, maka sistem itu memiliki <span class="math inline">\(n-r\)</span> peubah bebas.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Sistem homogen dengan lebih banyak peubah)</p>
+<p>Sistem homogen yang banyak peubahnya lebih besar daripada banyak persamaannya memiliki tak hingga banyak penyelesaian.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bentuk eselon baris tereduksinya memiliki paling banyak <span class="math inline">\(m\)</span> baris tak nol, dengan <span class="math inline">\(m&lt;n\)</span> banyak persamaan. Menurut teorema sebelumnya, ada paling sedikit <span class="math inline">\(n-m\ge1\)</span> peubah bebas, sehingga ada penyelesaian tak trivial, bahkan tak hingga banyak.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-16">Contoh 1.16</p>
+<p>Selesaikan SPL homogen <span class="math inline">\(\;x_1+2x_2-5x_3=0,\;\; -2x_1-3x_2+6x_3=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\left(\begin{array}{rrr|r} 1&amp;2&amp;-5&amp;0\\ -2&amp;-3&amp;6&amp;0\end{array}\right)
+      \;\xrightarrow{\substack{b_2+2b_1}}\;
+      \left(\begin{array}{rrr|r} 1&amp;2&amp;-5&amp;0\\ 0&amp;1&amp;-4&amp;0\end{array}\right)
+      \;\xrightarrow{\substack{b_1-2b_2}}\;
+      \left(\begin{array}{rrr|r} 1&amp;0&amp;3&amp;0\\ 0&amp;1&amp;-4&amp;0\end{array}\right)\]</span></p>
+<ul>
+<li><p>Peubah bebasnya adalah <span class="math inline">\(x_3\)</span>. Dengan <span class="math inline">\(x_3=r\)</span>, solusinya adalah <span class="math inline">\(x_1=-3r,\; x_2=4r,\; x_3=r\)</span>.</p></li>
+<li><p>Untuk <span class="math inline">\(r=0\)</span> diperoleh solusi trivial <span class="math inline">\((0,0,0)\)</span>. Untuk <span class="math inline">\(r\neq0\)</span> diperoleh solusi tak trivial, misalnya <span class="math inline">\((-3,4,1)\)</span> untuk <span class="math inline">\(r=1\)</span>.</p></li>
+<li><p>OBE tidak mengubah kolom nol di sebelah kanan, sehingga kolom itu boleh tidak ditulis selama perhitungan.</p></li>
+</ul>
+</details>
+</div>
+<h2 id="s-4">Latihan</h2>
+<p class="lead">Sebanyak 41 soal berikut dikelompokkan mengikuti jenis-jenis soal latihan pada subbab yang bersesuaian di <i>Elementary Linear Algebra</i> karya Anton dan Rorres. Kerjakan secara mandiri sebelum membandingkannya dengan contoh-contoh pada bab ini.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Persamaan linear dan matriks yang diperbesar</p><ol start="1"><li>Tentukan apakah persamaan berikut linear dalam <span class="math inline">\(x,y,z\)</span>: (a) <span class="math inline">\(3x-\sqrt2\,y+z=7\)</span>; (b) <span class="math inline">\(x+yz=1\)</span>; (c) <span class="math inline">\(x^{-1}+y=2\)</span>; (d) <span class="math inline">\(\pi x-z=e\)</span>.</li><li>Tuliskan matriks yang diperbesar dari sistem <span class="math inline">\(2x_1-x_3=4\)</span>, <span class="math inline">\(x_1+x_2+5x_3=0\)</span>, <span class="math inline">\(3x_2-x_3=-2\)</span>.</li><li>Tuliskan sistem persamaan linear yang matriks diperbesarnya <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;0&amp;-2&amp;3&amp;1\\0&amp;2&amp;1&amp;0&amp;-1\\4&amp;-1&amp;0&amp;1&amp;5\end{array}\right]\)</span>.</li><li>Tentukan semua nilai <span class="math inline">\(k\)</span> sehingga sistem <span class="math inline">\(x+ky=2\)</span>, <span class="math inline">\(3x+6y=5\)</span> memiliki tepat satu penyelesaian, tidak memiliki penyelesaian, atau tak hingga banyak penyelesaian, lalu tafsirkan secara geometris.</li><li>Tentukan parabola <span class="math inline">\(y=ax^2+bx+c\)</span> yang melalui titik <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,7)\)</span>, dan <span class="math inline">\((-1,4)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–8: Bentuk eselon</p><ol start="6"><li>Tentukan apakah matriks berikut berbentuk eselon baris, eselon baris tereduksi, atau bukan keduanya: <span class="math inline">\(\begin{pmatrix}1&amp;0&amp;3\\0&amp;1&amp;2\\0&amp;0&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;4&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}0&amp;1&amp;5&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;3\\0&amp;0&amp;2\end{pmatrix}\)</span>.</li><li>Sistem dengan matriks diperbesar <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;-3&amp;0&amp;2&amp;4\\0&amp;0&amp;1&amp;-1&amp;3\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\)</span> sudah tereduksi. Tuliskan penyelesaian umumnya dalam parameter.</li><li>Tuliskan semua kemungkinan bentuk eselon baris tereduksi matriks <span class="math inline">\(2\times2\)</span> (dengan <span class="math inline">\(\ast\)</span> menyatakan sebarang bilangan).</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–14: Eliminasi Gauss dan Gauss–Jordan</p><ol start="9"><li>Selesaikan dengan eliminasi Gauss–Jordan: <span class="math inline">\(x_1-x_2+2x_3=5\)</span>, <span class="math inline">\(2x_1+x_2-x_3=1\)</span>, <span class="math inline">\(x_1+2x_2+x_3=8\)</span>.</li><li>Selesaikan dengan eliminasi Gauss dan substitusi mundur: <span class="math inline">\(2x+4y-2z=6\)</span>, <span class="math inline">\(x+3y+z=7\)</span>, <span class="math inline">\(3x+5y-7z=5\)</span>.</li><li>Selesaikan: <span class="math inline">\(x_1+2x_2-x_3+x_4=3\)</span>, <span class="math inline">\(2x_1+4x_2-x_3+3x_4=7\)</span>, <span class="math inline">\(-x_1-2x_2+2x_3=-2\)</span>.</li><li>Tunjukkan bahwa sistem <span class="math inline">\(x+y-z=2\)</span>, <span class="math inline">\(2x-y+z=1\)</span>, <span class="math inline">\(4x+y-z=6\)</span> tidak konsisten.</li><li>Tentukan nilai <span class="math inline">\(a\)</span> sehingga sistem <span class="math inline">\(x+y+z=1\)</span>, <span class="math inline">\(x+2y+az=3\)</span>, <span class="math inline">\(x+ay+4z=a+1\)</span> tidak memiliki penyelesaian, memiliki tepat satu penyelesaian, atau tak hingga banyak penyelesaian.</li><li>Selesaikan sistem nonlinear <span class="math inline">\(\dfrac2x+\dfrac3y=1\)</span>, <span class="math inline">\(\dfrac4x-\dfrac1y=9\)</span> dengan substitusi <span class="math inline">\(u=1/x\)</span>, <span class="math inline">\(v=1/y\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–20: Sistem homogen</p><ol start="15"><li>Tanpa menghitung, jelaskan mengapa sistem homogen 3 persamaan dengan 5 peubah pasti memiliki penyelesaian tak trivial.</li><li>Selesaikan sistem homogen <span class="math inline">\(x_1+x_2-2x_3=0\)</span>, <span class="math inline">\(2x_1-x_2+x_3=0\)</span>, <span class="math inline">\(x_1-2x_2+3x_3=0\)</span>.</li><li>Tentukan nilai <span class="math inline">\(\lambda\)</span> sehingga sistem <span class="math inline">\((\lambda-3)x+y=0\)</span>, <span class="math inline">\(x+(\lambda-3)y=0\)</span> memiliki penyelesaian tak trivial.</li><li>Buktikan bahwa jika <span class="math inline">\(\mathbf x_1\)</span> dan <span class="math inline">\(\mathbf x_2\)</span> penyelesaian sistem homogen, maka <span class="math inline">\(\mathbf x_1+\mathbf x_2\)</span> dan <span class="math inline">\(k\mathbf x_1\)</span> juga penyelesaian.</li><li>Seimbangkan reaksi kimia <span class="math inline">\(\mathrm{C_3H_8}+\mathrm{O_2}\to\mathrm{CO_2}+\mathrm{H_2O}\)</span> dengan menyusun sistem homogen untuk koefisien-koefisiennya.</li><li>Sebuah jaringan jalan satu arah memiliki tiga simpang dengan aliran masuk dan keluar; jika aliran pada simpang A memenuhi <span class="math inline">\(x_1+x_3=500\)</span>, simpang B <span class="math inline">\(x_1-x_2=100\)</span>, dan simpang C <span class="math inline">\(x_2+x_3=400\)</span>, tentukan semua kemungkinan aliran nonnegatif.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–24: Persamaan Linear dan Solusinya</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.1</em></p>
+<ol start="21">
+<li><p>Manakah persamaan berikut yang linear dalam <span class="math inline">\(x_1,x_2,x_3\)</span>?</p>
+<p>(a) <span class="math inline">\(2x_1-\sqrt3\,x_2+x_3=4\)</span><br />
+(b) <span class="math inline">\(x_1+x_2x_3=6\)</span></p>
+<p>  </p>
+<p>(c) <span class="math inline">\(x_3=5x_1-\frac12x_2\)</span><br />
+(d) <span class="math inline">\(\frac{3}{x_1}+x_2=1\)</span></p>
+<p>  </p>
+<p>(e) <span class="math inline">\((\sin 1)x_1+\pi x_3=0\)</span><br />
+(f) <span class="math inline">\(2^{x_1}-x_2=2\)</span></p></li>
+<li><p>Manakah yang merupakan solusi SPL <span class="math inline patah">\(\;2x_1-x_2+x_3=3,\allowbreak \; x_1+3x_2-x_3=2,\allowbreak \; 3x_1+2x_2=5\)</span>?<br />
+(a) <span class="math inline">\((1,1,2)\)</span>   (b) <span class="math inline">\((3,-2,-5)\)</span>   (c) <span class="math inline">\((0,2,1)\)</span>   (d) <span class="math inline">\((-1,4,9)\)</span>   (e) <span class="math inline">\((2,0,-1)\)</span></p></li>
+<li><p>Selesaikan setiap SPL berikut dan jelaskan kedudukan kedua garisnya.<br />
+(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr}3x&amp;{}-y&amp; {=} &amp;5\\ x&amp;{}+2y&amp; {=} &amp;4\end{array}}\]</span>     (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr}2x&amp;{}-6y&amp; {=} &amp;4\\ -3x&amp;{}+9y&amp; {=} &amp;-6\end{array}}\]</span>     (c) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr}x&amp;{}-2y&amp; {=} &amp;3\\ -2x&amp;{}+4y&amp; {=} &amp;1\end{array}}\]</span></p></li>
+<li><p>Tentukan persamaan parametrik untuk semua solusi <span class="math inline">\(\;4x_1-2x_2+3x_3-x_4=8\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 25–27: Matriks yang Diperluas dan Bentuk Eselon</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.1 dan 1.2</em></p>
+<ol start="25">
+<li><p>Tuliskan matriks yang diperluas dari <span class="math inline">\(\;4x_1-x_3=2,\;\; x_2+3x_3-x_4=5,\;\; x_1+x_4=0\)</span>.</p></li>
+<li><p>Tuliskan SPL yang matriks diperluasnya adalah <span class="math display">\[\text{(a)}\left(\begin{array}{rrr|r} 1&amp;0&amp;3&amp;-2\\ 0&amp;2&amp;-1&amp;4\\ 5&amp;0&amp;0&amp;1\end{array}\right)\qquad\qquad
+          \text{(b)}\left(\begin{array}{rrrr|r} 2&amp;0&amp;1&amp;-4&amp;0\\ 0&amp;1&amp;0&amp;7&amp;3\end{array}\right)\]</span></p></li>
+<li><p>Tentukan apakah matriks berikut berbentuk eselon baris, eselon baris tereduksi, atau bukan keduanya.</p>
+<p><span class="math display">\[\text{(a)}\begin{pmatrix}1&amp;0&amp;2\\0&amp;1&amp;5\\0&amp;0&amp;0\end{pmatrix}\;\;
+          \text{(b)}\begin{pmatrix}1&amp;2&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;1\end{pmatrix}\;\;
+          \text{(c)}\begin{pmatrix}0&amp;1&amp;4\\1&amp;0&amp;2\\0&amp;0&amp;0\end{pmatrix}\;\;
+          \text{(d)}\left(\begin{array}{rrrr}1&amp;-3&amp;4&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right)\;\;
+          \text{(e)}\begin{pmatrix}1&amp;5\\0&amp;2\end{pmatrix}\]</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 28–29: Membaca Solusi</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2</em></p>
+<ol start="28">
+<li><p>Matriks berikut adalah hasil OBE dari matriks yang diperluas suatu SPL. Selesaikan SPL-nya. <span class="math display">\[\text{(a)}\left(\begin{array}{rrr|r}1&amp;-2&amp;3&amp;4\\0&amp;1&amp;5&amp;1\\0&amp;0&amp;1&amp;2\end{array}\right)\qquad
+          \text{(b)}\left(\begin{array}{rrrr|r}1&amp;0&amp;2&amp;-1&amp;3\\0&amp;1&amp;-4&amp;0&amp;6\end{array}\right)\]</span> <span class="math display">\[\text{(c)}\left(\begin{array}{rrrrr|r}1&amp;4&amp;0&amp;0&amp;2&amp;-1\\0&amp;0&amp;1&amp;0&amp;3&amp;5\\0&amp;0&amp;0&amp;1&amp;-1&amp;7\\0&amp;0&amp;0&amp;0&amp;0&amp;0\end{array}\right)\qquad
+          \text{(d)}\left(\begin{array}{rrr|r}1&amp;2&amp;-1&amp;0\\0&amp;1&amp;3&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right)\]</span></p></li>
+<li><p>Untuk setiap SPL pada soal nomor 28, sebutkan peubah utama dan peubah bebasnya.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 30–31: Eliminasi Gauss dan Gauss-Jordan</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2</em></p>
+<ol start="30">
+<li><p>Selesaikan SPL berikut dengan eliminasi Gauss, lalu periksa hasilnya dengan eliminasi Gauss-Jordan.</p>
+<p>(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr} x&amp;{}-y&amp;{}+2z&amp;{}-w&amp; {=} &amp;-1\\ 2x&amp;{}+y&amp;{}-2z&amp;{}-2w&amp; {=} &amp;-2\\ -x&amp;{}+2y&amp;{}-4z&amp;{}+w&amp; {=} &amp;1\\ 3x&amp;&amp;&amp;{}-3w&amp; {=} &amp;-3\end{array}}\]</span><br />
+(b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}+2x_3&amp; {=} &amp;6\\ 2x_1&amp;{}-x_2&amp;{}+3x_3&amp; {=} &amp;13\\ -x_1&amp;{}+4x_2&amp;{}+x_3&amp; {=} &amp;-5\end{array}}\]</span></p>
+<p>  </p>
+<p>(c) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}-2x_2&amp;{}+3x_3&amp; {=} &amp;1\\ 2x_1&amp;{}-3x_2&amp;{}+5x_3&amp; {=} &amp;4\\ x_1&amp;{}-x_2&amp;{}+2x_3&amp; {=} &amp;5\end{array}}\]</span><br />
+(d) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr} x_1&amp;{}-x_2&amp;{}+2x_3&amp;{}+x_4&amp; {=} &amp;3\\ 2x_1&amp;{}-2x_2&amp;{}+5x_3&amp;{}+4x_4&amp; {=} &amp;8\\ -x_1&amp;{}+x_2&amp;{}+x_3&amp;{}+5x_4&amp; {=} &amp;3\end{array}}\]</span></p></li>
+<li><p>Selesaikan ketiga SPL <span class="math inline">\(\;x+2y=b_1,\; 3x+5y=b_2\;\)</span> sekaligus untuk <span class="math inline">\((b_1,b_2)=(1,2),\;(0,-1),\;(4,11)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 32–33: SPL Homogen</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2</em></p>
+<ol start="32">
+<li><p>Selesaikan SPL homogen berikut.</p>
+<p>(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} 2x_1&amp;{}+x_2&amp;{}+3x_3&amp; {=} &amp;0\\ x_1&amp;{}+2x_2&amp;&amp; {=} &amp;0\\ &amp;x_2&amp;{}+x_3&amp; {=} &amp;0\end{array}}\]</span><br />
+(b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x&amp;{}+6y&amp;{}-2z&amp; {=} &amp;0\\ 2x&amp;{}-4y&amp;{}+z&amp; {=} &amp;0\end{array}}\]</span></p>
+<p>  </p>
+<p>(c) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x&amp;{}-2y&amp;{}+3z&amp; {=} &amp;0\\ 3x&amp;{}-4y&amp;{}+6z&amp; {=} &amp;0\\ 3x&amp;{}-6y&amp;{}+9z&amp; {=} &amp;0\end{array}}\]</span><br />
+(d) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrrcr} x_1&amp;{}+2x_2&amp;{}-x_3&amp;{}+3x_4&amp; {=} &amp;0\\ 2x_1&amp;{}+4x_2&amp;{}+x_3&amp;&amp; {=} &amp;0\end{array}}\]</span></p></li>
+<li><p>Tanpa menghitung, SPL homogen manakah pada soal nomor 32 yang pasti mempunyai solusi tak trivial? Jelaskan.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 34–35: Parameter dan Kekonsistenan</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2 dan 1.6</em></p>
+<ol start="34">
+<li><p>Tentukan nilai <span class="math inline">\(a\)</span> agar SPL berikut tidak mempunyai solusi, mempunyai tepat satu solusi, dan mempunyai tak hingga banyak solusi.<br />
+(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x&amp;{}-y&amp;{}+2z&amp; {=} &amp;3\\ 2x&amp;{}-y&amp;{}+5z&amp; {=} &amp;8\\ x&amp;&amp;{}+(a^2-6)z&amp; {=} &amp;a+2\end{array}}\]</span>          (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} x&amp;{}+ay&amp; {=} &amp;4\\ ax&amp;{}+9y&amp; {=} &amp;12\end{array}}\]</span></p></li>
+<li><p>Tentukan syarat untuk <span class="math inline">\(b_1,b_2,b_3\)</span> agar SPL berikut konsisten.<br />
+(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} 3x_1&amp;{}-6x_2&amp; {=} &amp;b_1\\ -2x_1&amp;{}+4x_2&amp; {=} &amp;b_2\end{array}}\]</span>          (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x_1&amp;{}+x_2&amp;{}-x_3&amp; {=} &amp;b_1\\ 2x_1&amp;{}+x_2&amp;{}+3x_3&amp; {=} &amp;b_2\\ x_1&amp;{}+2x_2&amp;{}-6x_3&amp; {=} &amp;b_3\end{array}}\]</span></p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 36–38: Sistem Taklinear dan Pencocokan Kurva</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.2 dan 1.9</em></p>
+<ol start="36">
+<li><p>Selesaikan sistem berikut dengan terlebih dahulu mengubahnya menjadi SPL melalui permisalan.<br />
+(a) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrrcr} x^2&amp;{}+y^2&amp;{}+z^2&amp; {=} &amp;14\\ 2x^2&amp;{}-y^2&amp;{}+z^2&amp; {=} &amp;7\\ x^2&amp;{}+2y^2&amp;{}-z^2&amp; {=} &amp;0\end{array}}\]</span>          (b) <span class="math display">\[{\def\arraycolsep{1.5pt}\begin{array}{rrcr} \frac1x&amp;{}+\frac1y&amp; {=} &amp;5\\ \frac2x&amp;{}-\frac1y&amp; {=} &amp;1\end{array}}\]</span></p></li>
+<li><p>Tentukan polinomial berderajat tiga yang grafiknya melalui <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,0)\)</span>, <span class="math inline">\((2,1)\)</span>, dan <span class="math inline">\((3,10)\)</span>.</p></li>
+<li><p>Tentukan persamaan lingkaran <span class="math inline">\(x^2+y^2+ax+by+c=0\)</span> yang melalui <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((4,0)\)</span>, dan <span class="math inline">\((0,2)\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 39–40: Penerapan SPL</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.9</em></p>
+<ol start="39">
+<li><p>Setarakan reaksi berikut.<br />
+(a) <span class="math inline">\(\mathrm{C_2H_6O}+\mathrm{O_2}\longrightarrow\mathrm{CO_2}+\mathrm{H_2O}\)</span>     (b) <span class="math inline">\(\mathrm{Fe_2O_3}+\mathrm{C}\longrightarrow\mathrm{Fe}+\mathrm{CO_2}\)</span></p></li>
+<li><p>Perhatikan jaringan jalan satu arah berikut (kendaraan per jam).</p>
+<figure class="tzf"><img class="tz" width="280" src="../fig/pal01-015.svg" alt="Ilustrasi" loading="lazy"></figure>
+<p>  </p>
+<p>(a) Susun dan selesaikan SPL untuk <span class="math inline">\(x_1,x_2,x_3\)</span>.<br />
+(b) Tentukan arus terbesar yang mungkin melalui ruas <span class="math inline">\(A\to C\)</span>.</p></li>
+</ol>
+</div>
+<div class="box soal"><p class="lb">Soal 41: Benar atau Salah</p>
+<p><em>Tipe soal: Anton &amp; Rorres, Subbab 1.1 dan 1.2</em></p>
+<ol start="41">
+<li><p>Tentukan apakah pernyataan berikut benar atau salah. Berikan alasan atau contoh penyangkal.</p>
+<ol>
+<li><p>SPL homogen selalu konsisten.</p></li>
+<li><p>SPL yang mempunyai lebih banyak variabel daripada persamaan pasti mempunyai tak hingga banyak solusi.</p></li>
+<li><p>Jika bentuk eselon baris dari matriks yang diperluas memuat baris nol, maka SPL tersebut mempunyai tak hingga banyak solusi.</p></li>
+<li><p>Mengalikan suatu baris dengan nol termasuk operasi baris elementer.</p></li>
+<li><p>Suatu matriks dapat mempunyai lebih dari satu bentuk eselon baris.</p></li>
+<li><p>Jika SPL homogen dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(n\)</span> variabel mempunyai <span class="math inline">\(n\)</span> buah <span class="math inline">\(1\)</span> utama pada bentuk eselon baris tereduksinya, maka SPL tersebut hanya mempunyai solusi trivial.</p></li>
+</ol></li>
+</ol>
+</div>
+<p class="note">Soal tambahan dapat ditemukan pada buku H. Anton dan C. Rorres, <i>Elementary Linear Algebra: Applications Version</i>, edisi ke-11, Subbab 1.1 dan 1.2.</p>
+<!--gabung-->
+</article>
+<div class="pn"><a class="nx" href="al-matriks.html"><small>Berikutnya</small>Matriks, Operasi Matriks, dan Jenis Matriks</a></div></div></div>
+</section>
+</main>
+<footer class="kaki"><div class="in">Dikembangkan oleh Kalkhuluqs · <a href="../">Beranda kalkhuℓuqs</a></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="bab.js"></script>
+</body>
+</html>
