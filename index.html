@@ -762,8 +762,12 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
 <!-- ================= LAB GRAF ================= -->
 <section class="page" data-p="lab" data-title="Lab Graf">
 <style>
-.lgf{display:flex;flex-direction:column;gap:18px;max-width:900px;margin-inline:auto}
-.lgf-k{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg)}
+.page[data-p=lab] .in{max-width:none}
+.page[data-p=lab] .sec{padding-block:0}
+.page[data-p=lab] .sec>.in{padding-inline:0}
+@media(min-width:760px){.page[data-p=lab] .band .in{padding-inline:20px}}
+.lgf{display:flex;flex-direction:column}
+.lgf-k{display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line);padding:16px;background:var(--bg)}
 .lgf-k p{margin:0}
 .lgf-r{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .lgf .f{display:flex;flex-direction:column;gap:4px;font:700 14px "Source Sans 3",sans-serif;color:var(--mut)}
@@ -772,11 +776,11 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
 .lgf input{width:76px}
 .lgf button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--mh);background:none;color:var(--mh);font:700 15px/1.2 "Source Sans 3",sans-serif;cursor:pointer}
 .lgf button.on{background:var(--m);border-color:var(--m);color:light-dark(#fff,#000000)}
-.lgf-mode{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lgf-mode{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .lgf-mode button{padding:4px}
 .lgf{--cl:light-dark(#800000,#cdb474);--cw:light-dark(#1456b8,#7cc4ff)}
 .lgf-susun{display:flex;flex-direction:column;gap:10px}
-@media(min-width:760px){.lgf-susun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.lgf-susun>.lgf-aksi{grid-column:1/-1}.lgf-susun .j{flex-basis:120px}}
+@media(min-width:760px) and (max-width:999px){.lgf-susun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.lgf-susun>.lgf-aksi{grid-column:1/-1}.lgf-susun .j{flex-basis:120px}}
 .lgf-r>.f.j{flex:1 1 180px;min-width:0}
 .lgf-r>.f.j select{width:100%}
 .lgf .pr{display:flex;gap:10px}
@@ -790,8 +794,12 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
 .lgf-z{display:flex;gap:6px}
 .lgf .lgf-z button{min-width:48px;padding:0 10px;font-size:20px}
 .lgf .lgf-z button.pas{font-size:15px}
-.lgf-svg{display:block;width:100%;aspect-ratio:1;max-height:620px;border-radius:14px;background:var(--gt);border:1px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:pan-y;--s:1}
+.lgf-svg{display:block;width:100%;aspect-ratio:1;max-height:620px;background:var(--gt);border-block:1px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:pan-y;--s:1}
 .lgf-svg.geser{touch-action:none;cursor:grab}
+.lgf-svg:focus{outline:0}
+.lgf-svg.memilih{touch-action:none;cursor:crosshair}
+.lgf-svg.memilih :is(.v,.eh,.kt){cursor:move}
+.lgf-svg .kt,.lgf-svg .kp{fill:var(--gold);fill-opacity:.14;stroke:var(--mh);stroke-width:calc(1.6px*var(--s));stroke-dasharray:calc(6px*var(--s)) calc(5px*var(--s))}
 .lgf-svg .e{stroke:var(--mut);stroke-width:calc(2px*var(--s));stroke-linecap:round}
 .lgf-svg .eh{stroke:transparent;stroke-width:calc(14px*var(--s));cursor:pointer}
 .lgf-svg .v{cursor:pointer}
@@ -809,14 +817,42 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
 .lgf-hasil{padding:14px 16px;border-radius:12px;border-inline-start:6px solid var(--mh);background:var(--tint);font:600 17px/1.45 "Source Sans 3",sans-serif}
 .lgf-hasil span{display:block;margin-top:6px;font-weight:400}
 .lgf-cari{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(min-width:760px){.lgf-cari{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px) and (max-width:999px){.lgf-cari{grid-template-columns:repeat(4,1fr)}}
 .lgf button:disabled{opacity:.45;cursor:default}
 .lgf .lgf-stop{grid-column:1/-1;background:var(--m);color:light-dark(#fff,#000000);border-color:var(--m)}
 .lgf .lgf-stop[hidden]{display:none}
+.lgf-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lgf .lgf-seg button{padding:4px 6px}
+.lgf-seg[hidden],.lgf-seg button[hidden],.lgf-d[hidden],.lgf-cari button[hidden]{display:none!important}
+.lgf-seg.dua,.lgf-cari.dua{grid-template-columns:1fr 1fr}
+.lgf-svg .ps{cursor:pointer}
+.lgf-svg .ps rect{fill:var(--bg);stroke:var(--mut);stroke-width:calc(1px*var(--s))}
+.lgf-svg .ps.pilih rect{stroke:var(--gold);stroke-width:calc(4px*var(--s))}
+.lgf-svg .ps text{font-size:calc(15px*var(--s));stroke:none}
+.lgf .lgf-z [hidden]{display:none}
+@media(max-width:999px){.lgf-kanvas .lgf-svg{width:calc(100% + 32px);margin-inline:-16px}}
+@media(max-width:420px){.lgf-mode button{font-size:14px}.lgf .lgf-z button{min-width:44px;padding:0 8px}.lgf-leg{gap:8px;font-size:14px}}
+/* layar lebar: kendali di kiri, kanvas mengisi sisa layar sampai ujung kanan */
+@media(min-width:1000px){
+.lgf{display:grid;grid-template-columns:clamp(320px,26vw,400px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"susun kanvas" "hasil kanvas"}
+.lgf-k{border-inline-end:1px solid var(--line);padding:20px}
+.lgf-k:nth-child(1){grid-area:susun}.lgf-k:nth-child(3){grid-area:hasil;border-bottom:0}
+.lgf-kanvas{grid-area:kanvas;border:0;padding:20px 0 0}
+.lgf-kanvas>:not(.lgf-svg){margin-inline:20px}
+.lgf-kanvas #lb-petunjuk{margin-bottom:20px}
+.lgf-svg{flex:1 0 auto;aspect-ratio:auto;max-height:none;height:max(480px,calc(100dvh - 300px))}
+.lgf-aksi{grid-template-columns:1fr 1fr}.lgf-aksi .utama{grid-column:1/-1}
+}
+@media(min-width:1280px){
+.lgf-kanvas{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;gap:12px 0}
+.lgf-kanvas>:not(.lgf-mode,.lgf-bar){grid-column:1/-1}
+.lgf-kanvas .lgf-bar{gap:18px;margin-inline-start:0}
+.lgf-svg{height:max(480px,calc(100dvh - 246px))}
+}
 </style>
 <div class="band"><div class="in">
   <h1>Lab Graf</h1>
-  <p style="text-align:left">Gambar graf, beri label, lalu periksa apakah pelabelannya ajaib atau antiajaib berdasarkan jarak.</p>
+  <p style="text-align:left">Gambar graf, beri label, lalu periksa pelabelannya: ajaib dan antiajaib berdasarkan jarak, total titik ajaib, atau total sisi ajaib.</p>
 </div></div>
 <div class="sec"><div class="in"><div class="lgf">
   <div class="lgf-k">
@@ -827,26 +863,28 @@ li.pb .ds{margin:0 0 10px;font-size:15.5px;color:var(--mut);text-align:justify}
       <div class="lgf-aksi"><button type="button" class="utama" id="lb-buat">Buat graf</button><button type="button" id="lb-tambah">Tambah ke kanvas</button><button type="button" id="lb-kosong">Kosongkan</button></div>
     </div>
   </div>
-  <div class="lgf-k">
+  <div class="lgf-k lgf-kanvas">
     <div class="lgf-mode" role="group" aria-label="Mode sentuh">
-      <button type="button" data-m="titik" class="on" aria-pressed="true">Titik</button><button type="button" data-m="sisi" aria-pressed="false">Sisi</button><button type="button" data-m="tukar" aria-pressed="false">Tukar label</button><button type="button" data-m="hapus" aria-pressed="false">Hapus</button>
+      <button type="button" data-m="pilih" aria-pressed="false">Pilih</button><button type="button" data-m="titik" class="on" aria-pressed="true">Titik</button><button type="button" data-m="sisi" aria-pressed="false">Sisi</button><button type="button" data-m="tukar" aria-pressed="false">Tukar label</button><button type="button" data-m="hapus" aria-pressed="false">Hapus</button>
     </div>
     <div class="lgf-bar">
       <div class="lgf-leg"><span class="l">● Label</span><span class="w">● Bobot</span></div>
-      <div class="lgf-z" role="group" aria-label="Zoom kanvas"><button type="button" id="lb-kecil" aria-label="Perkecil">−</button><button type="button" id="lb-besar" aria-label="Perbesar">+</button><button type="button" class="pas" id="lb-pas">Pas</button></div>
+      <div class="lgf-z" role="group" aria-label="Zoom kanvas"><button type="button" class="pas" id="lb-semua" aria-label="Pilih semua titik" hidden>Semua</button><button type="button" id="lb-kecil" aria-label="Perkecil">−</button><button type="button" id="lb-besar" aria-label="Perbesar">+</button><button type="button" class="pas" id="lb-pas">Pas</button></div>
     </div>
-    <svg class="lgf-svg" id="lb-svg" viewBox="-200 -200 400 400" role="img" aria-label="Kanvas graf"></svg>
+    <svg class="lgf-svg" id="lb-svg" viewBox="-200 -200 400 400" role="img" tabindex="-1" aria-label="Kanvas graf"></svg>
     <p class="lgf-nama" id="lb-nama" aria-live="polite"></p>
     <p class="lgf-ket" id="lb-petunjuk"></p>
   </div>
   <div class="lgf-k">
-    <div class="lgf-d" role="group" aria-label="Himpunan jarak D">D =<button type="button" data-d="0" aria-pressed="false">0</button><button type="button" data-d="1" class="on" aria-pressed="true">1</button><button type="button" data-d="2" aria-pressed="false">2</button><button type="button" data-d="3" aria-pressed="false">3</button></div>
-    <p class="lgf-ket">Setiap titik diberi label 1 sampai n. Bobot sebuah titik adalah jumlah label titik-titik yang jaraknya termasuk D.</p>
+    <div class="lgf-seg" id="lb-jenis" role="group" aria-label="Jenis pelabelan"><button type="button" data-j="jarak" class="on" aria-pressed="true">Jarak D</button><button type="button" data-j="titik" aria-pressed="false">Total titik ajaib</button><button type="button" data-j="sisi" aria-pressed="false">Total sisi ajaib</button></div>
+    <div class="lgf-seg" id="lb-sup" role="group" aria-label="Syarat super" hidden><button type="button" data-s="" class="on" aria-pressed="true">Biasa</button><button type="button" data-s="V" aria-pressed="false">Super</button><button type="button" data-s="E" aria-pressed="false">E-super</button></div>
+    <div class="lgf-d" id="lb-d" role="group" aria-label="Himpunan jarak D">D =<button type="button" data-d="0" aria-pressed="false">0</button><button type="button" data-d="1" class="on" aria-pressed="true">1</button><button type="button" data-d="2" aria-pressed="false">2</button><button type="button" data-d="3" aria-pressed="false">3</button></div>
+    <p class="lgf-ket" id="lb-jelas">Setiap titik diberi label 1 sampai n. Bobot sebuah titik adalah jumlah label titik-titik yang jaraknya termasuk D.</p>
     <p class="lgf-hasil" id="lb-hasil" aria-live="polite"></p>
     <div class="lgf-cari">
       <button type="button" data-c="ajaib">Cari ajaib</button><button type="button" data-c="anti">Cari antiajaib</button><button type="button" data-c="ad">Cari (a,d)-antiajaib</button><button type="button" id="lb-acak">Acak label</button><button type="button" class="lgf-stop" id="lb-stop" hidden>Hentikan pencarian</button>
     </div>
-    <p class="lgf-ket">Sampai 20 titik, pencariannya menyeluruh, sehingga jawaban “tidak ada” bersifat pasti. Kasus yang sulit dihentikan setelah 60 detik dan ditulis belum tuntas. Di atas 20 titik pencariannya acak.</p>
+    <p class="lgf-ket" id="lb-catat">Sampai 20 titik, pencariannya menyeluruh, sehingga jawaban “tidak ada” bersifat pasti. Kasus yang sulit dihentikan setelah 60 detik dan ditulis belum tuntas. Di atas 20 titik pencariannya acak.</p>
   </div>
 </div></div></div>
 <script>
@@ -1051,8 +1089,265 @@ const LG=(()=>{
 
   return {F,OP,nilai,susun,pusatkan,kotak,lebar,tinggi,geser};
 })();
+  // Pelabelan total titik ajaib dan sisi ajaib (biasa, super, E-super).
+// Unsur 0..p-1 adalah titik, p..p+m-1 adalah sisi. Setiap "himpunan bobot" harus berjumlah k.
+function TOTAL(){
+  const fpb=(a,b)=>b?fpb(b,a%b):a;
+  const susun=({p,E,jenis,sup})=>{
+    const q=E.length, M=p+q;
+    const mem=jenis==='sisi'?E.map(([u,v],j)=>[u,v,p+j]):Array.from({length:p},(_,v)=>[v]);
+    if(jenis==='titik') E.forEach(([u,v],j)=>{mem[u].push(p+j); mem[v].push(p+j)});
+    const kls=Array.from({length:M},(_,x)=>sup?(x<p?0:1):0);
+    const rentang=sup==='V'?[[1,p],[p+1,M]]:sup==='E'?[[q+1,M],[1,q]]:[[1,M]];
+    const di=Array.from({length:M},()=>[]);
+    mem.forEach((c,i)=>c.forEach(x=>di[x].push(i)));
+    const kelompok=rentang.map((_,c)=>{const a=[]; for(let x=0;x<M;x++) if(kls[x]===c) a.push(x); return a});
+    return {p,q,M,E,jenis,mem,kls,rentang,di,kelompok};
+  };
+
+  // pemecah simetri: label titik b harus lebih kecil daripada label setiap titik yang setara dengannya
+  const simetri=(p,E)=>{
+    const adj=Array.from({length:p},()=>new Uint8Array(p)), der=Array(p).fill(0);
+    E.forEach(([u,v])=>{adj[u][v]=adj[v][u]=1; der[u]++; der[v]++});
+    // urutan menelusuri graf, agar pemetaan yang salah cepat ketahuan
+    const urut=[], lihat=new Set();
+    for(const s of [...Array(p).keys()].sort((a,b)=>der[b]-der[a])){
+      if(lihat.has(s)) continue; lihat.add(s); urut.push(s);
+      for(let h=urut.length-1;h<urut.length;h++) for(let w=0;w<p;w++) if(adj[urut[h]][w]&&!lihat.has(w)){lihat.add(w); urut.push(w)}
+    }
+    // adakah automorfisme yang mempertahankan titik dalam "tetap" dan memetakan b ke c?
+    const ada=(tetap,b,c)=>{
+      const peta=Array(p).fill(-1), dipakai=new Uint8Array(p); let langkah=0;
+      const coba=(u,w)=>{
+        if(dipakai[w]||der[u]!==der[w]) return false;
+        for(let x=0;x<p;x++) if(peta[x]>=0&&adj[u][x]!==adj[w][peta[x]]) return false;
+        peta[u]=w; dipakai[w]=1; return true;
+      };
+      for(const t of tetap) if(!coba(t,t)) return false;
+      if(!coba(b,c)) return false;
+      const rec=i=>{
+        while(i<p&&peta[urut[i]]>=0) i++;
+        if(i===p) return true;
+        const u=urut[i];
+        for(let w=0;w<p;w++){
+          if(++langkah>4000) return false;
+          if(coba(u,w)){if(rec(i+1)) return true; peta[u]=-1; dipakai[w]=0}
+        }
+        return false;
+      };
+      return rec(0);
+    };
+    const pasangan=[], tetap=[];
+    for(const b of urut){
+      for(let c=0;c<p;c++) if(c!==b&&!tetap.includes(c)&&ada(tetap,b,c)) pasangan.push([b,c]);
+      tetap.push(b);
+    }
+    return pasangan;
+  };
+
+  // konstanta k yang lolos syarat jumlah label; separuh: cukup diperiksa karena pasangan dualnya
+  const calon=G=>{
+    const {mem,kls,rentang,di,kelompok}=G, C=mem.length, m=di.map(a=>a.length);
+    let bawah=0, atas=0;
+    kelompok.forEach((a,c)=>{const [lo,hi]=rentang[c]; a.map(x=>m[x]).sort((s,t)=>t-s).forEach((w,i)=>{bawah+=w*(lo+i); atas+=w*(hi-i)})});
+    let kmin=Math.ceil(bawah/C), kmax=Math.floor(atas/C);
+    // batas dari himpunan-himpunan bobot yang saling lepas
+    const komposisi=c=>rentang.map((_,j)=>mem[c].reduce((s,x)=>s+(kls[x]===j),0));
+    for(const arah of [1,-1]){
+      const urut=mem.map((_,i)=>i).sort((a,b)=>arah*(mem[a].length-mem[b].length));
+      const terpakai=new Set(), t=rentang.map(()=>0); let n=0;
+      for(const c of urut){
+        if(mem[c].some(x=>terpakai.has(x))) continue;
+        mem[c].forEach(x=>terpakai.add(x)); komposisi(c).forEach((v,j)=>t[j]+=v); n++;
+        let mn=0, mx=0; rentang.forEach(([lo,hi],j)=>{mn+=t[j]*lo+t[j]*(t[j]-1)/2; mx+=t[j]*hi-t[j]*(t[j]-1)/2});
+        kmin=Math.max(kmin,Math.ceil(mn/n)); kmax=Math.min(kmax,Math.floor(mx/n));
+      }
+    }
+    // batas dari gabungan beberapa bobot: |S|·k = Σ (kemunculan di S × label), untuk awalan menurut ukuran
+    for(const arah of [1,-1]){
+      const urut=mem.map((_,i)=>i).sort((a,b)=>arah*(mem[a].length-mem[b].length)), w=Array(m.length).fill(0);
+      urut.forEach((c,i)=>{
+        for(const x of mem[c]) w[x]++;
+        let mn=0, mx=0; kelompok.forEach((a,j)=>{const [lo,hi]=rentang[j]; a.map(x=>w[x]).sort((s,t)=>t-s).forEach((v,h)=>{mn+=v*(lo+h); mx+=v*(hi-h)})});
+        kmin=Math.max(kmin,Math.ceil(mn/(i+1))); kmax=Math.min(kmax,Math.floor(mx/(i+1)));
+      });
+    }
+    // C·k ≡ B (mod g), dengan g = 0 berarti C·k = B
+    let g=0, B=0;
+    kelompok.forEach((a,c)=>{if(!a.length) return; const b=m[a[0]], [lo,hi]=rentang[c]; for(const x of a) g=fpb(g,Math.abs(m[x]-b)); B+=b*(lo+hi)*(hi-lo+1)/2});
+    const cocok=k=>g?((C*k-B)%g+g)%g===0:C*k===B;
+    const pola=komposisi(0).join(), dual=mem.every((_,c)=>komposisi(c).join()===pola)?komposisi(0).reduce((s,v,j)=>s+v*(rentang[j][0]+rentang[j][1]),0):null;
+    const semua=[]; for(let k=kmin;k<=kmax;k++) if(cocok(k)) semua.push(k);
+    const separuh=dual===null?semua:semua.filter(k=>2*k<=dual);
+    return {semua,separuh,dual,kmin,kmax,g,B,C};
+  };
+
+  // alasan pasti (teorema atau hitungan) bahwa pelabelannya tidak ada; '' bila belum ada alasan
+  const halangan=t=>{
+    const {p,E,jenis,sup}=t, q=E.length, der=Array(p).fill(0);
+    E.forEach(([u,v])=>{der[u]++; der[v]++});
+    if(!q&&jenis==='sisi') return '';
+    if(jenis==='sisi'&&sup==='V'&&p>1&&q>2*p-3) return `Tidak mungkin: pelabelan total sisi ajaib super menuntut banyak sisi paling banyak 2n − 3 = ${2*p-3}, sedangkan graf ini mempunyai ${q} sisi.`;
+    if(jenis==='sisi'&&!sup&&q===p*(p-1)/2&&(p===4||p>=7)) return `Tidak mungkin: graf lengkap Kₙ mempunyai pelabelan total sisi ajaib tepat bila n ≤ 3, n = 5, atau n = 6.`;
+    if(jenis==='sisi'&&!sup&&q%2===0&&(p+q)%4===2&&der.every(d=>d%2)) return `Tidak mungkin (teorema Ringel–Lladó): semua titik berderajat ganjil, banyak sisi genap, dan n + m ≡ 2 (mod 4).`;
+    const x=calon(susun(t));
+    if(x.semua.length) return '';
+    if(!x.g&&x.B%x.C) return `Tidak mungkin: jumlah semua bobot memaksa k = ${x.B}/${x.C}, bukan bilangan bulat.`;
+    if(x.kmin>x.kmax) return `Tidak mungkin: konstanta harus sedikitnya ${x.kmin} agar bobot terbesar tercapai, tetapi paling besar ${x.kmax} agar bobot terkecil tercapai.`;
+    return `Tidak mungkin: tidak ada k dari ${x.kmin} sampai ${x.kmax} yang cocok dengan jumlah seluruh label.`;
+  };
+
+  const kocok=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0, t=a[i]; a[i]=a[j]; a[j]=t} return a};
+
+  // pencarian acak (simulated annealing) pada unsur pokok saja: titik untuk sisi ajaib, sisi untuk titik ajaib.
+  // Label unsur lain dipaksa oleh k; biaya = banyak label kembar + jauhnya label yang keluar rentang.
+  const acak=(G,K,sampai)=>{
+    const {p,M,mem,kls,rentang,di,jenis}=G, C=mem.length;
+    const pokok=x=>jenis==='sisi'?x<p:x>=p;
+    const P=[], turunan=new Int32Array(C);
+    for(let x=0;x<M;x++) if(pokok(x)) P.push(x);
+    for(let c=0;c<C;c++) turunan[c]=mem[c].find(x=>!pokok(x));
+    const f=new Int32Array(M), pemilik=new Int32Array(M+1), jumlah=new Int32Array(C), nilai=new Int32Array(C), hit=new Int32Array(M+1);
+    if(!P.length) return null;
+    const rT=rentang[kls[turunan[0]]], lo=rT[0], hi=rT[1];
+    let biaya=0, k=0;
+    const luar=v=>v<lo?lo-v+1:v>hi?v-hi+1:0;
+    const masuk=v=>{ if(v<lo||v>hi) biaya+=luar(v); else if(hit[v]++) biaya++ };
+    const keluar=v=>{ if(v<lo||v>hi) biaya-=luar(v); else if(--hit[v]) biaya-- };
+    const geser=(x,d)=>{for(const c of di[x]){keluar(nilai[c]); jumlah[c]+=d; nilai[c]=k-jumlah[c]; masuk(nilai[c])}};
+    const beri=(x,w)=>{const d=w-f[x]; f[x]=w; geser(x,d)};
+    while(Date.now()<sampai&&K.length){
+      k=K[Math.random()*K.length|0];
+      const rP=rentang[kls[P[0]]], bebas=[];
+      for(let v=rP[0];v<=rP[1];v++) bebas.push(v);
+      for(let i=bebas.length-1;i>0;i--){const j=Math.random()*(i+1)|0, t=bebas[i]; bebas[i]=bebas[j]; bebas[j]=t}
+      pemilik.fill(-1); P.forEach((x,i)=>{f[x]=bebas[i]; pemilik[bebas[i]]=x});
+      // label pokok juga tidak boleh dipakai unsur turunan
+      hit.fill(0); for(const x of P) hit[f[x]]=1;
+      biaya=0;
+      for(let c=0;c<C;c++){let s=0; for(const x of mem[c]) if(pokok(x)) s+=f[x]; jumlah[c]=s; nilai[c]=k-s; masuk(nilai[c])}
+      const langkah=4000*M, T0=1.5, T1=.12, laju=Math.pow(T1/T0,1/langkah);
+      let T=T0;
+      for(let it=0;it<langkah&&biaya;it++,T*=laju){
+        if((it&2047)===2047&&Date.now()>sampai) break;
+        const x=P[Math.random()*P.length|0], w=rP[0]+(Math.random()*(rP[1]-rP[0]+1)|0), v=f[x];
+        if(w===v) continue;
+        const y=pemilik[w], lama=biaya;
+        // label pokok ikut dihitung sebagai terpakai (label bebas hanya ada bila tanpa syarat super)
+        const pindahPokok=(a,b)=>{keluar(a); masuk(b)};
+        if(y<0){pindahPokok(v,w); beri(x,w)} else {beri(x,w); beri(y,v)}
+        const beda=biaya-lama;
+        if(beda<=0||Math.random()<Math.exp(-beda/T)){pemilik[w]=x; pemilik[v]=y<0?-1:y}
+        else if(y<0){beri(x,v); pindahPokok(w,v)} else {beri(y,w); beri(x,v)}
+      }
+      if(!biaya){for(let c=0;c<C;c++) f[turunan[c]]=nilai[c]; return Array.from(f)}
+    }
+    return null;
+  };
+
+  // pencarian menyeluruh untuk satu k: larik label bila ada, false bila habis, null bila waktunya habis
+  const telusuri=(G,k,sampai)=>{
+    const {M,mem,kls,rentang,di,kelompok}=G, C=mem.length, J=rentang.length, m=di.map(a=>a.length);
+    const f=new Int32Array(M), pakai=new Uint8Array(M+1), jum=new Int32Array(C), kosong=Int32Array.from(mem,a=>a.length);
+    const sisa=rentang.map((_,j)=>Int32Array.from(mem,a=>a.reduce((s,x)=>s+(kls[x]===j),0)));
+    const berat=kelompok.map(a=>a.slice().sort((x,y)=>m[y]-m[x]));
+    const jejak=[], pre=rentang.map(()=>new Int32Array(M+1)), bebas=rentang.map(()=>0);
+    let total=0, langkah=0;
+    const lebih=Array.from({length:M},()=>[]), kurang=Array.from({length:M},()=>[]);
+    for(const [a,b] of G.urutan||(G.urutan=simetri(G.p,G.E))){lebih[a].push(b); kurang[b].push(a)}
+    // label v untuk unsur x masih sesuai rentang kelompoknya dan urutan simetri
+    const boleh=(x,v)=>{
+      const r=rentang[kls[x]];
+      if(v<r[0]+kurang[x].length||v>r[1]-lebih[x].length||pakai[v]) return false;
+      for(const y of lebih[x]) if(f[y]&&f[y]<v) return false;
+      for(const y of kurang[x]) if(f[y]>v) return false;
+      return true;
+    };
+    const pasang=(x,v)=>{f[x]=v; pakai[v]=1; total+=m[x]*v; jejak.push(x); for(const c of di[x]){jum[c]+=v; kosong[c]--; sisa[kls[x]][c]--}};
+    const lepas=n=>{while(jejak.length>n){const x=jejak.pop(), v=f[x]; f[x]=0; pakai[v]=0; total-=m[x]*v; for(const c of di[x]){jum[c]-=v; kosong[c]++; sisa[kls[x]][c]++}}};
+    const batas=()=>{
+      for(let j=0;j<J;j++){const [lo,hi]=rentang[j]; let n=0; const P=pre[j]; for(let v=lo;v<=hi;v++) if(!pakai[v]){P[n+1]=P[n]+v; n++} bebas[j]=n}
+      for(let c=0;c<C;c++){
+        if(!kosong[c]) continue;
+        let mn=jum[c], mx=jum[c];
+        for(let j=0;j<J;j++){const t=sisa[j][c]; if(t>bebas[j]) return false; mn+=pre[j][t]; mx+=pre[j][bebas[j]]-pre[j][bebas[j]-t]}
+        if(mn>k||mx<k) return false;
+      }
+      // Σ (banyak kemunculan × label) harus tepat C·k
+      let mn=total, mx=total;
+      for(let j=0;j<J;j++){
+        const P=pre[j], n=bebas[j]; let i=0;
+        for(const x of berat[j]) if(!f[x]){mn+=m[x]*(P[i+1]-P[i]); mx+=m[x]*(P[n-i]-P[n-i-1]); i++}
+      }
+      return mn<=C*k&&mx>=C*k;
+    };
+    const sebarkan=antre=>{
+      while(antre.length){
+        const c=antre.pop();
+        if(!kosong[c]){if(jum[c]!==k) return false}
+        else if(kosong[c]===1){
+          let x=-1; for(const y of mem[c]) if(!f[y]){x=y; break}
+          const v=k-jum[c];
+          if(!boleh(x,v)) return false;
+          pasang(x,v); for(const d of di[x]) antre.push(d);
+        }
+      }
+      return batas();
+    };
+    const urut=rentang.map(([lo,hi])=>kocok(Array.from({length:hi-lo+1},(_,i)=>lo+i)));
+    const cari=()=>{
+      if((++langkah&255)===0&&Date.now()>sampai) throw 0;
+      let c=-1; for(let i=0;i<C;i++) if(kosong[i]&&(c<0||kosong[i]<kosong[c])) c=i;
+      if(c<0) return true;
+      let x=-1, nilai=-1;
+      for(const y of mem[c]) if(!f[y]){let s=0; for(const d of di[y]) s+=1/kosong[d]; if(s>nilai){nilai=s; x=y}}
+      const n=jejak.length;
+      for(const v of urut[kls[x]]){
+        if(!boleh(x,v)) continue;
+        pasang(x,v);
+        if(sebarkan(di[x].slice())&&cari()) return true;
+        lepas(n);
+      }
+      return false;
+    };
+    try{
+      if(!sebarkan(mem.map((_,i)=>i))||!cari()) return false;
+    }catch(x){if(x===0) return null; throw x}
+    // unsur yang tidak masuk bobot mana pun (titik terpencil) menerima label yang tersisa
+    for(let j=0;j<J;j++){let v=rentang[j][0]; for(const x of kelompok[j]) if(!f[x]){while(pakai[v]) v++; f[x]=v; pakai[v]=1}}
+    return Array.from(f);
+  };
+
+  const cari=t=>{
+    const G=susun(t), x=calon(G), akhir=Date.now()+t.batas;
+    if(halangan(t)) return {status:'tidak'};
+    const ada=f=>({status:'ada',f});
+    let f=acak(G,x.semua,Math.min(akhir,Date.now()+2500));
+    if(f) return ada(f);
+    if(t.p>20){f=acak(G,x.semua,Math.min(akhir,Date.now()+20000)); return f?ada(f):{status:'acak'}}
+    const belum=new Set(x.separuh);
+    for(let potong=150;Date.now()<akhir;potong*=4){
+      for(const k of [...belum]){
+        const r=telusuri(G,k,Math.min(akhir,Date.now()+potong));
+        if(r) return ada(r);
+        if(r===false) belum.delete(k);
+        if(Date.now()>=akhir) break;
+      }
+      if(!belum.size) return {status:'tidak'};
+      f=acak(G,x.semua.filter(k=>belum.has(k)||(x.dual!==null&&belum.has(x.dual-k))),Math.min(akhir,Date.now()+Math.max(2000,potong)));
+      if(f) return ada(f);
+    }
+    return {status:'belum'};
+  };
+  return {cari,halangan,susun,calon,telusuri,acak,simetri};
+}
+
+  const TT=TOTAL();
   const $=i=>document.getElementById(i), semua=s=>[...document.querySelectorAll(s)], MAKS=60;
   let V=[], E=new Set(), D=new Set([1]), mode='titik', pilih=null, pesan='', urut=0, nama='';
+  // pelabelan total: label titik di v.t, label sisi di TL
+  let jen='jarak', sup='', TL=new Map();
+  let T=new Set(), kotakSeret=null; // mode Pilih: titik terpilih dan kotak seleksi yang sedang ditarik
   let pandang={x:0,y:0,w:400}, lebarPas=400;
   const kunci=(a,b)=>a<b?a+'-'+b:b+'-'+a;
   const acakUrut=n=>{const f=Array.from({length:n},(_,i)=>i+1); for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0; [f[i],f[j]]=[f[j],f[i]]} return f};
@@ -1062,6 +1357,8 @@ const LG=(()=>{
   const jarak=(adj,s)=>{const d=adj.map(()=>-1); d[s]=0; const q=[s];
     for(let h=0;h<q.length;h++) for(const w of adj[q[h]]) if(d[w]<0){d[w]=d[q[h]]+1; q.push(w)}
     return d};
+  // semua titik yang sekomponen dengan titik ber-id v
+  const komponen=v=>{const d=jarak(tetangga(),V.findIndex(u=>u.id===v)); return V.filter((_,i)=>d[i]>=0).map(u=>u.id)};
   // himpunan D-tetangga tiap titik
   const himpunan=adj=>V.map((_,s)=>{const d=jarak(adj,s); return d.map((x,u)=>x>=0&&D.has(x)?u:-1).filter(u=>u>=0)});
   const bobot=(N,f)=>N.map(A=>{let s=0; for(const u of A) s+=f[u]; return s});
@@ -1095,6 +1392,7 @@ const LG=(()=>{
     S.setAttribute('viewBox',`${x-w/2} ${y-w/2} ${w} ${w}`);
     S.style.setProperty('--s',skala(w));
     S.classList.toggle('geser',w<lebarPas-1);
+    S.classList.toggle('memilih',mode==='pilih');
   };
   const pas=()=>{
     if(V.length){
@@ -1104,6 +1402,8 @@ const LG=(()=>{
     } else pandang={x:0,y:0,w:400};
     lebarPas=pandang.w; gambar();
   };
+  // setengah lebar dan tinggi kanvas dalam satuan graf (kanvas lebar menampilkan lebih banyak daripada viewBox)
+  const setengah=()=>{const a=S.clientWidth||1, b=S.clientHeight||1, m=Math.min(a,b); return [pandang.w/2*a/m,pandang.w/2*b/m]};
   const batasW=w=>Math.min(Math.max(lebarPas*2,1600),Math.max(130,w));
   // memperbesar dengan titik (px,py) pada graf tetap di tempatnya
   const zoom=(faktor,px=pandang.x,py=pandang.y)=>{
@@ -1111,19 +1411,107 @@ const LG=(()=>{
     pandang={x:px+(pandang.x-px)*f,y:py+(pandang.y-py)*f,w}; gambar();
   };
 
+  // ---------- pelabelan total ----------
+  const sisiIndeks=()=>{const ix=new Map(V.map((v,i)=>[v.id,i])); return [...E].map(k=>k.split('-').map(x=>ix.get(+x)))};
+  const tugasTotal=()=>({p:V.length,E:sisiIndeks(),jenis:jen,sup,batas:BATAS});
+  const namaTotal=()=>`total ${jen} ajaib`+{'':'',V:' super',E:' E-super'}[sup];
+  // jaga agar label selalu berupa 1..n+m yang sesuai syarat; bila tidak, diisi ulang berurutan
+  const rapikan=()=>{
+    const p=V.length, K=[...E], q=K.length, semuaL=V.map(v=>v.t).concat(K.map(k=>TL.get(k)));
+    const sah=semuaL.every(x=>x>=1&&x<=p+q)&&new Set(semuaL).size===p+q&&(sup!=='V'||V.every(v=>v.t<=p))&&(sup!=='E'||K.every(k=>TL.get(k)<=q));
+    if(sah) return;
+    TL=new Map(K.map((k,j)=>[k,(sup==='E'?0:p)+j+1]));
+    V.forEach((v,i)=>v.t=(sup==='E'?q:0)+i+1);
+  };
+  const bobotTotal=()=>{
+    const P=new Map(V.map(v=>[v.id,v]));
+    if(jen==='sisi') return [...E].map(k=>{const [a,b]=k.split('-').map(x=>P.get(+x)); return a.t+TL.get(k)+b.t});
+    const w=new Map(V.map(v=>[v.id,v.t]));
+    for(const k of E) for(const x of k.split('-')) w.set(+x,w.get(+x)+TL.get(k));
+    return V.map(v=>w.get(v.id));
+  };
+  let ingat=['',''];
+  const halangTotal=()=>{const k=rupa(); if(ingat[0]!==k) ingat=[k,V.length>1?TT.halangan(tugasTotal()):'']; return ingat[1]};
+
+  // tanda mode Pilih: bingkai titik terpilih dan kotak seleksi yang sedang ditarik
+  const kotakPilihan=(P,sk)=>{
+    T=new Set([...T].filter(id=>P.has(id)));
+    if(!T.size||kotakSeret) return '';
+    const k=LG.kotak([...T].map(id=>[P.get(id).x,P.get(id).y])), q=32*sk;
+    return `<rect class="kt" data-k="1" x="${k[0]-q}" y="${k[2]-q}" width="${k[1]-k[0]+2*q}" height="${k[3]-k[2]+2*q}" rx="${10*sk}"/>`;
+  };
+  const kotakTarik=()=>{if(!kotakSeret) return ''; const [a,b,c,d]=kotakSeret; return `<rect class="kp" x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}"/>`};
+
+  const gambarTotal=(sk,adj,pusat)=>{
+    const w=bobotTotal(), P=new Map(V.map(v=>[v.id,v]));
+    const beda=(x,y)=>Math.abs(Math.atan2(Math.sin(x-y),Math.cos(x-y)));
+    let h='', teks='';
+    const kotak=[];
+    const catat=(x,y,a,b)=>kotak.push([x-a,x+a,y-b,y+b]);
+    for(const k of E){const [a,b]=k.split('-').map(x=>P.get(+x)), xy=`x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"`; h+=`<line class="e" ${xy}/><line class="eh" data-e="${k}" ${xy}/>`}
+    h+=kotakPilihan(P,sk);
+    V.forEach((v,i)=>{
+      h+=`<g class="v${v.id===pilih||T.has(v.id)?' pilih':''}" data-v="${v.id}" tabindex="0" role="button" aria-label="Titik berlabel ${v.t}${jen==='titik'?', bobot '+w[i]:''}"><circle class="s" cx="${v.x}" cy="${v.y}" r="${16*sk}"/><circle class="c" cx="${v.x}" cy="${v.y}" r="${6*sk}"/></g>`;
+      catat(v.x,v.y,7*sk,7*sk);
+      const sisi=adj[i].map(u=>Math.atan2(V[u].y-v.y,V[u].x-v.x));
+      const dx=v.x-pusat[i][0], dy=v.y-pusat[i][1], luar=Math.hypot(dx,dy)<8?-Math.PI/2:Math.atan2(dy,dx);
+      const cariArah=(condong,hindar)=>{let sudut=condong, nilai=-Infinity;
+        for(let k=0;k<24;k++){
+          const t=condong+k*Math.PI/12;
+          const s=Math.min(1,...sisi.map(a=>beda(a,t)))-.1*beda(t,condong)-(hindar!==null&&beda(t,hindar)<1.6?2:0);
+          if(s>nilai){nilai=s; sudut=t}
+        }
+        return sudut};
+      const di=(t,kelas,isi)=>{const x=v.x+18*sk*Math.cos(t), y=v.y+18*sk*Math.sin(t); catat(x,y,(String(isi).length*4.5+2)*sk,9*sk); teks+=`<text class="${kelas}" x="${x}" y="${y}">${isi}</text>`};
+      const tl=cariArah(luar,null);
+      di(tl,'l',v.t);
+      if(jen==='titik') di(cariArah(luar+Math.PI,tl),'w',w[i]);
+    });
+    // label sisi diletakkan di tempat pada sisi yang paling sedikit bertumpuk
+    [...E].forEach((k,j)=>{
+      const [a,b]=k.split('-').map(x=>P.get(+x)), l=TL.get(k), dua=jen==='sisi';
+      const lebar=(Math.max(String(l).length,dua?String(w[j]).length:0)*8.5+9)*sk, tinggi=(dua?34:19)*sk;
+      let terbaik=null;
+      for(const t of [.5,.38,.62,.3,.7,.44,.56,.22,.78,.16,.84]){
+        const x=a.x+(b.x-a.x)*t, y=a.y+(b.y-a.y)*t, r=[x-lebar/2,x+lebar/2,y-tinggi/2,y+tinggi/2];
+        const tumpuk=kotak.reduce((s,c)=>s+Math.max(0,Math.min(r[1],c[1])-Math.max(r[0],c[0]))*Math.max(0,Math.min(r[3],c[3])-Math.max(r[2],c[2])),0);
+        if(!terbaik||tumpuk<terbaik.tumpuk-1e-9) terbaik={x,y,r,tumpuk};
+        if(!tumpuk) break;
+      }
+      const {x,y,r}=terbaik; kotak.push(r);
+      h+=`<g class="ps${k===pilih?' pilih':''}" data-e="${k}" tabindex="0" role="button" aria-label="Sisi berlabel ${l}${dua?', bobot '+w[j]:''}"><rect x="${r[0]}" y="${r[2]}" width="${lebar}" height="${tinggi}" rx="${7*sk}"/><text class="l" x="${x}" y="${dua?y-7.5*sk:y}">${l}</text>${dua?`<text class="w" x="${x}" y="${y+8*sk}">${w[j]}</text>`:''}</g>`;
+    });
+    S.innerHTML=h+teks+kotakTarik();
+    const n=V.length;
+    let t;
+    if(!n) t='Ketuk kanvas untuk menambah titik, atau buat graf dari susunan di atas.';
+    else if(!w.length) t='Pelabelan total sisi ajaib perlu sedikitnya satu sisi.';
+    else if(w.every(x=>x===w[0])) t=`✓ ${namaTotal().replace(/^t/,'T')} dengan konstanta k = ${w[0]}.`;
+    else t=`Belum ajaib: bobot ${jen} berkisar ${Math.min(...w)} sampai ${Math.max(...w)}.`;
+    return t;
+  };
+
   const gambar=()=>{
-    if(pekerja&&rupa()!==tanda_&&hentikan()) pesan='Pencarian dihentikan karena graf atau D berubah.';
+    if(pekerja&&rupa()!==tanda_&&hentikan()) pesan='Pencarian dihentikan karena graf atau pilihan berubah.';
     atur();
+    if(jen!=='jarak'){
+      rapikan();
+      const adj=tetangga(), pusat=V.map((_,s)=>{const d=jarak(adj,s), K=V.filter((_,u)=>d[u]>=0); return [K.reduce((a,v)=>a+v.x,0)/K.length, K.reduce((a,v)=>a+v.y,0)/K.length]});
+      const t=gambarTotal(skala(pandang.w),adj,pusat);
+      tulisHasil(t,pesan||halangTotal());
+      return;
+    }
     const sk=skala(pandang.w), adj=tetangga(), N=himpunan(adj), n=V.length, w=bobot(N,V.map(v=>v.l));
     // pusat tiap komponen, agar label condong ke luar dan bobot ke dalam
     const pusat=V.map((_,s)=>{const d=jarak(adj,s), K=V.filter((_,u)=>d[u]>=0); return [K.reduce((a,v)=>a+v.x,0)/K.length, K.reduce((a,v)=>a+v.y,0)/K.length]});
     const j=n?jenis(w):null, kembar=new Set(w.filter((x,i)=>w.indexOf(x)!==i));
     const P=new Map(V.map(v=>[v.id,v]));
     let h='', teks='';
+    h+=kotakPilihan(P,sk);
     for(const k of E){const [a,b]=k.split('-').map(x=>P.get(+x)), xy=`x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"`; h+=`<line class="e" ${xy}/><line class="eh" data-e="${k}" ${xy}/>`}
     const beda=(x,y)=>Math.abs(Math.atan2(Math.sin(x-y),Math.cos(x-y)));
     V.forEach((v,i)=>{
-      h+=`<g class="v${v.id===pilih?' pilih':''}" data-v="${v.id}" tabindex="0" role="button" aria-label="Titik berlabel ${v.l}, bobot ${w[i]}"><circle class="s" cx="${v.x}" cy="${v.y}" r="${16*sk}"/><circle class="c" cx="${v.x}" cy="${v.y}" r="${6*sk}"/></g>`;
+      h+=`<g class="v${v.id===pilih||T.has(v.id)?' pilih':''}" data-v="${v.id}" tabindex="0" role="button" aria-label="Titik berlabel ${v.l}, bobot ${w[i]}"><circle class="s" cx="${v.x}" cy="${v.y}" r="${16*sk}"/><circle class="c" cx="${v.x}" cy="${v.y}" r="${6*sk}"/></g>`;
       const sisi=adj[i].map(u=>Math.atan2(V[u].y-v.y,V[u].x-v.x));
       const dx=v.x-pusat[i][0], dy=v.y-pusat[i][1], luar=Math.hypot(dx,dy)<8?-Math.PI/2:Math.atan2(dy,dx);
       // arah di celah sisi yang paling lebar, menjauhi teks yang sudah diletakkan
@@ -1138,8 +1526,8 @@ const LG=(()=>{
       const di=(t,kelas,isi)=>`<text class="${kelas}" x="${v.x+18*sk*Math.cos(t)}" y="${v.y+18*sk*Math.sin(t)}">${isi}</text>`;
       teks+=di(tl,'l',v.l)+di(tw,'w'+(j.t==='bukan'&&kembar.has(w[i])?' sama':''),w[i]);
     });
+    teks+=kotakTarik();
     S.innerHTML=h+teks;
-    $('lb-nama').textContent=(nama?nama+' · ':'')+`${n} titik, ${E.size} sisi`;
     const Dt='{'+[...D].sort().join(',')+'}';
     let t;
     if(!n) t='Ketuk kanvas untuk menambah titik, atau buat graf dari susunan di atas.';
@@ -1148,11 +1536,16 @@ const LG=(()=>{
     else if(j.t==='ad') t=`✓ (${j.a}, ${j.d})-antiajaib-${Dt}: bobotnya membentuk barisan aritmetika.`;
     else if(j.t==='anti') t=`✓ Antiajaib-${Dt}: semua bobot berbeda.`;
     else t=`Belum ajaib dan belum antiajaib-${Dt}: ada bobot yang sama (bergaris bawah).`;
-    $('lb-hasil').textContent=t;
     let ket=pesan;
     if(!ket&&n>1&&D.size){const x=halangan(N); ket=[x.ajaib,x.anti||x.ad].filter(Boolean).join(' ')}
+    tulisHasil(t,ket);
+  };
+  const tulisHasil=(t,ket)=>{
+    $('lb-nama').textContent=(nama?nama+' · ':'')+`${V.length} titik, ${E.size} sisi`;
+    $('lb-hasil').textContent=t;
     if(ket){const s=document.createElement('span'); s.textContent=ket; $('lb-hasil').append(s)}
-    $('lb-petunjuk').textContent={titik:'Ketuk bidang kosong untuk menambah titik. Seret titik untuk memindahkannya.',sisi:'Ketuk dua titik untuk menghubungkan atau memutusnya.',tukar:'Ketuk dua titik untuk menukar labelnya.',hapus:'Ketuk titik atau sisi untuk menghapusnya.'}[mode]+' Cubit dua jari atau tekan + untuk memperbesar, lalu seret bidang kosong untuk menggeser.';
+    $('lb-petunjuk').textContent={pilih:'Seret titik atau sisi untuk memindahkan seluruh graf. Tarik kotak di bidang kosong untuk memilih beberapa titik, lalu seret bagian yang terpilih.',titik:'Ketuk bidang kosong untuk menambah titik. Seret titik untuk memindahkannya.',sisi:'Ketuk dua titik untuk menghubungkan atau memutusnya.',tukar:jen==='jarak'?'Ketuk dua titik untuk menukar labelnya.':'Ketuk dua titik atau sisi untuk menukar labelnya.',hapus:'Ketuk titik atau sisi untuk menghapusnya.'}[mode]+(mode==='pilih'?' Cubit dua jari untuk memperbesar atau menggeser kanvas.':' Cubit dua jari atau tekan + untuk memperbesar, lalu seret bidang kosong untuk menggeser.');
+    $('lb-semua').hidden=mode!=='pilih'; $('lb-semua').disabled=!V.length;
   };
 
   // ---------- pencarian di latar belakang (Web Worker), agar halaman tetap dapat dipakai ----------
@@ -1469,13 +1862,12 @@ function SOLVER(){
 
   const BATAS=60000;
   let pekerja=null, detak=0, tanda_='';
-  const rupa=()=>V.map(v=>v.id).join()+';'+[...E].join()+';'+[...D].join();
+  const rupa=()=>V.map(v=>v.id).join()+';'+[...E].join()+';'+[...D].join()+';'+jen+sup;
   const sibuk=ya=>{semua('.lgf-cari button').forEach(b=>{if(b.id==='lb-stop') b.hidden=!ya; else b.disabled=ya})};
   const hentikan=()=>{if(!pekerja) return false; pekerja.terminate&&pekerja.terminate(); pekerja=null; clearInterval(detak); sibuk(false); return true};
-  const hasilnya=(target,r)=>{
-    const nama={ajaib:'ajaib',anti:'antiajaib',ad:'(a,d)-antiajaib'}[target];
+  const hasilnya=(nama,r,pakai)=>{
     hentikan();
-    if(r.status==='ada') V.forEach((v,i)=>v.l=r.f[i]);
+    if(r.status==='ada') pakai(r.f);
     pesan={ada:`Pelabelan ${nama} ditemukan.`,
       tidak:`Tidak ada pelabelan ${nama} untuk graf ini: pencarian menyeluruh sudah selesai.`,
       belum:`Belum tuntas dalam ${BATAS/1000} detik: pelabelan ${nama} belum ditemukan, tetapi belum terbukti tidak ada.`,
@@ -1487,14 +1879,26 @@ function SOLVER(){
     if(V.length<2||!D.size){pesan='Perlu sedikitnya dua titik dan satu jarak di D.'; gambar(); return}
     const N=himpunan(tetangga()), sebab=halangan(N)[target];
     if(sebab){pesan=sebab; gambar(); return}
-    const tugas={N,target,batas:BATAS}, mulai=Date.now();
+    const nama={ajaib:'ajaib',anti:'antiajaib',ad:'(a,d)-antiajaib'}[target];
+    jalankan(`(${SOLVER})()`,SOLVER(),{N,target,batas:BATAS},r=>hasilnya(nama,r,f=>V.forEach((v,i)=>v.l=f[i])));
+  };
+  const cariTotal=()=>{
+    hentikan();
+    if(V.length<2||!E.size){pesan='Perlu sedikitnya dua titik dan satu sisi.'; gambar(); return}
+    const tugas=tugasTotal(), sebab=TT.halangan(tugas);
+    if(sebab){pesan=sebab; gambar(); return}
+    const nama=namaTotal(), K=[...E];
+    jalankan(`(${TOTAL})().cari`,TT.cari,tugas,r=>hasilnya(nama,r,f=>{V.forEach((v,i)=>v.t=f[i]); TL=new Map(K.map((k,j)=>[k,f[tugas.p+j]]))}));
+  };
+  const jalankan=(sumber,fungsi,tugas,selesai)=>{
+    const mulai=Date.now();
     // bila Web Worker tidak tersedia, cari di halaman ini dengan batas waktu lebih pendek
-    const langsung=()=>{pekerja={}; setTimeout(()=>{if(!pekerja) return; hasilnya(target,SOLVER()({...tugas,batas:8000}))},60)};
+    const langsung=()=>{pekerja={}; setTimeout(()=>{if(!pekerja) return; selesai(fungsi({...tugas,batas:8000}))},60)};
     pesan='Mencari…'; tanda_=rupa(); sibuk(true);
     try{
-      const alamat=URL.createObjectURL(new Blob([`const S=(${SOLVER})(); onmessage=e=>postMessage(S(e.data))`],{type:'text/javascript'}));
+      const alamat=URL.createObjectURL(new Blob([`const S=${sumber}; onmessage=e=>postMessage(S(e.data))`],{type:'text/javascript'}));
       const w=new Worker(alamat); pekerja=w;
-      w.onmessage=e=>{URL.revokeObjectURL(alamat); if(pekerja===w) hasilnya(target,e.data)};
+      w.onmessage=e=>{URL.revokeObjectURL(alamat); if(pekerja===w) selesai(e.data)};
       w.onerror=e=>{e.preventDefault(); if(pekerja===w){w.terminate(); langsung()}};
       w.postMessage(tugas);
     }catch(x){langsung()}
@@ -1529,7 +1933,8 @@ function SOLVER(){
     if(tambah){
       // diletakkan di kanan atau di bawah, mana yang membuat kanvas lebih ringkas
       const k=LG.kotak(V.map(v=>[v.x,v.y])), b=LG.kotak(P);
-      const kanan=Math.max(k[1]-k[0]+b[1]-b[0]+110,k[3]-k[2],b[3]-b[2]), bawah=Math.max(k[3]-k[2]+b[3]-b[2]+110,k[1]-k[0],b[1]-b[0]);
+      const rasio=Math.max(1,S.clientWidth/S.clientHeight||1);
+      const kanan=Math.max((k[1]-k[0]+b[1]-b[0]+110)/rasio,k[3]-k[2],b[3]-b[2]), bawah=Math.max(k[3]-k[2]+b[3]-b[2]+110,(k[1]-k[0])/rasio,(b[1]-b[0])/rasio);
       P=kanan<=bawah?LG.geser(P,k[1]+110-b[0],(k[2]+k[3])/2):LG.geser(P,(k[0]+k[1])/2,k[3]+110-b[2]);
     } else {V=[]; E=new Set()}
     const awal=urut, n0=V.length; urut+=P.length;
@@ -1537,7 +1942,7 @@ function SOLVER(){
     V=V.concat(P.map((p,i)=>({id:awal+i,x:Math.round(p[0]*10)/10,y:Math.round(p[1]*10)/10,l:label[i]})));
     for(const [a,b] of r.E) E.add(kunci(awal+a,awal+b));
     nama=tambah?(nama?nama+' ∪ '+r.nama:''):r.nama;
-    pilih=null; pesan=''; pas();
+    pilih=null; pesan=''; T=new Set(tambah&&mode==='pilih'?r.P.map((_,i)=>awal+i):[]); pas();
   };
   $('lb-op').addEventListener('change',gantiSusunan);
   for(const [pilihan,kotak] of [['lb-g','lb-pg'],['lb-h','lb-ph']]) $(pilihan).addEventListener('change',()=>kolom($(kotak),LG.F[$(pilihan).value][1]));
@@ -1549,12 +1954,28 @@ function SOLVER(){
   $('lb-besar').addEventListener('click',()=>zoom(1/1.35));
   $('lb-kecil').addEventListener('click',()=>zoom(1.35));
   $('lb-pas').addEventListener('click',pas);
+  $('lb-semua').addEventListener('click',()=>{T=new Set(V.map(v=>v.id)); gambar()});
+  // saat halaman pertama kali tampil, pandangan disesuaikan dengan bentuk kanvas yang sebenarnya
+  if(self.ResizeObserver){const ro=new ResizeObserver(()=>{if(S.clientWidth){ro.disconnect(); pas()}}); ro.observe(S)}
 
   // ---------- sentuhan ----------
   const titik=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScreenCTM().inverse()); return [p.x,p.y]};
+  // tukar label pada pelabelan total: unsurnya titik (angka) atau sisi (kunci)
+  const tukarTotal=x=>{
+    if(pilih===null){pilih=x; return}
+    if(pilih!==x){
+      const titikKah=y=>typeof y==='number', ambil=y=>titikKah(y)?V.find(u=>u.id===y).t:TL.get(y);
+      const beri=(y,n)=>{if(titikKah(y)) V.find(u=>u.id===y).t=n; else TL.set(y,n)};
+      if(sup&&titikKah(pilih)!==titikKah(x)) pesan='Pada pelabelan super, label titik hanya dapat ditukar dengan label titik, dan label sisi dengan label sisi.';
+      else {const a=ambil(pilih), b=ambil(x); beri(pilih,b); beri(x,a)}
+    }
+    pilih=null;
+  };
   const ketuk=(v,e,p)=>{
+    if(mode==='pilih'){if(v!==null) T=new Set(komponen(v)); else if(e===null) T=new Set(); gambar(); return}
     pesan='';
-    if(v!==null){
+    if(mode==='tukar'&&jen!=='jarak'&&(v!==null||e!==null)) tukarTotal(v!==null?v:e);
+    else if(v!==null){
       if(mode==='hapus'){const x=V.find(u=>u.id===v); V=V.filter(u=>u!==x); V.forEach(u=>{if(u.l>x.l) u.l--}); E=new Set([...E].filter(k=>!k.split('-').map(Number).includes(v))); pilih=null; nama=''}
       else if(mode==='sisi'||mode==='tukar'){
         if(pilih===null) pilih=v;
@@ -1572,16 +1993,33 @@ function SOLVER(){
     else pilih=null;
     gambar();
   };
+  // memindahkan titik-titik terpilih sejauh (dx,dy) dari letak awalnya, tanpa keluar dari kanvas
+  const pindahkan=(awal,dx,dy)=>{
+    if(!awal.length) return;
+    const k=LG.kotak(awal.map(a=>[a[1],a[2]])), [sx,sy]=setengah();
+    const batas=(d,lo,hi,c,s)=>hi-lo>2*s?d:Math.min(Math.max(0,c+s-hi),Math.max(Math.min(0,c-s-lo),d));
+    dx=Math.round(batas(dx,k[0],k[1],pandang.x,sx-12)); dy=Math.round(batas(dy,k[2],k[3],pandang.y,sy-12));
+    for(const [u,x,y] of awal){u.x=x+dx; u.y=y+dy}
+  };
   const jari=new Map();
   let tekan=null, cubit=null;
   const duaJari=()=>{const [a,b]=[...jari.values()]; return {d:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2}};
   S.addEventListener('pointerdown',e=>{
     if(e.button>0) return;
     jari.set(e.pointerId,e);
-    if(jari.size===2){const m=duaJari(); cubit={d:m.d,w:pandang.w,p:titik(m)}; tekan=null; return}
+    if(jari.size===2){const m=duaJari(); cubit={d:m.d,w:pandang.w,p:titik(m)}; tekan=null; if(kotakSeret){kotakSeret=null; gambar()} return}
     if(jari.size>2) return;
     const g=e.target.closest('[data-v]'), s=e.target.closest('[data-e]');
     tekan={v:g?+g.dataset.v:null,e:s?s.dataset.e:null,x:e.clientX,y:e.clientY,geser:false,id:e.pointerId,mouse:e.pointerType==='mouse',p:titik(e)};
+    if(mode==='pilih'){
+      e.preventDefault(); S.setPointerCapture(e.pointerId);
+      const kena=g?+g.dataset.v:s?+s.dataset.e.split('-')[0]:null, diKotak=!!e.target.closest('[data-k]');
+      tekan.dasar=e.shiftKey?[...T]:[];
+      if(kena!==null&&(e.shiftKey||!T.has(kena))) T=new Set([...tekan.dasar,...komponen(kena)]);
+      tekan.pindah=kena!==null||diKotak;
+      tekan.awal=V.filter(u=>T.has(u.id)).map(u=>[u,u.x,u.y]);
+      gambar(); return;
+    }
     if(g) S.setPointerCapture(e.pointerId);
   });
   S.addEventListener('pointermove',e=>{
@@ -1599,19 +2037,30 @@ function SOLVER(){
       tekan.geser=true;
       if(tekan.v===null) S.setPointerCapture(e.pointerId);
     }
+    if(mode==='pilih'){
+      const p=titik(e), a=tekan.p;
+      if(tekan.pindah) pindahkan(tekan.awal,p[0]-a[0],p[1]-a[1]);
+      else {
+        kotakSeret=[a[0],a[1],p[0],p[1]];
+        const dalam=(x,u,w)=>x>=Math.min(u,w)&&x<=Math.max(u,w);
+        T=new Set([...tekan.dasar,...V.filter(u=>dalam(u.x,a[0],p[0])&&dalam(u.y,a[1],p[1])).map(u=>u.id)]);
+      }
+      gambar(); return;
+    }
     if(tekan.v===null){
       // menggeser pandangan: pada layar sentuh hanya setelah diperbesar, agar halaman tetap bisa digulung
       if(tekan.mouse||S.classList.contains('geser')){const p=titik(e); pandang.x+=tekan.p[0]-p[0]; pandang.y+=tekan.p[1]-p[1]; atur()}
       return;
     }
-    const v=V.find(u=>u.id===tekan.v), p=titik(e), t=pandang.w/2-12;
-    v.x=Math.round(Math.min(pandang.x+t,Math.max(pandang.x-t,p[0]))); v.y=Math.round(Math.min(pandang.y+t,Math.max(pandang.y-t,p[1]))); gambar();
+    const v=V.find(u=>u.id===tekan.v), p=titik(e), [sx,sy]=setengah(), tx=sx-12, ty=sy-12;
+    v.x=Math.round(Math.min(pandang.x+tx,Math.max(pandang.x-tx,p[0]))); v.y=Math.round(Math.min(pandang.y+ty,Math.max(pandang.y-ty,p[1]))); gambar();
   });
   const lepas=(e,batal)=>{
     jari.delete(e.pointerId);
     if(cubit){if(!jari.size) cubit=null; return}
     if(!tekan||e.pointerId!==tekan.id) return;
     const t=tekan; tekan=null;
+    if(mode==='pilih'){kotakSeret=null; if(!t.geser&&!batal&&t.v===null&&t.e===null) T=new Set(); gambar(); S.focus({preventScroll:true}); return}
     if(!t.geser&&!batal) ketuk(t.v,t.e,titik(e));
   };
   S.addEventListener('pointerup',e=>lepas(e,false));
@@ -1620,14 +2069,49 @@ function SOLVER(){
   S.addEventListener('touchstart',e=>{if(e.touches.length>1||e.target.closest('[data-v]')) e.preventDefault()},{passive:false});
   S.addEventListener('touchmove',e=>{if(e.touches.length>1) e.preventDefault()},{passive:false});
   S.addEventListener('wheel',e=>{if(!e.ctrlKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY*.01),...titik(e))},{passive:false});
-  S.addEventListener('keydown',e=>{const g=e.target.closest('[data-v]'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); const id=g.dataset.v; ketuk(+id,null); S.querySelector(`[data-v="${id}"]`)?.focus()}});
+  // papan ketik di mode Pilih: panah memindahkan yang terpilih, Esc membatalkan pilihan
+  S.addEventListener('keydown',e=>{
+    const arah={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(mode!=='pilih'||!T.size||!(arah||e.key==='Escape')) return;
+    e.preventDefault(); const id=e.target.closest('[data-v]')?.dataset.v, d=e.shiftKey?40:10;
+    if(arah) pindahkan(V.filter(u=>T.has(u.id)).map(u=>[u,u.x,u.y]),arah[0]*d,arah[1]*d); else T=new Set();
+    gambar(); if(id) S.querySelector(`[data-v="${id}"]`)?.focus();
+  });
+  S.addEventListener('keydown',e=>{const g=e.target.closest('[data-v],g[data-e]'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); const {v,e:s}=g.dataset; ketuk(v!==undefined?+v:null,s??null); S.querySelector(v!==undefined?`[data-v="${v}"]`:`g[data-e="${s}"]`)?.focus()}});
 
   const tanda=(b,on)=>{b.classList.toggle('on',on); b.setAttribute('aria-pressed',on)};
-  semua('.lgf-mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m; pilih=null; pesan=''; semua('.lgf-mode button').forEach(x=>tanda(x,x===b)); gambar()}));
+  semua('.lgf-mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m; pilih=null; T=new Set(); pesan=''; semua('.lgf-mode button').forEach(x=>tanda(x,x===b)); gambar()}));
   semua('.lgf-d button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d; D.has(d)?D.delete(d):D.add(d); tanda(b,D.has(d)); pesan=''; gambar()}));
-  semua('.lgf-cari button[data-c]').forEach(b=>b.addEventListener('click',()=>cari(b.dataset.c)));
+  semua('.lgf-cari button[data-c]').forEach(b=>b.addEventListener('click',()=>jen==='jarak'?cari(b.dataset.c):cariTotal()));
+  // ---------- jenis pelabelan ----------
+  const teksJarak=[$('lb-jelas').textContent,$('lb-catat').textContent];
+  const aturJenis=()=>{
+    const total=jen!=='jarak';
+    if(sup==='E'&&jen!=='titik') sup='';
+    $('lb-d').hidden=total; $('lb-sup').hidden=!total; $('lb-sup').classList.toggle('dua',jen==='sisi');
+    semua('#lb-jenis button').forEach(b=>tanda(b,b.dataset.j===jen));
+    semua('#lb-sup button').forEach(b=>{tanda(b,b.dataset.s===sup); b.hidden=b.dataset.s==='E'&&jen!=='titik'});
+    semua('.lgf-cari button[data-c="anti"],.lgf-cari button[data-c="ad"]').forEach(b=>b.hidden=total);
+    document.querySelector('.lgf-cari').classList.toggle('dua',total);
+    $('lb-jelas').textContent=!total?teksJarak[0]:'Titik dan sisi diberi label 1 sampai n + m (n titik, m sisi), masing-masing sekali. '+
+      (jen==='titik'?'Bobot titik adalah labelnya ditambah label semua sisi yang menempel padanya. Ajaib bila semua bobot titik sama.':'Bobot sisi uv adalah label u + label uv + label v. Ajaib bila semua bobot sisi sama.')+
+      {'':'',V:' Super: titik mendapat label 1 sampai n.',E:' E-super: sisi mendapat label 1 sampai m.'}[sup];
+    $('lb-catat').textContent=!total?teksJarak[1]:'Pencarian mencoba cara acak, lalu menyeluruh sampai 20 titik, sehingga jawaban “tidak ada” bersifat pasti. Kasus yang sulit dihentikan setelah 60 detik dan ditulis belum tuntas. Di atas 20 titik pencariannya acak.';
+    pilih=null; pesan=''; gambar();
+  };
+  semua('#lb-jenis button').forEach(b=>b.addEventListener('click',()=>{jen=b.dataset.j; aturJenis()}));
+  semua('#lb-sup button').forEach(b=>b.addEventListener('click',()=>{sup=b.dataset.s; aturJenis()}));
   $('lb-stop').addEventListener('click',()=>{if(hentikan()){pesan='Pencarian dihentikan.'; gambar()}});
-  $('lb-acak').addEventListener('click',()=>{const f=acakUrut(V.length); V.forEach((v,i)=>v.l=f[i]); pesan=''; gambar()});
+  $('lb-acak').addEventListener('click',()=>{
+    if(jen==='jarak'){const f=acakUrut(V.length); V.forEach((v,i)=>v.l=f[i])}
+    else {
+      // label diacak di dalam kelompoknya, agar syarat super tetap berlaku
+      const p=V.length, K=[...E], q=K.length, kocok=(awal,n)=>acakUrut(n).map(x=>x+awal);
+      const f=sup==='V'?kocok(0,p).concat(kocok(p,q)):sup==='E'?kocok(q,p).concat(kocok(0,q)):kocok(0,p+q);
+      V.forEach((v,i)=>v.t=f[i]); TL=new Map(K.map((k,j)=>[k,f[p+j]]));
+    }
+    pesan=''; gambar();
+  });
   kolom($('lb-pg'),LG.F.siklus[1]); kolom($('lb-ph'),LG.F.lintasan[1]); gantiSusunan();
   taruh(rakit(),false);
 })();
