@@ -1,0 +1,67 @@
+<p class="intro">Teori Ramsey menyatakan bahwa ketidakteraturan sempurna tidak mungkin: dalam struktur yang cukup besar selalu muncul pola teratur, bagaimanapun struktur itu diwarnai.</p>
+<h2>Enam Orang dalam Pesta</h2>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1</p>
+<p>Pada setiap pewarnaan sisi <span class="math inline">\(K_6\)</span> dengan dua warna terdapat segitiga satu warna. Pada <span class="math inline">\(K_5\)</span> hal ini tidak selalu terjadi.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil titik <span class="math inline">\(v\)</span>. Dari 5 sisinya, sedikitnya 3 berwarna sama, katakan merah, menuju <span class="math inline">\(a,b,c\)</span>. Jika salah satu sisi di antara <span class="math inline">\(a,b,c\)</span> merah, diperoleh segitiga merah. Jika tidak, <span class="math inline">\(abc\)</span> segitiga biru. Untuk <span class="math inline">\(K_5\)</span>, warnai sisi segilima merah dan diagonalnya biru.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko09-1.svg" alt="Pewarnaan dua warna sisi K5 tanpa segitiga satu warna"><figcaption>Sisi luar tegas dan diagonal putus-putus; tidak ada segitiga satu warna.</figcaption></figure>
+<h2>Bilangan Ramsey</h2>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Bilangan Ramsey)</p>
+<p><span class="math inline">\(R(s,t)\)</span> adalah <span class="math inline">\(n\)</span> terkecil sehingga setiap pewarnaan merah-biru sisi <span class="math inline">\(K_n\)</span> memuat <span class="math inline">\(K_s\)</span> merah atau <span class="math inline">\(K_t\)</span> biru.</p>
+</div>
+<p>Jelas <span class="math inline">\(R(s,t)=R(t,s)\)</span>, <span class="math inline">\(R(2,t)=t\)</span>, dan baru saja ditunjukkan <span class="math inline">\(R(3,3)=6\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Ramsey, Erdős-Szekeres)</p>
+<p>Untuk <span class="math inline">\(s,t\ge3\)</span>,
+<span class="math display">\[R(s,t)\le R(s-1,t)+R(s,t-1),\]</span>
+dan pertaksamaannya tegas jika kedua suku di kanan genap.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(n\)</span> sama dengan jumlah di kanan. Titik <span class="math inline">\(v\)</span> mempunyai <span class="math inline">\(n-1\)</span> tetangga, sehingga tetangga merahnya sedikitnya <span class="math inline">\(R(s-1,t)\)</span> atau tetangga birunya sedikitnya <span class="math inline">\(R(s,t-1)\)</span>. Lanjutkan di dalam himpunan tetangga itu. Jika kedua suku genap, ambil <span class="math inline">\(n-1\)</span> titik. Kegagalan hanya mungkin jika setiap titik berderajat merah <span class="math inline">\(R(s-1,t)-1\)</span>, bilangan ganjil, pada graf berorde ganjil. Ini mustahil.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-9-1">Akibat 9.1</p>
+<p><span class="math inline">\(R(s,t)\le\binom{s+t-2}{s-1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Induksi dengan teorema di atas dan identitas Pascal.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
+<p>Buktikan <span class="math inline">\(R(3,4)=9\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(R(2,4)=4\)</span> dan <span class="math inline">\(R(3,3)=6\)</span> keduanya genap, <span class="math inline">\(R(3,4)\le9\)</span>. Pada 8 titik <span class="math inline">\(0,\dots,7\)</span>, warnai merah sisi dengan selisih <span class="math inline">\(1\)</span> atau <span class="math inline">\(4\)</span> modulo 8. Tidak ada segitiga merah, dan setiap 4 titik memuat sisi merah. Jadi <span class="math inline">\(R(3,4)\ge9\)</span>. ∎</p>
+</details>
+</div>
+<p>Nilai yang diketahui sangat sedikit.</p>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(t\)</span></th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td><span class="math inline">\(R(3,t)\)</span></td><td>6</td><td>9</td><td>14</td><td>18</td><td>23</td></tr></tbody></table></div>
+<p>Selain itu <span class="math inline">\(R(3,8)=28\)</span>, <span class="math inline">\(R(3,9)=36\)</span>, <span class="math inline">\(R(4,4)=18\)</span>, dan <span class="math inline">\(R(4,5)=25\)</span>. Untuk <span class="math inline">\(R(5,5)\)</span> baru diketahui bahwa nilainya antara 43 dan 46.</p>
+<h2>Batas Bawah Erdős</h2>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Erdős, 1947)</p>
+<p>Untuk <span class="math inline">\(k\ge3\)</span>, berlaku <span class="math inline">\(R(k,k)&gt;2^{k/2}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Warnai sisi <span class="math inline">\(K_n\)</span> secara acak dengan <span class="math inline">\(n\le2^{k/2}\)</span>. Peluang adanya <span class="math inline">\(K_k\)</span> satu warna paling besar
+<span class="math display">\[\binom nk2^{1-\binom k2}&lt;\frac{2^{1+k/2}}{k!}&lt;1.\]</span>
+Jadi ada pewarnaan tanpa <span class="math inline">\(K_k\)</span> satu warna.</p>
+</div>
+<p>Bukti ini tidak memberikan pewarnaannya. Gagasan tersebut menjadi awal <b>metode peluang</b>.</p>
+<h2>Banyak Warna dan Teorema Schur</h2>
+<p>Dengan tiga warna, nilai terkecil <span class="math inline">\(n\)</span> yang menjamin segitiga satu warna adalah <span class="math inline">\(R(3,3,3)=17\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4 (Schur)</p>
+<p>Untuk setiap <span class="math inline">\(r\)</span> ada <span class="math inline">\(N\)</span> sehingga setiap pewarnaan <span class="math inline">\(\{1,\dots,N\}\)</span> dengan <span class="math inline">\(r\)</span> warna memuat <span class="math inline">\(x+y=z\)</span> satu warna.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil <span class="math inline">\(N\)</span> cukup besar sehingga setiap pewarnaan sisi <span class="math inline">\(K_{N+1}\)</span> dengan <span class="math inline">\(r\)</span> warna memuat segitiga satu warna. Warnai sisi <span class="math inline">\(ij\)</span> dengan warna bilangan <span class="math inline">\(\lvert i-j\rvert\)</span>. Segitiga satu warna <span class="math inline">\(i&lt;j&lt;k\)</span> memberi <span class="math inline">\((j-i)+(k-j)=k-i\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
+<p>Tunjukkan <span class="math inline">\(\{1,2,3,4\}\)</span> dapat diwarnai dua warna tanpa <span class="math inline">\(x+y=z\)</span> satu warna.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Warnai <span class="math inline">\(\{1,4\}\)</span> merah dan <span class="math inline">\(\{2,3\}\)</span> biru. Jumlah dua unsur merah adalah <span class="math inline">\(2,5,8\)</span>, dan jumlah dua unsur biru adalah <span class="math inline">\(4,5,6\)</span>. Tidak ada yang kembali ke warna yang sama. ∎</p>
+</details>
+</div>
+<p>Teorema sejenis dari van der Waerden menjamin barisan aritmetika satu warna. Contohnya, setiap pewarnaan dua warna <span class="math inline">\(\{1,\dots,9\}\)</span> memuat tiga suku barisan aritmetika yang sewarna.</p>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Segitiga Satu Warna</p><ol start="1"><li>Buktikan setiap pewarnaan dua warna <span class="math inline">\(K_6\)</span> memuat sedikitnya dua segitiga satu warna.</li><li>Jika <span class="math inline">\(r_i\)</span> derajat merah titik <span class="math inline">\(i\)</span>, buktikan banyak segitiga satu warna pada <span class="math inline">\(K_n\)</span> adalah <span class="math inline">\(\binom n3-\frac12\sum r_i(n-1-r_i)\)</span>.</li><li>Gunakan soal sebelumnya untuk menunjukkan <span class="math inline">\(K_7\)</span> memuat sedikitnya 4 segitiga satu warna.</li><li>Buktikan <span class="math inline">\(R(3,3,3)\le17\)</span>.</li><li>Misalkan <span class="math inline">\(N_r\)</span> bilangan Ramsey segitiga dengan <span class="math inline">\(r\)</span> warna. Buktikan <span class="math inline">\(N_r\le r(N_{r-1}-1)+2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–15: Bilangan Ramsey</p><ol start="6"><li>Buktikan <span class="math inline">\(R(2,t)=t\)</span>.</li><li>Buktikan <span class="math inline">\(R(s,t)=R(t,s)\)</span>.</li><li>Buktikan <span class="math inline">\(R(3,5)\le14\)</span>.</li><li>Pada 13 titik, warnai merah sisi dengan selisih <span class="math inline">\(\pm1\)</span> atau <span class="math inline">\(\pm5\)</span> modulo 13. Gunakan pewarnaan ini untuk membuktikan <span class="math inline">\(R(3,5)\ge14\)</span>.</li><li>Buktikan <span class="math inline">\(R(4,4)\le18\)</span>.</li><li>Pada 17 titik, warnai merah sisi yang selisihnya kuadrat modulo 17. Periksa tidak ada <span class="math inline">\(K_4\)</span> satu warna.</li><li>Buktikan <span class="math inline">\(R(s,t)\ge(s-1)(t-1)+1\)</span>.</li><li>Bandingkan batas <span class="math inline">\(\binom{s+t-2}{s-1}\)</span> untuk <span class="math inline">\(R(4,5)\)</span> dengan nilai sebenarnya.</li><li>Buktikan di antara 9 orang ada 3 yang saling kenal atau 4 yang saling tidak kenal. Apakah 8 orang cukup?</li><li>Buktikan banyak pewarnaan <span class="math inline">\(K_n\)</span> yang memuat <span class="math inline">\(K_k\)</span> satu warna paling banyak <span class="math inline">\(\binom nk2^{\binom n2-\binom k2+1}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–22: Pola yang Tak Terhindarkan</p><ol start="16"><li>Buktikan setiap pewarnaan dua warna bidang memuat dua titik sewarna berjarak 1.</li><li>Buktikan setiap pewarnaan dua warna titik kisi <span class="math inline">\(3\times7\)</span> memuat persegi panjang dengan keempat sudut sewarna.</li><li>Buktikan dari 5 titik pada bidang tanpa tiga segaris selalu ada 4 titik yang membentuk segi empat konveks.</li><li>Tunjukkan <span class="math inline">\(\{1,\dots,5\}\)</span> tidak dapat diwarnai dua warna tanpa <span class="math inline">\(x+y=z\)</span> sewarna.</li><li>Tunjukkan <span class="math inline">\(\{1,\dots,8\}\)</span> dapat diwarnai dua warna tanpa tiga suku barisan aritmetika sewarna.</li><li>Carilah pewarnaan tiga warna <span class="math inline">\(\{1,\dots,13\}\)</span> tanpa <span class="math inline">\(x+y=z\)</span> sewarna.</li><li>Misalkan <span class="math inline">\(s(r)\)</span> nilai <span class="math inline">\(n\)</span> terbesar sehingga <span class="math inline">\(\{1,\dots,n\}\)</span> dapat diwarnai <span class="math inline">\(r\)</span> warna tanpa <span class="math inline">\(x+y=z\)</span> sewarna. Buktikan <span class="math inline">\(s(r+1)\ge3s(r)+1\)</span>.</li></ol></div>

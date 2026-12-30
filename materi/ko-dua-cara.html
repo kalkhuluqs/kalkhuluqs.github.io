@@ -1,0 +1,85 @@
+<p class="intro">Banyak identitas dan pertaksamaan muncul dengan cara yang sederhana: hitung himpunan yang sama dengan dua sudut pandang, lalu bandingkan hasilnya.</p>
+<h2>Prinsip Fubini</h2>
+<div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Menghitung dua cara)</p>
+<p>Untuk relasi <span class="math inline">\(R\subseteq A\times B\)</span> dengan <span class="math inline">\(A,B\)</span> hingga, misalkan <span class="math inline">\(r(a)\)</span> banyak <span class="math inline">\(b\)</span> yang berelasi dengan <span class="math inline">\(a\)</span>, dan <span class="math inline">\(c(b)\)</span> banyak <span class="math inline">\(a\)</span> yang berelasi dengan <span class="math inline">\(b\)</span>. Maka
+<span class="math display">\[\sum_{a\in A}r(a)=\lvert R\rvert=\sum_{b\in B}c(b).\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Kelompokkan pasangan di <span class="math inline">\(R\)</span> menurut komponen pertama, lalu menurut komponen kedua.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko02-1.svg" alt="Tabel insidensi dengan jumlah baris dan jumlah kolom"><figcaption>Jumlah semua total baris sama dengan jumlah semua total kolom.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<p>Buktikan <span class="math inline">\(\displaystyle\sum_{m=1}^n\tau(m)=\sum_{d=1}^n\Big\lfloor\frac nd\Big\rfloor\)</span>, dengan <span class="math inline">\(\tau(m)\)</span> banyak pembagi <span class="math inline">\(m\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Hitung pasangan <span class="math inline">\((d,m)\)</span> dengan <span class="math inline">\(d\mid m\le n\)</span>. Menurut <span class="math inline">\(m\)</span> diperoleh ruas kiri. Menurut <span class="math inline">\(d\)</span>, ada <span class="math inline">\(\lfloor n/d\rfloor\)</span> kelipatan <span class="math inline">\(d\)</span>, sehingga diperoleh ruas kanan. ∎</p>
+</details>
+</div>
+<h2>Identitas Binomial</h2>
+<div class="box thm"><p class="lb" id="teorema-2-2">Teorema 2.2</p>
+<p><span class="math inline">\(\displaystyle\sum_{k=1}^nk\binom nk=n\,2^{n-1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Hitung cara membentuk panitia beserta ketuanya dari <span class="math inline">\(n\)</span> orang. Jika panitia dipilih dulu, diperoleh ruas kiri. Jika ketua dipilih dulu, lalu anggota lain sebarang, diperoleh ruas kanan.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3 (Vandermonde)</p>
+<p><span class="math inline">\(\displaystyle\sum_{k=0}^r\binom mk\binom n{r-k}=\binom{m+n}r\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih <span class="math inline">\(r\)</span> orang dari <span class="math inline">\(m\)</span> pria dan <span class="math inline">\(n\)</span> wanita, lalu kelompokkan menurut banyak pria yang terpilih.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-2-4">Teorema 2.4 (Identitas tongkat hoki)</p>
+<p><span class="math inline">\(\displaystyle\sum_{i=r}^n\binom ir=\binom{n+1}{r+1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Hitung subhimpunan <span class="math inline">\(r+1\)</span> unsur dari <span class="math inline">\(\{1,\dots,n+1\}\)</span> menurut unsur terbesarnya, yaitu <span class="math inline">\(i+1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<p>Turunkan <span class="math inline">\(\displaystyle\sum_{k=0}^n\binom nk^2=\binom{2n}n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(m=r=n\)</span> pada identitas Vandermonde dan gunakan <span class="math inline">\(\binom n{n-k}=\binom nk\)</span>. ∎</p>
+</details>
+</div>
+<h2>Turnamen</h2>
+<div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Turnamen)</p>
+<p><b>Turnamen</b> adalah graf lengkap yang setiap sisinya diberi arah. <b>Skor</b> <span class="math inline">\(s_i\)</span> adalah banyak sisi keluar dari titik <span class="math inline">\(i\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-2-5">Teorema 2.5</p>
+<p>Banyak segitiga berarah (siklus) dalam turnamen <span class="math inline">\(n\)</span> titik adalah <span class="math inline">\(\displaystyle\binom n3-\sum_{i=1}^n\binom{s_i}2\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap tiga titik membentuk siklus atau segitiga transitif. Segitiga transitif mempunyai tepat satu titik yang mengalahkan dua titik lainnya. Jadi banyak segitiga transitif adalah <span class="math inline">\(\sum\binom{s_i}2\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<p>Lima tim bertanding setengah kompetisi dan masing-masing menang dua kali. Berapa banyak siklus tiga tim?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\binom53-5\binom22=10-5=5\)</span>. ∎</p>
+</details>
+</div>
+<h2>Pertaksamaan</h2>
+<div class="box thm"><p class="lb" id="teorema-2-6">Teorema 2.6 (Lemma Corradi)</p>
+<p>Misalkan <span class="math inline">\(A_1,\dots,A_n\)</span> himpunan beranggota <span class="math inline">\(r\)</span> dengan <span class="math inline">\(\lvert A_i\cap A_j\rvert\le k\)</span> untuk <span class="math inline">\(i\neq j\)</span>. Maka
+<span class="math display">\[\Big\lvert\bigcup A_i\Big\rvert\ge\frac{r^2n}{r+(n-1)k}.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(X\)</span> gabungannya dan <span class="math inline">\(d(x)\)</span> banyak himpunan yang memuat <span class="math inline">\(x\)</span>. Maka <span class="math inline">\(\sum d(x)=rn\)</span>, sedangkan
+<span class="math display">\[\sum_{x\in X}d(x)^2=\sum_{i,j}\lvert A_i\cap A_j\rvert\le rn+n(n-1)k.\]</span>
+Pertaksamaan Cauchy-Schwarz memberi <span class="math inline">\((rn)^2\le\lvert X\rvert\sum d(x)^2\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-2-7">Teorema 2.7</p>
+<p>Graf sederhana <span class="math inline">\(n\)</span> titik tanpa siklus panjang 4 mempunyai paling banyak <span class="math inline">\(\frac n4\big(1+\sqrt{4n-3}\big)\)</span> sisi.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Hitung pasangan yang terdiri dari titik <span class="math inline">\(v\)</span> dan dua tetangga <span class="math inline">\(v\)</span>. Tanpa siklus panjang 4, dua titik mempunyai paling banyak satu tetangga bersama, sehingga <span class="math inline">\(\sum\binom{d_v}2\le\binom n2\)</span>. Dengan <span class="math inline">\(\sum d_v=2e\)</span> dan Cauchy-Schwarz diperoleh <span class="math inline">\(4e^2-2ne\le n^2(n-1)\)</span>. Selesaikan untuk <span class="math inline">\(e\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
+<p>Berapa batas banyak sisi graf 7 titik tanpa siklus panjang 4?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\frac74(1+\sqrt{25})=10{,}5\)</span>, jadi paling banyak 10 sisi. Batas ini belum tentu tercapai. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Menghitung Insidensi</p><ol start="1"><li>Dalam sebuah pesta, buktikan banyak orang yang berjabat tangan sebanyak ganjil kali selalu genap.</li><li>Sebuah klub beranggota 12 orang. Setiap komite berisi 4 orang dan setiap anggota ikut 3 komite. Berapa banyak komite?</li><li>Setiap siswa menyelesaikan 5 dari 8 soal, dan setiap soal diselesaikan 15 siswa. Berapa banyak siswa?</li><li>Hitung <span class="math inline">\(\tau(1)+\tau(2)+\dots+\tau(30)\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{m=1}^n\sigma(m)=\sum_{d=1}^nd\lfloor n/d\rfloor\)</span>, dengan <span class="math inline">\(\sigma(m)\)</span> jumlah pembagi <span class="math inline">\(m\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{d=1}^n\varphi(d)\lfloor n/d\rfloor=\frac{n(n+1)}2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–12: Identitas</p><ol start="7"><li>Buktikan <span class="math inline">\(\sum_k\binom nk\binom km=\binom nm2^{n-m}\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_kk(k-1)\binom nk=n(n-1)2^{n-2}\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_kk^2\binom nk=n(n+1)2^{n-2}\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{k=1}^nk(n-k+1)=\binom{n+2}3\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_i\binom ir\binom{n-i}s=\binom{n+1}{r+s+1}\)</span>.</li><li>Turunkan rumus <span class="math inline">\(1^2+2^2+\dots+n^2\)</span> dengan <span class="math inline">\(k^2=k+2\binom k2\)</span> dan identitas tongkat hoki.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–16: Turnamen</p><ol start="13"><li>Dalam turnamen setengah kompetisi, buktikan jumlah kuadrat banyak menang sama dengan jumlah kuadrat banyak kalah.</li><li>Berapa banyak siklus tiga maksimum pada turnamen 7 tim?</li><li>Pada turnamen 6 tim dengan skor <span class="math inline">\(4,4,3,2,1,1\)</span>, berapa banyak siklus tiga?</li><li>Buktikan setiap turnamen mempunyai "raja", yaitu pemain yang mengalahkan setiap pemain lain secara langsung atau lewat satu perantara.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–22: Pertaksamaan</p><ol start="17"><li>Matriks 0-1 berukuran <span class="math inline">\(7\times7\)</span> tidak memuat persegi panjang yang keempat sudutnya 1. Buktikan banyak angka 1 paling banyak 21.</li><li>Tunjukkan bahwa batas pada soal sebelumnya tercapai dengan menggunakan bidang Fano.</li><li>Sepuluh himpunan beranggota 5 beririsan berpasangan paling banyak pada 1 unsur. Berapa batas bawah ukuran gabungannya?</li><li>Buktikan graf dengan <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(e\)</span> sisi mempunyai sedikitnya <span class="math inline">\(\frac{2e^2}n-e\)</span> lintasan panjang 2.</li><li>Buktikan graf <span class="math inline">\(n\)</span> titik tanpa segitiga mempunyai paling banyak <span class="math inline">\(n^2/4\)</span> sisi dengan menjumlahkan <span class="math inline">\(d_u+d_v\)</span> atas semua sisi.</li><li>Buktikan <span class="math inline">\(\sum_{k=0}^m\binom nk\binom{n-k}{m-k}=2^m\binom nm\)</span>.</li></ol></div>

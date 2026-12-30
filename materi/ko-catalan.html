@@ -1,0 +1,78 @@
+<p class="intro">Tiga keluarga bilangan ini muncul berulang kali: Catalan untuk struktur yang bersarang, Stirling untuk pengelompokan, dan Bell untuk semua cara mempartisi.</p>
+<h2>Bilangan Catalan</h2>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Bilangan Catalan)</p>
+<p><span class="math inline">\(C_n\)</span> adalah banyak lintasan kisi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((n,n)\)</span> yang tidak pernah berada di atas garis <span class="math inline">\(y=x\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1</p>
+<p><span class="math display">\[C_n=\binom{2n}n-\binom{2n}{n+1}=\frac1{n+1}\binom{2n}n.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Lintasan buruk menyentuh garis <span class="math inline">\(y=x+1\)</span>. Cerminkan bagian setelah sentuhan pertama terhadap garis itu. Diperoleh bijeksi dengan semua lintasan ke <span class="math inline">\((n-1,n+1)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2</p>
+<p><span class="math inline">\(C_0=1\)</span> dan <span class="math inline">\(\displaystyle C_{n+1}=\sum_{i=0}^nC_iC_{n-i}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pecah lintasan pada saat pertama kali kembali ke garis <span class="math inline">\(y=x\)</span>, misalnya di <span class="math inline">\((i+1,i+1)\)</span>. Bagian di dalamnya adalah lintasan Catalan berukuran <span class="math inline">\(i\)</span>, dan sisanya berukuran <span class="math inline">\(n-i\)</span>.</p>
+</div>
+<p>Nilai awalnya <span class="math inline">\(1,1,2,5,14,42,132\)</span>. Bilangan yang sama menghitung susunan kurung yang benar, pohon biner dengan <span class="math inline">\(n\)</span> titik, triangulasi segi-<span class="math inline">\((n+2)\)</span>, dan susunan <span class="math inline">\(n\)</span> tali busur tak berpotongan pada <span class="math inline">\(2n\)</span> titik lingkaran.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko03-1.svg" alt="Lima triangulasi segilima"><figcaption>Segilima mempunyai <span class="math inline">\(C_3=5\)</span> triangulasi.</figcaption></figure>
+<p>Fungsi pembangkit <span class="math inline">\(C(x)=\sum C_nx^n\)</span> memenuhi <span class="math inline">\(C(x)=1+x\,C(x)^2\)</span>, sehingga
+<span class="math display">\[C(x)=\frac{1-\sqrt{1-4x}}{2x}.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<p>Berapa banyak cara menyusun 4 pasang kurung dengan benar?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(C_4=\frac15\binom84=14\)</span>. ∎</p>
+</details>
+</div>
+<h2>Bilangan Stirling Jenis Kedua</h2>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Stirling jenis kedua)</p>
+<p><span class="math inline">\(S(n,k)\)</span> adalah banyak partisi <span class="math inline">\(\{1,\dots,n\}\)</span> menjadi <span class="math inline">\(k\)</span> blok tak kosong.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3</p>
+<p><span class="math inline">\(S(n,k)=S(n-1,k-1)+k\,S(n-1,k)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Unsur <span class="math inline">\(n\)</span> membentuk blok sendiri, atau masuk ke salah satu dari <span class="math inline">\(k\)</span> blok pada partisi <span class="math inline">\(n-1\)</span> unsur.</p>
+</div>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(n\)</span></th><th><span class="math inline">\(k=1\)</span></th><th><span class="math inline">\(k=2\)</span></th><th><span class="math inline">\(k=3\)</span></th><th><span class="math inline">\(k=4\)</span></th><th><span class="math inline">\(k=5\)</span></th></tr></thead><tbody><tr><td>1</td><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td>1</td><td>1</td><td></td><td></td><td></td></tr><tr><td>3</td><td>1</td><td>3</td><td>1</td><td></td><td></td></tr><tr><td>4</td><td>1</td><td>7</td><td>6</td><td>1</td><td></td></tr><tr><td>5</td><td>1</td><td>15</td><td>25</td><td>10</td><td>1</td></tr></tbody></table></div>
+<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4</p>
+<p>Banyak fungsi surjektif dari himpunan <span class="math inline">\(n\)</span> unsur ke himpunan <span class="math inline">\(k\)</span> unsur adalah <span class="math inline">\(k!\,S(n,k)\)</span>. Akibatnya
+<span class="math display">\[\begin{gathered}x^n=\sum_kS(n,k)\,(x)_k,\\ (x)_k=x(x-1)\cdots(x-k+1).\end{gathered}\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Fungsi surjektif sama dengan partisi domain menjadi <span class="math inline">\(k\)</span> blok yang diberi label. Untuk rumus kedua, hitung semua fungsi dari <span class="math inline">\(n\)</span> unsur ke <span class="math inline">\(x\)</span> unsur menurut ukuran petanya.</p>
+</div>
+<h2>Bilangan Stirling Jenis Pertama</h2>
+<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Stirling jenis pertama)</p>
+<p><span class="math inline">\(c(n,k)\)</span> adalah banyak permutasi <span class="math inline">\(n\)</span> unsur dengan tepat <span class="math inline">\(k\)</span> siklus.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5</p>
+<p><span class="math inline">\(c(n,k)=c(n-1,k-1)+(n-1)\,c(n-1,k)\)</span>, dan
+<span class="math display">\[\sum_kc(n,k)\,x^k=x(x+1)\cdots(x+n-1).\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Unsur <span class="math inline">\(n\)</span> membentuk siklus sendiri, atau disisipkan setelah salah satu dari <span class="math inline">\(n-1\)</span> unsur dalam siklus yang ada. Rumus kedua mengikuti dengan induksi dari rekurensi.</p>
+</div>
+<h2>Bilangan Bell</h2>
+<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Bilangan Bell)</p>
+<p><span class="math inline">\(B_n=\sum_kS(n,k)\)</span> adalah banyak seluruh partisi himpunan beranggota <span class="math inline">\(n\)</span>, dengan <span class="math inline">\(B_0=1\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6</p>
+<p><span class="math inline">\(\displaystyle B_{n+1}=\sum_{k=0}^n\binom nkB_k\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan blok yang memuat <span class="math inline">\(n+1\)</span> juga memuat <span class="math inline">\(n-k\)</span> unsur lain. Ada <span class="math inline">\(\binom n{n-k}\)</span> cara memilihnya, dan <span class="math inline">\(k\)</span> unsur sisanya dipartisi dengan <span class="math inline">\(B_k\)</span> cara.</p>
+</div>
+<p>Nilai awalnya <span class="math inline">\(1,1,2,5,15,52,203\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
+<p>Dengan berapa cara 4 orang dapat dibagi ke dalam kelompok tanpa syarat ukuran?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(B_4=1+7+6+1=15\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–9: Bilangan Catalan</p><ol start="1"><li>Hitung <span class="math inline">\(C_7\)</span> dan <span class="math inline">\(C_8\)</span>.</li><li>Buktikan <span class="math inline">\(C_{n+1}=\frac{2(2n+1)}{n+2}C_n\)</span>.</li><li>Berapa banyak susunan benar 5 pasang kurung?</li><li>Gambarkan semua pohon biner dengan 3 titik.</li><li>Delapan orang duduk melingkar dan berjabat tangan berpasangan serentak tanpa lengan bersilangan. Berapa cara?</li><li>Buktikan banyak barisan <span class="math inline">\(1\le a_1\le a_2\le\dots\le a_n\)</span> dengan <span class="math inline">\(a_i\le i\)</span> adalah <span class="math inline">\(C_n\)</span>.</li><li>Berapa cara mengurung hasil kali 6 faktor?</li><li>Buktikan banyak triangulasi segi-<span class="math inline">\((n+2)\)</span> memenuhi rekurensi Catalan.</li><li>Turunkan rumus <span class="math inline">\(C_n\)</span> dari fungsi pembangkitnya dengan deret binomial.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–19: Bilangan Stirling</p><ol start="10"><li>Hitung <span class="math inline">\(S(6,2)\)</span> dan <span class="math inline">\(S(6,3)\)</span>.</li><li>Buktikan <span class="math inline">\(S(n,2)=2^{n-1}-1\)</span>.</li><li>Buktikan <span class="math inline">\(S(n,n-1)=\binom n2\)</span>.</li><li>Buktikan <span class="math inline">\(S(n,n-2)=\binom n3+3\binom n4\)</span>.</li><li>Berapa banyak fungsi surjektif dari 5 unsur ke 3 unsur?</li><li>Tulis <span class="math inline">\(x^3\)</span> sebagai kombinasi linear <span class="math inline">\(x\)</span>, <span class="math inline">\(x(x-1)\)</span>, dan <span class="math inline">\(x(x-1)(x-2)\)</span>.</li><li>Berapa cara membagi 6 buku berbeda ke dalam 3 kotak identik tanpa kotak kosong?</li><li>Hitung <span class="math inline">\(c(5,2)\)</span>.</li><li>Buktikan <span class="math inline">\(c(n,1)=(n-1)!\)</span> dan <span class="math inline">\(c(n,n-1)=\binom n2\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_kc(n,k)=n!\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 20–22: Bilangan Bell</p><ol start="20"><li>Hitung <span class="math inline">\(B_7\)</span> dengan rekurensi.</li><li>Berapa cara menulis <span class="math inline">\(30030\)</span> sebagai hasil kali faktor-faktor lebih dari 1 tanpa memperhatikan urutan?</li><li>Buktikan banyak partisi <span class="math inline">\(\{1,\dots,n\}\)</span> yang tidak memuat dua bilangan berurutan dalam satu blok adalah <span class="math inline">\(B_{n-1}\)</span>.</li></ol></div>

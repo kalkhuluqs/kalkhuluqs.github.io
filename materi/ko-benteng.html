@@ -1,0 +1,62 @@
+<p class="intro">Banyak soal penugasan dengan larangan dapat digambar sebagai soal menaruh benteng pada papan catur yang sebagian petaknya terlarang.</p>
+<h2>Polinom Benteng</h2>
+<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Polinom benteng)</p>
+<p>Untuk papan <span class="math inline">\(B\)</span> (kumpulan petak pada kisi), <span class="math inline">\(r_k(B)\)</span> adalah banyak cara menaruh <span class="math inline">\(k\)</span> benteng yang tidak saling menyerang, dengan <span class="math inline">\(r_0=1\)</span>. <b>Polinom benteng</b> papan itu adalah <span class="math inline">\(R_B(x)=\sum_kr_k(B)\,x^k\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<p>Tentukan polinom benteng papan <span class="math inline">\(2\times2\)</span>, dan papan berbentuk L yang terdiri dari petak <span class="math inline">\((1,1),(1,2),(2,1)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Papan <span class="math inline">\(2\times2\)</span>: <span class="math inline">\(1+4x+2x^2\)</span>. Papan L: <span class="math inline">\(1+3x+x^2\)</span>. ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1</p>
+<p>Untuk papan penuh <span class="math inline">\(m\times n\)</span>, <span class="math inline">\(r_k=\binom mk\binom nk k!\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih <span class="math inline">\(k\)</span> baris dan <span class="math inline">\(k\)</span> kolom, lalu pasangkan baris dengan kolom dalam <span class="math inline">\(k!\)</span> cara.</p>
+</div>
+<h2>Aturan Perhitungan</h2>
+<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Papan yang saling lepas)</p>
+<p>Jika <span class="math inline">\(B_1\)</span> dan <span class="math inline">\(B_2\)</span> tidak berbagi baris maupun kolom, maka <span class="math inline">\(R_{B_1\cup B_2}=R_{B_1}R_{B_2}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Penempatan pada kedua bagian dapat dipilih secara bebas, sehingga <span class="math inline">\(r_k=\sum_ir_i(B_1)\,r_{k-i}(B_2)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3 (Rekurensi penghapusan)</p>
+<p>Untuk petak <span class="math inline">\(s\in B\)</span>,
+<span class="math display">\[R_B(x)=R_{B-s}(x)+x\,R_{B_s}(x),\]</span>
+dengan <span class="math inline">\(B-s\)</span> papan tanpa petak <span class="math inline">\(s\)</span>, dan <span class="math inline">\(B_s\)</span> papan tanpa baris dan kolom petak <span class="math inline">\(s\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pisahkan penempatan menurut ada atau tidaknya benteng pada <span class="math inline">\(s\)</span>.</p>
+</div>
+<h2>Posisi Terlarang</h2>
+<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4</p>
+<p>Banyak cara menaruh <span class="math inline">\(n\)</span> benteng tak saling menyerang pada papan <span class="math inline">\(n\times n\)</span> dengan menghindari petak terlarang <span class="math inline">\(B\)</span> adalah
+<span class="math display">\[N=\sum_{k=0}^n(-1)^kr_k(B)\,(n-k)!.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Terapkan inklusi-eksklusi pada sifat "benteng di baris <span class="math inline">\(i\)</span> berada pada petak terlarang". Menaruh <span class="math inline">\(k\)</span> benteng di petak terlarang dapat dilakukan dengan <span class="math inline">\(r_k\)</span> cara, dan sisanya dengan <span class="math inline">\((n-k)!\)</span> cara.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<p>Turunkan rumus banyak derangemen <span class="math inline">\(D_n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Petak terlarangnya adalah diagonal, sehingga <span class="math inline">\(r_k=\binom nk\)</span>. Jadi
+<span class="math display">\[\begin{aligned}D_n&amp;=\sum_{k=0}^n(-1)^k\binom nk(n-k)!\\&amp;=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.\end{aligned}\]</span>
+Contohnya <span class="math inline">\(D_4=9\)</span> dan <span class="math inline">\(D_5=44\)</span>. ∎</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko05-1.svg" alt="Papan 4 kali 4 dengan enam petak terlarang"><figcaption>Petak gelap terlarang; kedua kelompoknya tidak berbagi baris maupun kolom.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Empat orang A, B, C, D mengisi pekerjaan 1 sampai 4. A menolak 1 dan 2, B menolak 2, C menolak 3 dan 4, D menolak 4. Berapa penugasan yang mungkin?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Papan terlarang terdiri dari dua bentuk L yang saling lepas, sehingga
+<span class="math display">\[\begin{aligned}R(x)&amp;=(1+3x+x^2)^2\\&amp;=1+6x+11x^2+6x^3+x^4.\end{aligned}\]</span>
+Maka <span class="math inline">\(N=24-36+22-6+1=5\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Polinom Benteng</p><ol start="1"><li>Tentukan polinom benteng papan <span class="math inline">\(1\times n\)</span>.</li><li>Tentukan polinom benteng papan <span class="math inline">\(2\times3\)</span>.</li><li>Tentukan polinom benteng papan <span class="math inline">\(3\times3\)</span>.</li><li>Tentukan polinom benteng <span class="math inline">\(n\)</span> petak pada diagonal.</li><li>Tentukan polinom benteng papan dengan petak <span class="math inline">\((1,1),(1,2),(2,2),(2,3)\)</span>.</li><li>Berapa cara menaruh 8 benteng tak saling menyerang pada papan catur?</li><li>Berapa cara menaruh 3 benteng tak saling menyerang pada papan catur?</li><li>Berapa cara menaruh dua benteng tak saling menyerang hanya pada petak hitam papan catur?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–14: Aturan Perhitungan</p><ol start="9"><li>Gunakan rekurensi penghapusan untuk menghitung polinom benteng papan <span class="math inline">\(2\times2\)</span>.</li><li>Nyatakan <span class="math inline">\(r_2\)</span> suatu papan dengan banyak petak dan banyak pasangan petak yang sebaris atau sekolom.</li><li>Jika <span class="math inline">\(R_{m,n}\)</span> polinom papan penuh, buktikan <span class="math inline">\(R_{m,n}=R_{m-1,n}+nx\,R_{m-1,n-1}\)</span>.</li><li>Buktikan polinom benteng tidak berubah jika baris atau kolom papan dipertukarkan.</li><li>Temukan papan bukan <span class="math inline">\(2\times2\)</span> yang polinom bentengnya sama dengan papan <span class="math inline">\(2\times2\)</span>.</li><li>Berapa banyak matriks 0-1 berukuran <span class="math inline">\(3\times3\)</span> dengan paling banyak satu angka 1 di setiap baris dan kolom?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–22: Derangemen dan Larangan</p><ol start="15"><li>Hitung <span class="math inline">\(D_6\)</span>.</li><li>Buktikan <span class="math inline">\(D_n=(n-1)(D_{n-1}+D_{n-2})\)</span>.</li><li>Buktikan <span class="math inline">\(D_n=nD_{n-1}+(-1)^n\)</span>.</li><li>Lima surat dimasukkan ke lima amplop. Berapa cara agar tepat dua surat benar?</li><li>Berapa banyak permutasi <span class="math inline">\(\pi\)</span> dari <span class="math inline">\(\{1,2,3,4\}\)</span> dengan <span class="math inline">\(\pi(i)\ne i\)</span> untuk setiap <span class="math inline">\(i\)</span> dan <span class="math inline">\(\pi(i)\ne i+1\)</span> untuk <span class="math inline">\(i\le3\)</span>?</li><li>Untuk papan tangga <span class="math inline">\((1,1),(1,2),(2,2),\dots,(n,n)\)</span> dengan <span class="math inline">\(2n-1\)</span> petak, buktikan <span class="math inline">\(r_k=\binom{2n-k}k\)</span>.</li><li>Guru 1 tidak boleh di kelas 1, guru 2 tidak di kelas 2, guru 3 dan 4 tidak di kelas 3 maupun 4. Berapa penugasan empat guru ke empat kelas?</li><li>Buktikan bahwa untuk <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(D_n\)</span> adalah bilangan bulat terdekat dengan <span class="math inline">\(n!/e\)</span>.</li></ol></div>
