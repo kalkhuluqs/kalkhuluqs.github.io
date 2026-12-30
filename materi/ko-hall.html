@@ -1,4 +1,4 @@
-<p class="intro">Setiap panitia ingin mengirim seorang wakil, tetapi satu orang tidak boleh mewakili dua panitia. Kapan hal ini mungkin? Jawabannya adalah teorema Hall. Teorema itu sudah dibuktikan dalam bahasa graf pada Teori Graf; di sini kita membacanya sebagai pernyataan tentang keluarga himpunan dan memetik akibat-akibatnya.</p>
+<p class="intro">Setiap panitia ingin mengirim seorang wakil, tetapi satu orang tidak boleh mewakili dua panitia. Kapan hal ini mungkin, dan ada berapa caranya? Bab ini menjawab yang pertama dengan teorema Hall, yang sudah dibuktikan dalam bahasa graf pada Teori Graf, dan yang kedua dengan permanen matriks. Sesudah itu dua gagasan yang berkerabat dibahas: teorema Dilworth pada himpunan terurut, serta penjodohan stabil ketika setiap pihak mempunyai pilihan.</p>
 <h2>Sistem Wakil Berbeda</h2>
 <div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Sistem wakil berbeda)</p>
 <p><b>Sistem wakil berbeda</b> (SWB) dari keluarga himpunan <span class="math inline">\(A_1,\dots,A_n\)</span> adalah unsur-unsur berbeda <span class="math inline">\(a_1,\dots,a_n\)</span> dengan <span class="math inline">\(a_i\in A_i\)</span>.</p>
@@ -41,32 +41,195 @@
 <p>Sedikitnya <span class="math inline">\(3!=6\)</span>. ∎</p>
 </details>
 </div>
-<h2>Teorema Birkhoff</h2>
-<p>Penerapan yang tidak terduga muncul pada matriks.</p>
-<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3 (Matriks stokastik ganda)</p>
-<p>Matriks tak negatif <span class="math inline">\(n\times n\)</span> disebut <b>stokastik ganda</b> jika setiap jumlah baris dan jumlah kolomnya 1.</p>
+<h2>Permanen Matriks</h2>
+<p>Teorema <a class="xr" href="#ko-hall/teorema-6-3" title="Teorema 6.3, Kombinatorika, Bab 6: Sistem Wakil Berbeda dan Penjodohan Stabil">Marshall Hall</a> hanya memberi batas bawah. Untuk menghitung banyaknya dengan tepat, keluarga himpunan itu disusun menjadi matriks.</p>
+<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3 (Permanen)</p>
+<p><b>Permanen</b> matriks <span class="math inline">\(A=(a_{ij})\)</span> berukuran <span class="math inline">\(n\times n\)</span> adalah
+<span class="math display">\[\operatorname{per}A=\sum_{\sigma\in S_n}\prod_{i=1}^{n}a_{i\sigma(i)}.\]</span></p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
+<p>Hitung permanen <span class="math inline">\(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span> dan permanen matriks <span class="math inline">\(J_3\)</span> berukuran <span class="math inline">\(3\times3\)</span> yang semua entrinya <span class="math inline">\(1\)</span>, lalu bandingkan dengan determinannya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Permanennya <span class="math inline">\(ad+bc\)</span>, sedangkan determinannya <span class="math inline">\(ad-bc\)</span>. Untuk <span class="math inline">\(J_3\)</span> setiap suku bernilai <span class="math inline">\(1\)</span>, sehingga <span class="math inline">\(\operatorname{per}J_3=3!=6\)</span>, padahal <span class="math inline">\(\det J_3=0\)</span>. ∎</p>
+</details>
+</div>
+<p>Rumusnya sama dengan rumus determinan tanpa tanda. Justru karena semua suku dijumlahkan, permanen cocok untuk mencacah.</p>
+<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Permanen menghitung sistem wakil)</p>
+<p>Misalkan <span class="math inline">\(A_1,\dots,A_n\subseteq\{1,\dots,n\}\)</span> dan <span class="math inline">\(M\)</span> matriks 0-1 dengan <span class="math inline">\(m_{ij}=1\)</span> tepat ketika <span class="math inline">\(j\in A_i\)</span>. Maka banyak sistem wakil berbeda keluarga itu sama dengan <span class="math inline">\(\operatorname{per}M\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Suku untuk <span class="math inline">\(\sigma\)</span> bernilai <span class="math inline">\(1\)</span> tepat ketika <span class="math inline">\(\sigma(i)\in A_i\)</span> untuk setiap <span class="math inline">\(i\)</span>. Karena <span class="math inline">\(\sigma\)</span> permutasi, wakil-wakil <span class="math inline">\(\sigma(1),\dots,\sigma(n)\)</span> berbeda. Suku lainnya bernilai <span class="math inline">\(0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
+<p>Berapa banyak SWB dari <span class="math inline">\(A_1=\{1,2\}\)</span>, <span class="math inline">\(A_2=\{2,3\}\)</span>, <span class="math inline">\(A_3=\{1,3\}\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\operatorname{per}\begin{pmatrix}1&amp;1&amp;0\\0&amp;1&amp;1\\1&amp;0&amp;1\end{pmatrix}=1+1=2.\]</span>
+Kedua sistem wakil itu adalah <span class="math inline">\((1,2,3)\)</span> dan <span class="math inline">\((2,3,1)\)</span>. ∎</p>
+</details>
+</div>
+<p>Dalam bahasa <a href="#ko-benteng">Polinom Benteng</a>, <span class="math inline">\(\operatorname{per}M\)</span> adalah banyak cara menaruh <span class="math inline">\(n\)</span> benteng tak saling menyerang pada petak bernilai <span class="math inline">\(1\)</span>. Sebagian sifat determinan tetap berlaku, sebagian tidak.</p>
+<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5 (Sifat permanen)</p>
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n\times n\)</span>:</p><ol><li><span class="math inline">\(\operatorname{per}A^{T}=\operatorname{per}A\)</span>.</li><li>Permanen tidak berubah jika baris atau kolom dipertukarkan.</li><li>Permanen linear terhadap setiap baris; khususnya, mengalikan satu baris dengan <span class="math inline">\(c\)</span> mengalikan permanen dengan <span class="math inline">\(c\)</span>.</li><li>Berlaku ekspansi baris <span class="math inline">\(\operatorname{per}A=\sum_{j=1}^{n}a_{ij}\operatorname{per}A(i\,|\,j)\)</span>, dengan <span class="math inline">\(A(i\,|\,j)\)</span> matriks <span class="math inline">\(A\)</span> tanpa baris <span class="math inline">\(i\)</span> dan kolom <span class="math inline">\(j\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap suku mengambil tepat satu entri dari setiap baris dan setiap kolom, sehingga tiga sifat pertama langsung dari definisi. Untuk sifat keempat, kelompokkan suku-suku menurut nilai <span class="math inline">\(j=\sigma(i)\)</span>.</p>
+</div>
+<p>Yang <b>tidak</b> berlaku: menambahkan kelipatan satu baris ke baris lain dapat mengubah permanen, dan pada umumnya <span class="math inline">\(\operatorname{per}(AB)\ne\operatorname{per}A\cdot\operatorname{per}B\)</span>. Karena itu eliminasi Gauss tidak dapat dipakai, dan permanen matriks besar jauh lebih sukar dihitung daripada determinannya.</p>
+<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
+<p>Hitung <span class="math inline">\(\operatorname{per}\begin{pmatrix}1&amp;1&amp;0\\1&amp;1&amp;1\\0&amp;1&amp;1\end{pmatrix}\)</span> dengan ekspansi baris pertama.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan matriks itu <span class="math inline">\(A\)</span>. Maka
+<span class="math display">\[\begin{aligned}\operatorname{per}A&amp;=1\cdot\operatorname{per}\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\\&amp;\quad+1\cdot\operatorname{per}\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}+0\\&amp;=2+1=3.\end{aligned}\]</span>
+∎</p>
+</details>
+</div>
+<p>Kapan permanen bernilai nol? Teorema Hall menjawabnya dalam bentuk yang dapat dilihat langsung pada matriks.</p>
+<div class="box thm"><p class="lb" id="teorema-6-6">Teorema 6.6 (Frobenius–König)</p>
+<p>Misalkan <span class="math inline">\(A\)</span> matriks tak negatif <span class="math inline">\(n\times n\)</span>. Maka <span class="math inline">\(\operatorname{per}A=0\)</span> jika dan hanya jika <span class="math inline">\(A\)</span> memiliki submatriks nol berukuran <span class="math inline">\(r\times s\)</span> dengan <span class="math inline">\(r+s=n+1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_i=\{j: a_{ij}&gt;0\}\)</span>. Karena tidak ada entri negatif, <span class="math inline">\(\operatorname{per}A=0\)</span> tepat ketika keluarga itu tidak mempunyai SWB. Menurut <a class="xr" href="#ko-hall/teorema-6-1" title="Teorema 6.1, Kombinatorika, Bab 6: Sistem Wakil Berbeda dan Penjodohan Stabil">Teorema 6.1</a> hal ini terjadi tepat ketika ada <span class="math inline">\(r\)</span> himpunan yang gabungannya beranggota paling banyak <span class="math inline">\(r-1\)</span>, yaitu ada <span class="math inline">\(r\)</span> baris yang seluruhnya nol pada sedikitnya <span class="math inline">\(n-r+1\)</span> kolom yang sama.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
+<p>Tanpa menghitung suku-sukunya, tunjukkan bahwa permanen matriks dengan baris <span class="math inline">\(1100\)</span>, <span class="math inline">\(1000\)</span>, <span class="math inline">\(1100\)</span>, <span class="math inline">\(1111\)</span> bernilai nol.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Baris 1, 2, dan 3 bernilai nol pada kolom 3 dan 4. Jadi ada submatriks nol <span class="math inline">\(3\times2\)</span>, dengan <span class="math inline">\(3+2=5=n+1\)</span>. ∎</p>
+</details>
+</div>
+<p>Jika permanennya tidak nol, seberapa besar nilainya? Untuk matriks 0-1 tersedia batas atas yang tajam; buktinya berada di luar cakupan bab ini.</p>
+<div class="box thm"><p class="lb" id="teorema-6-7">Teorema 6.7 (Brègman, 1973)</p>
+<p>Jika <span class="math inline">\(A\)</span> matriks 0-1 <span class="math inline">\(n\times n\)</span> dan baris ke-<span class="math inline">\(i\)</span> memuat <span class="math inline">\(r_i\ge1\)</span> angka <span class="math inline">\(1\)</span>, maka
+<span class="math display">\[\operatorname{per}A\le\prod_{i=1}^{n}(r_i!)^{1/r_i}.\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-7">Contoh 6.7</p>
+<p>Matriks 0-1 berukuran <span class="math inline">\(6\times6\)</span> mempunyai tiga angka <span class="math inline">\(1\)</span> di setiap baris dan memenuhi syarat Hall. Di antara berapa permanennya berada?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Teorema <a class="xr" href="#ko-hall/teorema-6-3" title="Teorema 6.3, Kombinatorika, Bab 6: Sistem Wakil Berbeda dan Penjodohan Stabil">Marshall Hall</a> memberi <span class="math inline">\(\operatorname{per}A\ge3!=6\)</span>, dan teorema Brègman memberi <span class="math inline">\(\operatorname{per}A\le(3!)^{6/3}=36\)</span>. Batas atas tercapai pada matriks blok diagonal yang terdiri atas dua <span class="math inline">\(J_3\)</span>. ∎</p>
+</details>
+</div>
+<h2>Teorema Birkhoff</h2>
+<p>Penerapan yang tidak terduga muncul pada matriks.</p>
+<div class="box def"><p class="lb" id="definisi-6-4">Definisi 6.4 (Matriks stokastik ganda)</p>
+<p>Matriks tak negatif <span class="math inline">\(n\times n\)</span> disebut <b>stokastik ganda</b> jika setiap jumlah baris dan jumlah kolomnya 1.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-8">Contoh 6.8</p>
 <p>Manakah yang stokastik ganda: <span class="math inline">\(M=\begin{pmatrix}1/3&amp;2/3&amp;0\\2/3&amp;0&amp;1/3\\0&amp;1/3&amp;2/3\end{pmatrix}\)</span> dan <span class="math inline">\(N=\begin{pmatrix}0{,}5&amp;0{,}5\\1&amp;0\end{pmatrix}\)</span>?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Setiap baris dan kolom <span class="math inline">\(M\)</span> berjumlah <span class="math inline">\(1\)</span>, jadi <span class="math inline">\(M\)</span> stokastik ganda. Baris <span class="math inline">\(N\)</span> berjumlah <span class="math inline">\(1\)</span>, tetapi kolom pertamanya berjumlah <span class="math inline">\(1{,}5\)</span>, jadi <span class="math inline">\(N\)</span> tidak. ∎</p>
 </details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Birkhoff-von Neumann)</p>
+<div class="box thm"><p class="lb" id="teorema-6-8">Teorema 6.8 (Birkhoff-von Neumann)</p>
 <p>Setiap matriks stokastik ganda adalah kombinasi konveks dari matriks-matriks permutasi.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_i\)</span> himpunan kolom dengan entri positif pada baris <span class="math inline">\(i\)</span>. Jumlah <span class="math inline">\(k\)</span> baris adalah <span class="math inline">\(k\)</span> dan seluruhnya berada pada kolom di gabungan <span class="math inline">\(A_i\)</span>, sehingga gabungan itu beranggota sedikitnya <span class="math inline">\(k\)</span>. Menurut <a class="xr" href="#ko-hall/teorema-6-1" title="Teorema 6.1, Kombinatorika, Bab 6: Sistem Wakil Berbeda">Teorema 6.1</a> ada matriks permutasi <span class="math inline">\(P\)</span> pada entri positif. Kurangkan <span class="math inline">\(\lambda P\)</span>, dengan <span class="math inline">\(\lambda\)</span> entri terkecil pada posisi tersebut. Jika <span class="math inline">\(\lambda&lt;1\)</span>, sisanya dibagi <span class="math inline">\(1-\lambda\)</span> stokastik ganda dengan lebih sedikit entri positif. Lanjutkan dengan induksi.</p>
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_i\)</span> himpunan kolom dengan entri positif pada baris <span class="math inline">\(i\)</span>. Jumlah <span class="math inline">\(k\)</span> baris adalah <span class="math inline">\(k\)</span> dan seluruhnya berada pada kolom di gabungan <span class="math inline">\(A_i\)</span>, sehingga gabungan itu beranggota sedikitnya <span class="math inline">\(k\)</span>. Menurut <a class="xr" href="#ko-hall/teorema-6-1" title="Teorema 6.1, Kombinatorika, Bab 6: Sistem Wakil Berbeda dan Penjodohan Stabil">Teorema 6.1</a> ada matriks permutasi <span class="math inline">\(P\)</span> pada entri positif. Kurangkan <span class="math inline">\(\lambda P\)</span>, dengan <span class="math inline">\(\lambda\)</span> entri terkecil pada posisi tersebut. Jika <span class="math inline">\(\lambda&lt;1\)</span>, sisanya dibagi <span class="math inline">\(1-\lambda\)</span> stokastik ganda dengan lebih sedikit entri positif. Lanjutkan dengan induksi.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
+<div class="box ex"><p class="lb" id="contoh-6-9">Contoh 6.9</p>
 <p>Uraikan <span class="math inline">\(\begin{pmatrix}0{,}5&amp;0{,}5\\0{,}5&amp;0{,}5\end{pmatrix}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Matriks itu sama dengan <span class="math inline">\(\tfrac12I+\tfrac12J\)</span>, dengan <span class="math inline">\(I\)</span> identitas dan <span class="math inline">\(J\)</span> matriks permutasi yang menukar dua unsur. ∎</p>
 </details>
 </div>
-<p>Teorema Hall juga menjadi kunci <a class="xr" href="#ko-persegi-latin" title="Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">bab berikutnya</a>: ia menjamin bahwa tabel simbol yang baru terisi sebagian selalu dapat diteruskan.</p>
+<p>Untuk matriks stokastik ganda, permanennya tidak pernah nol, bahkan dibatasi dari bawah. Batas ini diduga oleh van der Waerden pada 1926 dan baru terbukti lebih dari setengah abad kemudian; buktinya tidak diberikan di sini.</p>
+<div class="box thm"><p class="lb" id="teorema-6-9">Teorema 6.9 (Egorychev–Falikman, 1981)</p>
+<p>Jika <span class="math inline">\(A\)</span> stokastik ganda berukuran <span class="math inline">\(n\times n\)</span>, maka <span class="math inline">\(\operatorname{per}A\ge n!/n^n\)</span>, dengan kesamaan tepat ketika semua entri <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(1/n\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-10">Contoh 6.10</p>
+<p>Periksa batas tersebut untuk <span class="math inline">\(n=2\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Matriks stokastik ganda <span class="math inline">\(2\times2\)</span> berbentuk <span class="math inline">\(\begin{pmatrix}t&amp;1-t\\1-t&amp;t\end{pmatrix}\)</span> dengan <span class="math inline">\(0\le t\le1\)</span>. Permanennya <span class="math inline">\(t^2+(1-t)^2\ge\tfrac12=2!/2^2\)</span>, dengan kesamaan tepat ketika <span class="math inline">\(t=\tfrac12\)</span>. ∎</p>
+</details>
+</div>
+<h2>Rantai, Antirantai, dan Teorema Dilworth</h2>
+<p>Teorema Hall menyamakan sebuah keberadaan dengan tidak adanya halangan. Pola serupa, yaitu suatu minimum yang sama dengan suatu maksimum, muncul pada himpunan terurut parsial. Pengertian urutan parsial, rantai, antirantai, dan diagram Hasse sudah dibahas pada <a href="#dd-terurut">Dasar-Dasar Matematika</a>.</p>
+<div class="box def"><p class="lb" id="definisi-6-5">Definisi 6.5 (Lebar, tinggi, dan dekomposisi rantai)</p>
+<p>Misalkan <span class="math inline">\(P\)</span> himpunan terurut parsial berhingga. <b>Lebar</b> <span class="math inline">\(P\)</span> adalah ukuran antirantai terbesar, <b>tinggi</b> <span class="math inline">\(P\)</span> adalah ukuran rantai terpanjang, dan <b>dekomposisi rantai</b> adalah partisi <span class="math inline">\(P\)</span> menjadi rantai-rantai.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-11">Contoh 6.11</p>
+<p>Tentukan tinggi, lebar, dan sebuah dekomposisi rantai minimum untuk pembagi positif <span class="math inline">\(12\)</span> dengan urutan keterbagian.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Rantai <span class="math inline">\(1,2,4,12\)</span> menunjukkan tingginya <span class="math inline">\(4\)</span>. Antirantai terbesar beranggota <span class="math inline">\(2\)</span>, misalnya <span class="math inline">\(\{2,3\}\)</span>, jadi lebarnya <span class="math inline">\(2\)</span>. Salah satu dekomposisinya adalah <span class="math inline">\(\{1,2,4,12\}\)</span> dan <span class="math inline">\(\{3,6\}\)</span>. ∎</p>
+</details>
+</div>
+<p>Sebuah rantai dan sebuah antirantai berpotongan paling banyak di satu unsur. Karena itu banyak antirantai yang diperlukan untuk menutup <span class="math inline">\(P\)</span> tidak kurang dari tingginya, dan banyak rantai tidak kurang dari lebarnya. Kedua batas itu selalu tercapai.</p>
+<div class="box thm"><p class="lb" id="teorema-6-10">Teorema 6.10 (Mirsky, 1971)</p>
+<p>Pada himpunan terurut parsial berhingga, banyak antirantai minimum dalam suatu partisi <span class="math inline">\(P\)</span> sama dengan tinggi <span class="math inline">\(P\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(h\)</span> tinggi <span class="math inline">\(P\)</span> dan <span class="math inline">\(h(x)\)</span> panjang rantai terpanjang yang berakhir di <span class="math inline">\(x\)</span>. Jika <span class="math inline">\(x&lt;y\)</span>, maka <span class="math inline">\(h(x)&lt;h(y)\)</span>. Jadi unsur-unsur dengan nilai <span class="math inline">\(h(x)\)</span> yang sama membentuk antirantai, dan diperoleh <span class="math inline">\(h\)</span> antirantai. Kurang dari <span class="math inline">\(h\)</span> tidak mungkin, karena unsur-unsur rantai terpanjang harus berada di antirantai yang berlainan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-12">Contoh 6.12</p>
+<p>Buktikan dengan teorema Mirsky bahwa setiap barisan <span class="math inline">\(n^2+1\)</span> bilangan real berbeda memuat subbarisan naik atau turun sepanjang <span class="math inline">\(n+1\)</span>. Bukti lain, lewat prinsip sarang merpati, ada pada <a href="#md-sarang/teorema-4-3">teorema Erdős–Szekeres</a>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada himpunan indeks, tetapkan <span class="math inline">\(i\prec j\)</span> jika <span class="math inline">\(i&lt;j\)</span> dan <span class="math inline">\(a_i&lt;a_j\)</span>. Rantai adalah subbarisan naik, sedangkan antirantai adalah subbarisan turun. Jika tidak ada subbarisan naik sepanjang <span class="math inline">\(n+1\)</span>, tingginya paling banyak <span class="math inline">\(n\)</span>, sehingga indeks terbagi ke dalam paling banyak <span class="math inline">\(n\)</span> antirantai. Karena <span class="math inline">\(n\cdot n&lt;n^2+1\)</span>, salah satunya memuat sedikitnya <span class="math inline">\(n+1\)</span> indeks. ∎</p>
+</details>
+</div>
+<p>Pernyataan dualnya lebih dalam, dan di sinilah penjodohan kembali bekerja.</p>
+<div class="box thm"><p class="lb" id="teorema-6-11">Teorema 6.11 (Dilworth, 1950)</p>
+<p>Pada himpunan terurut parsial berhingga, banyak rantai minimum dalam suatu dekomposisi <span class="math inline">\(P\)</span> sama dengan lebar <span class="math inline">\(P\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Banyak rantai tidak kurang dari lebar, seperti dijelaskan di atas. Untuk arah sebaliknya, buat graf bipartit dari dua salinan <span class="math inline">\(P\)</span>: titik <span class="math inline">\(x'\)</span> bertetangga dengan <span class="math inline">\(y''\)</span> jika <span class="math inline">\(x&lt;y\)</span>. Pada suatu penjodohan <span class="math inline">\(M\)</span>, baca sisi <span class="math inline">\(x'y''\)</span> sebagai "sesudah <span class="math inline">\(x\)</span> datang <span class="math inline">\(y\)</span>". Setiap unsur mempunyai paling banyak satu penerus dan satu pendahulu, sehingga <span class="math inline">\(P\)</span> terurai menjadi <span class="math inline">\(\lvert P\rvert-\lvert M\rvert\)</span> rantai. Ambil <span class="math inline">\(M\)</span> maksimum. Menurut <a href="#tg-penjodohan/teorema-8-3">teorema König–Egerváry</a> ada penutup titik <span class="math inline">\(C\)</span> dengan <span class="math inline">\(\lvert C\rvert=\lvert M\rvert\)</span>. Sedikitnya <span class="math inline">\(\lvert P\rvert-\lvert C\rvert\)</span> unsur tidak mempunyai salinan di <span class="math inline">\(C\)</span>. Unsur-unsur itu tidak terbandingkan, sebab jika <span class="math inline">\(x&lt;y\)</span>, sisi <span class="math inline">\(x'y''\)</span> tidak tertutup. Jadi ada antirantai beranggota sedikitnya <span class="math inline">\(\lvert P\rvert-\lvert M\rvert\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko-hasse36.svg" alt="Diagram Hasse pembagi 36 yang terbagi menjadi tiga rantai"><figcaption>Pembagi <span class="math inline">\(36\)</span> terbagi menjadi tiga rantai; <span class="math inline">\(\{4,6,9\}\)</span> antirantai beranggota tiga.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-6-13">Contoh 6.13</p>
+<p>Tentukan lebar himpunan pembagi positif <span class="math inline">\(36\)</span> dan tunjukkan bahwa jawabannya tidak dapat diperbesar.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\{4,6,9\}\)</span> adalah antirantai, jadi lebarnya sedikitnya <span class="math inline">\(3\)</span>. Rantai <span class="math inline">\(\{1,2,4,12,36\}\)</span>, <span class="math inline">\(\{3,6,18\}\)</span>, dan <span class="math inline">\(\{9\}\)</span> menutup kesembilan pembagi, sehingga setiap antirantai beranggota paling banyak <span class="math inline">\(3\)</span>. Jadi lebarnya <span class="math inline">\(3\)</span>. ∎</p>
+</details>
+</div>
+<h2>Penjodohan Stabil</h2>
+<p>Sejauh ini yang dipersoalkan hanyalah boleh atau tidaknya dua unsur dipasangkan. Bagaimana jika setiap pihak mempunyai urutan pilihan? Misalkan <span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span> masing-masing beranggota <span class="math inline">\(n\)</span>, dan setiap orang mengurutkan semua anggota pihak lain tanpa nilai seri. Tulisan <span class="math inline">\(y_1\succ y_2\)</span> berarti <span class="math inline">\(y_1\)</span> lebih disukai.</p>
+<div class="box def"><p class="lb" id="definisi-6-6">Definisi 6.6 (Pasangan pemblokir dan penjodohan stabil)</p>
+<p>Misalkan <span class="math inline">\(M\)</span> penjodohan sempurna antara <span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span>. Pasangan <span class="math inline">\((x,y)\notin M\)</span> disebut <b>pasangan pemblokir</b> jika <span class="math inline">\(x\)</span> lebih menyukai <span class="math inline">\(y\)</span> daripada pasangannya dan <span class="math inline">\(y\)</span> lebih menyukai <span class="math inline">\(x\)</span> daripada pasangannya. Penjodohan <span class="math inline">\(M\)</span> disebut <b>stabil</b> jika tidak mempunyai pasangan pemblokir.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-14">Contoh 6.14</p>
+<p>A dan B sama-sama mempunyai pilihan <span class="math inline">\(x\succ y\)</span>. Keduanya, <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>, mempunyai pilihan <span class="math inline">\(\text{B}\succ\text{A}\)</span>. Manakah yang stabil: <span class="math inline">\(\{\text{A}x,\text{B}y\}\)</span> atau <span class="math inline">\(\{\text{A}y,\text{B}x\}\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pada <span class="math inline">\(\{\text{A}x,\text{B}y\}\)</span>, pasangan <span class="math inline">\((\text{B},x)\)</span> memblokir: B lebih menyukai <span class="math inline">\(x\)</span> dan <span class="math inline">\(x\)</span> lebih menyukai B. Pada <span class="math inline">\(\{\text{A}y,\text{B}x\}\)</span>, hanya A yang ingin pindah, sedangkan <span class="math inline">\(x\)</span> tidak, sehingga penjodohan itu stabil. ∎</p>
+</details>
+</div>
+<p>Penjodohan stabil dapat dicari dengan algoritma <b>Gale–Shapley</b>. Satu pihak, misalnya <span class="math inline">\(X\)</span>, berperan sebagai pelamar. Selama masih ada pelamar tanpa pasangan, ia melamar pilihan tertingginya yang belum pernah menolaknya. Penerima yang masih sendiri menerima untuk sementara; penerima yang sudah berpasangan mempertahankan yang lebih disukainya dan melepas yang lain.</p>
+<div class="box thm"><p class="lb" id="teorema-6-12">Teorema 6.12 (Gale–Shapley, 1962)</p>
+<p>Algoritma tersebut berhenti setelah paling banyak <span class="math inline">\(n^2\)</span> lamaran dan menghasilkan penjodohan sempurna yang stabil. Akibatnya, penjodohan stabil selalu ada.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap pelamar melamar setiap penerima paling banyak sekali, jadi ada paling banyak <span class="math inline">\(n^2\)</span> lamaran. Sekali dilamar, seorang penerima selalu berpasangan dan pasangannya hanya membaik. Jika ada pelamar yang tetap sendiri, ia sudah ditolak semua penerima, sehingga <span class="math inline">\(n\)</span> penerima berpasangan dengan <span class="math inline">\(n\)</span> pelamar lain, padahal hanya ada <span class="math inline">\(n-1\)</span>. Untuk kestabilan, andaikan <span class="math inline">\(x\)</span> lebih menyukai <span class="math inline">\(y\)</span> daripada pasangan akhirnya. Maka <span class="math inline">\(x\)</span> pernah melamar <span class="math inline">\(y\)</span> lalu ditolak atau dilepas demi pelamar yang lebih disukai. Karena pasangan <span class="math inline">\(y\)</span> hanya membaik, <span class="math inline">\(y\)</span> lebih menyukai pasangan akhirnya daripada <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-15">Contoh 6.15</p>
+<p>Jalankan algoritma itu dengan a, b, c sebagai pelamar.</p>
+<div class="scroll"><table><thead><tr><th>Pelamar</th><th>Penerima</th></tr></thead><tbody><tr><td>a: <span class="math inline">\(2\succ1\succ3\)</span></td><td>1: <span class="math inline">\(b\succ a\succ c\)</span></td></tr><tr><td>b: <span class="math inline">\(2\succ3\succ1\)</span></td><td>2: <span class="math inline">\(c\succ a\succ b\)</span></td></tr><tr><td>c: <span class="math inline">\(2\succ1\succ3\)</span></td><td>3: <span class="math inline">\(a\succ b\succ c\)</span></td></tr></tbody></table></div>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>a melamar 2 dan diterima sementara. b melamar 2 dan ditolak, lalu melamar 3 dan diterima. c melamar 2, yang lebih menyukai c, sehingga a dilepas. a melamar 1 dan diterima. Hasilnya <span class="math inline">\(a1\)</span>, <span class="math inline">\(b3\)</span>, <span class="math inline">\(c2\)</span>, dengan lima lamaran. ∎</p>
+</details>
+</div>
+<p>Siapa yang diuntungkan oleh peran sebagai pelamar?</p>
+<div class="box thm"><p class="lb" id="teorema-6-13">Teorema 6.13 (Keunggulan pelamar)</p>
+<p>Pada hasil algoritma Gale–Shapley, setiap pelamar memperoleh pasangan terbaik di antara semua pasangan yang mungkin baginya dalam penjodohan stabil, dan setiap penerima memperoleh yang terburuk.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Sebut <span class="math inline">\(y\)</span> <b>mungkin</b> bagi <span class="math inline">\(x\)</span> jika ada penjodohan stabil yang memasangkan keduanya. Andaikan ada pelamar ditolak oleh penerima yang mungkin baginya, dan tinjau kejadian pertama: <span class="math inline">\(y\)</span> menolak <span class="math inline">\(x\)</span> demi <span class="math inline">\(x'\)</span>. Ambil penjodohan stabil <span class="math inline">\(N\)</span> yang memuat <span class="math inline">\(xy\)</span>, dan misalkan <span class="math inline">\(x'y'\in N\)</span>. Sebelum saat itu <span class="math inline">\(x'\)</span> belum ditolak oleh penerima yang mungkin, jadi ia belum ditolak <span class="math inline">\(y'\)</span>, sehingga <span class="math inline">\(x'\)</span> lebih menyukai <span class="math inline">\(y\)</span> daripada <span class="math inline">\(y'\)</span>. Selain itu <span class="math inline">\(y\)</span> lebih menyukai <span class="math inline">\(x'\)</span> daripada <span class="math inline">\(x\)</span>. Jadi <span class="math inline">\((x',y)\)</span> memblokir <span class="math inline">\(N\)</span>, mustahil. Selanjutnya, misalkan <span class="math inline">\(y\)</span> berpasangan dengan <span class="math inline">\(x\)</span> pada hasil algoritma, tetapi ada penjodohan stabil <span class="math inline">\(N\)</span> yang memberi <span class="math inline">\(y\)</span> pasangan <span class="math inline">\(x_0\)</span> yang kurang disukainya daripada <span class="math inline">\(x\)</span>. Karena <span class="math inline">\(y\)</span> pasangan terbaik yang mungkin bagi <span class="math inline">\(x\)</span>, maka <span class="math inline">\((x,y)\)</span> memblokir <span class="math inline">\(N\)</span>, juga mustahil.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-16">Contoh 6.16</p>
+<p>Jalankan algoritma pada contoh sebelumnya dengan 1, 2, 3 sebagai pelamar, lalu bandingkan hasilnya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>1 melamar b, 2 melamar c, dan 3 melamar a. Ketiganya berbeda sehingga langsung diterima: <span class="math inline">\(a3\)</span>, <span class="math inline">\(b1\)</span>, <span class="math inline">\(c2\)</span>. Dibandingkan hasil sebelumnya, a dan b mendapat pasangan yang lebih rendah, sedangkan 1 dan 3 mendapat pilihan pertamanya. ∎</p>
+</details>
+</div>
+<p>Keadaan berubah jika hanya ada satu kelompok, misalnya pembagian kamar berdua: penjodohan stabil belum tentu ada.</p>
+<div class="box ex"><p class="lb" id="contoh-6-17">Contoh 6.17</p>
+<p>Empat orang dibagi menjadi dua kamar. Pilihan A: <span class="math inline">\(B\succ C\succ D\)</span>; B: <span class="math inline">\(C\succ A\succ D\)</span>; C: <span class="math inline">\(A\succ B\succ D\)</span>; pilihan D sembarang. Tunjukkan bahwa tidak ada pembagian yang stabil.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Siapa pun yang sekamar dengan D akan diinginkan oleh orang yang menempatkannya di urutan pertama. Pada <span class="math inline">\(\{AD,BC\}\)</span>, pasangan <span class="math inline">\((A,C)\)</span> memblokir. Pada <span class="math inline">\(\{BD,AC\}\)</span>, pasangan <span class="math inline">\((A,B)\)</span> memblokir. Pada <span class="math inline">\(\{CD,AB\}\)</span>, pasangan <span class="math inline">\((B,C)\)</span> memblokir. ∎</p>
+</details>
+</div>
+<p>Gagasan penjodohan stabil dipakai pada penerimaan siswa dan penempatan dokter; Shapley dan Roth memperoleh Nobel Ekonomi 2012 atas karya di bidang ini.</p>
+<p>Kembali ke sistem wakil berbeda: teorema Hall juga menjadi kunci <a class="xr" href="#ko-persegi-latin" title="Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">bab berikutnya</a>: ia menjamin bahwa tabel simbol yang baru terisi sebagian selalu dapat diteruskan.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–9: Sistem Wakil Berbeda</p><ol start="1"><li>Carilah sistem wakil berbeda untuk <span class="math inline">\(\{1,2\},\{1,3\},\{2,3\},\{3,4,5\}\)</span>.</li><li>Apakah <span class="math inline">\(\{a,b\},\{a,b\},\{a,c\},\{b,c\},\{c,d,e\}\)</span> mempunyai sistem wakil berbeda?</li><li>Berapa banyak sistem wakil berbeda dari <span class="math inline">\(\{1,2\},\{2,3\},\{3,4\},\{4,1\}\)</span>?</li><li>Berapa banyak sistem wakil berbeda dari <span class="math inline">\(A_i=\{1,\dots,n\}\setminus\{i\}\)</span>?</li><li>Paling banyak berapa himpunan dari <span class="math inline">\(\{1,2\},\{1,2\},\{1,2\},\{3\}\)</span> dapat diberi wakil berbeda?</li><li>Lima pelamar bersedia mengisi: P1 <span class="math inline">\(\{a,b\}\)</span>, P2 <span class="math inline">\(\{a\}\)</span>, P3 <span class="math inline">\(\{b,c,d\}\)</span>, P4 <span class="math inline">\(\{c\}\)</span>, P5 <span class="math inline">\(\{d,e\}\)</span>. Tentukan penugasannya.</li><li>Jika setiap <span class="math inline">\(\lvert A_i\rvert\ge n\)</span> untuk <span class="math inline">\(i=1,\dots,n\)</span>, buktikan ada sistem wakil berbeda.</li><li>Lima himpunan beranggota 3 memenuhi syarat Hall. Berapa banyak sistem wakil yang pasti ada?</li><li>Berikan keluarga tak hingga yang memenuhi syarat Hall tetapi tidak mempunyai sistem wakil berbeda.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 10–13: Penjodohan</p><ol start="10"><li>Setiap <span class="math inline">\(A_i\)</span> beranggota <span class="math inline">\(r\ge1\)</span> dan setiap unsur muncul di tepat <span class="math inline">\(r\)</span> himpunan. Buktikan ada sistem wakil berbeda.</li><li>Buktikan sisi graf bipartit <span class="math inline">\(k\)</span>-reguler dapat dipartisi menjadi <span class="math inline">\(k\)</span> penjodohan sempurna.</li><li>Kartu 52 lembar dibagi menjadi 13 tumpukan berisi 4. Buktikan dapat diambil satu dari tiap tumpukan sehingga semua pangkat muncul.</li><li>Graf bipartit dengan bagian berukuran <span class="math inline">\(n\)</span> dan derajat minimum sedikitnya <span class="math inline">\(n/2\)</span> mempunyai penjodohan sempurna. Buktikan.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 14–22: König dan Birkhoff</p><ol start="14"><li>Untuk matriks dengan baris <span class="math inline">\(1100, 1000, 1000, 0111\)</span>, tentukan banyak angka 1 bebas maksimum dan penutup garis minimum.</li><li>Buktikan teorema Hall dari teorema König.</li><li>Matriks 0-1 berukuran <span class="math inline">\(n\times n\)</span> memuat lebih dari <span class="math inline">\((k-1)n\)</span> angka 1. Buktikan ada <span class="math inline">\(k\)</span> angka 1 yang saling bebas.</li><li>Uraikan matriks <span class="math inline">\(3\times3\)</span> yang semua entrinya <span class="math inline">\(\frac13\)</span> sebagai kombinasi konveks matriks permutasi.</li><li>Uraikan matriks berbaris <span class="math inline">\((\frac12,\frac12,0)\)</span>, <span class="math inline">\((\frac14,\frac14,\frac12)\)</span>, <span class="math inline">\((\frac14,\frac14,\frac12)\)</span>.</li><li>Buktikan hasil kali dua matriks stokastik ganda juga stokastik ganda.</li><li>Matriks bulat tak negatif mempunyai semua jumlah baris dan kolom <span class="math inline">\(k\)</span>. Buktikan ia jumlah <span class="math inline">\(k\)</span> matriks permutasi.</li><li>Buktikan setiap matriks stokastik ganda mempunyai permutasi <span class="math inline">\(\sigma\)</span> dengan semua <span class="math inline">\(a_{i\sigma(i)}&gt;0\)</span>.</li><li>Tunjukkan bahwa uraian Birkhoff suatu matriks tidak harus tunggal.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 23–28: Permanen Matriks</p><ol start="23"><li>Hitung <span class="math inline">\(\operatorname{per}J_4\)</span> dan <span class="math inline">\(\operatorname{per}I_4\)</span>.</li><li>Matriks <span class="math inline">\(n\times n\)</span> mempunyai <span class="math inline">\(m_{ij}=1\)</span> jika <span class="math inline">\(\lvert i-j\rvert\le1\)</span> dan <span class="math inline">\(0\)</span> selainnya. Buktikan permanennya bilangan Fibonacci.</li><li>Buktikan <span class="math inline">\(\operatorname{per}(cA)=c^n\operatorname{per}A\)</span>.</li><li>Berikan matriks <span class="math inline">\(2\times2\)</span> <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> dengan <span class="math inline">\(\operatorname{per}(AB)\ne\operatorname{per}A\cdot\operatorname{per}B\)</span>.</li><li>Berapa banyak angka nol paling sedikit pada matriks 0-1 <span class="math inline">\(n\times n\)</span> yang permanennya nol?</li><li>Untuk matriks 0-1 <span class="math inline">\(8\times8\)</span> dengan empat angka <span class="math inline">\(1\)</span> di setiap baris, tentukan batas atas Brègman.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 29–33: Rantai dan Antirantai</p><ol start="29"><li>Tentukan tinggi, lebar, dan dekomposisi rantai minimum pembagi positif <span class="math inline">\(60\)</span>.</li><li>Partisikan semua himpunan bagian <span class="math inline">\(\{1,2,3,4\}\)</span>, terurut dengan inklusi, menjadi enam rantai.</li><li>Buktikan himpunan terurut dengan sedikitnya <span class="math inline">\(ab+1\)</span> unsur memuat rantai beranggota <span class="math inline">\(a+1\)</span> atau antirantai beranggota <span class="math inline">\(b+1\)</span>.</li><li>Turunkan teorema Hall dari teorema Dilworth.</li><li>Tentukan subbarisan naik terpanjang dan subbarisan turun terpanjang dari <span class="math inline">\(3,8,1,9,4,10,2,7,5,6\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 34–39: Penjodohan Stabil</p><ol start="34"><li>Jalankan algoritma Gale–Shapley untuk pelamar a: <span class="math inline">\(3\succ1\succ2\succ4\)</span>; b: <span class="math inline">\(1\succ2\succ4\succ3\)</span>; c: <span class="math inline">\(2\succ1\succ4\succ3\)</span>; d: <span class="math inline">\(1\succ2\succ4\succ3\)</span>, dengan penerima 1: <span class="math inline">\(c\succ d\succ b\succ a\)</span>; 2: <span class="math inline">\(a\succ d\succ b\succ c\)</span>; 3: <span class="math inline">\(b\succ c\succ d\succ a\)</span>; 4: <span class="math inline">\(c\succ a\succ d\succ b\)</span>.</li><li>Pada data soal sebelumnya, jadikan 1, 2, 3, 4 sebagai pelamar dan bandingkan hasilnya.</li><li>Berikan contoh untuk <span class="math inline">\(n=2\)</span> yang mempunyai dua penjodohan stabil.</li><li>Jika <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> saling menempatkan di urutan pertama, buktikan setiap penjodohan stabil memasangkan keduanya.</li><li>Jika semua penerima mempunyai urutan pilihan yang sama, buktikan penjodohan stabil tunggal.</li><li>Buktikan paling banyak satu pelamar memperoleh pilihan terakhirnya pada algoritma Gale–Shapley.</li></ol></div>
