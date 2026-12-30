@@ -2193,7 +2193,7 @@ function SOLVER(){
     toc.innerHTML='';
     const hs=[...art.querySelectorAll('h2')];
     hs.forEach((h,i)=>{if(!h.id) h.id='s-'+(i+1)});
-    hs.forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=h.textContent;
+    hs.forEach(h=>{const b=document.createElement('button');b.type='button';const k=h.cloneNode(true); k.querySelectorAll('a').forEach(a=>a.replaceWith(...a.childNodes)); b.innerHTML=k.innerHTML;
       b.addEventListener('click',()=>h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));toc.appendChild(b)});
     toc.hidden=hs.length<2;
     if(want){const el=document.getElementById(want); want=null;
