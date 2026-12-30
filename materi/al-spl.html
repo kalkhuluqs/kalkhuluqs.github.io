@@ -33,7 +33,12 @@ dengan <span class="math inline">\(a_1,\dots,a_n\)</span> dan <span class="math 
 </ul>
 </details>
 </div>
-<p>Sistem yang memiliki paling sedikit satu penyelesaian disebut <b>konsisten</b>, dan sistem yang tidak memiliki penyelesaian disebut <b>tak konsisten</b>. Teorema ini dibuktikan pada <a class="xr" href="#al-invers" title="Aljabar Linear Elementer, Bab 3: Invers Matriks">bab Invers Matriks</a>.</p>
+<div class="box pf-b">
+<p><i>Bukti.</i> Cukup ditunjukkan bahwa dua penyelesaian berbeda selalu melahirkan tak hingga banyak penyelesaian. Misalkan <span class="math inline">\((s_1,\dots,s_n)\)</span> dan <span class="math inline">\((t_1,\dots,t_n)\)</span> penyelesaian yang berbeda, dan ambil <span class="math inline">\(x_i=s_i+k(s_i-t_i)\)</span> untuk sebarang bilangan real <span class="math inline">\(k\)</span>. Pada setiap persamaan <span class="math inline">\(a_1x_1+\dots+a_nx_n=b\)</span> berlaku
+<span class="math display">\[\begin{aligned}\sum a_ix_i&amp;=\sum a_is_i+k\Bigl(\sum a_is_i-\sum a_it_i\Bigr)\\&amp;=b+k(b-b)=b.\end{aligned}\]</span>
+Jadi <span class="math inline">\((x_1,\dots,x_n)\)</span> penyelesaian untuk setiap <span class="math inline">\(k\)</span>, dan karena <span class="math inline">\(s_i\neq t_i\)</span> untuk suatu <span class="math inline">\(i\)</span>, nilai <span class="math inline">\(k\)</span> yang berbeda memberi penyelesaian yang berbeda.</p>
+</div>
+<p>Sistem yang memiliki paling sedikit satu penyelesaian disebut <b>konsisten</b>, dan sistem yang tidak memiliki penyelesaian disebut <b>tak konsisten</b>.</p>
 <p>Sistem <span class="math inline">\(m\)</span> persamaan dalam <span class="math inline">\(n\)</span> peubah dapat diringkas dengan <b>matriks yang diperbesar</b>, yaitu tabel koefisien dan konstanta. Sistem
 <span class="math display">\[\begin{aligned}x_1+2x_2-x_3&amp;=2\\2x_1+5x_2+x_3&amp;=15\\-x_1+x_2+4x_3&amp;=13\end{aligned}\qquad\text{ditulis}\qquad\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;2\\2&amp;5&amp;1&amp;15\\-1&amp;1&amp;4&amp;13\end{array}\right].\]</span></p>
 <p>Ada tiga <b>operasi baris elementer</b> yang tidak mengubah himpunan penyelesaian sistem:</p>
@@ -62,17 +67,13 @@ dengan <span class="math inline">\(a_1,\dots,a_n\)</span> dan <span class="math 
 </details>
 </div>
 <h2>Eliminasi Gauss dan Gauss–Jordan</h2>
-<p class="lead">Setiap matriks dapat direduksi menjadi bentuk eselon baris, dan dari bentuk itu penyelesaian sistem langsung terbaca.</p>
 <h3>Metode Eliminasi Gauss dan Gauss-Jordan</h3>
 <figure class="tzf"><img class="tz" width="652" src="fig/pal01-012.svg" alt="Ilustrasi" loading="lazy"></figure>
 <ul>
 <li><p>Jalur atas disebut metode <strong>eliminasi Gauss</strong>.</p></li>
 <li><p>Jalur bawah disebut metode <strong>eliminasi Gauss-Jordan</strong>.</p></li>
 </ul>
-<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Bentuk eselon baris)</p>
-<p>Matriks berada dalam <b>bentuk eselon baris</b> jika</p><ol><li>baris yang seluruhnya nol (jika ada) terletak di bagian bawah;</li><li>pada setiap baris tak nol, entri tak nol pertama adalah 1, yang disebut <b>satu utama</b>;</li><li>satu utama pada baris yang lebih bawah terletak lebih ke kanan daripada satu utama pada baris di atasnya.</li></ol>
-<p>Jika selain itu setiap kolom yang memuat satu utama bernilai nol di semua entri lainnya, matriks itu berada dalam <b>bentuk eselon baris tereduksi</b>.</p>
-</div>
+<p class="lead">Setiap matriks dapat direduksi menjadi bentuk eselon baris, dan dari bentuk itu penyelesaian sistem langsung terbaca.</p>
 <h3>Bentuk Eselon</h3>
 <ul>
 <li><p><strong>Bentuk eselon baris tereduksi</strong> <span class="math display">\[\left(\begin{array}{rrrr} 1&amp;0&amp;0&amp;4\\ 0&amp;1&amp;0&amp;7\\ 0&amp;0&amp;1&amp;-1\end{array}\right),\quad
@@ -164,6 +165,10 @@ dengan <span class="math inline">\(a_1,\dots,a_n\)</span> dan <span class="math 
 <li><p>Prosedur sampai langkah 6 menghasilkan bentuk eselon baris tereduksi dan disebut <strong>metode eliminasi Gauss-Jordan</strong>. Solusi SPL dapat dibaca langsung.</p></li>
 <li><p>Langkah 1–5 disebut <em>fase maju</em> (membuat nol di bawah <span class="math inline">\(1\)</span> utama), sedangkan langkah 6 disebut <em>fase mundur</em> (membuat nol di atas <span class="math inline">\(1\)</span> utama).</p></li>
 </ul>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Bentuk eselon baris)</p>
+<p>Matriks berada dalam <b>bentuk eselon baris</b> jika</p><ol><li>baris yang seluruhnya nol (jika ada) terletak di bagian bawah;</li><li>pada setiap baris tak nol, entri tak nol pertama adalah 1, yang disebut <b>satu utama</b>;</li><li>satu utama pada baris yang lebih bawah terletak lebih ke kanan daripada satu utama pada baris di atasnya.</li></ol>
+<p>Jika selain itu setiap kolom yang memuat satu utama bernilai nol di semua entri lainnya, matriks itu berada dalam <b>bentuk eselon baris tereduksi</b>.</p>
+</div>
 <p>Peubah yang bersesuaian dengan kolom satu utama disebut <b>peubah utama</b>, dan peubah lainnya disebut <b>peubah bebas</b>. Jika sistem konsisten, peubah bebas dapat diberi nilai sebarang (parameter), dan peubah utama dinyatakan dengan parameter tersebut.</p>
 <div class="box ex"><p class="lb" id="contoh-1-5">Contoh 1.5</p>
 <p>Selesaikan SPL <span class="math inline patah">\(\;x_1+x_2+x_3=2,\allowbreak \;\; 2x_1+3x_2+x_3=3,\allowbreak \;\; x_1-x_2-2x_3=-6\)</span>.</p>
@@ -365,11 +370,11 @@ untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class
 <div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Teorema peubah bebas sistem homogen)</p>
 <p>Jika sistem homogen dengan <span class="math inline">\(n\)</span> peubah memiliki bentuk eselon baris tereduksi dengan <span class="math inline">\(r\)</span> baris tak nol, maka sistem itu memiliki <span class="math inline">\(n-r\)</span> peubah bebas.</p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap baris tak nol memuat tepat satu 1 utama, dan 1 utama pada baris yang berbeda berada di kolom yang berbeda. Ruas kanan sistem homogen seluruhnya nol, sehingga tidak pernah memuat 1 utama. Jadi ada tepat <span class="math inline">\(r\)</span> peubah utama, dan <span class="math inline">\(n-r\)</span> peubah sisanya adalah peubah bebas.</p>
+</div>
 <div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Sistem homogen dengan lebih banyak peubah)</p>
 <p>Sistem homogen yang banyak peubahnya lebih besar daripada banyak persamaannya memiliki tak hingga banyak penyelesaian.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Bentuk eselon baris tereduksinya memiliki paling banyak <span class="math inline">\(m\)</span> baris tak nol, dengan <span class="math inline">\(m&lt;n\)</span> banyak persamaan. Menurut teorema sebelumnya, ada paling sedikit <span class="math inline">\(n-m\ge1\)</span> peubah bebas, sehingga ada penyelesaian tak trivial, bahkan tak hingga banyak.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-1-16">Contoh 1.16</p>
 <p>Selesaikan SPL homogen <span class="math inline">\(\;x_1+2x_2-5x_3=0,\;\; -2x_1-3x_2+6x_3=0\)</span>.</p>
@@ -384,6 +389,18 @@ untuk <span class="math inline">\((b_1,b_2,b_3)=(8,11,-11)\)</span>, <span class
 <li><p>Untuk <span class="math inline">\(r=0\)</span> diperoleh solusi trivial <span class="math inline">\((0,0,0)\)</span>. Untuk <span class="math inline">\(r\neq0\)</span> diperoleh solusi tak trivial, misalnya <span class="math inline">\((-3,4,1)\)</span> untuk <span class="math inline">\(r=1\)</span>.</p></li>
 <li><p>OBE tidak mengubah kolom nol di sebelah kanan, sehingga kolom itu boleh tidak ditulis selama perhitungan.</p></li>
 </ul>
+</details>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bentuk eselon baris tereduksinya memiliki paling banyak <span class="math inline">\(m\)</span> baris tak nol, dengan <span class="math inline">\(m&lt;n\)</span> banyak persamaan. Menurut teorema sebelumnya, ada paling sedikit <span class="math inline">\(n-m\ge1\)</span> peubah bebas, sehingga ada penyelesaian tak trivial, bahkan tak hingga banyak.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-17">Contoh 1.17</p>
+<p>Tentukan penyelesaian umum sistem homogen
+<span class="math display">\[\begin{aligned}x_1+2x_2+x_3+2x_4&amp;=0\\2x_1+4x_2+6x_4+x_5&amp;=0\\x_3-x_4-x_5&amp;=0\\x_1+2x_2+x_3+2x_4+x_5&amp;=0.\end{aligned}\]</span></p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Reduksi baris menghasilkan bentuk eselon baris tereduksi
+<span class="math display">\[\left[\begin{array}{ccccc}1&amp;2&amp;0&amp;3&amp;0\\0&amp;0&amp;1&amp;-1&amp;0\\0&amp;0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right].\]</span>
+Peubah utama <span class="math inline">\(x_1,x_3,x_5\)</span>, peubah bebas <span class="math inline">\(x_2=s\)</span> dan <span class="math inline">\(x_4=t\)</span>. Penyelesaiannya <span class="math inline">\(x_1=-2s-3t\)</span>, <span class="math inline">\(x_2=s\)</span>, <span class="math inline">\(x_3=t\)</span>, <span class="math inline">\(x_4=t\)</span>, <span class="math inline">\(x_5=0\)</span>. Ada <span class="math inline">\(5-3=2\)</span> peubah bebas, sesuai teorema peubah bebas.</p>
 </details>
 </div>
 <h2>Latihan</h2>

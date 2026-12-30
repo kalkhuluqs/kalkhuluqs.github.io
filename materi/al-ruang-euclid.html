@@ -10,6 +10,9 @@ Vektor nol <span class="math inline">\(\mathbf 0=(0,\dots,0)\)</span>, dan <span
 <div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Sifat-sifat operasi vektor)</p>
 <p>Untuk <span class="math inline">\(\mathbf u,\mathbf v,\mathbf w\in\mathbb R^n\)</span> dan skalar <span class="math inline">\(k,m\)</span>: <span class="math inline">\(\mathbf u+\mathbf v=\mathbf v+\mathbf u\)</span>; <span class="math inline">\((\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)\)</span>; <span class="math inline">\(\mathbf u+\mathbf0=\mathbf u\)</span>; <span class="math inline">\(\mathbf u+(-\mathbf u)=\mathbf0\)</span>; <span class="math inline">\(k(\mathbf u+\mathbf v)=k\mathbf u+k\mathbf v\)</span>; <span class="math inline">\((k+m)\mathbf u=k\mathbf u+m\mathbf u\)</span>; <span class="math inline">\(k(m\mathbf u)=(km)\mathbf u\)</span>; dan <span class="math inline">\(1\mathbf u=\mathbf u\)</span>.</p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dua vektor sama jika semua komponennya sama, dan pada setiap sifat, komponen ke-<span class="math inline">\(i\)</span> kedua ruas hanyalah operasi bilangan real. Misalnya, komponen ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(k(\mathbf u+\mathbf v)\)</span> adalah <span class="math inline">\(k(u_i+v_i)=ku_i+kv_i\)</span>, yaitu komponen ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(k\mathbf u+k\mathbf v\)</span>. Sifat lainnya diperoleh dengan cara yang sama.</p>
+</div>
 <p>Sepuluh sifat semacam ini akan menjadi aksioma ruang vektor umum pada <a class="xr" href="#al-ruang-vektor" title="Aljabar Linear Elementer, Bab 6: Ruang Vektor Umum dan Subruang">bab berikutnya</a>. Vektor <span class="math inline">\(\mathbf w\)</span> disebut <b>kombinasi linear</b> dari <span class="math inline">\(\mathbf v_1,\dots,\mathbf v_r\)</span> jika <span class="math inline">\(\mathbf w=k_1\mathbf v_1+\dots+k_r\mathbf v_r\)</span> untuk suatu skalar <span class="math inline">\(k_1,\dots,k_r\)</span>.</p>
 <h2>Norma, Hasil Kali Titik, dan Jarak</h2>
 <p class="lead">Hasil kali titik mengukur panjang, jarak, dan sudut.</p>
@@ -47,9 +50,17 @@ Di <span class="math inline">\(\mathbb R^2\)</span> dan <span class="math inline
 <p>Jika <span class="math inline">\(\mathbf a\neq\mathbf0\)</span>, maka setiap <span class="math inline">\(\mathbf u\in\mathbb R^n\)</span> dapat ditulis secara tunggal sebagai <span class="math inline">\(\mathbf u=\mathbf w_1+\mathbf w_2\)</span>, dengan <span class="math inline">\(\mathbf w_1\)</span> kelipatan skalar <span class="math inline">\(\mathbf a\)</span> dan <span class="math inline">\(\mathbf w_2\)</span> ortogonal terhadap <span class="math inline">\(\mathbf a\)</span>, yaitu
 <span class="math display">\[\mathbf w_1=\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\lVert\mathbf a\rVert^2}\,\mathbf a,\qquad\mathbf w_2=\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u.\]</span></p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Tulis <span class="math inline">\(\mathbf w_1=k\mathbf a\)</span> dan <span class="math inline">\(\mathbf w_2=\mathbf u-k\mathbf a\)</span>. Syarat <span class="math inline">\(\mathbf w_2\cdot\mathbf a=0\)</span> berbunyi <span class="math inline">\(\mathbf u\cdot\mathbf a-k\lVert\mathbf a\rVert^2=0\)</span>, yang dipenuhi oleh tepat satu nilai, yaitu <span class="math inline">\(k=(\mathbf u\cdot\mathbf a)/\lVert\mathbf a\rVert^2\)</span>. Ini sekaligus membuktikan keberadaan dan ketunggalan penguraiannya.</p>
+</div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/al05-1.svg" alt="Proyeksi ortogonal vektor u pada a"><figcaption>Proyeksi <span class="math inline">\(\mathbf u\)</span> pada <span class="math inline">\(\mathbf a\)</span>: bagian <span class="math inline">\(\mathbf w_1\)</span> sejajar <span class="math inline">\(\mathbf a\)</span>, dan <span class="math inline">\(\mathbf w_2=\mathbf u-\mathbf w_1\)</span> tegak lurus <span class="math inline">\(\mathbf a\)</span>.</figcaption></figure>
 <div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5 (Teorema Pythagoras di <span class="math inline">\(\mathbb R^n\)</span>)</p>
 <p>Jika <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> ortogonal, maka <span class="math inline">\(\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jabarkan hasil kali titiknya:
+<span class="math display">\[\begin{aligned}\lVert\mathbf u+\mathbf v\rVert^2&amp;=(\mathbf u+\mathbf v)\cdot(\mathbf u+\mathbf v)\\&amp;=\lVert\mathbf u\rVert^2+2\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2.\end{aligned}\]</span>
+Karena <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> ortogonal, suku tengahnya nol.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
 <p>Tentukan proyeksi <span class="math inline">\(\mathbf u=(2,1,3)\)</span> pada <span class="math inline">\(\mathbf a=(1,-1,2)\)</span> dan komponen <span class="math inline">\(\mathbf u\)</span> yang ortogonal terhadap <span class="math inline">\(\mathbf a\)</span>.</p>
@@ -65,6 +76,9 @@ Pemeriksaan: <span class="math inline">\(\tfrac56-\tfrac{13}6+\tfrac86=0\)</span
 <p>Garis di <span class="math inline">\(\mathbb R^n\)</span> yang melalui <span class="math inline">\(\mathbf x_0\)</span> dan sejajar <span class="math inline">\(\mathbf v\neq\mathbf0\)</span> memiliki <b>persamaan vektor</b> <span class="math inline">\(\mathbf x=\mathbf x_0+t\mathbf v\)</span>, dan bidang yang melalui <span class="math inline">\(\mathbf x_0\)</span> dan sejajar dua vektor tak sejajar <span class="math inline">\(\mathbf v_1,\mathbf v_2\)</span> memiliki persamaan <span class="math inline">\(\mathbf x=\mathbf x_0+t_1\mathbf v_1+t_2\mathbf v_2\)</span>.</p>
 <div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6 (Ortogonal terhadap baris)</p>
 <p>Jika <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m\times n\)</span>, maka himpunan penyelesaian <span class="math inline">\(A\mathbf x=\mathbf0\)</span> terdiri atas semua vektor di <span class="math inline">\(\mathbb R^n\)</span> yang ortogonal terhadap setiap vektor baris <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Komponen ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\mathbf x\)</span> adalah <span class="math inline">\(\mathbf r_i\cdot\mathbf x\)</span>, dengan <span class="math inline">\(\mathbf r_i\)</span> baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span>. Jadi <span class="math inline">\(A\mathbf x=\mathbf0\)</span> tepat ketika <span class="math inline">\(\mathbf r_i\cdot\mathbf x=0\)</span> untuk setiap <span class="math inline">\(i\)</span>.</p>
 </div>
 <div class="box thm"><p class="lb" id="teorema-5-7">Teorema 5.7 (Penyelesaian sistem tak homogen)</p>
 <p>Jika <span class="math inline">\(\mathbf x_0\)</span> suatu penyelesaian sistem konsisten <span class="math inline">\(A\mathbf x=\mathbf b\)</span>, maka setiap penyelesaiannya berbentuk <span class="math inline">\(\mathbf x=\mathbf x_0+\mathbf x_h\)</span>, dengan <span class="math inline">\(\mathbf x_h\)</span> penyelesaian sistem homogen <span class="math inline">\(A\mathbf x=\mathbf0\)</span>.</p>
@@ -90,6 +104,15 @@ dengan determinan simbolik diekspansi sepanjang baris pertama.</p>
 </div>
 <div class="box thm"><p class="lb" id="teorema-5-8">Teorema 5.8 (Sifat hasil kali silang)</p>
 <p>Untuk <span class="math inline">\(\mathbf u,\mathbf v\in\mathbb R^3\)</span>:</p><ol><li><span class="math inline">\(\mathbf u\times\mathbf v\)</span> ortogonal terhadap <span class="math inline">\(\mathbf u\)</span> dan terhadap <span class="math inline">\(\mathbf v\)</span>;</li><li><span class="math inline">\(\mathbf v\times\mathbf u=-(\mathbf u\times\mathbf v)\)</span>, dan <span class="math inline">\(\mathbf u\times\mathbf u=\mathbf0\)</span>;</li><li>identitas Lagrange: <span class="math inline">\(\lVert\mathbf u\times\mathbf v\rVert^2=\lVert\mathbf u\rVert^2\lVert\mathbf v\rVert^2-(\mathbf u\cdot\mathbf v)^2\)</span>, sehingga <span class="math inline">\(\lVert\mathbf u\times\mathbf v\rVert=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\sin\theta\)</span>, yaitu luas jajargenjang yang dibentuk <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <b>Butir 1.</b> Hasil <span class="math inline">\(\mathbf u\cdot(\mathbf u\times\mathbf v)\)</span> adalah
+<span class="math display">\[\begin{aligned}&amp;u_1(u_2v_3-u_3v_2)+u_2(u_3v_1-u_1v_3)\\&amp;\quad{}+u_3(u_1v_2-u_2v_1)=0,\end{aligned}\]</span>
+karena keenam sukunya saling menghapus; serupa untuk <span class="math inline">\(\mathbf v\)</span>.</p>
+<p><b>Butir 2.</b> Menukar <span class="math inline">\(\mathbf u\)</span> dan <span class="math inline">\(\mathbf v\)</span> mengubah tanda setiap komponen. Khususnya <span class="math inline">\(\mathbf u\times\mathbf u=-(\mathbf u\times\mathbf u)\)</span>, sehingga nol.</p>
+<p><b>Butir 3.</b> Dengan <span class="math inline">\(i,j\)</span> berjalan dari 1 sampai 3,
+<span class="math display">\[\begin{aligned}\lVert\mathbf u\rVert^2\lVert\mathbf v\rVert^2-(\mathbf u\cdot\mathbf v)^2&amp;=\sum_{i,j}\bigl(u_i^2v_j^2-u_iv_iu_jv_j\bigr)\\&amp;=\sum_{i&lt;j}(u_iv_j-u_jv_i)^2,\end{aligned}\]</span>
+dan tiga kuadrat terakhir adalah kuadrat komponen <span class="math inline">\(\mathbf u\times\mathbf v\)</span>. Dengan <span class="math inline">\(\mathbf u\cdot\mathbf v=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\cos\theta\)</span>, ruas kiri menjadi <span class="math inline">\(\lVert\mathbf u\rVert^2\lVert\mathbf v\rVert^2\sin^2\theta\)</span>, dan <span class="math inline">\(\sin\theta\ge0\)</span> pada <span class="math inline">\([0,\pi]\)</span>. Jajargenjang yang dimaksud beralas <span class="math inline">\(\lVert\mathbf u\rVert\)</span> dan bertinggi <span class="math inline">\(\lVert\mathbf v\rVert\sin\theta\)</span>.</p>
 </div>
 <p>Hasil kali skalar tripel <span class="math inline">\(\mathbf u\cdot(\mathbf v\times\mathbf w)\)</span> sama dengan determinan matriks yang barisnya <span class="math inline">\(\mathbf u,\mathbf v,\mathbf w\)</span>; nilai mutlaknya adalah volume paralelepipedum yang dibentuk ketiga vektor tersebut.</p>
 <div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
