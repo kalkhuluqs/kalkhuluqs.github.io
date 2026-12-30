@@ -3,6 +3,12 @@
 <div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Relasi insidensi)</p>
 <p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> hingga dan <span class="math inline">\(S\subseteq A\times B\)</span>. Jika <span class="math inline">\((a,b)\in S\)</span>, dikatakan <span class="math inline">\(a\)</span> <b>insiden</b> dengan <span class="math inline">\(b\)</span>. Tulis <span class="math inline">\(S(a,*)\)</span> untuk himpunan semua <span class="math inline">\(b\)</span> yang insiden dengan <span class="math inline">\(a\)</span>, dan <span class="math inline">\(S(*,b)\)</span> untuk himpunan semua <span class="math inline">\(a\)</span> yang insiden dengan <span class="math inline">\(b\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<p>Ambil <span class="math inline">\(A=\{2,3,5\}\)</span>, <span class="math inline">\(B=\{1,\dots,10\}\)</span>, dan <span class="math inline">\(a\)</span> insiden dengan <span class="math inline">\(b\)</span> jika <span class="math inline">\(a\mid b\)</span>. Tentukan <span class="math inline">\(S(a,*)\)</span> dan <span class="math inline">\(S(*,6)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(S(2,*)=\{2,4,6,8,10\}\)</span>, <span class="math inline">\(S(3,*)=\{3,6,9\}\)</span>, <span class="math inline">\(S(5,*)=\{5,10\}\)</span>, dan <span class="math inline">\(S(*,6)=\{2,3\}\)</span>. Banyak pasangan insiden seluruhnya <span class="math inline">\(5+3+2=10\)</span>. ∎</p>
+</details>
+</div>
 <p>Relasi ini dapat digambar sebagai tabel 0-1 dengan baris <span class="math inline">\(a\)</span> dan kolom <span class="math inline">\(b\)</span>. Angka 1 menandai pasangan yang insiden.</p>
 <div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Prinsip Fubini)</p>
 <p><span class="math display">\[\sum_{a\in A}\lvert S(a,*)\rvert=\lvert S\rvert=\sum_{b\in B}\lvert S(*,b)\rvert.\]</span></p>
@@ -18,7 +24,7 @@
 <p><a href="#tg-derajat/teorema-2-1">Lemma jabat tangan</a> pada Teori Graf adalah contoh yang sudah dikenal: pasangan yang dihitung adalah titik dan sisi yang terkait dengannya.</p>
 <h2>Mencari Satu Besaran lewat Besaran Lain</h2>
 <p>Strategi umumnya begini. Banyak objek yang dicari, sebut <span class="math inline">\(x\)</span>, sulit dihitung langsung. Kita memilih jenis objek kedua, menghitung pasangan antara keduanya dengan dua cara, lalu memperoleh persamaan yang memuat <span class="math inline">\(x\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
 <p>Permukaan sebuah bola sepak tersusun dari segilima dan segienam. Ada 12 segilima. Setiap segilima bersisian dengan 5 segienam, dan setiap segienam bersisian dengan 3 segilima. Berapa banyak segienamnya?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Hitung pasangan (segilima, segienam) yang bersisian. Dari pihak segilima ada <span class="math inline">\(12\cdot5=60\)</span>, dari pihak segienam ada <span class="math inline">\(3h\)</span>. Jadi <span class="math inline">\(h=20\)</span>. ∎</p>
@@ -32,7 +38,7 @@
 <div class="box pf-b">
 <p><i>Bukti.</i> Persamaan pertama diperoleh dari <a class="xr" href="#ko-dua-cara/akibat-2-1" title="Akibat 2.1, Kombinatorika, Bab 2: Prinsip Fubini">Akibat 2.1</a> pada pasangan (titik, blok). Untuk yang kedua, tetapkan satu titik <span class="math inline">\(p\)</span> dan hitung pasangan <span class="math inline">\((q,B)\)</span> dengan <span class="math inline">\(q\ne p\)</span> dan <span class="math inline">\(B\)</span> blok yang memuat <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span>. Menurut <span class="math inline">\(B\)</span> ada <span class="math inline">\(r(k-1)\)</span> pasangan, menurut <span class="math inline">\(q\)</span> ada <span class="math inline">\((v-1)\lambda\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
 <p>Tujuh pemain dibagi ke dalam regu beranggota 3 sehingga setiap dua pemain seregu tepat sekali. Berapa banyak regu?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(v=7\)</span>, <span class="math inline">\(k=3\)</span>, <span class="math inline">\(\lambda=1\)</span>. Dari <span class="math inline">\(2r=6\)</span> diperoleh <span class="math inline">\(r=3\)</span>, lalu <span class="math inline">\(3b=21\)</span> memberi <span class="math inline">\(b=7\)</span>. Apakah susunan seperti itu benar-benar ada dibahas pada <a class="xr" href="#ko-steiner" title="Kombinatorika, Bab 9: Sistem Tripel Steiner">bab Sistem Tripel Steiner</a>. ∎</p>
@@ -40,7 +46,7 @@
 </div>
 <h2>Menukar Urutan Penjumlahan</h2>
 <p>Bila dibaca sebagai rumus, <a class="xr" href="#ko-dua-cara/teorema-2-1" title="Teorema 2.1, Kombinatorika, Bab 2: Prinsip Fubini">Prinsip Fubini</a> berarti urutan penjumlahan ganda boleh ditukar. Penjumlahan yang sulit ke satu arah sering menjadi mudah ke arah lain.</p>
-<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
 <p>Buktikan <span class="math inline">\(\displaystyle\sum_{m=1}^n\tau(m)=\sum_{d=1}^n\Big\lfloor\frac nd\Big\rfloor\)</span>, dengan <span class="math inline">\(\tau(m)\)</span> banyak pembagi <span class="math inline">\(m\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Hitung pasangan <span class="math inline">\((d,m)\)</span> dengan <span class="math inline">\(d\mid m\le n\)</span>. Menurut <span class="math inline">\(m\)</span> diperoleh ruas kiri. Menurut <span class="math inline">\(d\)</span>, ada <span class="math inline">\(\lfloor n/d\rfloor\)</span> kelipatan <span class="math inline">\(d\)</span>, sehingga diperoleh ruas kanan. ∎</p>
@@ -52,7 +58,7 @@
 <div class="box pf-b">
 <p><i>Bukti.</i> Setiap tiga titik membentuk siklus atau segitiga transitif. Segitiga transitif mempunyai tepat satu titik yang mengalahkan dua titik lainnya, sehingga banyaknya adalah banyak pasangan (titik, dua lawan yang dikalahkannya), yaitu <span class="math inline">\(\sum\binom{s_i}2\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
 <p>Lima tim bertanding setengah kompetisi dan masing-masing menang dua kali. Berapa banyak siklus tiga tim?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\binom53-5\binom22=10-5=5\)</span>. ∎</p>
@@ -60,7 +66,7 @@
 </div>
 <h2>Dari Kesamaan ke Ketaksamaan</h2>
 <p>Jika total pasangan diketahui, rata-rata isi kolom juga diketahui, dan selalu ada kolom yang isinya sedikitnya rata-rata. Dengan ketaksamaan Cauchy-Schwarz, informasi itu dapat diperkuat lagi.</p>
-<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
 <p>Sepuluh himpunan bagian beranggota 4 diambil dari <span class="math inline">\(\{1,\dots,9\}\)</span>. Buktikan ada bilangan yang termuat dalam sedikitnya 5 di antaranya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Banyak pasangan (bilangan, himpunan) adalah <span class="math inline">\(10\cdot4=40\)</span>. Rata-ratanya <span class="math inline">\(40/9&gt;4\)</span>, sehingga ada bilangan yang termuat dalam sedikitnya 5 himpunan. ∎</p>
@@ -81,7 +87,7 @@ Ketaksamaan Cauchy-Schwarz memberi <span class="math inline">\((rn)^2\le\lvert X
 <div class="box pf-b">
 <p><i>Bukti.</i> Hitung pasangan yang terdiri atas titik <span class="math inline">\(v\)</span> dan dua tetangga <span class="math inline">\(v\)</span>. Tanpa sikel berpanjang 4, dua titik mempunyai paling banyak satu tetangga bersama, sehingga <span class="math inline">\(\sum\binom{d_v}2\le\binom n2\)</span>. Dengan <span class="math inline">\(\sum d_v=2e\)</span> dan Cauchy-Schwarz diperoleh <span class="math inline">\(4e^2-2ne\le n^2(n-1)\)</span>. Selesaikan untuk <span class="math inline">\(e\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
 <p>Berapa batas banyak sisi graf 7 titik tanpa sikel berpanjang 4?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\frac74(1+\sqrt{25})=10{,}5\)</span>, jadi paling banyak 10 sisi. Batas ini belum tentu tercapai. ∎</p>
@@ -89,13 +95,13 @@ Ketaksamaan Cauchy-Schwarz memberi <span class="math inline">\((rn)^2\le\lvert X
 </div>
 <h2>Dua Soal Olimpiade Klasik</h2>
 <p>Kedua soal berikut terlihat sangat berbeda, tetapi kuncinya sama: menentukan pasangan apa yang dihitung.</p>
-<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
+<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p>
 <p>Misalkan <span class="math inline">\(p_n(k)\)</span> banyak permutasi <span class="math inline">\(\{1,\dots,n\}\)</span> dengan tepat <span class="math inline">\(k\)</span> titik tetap. Buktikan <span class="math inline">\(\displaystyle\sum_{k=0}^nk\,p_n(k)=n!\)</span>. (IMO 1987)</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Hitung pasangan <span class="math inline">\((\sigma,x)\)</span> dengan <span class="math inline">\(\sigma(x)=x\)</span>. Menurut <span class="math inline">\(\sigma\)</span>, permutasi dengan <span class="math inline">\(k\)</span> titik tetap menyumbang <span class="math inline">\(k\)</span>, sehingga totalnya ruas kiri. Menurut <span class="math inline">\(x\)</span>, ada <span class="math inline">\((n-1)!\)</span> permutasi yang menetapkan <span class="math inline">\(x\)</span>, sehingga totalnya <span class="math inline">\(n\cdot(n-1)!=n!\)</span>. ∎</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p>
+<div class="box ex"><p class="lb" id="contoh-2-9">Contoh 2.9</p>
 <p>Ada <span class="math inline">\(a\)</span> peserta dan <span class="math inline">\(b\)</span> juri, dengan <span class="math inline">\(b\ge3\)</span> ganjil. Setiap juri menilai setiap peserta lulus atau gagal. Untuk setiap dua juri, penilaian mereka sama pada paling banyak <span class="math inline">\(k\)</span> peserta. Buktikan <span class="math inline">\(\dfrac ka\ge\dfrac{b-1}{2b}\)</span>. (IMO 1998)</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Hitung tripel (peserta, dua juri) dengan penilaian kedua juri sama. Menurut pasangan juri, banyaknya paling besar <span class="math inline">\(k\binom b2\)</span>. Jika seorang peserta diluluskan <span class="math inline">\(x\)</span> juri, ia menyumbang <span class="math inline">\(\binom x2+\binom{b-x}2\)</span>, yang paling kecil ketika <span class="math inline">\(x=\frac{b\pm1}2\)</span>, bernilai <span class="math inline">\(\frac{(b-1)^2}4\)</span>. Jadi <span class="math inline">\(a\frac{(b-1)^2}4\le k\frac{b(b-1)}2\)</span>. ∎</p>

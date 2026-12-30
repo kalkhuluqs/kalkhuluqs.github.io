@@ -44,6 +44,12 @@
 <div class="box def"><p class="lb" id="definisi-14-1">Definisi 14.1 (Sistem sandi)</p>
 <p>Pesan asli disebut <b>plainteks</b>, hasil penyandiannya <b>cipherteks</b>. <b>Enkripsi</b> mengubah plainteks menjadi cipherteks dan <b>dekripsi</b> kebalikannya, keduanya memakai <b>kunci</b>. Sandi <b>simetris</b> memakai kunci rahasia yang sama, sedangkan sandi <b>kunci publik</b> memakai pasangan kunci publik dan privat.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p>
+<p>Pesan KODE diubah menjadi NRGH dengan menggeser setiap huruf tiga langkah. Sebutkan plainteks, cipherteks, kunci, dan jenis sandinya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Plainteksnya KODE, cipherteksnya NRGH, dan kuncinya <span class="math inline">\(k=3\)</span>. Proses KODE ke NRGH adalah enkripsi, kebalikannya dekripsi. Karena pengirim dan penerima memakai kunci rahasia yang sama, sandinya simetris. ∎</p>
+</details>
+</div>
 <p>Huruf A sampai Z dinyatakan sebagai bilangan <span class="math inline">\(0\)</span> sampai <span class="math inline">\(25\)</span>.</p>
 <div class="scroll"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td><b>H</b></td><td><b>I</b></td><td><b>J</b></td><td><b>K</b></td><td><b>L</b></td><td><b>M</b></td><td><b>N</b></td></tr><tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td><b>O</b></td><td><b>P</b></td><td><b>Q</b></td><td><b>R</b></td><td><b>S</b></td><td><b>T</b></td><td><b>U</b></td></tr><tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr><tr><td><b>V</b></td><td><b>W</b></td><td><b>X</b></td><td><b>Y</b></td><td><b>Z</b></td><td></td><td></td></tr><tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td></td><td></td></tr></tbody></table></div>
 <h2 id="s-2">Sandi Klasik</h2>
@@ -52,27 +58,27 @@
 <p><b>Sandi geser</b>: <span class="math inline">\(C\equiv P+k\pmod{26}\)</span>. Kasus <span class="math inline">\(k=3\)</span> dikenal sebagai sandi Caesar. <b>Sandi afin</b>: <span class="math inline">\(C\equiv aP+b\pmod{26}\)</span> dengan <span class="math inline">\(\operatorname{FPB}(a,26)=1\)</span>, dan dekripsinya <span class="math inline">\(P\equiv a^{-1}(C-b)\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="../fig/tb14-1.svg" alt="Dua cincin alfabet yang digeser tiga huruf"><figcaption>Sandi Caesar: setiap huruf digeser tiga tempat.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-14-1">Contoh 14.1</p>
+<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p>
 <p>Enkripsikan MATEMATIKA dengan sandi Caesar.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>PDWHPDWLND. ∎</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-14-2">Contoh 14.2</p>
+<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p>
 <p>Enkripsikan UNESA dengan <span class="math inline">\(C\equiv5P+8\pmod{26}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(20,13,4,18,0\)</span> menjadi <span class="math inline">\(4,21,2,20,8\)</span>, yaitu EVCUI. Untuk dekripsi dipakai <span class="math inline">\(5^{-1}\equiv21\)</span>. ∎</p>
 </details>
 </div>
 <p><b>Sandi Vigenere</b> menggeser huruf ke-<span class="math inline">\(i\)</span> sejauh huruf kunci yang bersesuaian, dengan kunci diulang.</p>
-<div class="box ex"><p class="lb" id="contoh-14-3">Contoh 14.3</p>
+<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p>
 <p>Enkripsikan BILANGAN dengan kunci UNESA.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Jumlahkan huruf demi huruf modulo 26 dengan kunci UNESAUNE. Hasilnya VVPSNANR. ∎</p>
 </details>
 </div>
 <p><b>Sandi Hill</b> menyandikan blok huruf dengan matriks: <span class="math inline">\(\mathbf c\equiv K\mathbf p\pmod{26}\)</span> dengan <span class="math inline">\(\operatorname{FPB}(\det K,26)=1\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-14-4">Contoh 14.4</p>
+<div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p>
 <p>Dengan <span class="math inline">\(K=\begin{pmatrix}3&amp;3\\2&amp;5\end{pmatrix}\)</span>, enkripsikan HI dan tentukan <span class="math inline">\(K^{-1}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(K(7,8)^T\equiv(19,2)^T\)</span>, yaitu TC. Karena <span class="math inline">\(\det K=9\)</span> dan <span class="math inline">\(9^{-1}\equiv3\)</span>, diperoleh <span class="math inline">\(K^{-1}\equiv\begin{pmatrix}15&amp;17\\20&amp;9\end{pmatrix}\)</span>. ∎</p>
@@ -81,7 +87,7 @@
 <h2 id="s-3">Perpangkatan Modular Cepat</h2>
 <p>Sandi modern bertumpu pada pangkat yang sangat besar. Pangkat itu tidak dihitung dengan mengalikan satu demi satu.</p>
 <p>Untuk menghitung <span class="math inline">\(a^e\bmod n\)</span>, tulis <span class="math inline">\(e\)</span> dalam basis 2, hitung <span class="math inline">\(a,a^2,a^4,\dots\)</span> dengan pengkuadratan berulang, lalu kalikan yang diperlukan.</p>
-<div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p>
+<div class="box ex"><p class="lb" id="contoh-14-6">Contoh 14.6</p>
 <p>Hitung <span class="math inline">\(3^{45}\bmod53\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(45=32+8+4+1\)</span>. Pengkuadratan memberi <span class="math inline">\(3^1,3^2,3^4,3^8,3^{16},3^{32}\equiv3,9,28,42,15,13\)</span>. Jadi <span class="math inline">\(3^{45}\equiv13\cdot42\cdot28\cdot3\equiv19\pmod{53}\)</span>. ∎</p>
@@ -92,13 +98,19 @@
 <div class="box def"><p class="lb" id="definisi-14-3">Definisi 14.3 (RSA)</p>
 <p>Pilih prima berbeda <span class="math inline">\(p,q\)</span>, lalu <span class="math inline">\(n=pq\)</span> dan <span class="math inline">\(\varphi(n)=(p-1)(q-1)\)</span>. Pilih <span class="math inline">\(e\)</span> saling prima dengan <span class="math inline">\(\varphi(n)\)</span>, dan <span class="math inline">\(d\equiv e^{-1}\pmod{\varphi(n)}\)</span>. Kunci publik <span class="math inline">\((n,e)\)</span>, kunci privat <span class="math inline">\(d\)</span>. Enkripsi <span class="math inline">\(C\equiv M^e\)</span>, dekripsi <span class="math inline">\(M\equiv C^d\pmod n\)</span>, dengan <span class="math inline">\(0\le M&lt;n\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-14-7">Contoh 14.7</p>
+<p>Ambil <span class="math inline">\(p=5\)</span>, <span class="math inline">\(q=11\)</span>, dan <span class="math inline">\(e=3\)</span>. Tentukan kunci privat, sandikan <span class="math inline">\(M=9\)</span>, lalu dekripsikan.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(n=55\)</span> dan <span class="math inline">\(\varphi(n)=40\)</span>. Karena <span class="math inline">\(3\cdot27=81\equiv1\pmod{40}\)</span>, maka <span class="math inline">\(d=27\)</span>. Enkripsi: <span class="math inline">\(C\equiv9^3=729\equiv14\pmod{55}\)</span>. Dekripsi: dengan <span class="math inline">\(14^2\equiv31\)</span>, <span class="math inline">\(14^4\equiv26\)</span>, <span class="math inline">\(14^8\equiv16\)</span>, <span class="math inline">\(14^{16}\equiv36\)</span>, diperoleh <span class="math inline">\(14^{27}=14^{16}\,14^8\,14^2\,14\equiv36\cdot16\cdot31\cdot14\equiv9\)</span>. ∎</p>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="teorema-14-1">Teorema 14.1</p>
 <p>Untuk setiap <span class="math inline">\(M\)</span> berlaku <span class="math inline">\(M^{ed}\equiv M\pmod n\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Tulis <span class="math inline">\(ed=1+k(p-1)(q-1)\)</span>. Jika <span class="math inline">\(p\nmid M\)</span>, Teorema Fermat memberi <span class="math inline">\(M^{ed}=M\cdot(M^{p-1})^{k(q-1)}\equiv M\pmod p\)</span>. Jika <span class="math inline">\(p\mid M\)</span>, kedua ruas kongruen 0. Hal yang sama berlaku modulo <span class="math inline">\(q\)</span>. Karena <span class="math inline">\(p\neq q\)</span>, berlaku pula modulo <span class="math inline">\(n\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-14-6">Contoh 14.6</p>
+<div class="box ex"><p class="lb" id="contoh-14-8">Contoh 14.8</p>
 <p>Ambil <span class="math inline">\(p=47\)</span>, <span class="math inline">\(q=59\)</span>, <span class="math inline">\(e=17\)</span>. Sandikan <span class="math inline">\(M=65\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(n=2773\)</span>, <span class="math inline">\(\varphi(n)=2668\)</span>, dan <span class="math inline">\(d=157\)</span> karena <span class="math inline">\(17\cdot157=2669\)</span>. Cipherteksnya <span class="math inline">\(C\equiv65^{17}\equiv332\pmod{2773}\)</span>, dan <span class="math inline">\(332^{157}\equiv65\)</span>. ∎</p>
@@ -113,7 +125,7 @@
 <div class="box def"><p class="lb" id="definisi-14-4">Definisi 14.4</p>
 <p>Diumumkan prima <span class="math inline">\(p\)</span> dan akar primitif <span class="math inline">\(g\)</span>. Alice memilih rahasia <span class="math inline">\(a\)</span> dan mengirim <span class="math inline">\(A\equiv g^a\)</span>. Bob memilih <span class="math inline">\(b\)</span> dan mengirim <span class="math inline">\(B\equiv g^b\)</span>. Keduanya memperoleh kunci bersama <span class="math inline">\(K\equiv B^a\equiv A^b\equiv g^{ab}\pmod p\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-14-7">Contoh 14.7</p>
+<div class="box ex"><p class="lb" id="contoh-14-9">Contoh 14.9</p>
 <p>Ambil <span class="math inline">\(p=29\)</span>, <span class="math inline">\(g=2\)</span>, <span class="math inline">\(a=5\)</span>, <span class="math inline">\(b=11\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(A\equiv3\)</span>, <span class="math inline">\(B\equiv18\)</span>, dan <span class="math inline">\(K\equiv18^5\equiv3^{11}\equiv15\pmod{29}\)</span>. ∎</p>
@@ -125,7 +137,7 @@
 <div class="box def"><p class="lb" id="definisi-14-5">Definisi 14.5</p>
 <p>Kunci privat <span class="math inline">\(x\)</span>, kunci publik <span class="math inline">\((p,g,h)\)</span> dengan <span class="math inline">\(h\equiv g^x\)</span>. Untuk pesan <span class="math inline">\(m\)</span>, pilih <span class="math inline">\(k\)</span> acak dan kirim <span class="math inline">\((c_1,c_2)\equiv(g^k,\,mh^k)\)</span>. Dekripsi: <span class="math inline">\(m\equiv c_2\,(c_1^x)^{-1}\pmod p\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-14-8">Contoh 14.8</p>
+<div class="box ex"><p class="lb" id="contoh-14-10">Contoh 14.10</p>
 <p>Dengan <span class="math inline">\(p=29\)</span>, <span class="math inline">\(g=2\)</span>, <span class="math inline">\(x=7\)</span>, sandikan <span class="math inline">\(m=10\)</span> memakai <span class="math inline">\(k=5\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(h\equiv12\)</span>. Diperoleh <span class="math inline">\(c_1\equiv3\)</span> dan <span class="math inline">\(c_2\equiv10\cdot12^5\equiv4\)</span>. Dekripsinya <span class="math inline">\(c_1^7\equiv12\)</span>, <span class="math inline">\(12^{-1}\equiv17\)</span>, dan <span class="math inline">\(4\cdot17\equiv10\)</span>. ∎</p>

@@ -44,6 +44,12 @@
 <div class="box def"><p class="lb" id="definisi-2-1">Definisi 2.1 (Bilangan dominasi)</p>
 <p>Himpunan <span class="math inline">\(S\subseteq V(G)\)</span> disebut <b>himpunan dominasi</b> jika setiap titik di luar <span class="math inline">\(S\)</span> bertetangga dengan suatu titik di <span class="math inline">\(S\)</span>. Kardinalitas terkecilnya adalah <b>bilangan dominasi</b> <span class="math inline">\(\gamma(G)\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<p>Tentukan <span class="math inline">\(\gamma(C_6)\)</span> dan <span class="math inline">\(\gamma(P_7)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Satu titik mendominasi paling banyak tiga titik, termasuk dirinya. Jadi <span class="math inline">\(\gamma(C_6)\ge2\)</span>, dan <span class="math inline">\(\{v_1,v_4\}\)</span> cukup. Jadi <span class="math inline">\(\gamma(C_6)=2\)</span>. Untuk <span class="math inline">\(P_7\)</span>, dua titik hanya menjangkau enam titik, sedangkan <span class="math inline">\(\{v_2,v_4,v_6\}\)</span> mendominasi, jadi <span class="math inline">\(\gamma(P_7)=3\)</span>. ∎</p>
+</details>
+</div>
 <p>Himpunan dominasi <b>minimal</b> adalah himpunan dominasi yang tidak memuat himpunan dominasi lain secara sejati. Himpunan minimal belum tentu berukuran <span class="math inline">\(\gamma(G)\)</span>.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="../fig/gl02-1.svg" alt="himpunan dominasi pada graf"><figcaption>Tiga titik emas mendominasi semua titik graf Petersen.</figcaption></figure>
 <div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1</p>
@@ -52,7 +58,7 @@
 <div class="box pf-b">
 <p><i>Bukti.</i> Satu titik mendominasi paling banyak 3 titik (dirinya dan dua tetangganya), sehingga <span class="math inline">\(\gamma\ge\lceil n/3\rceil\)</span>. Beri nomor titik <span class="math inline">\(1,\dots,n\)</span> dan pilih titik <span class="math inline">\(2,5,8,\dots\)</span>; jika tersisa satu titik di ujung, pilih titik <span class="math inline">\(n\)</span>. Diperoleh <span class="math inline">\(\lceil n/3\rceil\)</span> titik dominasi.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-1">Contoh 2.1</p>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
 <p>Tentukan <span class="math inline">\(\gamma(K_n)\)</span>, <span class="math inline">\(\gamma(K_{1,n})\)</span>, dan <span class="math inline">\(\gamma(K_{m,n})\)</span> untuk <span class="math inline">\(m,n\ge2\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\gamma(K_n)=1\)</span> dan <span class="math inline">\(\gamma(K_{1,n})=1\)</span>. Pada <span class="math inline">\(K_{m,n}\)</span> tidak ada titik yang bertetangga dengan semua titik lain, tetapi satu titik dari tiap bagian sudah cukup. Jadi <span class="math inline">\(\gamma=2\)</span>. ∎</p>
@@ -87,13 +93,19 @@
 <div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Dominasi bebas dan total)</p>
 <p><b>Bilangan dominasi bebas</b> <span class="math inline">\(i(G)\)</span> adalah ukuran terkecil himpunan dominasi yang titik-titiknya saling tidak bertetangga. <b>Bilangan dominasi total</b> <span class="math inline">\(\gamma_t(G)\)</span> adalah ukuran terkecil himpunan <span class="math inline">\(S\)</span> sehingga <i>setiap</i> titik, termasuk titik di <span class="math inline">\(S\)</span>, bertetangga dengan suatu titik di <span class="math inline">\(S\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<p>Tentukan <span class="math inline">\(i(C_6)\)</span> dan <span class="math inline">\(\gamma_t(C_6)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\{v_1,v_4\}\)</span> bebas dan mendominasi, jadi <span class="math inline">\(i(C_6)=2\)</span>. Pada dominasi total tiap titik hanya mendominasi kedua tetangganya. Untuk menjangkau <span class="math inline">\(v_1,v_3,v_5\)</span> perlu dua titik, begitu pula <span class="math inline">\(v_2,v_4,v_6\)</span>, jadi <span class="math inline">\(\gamma_t(C_6)=4\)</span>, dicapai oleh <span class="math inline">\(\{v_1,v_2,v_4,v_5\}\)</span>. ∎</p>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="teorema-2-5">Teorema 2.5</p>
 <p>Jika <span class="math inline">\(G\)</span> tanpa titik terisolasi, maka <span class="math inline">\(\gamma(G)\le i(G)\le\alpha(G)\)</span> dan <span class="math inline">\(\gamma(G)\le\gamma_t(G)\le2\gamma(G)\)</span>, dengan <span class="math inline">\(\alpha(G)\)</span> bilangan kebebasan.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Himpunan bebas maksimal pasti mendominasi, sehingga ada himpunan dominasi bebas dan <span class="math inline">\(\gamma\le i\le\alpha\)</span>. Himpunan dominasi total juga mendominasi. Terakhir, ambil <span class="math inline">\(S\)</span> dominasi minimum lalu tambahkan satu tetangga untuk setiap titik di <span class="math inline">\(S\)</span>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
 <p>Tentukan <span class="math inline">\(\gamma\)</span>, <span class="math inline">\(i\)</span>, dan <span class="math inline">\(\gamma_t\)</span> untuk bintang ganda: dua titik bertetangga <span class="math inline">\(a,b\)</span> yang masing-masing memiliki tiga daun.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(\{a,b\}\)</span> mendominasi dan tidak ada satu titik yang cukup, jadi <span class="math inline">\(\gamma=2\)</span>. Karena <span class="math inline">\(a,b\)</span> bertetangga, <span class="math inline">\(\gamma_t=2\)</span> juga. Himpunan dominasi bebas harus memilih <span class="math inline">\(a\)</span> beserta tiga daun <span class="math inline">\(b\)</span> (atau sebaliknya), sehingga <span class="math inline">\(i=4\)</span>. ∎</p>

@@ -39,7 +39,7 @@
 <div class="wrap"><nav class="strip scroll" aria-label="Daftar bab"><a href="ko-bijektif.html">1. Bukti Bijektif dan Bilangan Catalan</a><a href="ko-dua-cara.html">2. Prinsip Fubini</a><a href="ko-invarian.html">3. Invarian dan Monovarian</a><a href="ko-benteng.html">4. Polinom Benteng</a><a href="ko-partisi.html" class="on" aria-current="page">5. Stirling, Bell, dan Partisi Bilangan</a><a href="ko-hall.html">6. Sistem Wakil Berbeda</a><a href="ko-persegi-latin.html">7. Persegi Latin, Persegi Panjang Latin, dan Semilatin</a><a href="ko-rancangan.html">8. Rancangan Blok (BIBD)</a><a href="ko-steiner.html">9. Sistem Tripel Steiner</a><a href="ko-ramsey.html">10. Teori Ramsey</a></nav><div>
 <p class="penuh"><a class="ixl" href="../#ko-partisi">Buka versi lengkap<span aria-hidden="true">→</span></a></p>
 <nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1"><span>Bilangan Stirling Jenis Kedua</span></a><a href="#s-2"><span>Bilangan Stirling Jenis Pertama</span></a><a href="#s-3"><span>Bilangan Bell</span></a><a href="#s-4"><span>Partisi Bilangan</span></a><a href="#s-5"><span>Dua Bijeksi</span></a><a href="#s-6"><span>Involusi Franklin</span></a><a href="#s-7"><span>Latihan</span></a></nav>
-<article class="isi"><p class="intro">Ada dua cara memecah. Himpunan dipecah menjadi blok-blok, dan dari situ lahir bilangan Stirling dan Bell. Bilangan asli dipecah menjadi jumlah, dan itulah partisi bilangan. Keduanya sudah dikenal dari Matematika Diskret; bab ini melihatnya dari sisi bijeksi dan melengkapinya.</p>
+<article class="isi"><p class="intro">Ada dua cara memecah. Himpunan dipecah menjadi blok-blok, dan dari situ lahir bilangan Stirling dan Bell. Bilangan asli dipecah menjadi jumlah, dan itulah partisi bilangan. Bilangan Stirling sudah diperkenalkan pada Matematika Diskret; partisi bilangan dibangun di sini dari awal.</p>
 <h2 id="s-1">Bilangan Stirling Jenis Kedua</h2>
 <p><a href="md-permutasi.html">Bilangan Stirling jenis kedua</a> <span class="math inline">\(S(n,k)\)</span>, yaitu banyak partisi <span class="math inline">\(\{1,\dots,n\}\)</span> menjadi <span class="math inline">\(k\)</span> blok tak kosong, beserta rekurensi <span class="math inline">\(S(n,k)=S(n-1,k-1)+k\,S(n-1,k)\)</span>, sudah diperkenalkan pada masalah distribusi. Hubungannya dengan <a href="md-pie.html#teorema-11-4">fungsi surjektif</a> juga sudah dibahas. Baris-baris awalnya adalah sebagai berikut.</p>
 <div class="scroll"><table><thead><tr><th><span class="math inline">\(n\)</span></th><th><span class="math inline">\(k=1\)</span></th><th><span class="math inline">\(k=2\)</span></th><th><span class="math inline">\(k=3\)</span></th><th><span class="math inline">\(k=4\)</span></th><th><span class="math inline">\(k=5\)</span></th></tr></thead><tbody><tr><td>1</td><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td>1</td><td>1</td><td></td><td></td><td></td></tr><tr><td>3</td><td>1</td><td>3</td><td>1</td><td></td><td></td></tr><tr><td>4</td><td>1</td><td>7</td><td>6</td><td>1</td><td></td></tr><tr><td>5</td><td>1</td><td>15</td><td>25</td><td>10</td><td>1</td></tr></tbody></table></div>
@@ -48,6 +48,12 @@
 <div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Stirling jenis pertama)</p>
 <p><span class="math inline">\(c(n,k)\)</span> adalah banyak permutasi <span class="math inline">\(n\)</span> unsur dengan tepat <span class="math inline">\(k\)</span> siklus.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<p>Tentukan <span class="math inline">\(c(3,1)\)</span>, <span class="math inline">\(c(3,2)\)</span>, dan <span class="math inline">\(c(3,3)\)</span> dengan mendaftar siklus permutasi.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Permutasi <span class="math inline">\(\{1,2,3\}\)</span> terdiri atas dua siklus panjang tiga, <span class="math inline">\((123)\)</span> dan <span class="math inline">\((132)\)</span>; tiga transposisi, masing-masing dengan dua siklus; dan identitas dengan tiga siklus. Jadi <span class="math inline">\(c(3,1)=2\)</span>, <span class="math inline">\(c(3,2)=3\)</span>, <span class="math inline">\(c(3,3)=1\)</span>, berjumlah <span class="math inline">\(3!\)</span>. ∎</p>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1</p>
 <p><span class="math inline">\(c(n,k)=c(n-1,k-1)+(n-1)\,c(n-1,k)\)</span>, dan
 <span class="math display">\[\sum_kc(n,k)\,x^k=x(x+1)\cdots(x+n-1).\]</span></p>
@@ -55,7 +61,7 @@
 <div class="box pf-b">
 <p><i>Bukti.</i> Unsur <span class="math inline">\(n\)</span> membentuk siklus sendiri, atau disisipkan setelah salah satu dari <span class="math inline">\(n-1\)</span> unsur dalam siklus yang ada. Rumus kedua mengikuti dengan induksi dari rekurensi.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
 <p>Hitung <span class="math inline">\(c(4,2)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Koefisien <span class="math inline">\(x^2\)</span> pada <span class="math inline">\(x(x+1)(x+2)(x+3)\)</span> adalah 11. ∎</p>
@@ -73,6 +79,12 @@
 <div class="box def"><p class="lb" id="definisi-5-2">Definisi 5.2 (Bilangan Bell)</p>
 <p><span class="math inline">\(B_n=\sum_kS(n,k)\)</span> adalah banyak seluruh partisi himpunan beranggota <span class="math inline">\(n\)</span>, dengan <span class="math inline">\(B_0=1\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
+<p>Hitung <span class="math inline">\(B_3\)</span> dengan mendaftar semua partisi <span class="math inline">\(\{a,b,c\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Partisinya <span class="math inline">\(abc\)</span>; <span class="math inline">\(ab\mid c\)</span>, <span class="math inline">\(ac\mid b\)</span>, <span class="math inline">\(bc\mid a\)</span>; dan <span class="math inline">\(a\mid b\mid c\)</span>. Jadi <span class="math inline">\(B_3=1+3+1=5\)</span>. ∎</p>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3</p>
 <p><span class="math inline">\(\displaystyle B_{n+1}=\sum_{k=0}^n\binom nkB_k\)</span>.</p>
 </div>
@@ -80,7 +92,7 @@
 <p><i>Bukti.</i> Misalkan blok yang memuat <span class="math inline">\(n+1\)</span> juga memuat <span class="math inline">\(n-k\)</span> unsur lain. Ada <span class="math inline">\(\binom n{n-k}\)</span> cara memilihnya, dan <span class="math inline">\(k\)</span> unsur sisanya dipartisi dengan <span class="math inline">\(B_k\)</span> cara.</p>
 </div>
 <p>Nilai awalnya <span class="math inline">\(1,1,2,5,15,52,203\)</span>.</p>
-<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
+<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
 <p>Dengan berapa cara 4 orang dapat dibagi ke dalam kelompok tanpa syarat ukuran?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(B_4=1+7+6+1=15\)</span>. ∎</p>
@@ -88,30 +100,58 @@
 </div>
 <p>Sampai di sini yang dipartisi adalah himpunan dengan unsur yang berbeda-beda. Jika unsur-unsurnya tidak dibedakan, yang tersisa hanyalah ukuran blok, dan itulah partisi bilangan.</p>
 <h2 id="s-4">Partisi Bilangan</h2>
-<p>Berapa cara menulis 5 sebagai jumlah bilangan asli jika urutannya diabaikan? Ada tujuh. Pertanyaan ini sudah dijawab dengan fungsi pembangkit di Matematika Diskret. Sekarang kita menjawab pertanyaan yang lebih halus dengan bijeksi.</p>
-<p>Ingat kembali <a href="md-aplikasi-fp.html#definisi-6-1">partisi bilangan</a>: banyak partisi <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(p(n)\)</span>, dan nilainya untuk <span class="math inline">\(n=1\)</span> sampai <span class="math inline">\(10\)</span> adalah <span class="math inline">\(1,2,3,5,7,11,15,22,30,42\)</span>. Sudah dikenal pula fungsi pembangkitnya, <a href="md-aplikasi-fp.html#teorema-6-1">teorema Euler</a> tentang bagian berbeda dan bagian ganjil, serta diagram Ferrers dan konjugatnya. Tulis <span class="math inline">\(p(n,k)\)</span> untuk banyak partisi <span class="math inline">\(n\)</span> menjadi tepat <span class="math inline">\(k\)</span> bagian.</p>
-<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4</p>
+<p class="lead">Menulis bilangan bulat positif sebagai jumlah bilangan bulat positif tanpa memperhatikan urutan adalah persoalan yang tampak sederhana tetapi tidak memiliki rumus tertutup. Fungsi pembangkit memberikan cara yang ampuh untuk mempelajarinya.</p>
+<div class="box def"><p class="lb" id="definisi-5-3">Definisi 5.3 (Partisi bilangan bulat)</p>
+<p><b>Partisi</b> bilangan bulat positif <span class="math inline">\(n\)</span> adalah cara menulis <span class="math inline">\(n\)</span> sebagai jumlah bilangan bulat positif tanpa memperhatikan urutan suku-sukunya, yang disebut <b>bagian</b>. Banyak partisi dari <span class="math inline">\(n\)</span> ditulis <span class="math inline">\(p(n)\)</span>, dengan <span class="math inline">\(p(0)=1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-5">Contoh 5.5</p>
+<p>Tuliskan semua partisi dari <span class="math inline">\(5\)</span> dan tentukan <span class="math inline">\(p(5)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Partisinya adalah <span class="math inline">\(5\)</span>, <span class="math inline">\(4+1\)</span>, <span class="math inline">\(3+2\)</span>, <span class="math inline">\(3+1+1\)</span>, <span class="math inline">\(2+2+1\)</span>, <span class="math inline">\(2+1+1+1\)</span>, dan <span class="math inline">\(1+1+1+1+1\)</span>. Jadi <span class="math inline">\(p(5)=7\)</span>. Perhatikan bahwa <span class="math inline">\(3+2\)</span> dan <span class="math inline">\(2+3\)</span> adalah partisi yang sama, padahal sebagai <a href="ko-bijektif.html">komposisi</a> keduanya berbeda. ∎</p>
+</details>
+</div>
+<p>Sebuah partisi ditentukan oleh banyak bagian <span class="math inline">\(1\)</span>, banyak bagian <span class="math inline">\(2\)</span>, dan seterusnya. Bagian <span class="math inline">\(k\)</span> yang muncul <span class="math inline">\(m_k\)</span> kali menyumbang <span class="math inline">\(km_k\)</span> pada jumlah, sehingga diperoleh
+<span class="math display">\[\sum_{n\ge0}p(n)x^n=\prod_{k=1}^{\infty}\frac{1}{1-x^k}.\]</span>
+Dengan membatasi faktor-faktornya, diperoleh fungsi pembangkit untuk partisi dengan syarat tertentu. Partisi dengan bagian-bagian yang berbeda dibangkitkan oleh <span class="math inline">\(\prod_{k\ge1}(1+x^k)\)</span>, karena setiap bagian muncul paling banyak sekali, sedangkan partisi dengan bagian-bagian ganjil dibangkitkan oleh <span class="math inline">\(\prod_{k\ge1}\dfrac1{1-x^{2k-1}}\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4 (Euler)</p>
+<p>Untuk setiap <span class="math inline">\(n\)</span>, banyak partisi <span class="math inline">\(n\)</span> menjadi bagian-bagian yang berbeda sama dengan banyak partisi <span class="math inline">\(n\)</span> menjadi bagian-bagian ganjil.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dengan memakai <span class="math inline">\(1+x^k=\dfrac{1-x^{2k}}{1-x^k}\)</span>,
+<span class="math display">\[\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}.\]</span>
+Semua faktor <span class="math inline">\(1-x^{2k}\)</span> pada pembilang menghapus faktor-faktor berindeks genap pada penyebut, sehingga yang tersisa adalah <span class="math inline">\(\prod_{k\ge1}\dfrac1{1-x^{2k-1}}\)</span>. Kedua fungsi pembangkit sama, sehingga semua koefisiennya sama.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-5-6">Contoh 5.6</p>
+<p>Periksa teorema Euler untuk <span class="math inline">\(n=7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Partisi <span class="math inline">\(7\)</span> menjadi bagian-bagian berbeda adalah <span class="math inline">\(7\)</span>, <span class="math inline">\(6+1\)</span>, <span class="math inline">\(5+2\)</span>, <span class="math inline">\(4+3\)</span>, dan <span class="math inline">\(4+2+1\)</span>, sebanyak <span class="math inline">\(5\)</span>. Partisi <span class="math inline">\(7\)</span> menjadi bagian-bagian ganjil adalah <span class="math inline">\(7\)</span>, <span class="math inline">\(5+1+1\)</span>, <span class="math inline">\(3+3+1\)</span>, <span class="math inline">\(3+1+1+1+1\)</span>, dan <span class="math inline">\(1+1+1+1+1+1+1\)</span>, juga sebanyak <span class="math inline">\(5\)</span>.</p>
+</details>
+</div>
+<p>Partisi juga dapat digambarkan dengan <b>diagram Ferrers</b>, yaitu baris-baris titik yang rata kiri dengan panjang baris sama dengan bagian-bagiannya dari besar ke kecil. Menukar baris dan kolom diagram menghasilkan partisi <b>konjugat</b>. Pertukaran ini adalah bijeksi yang menunjukkan bahwa banyak partisi <span class="math inline">\(n\)</span> menjadi paling banyak <span class="math inline">\(k\)</span> bagian sama dengan banyak partisi <span class="math inline">\(n\)</span> yang bagian terbesarnya paling besar <span class="math inline">\(k\)</span>. Akibatnya, kedua jenis partisi tersebut dibangkitkan oleh <span class="math inline">\(\prod_{i=1}^{k}\dfrac1{1-x^i}\)</span>.</p>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(n\)</span></th><th><span class="math inline">\(0\)</span></th><th><span class="math inline">\(1\)</span></th><th><span class="math inline">\(2\)</span></th><th><span class="math inline">\(3\)</span></th><th><span class="math inline">\(4\)</span></th><th><span class="math inline">\(5\)</span></th><th><span class="math inline">\(6\)</span></th><th><span class="math inline">\(7\)</span></th><th><span class="math inline">\(8\)</span></th><th><span class="math inline">\(9\)</span></th><th><span class="math inline">\(10\)</span></th></tr></thead><tbody><tr><td><span class="math inline">\(p(n)\)</span></td><td><span class="math inline">\(1\)</span></td><td><span class="math inline">\(1\)</span></td><td><span class="math inline">\(2\)</span></td><td><span class="math inline">\(3\)</span></td><td><span class="math inline">\(5\)</span></td><td><span class="math inline">\(7\)</span></td><td><span class="math inline">\(11\)</span></td><td><span class="math inline">\(15\)</span></td><td><span class="math inline">\(22\)</span></td><td><span class="math inline">\(30\)</span></td><td><span class="math inline">\(42\)</span></td></tr></tbody></table></div>
+<p>Tulis <span class="math inline">\(p(n,k)\)</span> untuk banyak partisi <span class="math inline">\(n\)</span> menjadi tepat <span class="math inline">\(k\)</span> bagian.</p>
+<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5</p>
 <p><span class="math inline">\(p(n,k)=p(n-1,k-1)+p(n-k,k)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika bagian terkecil adalah 1, buang bagian itu; tersisa partisi <span class="math inline">\(n-1\)</span> menjadi <span class="math inline">\(k-1\)</span> bagian. Jika semua bagian sedikitnya 2, kurangi setiap bagian dengan 1; diperoleh partisi <span class="math inline">\(n-k\)</span> menjadi <span class="math inline">\(k\)</span> bagian.</p>
 </div>
 <h2 id="s-5">Dua Bijeksi</h2>
-<p>Fungsi pembangkit menunjukkan bahwa dua jenis partisi sama banyak, tetapi tidak menunjukkan cara mengubah yang satu menjadi yang lain. <a class="xr" href="ko-partisi.html#teorema-5-5" title="Teorema 5.5, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">Bijeksi Glaisher</a> melakukannya untuk teorema Euler.</p>
-<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5 (Bijeksi Glaisher)</p>
+<p>Fungsi pembangkit menunjukkan bahwa dua jenis partisi sama banyak, tetapi tidak menunjukkan cara mengubah yang satu menjadi yang lain. <a class="xr" href="ko-partisi.html#teorema-5-6" title="Teorema 5.6, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">Bijeksi Glaisher</a> melakukannya untuk teorema Euler.</p>
+<div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6 (Bijeksi Glaisher)</p>
 <p>Gabungkan dua bagian yang sama menjadi satu bagian berukuran dua kali, dan ulangi sampai semua bagian berbeda. Aturan ini adalah bijeksi dari partisi <span class="math inline">\(n\)</span> dengan bagian ganjil ke partisi <span class="math inline">\(n\)</span> dengan bagian berbeda.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Proses berhenti karena setiap penggabungan mengurangi banyak bagian. Inversnya: pecah setiap bagian genap menjadi dua sama besar sampai semua bagian ganjil. Bagian ganjil <span class="math inline">\(d\)</span> yang muncul <span class="math inline">\(m\)</span> kali menghasilkan bagian <span class="math inline">\(2^ad\)</span> sesuai penulisan <span class="math inline">\(m\)</span> dalam basis 2, sehingga hasilnya tidak bergantung pada urutan penggabungan.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
-<p>Terapkan <a class="xr" href="ko-partisi.html#teorema-5-5" title="Teorema 5.5, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">bijeksi Glaisher</a> pada <span class="math inline">\(3+3+1+1+1+1+1\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-5-7">Contoh 5.7</p>
+<p>Terapkan <a class="xr" href="ko-partisi.html#teorema-5-6" title="Teorema 5.6, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">bijeksi Glaisher</a> pada <span class="math inline">\(3+3+1+1+1+1+1\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Gabungkan menjadi <span class="math inline">\(6+2+2+1\)</span>, lalu <span class="math inline">\(6+4+1\)</span>. ∎</p>
 </details>
 </div>
 <p>Bijeksi kedua memakai diagram. Partisi disebut <b>swakonjugat</b> jika sama dengan konjugatnya.</p>
-<div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6</p>
+<div class="box thm"><p class="lb" id="teorema-5-7">Teorema 5.7</p>
 <p>Banyak partisi <span class="math inline">\(n\)</span> yang swakonjugat sama dengan banyak partisi <span class="math inline">\(n\)</span> menjadi bagian-bagian ganjil yang berbeda.</p>
 </div>
 <div class="box pf-b">
@@ -119,7 +159,7 @@
 </div>
 <h2 id="s-6">Involusi Franklin</h2>
 <p>Bagaimana dengan selisih antara partisi yang banyak bagiannya genap dan ganjil? Di sinilah <a class="xr" href="ko-bijektif.html#teorema-1-3" title="Teorema 1.3, Kombinatorika, Bab 1: Bukti Bijektif dan Bilangan Catalan">Teorema 1.3</a> memberikan salah satu bukti terindah dalam kombinatorika.</p>
-<div class="box thm"><p class="lb" id="teorema-5-7">Teorema 5.7 (Franklin)</p>
+<div class="box thm"><p class="lb" id="teorema-5-8">Teorema 5.8 (Franklin)</p>
 <p>Di antara partisi <span class="math inline">\(n\)</span> dengan bagian berbeda, banyak yang bagiannya genap dikurangi banyak yang bagiannya ganjil adalah <span class="math inline">\((-1)^j\)</span> jika <span class="math inline">\(n=j(3j\pm1)/2\)</span>, dan <span class="math inline">\(0\)</span> untuk <span class="math inline">\(n\)</span> lainnya.</p>
 </div>
 <div class="box pf-b">
@@ -130,11 +170,11 @@
 <p><span class="math display">\[\prod_{i\ge1}(1-x^i)=\sum_{j=-\infty}^{\infty}(-1)^jx^{j(3j-1)/2}.\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Koefisien <span class="math inline">\(x^n\)</span> pada ruas kiri adalah selisih pada <a class="xr" href="ko-partisi.html#teorema-5-7" title="Teorema 5.7, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">Teorema 5.7</a>.</p>
+<p><i>Bukti.</i> Koefisien <span class="math inline">\(x^n\)</span> pada ruas kiri adalah selisih pada <a class="xr" href="ko-partisi.html#teorema-5-8" title="Teorema 5.8, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">Teorema 5.8</a>.</p>
 </div>
 <p>Karena ruas kiri adalah kebalikan fungsi pembangkit <span class="math inline">\(p(n)\)</span>, diperoleh rekurensi yang sangat hemat:
 <span class="math display">\[\begin{aligned}p(n)={}&amp;p(n-1)+p(n-2)-p(n-5)\\&amp;-p(n-7)+p(n-12)+\cdots\end{aligned}\]</span></p>
-<div class="box ex"><p class="lb" id="contoh-5-4">Contoh 5.4</p>
+<div class="box ex"><p class="lb" id="contoh-5-8">Contoh 5.8</p>
 <p>Hitung <span class="math inline">\(p(11)\)</span> dengan rekurensi ini.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}p(11)&amp;=p(10)+p(9)-p(6)-p(4)\\&amp;=42+30-11-5=56.\end{aligned}\]</span> ∎</p>
@@ -145,10 +185,10 @@
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–11: Bilangan Stirling</p><ol start="1"><li>Hitung <span class="math inline">\(S(6,2)\)</span> dan <span class="math inline">\(S(6,3)\)</span>.</li><li>Buktikan <span class="math inline">\(S(n,2)=2^{n-1}-1\)</span>.</li><li>Buktikan <span class="math inline">\(S(n,n-1)=\binom n2\)</span>.</li><li>Buktikan <span class="math inline">\(S(n,n-2)=\binom n3+3\binom n4\)</span>.</li><li>Berapa banyak fungsi surjektif dari 5 unsur ke 3 unsur?</li><li>Tulis <span class="math inline">\(x^3\)</span> sebagai kombinasi linear <span class="math inline">\(x\)</span>, <span class="math inline">\(x(x-1)\)</span>, dan <span class="math inline">\(x(x-1)(x-2)\)</span>.</li><li>Berapa cara membagi 6 buku berbeda ke dalam 3 kotak identik tanpa kotak kosong?</li><li>Hitung <span class="math inline">\(c(5,2)\)</span>.</li><li>Buktikan <span class="math inline">\(c(n,1)=(n-1)!\)</span> dan <span class="math inline">\(c(n,n-1)=\binom n2\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_kc(n,k)=n!\)</span>.</li><li>Periksa <span class="math inline">\(\sum_ks(3,k)\,S(k,1)=0\)</span> dengan menghitung setiap sukunya.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 12–14: Bilangan Bell</p><ol start="12"><li>Hitung <span class="math inline">\(B_7\)</span> dengan rekurensi.</li><li>Berapa cara menulis <span class="math inline">\(30030\)</span> sebagai hasil kali faktor-faktor lebih dari 1 tanpa memperhatikan urutan?</li><li>Buktikan banyak partisi <span class="math inline">\(\{1,\dots,n\}\)</span> yang tidak memuat dua bilangan berurutan dalam satu blok adalah <span class="math inline">\(B_{n-1}\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 15–22: Partisi</p><ol start="15"><li>Daftarkan semua partisi 6.</li><li>Daftarkan semua partisi 8 menjadi 3 bagian.</li><li>Hitung <span class="math inline">\(p(10,3)\)</span> dengan rekurensi.</li><li>Buktikan <span class="math inline">\(p(n,2)=\lfloor n/2\rfloor\)</span>.</li><li>Buktikan <span class="math inline">\(p(n,n-1)=1\)</span> untuk <span class="math inline">\(n\ge2\)</span> dan <span class="math inline">\(p(n,n-2)=2\)</span> untuk <span class="math inline">\(n\ge4\)</span>.</li><li>Buktikan <span class="math inline">\(p(n)-p(n-1)\)</span> sama dengan banyak partisi <span class="math inline">\(n\)</span> tanpa bagian 1.</li><li>Buktikan <span class="math inline">\(p(n)\le p(n-1)+p(n-2)\)</span> untuk <span class="math inline">\(n\ge3\)</span>, lalu simpulkan <span class="math inline">\(p(n)\le F_{n+1}\)</span>.</li><li>Bandingkan banyak komposisi 5 dengan banyak partisi 5, dan jelaskan selisihnya.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 23–28: Diagram Ferrers</p><ol start="23"><li>Gambarkan diagram Ferrers <span class="math inline">\(6+4+4+2+1\)</span> dan tentukan konjugatnya.</li><li>Tentukan semua partisi swakonjugat dari 12.</li><li>Buktikan <span class="math inline">\(p(n,k)\)</span> sama dengan banyak partisi <span class="math inline">\(n-k\)</span> dengan bagian paling besar <span class="math inline">\(k\)</span>.</li><li>Buktikan banyak partisi <span class="math inline">\(n\)</span> menjadi <span class="math inline">\(k\)</span> bagian berbeda sama dengan <span class="math inline">\(p\big(n-\binom k2,k\big)\)</span>.</li><li>Buktikan <span class="math inline">\(p(2n,n)=p(n)\)</span>.</li><li>Buktikan banyak partisi <span class="math inline">\(n\)</span> menjadi paling banyak 2 bagian adalah <span class="math inline">\(\lfloor n/2\rfloor+1\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 29–36: Fungsi Pembangkit</p><ol start="29"><li>Tulis fungsi pembangkit partisi dengan bagian 1, 2, dan 5.</li><li>Berapa cara menyusun nilai 10 dari koin 1, 2, dan 5?</li><li>Tentukan fungsi pembangkit partisi yang setiap bagiannya muncul paling banyak dua kali.</li><li>Buktikan banyak partisi pada soal sebelumnya sama dengan banyak partisi <span class="math inline">\(n\)</span> tanpa bagian kelipatan 3.</li><li>Periksa pernyataan soal sebelumnya untuk <span class="math inline">\(n=5\)</span>.</li><li>Periksa teorema Euler tentang bagian berbeda dan bagian ganjil untuk <span class="math inline">\(n=7\)</span>.</li><li>Terapkan <a class="xr" href="ko-partisi.html#teorema-5-5" title="Teorema 5.5, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">bijeksi Glaisher</a> pada <span class="math inline">\(5+5+3+3+3+1+1\)</span>.</li><li>Tentukan <span class="math inline">\(p(12)\)</span> dengan rekurensi bilangan segilima.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 37–39: Involusi Franklin</p><ol start="37"><li>Tentukan pasangan <span class="math inline">\(7+6+5+3\)</span> di bawah involusi Franklin.</li><li>Tentukan pasangan <span class="math inline">\(9+8+5+3+2\)</span> di bawah involusi Franklin.</li><li>Daftarkan semua partisi 7 dengan bagian berbeda, lalu pasangkan dengan involusi Franklin.</li></ol></div></article>
+<div class="box soal"><p class="lb">Soal 15–25: Partisi</p><ol start="15"><li>Daftarkan semua partisi 6.</li><li>Daftarkan semua partisi 8 menjadi 3 bagian.</li><li>Hitung <span class="math inline">\(p(10,3)\)</span> dengan rekurensi.</li><li>Buktikan <span class="math inline">\(p(n,2)=\lfloor n/2\rfloor\)</span>.</li><li>Buktikan <span class="math inline">\(p(n,n-1)=1\)</span> untuk <span class="math inline">\(n\ge2\)</span> dan <span class="math inline">\(p(n,n-2)=2\)</span> untuk <span class="math inline">\(n\ge4\)</span>.</li><li>Buktikan <span class="math inline">\(p(n)-p(n-1)\)</span> sama dengan banyak partisi <span class="math inline">\(n\)</span> tanpa bagian 1.</li><li>Buktikan <span class="math inline">\(p(n)\le p(n-1)+p(n-2)\)</span> untuk <span class="math inline">\(n\ge3\)</span>, lalu simpulkan <span class="math inline">\(p(n)\le F_{n+1}\)</span>.</li><li>Bandingkan banyak komposisi 5 dengan banyak partisi 5, dan jelaskan selisihnya.</li><li>Periksa teorema Euler untuk <span class="math inline">\(n=8\)</span> dan <span class="math inline">\(n=9\)</span> dengan mendaftar partisinya.</li><li>Tentukan fungsi pembangkit untuk banyak partisi <span class="math inline">\(n\)</span> menjadi bagian-bagian yang masing-masing paling besar <span class="math inline">\(4\)</span>, lalu hitung banyak partisi seperti itu untuk <span class="math inline">\(n=10\)</span>.</li><li>Buktikan bahwa banyak partisi <span class="math inline">\(n\)</span> yang setiap bagiannya muncul paling banyak dua kali sama dengan banyak partisi <span class="math inline">\(n\)</span> yang tidak memuat bagian yang habis dibagi <span class="math inline">\(3\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 26–32: Diagram Ferrers</p><ol start="26"><li>Gambarkan diagram Ferrers <span class="math inline">\(6+4+4+2+1\)</span> dan tentukan konjugatnya.</li><li>Tentukan semua partisi swakonjugat dari 12.</li><li>Buktikan <span class="math inline">\(p(n,k)\)</span> sama dengan banyak partisi <span class="math inline">\(n-k\)</span> dengan bagian paling besar <span class="math inline">\(k\)</span>.</li><li>Buktikan banyak partisi <span class="math inline">\(n\)</span> menjadi <span class="math inline">\(k\)</span> bagian berbeda sama dengan <span class="math inline">\(p\big(n-\binom k2,k\big)\)</span>.</li><li>Buktikan <span class="math inline">\(p(2n,n)=p(n)\)</span>.</li><li>Buktikan banyak partisi <span class="math inline">\(n\)</span> menjadi paling banyak 2 bagian adalah <span class="math inline">\(\lfloor n/2\rfloor+1\)</span>.</li><li>Gunakan diagram Ferrers untuk membuktikan bahwa banyak partisi <span class="math inline">\(n\)</span> menjadi tepat <span class="math inline">\(k\)</span> bagian sama dengan banyak partisi <span class="math inline">\(n\)</span> yang bagian terbesarnya tepat <span class="math inline">\(k\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 33–40: Fungsi Pembangkit</p><ol start="33"><li>Tulis fungsi pembangkit partisi dengan bagian 1, 2, dan 5.</li><li>Berapa cara menyusun nilai 10 dari koin 1, 2, dan 5?</li><li>Tentukan fungsi pembangkit partisi yang setiap bagiannya muncul paling banyak dua kali.</li><li>Buktikan banyak partisi pada soal sebelumnya sama dengan banyak partisi <span class="math inline">\(n\)</span> tanpa bagian kelipatan 3.</li><li>Periksa pernyataan soal sebelumnya untuk <span class="math inline">\(n=5\)</span>.</li><li>Periksa teorema Euler tentang bagian berbeda dan bagian ganjil untuk <span class="math inline">\(n=7\)</span>.</li><li>Terapkan <a class="xr" href="ko-partisi.html#teorema-5-6" title="Teorema 5.6, Kombinatorika, Bab 5: Stirling, Bell, dan Partisi Bilangan">bijeksi Glaisher</a> pada <span class="math inline">\(5+5+3+3+3+1+1\)</span>.</li><li>Tentukan <span class="math inline">\(p(12)\)</span> dengan rekurensi bilangan segilima.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 41–43: Involusi Franklin</p><ol start="41"><li>Tentukan pasangan <span class="math inline">\(7+6+5+3\)</span> di bawah involusi Franklin.</li><li>Tentukan pasangan <span class="math inline">\(9+8+5+3+2\)</span> di bawah involusi Franklin.</li><li>Daftarkan semua partisi 7 dengan bagian berbeda, lalu pasangkan dengan involusi Franklin.</li></ol></div></article>
 <div class="pn"><a href="ko-benteng.html"><small>Sebelumnya</small>Polinom Benteng</a><a class="nx" href="ko-hall.html"><small>Berikutnya</small>Sistem Wakil Berbeda</a></div></div></div>
 </section>
 </main>

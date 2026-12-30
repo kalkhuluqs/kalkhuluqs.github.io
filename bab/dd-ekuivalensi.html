@@ -56,6 +56,18 @@
 <div class="box def"><p class="lb" id="definisi-2-2">Definisi 2.2 (Ekuivalensi logika)</p>
 <p>Proposisi majemuk <span class="math inline">\(P\)</span> dan <span class="math inline">\(Q\)</span> disebut <b>ekuivalen secara logika</b>, ditulis <span class="math inline">\(P\equiv Q\)</span>, jika nilai kebenaran keduanya sama untuk setiap kemungkinan nilai variabelnya, atau dengan kata lain <span class="math inline">\(P\leftrightarrow Q\)</span> tautologi.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<p>Tunjukkan bahwa <span class="math inline">\(p\leftrightarrow q\equiv(p\land q)\lor(\neg p\land\neg q)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ruas kiri bernilai B tepat ketika <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span> sama nilainya. Ruas kanan bernilai B tepat ketika keduanya B (suku pertama) atau keduanya S (suku kedua). Keduanya benar pada baris yang sama, jadi ekuivalen. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<p>Apakah <span class="math inline">\(p\to q\equiv q\to p\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tidak. Cukup satu baris pembeda: untuk <span class="math inline">\(p\)</span> B dan <span class="math inline">\(q\)</span> S, <span class="math inline">\(p\to q\)</span> bernilai S sedangkan <span class="math inline">\(q\to p\)</span> bernilai B. ∎</p>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="teorema-2-1">Teorema 2.1 (Hukum-hukum logika)</p>
 <p>Misalkan <span class="math inline">\(T\)</span> menyatakan tautologi dan <span class="math inline">\(F\)</span> kontradiksi. Berlaku</p><ol><li>komutatif: <span class="math inline">\(p\land q\equiv q\land p\)</span> dan <span class="math inline">\(p\lor q\equiv q\lor p\)</span>;</li><li>asosiatif: <span class="math inline">\((p\land q)\land r\equiv p\land(q\land r)\)</span> dan <span class="math inline">\((p\lor q)\lor r\equiv p\lor(q\lor r)\)</span>;</li><li>distributif: <span class="math inline">\(p\land(q\lor r)\equiv(p\land q)\lor(p\land r)\)</span> dan <span class="math inline">\(p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)\)</span>;</li><li>identitas: <span class="math inline">\(p\land T\equiv p\)</span> dan <span class="math inline">\(p\lor F\equiv p\)</span>;</li><li>dominasi: <span class="math inline">\(p\lor T\equiv T\)</span> dan <span class="math inline">\(p\land F\equiv F\)</span>;</li><li>komplemen: <span class="math inline">\(p\lor\neg p\equiv T\)</span> dan <span class="math inline">\(p\land\neg p\equiv F\)</span>;</li><li>idempoten: <span class="math inline">\(p\land p\equiv p\)</span> dan <span class="math inline">\(p\lor p\equiv p\)</span>;</li><li>negasi ganda: <span class="math inline">\(\neg(\neg p)\equiv p\)</span>;</li><li>De Morgan: <span class="math inline">\(\neg(p\land q)\equiv\neg p\lor\neg q\)</span> dan <span class="math inline">\(\neg(p\lor q)\equiv\neg p\land\neg q\)</span>;</li><li>absorpsi: <span class="math inline">\(p\lor(p\land q)\equiv p\)</span> dan <span class="math inline">\(p\land(p\lor q)\equiv p\)</span>.</li></ol>
 </div>
@@ -68,13 +80,13 @@
 <div class="box pf-b">
 <p><i>Bukti.</i> Ruas <span class="math inline">\(\neg p\lor q\)</span> bernilai S hanya ketika <span class="math inline">\(p\)</span> B dan <span class="math inline">\(q\)</span> S, sama seperti <span class="math inline">\(p\to q\)</span>. Bagian kedua diperoleh dengan menegasikan bagian pertama lalu memakai De Morgan. Bagian ketiga diperiksa dengan tabel kebenaran.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-2">Contoh 2.2</p>
+<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
 <p>Tanpa tabel kebenaran, tunjukkan bahwa <span class="math inline">\(\neg(p\lor(\neg p\land q))\equiv\neg p\land\neg q\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}\neg(p\lor(\neg p\land q))&amp;\equiv\neg p\land\neg(\neg p\land q)\\&amp;\equiv\neg p\land(p\lor\neg q)\\&amp;\equiv(\neg p\land p)\lor(\neg p\land\neg q)\\&amp;\equiv F\lor(\neg p\land\neg q)\\&amp;\equiv\neg p\land\neg q.\end{aligned}\]</span></p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-3">Contoh 2.3</p>
+<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
 <p>Tunjukkan bahwa <span class="math inline">\((p\land q)\to(p\lor q)\)</span> tautologi.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math display">\[\begin{aligned}(p\land q)\to(p\lor q)&amp;\equiv\neg(p\land q)\lor(p\lor q)\\&amp;\equiv(\neg p\lor\neg q)\lor(p\lor q)\\&amp;\equiv(\neg p\lor p)\lor(\neg q\lor q)\equiv T.\end{aligned}\]</span></p>
@@ -85,13 +97,19 @@
 <div class="box def"><p class="lb" id="definisi-2-3">Definisi 2.3 (Konvers, invers, kontraposisi)</p>
 <p>Dari implikasi <span class="math inline">\(p\to q\)</span> dibentuk <b>konvers</b> <span class="math inline">\(q\to p\)</span>, <b>invers</b> <span class="math inline">\(\neg p\to\neg q\)</span>, dan <b>kontraposisi</b> <span class="math inline">\(\neg q\to\neg p\)</span>.</p>
 </div>
+<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
+<p>Tuliskan konvers, invers, dan kontraposisi dari "Jika <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(a\)</span>, maka <span class="math inline">\(f\)</span> kontinu di <span class="math inline">\(a\)</span>", lalu nilai kebenarannya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Konvers: jika <span class="math inline">\(f\)</span> kontinu di <span class="math inline">\(a\)</span>, maka <span class="math inline">\(f\)</span> terdiferensialkan di <span class="math inline">\(a\)</span> (salah, contohnya <span class="math inline">\(\lvert x\rvert\)</span> di <span class="math inline">\(0\)</span>). Invers: jika <span class="math inline">\(f\)</span> tidak terdiferensialkan di <span class="math inline">\(a\)</span>, maka <span class="math inline">\(f\)</span> tidak kontinu di <span class="math inline">\(a\)</span> (salah, contoh yang sama). Kontraposisi: jika <span class="math inline">\(f\)</span> tidak kontinu di <span class="math inline">\(a\)</span>, maka <span class="math inline">\(f\)</span> tidak terdiferensialkan di <span class="math inline">\(a\)</span> (benar, seperti pernyataan asalnya). ∎</p>
+</details>
+</div>
 <div class="box thm"><p class="lb" id="teorema-2-3">Teorema 2.3 (Kontraposisi)</p>
 <p>Implikasi ekuivalen dengan kontraposisinya, <span class="math inline">\(p\to q\equiv\neg q\to\neg p\)</span>. Konvers ekuivalen dengan invers, tetapi implikasi tidak ekuivalen dengan konversnya.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Dengan bentuk lain implikasi, <span class="math inline">\(\neg q\to\neg p\equiv q\lor\neg p\equiv p\to q\)</span>. Konvers dan invers saling berkontraposisi. Untuk bagian terakhir, ambil <span class="math inline">\(p\)</span> S dan <span class="math inline">\(q\)</span> B: <span class="math inline">\(p\to q\)</span> bernilai B, sedangkan <span class="math inline">\(q\to p\)</span> bernilai S.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-4">Contoh 2.4</p>
+<div class="box ex"><p class="lb" id="contoh-2-7">Contoh 2.7</p>
 <p>Tentukan konvers, invers, dan kontraposisi dari "Jika <span class="math inline">\(n\)</span> habis dibagi 4, maka <span class="math inline">\(n\)</span> genap", beserta nilai kebenarannya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <ul><li>Konvers: jika <span class="math inline">\(n\)</span> genap, maka <span class="math inline">\(n\)</span> habis dibagi 4. Salah, misalnya <span class="math inline">\(n=6\)</span>.</li><li>Invers: jika <span class="math inline">\(n\)</span> tidak habis dibagi 4, maka <span class="math inline">\(n\)</span> ganjil. Salah, misalnya <span class="math inline">\(n=6\)</span>.</li><li>Kontraposisi: jika <span class="math inline">\(n\)</span> ganjil, maka <span class="math inline">\(n\)</span> tidak habis dibagi 4. Benar.</li></ul>
@@ -105,13 +123,13 @@
 <p>Validitas berbicara tentang bentuk penalaran, bukan kebenaran premisnya. Aturan inferensi berikut semuanya valid.</p>
 <div class="scroll"><table><thead><tr><th>Nama</th><th>Premis</th><th>Konklusi</th></tr></thead><tbody><tr><td>Modus ponens</td><td><span class="math inline">\(p\to q,\ p\)</span></td><td><span class="math inline">\(q\)</span></td></tr><tr><td>Modus tollens</td><td><span class="math inline">\(p\to q,\ \neg q\)</span></td><td><span class="math inline">\(\neg p\)</span></td></tr><tr><td>Silogisme hipotetis</td><td><span class="math inline">\(p\to q,\ q\to r\)</span></td><td><span class="math inline">\(p\to r\)</span></td></tr><tr><td>Silogisme disjungtif</td><td><span class="math inline">\(p\lor q,\ \neg p\)</span></td><td><span class="math inline">\(q\)</span></td></tr><tr><td>Penambahan</td><td><span class="math inline">\(p\)</span></td><td><span class="math inline">\(p\lor q\)</span></td></tr><tr><td>Penyederhanaan</td><td><span class="math inline">\(p\land q\)</span></td><td><span class="math inline">\(p\)</span></td></tr><tr><td>Konjungsi</td><td><span class="math inline">\(p,\ q\)</span></td><td><span class="math inline">\(p\land q\)</span></td></tr><tr><td>Resolusi</td><td><span class="math inline">\(p\lor q,\ \neg p\lor r\)</span></td><td><span class="math inline">\(q\lor r\)</span></td></tr></tbody></table></div>
 <p>Dua falasi yang sering muncul adalah <b>mengafirmasi konsekuen</b> (dari <span class="math inline">\(p\to q\)</span> dan <span class="math inline">\(q\)</span> disimpulkan <span class="math inline">\(p\)</span>) dan <b>menyangkal anteseden</b> (dari <span class="math inline">\(p\to q\)</span> dan <span class="math inline">\(\neg p\)</span> disimpulkan <span class="math inline">\(\neg q\)</span>).</p>
-<div class="box ex"><p class="lb" id="contoh-2-5">Contoh 2.5</p>
+<div class="box ex"><p class="lb" id="contoh-2-8">Contoh 2.8</p>
 <p>Periksa validitas: "Jika saya belajar, saya lulus. Saya lulus. Jadi saya belajar."</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Bentuknya <span class="math inline">\(p\to q\)</span>, <span class="math inline">\(q\)</span>, jadi <span class="math inline">\(p\)</span>. Untuk <span class="math inline">\(p\)</span> S dan <span class="math inline">\(q\)</span> B, kedua premis benar tetapi konklusinya salah. Argumen ini tidak valid (mengafirmasi konsekuen).</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-2-6">Contoh 2.6</p>
+<div class="box ex"><p class="lb" id="contoh-2-9">Contoh 2.9</p>
 <p>Turunkan konklusi <span class="math inline">\(t\)</span> dari premis <span class="math inline">\(\neg p\land q\)</span>, <span class="math inline">\(r\to p\)</span>, <span class="math inline">\(\neg r\to s\)</span>, dan <span class="math inline">\(s\to t\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <ol><li><span class="math inline">\(\neg p\land q\)</span> (premis)</li><li><span class="math inline">\(\neg p\)</span> (penyederhanaan dari 1)</li><li><span class="math inline">\(r\to p\)</span> (premis)</li><li><span class="math inline">\(\neg r\)</span> (modus tollens dari 2 dan 3)</li><li><span class="math inline">\(\neg r\to s\)</span> (premis)</li><li><span class="math inline">\(s\)</span> (modus ponens dari 4 dan 5)</li><li><span class="math inline">\(s\to t\)</span> (premis)</li><li><span class="math inline">\(t\)</span> (modus ponens dari 6 dan 7)</li></ol>
