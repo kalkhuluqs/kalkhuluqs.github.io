@@ -1,0 +1,84 @@
+<p class="intro">Teori bilangan mempelajari sifat bilangan bulat. Sebelum itu, bab ini menunjukkan bahwa bilangan asli beserta operasinya dapat dibangun dari lima aksioma sederhana, yaitu Aksioma Peano.</p>
+<h2>Aksioma Peano</h2>
+<p class="lead">Seluruh aritmetika bilangan asli bertumpu pada gagasan "penerus".</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Aksioma Peano)</p>
+<p>Ada himpunan <span class="math inline">\(\mathbb N\)</span>, unsur <span class="math inline">\(1\)</span>, dan fungsi <b>penerus</b> <span class="math inline">\(S\)</span> sehingga:</p><ol><li><span class="math inline">\(1\in\mathbb N\)</span>;</li><li>jika <span class="math inline">\(n\in\mathbb N\)</span>, maka <span class="math inline">\(S(n)\in\mathbb N\)</span>;</li><li><span class="math inline">\(S(n)\neq1\)</span> untuk setiap <span class="math inline">\(n\in\mathbb N\)</span>;</li><li>jika <span class="math inline">\(S(m)=S(n)\)</span>, maka <span class="math inline">\(m=n\)</span>;</li><li><b>(induksi)</b> jika <span class="math inline">\(A\subseteq\mathbb N\)</span> memuat <span class="math inline">\(1\)</span>, dan <span class="math inline">\(n\in A\)</span> mengakibatkan <span class="math inline">\(S(n)\in A\)</span>, maka <span class="math inline">\(A=\mathbb N\)</span>.</li></ol>
+</div>
+<p>Selanjutnya ditulis <span class="math inline">\(2=S(1)\)</span>, <span class="math inline">\(3=S(2)\)</span>, <span class="math inline">\(4=S(3)\)</span>, dan seterusnya.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/tb01-1.svg" alt="Rantai fungsi penerus dari 1 ke 2, 3, 4"><figcaption>Setiap bilangan asli mempunyai penerus, dan 1 bukan penerus siapa pun.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1</p>
+<p>Setiap <span class="math inline">\(n\neq1\)</span> adalah penerus suatu bilangan asli, dan <span class="math inline">\(S(n)\neq n\)</span> untuk setiap <span class="math inline">\(n\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A\)</span> memuat <span class="math inline">\(1\)</span> dan semua penerus. Jelas <span class="math inline">\(n\in A\)</span> mengakibatkan <span class="math inline">\(S(n)\in A\)</span>, sehingga <span class="math inline">\(A=\mathbb N\)</span>. Untuk pernyataan kedua, <span class="math inline">\(S(1)\neq1\)</span> menurut aksioma 3. Jika <span class="math inline">\(S(n)\neq n\)</span>, maka aksioma 4 memberi <span class="math inline">\(S(S(n))\neq S(n)\)</span>. Jadi pernyataan berlaku untuk setiap <span class="math inline">\(n\)</span>.</p>
+</div>
+<h2>Penjumlahan dan Perkalian</h2>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Operasi secara rekursif)</p>
+<p>Untuk <span class="math inline">\(m,n\in\mathbb N\)</span>:
+<span class="math display">\[\begin{gathered}m+1=S(m),\\ m+S(n)=S(m+n),\\ m\cdot1=m,\\ m\cdot S(n)=m\cdot n+m.\end{gathered}\]</span></p>
+</div>
+<p>Keberadaan dan ketunggalan operasi yang memenuhi aturan ini dijamin oleh <b>teorema rekursi</b>.</p>
+<div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
+<p>Buktikan <span class="math inline">\(2+2=4\)</span> dan <span class="math inline">\(2\cdot2=4\)</span> dari definisi.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(2+2=2+S(1)=S(2+1)=S(S(2))=S(3)=4\)</span>. Selanjutnya <span class="math inline">\(2\cdot2=2\cdot S(1)=2\cdot1+2=2+2=4\)</span>. ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Sifat penjumlahan)</p>
+<p>Untuk <span class="math inline">\(m,n,p\in\mathbb N\)</span>:</p><ol><li><span class="math inline">\((m+n)+p=m+(n+p)\)</span>;</li><li><span class="math inline">\(m+n=n+m\)</span>;</li><li>jika <span class="math inline">\(m+p=n+p\)</span>, maka <span class="math inline">\(m=n\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> (1) Induksi pada <span class="math inline">\(p\)</span>. Untuk <span class="math inline">\(p=1\)</span>: <span class="math inline">\((m+n)+1=S(m+n)=m+S(n)\)</span>. Jika benar untuk <span class="math inline">\(p\)</span>, maka
+<span class="math display">\[\begin{aligned}(m+n)+S(p)&amp;=S\big((m+n)+p\big)\\ &amp;=S\big(m+(n+p)\big)\\ &amp;=m+(n+S(p)).\end{aligned}\]</span>
+(2) Dengan induksi pada <span class="math inline">\(n\)</span> diperoleh <span class="math inline">\(1+n=S(n)\)</span>, lalu <span class="math inline">\(S(m)+n=S(m+n)\)</span>. Kemudian induksi pada <span class="math inline">\(n\)</span>: <span class="math inline">\(m+1=S(m)=1+m\)</span>, dan <span class="math inline">\(m+S(n)=S(m+n)=S(n+m)=S(n)+m\)</span>.
+(3) Induksi pada <span class="math inline">\(p\)</span>. Untuk <span class="math inline">\(p=1\)</span>, ini aksioma 4. Untuk langkah induktif, <span class="math inline">\(S(m+p)=S(n+p)\)</span> memberi <span class="math inline">\(m+p=n+p\)</span>, sehingga <span class="math inline">\(m=n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Sifat perkalian)</p>
+<p>Perkalian bersifat asosiatif dan komutatif, serta <span class="math inline">\(m(n+p)=mn+mp\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk distributif, induksi pada <span class="math inline">\(p\)</span>. Untuk <span class="math inline">\(p=1\)</span>: <span class="math inline">\(m(n+1)=m\cdot S(n)=mn+m\)</span>. Jika benar untuk <span class="math inline">\(p\)</span>, maka
+<span class="math display">\[\begin{aligned}m(n+S(p))&amp;=m\cdot S(n+p)\\ &amp;=m(n+p)+m\\ &amp;=mn+mp+m\\ &amp;=mn+m\cdot S(p).\end{aligned}\]</span>
+Sifat asosiatif dan komutatif dibuktikan dengan induksi serupa.</p>
+</div>
+<h2>Urutan</h2>
+<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3 (Urutan pada bilangan asli)</p>
+<p><span class="math inline">\(m&lt;n\)</span> jika ada <span class="math inline">\(k\in\mathbb N\)</span> dengan <span class="math inline">\(m+k=n\)</span>. Ditulis <span class="math inline">\(m\le n\)</span> jika <span class="math inline">\(m&lt;n\)</span> atau <span class="math inline">\(m=n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4 (Trikotomi)</p>
+<p>Untuk <span class="math inline">\(m,n\in\mathbb N\)</span>, tepat satu berlaku: <span class="math inline">\(m&lt;n\)</span>, <span class="math inline">\(m=n\)</span>, atau <span class="math inline">\(n&lt;m\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dengan induksi pada <span class="math inline">\(m\)</span> diperoleh <span class="math inline">\(m+k\neq m\)</span>, sehingga paling banyak satu yang berlaku. Untuk "paling sedikit satu", tetapkan <span class="math inline">\(m\)</span> dan gunakan induksi pada <span class="math inline">\(n\)</span>. Untuk <span class="math inline">\(n=1\)</span>: <span class="math inline">\(m=1\)</span> atau <span class="math inline">\(m=1+k\)</span>. Jika pernyataan benar untuk <span class="math inline">\(n\)</span>, maka: bila <span class="math inline">\(m=n\)</span>, diperoleh <span class="math inline">\(S(n)=m+1\)</span>; bila <span class="math inline">\(n=m+k\)</span>, diperoleh <span class="math inline">\(S(n)=m+S(k)\)</span>; bila <span class="math inline">\(m=n+k\)</span>, maka <span class="math inline">\(m=S(n)\)</span> (saat <span class="math inline">\(k=1\)</span>) atau <span class="math inline">\(m=S(n)+j\)</span> (saat <span class="math inline">\(k=S(j)\)</span>).</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-2">Contoh 1.2</p>
+<p>Buktikan bahwa <span class="math inline">\(&lt;\)</span> bersifat transitif.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika <span class="math inline">\(m+k=n\)</span> dan <span class="math inline">\(n+l=p\)</span>, maka <span class="math inline">\(m+(k+l)=(m+k)+l=p\)</span>, sehingga <span class="math inline">\(m&lt;p\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-1-3">Contoh 1.3</p>
+<p>Buktikan bahwa jika <span class="math inline">\(m&lt;n\)</span>, maka <span class="math inline">\(mp&lt;np\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dari <span class="math inline">\(n=m+k\)</span> diperoleh <span class="math inline">\(np=(m+k)p=mp+kp\)</span>, dengan <span class="math inline">\(kp\in\mathbb N\)</span>. ∎</p>
+</details>
+</div>
+<h2>Sifat Terurut Baik</h2>
+<p class="lead">Induksi setara dengan pernyataan bahwa setiap himpunan bilangan asli yang tidak kosong mempunyai unsur terkecil.</p>
+<div class="box ex"><p class="lb" id="contoh-1-4">Contoh 1.4</p>
+<p>Buktikan bahwa tidak ada bilangan asli di antara <span class="math inline">\(n\)</span> dan <span class="math inline">\(n+1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Andaikan <span class="math inline">\(n&lt;m&lt;n+1\)</span>. Maka <span class="math inline">\(m=n+k\)</span> dan <span class="math inline">\(n+1=m+l=n+(k+l)\)</span>. Dengan kanselasi diperoleh <span class="math inline">\(1=k+l\)</span>. Padahal <span class="math inline">\(k+l\)</span> adalah penerus suatu bilangan, sedangkan <span class="math inline">\(1\)</span> bukan (aksioma 3). ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-5">Teorema 1.5 (Sifat terurut baik)</p>
+<p>Setiap <span class="math inline">\(A\subseteq\mathbb N\)</span> yang tidak kosong mempunyai unsur terkecil.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Andaikan <span class="math inline">\(A\)</span> tidak mempunyai unsur terkecil. Misalkan <span class="math inline">\(B\)</span> himpunan semua <span class="math inline">\(n\)</span> sehingga tidak ada anggota <span class="math inline">\(A\)</span> yang <span class="math inline">\(\le n\)</span>. Karena <span class="math inline">\(1\)</span> bilangan asli terkecil, <span class="math inline">\(1\notin A\)</span>, sehingga <span class="math inline">\(1\in B\)</span>. Jika <span class="math inline">\(n\in B\)</span> tetapi <span class="math inline">\(n+1\notin B\)</span>, maka <span class="math inline">\(n+1\in A\)</span> dan menjadi unsur terkecil <span class="math inline">\(A\)</span>, mustahil. Jadi <span class="math inline">\(B=\mathbb N\)</span> menurut induksi, sehingga <span class="math inline">\(A=\varnothing\)</span>. Kontradiksi.</p>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Aksioma Peano</p><ol start="1"><li>Sebutkan aksioma Peano yang dilanggar jika <span class="math inline">\(\mathbb N\)</span> diganti <span class="math inline">\(\{1,2,3\}\)</span> dengan <span class="math inline">\(S(3)=1\)</span>.</li><li>Berikan contoh himpunan dan fungsi penerus yang memenuhi aksioma 1 sampai 4 tetapi tidak memenuhi aksioma induksi.</li><li>Buktikan bahwa <span class="math inline">\(S(S(n))\neq n\)</span> untuk setiap <span class="math inline">\(n\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(S\)</span> fungsi bijektif dari <span class="math inline">\(\mathbb N\)</span> ke <span class="math inline">\(\mathbb N\setminus\{1\}\)</span>.</li><li>Apakah himpunan bilangan genap positif dengan <span class="math inline">\(S(n)=n+2\)</span> dan unsur awal <span class="math inline">\(2\)</span> memenuhi aksioma Peano? Jelaskan.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–15: Operasi</p><ol start="6"><li>Hitung <span class="math inline">\(3+2\)</span> hanya dari definisi rekursif.</li><li>Hitung <span class="math inline">\(3\cdot3\)</span> hanya dari definisi rekursif.</li><li>Buktikan <span class="math inline">\(1+n=S(n)\)</span> dengan induksi.</li><li>Buktikan <span class="math inline">\(1\cdot n=n\)</span> untuk setiap <span class="math inline">\(n\)</span>.</li><li>Buktikan <span class="math inline">\((m+n)p=mp+np\)</span>.</li><li>Buktikan perkalian bersifat komutatif.</li><li>Buktikan perkalian bersifat asosiatif.</li><li>Buktikan bahwa <span class="math inline">\(m+n\neq m\)</span> untuk setiap <span class="math inline">\(m,n\in\mathbb N\)</span>.</li><li>Definisikan pangkat <span class="math inline">\(m^n\)</span> secara rekursif, lalu buktikan <span class="math inline">\(m^{n+p}=m^nm^p\)</span>.</li><li>Definisikan faktorial secara rekursif dan hitung <span class="math inline">\(4!\)</span> dari definisi itu.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–23: Urutan dan sifat terurut baik</p><ol start="16"><li>Buktikan bahwa <span class="math inline">\(n&lt;S(n)\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(m&lt;n\)</span>, maka <span class="math inline">\(m+p&lt;n+p\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(mp=np\)</span>, maka <span class="math inline">\(m=n\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(m&lt;n\)</span> jika dan hanya jika <span class="math inline">\(S(m)\le n\)</span>.</li><li>Buktikan prinsip induksi kuat dengan <a class="xr" href="#tb-asli/teorema-1-5" title="Teorema 1.5, Pengantar Teori Bilangan, Bab 1: Bilangan Asli dan Aksioma Peano">sifat terurut baik</a>.</li><li>Buktikan bahwa setiap himpunan bilangan asli tak kosong yang terbatas di atas mempunyai unsur terbesar.</li><li>Buktikan bahwa tidak ada barisan bilangan asli yang turun tegas tak hingga.</li><li>Buktikan bahwa <span class="math inline">\(n&lt;2^n\)</span> untuk setiap <span class="math inline">\(n\in\mathbb N\)</span>.</li></ol></div>

@@ -1,0 +1,101 @@
+<p class="intro">Fungsi aritmetik memetakan bilangan asli ke bilangan. Banyak di antaranya bersifat multiplikatif, sehingga cukup dihitung pada pangkat prima.</p>
+<h2>Fungsi Multiplikatif</h2>
+<div class="box def"><p class="lb" id="definisi-10-1">Definisi 10.1 (Fungsi aritmetik dan multiplikatif)</p>
+<p><b>Fungsi aritmetik</b> adalah fungsi <span class="math inline">\(f\)</span> berdomain <span class="math inline">\(\mathbb N\)</span>. Fungsi <span class="math inline">\(f\neq0\)</span> disebut <b>multiplikatif</b> jika <span class="math inline">\(f(mn)=f(m)f(n)\)</span> setiap kali <span class="math inline">\(\operatorname{FPB}(m,n)=1\)</span>, dan <b>multiplikatif sempurna</b> jika persamaan itu berlaku untuk semua <span class="math inline">\(m,n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-1">Teorema 10.1</p>
+<p>Jika <span class="math inline">\(f\)</span> multiplikatif, maka <span class="math inline">\(f(1)=1\)</span> dan <span class="math inline">\(f(p_1^{a_1}\cdots p_k^{a_k})=f(p_1^{a_1})\cdots f(p_k^{a_k})\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ada <span class="math inline">\(n\)</span> dengan <span class="math inline">\(f(n)\neq0\)</span>, dan <span class="math inline">\(f(n)=f(n)f(1)\)</span> memberi <span class="math inline">\(f(1)=1\)</span>. Rumus kedua mengikuti dengan induksi pada <span class="math inline">\(k\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-2">Teorema 10.2</p>
+<p>Jika <span class="math inline">\(f\)</span> multiplikatif, maka <span class="math inline">\(F(n)=\sum_{d\mid n}f(d)\)</span> juga multiplikatif.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(\operatorname{FPB}(m,n)=1\)</span>, setiap pembagi <span class="math inline">\(d\)</span> dari <span class="math inline">\(mn\)</span> tertulis tunggal sebagai <span class="math inline">\(d=d_1d_2\)</span> dengan <span class="math inline">\(d_1\mid m\)</span>, <span class="math inline">\(d_2\mid n\)</span>. Maka
+<span class="math display">\[F(mn)=\sum_{d_1\mid m}\sum_{d_2\mid n}f(d_1)f(d_2)=F(m)F(n).\]</span></p>
+</div>
+<h2>Fungsi Tau dan Sigma</h2>
+<div class="box def"><p class="lb" id="definisi-10-2">Definisi 10.2</p>
+<p><span class="math inline">\(\tau(n)\)</span> adalah banyak pembagi positif <span class="math inline">\(n\)</span>, dan <span class="math inline">\(\sigma(n)\)</span> jumlah semua pembagi positif <span class="math inline">\(n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-3">Teorema 10.3</p>
+<p>Untuk <span class="math inline">\(n=\prod p_i^{a_i}\)</span>,
+<span class="math display">\[\begin{gathered}\tau(n)=\prod(a_i+1),\\ \sigma(n)=\prod\frac{p_i^{a_i+1}-1}{p_i-1}.\end{gathered}\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Keduanya multiplikatif menurut teorema sebelumnya dengan <span class="math inline">\(f(n)=1\)</span> dan <span class="math inline">\(f(n)=n\)</span>. Pembagi <span class="math inline">\(p^a\)</span> adalah <span class="math inline">\(1,p,\dots,p^a\)</span>.</p>
+</div>
+<h2>Fungsi Phi</h2>
+<div class="box thm"><p class="lb" id="teorema-10-4">Teorema 10.4</p>
+<p>Fungsi <span class="math inline">\(\varphi\)</span> multiplikatif, dan <span class="math inline">\(\displaystyle\varphi(n)=n\prod_{p\mid n}\Big(1-\frac1p\Big)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(\operatorname{FPB}(m,n)=1\)</span>, <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Pengantar Teori Bilangan, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a> memberi korespondensi satu-satu antara residu <span class="math inline">\(k\)</span> modulo <span class="math inline">\(mn\)</span> dan pasangan residu <span class="math inline">\((k\bmod m,\,k\bmod n)\)</span>. Selain itu <span class="math inline">\(k\)</span> saling prima dengan <span class="math inline">\(mn\)</span> tepat ketika saling prima dengan <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>. Untuk pangkat prima, <span class="math inline">\(\varphi(p^a)=p^a-p^{a-1}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-5">Teorema 10.5 (Gauss)</p>
+<p><span class="math inline">\(\displaystyle\sum_{d\mid n}\varphi(d)=n\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Kelompokkan <span class="math inline">\(k\in\{1,\dots,n\}\)</span> menurut <span class="math inline">\(g=\operatorname{FPB}(k,n)\)</span>. Kelompok untuk <span class="math inline">\(g\)</span> beranggotakan <span class="math inline">\(\varphi(n/g)\)</span> bilangan.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-10-1">Contoh 10.1</p>
+<p>Hitung <span class="math inline">\(\tau(360)\)</span>, <span class="math inline">\(\sigma(360)\)</span>, dan <span class="math inline">\(\varphi(360)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(360=2^3\cdot3^2\cdot5\)</span>. Jadi <span class="math inline">\(\tau=4\cdot3\cdot2=24\)</span>, <span class="math inline">\(\sigma=15\cdot13\cdot6=1170\)</span>, dan <span class="math inline">\(\varphi=360\cdot\frac12\cdot\frac23\cdot\frac45=96\)</span>. ∎</p>
+</details>
+</div>
+<h2>Fungsi Mobius</h2>
+<div class="box def"><p class="lb" id="definisi-10-3">Definisi 10.3 (Fungsi Mobius)</p>
+<p><span class="math inline">\(\mu(1)=1\)</span>; <span class="math inline">\(\mu(n)=0\)</span> jika <span class="math inline">\(n\)</span> habis dibagi kuadrat suatu prima; dan <span class="math inline">\(\mu(p_1\cdots p_k)=(-1)^k\)</span> untuk prima berbeda.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-6">Teorema 10.6</p>
+<p><span class="math inline">\(\mu\)</span> multiplikatif, dan <span class="math inline">\(\sum_{d\mid n}\mu(d)\)</span> bernilai <span class="math inline">\(1\)</span> jika <span class="math inline">\(n=1\)</span> serta <span class="math inline">\(0\)</span> jika <span class="math inline">\(n&gt;1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Multiplikatif jelas dari definisi. Untuk <span class="math inline">\(n=p^a\)</span> dengan <span class="math inline">\(a\ge1\)</span>, jumlahnya <span class="math inline">\(\mu(1)+\mu(p)=0\)</span>. Kemudian gunakan sifat multiplikatif.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-7">Teorema 10.7 (Inversi Mobius)</p>
+<p>Jika <span class="math inline">\(F(n)=\sum_{d\mid n}f(d)\)</span>, maka <span class="math inline">\(\displaystyle f(n)=\sum_{d\mid n}\mu(d)\,F\Big(\frac nd\Big)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math display">\[\begin{aligned}\sum_{d\mid n}\mu(d)F(n/d)&amp;=\sum_{d\mid n}\mu(d)\sum_{e\mid n/d}f(e)\\ &amp;=\sum_{e\mid n}f(e)\sum_{d\mid n/e}\mu(d)\\ &amp;=f(n).\end{aligned}\]</span></p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-10-2">Contoh 10.2</p>
+<p>Turunkan <span class="math inline">\(\varphi(n)=\sum_{d\mid n}\mu(d)\dfrac nd\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Terapkan <a class="xr" href="#tb-aritmetik/teorema-10-7" title="Teorema 10.7, Pengantar Teori Bilangan, Bab 10: Fungsi Aritmetik dan Multiplikatif">inversi Mobius</a> pada Teorema Gauss dengan <span class="math inline">\(f=\varphi\)</span> dan <span class="math inline">\(F(n)=n\)</span>. ∎</p>
+</details>
+</div>
+<p>Operasi <span class="math inline">\((f*g)(n)=\sum_{d\mid n}f(d)g(n/d)\)</span> disebut <b>konvolusi Dirichlet</b>. Dalam bahasa ini inversi Mobius berbunyi: <span class="math inline">\(F=f*1\)</span> jika dan hanya jika <span class="math inline">\(f=F*\mu\)</span>.</p>
+<h2>Bilangan Sempurna</h2>
+<div class="box def"><p class="lb" id="definisi-10-4">Definisi 10.4</p>
+<p><span class="math inline">\(n\)</span> <b>sempurna</b> jika <span class="math inline">\(\sigma(n)=2n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-10-8">Teorema 10.8 (Euclid dan Euler)</p>
+<p>Bilangan genap <span class="math inline">\(n\)</span> sempurna jika dan hanya jika <span class="math inline">\(n=2^{p-1}(2^p-1)\)</span> dengan <span class="math inline">\(2^p-1\)</span> prima.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(2^p-1\)</span> prima, maka <span class="math inline">\(\sigma(n)=(2^p-1)2^p=2n\)</span>. Sebaliknya, tulis <span class="math inline">\(n=2^{k-1}m\)</span> dengan <span class="math inline">\(m\)</span> ganjil dan <span class="math inline">\(k\ge2\)</span>. Dari <span class="math inline">\((2^k-1)\sigma(m)=2^km\)</span> diperoleh <span class="math inline">\(m=(2^k-1)c\)</span> dan <span class="math inline">\(\sigma(m)=2^kc=m+c\)</span>. Karena <span class="math inline">\(m\)</span> dan <span class="math inline">\(c\)</span> pembagi berbeda dari <span class="math inline">\(m\)</span> yang jumlahnya sudah <span class="math inline">\(\sigma(m)\)</span>, haruslah <span class="math inline">\(c=1\)</span> dan <span class="math inline">\(m\)</span> prima.</p>
+</div>
+<p>Empat bilangan sempurna terkecil adalah 6, 28, 496, dan 8128. Belum diketahui apakah ada bilangan sempurna ganjil.</p>
+<h2>Fungsi Lantai</h2>
+<div class="box thm"><p class="lb" id="teorema-10-9">Teorema 10.9 (Rumus Legendre)</p>
+<p>Pangkat prima <span class="math inline">\(p\)</span> dalam faktorisasi <span class="math inline">\(n!\)</span> adalah <span class="math inline">\(\displaystyle\sum_{k\ge1}\Big\lfloor\frac n{p^k}\Big\rfloor\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Suku ke-<span class="math inline">\(k\)</span> menghitung banyak bilangan di <span class="math inline">\(\{1,\dots,n\}\)</span> yang habis dibagi <span class="math inline">\(p^k\)</span>, sehingga setiap bilangan terhitung sebanyak pangkat <span class="math inline">\(p\)</span> di dalamnya.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-10-3">Contoh 10.3</p>
+<p>Berapa banyak angka nol di akhir <span class="math inline">\(100!\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pangkat 5 dalam <span class="math inline">\(100!\)</span> adalah <span class="math inline">\(20+4=24\)</span>, dan pangkat 2 lebih banyak. Jadi ada 24 angka nol. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Tau dan sigma</p><ol start="1"><li>Hitung <span class="math inline">\(\tau(2026)\)</span> dan <span class="math inline">\(\sigma(2026)\)</span>.</li><li>Hitung <span class="math inline">\(\tau(1000)\)</span> dan <span class="math inline">\(\sigma(1000)\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\tau(n)\)</span> ganjil jika dan hanya jika <span class="math inline">\(n\)</span> kuadrat.</li><li>Tentukan <span class="math inline">\(n\)</span> terkecil dengan <span class="math inline">\(\tau(n)=12\)</span>.</li><li>Buktikan bahwa hasil kali semua pembagi <span class="math inline">\(n\)</span> adalah <span class="math inline">\(n^{\tau(n)/2}\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{d\mid n}\dfrac1d=\dfrac{\sigma(n)}n\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–13: Fungsi phi</p><ol start="7"><li>Hitung <span class="math inline">\(\varphi(1001)\)</span> dan <span class="math inline">\(\varphi(5040)\)</span>.</li><li>Tentukan semua <span class="math inline">\(n\)</span> dengan <span class="math inline">\(\varphi(n)=4\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(\varphi(n)\)</span> genap untuk <span class="math inline">\(n\ge3\)</span>.</li><li>Buktikan <span class="math inline">\(\varphi(n^2)=n\,\varphi(n)\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(n\)</span> prima jika dan hanya jika <span class="math inline">\(\varphi(n)=n-1\)</span>.</li><li>Periksa Teorema Gauss untuk <span class="math inline">\(n=36\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(m\mid n\)</span>, maka <span class="math inline">\(\varphi(m)\mid\varphi(n)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–19: Fungsi Mobius dan multiplikatif</p><ol start="14"><li>Hitung <span class="math inline">\(\sum_{n=1}^{10}\mu(n)\)</span>.</li><li>Buktikan <span class="math inline">\(\mu(n)\mu(n+1)\mu(n+2)\mu(n+3)=0\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{d\mid n}\lvert\mu(d)\rvert=2^k\)</span>, dengan <span class="math inline">\(k\)</span> banyak faktor prima berbeda dari <span class="math inline">\(n\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{d\mid n}\mu(d)\tau(n/d)=1\)</span>.</li><li>Buktikan bahwa konvolusi Dirichlet dua fungsi multiplikatif adalah multiplikatif.</li><li>Berikan contoh fungsi multiplikatif yang tidak multiplikatif sempurna.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 20–24: Bilangan sempurna dan fungsi lantai</p><ol start="20"><li>Buktikan bahwa 496 sempurna.</li><li>Buktikan bahwa pangkat prima tidak mungkin sempurna.</li><li>Buktikan bahwa setiap bilangan sempurna genap berakhiran 6 atau 8.</li><li>Berapa banyak angka nol di akhir <span class="math inline">\(2026!\)</span>?</li><li>Tentukan pangkat 3 dalam <span class="math inline">\(\dfrac{100!}{50!\,50!}\)</span>.</li></ol></div>

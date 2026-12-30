@@ -1,0 +1,76 @@
+<p class="intro">Persamaan Diophantine adalah persamaan yang penyelesaiannya dicari di bilangan bulat. Tidak ada metode tunggal untuk semuanya, tetapi ada beberapa teknik yang sangat sering berhasil.</p>
+<h2>Persamaan Linear Banyak Variabel</h2>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1</p>
+<p>Persamaan <span class="math inline">\(a_1x_1+\dots+a_nx_n=c\)</span> mempunyai penyelesaian bulat jika dan hanya jika <span class="math inline">\(\operatorname{FPB}(a_1,\dots,a_n)\mid c\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Syarat perlu jelas. Untuk syarat cukup, gunakan induksi dan <a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Pengantar Teori Bilangan, Bab 4: FPB dan KPK">identitas Bezout</a>: FPB dari <span class="math inline">\(n\)</span> bilangan adalah kombinasi linear bulat dari bilangan-bilangan itu.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Selesaikan <span class="math inline">\(6x+10y+15z=7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Misalkan <span class="math inline">\(u=3x+5y\)</span>, sehingga <span class="math inline">\(2u+15z=7\)</span>. Diperoleh <span class="math inline">\(u=-4-15s\)</span> dan <span class="math inline">\(z=1+2s\)</span>. Dari <span class="math inline">\(3x+5y=u\)</span> diperoleh <span class="math inline">\(x=2u+5t\)</span>, <span class="math inline">\(y=-u-3t\)</span>. Jadi
+<span class="math display">\[\begin{gathered}x=-8-30s+5t,\\ y=4+15s-3t,\\ z=1+2s.\end{gathered}\]</span> ∎</p>
+</details>
+</div>
+<h2>Metode Faktorisasi dan Modulo</h2>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Tentukan penyelesaian bulat positif <span class="math inline">\(xy+2x+3y=15\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Persamaan menjadi <span class="math inline">\((x+3)(y+2)=21\)</span>. Karena <span class="math inline">\(x+3\ge4\)</span> dan <span class="math inline">\(y+2\ge3\)</span>, diperoleh <span class="math inline">\(x+3=7\)</span> dan <span class="math inline">\(y+2=3\)</span>. Jadi <span class="math inline">\((x,y)=(4,1)\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<p>Tentukan penyelesaian bulat positif <span class="math inline">\(x^2-y^2=45\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\((x-y)(x+y)=45\)</span> dengan pasangan faktor <span class="math inline">\((1,45)\)</span>, <span class="math inline">\((3,15)\)</span>, <span class="math inline">\((5,9)\)</span>. Diperoleh <span class="math inline">\((x,y)=(23,22),(9,6),(7,2)\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
+<p>Buktikan <span class="math inline">\(x^2+y^2=3z^2\)</span> hanya mempunyai penyelesaian <span class="math inline">\(x=y=z=0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Andaikan ada penyelesaian tak nol dengan <span class="math inline">\(\lvert z\rvert\)</span> terkecil. Kuadrat modulo 3 bernilai 0 atau 1, sehingga <span class="math inline">\(3\mid x\)</span> dan <span class="math inline">\(3\mid y\)</span>. Maka <span class="math inline">\(9\mid3z^2\)</span>, jadi <span class="math inline">\(3\mid z\)</span>. Akibatnya <span class="math inline">\((x/3,y/3,z/3)\)</span> penyelesaian yang lebih kecil. Kontradiksi. ∎</p>
+</details>
+</div>
+<h2>Tripel Pythagoras</h2>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Tripel primitif)</p>
+<p>Bilangan asli <span class="math inline">\((x,y,z)\)</span> dengan <span class="math inline">\(x^2+y^2=z^2\)</span> disebut <b>tripel Pythagoras</b>. Tripel itu <b>primitif</b> jika <span class="math inline">\(\operatorname{FPB}(x,y,z)=1\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2</p>
+<p>Semua tripel primitif dengan <span class="math inline">\(y\)</span> genap berbentuk
+<span class="math display">\[\begin{gathered}x=m^2-n^2,\quad y=2mn,\\ z=m^2+n^2,\end{gathered}\]</span>
+dengan <span class="math inline">\(m&gt;n\ge1\)</span>, <span class="math inline">\(\operatorname{FPB}(m,n)=1\)</span>, dan <span class="math inline">\(m,n\)</span> berbeda paritas.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada tripel primitif, <span class="math inline">\(x\)</span> dan <span class="math inline">\(z\)</span> ganjil. Dari <span class="math inline">\(\left(\frac y2\right)^2=\frac{z+x}2\cdot\frac{z-x}2\)</span>, dengan kedua faktor saling prima, diperoleh <span class="math inline">\(\frac{z+x}2=m^2\)</span> dan <span class="math inline">\(\frac{z-x}2=n^2\)</span>. Syarat pada <span class="math inline">\(m,n\)</span> mengikuti dari sifat primitif. Kebalikannya diperiksa langsung.</p>
+</div>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(m,n\)</span></th><th><span class="math inline">\(x\)</span></th><th><span class="math inline">\(y\)</span></th><th><span class="math inline">\(z\)</span></th></tr></thead><tbody><tr><td>2, 1</td><td>3</td><td>4</td><td>5</td></tr><tr><td>3, 2</td><td>5</td><td>12</td><td>13</td></tr><tr><td>4, 1</td><td>15</td><td>8</td><td>17</td></tr><tr><td>4, 3</td><td>7</td><td>24</td><td>25</td></tr></tbody></table></div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/tb08-1.svg" alt="Titik tripel Pythagoras primitif pada bidang xy"><figcaption>Tripel primitif dengan sisi sampai 100.</figcaption></figure>
+<h2>Turunan Tak Hingga Fermat</h2>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3</p>
+<p>Persamaan <span class="math inline">\(x^4+y^4=z^2\)</span> tidak mempunyai penyelesaian bulat positif. Akibatnya <span class="math inline">\(x^4+y^4=z^4\)</span> juga tidak.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil penyelesaian dengan <span class="math inline">\(z\)</span> terkecil, dan boleh dianggap <span class="math inline">\(\operatorname{FPB}(x,y)=1\)</span> serta <span class="math inline">\(y\)</span> genap. Tripel <span class="math inline">\((x^2,y^2,z)\)</span> primitif, jadi <span class="math inline">\(x^2=m^2-n^2\)</span>, <span class="math inline">\(y^2=2mn\)</span>, <span class="math inline">\(z=m^2+n^2\)</span>. Dari <span class="math inline">\(x^2+n^2=m^2\)</span> diperoleh <span class="math inline">\(n=2rs\)</span>, <span class="math inline">\(m=r^2+s^2\)</span> dengan <span class="math inline">\(r,s\)</span> saling prima. Karena <span class="math inline">\(y^2=4mrs\)</span> dan <span class="math inline">\(m,r,s\)</span> saling prima sepasang-sepasang, masing-masing kuadrat: <span class="math inline">\(r=a^2\)</span>, <span class="math inline">\(s=b^2\)</span>, <span class="math inline">\(m=c^2\)</span>. Maka <span class="math inline">\(a^4+b^4=c^2\)</span> dengan <span class="math inline">\(c&lt;z\)</span>. Kontradiksi.</p>
+</div>
+<h2>Persamaan Pell</h2>
+<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (Persamaan Pell)</p>
+<p>Persamaan <span class="math inline">\(x^2-Dy^2=1\)</span>, dengan <span class="math inline">\(D\in\mathbb N\)</span> bukan kuadrat.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4</p>
+<p>Persamaan Pell mempunyai tak hingga banyak penyelesaian bulat positif. Jika <span class="math inline">\((x_1,y_1)\)</span> penyelesaian terkecil, semua penyelesaian positif <span class="math inline">\((x_n,y_n)\)</span> diperoleh dari
+<span class="math display">\[x_n+y_n\sqrt D=(x_1+y_1\sqrt D)^n.\]</span></p>
+</div>
+<p>Keberadaan <span class="math inline">\((x_1,y_1)\)</span> dibuktikan dengan teori pecahan berlanjut dan tidak dibahas di sini.</p>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
+<p>Tentukan tiga penyelesaian positif pertama dari <span class="math inline">\(x^2-2y^2=1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Penyelesaian terkecil <span class="math inline">\((3,2)\)</span>. Pangkat <span class="math inline">\((3+2\sqrt2)^n\)</span> memberi <span class="math inline">\((17,12)\)</span> dan <span class="math inline">\((99,70)\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–4: Persamaan linear</p><ol start="1"><li>Selesaikan <span class="math inline">\(2x+3y+4z=5\)</span>.</li><li>Selesaikan <span class="math inline">\(12x+21y+9z=6\)</span>.</li><li>Apakah <span class="math inline">\(10x+15y+25z=7\)</span> terselesaikan?</li><li>Tentukan banyak penyelesaian bulat tak negatif <span class="math inline">\(x+2y+5z=20\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 5–13: Faktorisasi dan modulo</p><ol start="5"><li>Tentukan penyelesaian bulat <span class="math inline">\(xy=x+y\)</span>.</li><li>Tentukan penyelesaian bulat positif <span class="math inline">\(\dfrac1x+\dfrac1y=\dfrac16\)</span>.</li><li>Tentukan penyelesaian bulat positif <span class="math inline">\(x^2-y^2=2025\)</span>.</li><li>Buktikan <span class="math inline">\(x^2-y^2=2026\)</span> tidak mempunyai penyelesaian bulat.</li><li>Buktikan <span class="math inline">\(x^2+y^2=4k+3\)</span> tidak terselesaikan.</li><li>Buktikan <span class="math inline">\(x^2-5y^2=2\)</span> tidak mempunyai penyelesaian bulat.</li><li>Buktikan <span class="math inline">\(x^3+y^3+z^3=4\)</span> tidak mempunyai penyelesaian bulat (gunakan modulo 9).</li><li>Buktikan <span class="math inline">\(x^2+y^2+z^2=8k+7\)</span> tidak terselesaikan.</li><li>Tentukan penyelesaian bulat tak negatif <span class="math inline">\(2^x+1=y^2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–19: Tripel Pythagoras</p><ol start="14"><li>Tentukan semua tripel primitif dengan <span class="math inline">\(z&lt;50\)</span>.</li><li>Tentukan semua tripel Pythagoras yang memuat bilangan 15 sebagai sisi siku-siku.</li><li>Buktikan bahwa dalam setiap tripel Pythagoras salah satu sisi siku-siku habis dibagi 3.</li><li>Buktikan bahwa <span class="math inline">\(60\mid xyz\)</span> untuk setiap tripel Pythagoras.</li><li>Tentukan tripel Pythagoras yang sisinya membentuk barisan aritmetika.</li><li>Tentukan segitiga siku-siku bersisi bulat yang luasnya sama dengan kelilingnya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 20–25: Turunan tak hingga dan Pell</p><ol start="20"><li>Buktikan <span class="math inline">\(x^3=2y^3\)</span> hanya mempunyai penyelesaian <span class="math inline">\(x=y=0\)</span> dengan turunan tak hingga.</li><li>Buktikan tidak ada segitiga siku-siku bersisi bulat yang kedua sisi siku-sikunya kuadrat.</li><li>Tentukan tiga penyelesaian positif <span class="math inline">\(x^2-3y^2=1\)</span>.</li><li>Tentukan penyelesaian positif terkecil <span class="math inline">\(x^2-7y^2=1\)</span> lalu penyelesaian berikutnya.</li><li>Buktikan bahwa jika <span class="math inline">\(D=k^2-1\)</span>, maka <span class="math inline">\((k,1)\)</span> penyelesaian Pell.</li><li>Mengapa <span class="math inline">\(x^2-Dy^2=1\)</span> hanya mempunyai penyelesaian trivial <span class="math inline">\(y=0\)</span> jika <span class="math inline">\(D\)</span> kuadrat?</li></ol></div>

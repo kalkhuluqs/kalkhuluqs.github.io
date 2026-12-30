@@ -1,0 +1,73 @@
+<p class="intro">Tiga teorema klasik ini menjawab pertanyaan: apa yang terjadi pada pangkat dan faktorial jika dihitung modulo suatu bilangan?</p>
+<h2>Teorema Kecil Fermat</h2>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1 (Fermat)</p>
+<p>Jika <span class="math inline">\(p\)</span> prima dan <span class="math inline">\(p\nmid a\)</span>, maka <span class="math inline">\(a^{p-1}\equiv1\pmod p\)</span>. Untuk setiap <span class="math inline">\(a\in\mathbb Z\)</span> berlaku <span class="math inline">\(a^p\equiv a\pmod p\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bilangan <span class="math inline">\(a,2a,\dots,(p-1)a\)</span> tak ada yang habis dibagi <span class="math inline">\(p\)</span> dan saling tidak kongruen. Jadi modulo <span class="math inline">\(p\)</span> mereka adalah <span class="math inline">\(1,2,\dots,p-1\)</span> dalam urutan lain. Mengalikan semuanya memberi <span class="math inline">\(a^{p-1}(p-1)!\equiv(p-1)!\)</span>. Kanselasi <span class="math inline">\((p-1)!\)</span> menyelesaikan bukti.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/tb09-1.svg" alt="Perkalian dengan 3 mempermutasikan sisa 1 sampai 6 modulo 7"><figcaption>Perkalian dengan 3 modulo 7 hanya mengacak urutan sisa 1 sampai 6.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
+<p>Tentukan sisa <span class="math inline">\(3^{100}\)</span> jika dibagi 7.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(3^6\equiv1\)</span>, dan <span class="math inline">\(100=6\cdot16+4\)</span>. Jadi <span class="math inline">\(3^{100}\equiv3^4\equiv4\pmod7\)</span>. ∎</p>
+</details>
+</div>
+<h2>Fungsi Phi dan Teorema Euler</h2>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Fungsi phi Euler)</p>
+<p><span class="math inline">\(\varphi(n)\)</span> adalah banyak bilangan <span class="math inline">\(k\)</span> dengan <span class="math inline">\(1\le k\le n\)</span> dan <span class="math inline">\(\operatorname{FPB}(k,n)=1\)</span>. Himpunan wakil kelas semacam itu disebut <b>sistem residu tereduksi</b> modulo <span class="math inline">\(n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Euler)</p>
+<p>Jika <span class="math inline">\(\operatorname{FPB}(a,n)=1\)</span>, maka <span class="math inline">\(a^{\varphi(n)}\equiv1\pmod n\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(r_1,\dots,r_{\varphi(n)}\)</span> sistem residu tereduksi. Bilangan <span class="math inline">\(ar_i\)</span> juga sistem residu tereduksi. Maka <span class="math inline">\(a^{\varphi(n)}\prod r_i\equiv\prod r_i\)</span>, dan <span class="math inline">\(\prod r_i\)</span> dapat dikanselasi.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
+<p>Tentukan dua digit terakhir <span class="math inline">\(7^{222}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\varphi(100)=40\)</span> dan <span class="math inline">\(222\equiv22\pmod{40}\)</span>, sehingga <span class="math inline">\(7^{222}\equiv7^{22}\)</span>. Karena <span class="math inline">\(7^4\equiv1\pmod{100}\)</span>, diperoleh <span class="math inline">\(7^{22}\equiv7^2=49\)</span>. ∎</p>
+</details>
+</div>
+<h2>Teorema Wilson</h2>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Wilson)</p>
+<p>Bilangan <span class="math inline">\(n&gt;1\)</span> prima jika dan hanya jika <span class="math inline">\((n-1)!\equiv-1\pmod n\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(p&gt;3\)</span>, setiap <span class="math inline">\(a\in\{2,\dots,p-2\}\)</span> mempunyai invers berbeda dari dirinya, sebab <span class="math inline">\(a^2\equiv1\)</span> hanya untuk <span class="math inline">\(a\equiv\pm1\)</span>. Pasangan-pasangan itu berhasil kali 1, sehingga <span class="math inline">\((p-1)!\equiv p-1\)</span>. Kasus <span class="math inline">\(p=2,3\)</span> diperiksa langsung. Sebaliknya, jika <span class="math inline">\(n\)</span> komposit dengan pembagi <span class="math inline">\(1&lt;d&lt;n\)</span>, maka <span class="math inline">\(d\mid(n-1)!\)</span>, sehingga <span class="math inline">\((n-1)!\equiv-1\)</span> mustahil.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
+<p>Tentukan sisa <span class="math inline">\(16!\)</span> jika dibagi 19.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(-1\equiv18!=16!\cdot17\cdot18\equiv16!\cdot2\)</span>. Jadi <span class="math inline">\(16!\equiv9\pmod{19}\)</span>. ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4</p>
+<p>Untuk prima ganjil <span class="math inline">\(p\)</span>, kongruensi <span class="math inline">\(x^2\equiv-1\pmod p\)</span> terselesaikan jika dan hanya jika <span class="math inline">\(p\equiv1\pmod4\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(x^2\equiv-1\)</span>, maka <span class="math inline">\(1\equiv x^{p-1}\equiv(-1)^{(p-1)/2}\)</span>, sehingga <span class="math inline">\((p-1)/2\)</span> genap. Sebaliknya, untuk <span class="math inline">\(p=4k+1\)</span>, Teorema Wilson memberi <span class="math inline">\(\big((2k)!\big)^2\equiv-1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
+<p>Selesaikan <span class="math inline">\(x^2\equiv-1\pmod{13}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(x\equiv\pm6!=\pm720\equiv\pm5\pmod{13}\)</span>. ∎</p>
+</details>
+</div>
+<h2>Prima Semu</h2>
+<p>Kebalikan Teorema Fermat tidak berlaku. Bilangan <span class="math inline">\(341=11\cdot31\)</span> komposit, tetapi <span class="math inline">\(2^{10}\equiv1\pmod{341}\)</span>, sehingga <span class="math inline">\(2^{340}\equiv1\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Bilangan Carmichael)</p>
+<p>Bilangan komposit <span class="math inline">\(n\)</span> dengan <span class="math inline">\(a^{n-1}\equiv1\pmod n\)</span> untuk setiap <span class="math inline">\(a\)</span> yang saling prima dengan <span class="math inline">\(n\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-5">Contoh 9.5</p>
+<p>Buktikan bahwa <span class="math inline">\(561=3\cdot11\cdot17\)</span> bilangan Carmichael.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bilangan 560 habis dibagi <span class="math inline">\(2\)</span>, <span class="math inline">\(10\)</span>, dan <span class="math inline">\(16\)</span>. Teorema Fermat memberi <span class="math inline">\(a^{560}\equiv1\)</span> modulo 3, 11, dan 17. Menurut <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Pengantar Teori Bilangan, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a>, <span class="math inline">\(a^{560}\equiv1\pmod{561}\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Teorema Fermat</p><ol start="1"><li>Tentukan sisa <span class="math inline">\(5^{2026}\)</span> jika dibagi 13.</li><li>Tentukan sisa <span class="math inline">\(2^{1000}\)</span> jika dibagi 17.</li><li>Buktikan <span class="math inline">\(42\mid(n^7-n)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</li><li>Buktikan <span class="math inline">\(a^{13}\equiv a\pmod{35}\)</span> untuk setiap <span class="math inline">\(a\)</span>.</li><li>Buktikan <span class="math inline">\(\dfrac{n^5}5+\dfrac{n^3}3+\dfrac{7n}{15}\)</span> bulat untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(p\)</span> prima, maka <span class="math inline">\(1^{p-1}+2^{p-1}+\dots+(p-1)^{p-1}\equiv-1\pmod p\)</span>.</li><li>Buktikan <span class="math inline">\((a+b)^p\equiv a^p+b^p\pmod p\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–13: Teorema Euler</p><ol start="8"><li>Hitung <span class="math inline">\(\varphi(30)\)</span> dengan mendaftar.</li><li>Tentukan tiga digit terakhir <span class="math inline">\(3^{402}\)</span>.</li><li>Tentukan sisa <span class="math inline">\(7^{7^7}\)</span> jika dibagi 10.</li><li>Gunakan Teorema Euler untuk menghitung invers <span class="math inline">\(7\)</span> modulo <span class="math inline">\(20\)</span>.</li><li>Buktikan <span class="math inline">\(a^{4}\equiv1\pmod{10}\)</span> jika <span class="math inline">\(\operatorname{FPB}(a,10)=1\)</span>.</li><li>Buktikan bahwa setiap bilangan ganjil yang tidak habis dibagi 5 mempunyai kelipatan berbentuk <span class="math inline">\(11\dots1\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–19: Teorema Wilson</p><ol start="14"><li>Periksa Teorema Wilson untuk <span class="math inline">\(p=11\)</span>.</li><li>Tentukan sisa <span class="math inline">\(15!\)</span> jika dibagi 17.</li><li>Tentukan sisa <span class="math inline">\(2\cdot(26!)\)</span> jika dibagi 29.</li><li>Buktikan <span class="math inline">\((p-2)!\equiv1\pmod p\)</span> untuk prima <span class="math inline">\(p\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(n&gt;4\)</span> komposit, maka <span class="math inline">\(n\mid(n-1)!\)</span>.</li><li>Selesaikan <span class="math inline">\(x^2\equiv-1\pmod{29}\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 20–23: Prima semu</p><ol start="20"><li>Periksa apakah <span class="math inline">\(2^{90}\equiv1\pmod{91}\)</span> dan <span class="math inline">\(3^{90}\equiv1\pmod{91}\)</span>. Apa kesimpulannya?</li><li>Buktikan bahwa <span class="math inline">\(1105=5\cdot13\cdot17\)</span> bilangan Carmichael.</li><li>Buktikan bahwa <span class="math inline">\(1729\)</span> bilangan Carmichael.</li><li>Buktikan bahwa bilangan Carmichael selalu ganjil.</li></ol></div>

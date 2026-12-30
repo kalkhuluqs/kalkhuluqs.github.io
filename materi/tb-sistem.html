@@ -1,0 +1,81 @@
+<p class="intro">Bab ini memperluas <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Pengantar Teori Bilangan, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a> ke modulus yang tidak saling prima, lalu membahas sistem dengan beberapa variabel dan kongruensi polinomial.</p>
+<h2>Modulus Tidak Saling Prima</h2>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p>
+<p>Sistem <span class="math inline">\(x\equiv a\pmod m\)</span>, <span class="math inline">\(x\equiv b\pmod n\)</span> mempunyai penyelesaian jika dan hanya jika <span class="math inline">\(\operatorname{FPB}(m,n)\mid(a-b)\)</span>. Penyelesaiannya tunggal modulo <span class="math inline">\(\operatorname{KPK}(m,n)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Substitusi <span class="math inline">\(x=a+mt\)</span> memberi <span class="math inline">\(mt\equiv b-a\pmod n\)</span>, yang terselesaikan tepat ketika <span class="math inline">\(\operatorname{FPB}(m,n)\mid(b-a)\)</span>. Selisih dua penyelesaian habis dibagi <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>, sehingga habis dibagi KPK-nya.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
+<p>Selesaikan <span class="math inline">\(x\equiv3\pmod8\)</span>, <span class="math inline">\(x\equiv7\pmod{12}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\operatorname{FPB}(8,12)=4\)</span> membagi <span class="math inline">\(4\)</span>. Dari <span class="math inline">\(x=3+8t\)</span> diperoleh <span class="math inline">\(8t\equiv4\pmod{12}\)</span>, yaitu <span class="math inline">\(t\equiv2\pmod3\)</span>. Jadi <span class="math inline">\(x\equiv19\pmod{24}\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
+<p>Selesaikan <span class="math inline">\(x\equiv1\pmod6\)</span>, <span class="math inline">\(x\equiv4\pmod9\)</span>, <span class="math inline">\(x\equiv7\pmod{15}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dua yang pertama memberi <span class="math inline">\(x\equiv13\pmod{18}\)</span>. Lalu <span class="math inline">\(13+18s\equiv7\pmod{15}\)</span> memberi <span class="math inline">\(s\equiv3\pmod5\)</span>. Jadi <span class="math inline">\(x\equiv67\pmod{90}\)</span>. ∎</p>
+</details>
+</div>
+<h2>Sistem Dua Variabel</h2>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p>
+<p>Misalkan <span class="math inline">\(\Delta=ad-bc\)</span> dan <span class="math inline">\(\operatorname{FPB}(\Delta,m)=1\)</span>. Sistem
+<span class="math display">\[\begin{gathered}ax+by\equiv e,\\ cx+dy\equiv f\pmod m\end{gathered}\]</span>
+mempunyai penyelesaian tunggal modulo <span class="math inline">\(m\)</span>:
+<span class="math display">\[\begin{gathered}x\equiv\Delta^{-1}(de-bf),\\ y\equiv\Delta^{-1}(af-ce)\pmod m.\end{gathered}\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Kalikan persamaan pertama dengan <span class="math inline">\(d\)</span> dan kedua dengan <span class="math inline">\(b\)</span>, lalu kurangkan: <span class="math inline">\(\Delta x\equiv de-bf\)</span>. Serupa untuk <span class="math inline">\(y\)</span>. Substitusi balik menunjukkan bahwa keduanya memang penyelesaian.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
+<p>Selesaikan <span class="math inline">\(3x+4y\equiv5\)</span>, <span class="math inline">\(2x+5y\equiv7\pmod{13}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\Delta=7\)</span> dan <span class="math inline">\(7^{-1}\equiv2\)</span>. Maka <span class="math inline">\(x\equiv2(25-28)\equiv7\)</span> dan <span class="math inline">\(y\equiv2(21-10)\equiv9\pmod{13}\)</span>. ∎</p>
+</details>
+</div>
+<p>Dalam bentuk matriks, <span class="math inline">\(A\mathbf x\equiv\mathbf b\pmod m\)</span> diselesaikan dengan <span class="math inline">\(A^{-1}\equiv\Delta^{-1}\operatorname{adj}A\)</span>, asalkan <span class="math inline">\(\operatorname{FPB}(\det A,m)=1\)</span>.</p>
+<h2>Kongruensi Polinomial</h2>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p>
+<p>Misalkan <span class="math inline">\(m=p_1^{a_1}\cdots p_k^{a_k}\)</span>. Kongruensi <span class="math inline">\(f(x)\equiv0\pmod m\)</span> setara dengan sistem <span class="math inline">\(f(x)\equiv0\pmod{p_i^{a_i}}\)</span>. Banyak penyelesaiannya modulo <span class="math inline">\(m\)</span> adalah hasil kali banyak penyelesaian tiap modulus.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ini akibat <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Pengantar Teori Bilangan, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a>: setiap pilihan penyelesaian modulo <span class="math inline">\(p_i^{a_i}\)</span> bersesuaian dengan tepat satu penyelesaian modulo <span class="math inline">\(m\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
+<p>Selesaikan <span class="math inline">\(x^2\equiv1\pmod{15}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Modulo 3 dan 5 masing-masing <span class="math inline">\(x\equiv\pm1\)</span>. Keempat pasangan memberi <span class="math inline">\(x\equiv1,4,11,14\pmod{15}\)</span>. ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Lagrange)</p>
+<p>Jika <span class="math inline">\(p\)</span> prima dan <span class="math inline">\(f\)</span> polinom berderajat <span class="math inline">\(n\)</span> dengan koefisien utama tidak habis dibagi <span class="math inline">\(p\)</span>, maka <span class="math inline">\(f(x)\equiv0\pmod p\)</span> mempunyai paling banyak <span class="math inline">\(n\)</span> penyelesaian yang tidak kongruen.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Induksi pada <span class="math inline">\(n\)</span>. Kasus <span class="math inline">\(n=1\)</span> adalah kongruensi linear. Jika <span class="math inline">\(r\)</span> akar, pembagian polinom memberi <span class="math inline">\(f(x)=(x-r)g(x)+f(r)\)</span>, sehingga <span class="math inline">\(f(x)\equiv(x-r)g(x)\)</span>. Akar lain <span class="math inline">\(s\not\equiv r\)</span> harus akar <span class="math inline">\(g\)</span>, sebab <span class="math inline">\(p\)</span> prima. Jadi banyak akar paling banyak <span class="math inline">\(1+(n-1)\)</span>.</p>
+</div>
+<h2>Pengangkatan Hensel</h2>
+<p class="lead">Penyelesaian modulo <span class="math inline">\(p\)</span> dapat dinaikkan menjadi penyelesaian modulo <span class="math inline">\(p^2\)</span>, <span class="math inline">\(p^3\)</span>, dan seterusnya.</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Lemma Hensel)</p>
+<p>Misalkan <span class="math inline">\(f(r)\equiv0\pmod{p^k}\)</span>.</p><ol><li>Jika <span class="math inline">\(f'(r)\not\equiv0\pmod p\)</span>, ada tepat satu <span class="math inline">\(t\)</span> modulo <span class="math inline">\(p\)</span> dengan <span class="math inline">\(f(r+tp^k)\equiv0\pmod{p^{k+1}}\)</span>, yaitu <span class="math inline">\(tf'(r)\equiv-f(r)/p^k\pmod p\)</span>.</li><li>Jika <span class="math inline">\(f'(r)\equiv0\pmod p\)</span> dan <span class="math inline">\(f(r)\equiv0\pmod{p^{k+1}}\)</span>, semua <span class="math inline">\(t\)</span> memenuhi.</li><li>Jika <span class="math inline">\(f'(r)\equiv0\pmod p\)</span> dan <span class="math inline">\(f(r)\not\equiv0\pmod{p^{k+1}}\)</span>, tidak ada yang memenuhi.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Uraian Taylor memberi <span class="math inline">\(f(r+tp^k)\equiv f(r)+tp^kf'(r)\pmod{p^{k+1}}\)</span>. Bagi dengan <span class="math inline">\(p^k\)</span>, lalu selesaikan kongruensi linear dalam <span class="math inline">\(t\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
+<p>Selesaikan <span class="math inline">\(x^2\equiv2\pmod{49}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Modulo 7 akarnya <span class="math inline">\(3\)</span> dan <span class="math inline">\(4\)</span>. Untuk <span class="math inline">\(x=3+7t\)</span>: <span class="math inline">\(9+42t\equiv2\pmod{49}\)</span> memberi <span class="math inline">\(1+6t\equiv0\pmod7\)</span>, jadi <span class="math inline">\(t=1\)</span> dan <span class="math inline">\(x=10\)</span>. Akar lainnya <span class="math inline">\(-10\equiv39\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-6">Contoh 7.6</p>
+<p>Selesaikan <span class="math inline">\(x^2+x+7\equiv0\pmod{27}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Modulo 3 hanya <span class="math inline">\(x\equiv1\)</span>, dan <span class="math inline">\(f'(1)=3\equiv0\)</span>. Karena <span class="math inline">\(f(1)=9\)</span>, modulo 9 diperoleh <span class="math inline">\(x=1,4,7\)</span>. Hanya <span class="math inline">\(x=4\)</span> yang memenuhi <span class="math inline">\(f(x)\equiv0\pmod{27}\)</span> di antara ketiganya, dan angkatannya <span class="math inline">\(x\equiv4,13,22\pmod{27}\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–6: Modulus tidak saling prima</p><ol start="1"><li>Selesaikan <span class="math inline">\(x\equiv5\pmod6\)</span>, <span class="math inline">\(x\equiv11\pmod{15}\)</span>.</li><li>Tunjukkan <span class="math inline">\(x\equiv2\pmod4\)</span>, <span class="math inline">\(x\equiv3\pmod6\)</span> tidak mempunyai penyelesaian.</li><li>Selesaikan <span class="math inline">\(x\equiv7\pmod{10}\)</span>, <span class="math inline">\(x\equiv2\pmod{15}\)</span>.</li><li>Selesaikan <span class="math inline">\(x\equiv2\pmod{12}\)</span>, <span class="math inline">\(x\equiv8\pmod{10}\)</span>, <span class="math inline">\(x\equiv8\pmod{15}\)</span>.</li><li>Tentukan semua <span class="math inline">\(a\)</span> modulo 9 sehingga <span class="math inline">\(x\equiv a\pmod9\)</span>, <span class="math inline">\(x\equiv1\pmod6\)</span> mempunyai penyelesaian.</li><li>Telur dalam keranjang bersisa 1 jika diambil 2, 3, 4, 5, atau 6 sekaligus, tetapi habis jika diambil 7. Berapa paling sedikit telurnya?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 7–12: Sistem beberapa variabel</p><ol start="7"><li>Selesaikan <span class="math inline">\(x+2y\equiv3\)</span>, <span class="math inline">\(3x+y\equiv2\pmod7\)</span>.</li><li>Selesaikan <span class="math inline">\(5x+3y\equiv1\)</span>, <span class="math inline">\(2x+7y\equiv4\pmod{11}\)</span>.</li><li>Selidiki penyelesaian <span class="math inline">\(2x+3y\equiv1\)</span>, <span class="math inline">\(4x+y\equiv2\pmod{10}\)</span>.</li><li>Tentukan invers matriks <span class="math inline">\(\begin{pmatrix}2&amp;3\\1&amp;4\end{pmatrix}\)</span> modulo 11.</li><li>Selesaikan <span class="math inline">\(x+y\equiv1\)</span>, <span class="math inline">\(y+z\equiv2\)</span>, <span class="math inline">\(x+z\equiv3\pmod5\)</span>.</li><li>Berikan contoh sistem dua variabel dengan <span class="math inline">\(\Delta\equiv0\)</span> yang tidak mempunyai penyelesaian.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–22: Kongruensi polinomial</p><ol start="13"><li>Selesaikan <span class="math inline">\(x^2\equiv4\pmod{35}\)</span>.</li><li>Berapa banyak penyelesaian <span class="math inline">\(x^2\equiv1\pmod{105}\)</span>?</li><li>Selesaikan <span class="math inline">\(x^3+x+1\equiv0\pmod{11}\)</span> dengan mencoba semua sisa.</li><li>Berikan contoh yang menunjukkan Teorema Lagrange gagal untuk modulus komposit.</li><li>Selesaikan <span class="math inline">\(x^2\equiv4\pmod{25}\)</span> dengan <a class="xr" href="#tb-sistem/teorema-7-5" title="Teorema 7.5, Pengantar Teori Bilangan, Bab 7: Sistem Kongruensi">Lemma Hensel</a>.</li><li>Selesaikan <span class="math inline">\(x^2\equiv-1\pmod{125}\)</span>.</li><li>Selesaikan <span class="math inline">\(x^3\equiv3\pmod{25}\)</span>.</li><li>Selesaikan <span class="math inline">\(x^2+x+3\equiv0\pmod{45}\)</span>.</li><li>Berapa banyak penyelesaian <span class="math inline">\(x^2\equiv1\pmod{2^k}\)</span> untuk <span class="math inline">\(k\ge3\)</span>?</li><li>Buktikan bahwa jika <span class="math inline">\(p\)</span> prima, maka <span class="math inline">\(x^2\equiv x\pmod{p^k}\)</span> hanya mempunyai penyelesaian <span class="math inline">\(0\)</span> dan <span class="math inline">\(1\)</span>.</li></ol></div>

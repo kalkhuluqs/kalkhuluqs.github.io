@@ -1,0 +1,91 @@
+<p class="intro">Kongruensi adalah cara berhitung dengan sisa pembagian. Notasi ini, yang dipopulerkan Gauss, mengubah banyak soal keterbagian menjadi hitungan pendek.</p>
+<h2>Kongruensi</h2>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Kongruensi)</p>
+<p>Untuk <span class="math inline">\(m\ge1\)</span>, <span class="math inline">\(a\)</span> <b>kongruen</b> dengan <span class="math inline">\(b\)</span> modulo <span class="math inline">\(m\)</span>, ditulis <span class="math inline">\(a\equiv b\pmod m\)</span>, jika <span class="math inline">\(m\mid(a-b)\)</span>.</p>
+</div>
+<p>Jadi <span class="math inline">\(a\equiv b\pmod m\)</span> tepat ketika <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> bersisa sama jika dibagi <span class="math inline">\(m\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1</p>
+<p>Relasi kongruensi modulo <span class="math inline">\(m\)</span> adalah relasi ekuivalen. Selain itu, jika <span class="math inline">\(a\equiv b\)</span> dan <span class="math inline">\(c\equiv d\pmod m\)</span>, maka
+<span class="math display">\[\begin{gathered}a+c\equiv b+d,\quad a-c\equiv b-d,\\ ac\equiv bd\pmod m,\end{gathered}\]</span>
+dan <span class="math inline">\(a^k\equiv b^k\pmod m\)</span> untuk setiap <span class="math inline">\(k\in\mathbb N\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Sifat ekuivalensi mengikuti dari sifat keterbagian. Untuk hasil kali, <span class="math inline">\(ac-bd=a(c-d)+d(a-b)\)</span> habis dibagi <span class="math inline">\(m\)</span>. Pangkat diperoleh dengan mengulang sifat hasil kali.</p>
+</div>
+<p>Kelas-kelas ekuivalennya disebut <b>kelas residu</b>, dan himpunannya ditulis <span class="math inline">\(\mathbb Z_m=\{\bar0,\bar1,\dots,\overline{m-1}\}\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
+<p>Tentukan sisa <span class="math inline">\(2^{50}\)</span> jika dibagi 7.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(2^3\equiv1\pmod7\)</span>, sehingga <span class="math inline">\(2^{50}=(2^3)^{16}\cdot2^2\equiv4\pmod7\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
+<p>Tentukan sisa <span class="math inline">\(1!+2!+\dots+100!\)</span> jika dibagi 15.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(n\ge5\)</span>, <span class="math inline">\(n!\equiv0\pmod{15}\)</span>. Jadi jumlahnya kongruen dengan <span class="math inline">\(1+2+6+24=33\equiv3\)</span>. ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Kanselasi)</p>
+<p>Misalkan <span class="math inline">\(d=\operatorname{FPB}(c,m)\)</span>. Maka <span class="math inline">\(ac\equiv bc\pmod m\)</span> jika dan hanya jika <span class="math inline">\(a\equiv b\pmod{m/d}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(m\mid c(a-b)\)</span> setara dengan <span class="math inline">\(\frac md\mid\frac cd(a-b)\)</span>. Karena <span class="math inline">\(\frac md\)</span> dan <span class="math inline">\(\frac cd\)</span> saling prima, <a class="xr" href="#tb-fpb-kpk/teorema-4-2" title="Teorema 4.2, Pengantar Teori Bilangan, Bab 4: FPB dan KPK">Lemma Euclid</a> memberi <span class="math inline">\(\frac md\mid(a-b)\)</span>. Arah sebaliknya langsung.</p>
+</div>
+<h2>Uji Keterbagian</h2>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3</p>
+<p>Misalkan <span class="math inline">\(n=(a_k\dots a_1a_0)_{10}\)</span>.</p><ol><li><span class="math inline">\(n\equiv a_0+a_1+\dots+a_k\pmod9\)</span>, sehingga juga modulo 3.</li><li><span class="math inline">\(n\equiv a_0-a_1+a_2-\dots+(-1)^ka_k\pmod{11}\)</span>.</li><li><span class="math inline">\(n\equiv(a_1a_0)_{10}\pmod4\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Gunakan <span class="math inline">\(10\equiv1\pmod9\)</span>, <span class="math inline">\(10\equiv-1\pmod{11}\)</span>, dan <span class="math inline">\(100\equiv0\pmod4\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
+<p>Periksa keterbagian <span class="math inline">\(918273645\)</span> oleh 9 dan 11.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jumlah digitnya 45, sehingga habis dibagi 9. Jumlah berselang-seling dari kanan adalah <span class="math inline">\(25\equiv3\pmod{11}\)</span>, sehingga bersisa 3 jika dibagi 11. ∎</p>
+</details>
+</div>
+<h2>Kongruensi Linear</h2>
+<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4</p>
+<p>Misalkan <span class="math inline">\(d=\operatorname{FPB}(a,m)\)</span>. Kongruensi <span class="math inline">\(ax\equiv b\pmod m\)</span> mempunyai penyelesaian jika dan hanya jika <span class="math inline">\(d\mid b\)</span>. Jika ada, tepat terdapat <span class="math inline">\(d\)</span> penyelesaian modulo <span class="math inline">\(m\)</span>:
+<span class="math display">\[x\equiv x_0+t\,\frac md,\qquad t=0,1,\dots,d-1.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Kongruensi setara dengan <span class="math inline">\(ax-my=b\)</span>, lalu gunakan teorema persamaan linear. Penyelesaiannya <span class="math inline">\(x=x_0+\frac md t\)</span>, dan nilai yang berbeda modulo <span class="math inline">\(m\)</span> diperoleh dari <span class="math inline">\(t=0,\dots,d-1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
+<p>Selesaikan <span class="math inline">\(9x\equiv15\pmod{24}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(d=3\)</span> membagi 15, jadi ada 3 penyelesaian. Persamaan menjadi <span class="math inline">\(3x\equiv5\pmod8\)</span>, sehingga <span class="math inline">\(x\equiv7\pmod8\)</span>. Maka <span class="math inline">\(x\equiv7,15,23\pmod{24}\)</span>. ∎</p>
+</details>
+</div>
+<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Invers modulo)</p>
+<p><b>Invers</b> <span class="math inline">\(a\)</span> modulo <span class="math inline">\(m\)</span> adalah <span class="math inline">\(a^{-1}\)</span> dengan <span class="math inline">\(aa^{-1}\equiv1\pmod m\)</span>. Invers ada tepat ketika <span class="math inline">\(\operatorname{FPB}(a,m)=1\)</span>, dan tunggal modulo <span class="math inline">\(m\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
+<p>Tentukan invers 17 modulo 43.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Algoritma Euclid memberi <span class="math inline">\(1=2\cdot43-5\cdot17\)</span>, sehingga <span class="math inline">\(17^{-1}\equiv-5\equiv38\pmod{43}\)</span>. ∎</p>
+</details>
+</div>
+<h2>Teorema Sisa Cina</h2>
+<p class="lead">Soal klasik dari Tiongkok kuno: carilah bilangan yang bersisa 2, 3, dan 2 jika dibagi 3, 5, dan 7.</p>
+<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5 (Teorema Sisa Cina)</p>
+<p>Jika <span class="math inline">\(m_1,\dots,m_k\)</span> saling prima sepasang-sepasang, maka sistem <span class="math inline">\(x\equiv a_i\pmod{m_i}\)</span> mempunyai penyelesaian yang tunggal modulo <span class="math inline">\(M=m_1m_2\cdots m_k\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(M_i=M/m_i\)</span>. Karena <span class="math inline">\(\operatorname{FPB}(M_i,m_i)=1\)</span>, ada <span class="math inline">\(y_i\)</span> dengan <span class="math inline">\(M_iy_i\equiv1\pmod{m_i}\)</span>. Maka
+<span class="math display">\[x=\sum_{i=1}^ka_iM_iy_i\]</span>
+memenuhi semua kongruensi, sebab <span class="math inline">\(M_j\equiv0\pmod{m_i}\)</span> untuk <span class="math inline">\(j\neq i\)</span>. Jika <span class="math inline">\(x'\)</span> penyelesaian lain, setiap <span class="math inline">\(m_i\)</span> membagi <span class="math inline">\(x-x'\)</span>, sehingga <span class="math inline">\(M\mid(x-x')\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
+<p>Selesaikan <span class="math inline">\(x\equiv2\pmod3\)</span>, <span class="math inline">\(x\equiv3\pmod5\)</span>, <span class="math inline">\(x\equiv2\pmod7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(M=105\)</span>, <span class="math inline">\(M_i=35,21,15\)</span>, dan <span class="math inline">\(y_i=2,1,1\)</span>. Maka <span class="math inline">\(x=2\cdot35\cdot2+3\cdot21+2\cdot15=233\equiv23\pmod{105}\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Berhitung modulo</p><ol start="1"><li>Tentukan sisa <span class="math inline">\(3^{45}\)</span> jika dibagi 11.</li><li>Tentukan digit terakhir <span class="math inline">\(7^{2026}\)</span>.</li><li>Tentukan sisa <span class="math inline">\(1^5+2^5+\dots+100^5\)</span> jika dibagi 4.</li><li>Buktikan <span class="math inline">\(13\mid(3^{3n}-1)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb N\)</span>.</li><li>Buktikan <span class="math inline">\(41\mid(2^{20}-1)\)</span>.</li><li>Berikan contoh yang menunjukkan <span class="math inline">\(ac\equiv bc\pmod m\)</span> tidak selalu mengakibatkan <span class="math inline">\(a\equiv b\pmod m\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(a\equiv b\pmod m\)</span>, maka <span class="math inline">\(\operatorname{FPB}(a,m)=\operatorname{FPB}(b,m)\)</span>.</li><li>Jika hari ini Rabu, hari apa 1000 hari lagi?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–13: Uji keterbagian</p><ol start="9"><li>Tentukan digit <span class="math inline">\(d\)</span> sehingga <span class="math inline">\(34d52\)</span> habis dibagi 9.</li><li>Tentukan digit <span class="math inline">\(d\)</span> sehingga <span class="math inline">\(72d15\)</span> habis dibagi 11.</li><li>Turunkan uji keterbagian oleh 8.</li><li>Gunakan <span class="math inline">\(1001=7\cdot11\cdot13\)</span> untuk menyusun uji keterbagian oleh 7.</li><li>Buktikan bahwa bilangan palindrom dengan banyak digit genap habis dibagi 11.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–18: Kongruensi linear</p><ol start="14"><li>Selesaikan <span class="math inline">\(7x\equiv3\pmod{26}\)</span>.</li><li>Selesaikan <span class="math inline">\(12x\equiv18\pmod{30}\)</span>.</li><li>Selesaikan <span class="math inline">\(10x\equiv7\pmod{15}\)</span>.</li><li>Tentukan invers <span class="math inline">\(35\)</span> modulo <span class="math inline">\(96\)</span>.</li><li>Daftarkan unsur <span class="math inline">\(\mathbb Z_{12}\)</span> yang mempunyai invers.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 19–23: Teorema Sisa Cina</p><ol start="19"><li>Selesaikan <span class="math inline">\(x\equiv1\pmod4\)</span>, <span class="math inline">\(x\equiv2\pmod9\)</span>, <span class="math inline">\(x\equiv3\pmod5\)</span>.</li><li>Selesaikan <span class="math inline">\(x\equiv5\pmod7\)</span>, <span class="math inline">\(x\equiv4\pmod{11}\)</span>, <span class="math inline">\(x\equiv3\pmod{13}\)</span>.</li><li>Tentukan bilangan positif terkecil yang bersisa <span class="math inline">\(1,2,3,4\)</span> jika dibagi <span class="math inline">\(2,3,4,5\)</span>.</li><li>Tentukan dua digit terakhir <span class="math inline">\(3^{100}\)</span> dengan modulus 4 dan 25.</li><li>Buktikan ada tiga bilangan bulat berurutan yang masing-masing habis dibagi suatu kuadrat lebih dari 1.</li></ol></div>

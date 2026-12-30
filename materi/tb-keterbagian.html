@@ -1,0 +1,79 @@
+<p class="intro">Pembagian di bilangan bulat tidak selalu dapat dilakukan. Justru karena itu muncul konsep keterbagian, sisa pembagian, dan penulisan bilangan dalam berbagai basis.</p>
+<h2>Keterbagian</h2>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Keterbagian)</p>
+<p>Untuk <span class="math inline">\(a,b\in\mathbb Z\)</span> dengan <span class="math inline">\(a\neq0\)</span>, <span class="math inline">\(a\)</span> <b>membagi</b> <span class="math inline">\(b\)</span>, ditulis <span class="math inline">\(a\mid b\)</span>, jika <span class="math inline">\(b=ak\)</span> untuk suatu <span class="math inline">\(k\in\mathbb Z\)</span>. Jika tidak, ditulis <span class="math inline">\(a\nmid b\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (Sifat dasar)</p>
+<ol><li><span class="math inline">\(a\mid a\)</span>, <span class="math inline">\(1\mid a\)</span>, dan <span class="math inline">\(a\mid0\)</span>.</li><li>Jika <span class="math inline">\(a\mid b\)</span> dan <span class="math inline">\(b\mid c\)</span>, maka <span class="math inline">\(a\mid c\)</span>.</li><li>Jika <span class="math inline">\(a\mid b\)</span> dan <span class="math inline">\(a\mid c\)</span>, maka <span class="math inline">\(a\mid(bx+cy)\)</span> untuk semua <span class="math inline">\(x,y\in\mathbb Z\)</span>.</li><li>Jika <span class="math inline">\(a\mid b\)</span> dan <span class="math inline">\(b\neq0\)</span>, maka <span class="math inline">\(\lvert a\rvert\le\lvert b\rvert\)</span>.</li><li>Jika <span class="math inline">\(a\mid b\)</span> dan <span class="math inline">\(b\mid a\)</span>, maka <span class="math inline">\(a=\pm b\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bagian 1 sampai 3 langsung dari definisi. Untuk bagian 4, <span class="math inline">\(b=ak\)</span> dengan <span class="math inline">\(k\neq0\)</span>, sehingga <span class="math inline">\(\lvert b\rvert=\lvert a\rvert\,\lvert k\rvert\ge\lvert a\rvert\)</span>. Bagian 5 mengikuti dari bagian 4.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<p>Jika <span class="math inline">\(a\mid(7n+3)\)</span> dan <span class="math inline">\(a\mid(3n+2)\)</span>, tentukan kemungkinan <span class="math inline">\(a&gt;0\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(a\)</span> membagi <span class="math inline">\(7(3n+2)-3(7n+3)=5\)</span>, sehingga <span class="math inline">\(a=1\)</span> atau <span class="math inline">\(a=5\)</span>. ∎</p>
+</details>
+</div>
+<h2>Algoritma Pembagian</h2>
+<p class="lead">Setiap bilangan bulat mempunyai hasil bagi dan sisa yang tunggal.</p>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Algoritma pembagian)</p>
+<p>Untuk <span class="math inline">\(a\in\mathbb Z\)</span> dan <span class="math inline">\(b&gt;0\)</span>, ada tepat satu pasangan <span class="math inline">\(q,r\in\mathbb Z\)</span> dengan
+<span class="math display">\[a=bq+r,\qquad0\le r&lt;b.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Himpunan <span class="math inline">\(T=\{a-bk\ge0:k\in\mathbb Z\}\)</span> tidak kosong, sebab <span class="math inline">\(k=-\lvert a\rvert\)</span> memberi nilai tak negatif. Ambil unsur terkecilnya <span class="math inline">\(r=a-bq\)</span>. Jika <span class="math inline">\(r\ge b\)</span>, maka <span class="math inline">\(r-b\)</span> anggota <span class="math inline">\(T\)</span> yang lebih kecil. Jadi <span class="math inline">\(0\le r&lt;b\)</span>. Ketunggalan: jika <span class="math inline">\(bq+r=bq'+r'\)</span>, maka <span class="math inline">\(b\mid(r-r')\)</span> dengan <span class="math inline">\(\lvert r-r'\rvert&lt;b\)</span>, sehingga <span class="math inline">\(r=r'\)</span> dan <span class="math inline">\(q=q'\)</span>.</p>
+</div>
+<p>Hasil baginya adalah <span class="math inline">\(q=\lfloor a/b\rfloor\)</span>. Untuk <span class="math inline">\(b&lt;0\)</span>, berlaku hasil serupa dengan <span class="math inline">\(0\le r&lt;\lvert b\rvert\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
+<p>Tentukan hasil bagi dan sisa pembagian <span class="math inline">\(-37\)</span> oleh <span class="math inline">\(5\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(-37=5(-8)+3\)</span>, sehingga <span class="math inline">\(q=-8\)</span> dan <span class="math inline">\(r=3\)</span>. Perhatikan bahwa sisa tidak boleh negatif. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<p>Buktikan bahwa kuadrat sebarang bilangan bulat berbentuk <span class="math inline">\(4k\)</span> atau <span class="math inline">\(4k+1\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika <span class="math inline">\(n=2m\)</span>, maka <span class="math inline">\(n^2=4m^2\)</span>. Jika <span class="math inline">\(n=2m+1\)</span>, maka <span class="math inline">\(n^2=4(m^2+m)+1\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
+<p>Buktikan bahwa <span class="math inline">\(4m+3\)</span> bukan jumlah dua kuadrat.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Menurut contoh sebelumnya, <span class="math inline">\(x^2+y^2\)</span> bersisa <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, atau <span class="math inline">\(2\)</span> jika dibagi 4, tidak pernah 3. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
+<p>Buktikan <span class="math inline">\(3\mid n(n+1)(2n+1)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tulis <span class="math inline">\(n=3q+r\)</span>. Jika <span class="math inline">\(r=0\)</span>, faktor <span class="math inline">\(n\)</span> habis dibagi 3; jika <span class="math inline">\(r=2\)</span>, faktor <span class="math inline">\(n+1\)</span>; jika <span class="math inline">\(r=1\)</span>, faktor <span class="math inline">\(2n+1=6q+3\)</span>. ∎</p>
+</details>
+</div>
+<h2>Bilangan dalam Basis <span class="math inline">\(b\)</span></h2>
+<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3 (Representasi basis)</p>
+<p>Untuk <span class="math inline">\(b\ge2\)</span>, setiap <span class="math inline">\(n\in\mathbb N\)</span> dapat ditulis secara tunggal sebagai
+<span class="math display">\[n=a_kb^k+a_{k-1}b^{k-1}+\dots+a_1b+a_0,\]</span>
+dengan <span class="math inline">\(0\le a_i&lt;b\)</span> dan <span class="math inline">\(a_k\neq0\)</span>. Ditulis <span class="math inline">\(n=(a_ka_{k-1}\dots a_0)_b\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Induksi kuat pada <span class="math inline">\(n\)</span>. Jika <span class="math inline">\(n&lt;b\)</span>, ambil <span class="math inline">\(n=a_0\)</span>. Jika <span class="math inline">\(n\ge b\)</span>, tulis <span class="math inline">\(n=bq+a_0\)</span> dengan <span class="math inline">\(1\le q&lt;n\)</span>, lalu terapkan hipotesis pada <span class="math inline">\(q\)</span>. Ketunggalan: <span class="math inline">\(a_0\)</span> adalah sisa <span class="math inline">\(n\)</span> dibagi <span class="math inline">\(b\)</span> dan <span class="math inline">\(q\)</span> hasil baginya, keduanya tunggal.</p>
+</div>
+<p>Bukti di atas sekaligus memberi algoritma: bagi berulang kali oleh <span class="math inline">\(b\)</span>, lalu baca sisa dari yang terakhir ke yang pertama.</p>
+<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p>Tulis <span class="math inline">\(2026\)</span> dalam basis 2 dan basis 7.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(2026=(11111101010)_2\)</span> dan <span class="math inline">\(2026=5\cdot7^3+6\cdot7^2+2\cdot7+3=(5623)_7\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-7">Contoh 3.7</p>
+<p>Bilangan <span class="math inline">\((1a2)_5\)</span> sama dengan <span class="math inline">\(42\)</span>. Tentukan digit <span class="math inline">\(a\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(1\cdot25+5a+2=42\)</span> memberi <span class="math inline">\(a=3\)</span>.</p>
+</details>
+</div>
+<p>Uji keterbagian yang bertumpu pada representasi desimal dibahas pada <a class="xr" href="#tb-kongruensi" title="Pengantar Teori Bilangan, Bab 6: Kongruensi dan Teorema Sisa Cina">bab Kongruensi dan Teorema Sisa Cina</a>.</p>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–9: Keterbagian</p><ol start="1"><li>Buktikan bahwa jika <span class="math inline">\(a\mid b\)</span> dan <span class="math inline">\(c\mid d\)</span>, maka <span class="math inline">\(ac\mid bd\)</span>.</li><li>Benar atau salah: jika <span class="math inline">\(a\mid bc\)</span>, maka <span class="math inline">\(a\mid b\)</span> atau <span class="math inline">\(a\mid c\)</span>. Jelaskan.</li><li>Tentukan semua <span class="math inline">\(n\in\mathbb Z\)</span> sehingga <span class="math inline">\((n+2)\mid(n^2+10)\)</span>.</li><li>Buktikan <span class="math inline">\(6\mid(n^3-n)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</li><li>Buktikan <span class="math inline">\(8\mid(n^2-1)\)</span> untuk setiap <span class="math inline">\(n\)</span> ganjil.</li><li>Buktikan <span class="math inline">\(7\mid(8^n-1)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb N\)</span>.</li><li>Buktikan <span class="math inline">\(30\mid(n^5-n)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</li><li>Buktikan bahwa hasil kali empat bilangan bulat berurutan habis dibagi 24.</li><li>Jika <span class="math inline">\(a\mid(2n+5)\)</span> dan <span class="math inline">\(a\mid(3n+4)\)</span>, tentukan semua <span class="math inline">\(a&gt;0\)</span> yang mungkin.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 10–16: Algoritma pembagian</p><ol start="10"><li>Tentukan hasil bagi dan sisa pembagian <span class="math inline">\(-1234\)</span> oleh <span class="math inline">\(17\)</span>.</li><li>Buktikan bahwa kuadrat bilangan ganjil bersisa 1 jika dibagi 8.</li><li>Buktikan bahwa pangkat tiga sebarang bilangan bulat berbentuk <span class="math inline">\(9k\)</span>, <span class="math inline">\(9k+1\)</span>, atau <span class="math inline">\(9k+8\)</span>.</li><li>Buktikan bahwa tidak ada kuadrat yang berbentuk <span class="math inline">\(3k+2\)</span>.</li><li>Buktikan bahwa salah satu dari <span class="math inline">\(n\)</span>, <span class="math inline">\(n+2\)</span>, <span class="math inline">\(n+4\)</span> habis dibagi 3.</li><li>Sebuah bilangan bersisa 5 jika dibagi 12. Tentukan sisanya jika kuadratnya dibagi 12.</li><li>Buktikan bahwa <span class="math inline">\(11, 111, 1111,\dots\)</span> tidak ada yang merupakan kuadrat.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–23: Basis bilangan</p><ol start="17"><li>Tulis <span class="math inline">\(1000\)</span> dalam basis 2, 8, dan 16.</li><li>Ubah <span class="math inline">\((2142)_5\)</span> ke basis 10.</li><li>Hitung <span class="math inline">\((1011)_2+(1110)_2\)</span> dalam basis 2.</li><li>Hitung <span class="math inline">\((34)_7\times(5)_7\)</span> dalam basis 7.</li><li>Tentukan basis <span class="math inline">\(b\)</span> jika <span class="math inline">\((121)_b=64\)</span>.</li><li>Buktikan bahwa <span class="math inline">\((121)_b\)</span> kuadrat sempurna untuk setiap <span class="math inline">\(b\ge3\)</span>.</li><li>Berapa banyak digit <span class="math inline">\(2^{20}\)</span> dalam basis 8?</li></ol></div>
