@@ -1,4 +1,4 @@
-<p class="intro">Kombinatorika melanjutkan apa yang sudah dimulai pada Matematika Diskret. Kita mulai dari cara yang paling langsung untuk menghitung, yaitu tidak menghitung sama sekali: jika suatu himpunan dapat dipasangkan satu-satu dengan himpunan lain yang sudah dikenal, banyak anggotanya pun sudah diketahui.</p>
+<p class="intro">Kombinatorika melanjutkan apa yang sudah dimulai pada Matematika Diskret. Kita mulai dari cara yang paling langsung untuk menghitung, yaitu tidak menghitung sama sekali: jika suatu himpunan dapat dipasangkan satu-satu dengan himpunan lain yang sudah dikenal, banyak anggotanya pun sudah diketahui. Di akhir bab, cara ini memberikan bilangan Catalan.</p>
 <h2>Dari Prinsip ke Metode</h2>
 <p><a href="#md-pencacahan/teorema-1-7">Prinsip bijeksi</a> dan <a href="#md-pencacahan/teorema-1-6">aturan pembagian</a> sudah dikenal dari Matematika Diskret. Keduanya berbunyi sederhana, tetapi pemakaiannya menuntut kecermatan: kita harus menemukan himpunan kedua yang lebih mudah dihitung, lalu menunjukkan bahwa pemasangannya memang satu-satu.</p>
 <div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Bukti bijektif)</p>
@@ -61,7 +61,7 @@
 </details>
 </div>
 <h2>Prinsip Pencerminan</h2>
-<p>Bab ini ditutup dengan bijeksi yang paling terkenal. Objeknya adalah <a href="#md-binomial">lintasan kisi</a>, yang banyaknya dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((a,b)\)</span> adalah <span class="math inline">\(\binom{a+b}a\)</span>. Pertanyaannya sekarang: berapa lintasan yang tidak pernah menyentuh garis tertentu?</p>
+<p>Berikutnya salah satu bijeksi yang paling terkenal. Objeknya adalah <a href="#md-binomial">lintasan kisi</a>, yang banyaknya dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((a,b)\)</span> adalah <span class="math inline">\(\binom{a+b}a\)</span>. Pertanyaannya sekarang: berapa lintasan yang tidak pernah menyentuh garis tertentu?</p>
 <div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4 (Teorema pemungutan suara)</p>
 <p>Kandidat A memperoleh <span class="math inline">\(a\)</span> suara dan B memperoleh <span class="math inline">\(b&lt;a\)</span> suara. Banyak urutan penghitungan dengan A selalu unggul tegas adalah
 <span class="math display">\[\frac{a-b}{a+b}\binom{a+b}a.\]</span></p>
@@ -76,6 +76,26 @@
 <p><span class="math inline">\(\frac28\binom85=\frac14\cdot56=14\)</span>. ∎</p>
 </details>
 </div>
+<h2>Bilangan Catalan</h2>
+<p><a href="#md-rrfp/teorema-9-1">Bilangan Catalan</a> pertama kali muncul sebagai banyak cara mengurung hasil kali, lengkap dengan rekurensinya, rumus <span class="math inline">\(C_n=\frac1{n+1}\binom{2n}n\)</span>, dan bukti lewat fungsi pembangkit. Hal yang belum terlihat dari bukti itu ialah mengapa rumusnya sesederhana selisih dua koefisien binomial. Jawabannya diberikan oleh pencerminan.</p>
+<div class="box def"><p class="lb" id="definisi-1-4">Definisi 1.4 (Lintasan Dyck)</p>
+<p><b>Lintasan Dyck</b> berukuran <span class="math inline">\(n\)</span> adalah lintasan kisi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((n,n)\)</span> yang tidak pernah berada di atas garis <span class="math inline">\(y=x\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-1-5">Teorema 1.5</p>
+<p>Banyak lintasan Dyck berukuran <span class="math inline">\(n\)</span> adalah
+<span class="math display">\[\binom{2n}n-\binom{2n}{n+1}=C_n.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Lintasan buruk menyentuh garis <span class="math inline">\(y=x+1\)</span>. Cerminkan bagian setelah sentuhan pertama terhadap garis itu. Diperoleh bijeksi dengan semua lintasan dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((n-1,n+1)\)</span>.</p>
+</div>
+<p>Dengan membaca langkah kanan sebagai kurung buka dan langkah atas sebagai kurung tutup, lintasan Dyck berpasangan satu-satu dengan susunan <span class="math inline">\(n\)</span> pasang kurung yang benar. Banyak objek lain dihitung oleh bilangan yang sama, misalnya pohon biner dengan <span class="math inline">\(n\)</span> titik, <a href="#md-srr/definisi-10-2">triangulasi segi-<span class="math inline">\((n+2)\)</span></a>, dan susunan <span class="math inline">\(n\)</span> tali busur tak berpotongan pada <span class="math inline">\(2n\)</span> titik lingkaran.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko05-1.svg" alt="Lintasan Dyck dan susunan kurung yang bersesuaian"><figcaption>Setiap langkah kanan menjadi kurung buka, setiap langkah atas menjadi kurung tutup.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-1-6">Contoh 1.6</p>
+<p>Berapa banyak susunan 4 pasang kurung yang benar dan diawali <span class="math inline">\(()\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Setelah <span class="math inline">\(()\)</span> tersisa susunan benar dari 3 pasang kurung, sehingga ada <span class="math inline">\(C_3=5\)</span>. ∎</p>
+</details>
+</div>
 <p>Dalam setiap bijeksi pada bab ini satu objek berpasangan dengan tepat satu objek lain. Sering kali hubungan yang tersedia tidak serapi itu: satu objek berpasangan dengan beberapa objek. <a class="xr" href="#ko-dua-cara" title="Kombinatorika, Bab 2: Prinsip Fubini">Bab berikutnya</a> menunjukkan bahwa keadaan itu pun dapat dimanfaatkan.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
@@ -84,3 +104,4 @@
 <div class="box soal"><p class="lb">Soal 15–17: Bilangan Tidak Berurutan</p><ol start="15"><li>Berapa banyak subhimpunan 4 unsur dari <span class="math inline">\(\{1,\dots,15\}\)</span> tanpa dua bilangan berurutan?</li><li>Sepuluh orang duduk melingkar. Berapa cara memilih 3 orang tanpa dua yang bertetangga?</li><li>Buktikan banyak subhimpunan <span class="math inline">\(k\)</span> unsur dari <span class="math inline">\(\{1,\dots,n\}\)</span> dengan selisih setiap dua unsur sedikitnya 3 adalah <span class="math inline">\(\binom{n-2k+2}k\)</span>.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 18–22: Lintasan Kisi</p><ol start="18"><li>Berapa banyak lintasan kisi dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((8,6)\)</span> yang melalui <span class="math inline">\((3,2)\)</span>?</li><li>Berapa banyak lintasan dari <span class="math inline">\((0,0)\)</span> ke <span class="math inline">\((8,6)\)</span> yang tidak melalui <span class="math inline">\((3,2)\)</span>?</li><li>Kandidat A memperoleh 7 suara dan B 4 suara. Berapa urutan penghitungan dengan A selalu unggul?</li><li>Jika seri diperbolehkan tetapi A tidak pernah tertinggal, buktikan banyak urutannya <span class="math inline">\(\frac{a-b+1}{a+1}\binom{a+b}a\)</span>.</li><li>Buktikan banyak barisan <span class="math inline">\(\pm1\)</span> sepanjang <span class="math inline">\(2n\)</span> yang semua jumlah parsialnya tidak nol adalah <span class="math inline">\(\binom{2n}n\)</span>.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 23–25: Involusi Pembalik Tanda</p><ol start="23"><li>Hitung <span class="math inline">\(\sum_{k=0}^4(-1)^k\binom{10}k\)</span>.</li><li>Buktikan dengan sebuah involusi bahwa <span class="math inline">\(\sum_k(-1)^kk\binom nk=0\)</span> untuk <span class="math inline">\(n\ge2\)</span>.</li><li>Buktikan dengan sebuah involusi bahwa <span class="math inline">\(\sum_k(-1)^k\binom nk\binom km=0\)</span> untuk <span class="math inline">\(m&lt;n\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 26–36: Bilangan Catalan</p><ol start="26"><li>Hitung <span class="math inline">\(C_7\)</span> dan <span class="math inline">\(C_8\)</span>.</li><li>Buktikan <span class="math inline">\(C_{n+1}=\frac{2(2n+1)}{n+2}C_n\)</span>.</li><li>Berapa banyak susunan benar 5 pasang kurung?</li><li>Gambarkan semua pohon biner dengan 3 titik.</li><li>Delapan orang duduk melingkar dan berjabat tangan berpasangan serentak tanpa lengan bersilangan. Berapa cara?</li><li>Buktikan banyak barisan <span class="math inline">\(1\le a_1\le a_2\le\dots\le a_n\)</span> dengan <span class="math inline">\(a_i\le i\)</span> adalah <span class="math inline">\(C_n\)</span>.</li><li>Berapa cara mengurung hasil kali 6 faktor?</li><li>Buktikan banyak triangulasi segi-<span class="math inline">\((n+2)\)</span> memenuhi rekurensi Catalan.</li><li>Gambarkan semua lintasan Dyck berukuran 3.</li><li>Tulis susunan kurung untuk lintasan kanan, kanan, atas, kanan, atas, atas.</li><li>Buktikan banyak lintasan Dyck berukuran <span class="math inline">\(n\)</span> yang menyentuh diagonal hanya di kedua ujungnya adalah <span class="math inline">\(C_{n-1}\)</span>.</li></ol></div>

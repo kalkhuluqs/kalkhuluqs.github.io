@@ -1,46 +1,90 @@
-<p class="intro">Persegi Latin muncul pada rancangan percobaan, jadwal pertandingan, kode, dan teka-teki sudoku. Pertanyaannya sederhana, tetapi sebagian jawabannya baru ditemukan pada abad ke-20.</p>
+<p class="intro">Persegi Latin muncul pada rancangan percobaan, jadwal pertandingan, kode, dan teka-teki sudoku. Bab ini membahas tiga bentuknya: persegi Latin yang terisi penuh, persegi panjang Latin yang baru terisi sebagian, dan persegi semilatin yang memuat lebih dari satu simbol di setiap petak.</p>
 <h2>Persegi Latin</h2>
-<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Persegi Latin)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Persegi Latin)</p>
 <p><b>Persegi Latin</b> orde <span class="math inline">\(n\)</span> adalah tabel <span class="math inline">\(n\times n\)</span> berisi <span class="math inline">\(n\)</span> simbol sehingga setiap simbol muncul tepat sekali pada setiap baris dan setiap kolom.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Buat persegi Latin orde <span class="math inline">\(n\)</span> untuk sebarang <span class="math inline">\(n\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Isi petak <span class="math inline">\((i,j)\)</span> dengan <span class="math inline">\(i+j\)</span> modulo <span class="math inline">\(n\)</span>. Pada baris atau kolom yang tetap, semua sisa muncul tepat sekali. ∎</p>
 </details>
 </div>
-<p>Banyak persegi Latin orde <span class="math inline">\(1\)</span> sampai <span class="math inline">\(5\)</span> berturut-turut <span class="math inline">\(1, 2, 12, 576, 161280\)</span>. Belum ada rumus praktis untuk orde umum.</p>
-<h2>Memperluas Persegi Panjang Latin</h2>
-<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (Persegi panjang Latin)</p>
+<p>Contoh itu tidak lain adalah tabel penjumlahan grup <span class="math inline">\(\mathbb Z_n\)</span>, dan gagasannya berlaku untuk grup apa pun.</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Tabel operasi grup)</p>
+<p>Tabel operasi (tabel Cayley) setiap grup hingga adalah persegi Latin.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada baris <span class="math inline">\(a\)</span>, simbol <span class="math inline">\(b\)</span> berada di kolom <span class="math inline">\(x\)</span> yang memenuhi <span class="math inline">\(ax=b\)</span>. Persamaan ini mempunyai tepat satu penyelesaian, yaitu <span class="math inline">\(x=a^{-1}b\)</span>. Untuk kolom <span class="math inline">\(a\)</span>, persamaan <span class="math inline">\(xa=b\)</span> diselesaikan oleh <span class="math inline">\(x=ba^{-1}\)</span> saja.</p>
+</div>
+<p>Sebaliknya tidak berlaku: mulai orde 5 ada persegi Latin yang bukan tabel grup.</p>
+<p>Untuk menghitung banyak persegi Latin, cukup dihitung yang bentuknya paling rapi. Persegi Latin bersimbol <span class="math inline">\(1,\dots,n\)</span> disebut <b>baku</b> jika baris pertama dan kolom pertamanya berurutan <span class="math inline">\(1,2,\dots,n\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p>
+<p>Jika <span class="math inline">\(L_n\)</span> banyak persegi Latin orde <span class="math inline">\(n\)</span> dan <span class="math inline">\(R_n\)</span> banyak yang baku, maka <span class="math inline">\(L_n=n!\,(n-1)!\,R_n\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap persegi Latin dapat dibawa ke bentuk baku dengan tepat satu cara: urutkan kolom menurut baris pertama, lalu urutkan baris kedua sampai ke-<span class="math inline">\(n\)</span> menurut kolom pertama. Membalik kedua langkah itu, yaitu mengacak kolom (<span class="math inline">\(n!\)</span> cara) lalu baris selain yang pertama (<span class="math inline">\((n-1)!\)</span> cara), memberi bijeksi. Jadi setiap persegi baku mewakili <span class="math inline">\(n!\,(n-1)!\)</span> persegi Latin.</p>
+</div>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(n\)</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td><span class="math inline">\(R_n\)</span></td><td>1</td><td>1</td><td>1</td><td>4</td><td>56</td><td>9408</td></tr><tr><td><span class="math inline">\(L_n\)</span></td><td>1</td><td>2</td><td>12</td><td>576</td><td>161280</td><td>812851200</td></tr></tbody></table></div>
+<p>Belum ada rumus praktis untuk orde umum.</p>
+<h2>Persegi Panjang Latin</h2>
+<div class="box def"><p class="lb" id="definisi-7-2">Definisi 7.2 (Persegi panjang Latin)</p>
 <p>Tabel <span class="math inline">\(r\times n\)</span> dengan <span class="math inline">\(r\le n\)</span> berisi <span class="math inline">\(n\)</span> simbol disebut <b>persegi panjang Latin</b> jika tidak ada simbol berulang pada baris maupun kolom.</p>
 </div>
-<p>Di Teori Graf sudah ditunjukkan bahwa persegi panjang seperti ini <a href="#tg-penjodohan/akibat-8-1">selalu dapat diperluas</a>. Dalam bahasa <a class="xr" href="#ko-hall" title="Kombinatorika, Bab 7: Sistem Wakil Berbeda">bab sebelumnya</a> alasannya demikian. Misalkan <span class="math inline">\(A_j\)</span> himpunan simbol yang belum ada di kolom <span class="math inline">\(j\)</span>. Setiap <span class="math inline">\(A_j\)</span> beranggota <span class="math inline">\(n-r\)</span>, dan setiap simbol termasuk dalam tepat <span class="math inline">\(n-r\)</span> himpunan, sehingga syarat Hall dipenuhi. Sebuah sistem wakil berbeda dari <span class="math inline">\(A_1,\dots,A_n\)</span> tidak lain adalah baris berikutnya.</p>
-<p>Karena pada setiap tahap biasanya tersedia banyak sistem wakil, kita bahkan memperoleh batas bawah banyak persegi Latin.</p>
-<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1</p>
+<p>Setiap barisnya memuat semua simbol. Pertanyaan pertama: apakah baris berikutnya selalu dapat ditambahkan?</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p>
+<p>Setiap persegi panjang Latin <span class="math inline">\(r\times n\)</span> dengan <span class="math inline">\(r&lt;n\)</span> dapat ditambah satu baris. Akibatnya, ia dapat dilengkapi menjadi persegi Latin orde <span class="math inline">\(n\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(A_j\)</span> himpunan simbol yang belum ada di kolom <span class="math inline">\(j\)</span>. Setiap <span class="math inline">\(A_j\)</span> beranggota <span class="math inline">\(n-r\)</span>. Setiap simbol sudah menempati <span class="math inline">\(r\)</span> kolom, sehingga termasuk dalam tepat <span class="math inline">\(n-r\)</span> himpunan. Maka <span class="math inline">\(k\)</span> himpunan memuat <span class="math inline">\(k(n-r)\)</span> keanggotaan, sedangkan satu simbol menampung paling banyak <span class="math inline">\(n-r\)</span> di antaranya, sehingga gabungannya beranggota sedikitnya <span class="math inline">\(k\)</span>. Menurut <a class="xr" href="#ko-hall/teorema-6-1" title="Teorema 6.1, Kombinatorika, Bab 6: Sistem Wakil Berbeda">Teorema 6.1</a> ada sistem wakil berbeda, dan sistem itulah baris berikutnya.</p>
+</div>
+<p>Dalam bahasa graf hal yang sama sudah dikenal pada <a href="#tg-penjodohan/akibat-8-1">Teori Graf</a>. Karena pada setiap tahap biasanya tersedia banyak sistem wakil, kita bahkan memperoleh batas bawah banyak persegi Latin.</p>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4</p>
 <p>Banyak persegi Latin orde <span class="math inline">\(n\)</span> sedikitnya <span class="math inline">\(n!\,(n-1)!\cdots2!\,1!\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Setelah <span class="math inline">\(r\)</span> baris terisi, setiap <span class="math inline">\(A_j\)</span> beranggota <span class="math inline">\(n-r\)</span>. Menurut <a href="#ko-hall">teorema Marshall Hall</a> ada sedikitnya <span class="math inline">\((n-r)!\)</span> pilihan baris berikutnya. Kalikan untuk <span class="math inline">\(r=0,1,\dots,n-1\)</span>.</p>
 </div>
+<p>Untuk dua baris, banyaknya dapat dihitung tepat dengan bilangan <a href="#md-pie/teorema-11-5">derangement</a>.</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5</p>
+<p>Banyak persegi panjang Latin <span class="math inline">\(2\times n\)</span> adalah <span class="math inline">\(n!\,D_n\)</span>, dengan <span class="math inline">\(D_n\)</span> banyak derangement dari <span class="math inline">\(n\)</span> unsur.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Baris pertama, sebuah permutasi <span class="math inline">\(\sigma\)</span>, dapat dipilih dengan <span class="math inline">\(n!\)</span> cara. Baris kedua <span class="math inline">\(\tau\)</span> sah tepat ketika <span class="math inline">\(\tau(j)\ne\sigma(j)\)</span> untuk setiap <span class="math inline">\(j\)</span>, yaitu ketika <span class="math inline">\(\tau\circ\sigma^{-1}\)</span> tidak mempunyai titik tetap. Jadi ada <span class="math inline">\(D_n\)</span> pilihan.</p>
+</div>
+<p>Bagaimana jika yang terisi hanya pojok kiri atas, yaitu <span class="math inline">\(r\)</span> baris dan <span class="math inline">\(s\)</span> kolom? Sekarang perluasan tidak selalu mungkin, dan Ryser menemukan syarat tepatnya.</p>
+<div class="box thm"><p class="lb" id="teorema-7-6">Teorema 7.6 (Ryser, 1951)</p>
+<p>Misalkan tabel <span class="math inline">\(r\times s\)</span>, dengan <span class="math inline">\(r,s\le n\)</span>, diisi simbol <span class="math inline">\(1,\dots,n\)</span> tanpa pengulangan pada baris maupun kolom. Tabel itu dapat dilengkapi menjadi persegi Latin orde <span class="math inline">\(n\)</span> jika dan hanya jika setiap simbol muncul sedikitnya <span class="math inline">\(r+s-n\)</span> kali di dalamnya.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <b>Syarat perlu.</b> Dalam persegi Latin yang lengkap, simbol <span class="math inline">\(i\)</span> muncul <span class="math inline">\(r\)</span> kali pada <span class="math inline">\(r\)</span> baris pertama. Paling banyak <span class="math inline">\(n-s\)</span> di antaranya berada di luar <span class="math inline">\(s\)</span> kolom pertama, sehingga sedikitnya <span class="math inline">\(r-(n-s)\)</span> berada di dalam tabel.</p>
+<p><b>Syarat cukup.</b> Jika <span class="math inline">\(s&lt;n\)</span>, buat graf bipartit antara <span class="math inline">\(r\)</span> baris dan <span class="math inline">\(n\)</span> simbol: baris dihubungkan dengan simbol yang belum ada di baris itu. Setiap baris berderajat <span class="math inline">\(n-s\)</span>. Simbol yang muncul <span class="math inline">\(m\)</span> kali berderajat <span class="math inline">\(r-m\)</span>, dan karena <span class="math inline">\(m\ge r+s-n\)</span>, derajat ini paling banyak <span class="math inline">\(n-s\)</span>. Menurut <a href="#tg-pewarnaan/teorema-7-6">teorema König</a>, sisi graf ini dapat diwarnai dengan <span class="math inline">\(n-s\)</span> warna. Setiap titik berderajat <span class="math inline">\(n-s\)</span> bertemu semua warna. Jadi satu kelas warna memberi setiap baris satu simbol baru yang berbeda-beda, dan memakai setiap simbol dengan <span class="math inline">\(m=r+s-n\)</span>. Tuliskan simbol-simbol itu sebagai kolom <span class="math inline">\(s+1\)</span>.</p>
+<p>Sekarang setiap simbol muncul sedikitnya <span class="math inline">\(r+(s+1)-n\)</span> kali, sehingga syaratnya bertahan. Ulangi sampai <span class="math inline">\(s=n\)</span>, lalu terapkan <a class="xr" href="#ko-persegi-latin/teorema-7-3" title="Teorema 7.3, Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">Teorema 7.3</a>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-7-2">Contoh 7.2</p>
+<p>Dapatkah tabel <span class="math inline">\(3\times3\)</span> berbaris <span class="math inline">\(123\)</span>, <span class="math inline">\(231\)</span>, <span class="math inline">\(312\)</span> dilengkapi menjadi persegi Latin orde 5? Bagaimana dengan orde 6?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(n=5\)</span>, setiap simbol harus muncul sedikitnya <span class="math inline">\(3+3-5=1\)</span> kali, padahal 4 dan 5 tidak muncul. Jadi tidak dapat. Untuk <span class="math inline">\(n=6\)</span> batasnya 0, sehingga dapat. ∎</p>
+</details>
+</div>
 <h2>Persegi Latin Ortogonal</h2>
 <p>Satu persegi Latin mengatur satu faktor percobaan. Untuk mengatur dua faktor sekaligus, diperlukan dua persegi yang tidak saling mengulang.</p>
-<div class="box def"><p class="lb" id="definisi-8-3">Definisi 8.3 (Ortogonal)</p>
+<div class="box def"><p class="lb" id="definisi-7-3">Definisi 7.3 (Ortogonal)</p>
 <p>Dua persegi Latin orde <span class="math inline">\(n\)</span> disebut <b>ortogonal</b> jika <span class="math inline">\(n^2\)</span> pasangan simbol pada petak yang bersesuaian semuanya berbeda.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/ko08-1.svg" alt="Dua persegi Latin ortogonal orde lima"><figcaption>Setiap pasangan huruf dan angka muncul tepat sekali.</figcaption></figure>
-<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2</p>
+<div class="box thm"><p class="lb" id="teorema-7-7">Teorema 7.7</p>
 <p>Untuk <span class="math inline">\(n\ge2\)</span>, paling banyak ada <span class="math inline">\(n-1\)</span> persegi Latin orde <span class="math inline">\(n\)</span> yang saling ortogonal.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Ganti nama simbol sehingga baris pertama setiap persegi adalah <span class="math inline">\(1,2,\dots,n\)</span>. Simbol pada petak <span class="math inline">\((2,1)\)</span> tidak boleh 1. Dua persegi tidak boleh mempunyai simbol sama <span class="math inline">\(a\)</span> di petak itu, sebab pasangan <span class="math inline">\((a,a)\)</span> sudah ada di baris pertama.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3</p>
+<div class="box thm"><p class="lb" id="teorema-7-8">Teorema 7.8</p>
 <p>Jika <span class="math inline">\(p\)</span> prima, ada <span class="math inline">\(p-1\)</span> persegi Latin orde <span class="math inline">\(p\)</span> yang saling ortogonal.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk <span class="math inline">\(a=1,\dots,p-1\)</span> ambil <span class="math inline">\(L_a(i,j)=ai+j\)</span> modulo <span class="math inline">\(p\)</span>. Setiap <span class="math inline">\(L_a\)</span> persegi Latin karena <span class="math inline">\(a\)</span> mempunyai invers. Untuk <span class="math inline">\(a\ne b\)</span>, sistem <span class="math inline">\(ai+j=u\)</span> dan <span class="math inline">\(bi+j=v\)</span> mempunyai tepat satu penyelesaian karena <span class="math inline">\(a-b\)</span> mempunyai invers.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Buktikan ada sepasang persegi Latin ortogonal untuk setiap <span class="math inline">\(n\)</span> ganjil.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Ambil <span class="math inline">\(i+j\)</span> dan <span class="math inline">\(2i+j\)</span> modulo <span class="math inline">\(n\)</span>. Keduanya Latin karena 2 mempunyai invers. Dari <span class="math inline">\(i+j=u\)</span> dan <span class="math inline">\(2i+j=v\)</span> diperoleh <span class="math inline">\(i=v-u\)</span> dan <span class="math inline">\(j=u-i\)</span>, jadi tunggal. ∎</p>
@@ -49,15 +93,50 @@
 <p>Euler menduga tidak ada pasangan ortogonal untuk <span class="math inline">\(n=6,10,14,\dots\)</span>. Untuk <span class="math inline">\(n=6\)</span> dugaan itu benar (Tarry, 1901), tetapi Bose, Shrikhande, dan Parker (1960) membuktikan bahwa pasangan ortogonal ada untuk semua <span class="math inline">\(n\ge3\)</span> kecuali <span class="math inline">\(n=6\)</span>.</p>
 <h2>Persegi Ajaib</h2>
 <p>Ortogonalitas juga menghasilkan benda yang jauh lebih tua daripada persegi Latin.</p>
-<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Dari persegi Latin ortogonal <span class="math inline">\(A,B\)</span> orde <span class="math inline">\(n\)</span> bersimbol <span class="math inline">\(0,\dots,n-1\)</span>, bentuk <span class="math inline">\(M=nA+B+1\)</span>. Apa sifatnya?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Karena ortogonal, entri <span class="math inline">\(M\)</span> adalah <span class="math inline">\(1,\dots,n^2\)</span> masing-masing sekali. Karena Latin, setiap baris dan kolom berjumlah <span class="math inline">\(n(n^2+1)/2\)</span>. Jika kedua diagonalnya juga berjumlah demikian, <span class="math inline">\(M\)</span> persegi ajaib. ∎</p>
 </details>
 </div>
-<p>Persegi Latin mengatur simbol pada baris dan kolom. <a class="xr" href="#ko-steiner" title="Kombinatorika, Bab 9: Sistem Tripel Steiner">Bab berikutnya</a> mengatur titik ke dalam blok bertiga, dengan syarat keseimbangan yang lebih ketat lagi.</p>
+<h2>Persegi Semilatin</h2>
+<p>Sejauh ini setiap petak memuat satu simbol. Pada percobaan lapangan, satu petak lahan sering dibagi lagi menjadi beberapa bagian kecil, sehingga satu petak menampung beberapa perlakuan.</p>
+<div class="box def"><p class="lb" id="definisi-7-4">Definisi 7.4 (Persegi semilatin)</p>
+<p><b>Persegi semilatin</b> <span class="math inline">\((n\times n)/k\)</span> adalah tabel <span class="math inline">\(n\times n\)</span> yang setiap petaknya memuat <span class="math inline">\(k\)</span> simbol dari <span class="math inline">\(nk\)</span> simbol, sehingga setiap simbol muncul tepat sekali pada setiap baris dan setiap kolom.</p>
+</div>
+<p>Untuk <span class="math inline">\(k=1\)</span> diperoleh persegi Latin. Ada dua cara mudah untuk membuat yang lebih besar.</p>
+<ul><li><b>Penggandaan:</b> ganti setiap simbol pada persegi Latin dengan <span class="math inline">\(k\)</span> simbol sekaligus.</li><li><b>Penumpukan:</b> tumpuk <span class="math inline">\(k\)</span> persegi Latin orde <span class="math inline">\(n\)</span> yang himpunan simbolnya saling lepas. Jika persegi-persegi itu saling ortogonal, hasilnya disebut <b>persegi Trojan</b>.</li></ul>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kosemi-1.svg" alt="Persegi Trojan tiga kali tiga dengan dua simbol pada setiap petak"><figcaption>Dua persegi Latin ortogonal ditumpuk, sehingga sebuah huruf dan sebuah angka berbagi petak.</figcaption></figure>
+<p>Mutu kedua cara itu berbeda. Pada penggandaan, dua simbol kembar selalu bertemu, yaitu sebanyak <span class="math inline">\(n\)</span> kali. Percobaan yang adil menghendaki pasangan simbol bertemu sejarang mungkin, dan untuk itu persegi Trojan terbukti optimal (Bailey).</p>
+<div class="box def"><p class="lb" id="definisi-7-5">Definisi 7.5 (SOMA)</p>
+<p>Persegi semilatin <span class="math inline">\((n\times n)/k\)</span> yang setiap dua simbolnya berada sepetak paling banyak sekali disebut <b>SOMA</b><span class="math inline">\((k,n)\)</span>, singkatan dari <i>simple orthogonal multi-array</i>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-9">Teorema 7.9</p>
+<p>Jika ada SOMA<span class="math inline">\((k,n)\)</span> dengan <span class="math inline">\(n\ge2\)</span>, maka <span class="math inline">\(k\le n-1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil <span class="math inline">\(k\)</span> simbol pada petak <span class="math inline">\((1,1)\)</span>. Masing-masing muncul sekali di baris kedua, tetapi tidak di kolom pertama. Dua di antaranya tidak boleh sepetak lagi. Jadi mereka menempati <span class="math inline">\(k\)</span> petak berbeda di antara <span class="math inline">\(n-1\)</span> petak yang tersisa.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-7-10">Teorema 7.10</p>
+<p>Tumpukan <span class="math inline">\(k\)</span> persegi Latin orde <span class="math inline">\(n\)</span> yang saling ortogonal, dengan simbol saling lepas, adalah SOMA<span class="math inline">\((k,n)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dua simbol dari persegi yang sama tidak pernah sepetak. Dua simbol dari persegi yang berbeda sepetak tepat sekali, karena kedua persegi itu ortogonal.</p>
+</div>
+<p>Dengan demikian <a class="xr" href="#ko-persegi-latin/teorema-7-7" title="Teorema 7.7, Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">Teorema 7.7</a> adalah kasus khusus <a class="xr" href="#ko-persegi-latin/teorema-7-9" title="Teorema 7.9, Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">Teorema 7.9</a>, dan untuk <span class="math inline">\(p\)</span> prima <a class="xr" href="#ko-persegi-latin/teorema-7-8" title="Teorema 7.8, Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">Teorema 7.8</a> memberikan SOMA<span class="math inline">\((p-1,p)\)</span>. Pengertian SOMA lebih luas daripada tumpukan persegi ortogonal: untuk <span class="math inline">\(n=6\)</span> tidak ada dua persegi Latin ortogonal, tetapi SOMA<span class="math inline">\((2,6)\)</span> dan SOMA<span class="math inline">\((3,6)\)</span> ada.</p>
+<div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
+<p>Berikan sebuah SOMA<span class="math inline">\((2,4)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tumpuk dua persegi Latin ortogonal orde 4, satu berhuruf dan satu berangka:
+<span class="math display">\[\begin{array}{|c|c|c|c|}\hline A1&amp;B2&amp;C3&amp;D4\\\hline B3&amp;A4&amp;D1&amp;C2\\\hline C4&amp;D3&amp;A2&amp;B1\\\hline D2&amp;C1&amp;B4&amp;A3\\\hline\end{array}\]</span>
+Setiap huruf bertemu setiap angka tepat sekali, sedangkan dua huruf atau dua angka tidak pernah sepetak. ∎</p>
+</details>
+</div>
+<p>Petak-petak persegi semilatin dapat dipandang sebagai blok, yaitu kelompok simbol. Syarat SOMA berbunyi: setiap pasang simbol berada bersama dalam paling banyak satu blok. <a class="xr" href="#ko-rancangan" title="Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Bab berikutnya</a> menuntut keseimbangan penuh, yaitu setiap pasang berada bersama dalam blok yang sama banyaknya.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
-<div class="box soal"><p class="lb">Soal 1–10: Persegi Latin</p><ol start="1"><li>Tulis tabel operasi grup Klein dan periksa bahwa ia persegi Latin.</li><li>Buktikan tabel Cayley setiap grup hingga adalah persegi Latin.</li><li>Berikan persegi Latin orde 5 yang bukan tabel Cayley suatu grup.</li><li>Buktikan banyak persegi Latin orde 3 adalah 12.</li><li>Berapa persegi Latin orde 4 yang baris pertama dan kolom pertamanya berurutan <span class="math inline">\(1,2,3,4\)</span>?</li><li>Gunakan soal sebelumnya untuk memperoleh banyak seluruh persegi Latin orde 4.</li><li>Berapa persegi panjang Latin <span class="math inline">\(2\times n\)</span> dengan baris pertama <span class="math inline">\(1,2,\dots,n\)</span>?</li><li>Ada berapa cara memperluas persegi panjang berbaris <span class="math inline">\(1234\)</span> dan <span class="math inline">\(2143\)</span> menjadi persegi Latin?</li><li>Buktikan persegi panjang Latin <span class="math inline">\(r\times n\)</span> dapat ditambah satu baris dengan sedikitnya <span class="math inline">\((n-r)!\)</span> cara.</li><li>Berikan tabel <span class="math inline">\(2\times2\)</span> terisi sebagian tanpa pengulangan yang tidak dapat dilengkapi menjadi persegi Latin.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 11–17: Transversal dan Keortogonalan</p><ol start="11"><li>Buktikan persegi Latin simetris berorde ganjil memuat setiap simbol tepat sekali pada diagonal.</li><li>Transversal adalah <span class="math inline">\(n\)</span> petak berbeda baris, kolom, dan simbol. Buktikan tabel <span class="math inline">\(i+j\)</span> modulo <span class="math inline">\(n\)</span> genap tidak mempunyai transversal.</li><li>Tunjukkan tabel <span class="math inline">\(i+j\)</span> modulo <span class="math inline">\(n\)</span> ganjil mempunyai transversal.</li><li>Buktikan persegi Latin mempunyai pasangan ortogonal jika dan hanya jika terurai menjadi <span class="math inline">\(n\)</span> transversal saling lepas.</li><li>Buktikan tidak ada pasangan persegi Latin ortogonal orde 2.</li><li>Buatlah dua persegi Latin ortogonal orde 3.</li><li>Buatlah tiga persegi Latin orde 4 yang saling ortogonal dengan lapangan berunsur 4.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 18–22: Penerapan</p><ol start="18"><li>Susun As, Raja, Ratu, dan Jack dari 4 corak pada tabel <span class="math inline">\(4\times4\)</span> sehingga tiap baris dan kolom memuat semua pangkat dan corak.</li><li>Dua tim masing-masing 4 pemain bertanding 4 ronde pada 4 meja; setiap pasangan lawan bertemu sekali dan setiap pemain memakai tiap meja sekali. Susun jadwalnya.</li><li>Buat persegi ajaib orde 3 dari dua persegi Latin ortogonal.</li><li>Tunjukkan bahwa isian <span class="math inline">\(3i+\lfloor i/3\rfloor+j\)</span> modulo 9, untuk <span class="math inline">\(i,j=0,\dots,8\)</span>, menghasilkan kisi sudoku.</li><li>Delapan tim mengikuti liga setengah kompetisi. Susun jadwal 7 ronde dengan persegi Latin simetris.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 1–10: Persegi Latin</p><ol start="1"><li>Tulis tabel operasi grup Klein dan periksa bahwa ia persegi Latin.</li><li>Buktikan bahwa menukar dua baris, dua kolom, atau dua simbol pada persegi Latin menghasilkan persegi Latin lagi.</li><li>Berikan persegi Latin orde 5 yang bukan tabel Cayley suatu grup.</li><li>Buktikan banyak persegi Latin orde 3 adalah 12.</li><li>Berapa persegi Latin orde 4 yang baris pertama dan kolom pertamanya berurutan <span class="math inline">\(1,2,3,4\)</span>?</li><li>Gunakan soal sebelumnya untuk memperoleh banyak seluruh persegi Latin orde 4.</li><li>Hitung banyak persegi panjang Latin <span class="math inline">\(3\times4\)</span> yang baris pertamanya <span class="math inline">\(1,2,3,4\)</span>.</li><li>Ada berapa cara memperluas persegi panjang berbaris <span class="math inline">\(1234\)</span> dan <span class="math inline">\(2143\)</span> menjadi persegi Latin?</li><li>Buktikan banyak persegi panjang Latin <span class="math inline">\((n-1)\times n\)</span> sama dengan banyak persegi Latin orde <span class="math inline">\(n\)</span>.</li><li>Berikan tabel <span class="math inline">\(2\times2\)</span> terisi sebagian tanpa pengulangan yang tidak dapat dilengkapi menjadi persegi Latin.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–13: Melengkapi Persegi Panjang</p><ol start="11"><li>Untuk <span class="math inline">\(n\)</span> berapa saja tabel <span class="math inline">\(3\times3\)</span> berbaris <span class="math inline">\(123\)</span>, <span class="math inline">\(231\)</span>, <span class="math inline">\(312\)</span> dapat dilengkapi menjadi persegi Latin orde <span class="math inline">\(n\)</span>?</li><li>Dapatkah tabel <span class="math inline">\(2\times3\)</span> berbaris <span class="math inline">\(123\)</span>, <span class="math inline">\(214\)</span> dilengkapi menjadi persegi Latin orde 4? Jika dapat, lengkapilah.</li><li>Buktikan dari teorema Ryser bahwa persegi Latin orde <span class="math inline">\(r\)</span> dapat diperluas menjadi persegi Latin orde <span class="math inline">\(n\)</span> jika <span class="math inline">\(n\ge2r\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–20: Transversal dan Keortogonalan</p><ol start="14"><li>Buktikan persegi Latin simetris berorde ganjil memuat setiap simbol tepat sekali pada diagonal.</li><li>Transversal adalah <span class="math inline">\(n\)</span> petak berbeda baris, kolom, dan simbol. Buktikan tabel <span class="math inline">\(i+j\)</span> modulo <span class="math inline">\(n\)</span> genap tidak mempunyai transversal.</li><li>Tunjukkan tabel <span class="math inline">\(i+j\)</span> modulo <span class="math inline">\(n\)</span> ganjil mempunyai transversal.</li><li>Buktikan persegi Latin mempunyai pasangan ortogonal jika dan hanya jika terurai menjadi <span class="math inline">\(n\)</span> transversal saling lepas.</li><li>Buktikan tidak ada pasangan persegi Latin ortogonal orde 2.</li><li>Buatlah dua persegi Latin ortogonal orde 3.</li><li>Buatlah tiga persegi Latin orde 4 yang saling ortogonal dengan lapangan berunsur 4.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 21–25: Penerapan</p><ol start="21"><li>Susun As, Raja, Ratu, dan Jack dari 4 corak pada tabel <span class="math inline">\(4\times4\)</span> sehingga tiap baris dan kolom memuat semua pangkat dan corak.</li><li>Dua tim masing-masing 4 pemain bertanding 4 ronde pada 4 meja; setiap pasangan lawan bertemu sekali dan setiap pemain memakai tiap meja sekali. Susun jadwalnya.</li><li>Buat persegi ajaib orde 3 dari dua persegi Latin ortogonal.</li><li>Tunjukkan bahwa isian <span class="math inline">\(3i+\lfloor i/3\rfloor+j\)</span> modulo 9, untuk <span class="math inline">\(i,j=0,\dots,8\)</span>, menghasilkan kisi sudoku.</li><li>Delapan tim mengikuti liga setengah kompetisi. Susun jadwal 7 ronde dengan persegi Latin simetris.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 26–31: Persegi Semilatin</p><ol start="26"><li>Buktikan bahwa pada persegi semilatin <span class="math inline">\((n\times n)/k\)</span> setiap simbol muncul <span class="math inline">\(n\)</span> kali, dan dua simbol sepetak paling banyak <span class="math inline">\(n\)</span> kali.</li><li>Buat persegi semilatin <span class="math inline">\((3\times3)/2\)</span> dengan penggandaan, lalu bandingkan banyaknya pertemuan pasangan simbol dengan persegi Trojan.</li><li>Buktikan secara langsung bahwa SOMA<span class="math inline">\((2,2)\)</span> tidak ada.</li><li>Pada SOMA<span class="math inline">\((k,n)\)</span>, buktikan setiap simbol tidak pernah sepetak dengan tepat <span class="math inline">\(n-1\)</span> simbol lain.</li><li>Susun persegi Trojan <span class="math inline">\((5\times5)/2\)</span> dari <span class="math inline">\(i+j\)</span> dan <span class="math inline">\(2i+j\)</span> modulo 5.</li><li>Enam pupuk diuji pada lahan <span class="math inline">\(3\times3\)</span> yang setiap petaknya dibagi dua. Rancang percobaannya sehingga setiap pupuk muncul sekali di tiap baris dan kolom dan dua pupuk sepetak paling banyak sekali.</li></ol></div>

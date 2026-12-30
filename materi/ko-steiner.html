@@ -1,9 +1,9 @@
-<p class="intro">Pada <a class="xr" href="#ko-dua-cara" title="Kombinatorika, Bab 2: Prinsip Fubini">bab Prinsip Fubini</a> kita bertanya apakah 7 pemain dapat dibagi ke dalam regu bertiga sehingga setiap dua pemain seregu tepat sekali. Hitungan memberi 7 regu, tetapi tidak membuktikan susunannya ada. Sistem tripel Steiner menjawab pertanyaan ini untuk sebarang banyak pemain.</p>
+<p class="intro">Pada <a class="xr" href="#ko-dua-cara" title="Kombinatorika, Bab 2: Prinsip Fubini">bab Prinsip Fubini</a> kita bertanya apakah 7 pemain dapat dibagi ke dalam regu bertiga sehingga setiap dua pemain seregu tepat sekali. Susunan seperti itu adalah BIBD dengan <span class="math inline">\(k=3\)</span> dan <span class="math inline">\(\lambda=1\)</span>. Sistem tripel Steiner menjawab secara tuntas untuk berapa banyak pemain susunannya ada.</p>
 <h2>Definisi dan Contoh</h2>
 <div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Sistem tripel Steiner)</p>
 <p><b>Sistem tripel Steiner</b> berorde <span class="math inline">\(v\)</span>, ditulis STS<span class="math inline">\((v)\)</span>, adalah himpunan <span class="math inline">\(v\)</span> titik bersama sekumpulan blok beranggota 3 sehingga setiap dua titik berbeda termuat bersama dalam tepat satu blok.</p>
 </div>
-<p>Sistem paling kecil yang menarik adalah STS(3), yang hanya mempunyai satu blok.</p>
+<p>Untuk <span class="math inline">\(v&gt;3\)</span>, STS<span class="math inline">\((v)\)</span> tidak lain adalah BIBD<span class="math inline">\((v,3,1)\)</span>. Sistem paling kecil yang menarik adalah STS(3), yang hanya mempunyai satu blok.</p>
 <div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
 <p>Periksa bahwa blok <span class="math inline">\(124,235,346,457,561,672,713\)</span> membentuk STS(7) pada titik <span class="math inline">\(1,\dots,7\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -62,7 +62,7 @@
 </div>
 <p>Jadi dari STS(3) diperoleh STS(7), lalu STS(15), STS(31), dan seterusnya.</p>
 <h2>Sistem Siklik</h2>
-<p>Contoh STS(7) di atas diperoleh dengan menggeser satu blok. Sistem pada <span class="math inline">\(\mathbb Z_v\)</span> yang kumpulan bloknya tertutup terhadap <span class="math inline">\(x\mapsto x+1\)</span> disebut <b>siklik</b>. Untuk membangunnya cukup dicari beberapa blok dasar yang selisih-selisihnya meliputi setiap sisa tak nol tepat sekali.</p>
+<p>Contoh STS(7) di atas diperoleh dengan menggeser satu blok. Sistem pada <span class="math inline">\(\mathbb Z_v\)</span> yang kumpulan bloknya tertutup terhadap <span class="math inline">\(x\mapsto x+1\)</span> disebut <b>siklik</b>. Untuk membangunnya cukup dicari beberapa blok dasar yang selisih-selisihnya meliputi setiap sisa tak nol tepat sekali. Ini memperluas <a class="xr" href="#ko-rancangan/teorema-8-7" title="Teorema 8.7, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Teorema 8.7</a> dari satu blok dasar menjadi beberapa.</p>
 <div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
 <p>Tunjukkan bahwa <span class="math inline">\(\{0,1,4\}\)</span> dan <span class="math inline">\(\{0,2,7\}\)</span> menghasilkan STS(13).</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -70,10 +70,10 @@
 </details>
 </div>
 <h2>Masalah Siswi Kirkman</h2>
-<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Sistem terurai)</p>
-<p>STS disebut <b>terurai</b> jika blok-bloknya dapat dibagi ke dalam kelas-kelas, dan setiap kelas memuat setiap titik tepat sekali. Sistem seperti ini disebut <b>sistem tripel Kirkman</b>.</p>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Sistem tripel Kirkman)</p>
+<p>STS yang terurai dalam arti <a class="xr" href="#ko-rancangan/definisi-8-6" title="Definisi 8.6, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Definisi 8.6</a> disebut <b>sistem tripel Kirkman</b>.</p>
 </div>
-<p>Karena satu kelas berisi <span class="math inline">\(v/3\)</span> blok, syarat perlunya <span class="math inline">\(v\equiv3\pmod6\)</span>. Ray-Chaudhuri dan Wilson (1971) membuktikan bahwa syarat itu juga cukup. STS(9) terurai menjadi 4 kelas.</p>
+<p>Karena satu kelas berisi <span class="math inline">\(v/3\)</span> blok, syarat perlunya <span class="math inline">\(v\equiv3\pmod6\)</span>. Ray-Chaudhuri dan Wilson (1971) membuktikan bahwa syarat itu juga cukup. STS(9) terurai menjadi 4 kelas, dan sekaligus merupakan bidang afin orde 3.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/ko09-2.svg" alt="Empat kelas paralel sistem tripel Steiner berorde 9"><figcaption>Sembilan titik tersusun tiga kali tiga; setiap panel memuat tiga blok yang saling lepas.</figcaption></figure>
 <p>Pada 1850 Kirkman mengajukan soal ini: 15 siswi berjalan dalam 5 baris bertiga selama 7 hari, dan tidak ada dua siswi yang sebaris lebih dari sekali. Salah satu jawabannya, dengan siswi bernomor 1 sampai 15, adalah sebagai berikut.</p>
 <ul><li>Hari 1: 1 2 9 · 3 4 6 · 5 10 14 · 7 13 15 · 8 11 12</li><li>Hari 2: 1 3 10 · 2 12 13 · 4 5 7 · 6 11 15 · 8 9 14</li><li>Hari 3: 1 4 11 · 2 10 15 · 3 13 14 · 5 6 8 · 7 9 12</li><li>Hari 4: 1 5 12 · 2 6 7 · 3 9 11 · 4 14 15 · 8 10 13</li><li>Hari 5: 1 6 13 · 2 11 14 · 3 7 8 · 4 10 12 · 5 9 15</li><li>Hari 6: 1 7 14 · 2 4 8 · 3 12 15 · 5 11 13 · 6 9 10</li><li>Hari 7: 1 8 15 · 2 3 5 · 4 9 13 · 6 12 14 · 7 10 11</li></ul>

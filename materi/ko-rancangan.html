@@ -1,0 +1,158 @@
+<p class="intro">Dalam percobaan, satu blok sering terlalu kecil untuk menampung semua perlakuan: sebuah oven hanya muat tiga loyang, seorang pencicip hanya sanggup menilai empat sampel. Rancangan blok tak lengkap seimbang mengatur perlakuan ke dalam blok-blok kecil sehingga setiap pasang perlakuan tetap dibandingkan sama sering.</p>
+<h2>Rancangan Blok</h2>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Rancangan blok)</p>
+<p><b>Rancangan blok</b> terdiri atas himpunan <span class="math inline">\(v\)</span> titik (perlakuan) dan <span class="math inline">\(b\)</span> subhimpunannya yang disebut <b>blok</b>. Rancangan itu disebut <b>lengkap</b> jika setiap blok memuat semua titik, dan <b>tak lengkap</b> jika tidak. <b>Matriks insidensinya</b> adalah matriks <span class="math inline">\(N\)</span> berukuran <span class="math inline">\(v\times b\)</span> dengan entri 1 jika titik pada baris itu termuat dalam blok pada kolom itu, dan 0 jika tidak.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (BIBD)</p>
+<p><b>Rancangan blok tak lengkap seimbang</b> (<i>balanced incomplete block design</i>, BIBD) dengan parameter <span class="math inline">\((v,b,r,k,\lambda)\)</span> adalah rancangan blok yang setiap bloknya memuat <span class="math inline">\(k\)</span> titik dengan <span class="math inline">\(2\le k&lt;v\)</span>, setiap titik berada dalam <span class="math inline">\(r\)</span> blok, dan setiap dua titik berbeda berada bersama dalam <span class="math inline">\(\lambda\ge1\)</span> blok. Karena <span class="math inline">\(r\)</span> dan <span class="math inline">\(b\)</span> ditentukan oleh yang lain, sering cukup ditulis BIBD<span class="math inline">\((v,k,\lambda)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Periksa bahwa semua subhimpunan 3 unsur dari <span class="math inline">\(\{1,2,3,4\}\)</span> membentuk BIBD.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ada <span class="math inline">\(b=4\)</span> blok dengan <span class="math inline">\(k=3\)</span>. Setiap titik berada dalam <span class="math inline">\(r=3\)</span> blok, dan setiap pasang titik dalam <span class="math inline">\(\lambda=2\)</span> blok. ∎</p>
+</details>
+</div>
+<p>Secara umum, semua subhimpunan <span class="math inline">\(k\)</span> unsur dari <span class="math inline">\(v\)</span> titik, dengan <span class="math inline">\(2\le k&lt;v\)</span>, membentuk BIBD dengan <span class="math inline">\(b=\binom vk\)</span>, <span class="math inline">\(r=\binom{v-1}{k-1}\)</span>, dan <span class="math inline">\(\lambda=\binom{v-2}{k-2}\)</span>. Rancangan seperti ini cepat sekali menjadi besar. Yang dicari adalah rancangan dengan blok sesedikit mungkin.</p>
+<h2>Hubungan Antarparameter</h2>
+<p>Pada <a class="xr" href="#ko-dua-cara" title="Kombinatorika, Bab 2: Prinsip Fubini">bab Prinsip Fubini</a> sudah dibuktikan <a class="xr" href="#ko-dua-cara/teorema-2-2" title="Teorema 2.2, Kombinatorika, Bab 2: Prinsip Fubini">Teorema 2.2</a>, yaitu <span class="math inline">\(vr=bk\)</span> dan <span class="math inline">\(r(k-1)=\lambda(v-1)\)</span>. Jadi parameter tidak dapat dipilih sebebasnya.</p>
+<div class="box thm"><p class="lb" id="akibat-8-1">Akibat 8.1</p>
+<p>Pada setiap BIBD berlaku
+<span class="math display">\[r=\frac{\lambda(v-1)}{k-1},\qquad b=\frac{\lambda v(v-1)}{k(k-1)},\]</span>
+sehingga kedua ruas kanan harus bulat, dan <span class="math inline">\(r&gt;\lambda\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Rumus <span class="math inline">\(r\)</span> diperoleh dari persamaan kedua, lalu <span class="math inline">\(b=vr/k\)</span>. Karena <span class="math inline">\(k&lt;v\)</span>, berlaku <span class="math inline">\(r/\lambda=(v-1)/(k-1)&gt;1\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Adakah BIBD<span class="math inline">\((8,3,1)\)</span>? Bagaimana dengan BIBD<span class="math inline">\((7,3,1)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(v=8\)</span>, <span class="math inline">\(r=7/2\)</span> tidak bulat, sehingga tidak ada. Untuk <span class="math inline">\(v=7\)</span>, <span class="math inline">\(r=3\)</span> dan <span class="math inline">\(b=7\)</span>. Rancangan ini ada, yaitu bidang Fano dengan blok <span class="math inline">\(124,235,346,457,561,672,713\)</span>. ∎</p>
+</details>
+</div>
+<h2>Matriks Insidensi</h2>
+<p>Keseimbangan sebuah rancangan dapat ditulis sebagai satu persamaan matriks, sehingga aljabar linear dapat dipakai. Di sini <span class="math inline">\(I\)</span> matriks identitas dan <span class="math inline">\(J\)</span> matriks yang semua entrinya 1.</p>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1</p>
+<p>Matriks insidensi BIBD memenuhi <span class="math inline">\(NN^T=(r-\lambda)I+\lambda J\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Entri <span class="math inline">\((p,q)\)</span> dari <span class="math inline">\(NN^T\)</span> adalah banyak blok yang memuat <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span>. Nilainya <span class="math inline">\(r\)</span> jika <span class="math inline">\(p=q\)</span> dan <span class="math inline">\(\lambda\)</span> jika <span class="math inline">\(p\ne q\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/kobibd-1.svg" alt="Matriks insidensi bidang Fano berukuran tujuh kali tujuh"><figcaption>Setiap baris dan kolom memuat tiga petak gelap, dan dua baris selalu bertemu di tepat satu kolom.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (Ketaksamaan Fisher)</p>
+<p>Pada setiap BIBD berlaku <span class="math inline">\(b\ge v\)</span>, sehingga juga <span class="math inline">\(r\ge k\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Matriks <span class="math inline">\((r-\lambda)I+\lambda J\)</span> mempunyai nilai eigen <span class="math inline">\(r-\lambda\)</span> pada vektor-vektor yang jumlah entrinya nol (ruang berdimensi <span class="math inline">\(v-1\)</span>), dan <span class="math inline">\(r-\lambda+\lambda v=rk\)</span> pada vektor <span class="math inline">\((1,\dots,1)^T\)</span>. Karena <span class="math inline">\(r&gt;\lambda\)</span>, semua nilai eigen itu tidak nol, sehingga <span class="math inline">\(NN^T\)</span> dapat dibalik. Maka <span class="math inline">\(v=\operatorname{rank}(NN^T)\le\operatorname{rank}N\le b\)</span>. Ketaksamaan <span class="math inline">\(r\ge k\)</span> mengikuti dari <span class="math inline">\(vr=bk\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<p>Adakah BIBD<span class="math inline">\((21,15,7)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di sini <span class="math inline">\(r=7\cdot20/14=10\)</span> dan <span class="math inline">\(b=21\cdot10/15=14\)</span>. Keduanya bulat, tetapi <span class="math inline">\(b&lt;v\)</span>, sehingga menurut Fisher rancangan itu tidak ada. ∎</p>
+</details>
+</div>
+<h2>Rancangan Simetris</h2>
+<div class="box def"><p class="lb" id="definisi-8-3">Definisi 8.3 (Rancangan simetris)</p>
+<p>BIBD disebut <b>simetris</b> jika <span class="math inline">\(b=v\)</span>, atau setara dengan itu, <span class="math inline">\(r=k\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3</p>
+<p>Pada BIBD simetris, setiap dua blok berbeda beririsan pada tepat <span class="math inline">\(\lambda\)</span> titik.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Sekarang <span class="math inline">\(N\)</span> matriks persegi, dan menurut bukti <a class="xr" href="#ko-rancangan/teorema-8-2" title="Teorema 8.2, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Teorema 8.2</a> dapat dibalik. Karena setiap baris dan kolomnya memuat <span class="math inline">\(k\)</span> angka 1, berlaku <span class="math inline">\(NJ=JN=kJ\)</span>. Akibatnya <span class="math inline">\(N^{-1}JN=J\)</span>, sehingga
+<span class="math display">\[\begin{aligned}N^TN&amp;=N^{-1}(NN^T)N\\&amp;=N^{-1}\big((k-\lambda)I+\lambda J\big)N\\&amp;=(k-\lambda)I+\lambda J.\end{aligned}\]</span>
+Entri <span class="math inline">\((B,C)\)</span> dari <span class="math inline">\(N^TN\)</span> adalah <span class="math inline">\(\lvert B\cap C\rvert\)</span>, sehingga nilainya <span class="math inline">\(\lambda\)</span> jika <span class="math inline">\(B\ne C\)</span>.</p>
+</div>
+<p>Jadi pada rancangan simetris peran titik dan blok dapat dipertukarkan: <span class="math inline">\(N^T\)</span> juga matriks insidensi BIBD dengan parameter yang sama, yang disebut <b>dual</b>.</p>
+<p>Parameter yang bulat belum tentu dapat diwujudkan. Determinan matriks insidensi memberi syarat tambahan.</p>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4</p>
+<p>Jika ada BIBD simetris<span class="math inline">\((v,k,\lambda)\)</span> dengan <span class="math inline">\(v\)</span> genap, maka <span class="math inline">\(k-\lambda\)</span> bilangan kuadrat.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Nilai eigen pada bukti <a class="xr" href="#ko-rancangan/teorema-8-2" title="Teorema 8.2, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Teorema 8.2</a> memberi <span class="math inline">\((\det N)^2=\det(NN^T)=k^2(k-\lambda)^{v-1}\)</span>. Ruas kiri bilangan kuadrat, sehingga <span class="math inline">\((k-\lambda)^{v-1}\)</span> juga. Karena <span class="math inline">\(v-1\)</span> ganjil, setiap faktor prima <span class="math inline">\(k-\lambda\)</span> berpangkat genap.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
+<p>Adakah BIBD simetris<span class="math inline">\((22,7,2)\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Syarat <span class="math inline">\(\lambda(v-1)=k(k-1)\)</span> dipenuhi, sebab <span class="math inline">\(2\cdot21=7\cdot6\)</span>. Namun <span class="math inline">\(v\)</span> genap dan <span class="math inline">\(k-\lambda=5\)</span> bukan kuadrat, sehingga tidak ada. ∎</p>
+</details>
+</div>
+<p>Untuk <span class="math inline">\(v\)</span> ganjil, teorema Bruck–Ryser–Chowla mensyaratkan persamaan <span class="math inline">\(x^2=(k-\lambda)y^2+(-1)^{(v-1)/2}\lambda z^2\)</span> mempunyai penyelesaian bulat yang tidak semuanya nol. Buktinya ada pada van Lint dan Wilson, <i>A Course in Combinatorics</i>, bab tentang rancangan.</p>
+<h2>Rancangan Baru dari Rancangan Lama</h2>
+<div class="box thm"><p class="lb" id="teorema-8-5">Teorema 8.5 (Rancangan komplemen)</p>
+<p>Komplemen blok-blok BIBD<span class="math inline">\((v,b,r,k,\lambda)\)</span> dengan <span class="math inline">\(k\le v-2\)</span> membentuk BIBD<span class="math inline">\((v,\,b,\,b-r,\,v-k,\,b-2r+\lambda)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap blok komplemen memuat <span class="math inline">\(v-k\ge2\)</span> titik, dan setiap titik berada dalam <span class="math inline">\(b-r\)</span> di antaranya. Banyak blok semula yang memuat <span class="math inline">\(p\)</span> atau <span class="math inline">\(q\)</span> adalah <span class="math inline">\(2r-\lambda\)</span>, sehingga yang tidak memuat keduanya ada <span class="math inline">\(\lambda'=b-2r+\lambda\)</span>. Nilai ini positif, sebab hitungan dua cara seperti pada <a class="xr" href="#ko-dua-cara/teorema-2-2" title="Teorema 2.2, Kombinatorika, Bab 2: Prinsip Fubini">Teorema 2.2</a> memberi <span class="math inline">\(\lambda'(v-1)=(b-r)(v-k-1)&gt;0\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-6">Teorema 8.6 (Rancangan turunan dan residu)</p>
+<p>Misalkan <span class="math inline">\(B_0\)</span> sebuah blok pada BIBD simetris<span class="math inline">\((v,k,\lambda)\)</span>.</p>
+<ol><li>Jika <span class="math inline">\(\lambda\ge2\)</span>, himpunan-himpunan <span class="math inline">\(B\cap B_0\)</span> dengan <span class="math inline">\(B\ne B_0\)</span> membentuk BIBD<span class="math inline">\((k,\,v-1,\,k-1,\,\lambda,\,\lambda-1)\)</span> pada titik-titik <span class="math inline">\(B_0\)</span>.</li><li>Jika <span class="math inline">\(k-\lambda\ge2\)</span>, himpunan-himpunan <span class="math inline">\(B\setminus B_0\)</span> dengan <span class="math inline">\(B\ne B_0\)</span> membentuk BIBD<span class="math inline">\((v-k,\,v-1,\,k,\,k-\lambda,\,\lambda)\)</span> pada titik-titik di luar <span class="math inline">\(B_0\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Menurut <a class="xr" href="#ko-rancangan/teorema-8-3" title="Teorema 8.3, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Teorema 8.3</a>, setiap <span class="math inline">\(B\ne B_0\)</span> beririsan dengan <span class="math inline">\(B_0\)</span> pada <span class="math inline">\(\lambda\)</span> titik, sehingga ukuran blok barunya <span class="math inline">\(\lambda\)</span> pada butir 1 dan <span class="math inline">\(k-\lambda\)</span> pada butir 2. Titik di <span class="math inline">\(B_0\)</span> berada pada <span class="math inline">\(k-1\)</span> blok lain, dan sepasang titik di <span class="math inline">\(B_0\)</span> berada pada <span class="math inline">\(\lambda-1\)</span> blok lain. Titik di luar <span class="math inline">\(B_0\)</span> berada pada <span class="math inline">\(k\)</span> blok dan sepasang titik seperti itu pada <span class="math inline">\(\lambda\)</span> blok, yang semuanya bukan <span class="math inline">\(B_0\)</span>.</p>
+</div>
+<h2>Himpunan Selisih</h2>
+<p>Rancangan simetris sering dapat dibangun dari satu blok saja, yaitu dengan menggesernya.</p>
+<div class="box def"><p class="lb" id="definisi-8-4">Definisi 8.4 (Himpunan selisih)</p>
+<p>Subhimpunan <span class="math inline">\(D\subseteq\mathbb Z_v\)</span> beranggota <span class="math inline">\(k\)</span> disebut <b>himpunan selisih</b> <span class="math inline">\((v,k,\lambda)\)</span> jika setiap <span class="math inline">\(d\ne0\)</span> di <span class="math inline">\(\mathbb Z_v\)</span> dapat ditulis sebagai <span class="math inline">\(d=a-b\)</span> dengan <span class="math inline">\(a,b\in D\)</span> dalam tepat <span class="math inline">\(\lambda\)</span> cara.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-7">Teorema 8.7</p>
+<p>Jika <span class="math inline">\(D\)</span> himpunan selisih <span class="math inline">\((v,k,\lambda)\)</span> dengan <span class="math inline">\(2\le k&lt;v\)</span> dan <span class="math inline">\(\lambda\ge1\)</span>, maka geseran <span class="math inline">\(D+i\)</span>, <span class="math inline">\(i\in\mathbb Z_v\)</span>, membentuk BIBD simetris<span class="math inline">\((v,k,\lambda)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap geseran beranggota <span class="math inline">\(k\)</span>. Titik <span class="math inline">\(x\)</span> berada pada geseran <span class="math inline">\(D+(x-a)\)</span> untuk tiap <span class="math inline">\(a\in D\)</span>, jadi pada <span class="math inline">\(k\)</span> blok. Titik <span class="math inline">\(x\ne y\)</span> berada bersama di <span class="math inline">\(D+i\)</span> tepat ketika <span class="math inline">\(x=a+i\)</span> dan <span class="math inline">\(y=b+i\)</span> dengan <span class="math inline">\(a,b\in D\)</span>. Di sini <span class="math inline">\(a-b=x-y\)</span>: ada <span class="math inline">\(\lambda\)</span> pasang <span class="math inline">\((a,b)\)</span> seperti itu, dan masing-masing menentukan <span class="math inline">\(i=x-a\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
+<p>Periksa bahwa <span class="math inline">\(\{0,1,3,9\}\)</span> adalah himpunan selisih di <span class="math inline">\(\mathbb Z_{13}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Selisih-selisihnya <span class="math inline">\(1,3,9,2,8,6\)</span> beserta lawannya <span class="math inline">\(12,10,4,11,5,7\)</span>. Setiap sisa tak nol muncul tepat sekali, sehingga <span class="math inline">\(\lambda=1\)</span> dan diperoleh BIBD simetris<span class="math inline">\((13,4,1)\)</span>. ∎</p>
+</details>
+</div>
+<p>Satu keluarga tak hingga datang dari <a href="#tb-residu">residu kuadratik</a> pada Teori Bilangan Elementer.</p>
+<div class="box thm"><p class="lb" id="teorema-8-8">Teorema 8.8 (Paley)</p>
+<p>Jika <span class="math inline">\(p\ge7\)</span> prima dengan <span class="math inline">\(p\equiv3\pmod4\)</span>, maka himpunan residu kuadratik modulo <span class="math inline">\(p\)</span> yang tidak nol adalah himpunan selisih <span class="math inline">\(\big(p,\frac{p-1}2,\frac{p-3}4\big)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(Q\)</span> himpunan residu itu dan <span class="math inline">\(\mu(d)\)</span> banyak pasangan <span class="math inline">\((a,b)\in Q\times Q\)</span> dengan <span class="math inline">\(a-b=d\)</span>. Untuk <span class="math inline">\(s\in Q\)</span>, pemetaan <span class="math inline">\((a,b)\mapsto(sa,sb)\)</span> menunjukkan <span class="math inline">\(\mu(sd)=\mu(d)\)</span>, sehingga <span class="math inline">\(\mu\)</span> konstan pada <span class="math inline">\(Q\)</span> dan konstan pada nonresidu. Pertukaran <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> memberi <span class="math inline">\(\mu(-d)=\mu(d)\)</span>. Karena <span class="math inline">\(p\equiv3\pmod4\)</span>, <a href="#tb-residu/akibat-12-1">bilangan <span class="math inline">\(-1\)</span> nonresidu</a>, sehingga <span class="math inline">\(d\)</span> dan <span class="math inline">\(-d\)</span> berada di kelompok berbeda dan kedua konstanta itu sama. Akhirnya <span class="math inline">\(\lvert Q\rvert(\lvert Q\rvert-1)=\mu\,(p-1)\)</span> memberi <span class="math inline">\(\mu=\frac{p-3}4\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p>
+<p>Rancangan apa yang diperoleh untuk <span class="math inline">\(p=11\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(Q=\{1,3,4,5,9\}\)</span> adalah himpunan selisih <span class="math inline">\((11,5,2)\)</span>, sehingga kesebelas geserannya membentuk BIBD simetris<span class="math inline">\((11,5,2)\)</span>. ∎</p>
+</details>
+</div>
+<h2>Bidang Proyektif dan Bidang Afin</h2>
+<p>Dua keluarga rancangan dengan <span class="math inline">\(\lambda=1\)</span> mempunyai makna geometris: titik dibaca sebagai titik dan blok sebagai garis.</p>
+<div class="box def"><p class="lb" id="definisi-8-5">Definisi 8.5 (Bidang proyektif dan bidang afin)</p>
+<p>Untuk <span class="math inline">\(n\ge2\)</span>, <b>bidang proyektif</b> berorde <span class="math inline">\(n\)</span> adalah BIBD<span class="math inline">\((n^2+n+1,\,n+1,\,1)\)</span>, sedangkan <b>bidang afin</b> berorde <span class="math inline">\(n\)</span> adalah BIBD<span class="math inline">\((n^2,\,n,\,1)\)</span>.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-8-6">Definisi 8.6 (Rancangan terurai)</p>
+<p>BIBD disebut <b>terurai</b> jika blok-bloknya dapat dibagi ke dalam kelas-kelas, dan setiap kelas memuat setiap titik tepat sekali.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-9">Teorema 8.9 (Ketaksamaan Bose)</p>
+<p>Pada BIBD terurai berlaku <span class="math inline">\(b\ge v+r-1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap titik berada tepat sekali di tiap kelas, sehingga ada <span class="math inline">\(r\)</span> kelas, dan jumlah kolom-kolom <span class="math inline">\(N\)</span> dalam satu kelas adalah <span class="math inline">\((1,\dots,1)^T\)</span>. Menyamakan jumlah kelas pertama dengan jumlah tiap kelas lain memberi <span class="math inline">\(r-1\)</span> relasi bebas linear di antara kolom-kolom itu. Maka <span class="math inline">\(v=\operatorname{rank}N\le b-(r-1)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-10">Teorema 8.10</p>
+<p>Bidang afin berorde <span class="math inline">\(n\)</span> ada jika dan hanya jika ada <span class="math inline">\(n-1\)</span> persegi Latin orde <span class="math inline">\(n\)</span> yang saling ortogonal.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <b>Dari persegi Latin.</b> Ambil <span class="math inline">\(n^2\)</span> petak sebagai titik. Blok-bloknya adalah <span class="math inline">\(n\)</span> baris, <span class="math inline">\(n\)</span> kolom, dan untuk setiap persegi, <span class="math inline">\(n\)</span> himpunan petak yang bersimbol sama. Seluruhnya ada <span class="math inline">\(n(n+1)\)</span> blok berukuran <span class="math inline">\(n\)</span>. Dua petak berbeda tidak mungkin bersama dalam dua blok. Jika salah satu bloknya baris atau kolom, hal itu bertentangan dengan sifat Latin atau jelas mustahil. Dua kelas simbol dari persegi yang sama saling lepas. Jika kedua blok berasal dari persegi berbeda <span class="math inline">\(L\)</span> dan <span class="math inline">\(M\)</span>, sepasang simbol yang sama muncul dua kali, bertentangan dengan keortogonalan. Blok-blok itu memuat <span class="math inline">\(n(n+1)\binom n2=\binom{n^2}2\)</span> pasang petak, sehingga setiap pasang termuat tepat sekali.</p>
+<p><b>Dari bidang afin.</b> Ambil garis <span class="math inline">\(\ell\)</span> dan titik <span class="math inline">\(p\)</span> di luarnya. Melalui <span class="math inline">\(p\)</span> ada <span class="math inline">\(n+1\)</span> garis, dan <span class="math inline">\(n\)</span> di antaranya menuju titik-titik <span class="math inline">\(\ell\)</span>, sehingga tepat satu garis lewat <span class="math inline">\(p\)</span> tidak memotong <span class="math inline">\(\ell\)</span>. Karena ketunggalan itu, kesejajaran bersifat transitif. Jadi garis-garis terbagi menjadi <span class="math inline">\(n+1\)</span> kelas sejajar berisi <span class="math inline">\(n\)</span> garis, dan dua garis dari kelas berbeda berpotongan di tepat satu titik. Pilih dua kelas sebagai baris dan kolom. Untuk setiap kelas lain, isi petak dengan nomor garis kelas itu yang melalui titiknya. Dua titik sebaris atau sekolom tidak mungkin memperoleh nomor yang sama, sehingga diperoleh persegi Latin. Dua persegi seperti itu ortogonal karena garis dari kelas berbeda bertemu tepat sekali.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-11">Teorema 8.11</p>
+<p>Bidang proyektif berorde <span class="math inline">\(n\)</span> ada jika dan hanya jika bidang afin berorde <span class="math inline">\(n\)</span> ada.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dari bidang proyektif, rancangan residu pada <a class="xr" href="#ko-rancangan/teorema-8-6" title="Teorema 8.6, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Teorema 8.6</a> berparameter <span class="math inline">\((n^2,\,n,\,1)\)</span>. Sebaliknya, pada bidang afin tambahkan untuk setiap kelas sejajar satu titik baru ke semua garis kelas itu, lalu tambahkan satu garis yang memuat ke-<span class="math inline">\(n+1\)</span> titik baru. Diperoleh <span class="math inline">\(n^2+n+1\)</span> garis berukuran <span class="math inline">\(n+1\)</span>. Dua titik lama tetap segaris sekali, titik lama dan titik baru bertemu pada satu garis dari kelasnya, dan dua titik baru pada garis tambahan.</p>
+</div>
+<p>Dari <a class="xr" href="#ko-persegi-latin/teorema-7-8" title="Teorema 7.8, Kombinatorika, Bab 7: Persegi Latin, Persegi Panjang Latin, dan Semilatin">Teorema 7.8</a> dan <a class="xr" href="#ko-rancangan/teorema-8-10" title="Teorema 8.10, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">Teorema 8.10</a>, bidang afin dan proyektif ada untuk setiap orde prima, dan dengan lapangan hingga juga untuk setiap pangkat prima. Bruck dan Ryser menunjukkan bahwa tidak ada bidang proyektif berorde <span class="math inline">\(n\)</span> jika <span class="math inline">\(n\equiv1\)</span> atau <span class="math inline">\(2\pmod4\)</span> dan <span class="math inline">\(n\)</span> bukan jumlah dua kuadrat, misalnya <span class="math inline">\(n=6\)</span>. Orde 10 ditiadakan dengan bantuan komputer (Lam dkk., 1989), sedangkan orde 12 masih terbuka.</p>
+<p>Di antara rancangan dengan <span class="math inline">\(k=3\)</span> dan <span class="math inline">\(\lambda=1\)</span>, hanya yang berorde 7 dan 9 yang berupa bidang. Namun keluarga ini menyimpan teori yang kaya tersendiri, yaitu sistem tripel Steiner pada <a class="xr" href="#ko-steiner" title="Kombinatorika, Bab 9: Sistem Tripel Steiner">bab berikutnya</a>.</p>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Parameter</p><ol start="1"><li>Tentukan <span class="math inline">\(r\)</span> dan <span class="math inline">\(b\)</span> untuk BIBD<span class="math inline">\((16,6,2)\)</span>.</li><li>Adakah BIBD<span class="math inline">\((10,4,1)\)</span>?</li><li>Susunlah sebuah BIBD<span class="math inline">\((6,3,2)\)</span> dengan 10 blok.</li><li>Pada BIBD, berapa banyak blok yang memuat titik <span class="math inline">\(p\)</span> tetapi tidak memuat titik <span class="math inline">\(q\)</span>?</li><li>Buktikan bahwa jika setiap blok BIBD<span class="math inline">\((v,k,\lambda)\)</span> diulang <span class="math inline">\(t\)</span> kali diperoleh BIBD<span class="math inline">\((v,k,t\lambda)\)</span>.</li><li>Dapatkah 25 mahasiswa dibagi ke dalam kelompok beranggota 5 berulang kali sehingga setiap dua mahasiswa sekelompok tepat sekali? Berapa banyak kelompok seluruhnya?</li><li>Buktikan tidak ada BIBD<span class="math inline">\((16,6,1)\)</span>.</li><li>Buktikan bahwa petak-petak persegi semilatin <span class="math inline">\((n\times n)/k\)</span> dengan <span class="math inline">\(k\ge2\)</span> tidak pernah membentuk BIBD.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–14: Matriks dan Rancangan Simetris</p><ol start="9"><li>Tulis matriks insidensi semua subhimpunan 3 unsur dari <span class="math inline">\(\{1,2,3,4\}\)</span>, lalu periksa <span class="math inline">\(NN^T=(r-\lambda)I+\lambda J\)</span>.</li><li>Hitung <span class="math inline">\(\lvert\det N\rvert\)</span> untuk bidang Fano.</li><li>Tentukan parameter rancangan turunan dan residu dari BIBD simetris<span class="math inline">\((11,5,2)\)</span>.</li><li>Tentukan parameter komplemen dari BIBD simetris<span class="math inline">\((11,5,2)\)</span>.</li><li>Tunjukkan tidak ada BIBD simetris<span class="math inline">\((46,10,2)\)</span>.</li><li>Buktikan komplemen BIBD simetris juga simetris.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–18: Himpunan Selisih</p><ol start="15"><li>Periksa bahwa <span class="math inline">\(\{3,6,7,12,14\}\)</span> adalah himpunan selisih <span class="math inline">\((21,5,1)\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(D\)</span> himpunan selisih, maka <span class="math inline">\(D+c\)</span> dan <span class="math inline">\(-D\)</span> juga.</li><li>Buktikan komplemen himpunan selisih <span class="math inline">\((v,k,\lambda)\)</span> adalah himpunan selisih <span class="math inline">\((v,v-k,v-2k+\lambda)\)</span>.</li><li>Gunakan teorema Paley untuk menyusun himpunan selisih <span class="math inline">\((19,9,4)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 19–23: Bidang dan Keteruraian</p><ol start="19"><li>Susun bidang afin orde 2, lalu tambahkan titik-titik baru menjadi bidang proyektif. Rancangan apa yang diperoleh?</li><li>Dari dua persegi Latin ortogonal orde 3, tulis ke-12 garis bidang afin orde 3.</li><li>Berapa banyak titik, garis, dan titik pada tiap garis dari bidang proyektif orde 5?</li><li>Periksa bahwa bidang afin mencapai kesamaan pada <a class="xr" href="#ko-rancangan/teorema-8-9" title="Teorema 8.9, Kombinatorika, Bab 8: Rancangan Blok (BIBD)">ketaksamaan Bose</a>.</li><li>Buktikan dengan ketaksamaan Bose bahwa BIBD simetris tidak pernah terurai.</li></ol></div>
