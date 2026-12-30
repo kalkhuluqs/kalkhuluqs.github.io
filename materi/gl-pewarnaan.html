@@ -1,0 +1,77 @@
+<p class="intro">Pewarnaan titik biasa hanya meminta titik bertetangga berbeda warna. Apa yang terjadi jika tiap titik hanya boleh memakai warna tertentu, atau warna dipakai untuk membedakan titik lewat jumlah tetangganya? Bab ini membahas empat variasi pewarnaan.</p>
+<h2>Pewarnaan Daftar</h2>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Pewarnaan daftar)</p>
+<p>Setiap titik <span class="math inline">\(v\)</span> diberi daftar warna <span class="math inline">\(L(v)\)</span>. Graf <span class="math inline">\(G\)</span> <b><span class="math inline">\(L\)</span>-terwarnai</b> jika ada pewarnaan sejati dengan warna <span class="math inline">\(v\)</span> diambil dari <span class="math inline">\(L(v)\)</span>. <b>Bilangan kromatik daftar</b> <span class="math inline">\(\operatorname{ch}(G)\)</span> adalah bilangan <span class="math inline">\(k\)</span> terkecil sehingga <span class="math inline">\(G\)</span> <span class="math inline">\(L\)</span>-terwarnai untuk setiap <span class="math inline">\(L\)</span> dengan <span class="math inline">\(\lvert L(v)\rvert\ge k\)</span>.</p>
+</div>
+<p>Jelas <span class="math inline">\(\chi(G)\le\operatorname{ch}(G)\le\Delta(G)+1\)</span>. Ketaksamaan pertama bisa ketat.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl04-1.svg" alt="graf bipartit K2,4 dengan daftar warna yang gagal"><figcaption>Daftar berukuran 2 yang tidak dapat diwarnai, padahal <span class="math inline">\(\chi=2\)</span>.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\operatorname{ch}(K_{2,4})=3\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Beri bagian kecil daftar <span class="math inline">\(\{1,2\}\)</span> dan <span class="math inline">\(\{3,4\}\)</span>, serta empat titik lainnya <span class="math inline">\(\{1,3\},\{1,4\},\{2,3\},\{2,4\}\)</span>. Apa pun pilihan warna <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> pada bagian kecil, ada titik berdaftar <span class="math inline">\(\{x,y\}\)</span>. Jadi <span class="math inline">\(\operatorname{ch}\ge3\)</span>. Sebaliknya, dengan daftar berukuran 3, warnai dulu dua titik bagian kecil; tiap titik lain masih mempunyai sedikitnya satu warna. ∎</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1</p>
+<p>Jika setiap subgraf dari <span class="math inline">\(G\)</span> memiliki titik berderajat paling banyak <span class="math inline">\(k\)</span>, maka <span class="math inline">\(\operatorname{ch}(G)\le k+1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Induksi pada orde. Hapus titik <span class="math inline">\(v\)</span> berderajat <span class="math inline">\(\le k\)</span>, warnai sisanya dari daftar, lalu beri <span class="math inline">\(v\)</span> warna dari <span class="math inline">\(L(v)\)</span> yang tidak dipakai tetangganya.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-4-1">Akibat 4.1</p>
+<p>Setiap graf planar memenuhi <span class="math inline">\(\operatorname{ch}(G)\le6\)</span>.</p>
+</div>
+<p>Hasil yang lebih kuat dibuktikan Thomassen: setiap graf planar memiliki <span class="math inline">\(\operatorname{ch}\le5\)</span>. Batas 5 tidak dapat diturunkan, sebab Voigt menemukan graf planar yang tidak 4-dapat-pilih.</p>
+<h2>Pewarnaan Total</h2>
+<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Pewarnaan total)</p>
+<p><b>Pewarnaan total</b> memberi warna pada titik dan sisi sehingga elemen yang bertetangga atau bersisian mendapat warna berbeda. Banyak warna minimumnya adalah <span class="math inline">\(\chi''(G)\)</span>.</p>
+</div>
+<p>Karena titik berderajat <span class="math inline">\(\Delta\)</span> beserta sisi-sisinya memerlukan warna berbeda, <span class="math inline">\(\chi''(G)\ge\Delta+1\)</span>. Behzad dan Vizing menduga <span class="math inline">\(\chi''(G)\le\Delta+2\)</span>; dugaan ini masih terbuka.</p>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2</p>
+<p><span class="math inline">\(\chi''(K_n)=n\)</span> jika <span class="math inline">\(n\)</span> ganjil, dan <span class="math inline">\(n+1\)</span> jika <span class="math inline">\(n\)</span> genap.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk <span class="math inline">\(n\)</span> ganjil, pakai titik <span class="math inline">\(\mathbb Z_n\)</span>: beri sisi <span class="math inline">\(ij\)</span> warna <span class="math inline">\(i+j\)</span> dan titik <span class="math inline">\(i\)</span> warna <span class="math inline">\(2i\)</span>. Ini pewarnaan total dengan <span class="math inline">\(n=\Delta+1\)</span> warna.</p>
+<p>Untuk <span class="math inline">\(n\)</span> genap, <span class="math inline">\(K_n\subset K_{n+1}\)</span> memberi <span class="math inline">\(\chi''\le n+1\)</span>. Satu kelas warna memuat paling banyak satu titik, sehingga paling banyak memuat <span class="math inline">\(n/2\)</span> elemen. Dengan <span class="math inline">\(n\)</span> warna hanya tercakup <span class="math inline">\(n^2/2\)</span> elemen, sedangkan banyak elemen adalah <span class="math inline">\(n(n+1)/2\)</span>.</p>
+</div>
+<h2>Koneksi Pelangi</h2>
+<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Bilangan koneksi pelangi)</p>
+<p>Pada graf dengan sisi berwarna, lintasan disebut <b>pelangi</b> jika warna sisinya berbeda semua. <b>Bilangan koneksi pelangi</b> <span class="math inline">\(\operatorname{rc}(G)\)</span> adalah banyak warna sisi minimum agar setiap dua titik dihubungkan lintasan pelangi.</p>
+</div>
+<p>Konsep ini diperkenalkan Chartrand, Johns, McKeon, dan Zhang. Jelas <span class="math inline">\(\operatorname{diam}(G)\le\operatorname{rc}(G)\le\lvert E(G)\rvert\)</span>. Untuk pohon, <span class="math inline">\(\operatorname{rc}(T)=\lvert E(T)\rvert\)</span>, sebab dua sisi mana pun terletak pada satu lintasan tunggal.</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3</p>
+<p>Untuk <span class="math inline">\(n\ge4\)</span>, <span class="math inline">\(\operatorname{rc}(C_n)=\lceil n/2\rceil\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Batas atas: beri sisi <span class="math inline">\(e_0,\dots,e_{n-1}\)</span> warna <span class="math inline">\(i\bmod\lceil n/2\rceil\)</span>. Setiap <span class="math inline">\(\lfloor n/2\rfloor\)</span> sisi berurutan berwarna berbeda.</p>
+<p>Batas bawah: untuk <span class="math inline">\(n\)</span> genap cukup gunakan diameter. Untuk <span class="math inline">\(n=2k+1\)</span>, andaikan <span class="math inline">\(k\)</span> warna cukup. Dua titik berjarak <span class="math inline">\(k\)</span> hanya bisa memakai lintasan pendek, sehingga setiap <span class="math inline">\(k\)</span> sisi berurutan berwarna berbeda. Membandingkan dua jendela yang bersebelahan memberi warna <span class="math inline">\(e_{i+k}\)</span> sama dengan warna <span class="math inline">\(e_i\)</span>. Karena <span class="math inline">\(\gcd(k,2k+1)=1\)</span>, semua sisi sewarna, suatu kontradiksi.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl04-2.svg" alt="pewarnaan pelangi pada C7 dengan empat warna"><figcaption><span class="math inline">\(\operatorname{rc}(C_7)=4\)</span>.</figcaption></figure>
+<h2>Pewarnaan Modular</h2>
+<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Pewarnaan modular)</p>
+<p>Misalkan <span class="math inline">\(c:V(G)\to\mathbb Z_k\)</span>, boleh sama pada titik bertetangga. Definisikan <span class="math display">\[\sigma(v)=\sum_{u\in N(v)}c(u)\pmod k.\]</span> Jika <span class="math inline">\(\sigma(u)\ne\sigma(v)\)</span> untuk setiap sisi <span class="math inline">\(uv\)</span>, maka <span class="math inline">\(c\)</span> disebut <b><span class="math inline">\(k\)</span>-pewarnaan modular</b>. Nilai <span class="math inline">\(k\)</span> terkecil adalah <b>bilangan kromatik modular</b> <span class="math inline">\(\operatorname{mc}(G)\)</span>.</p>
+</div>
+<p>Konsep ini diperkenalkan Okamoto, Salehi, dan Zhang. Karena <span class="math inline">\(\sigma\)</span> adalah pewarnaan sejati dengan paling banyak <span class="math inline">\(k\)</span> warna, berlaku <span class="math inline">\(\operatorname{mc}(G)\ge\chi(G)\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl04-3.svg" alt="pewarnaan modular pada C6"><figcaption>Di dalam titik tertulis <span class="math inline">\(c(v)\)</span>, di luar <span class="math inline">\(\sigma(v)\)</span>. Nilai <span class="math inline">\(\sigma\)</span> bertetangga selalu berbeda.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4</p>
+<p><span class="math inline">\(\operatorname{mc}(C_n)=2\)</span> jika <span class="math inline">\(n\equiv0\pmod4\)</span>, dan <span class="math inline">\(3\)</span> jika tidak.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Dengan <span class="math inline">\(k=2\)</span>, nilai <span class="math inline">\(\sigma\)</span> harus berselang-seling, sehingga <span class="math inline">\(n\)</span> genap. Pada posisi genap berlaku <span class="math inline">\(c_{i-1}+c_{i+1}\equiv0\)</span> dan pada posisi ganjil <span class="math inline">\(\equiv1\)</span> (atau sebaliknya). Persamaan <span class="math inline">\(c_{i+1}\equiv c_{i-1}+1\)</span> mengharuskan banyak persamaan itu, yaitu <span class="math inline">\(n/2\)</span>, genap. Jadi <span class="math inline">\(k=2\)</span> mungkin hanya jika <span class="math inline">\(4\mid n\)</span>. Untuk <span class="math inline">\(n\)</span> lainnya, tiga warna cukup.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p>
+<p><span class="math inline">\(\operatorname{mc}(K_{m,n})=2\)</span> untuk semua <span class="math inline">\(m,n\ge1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Beri warna 1 pada satu titik di bagian pertama dan 0 pada titik lainnya. Setiap titik di bagian kedua memiliki <span class="math inline">\(\sigma=1\)</span>, sedangkan setiap titik di bagian pertama memiliki <span class="math inline">\(\sigma=0\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
+<p>Tentukan <span class="math inline">\(\operatorname{mc}(K_n)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\operatorname{mc}(K_n)\ge\chi=n\)</span>. Dengan <span class="math inline">\(c(v_i)=i\)</span> pada <span class="math inline">\(\mathbb Z_n\)</span> diperoleh <span class="math inline">\(\sigma(v_i)=s-i\)</span>, dengan <span class="math inline">\(s\)</span> jumlah semua warna. Nilai ini berbeda semua, jadi <span class="math inline">\(\operatorname{mc}(K_n)=n\)</span>. ∎</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Untuk menunjukkan suatu bilangan kromatik, buktikan kedua arahnya.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Pewarnaan Daftar</p><ol start="1"><li>Tunjukkan <span class="math inline">\(\operatorname{ch}(C_n)=2\)</span> untuk <span class="math inline">\(n\)</span> genap dan 3 untuk <span class="math inline">\(n\)</span> ganjil.</li><li>Buktikan setiap pohon memiliki <span class="math inline">\(\operatorname{ch}\le2\)</span>.</li><li>Tentukan <span class="math inline">\(\operatorname{ch}(K_n)\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{ch}(G)\le\Delta(G)+1\)</span>.</li><li>Carilah daftar berukuran 2 pada <span class="math inline">\(K_{3,3}\)</span> yang tidak dapat diwarnai.</li><li>Graf planar luar selalu memiliki titik berderajat paling banyak 2. Apa akibatnya bagi <span class="math inline">\(\operatorname{ch}\)</span>?</li><li>Tunjukkan <span class="math inline">\(\operatorname{ch}(K_{2,3})=2\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–15: Pewarnaan Total dan Koneksi Pelangi</p><ol start="8"><li>Tentukan <span class="math inline">\(\chi''(C_n)\)</span> untuk <span class="math inline">\(n=3,4,5,6\)</span>.</li><li>Tentukan <span class="math inline">\(\chi''(K_{1,n})\)</span>.</li><li>Berikan pewarnaan total <span class="math inline">\(K_5\)</span> dengan 5 warna.</li><li>Tentukan <span class="math inline">\(\chi''(K_{3,3})\)</span>.</li><li>Tentukan <span class="math inline">\(\operatorname{rc}(P_6)\)</span>, <span class="math inline">\(\operatorname{rc}(C_8)\)</span>, dan <span class="math inline">\(\operatorname{rc}(K_{1,5})\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{rc}(G)\le n-1\)</span> untuk graf terhubung berorde <span class="math inline">\(n\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{rc}(G)=1\)</span> jika dan hanya jika <span class="math inline">\(G\)</span> lengkap dan taktrivial.</li><li>Tentukan <span class="math inline">\(\operatorname{rc}(P_2\square P_3)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–23: Pewarnaan Modular</p><ol start="16"><li>Tunjukkan <span class="math inline">\(\operatorname{mc}(P_n)=2\)</span> untuk <span class="math inline">\(n\ge2\)</span>.</li><li>Berikan 3-pewarnaan modular untuk <span class="math inline">\(C_5\)</span> dan <span class="math inline">\(C_6\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{mc}(G)\ge\chi(G)\)</span>.</li><li>Tentukan <span class="math inline">\(\operatorname{mc}\)</span> graf roda <span class="math inline">\(C_4+K_1\)</span>.</li><li>Tentukan <span class="math inline">\(\operatorname{mc}\)</span> graf Petersen.</li><li>Graf sapu dibuat dari <span class="math inline">\(P_4\)</span> dengan menambahkan tiga daun pada salah satu ujungnya. Tentukan <span class="math inline">\(\operatorname{mc}\)</span>-nya.</li><li>Tentukan <span class="math inline">\(\operatorname{mc}(K_{2,2,2})\)</span>.</li><li>Berikan 2-pewarnaan modular untuk bintang <span class="math inline">\(K_{1,n}\)</span>.</li></ol></div>

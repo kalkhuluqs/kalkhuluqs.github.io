@@ -1,0 +1,79 @@
+<p class="intro">Pada digraf, label sebuah busur dapat diperlakukan berbeda di titik asal dan titik tujuannya. Akibatnya muncul jenis-jenis pelabelan yang tidak ada pada graf tak berarah. Seluruh digraf pada bab ini memiliki <span class="math inline">\(n\)</span> titik dan <span class="math inline">\(m\)</span> busur.</p>
+<h2>Orientasi Antiajaib</h2>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Pelabelan antiajaib pada digraf)</p>
+<p>Labeli busur dengan bijeksi <span class="math inline">\(f:A\to\{1,\dots,m\}\)</span>. <b>Jumlah titik</b> <span class="math inline">\(s(v)\)</span> adalah jumlah label busur yang masuk ke <span class="math inline">\(v\)</span> dikurangi jumlah label busur yang keluar. Pelabelan disebut <b>antiajaib</b> jika semua <span class="math inline">\(s(v)\)</span> berbeda.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1</p>
+<p>Untuk sebarang pelabelan busur, <span class="math inline">\(\sum_v s(v)=0\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap label muncul sekali dengan tanda positif di titik tujuan dan sekali dengan tanda negatif di titik asal.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl09-1.svg" alt="orientasi antiajaib pada graf lima titik"><figcaption>Angka pada busur adalah label, angka merah pada titik adalah <span class="math inline">\(s(v)\)</span>.</figcaption></figure>
+<div class="box blk"><p><strong>Konjektur orientasi antiajaib</strong></p>
+<p>Hefetz, Mütze, dan Schwartz menduga setiap graf terhubung memiliki orientasi yang antiajaib. Dugaan ini sudah terbukti untuk beberapa keluarga graf, tetapi belum untuk semua graf.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
+<p>Beri pelabelan antiajaib pada lintasan berarah <span class="math inline">\(v_1\to v_2\to v_3\to v_4\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Label berurutan <span class="math inline">\(1,3,2\)</span> memberi <span class="math inline">\(s=(-1,-2,1,2)\)</span>, semuanya berbeda. ∎</p>
+</details>
+</div>
+<h2>Pelabelan Total Ajaib Masuk</h2>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Total ajaib masuk dan keluar)</p>
+<p>Bijeksi <span class="math inline">\(f:V\cup A\to\{1,\dots,n+m\}\)</span> disebut <b>total ajaib masuk</b> jika <span class="math inline">\(f(v)\)</span> ditambah jumlah label busur masuk ke <span class="math inline">\(v\)</span> sama dengan konstanta <span class="math inline">\(k\)</span> untuk semua <span class="math inline">\(v\)</span>. Jika yang dipakai busur keluar, disebut <b>total ajaib keluar</b>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2</p>
+<p>Jika digraf memiliki pelabelan total ajaib masuk atau keluar, maka <span class="math display">\[k=\frac{(n+m)(n+m+1)}{2n}\]</span> harus bilangan bulat.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Setiap busur tepat masuk ke satu titik. Menjumlahkan bobot semua titik berarti menjumlahkan semua label, sehingga <span class="math inline">\(nk\)</span> sama dengan jumlah <span class="math inline">\(1+\dots+(n+m)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3</p>
+<p>Jika digraf memiliki titik sumber dan <span class="math inline">\(m\ge n\)</span>, maka tidak ada pelabelan total ajaib masuk.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Titik sumber berbobot <span class="math inline">\(f(v)\le n+m\)</span>. Padahal <span class="math inline">\(m\ge n\)</span> memberi <span class="math inline">\(k=(n+m)(n+m+1)/(2n)&gt;n+m\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4</p>
+<p>Sikel berarah dan lintasan berarah memiliki pelabelan total ajaib masuk.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada <span class="math inline">\(C_n\)</span>, beri titik <span class="math inline">\(v_i\)</span> label <span class="math inline">\(i\)</span> dan busur yang masuk ke <span class="math inline">\(v_i\)</span> label <span class="math inline">\(2n+1-i\)</span>; diperoleh <span class="math inline">\(k=2n+1\)</span>. Pada <span class="math inline">\(P_n\)</span> dengan <span class="math inline">\(k=2n-1\)</span>, beri sumber label <span class="math inline">\(2n-1\)</span>, lalu titik ke-<span class="math inline">\(i\)</span> label <span class="math inline">\(i-1\)</span> dan busur masuknya <span class="math inline">\(2n-i\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl09-2.svg" alt="pelabelan total ajaib masuk pada sikel berarah C4"><figcaption><span class="math inline">\(k=9\)</span>: setiap titik ditambah busur masuknya berjumlah 9.</figcaption></figure>
+<h2>Pelabelan Ajaib Jarak Berarah</h2>
+<div class="box def"><p class="lb" id="definisi-9-3">Definisi 9.3 (Bobot selisih)</p>
+<p>Untuk graf berorientasi dan bijeksi <span class="math inline">\(f:V\to\{1,\dots,n\}\)</span>, definisikan <span class="math display">\[w(v)=\sum_{u\in N^+(v)}f(u)-\sum_{u\in N^-(v)}f(u).\]</span> Jika <span class="math inline">\(w\)</span> konstan, <span class="math inline">\(f\)</span> disebut <b>ajaib jarak selisih</b>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-5">Teorema 9.5</p>
+<p>Jika setiap titik memiliki derajat masuk sama dengan derajat keluar, maka konstanta ajaib jarak selisih pasti 0.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada <span class="math inline">\(\sum_v w(v)\)</span>, label <span class="math inline">\(f(u)\)</span> terhitung <span class="math inline">\(d^-(u)\)</span> kali positif dan <span class="math inline">\(d^+(u)\)</span> kali negatif. Jadi jumlahnya 0.</p>
+</div>
+<div class="box def"><p class="lb" id="definisi-9-4">Definisi 9.4 (Antiajaib jarak keluar)</p>
+<p>Bobot keluar <span class="math inline">\(w^+(v)\)</span> adalah jumlah <span class="math inline">\(f(u)\)</span> untuk <span class="math inline">\(u\in N^+(v)\)</span>. Jika semua bobot keluar berbeda, <span class="math inline">\(f\)</span> disebut <b>antiajaib jarak keluar</b>. Jika bobotnya <span class="math inline">\(a,a+d,\dots,a+(n-1)d\)</span>, disebut <b><span class="math inline">\((a,d)\)</span>-antiajaib jarak keluar</b>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
+<p>Tunjukkan bahwa sikel berarah <span class="math inline">\(C_n\)</span> memiliki pelabelan <span class="math inline">\((1,1)\)</span>-antiajaib jarak keluar, tetapi tidak ajaib jarak keluar.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Setiap titik hanya memiliki satu tetangga keluar, sehingga bobot keluarnya adalah label tetangga itu. Bobot-bobot itu tepat <span class="math inline">\(1,\dots,n\)</span>, berbeda semua untuk sebarang <span class="math inline">\(f\)</span>. ∎</p>
+</details>
+</div>
+<h2>Pelabelan Graceful Berarah</h2>
+<div class="box def"><p class="lb" id="definisi-9-5">Definisi 9.5 (Digraf graceful)</p>
+<p>Digraf dengan <span class="math inline">\(m\)</span> busur disebut <b>graceful</b> jika ada injeksi <span class="math inline">\(f:V\to\{0,1,\dots,m\}\)</span> sehingga nilai <span class="math inline">\((f(v)-f(u))\bmod(m+1)\)</span> pada semua busur <span class="math inline">\(u\to v\)</span> berbeda dan taknol.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-9-6">Teorema 9.6</p>
+<p>Jika sikel berarah <span class="math inline">\(C_n\)</span> graceful, maka <span class="math inline">\(n\)</span> genap.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Label busurnya tepat <span class="math inline">\(1,\dots,n\)</span> di <span class="math inline">\(\mathbb Z_{n+1}\)</span>. Jumlah selisih sepanjang sikel saling menghapus menjadi 0, sehingga <span class="math inline">\(n(n+1)/2\equiv0\pmod{n+1}\)</span>. Ini terjadi hanya jika <span class="math inline">\(n\)</span> genap.</p>
+</div>
+<p>Bloom dan Hsu menunjukkan bahwa syarat ini juga cukup. Contohnya, pada <span class="math inline">\(C_4\)</span> label titik <span class="math inline">\(0,1,3,2\)</span> memberi selisih <span class="math inline">\(1,2,4,3\)</span> di <span class="math inline">\(\mathbb Z_5\)</span>.</p>
+<h2>Latihan</h2>
+<p class="lead">Periksa bahwa setiap label dipakai tepat sekali.</p>
+<div class="box soal"><p class="lb">Soal 1–7: Orientasi Antiajaib</p><ol start="1"><li>Berikan pelabelan antiajaib pada sikel berarah <span class="math inline">\(C_5\)</span>.</li><li>Buktikan pada sikel berarah, nilai <span class="math inline">\(s(v)\)</span> tidak mungkin sama semua.</li><li>Carilah orientasi antiajaib untuk <span class="math inline">\(K_{1,4}\)</span>.</li><li>Carilah orientasi antiajaib untuk <span class="math inline">\(C_4\)</span>.</li><li>Carilah orientasi antiajaib untuk <span class="math inline">\(K_4\)</span>.</li><li>Carilah orientasi antiajaib untuk <span class="math inline">\(P_5\)</span>.</li><li>Buktikan graf bipartit yang antiajaib (tak berarah) memiliki orientasi antiajaib.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Total Ajaib Masuk dan Keluar</p><ol start="8"><li>Tentukan konstanta <span class="math inline">\(k\)</span> pada sikel berarah <span class="math inline">\(C_6\)</span>.</li><li>Berikan pelabelan total ajaib keluar untuk sikel berarah <span class="math inline">\(C_5\)</span>.</li><li>Buktikan bintang keluar, yaitu pusat menuju <span class="math inline">\(n\)</span> daun, total ajaib masuk.</li><li>Buktikan bintang masuk dengan <span class="math inline">\(n\ge2\)</span> daun tidak total ajaib masuk.</li><li>Apakah turnamen transitif berorde 4 total ajaib masuk?</li><li>Buktikan jika <span class="math inline">\(D\)</span> total ajaib masuk, maka digraf dengan semua busur dibalik total ajaib keluar.</li><li>Mengapa digraf berorde 4 dengan 5 busur tidak mungkin total ajaib masuk?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–22: Ajaib Jarak dan Graceful</p><ol start="15"><li>Buktikan sikel berarah <span class="math inline">\(C_n\)</span>, <span class="math inline">\(n\ge3\)</span>, tidak ajaib jarak selisih.</li><li>Buktikan bintang keluar dengan sedikitnya dua daun tidak ajaib jarak selisih.</li><li>Buktikan digraf dengan dua titik yang tetangga keluarnya sama tidak antiajaib jarak keluar.</li><li>Apakah lintasan berarah <span class="math inline">\(P_4\)</span> antiajaib jarak keluar?</li><li>Mengapa sikel berarah <span class="math inline">\(C_3\)</span> tidak graceful?</li><li>Berikan pelabelan graceful untuk sikel berarah <span class="math inline">\(C_6\)</span>.</li><li>Berikan pelabelan graceful untuk lintasan berarah <span class="math inline">\(P_5\)</span>.</li><li>Buktikan bintang keluar dengan <span class="math inline">\(n\)</span> daun graceful.</li></ol></div>

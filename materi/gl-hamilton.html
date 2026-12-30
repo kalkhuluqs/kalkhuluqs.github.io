@@ -1,0 +1,73 @@
+<p class="intro">Pada turnamen selalu ada urutan yang melewati semua peserta lewat kemenangan beruntun. Kapan urutan itu dapat ditutup menjadi lingkaran? Bab ini membahas sikel Hamilton berarah pada turnamen dan digraf umum.</p>
+<h2>Turnamen Kuat</h2>
+<p>Ingat bahwa digraf <b>kuat</b> jika untuk setiap pasangan titik ada lintasan berarah dalam kedua arah, dan setiap turnamen memiliki lintasan Hamilton berarah (Rédei).</p>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Pansiklik titik)</p>
+<p>Digraf berorde <span class="math inline">\(n\)</span> disebut <b>pansiklik titik</b> jika setiap titik terletak pada sikel berarah dengan setiap panjang <span class="math inline">\(3,4,\dots,n\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Moon)</p>
+<p>Setiap turnamen kuat berorde <span class="math inline">\(n\ge3\)</span> pansiklik titik.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil titik <span class="math inline">\(v\)</span>, dengan <span class="math inline">\(O\)</span> himpunan yang dikalahkan <span class="math inline">\(v\)</span> dan <span class="math inline">\(I\)</span> himpunan yang mengalahkan <span class="math inline">\(v\)</span>. Keduanya takkosong dan ada busur <span class="math inline">\(x\to y\)</span> dari <span class="math inline">\(O\)</span> ke <span class="math inline">\(I\)</span>, sehingga <span class="math inline">\(v,x,y,v\)</span> sikel berpanjang 3.</p>
+<p>Misalkan <span class="math inline">\(C=u_0u_1\dots u_{k-1}u_0\)</span> sikel berpanjang <span class="math inline">\(k&lt;n\)</span> yang memuat <span class="math inline">\(v\)</span>. Jika ada <span class="math inline">\(w\)</span> di luar <span class="math inline">\(C\)</span> yang punya busur ke <span class="math inline">\(C\)</span> dan dari <span class="math inline">\(C\)</span>, maka ada <span class="math inline">\(i\)</span> dengan <span class="math inline">\(u_i\to w\to u_{i+1}\)</span>, dan <span class="math inline">\(w\)</span> disisipkan di antaranya.</p>
+<p>Jika tidak, setiap titik luar mengalahkan semua titik <span class="math inline">\(C\)</span> (himpunan <span class="math inline">\(B\)</span>) atau kalah dari semuanya (himpunan <span class="math inline">\(A\)</span>). Karena turnamen kuat, <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> takkosong dan ada busur <span class="math inline">\(a\to b\)</span> dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span>. Pilih penomoran dengan <span class="math inline">\(u_1\ne v\)</span>, lalu ganti <span class="math inline">\(u_1\)</span> dengan <span class="math inline">\(a,b\)</span>: diperoleh sikel <span class="math inline">\(u_0\,a\,b\,u_2\dots u_{k-1}u_0\)</span> berpanjang <span class="math inline">\(k+1\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl08-1.svg" alt="dua cara memperpanjang sikel"><figcaption>Kiri: titik luar disisipkan. Kanan: satu titik sikel diganti busur <span class="math inline">\(a\to b\)</span>.</figcaption></figure>
+<div class="box thm"><p class="lb" id="akibat-8-1">Akibat 8.1 (Camion)</p>
+<p>Turnamen berorde <span class="math inline">\(n\ge3\)</span> memiliki sikel Hamilton berarah jika dan hanya jika kuat.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Turnamen yang memiliki sikel Hamilton jelas kuat. Arah sebaliknya adalah kasus <span class="math inline">\(k=n\)</span> pada teorema Moon.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Turnamen transitif berorde <span class="math inline">\(n\ge3\)</span> tidak memiliki sikel Hamilton. Mengapa hal ini sesuai dengan teorema Camion?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Turnamen transitif tidak memiliki sikel sama sekali dan memang tidak kuat: titik dengan skor <span class="math inline">\(0\)</span> tidak memiliki busur keluar. ∎</p>
+</details>
+</div>
+<h2>Turnamen Reguler</h2>
+<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (Turnamen reguler)</p>
+<p>Turnamen disebut <b>reguler</b> jika semua titik berskor sama. Banyak titiknya pasti ganjil, <span class="math inline">\(n=2k+1\)</span>, dengan skor <span class="math inline">\(k\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2</p>
+<p>Setiap turnamen reguler berorde <span class="math inline">\(n\ge3\)</span> kuat, sehingga memiliki sikel Hamilton.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Andaikan tidak kuat. Maka titik-titiknya terbagi menjadi <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> takkosong dengan semua busur antara keduanya dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span>. Titik di <span class="math inline">\(A\)</span> mengalahkan seluruh <span class="math inline">\(B\)</span>, jadi <span class="math inline">\(\lvert B\rvert\le k\)</span>. Titik di <span class="math inline">\(B\)</span> hanya menang di dalam <span class="math inline">\(B\)</span>, sehingga <span class="math inline">\(k\lvert B\rvert\le\binom{\lvert B\rvert}2\)</span>, yaitu <span class="math inline">\(\lvert B\rvert\ge2k+1\)</span>. Kontradiksi.</p>
+</div>
+<h2>Digraf Umum</h2>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3</p>
+<p>Jika setiap titik digraf memiliki derajat keluar sedikitnya <span class="math inline">\(k\ge1\)</span>, maka terdapat lintasan berarah sepanjang <span class="math inline">\(k\)</span> dan sikel berarah berpanjang sedikitnya <span class="math inline">\(k+1\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil lintasan berarah terpanjang dan titik akhirnya <span class="math inline">\(v\)</span>. Semua tetangga keluar <span class="math inline">\(v\)</span> ada pada lintasan, sebab jika tidak lintasan dapat diperpanjang. Banyaknya sedikitnya <span class="math inline">\(k\)</span>. Busur dari <span class="math inline">\(v\)</span> ke tetangga yang paling awal menutup sikel berpanjang sedikitnya <span class="math inline">\(k+1\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4 (Ghouila-Houri)</p>
+<p>Digraf kuat berorde <span class="math inline">\(n\)</span> dengan <span class="math inline">\(d^+(v)+d^-(v)\ge n\)</span> untuk setiap titik memiliki sikel Hamilton.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-8-2">Akibat 8.2</p>
+<p>Digraf berorde <span class="math inline">\(n\)</span> dengan <span class="math inline">\(\delta^+\ge n/2\)</span> dan <span class="math inline">\(\delta^-\ge n/2\)</span> memiliki sikel Hamilton.</p>
+</div>
+<p>Di sini digraf tidak memuat gelung dan busur ganda searah, tetapi boleh memuat <span class="math inline">\(u\to v\)</span> sekaligus <span class="math inline">\(v\to u\)</span>. Hasil ini adalah padanan teorema Dirac pada graf tak berarah.</p>
+<div class="box thm"><p class="lb" id="teorema-8-5">Teorema 8.5 (Meyniel)</p>
+<p>Digraf kuat berorde <span class="math inline">\(n\ge2\)</span> yang memenuhi <span class="math inline">\(d(u)+d(v)\ge2n-1\)</span> untuk setiap pasangan titik berbeda yang tidak bertetangga memiliki sikel Hamilton.</p>
+</div>
+<div class="box blk"><p><strong>Teorema Woodall</strong></p>
+<p>Jika <span class="math inline">\(d^+(u)+d^-(v)\ge n\)</span> untuk setiap <span class="math inline">\(u\ne v\)</span> tanpa busur <span class="math inline">\(u\to v\)</span>, maka digraf memiliki sikel Hamilton.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Tunjukkan bahwa teorema Meyniel mengakibatkan teorema Ghouila-Houri.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Jika <span class="math inline">\(d(v)\ge n\)</span> untuk setiap <span class="math inline">\(v\)</span>, maka <span class="math inline">\(d(u)+d(v)\ge2n&gt;2n-1\)</span> untuk setiap pasangan, sehingga syarat Meyniel terpenuhi. ∎</p>
+</details>
+</div>
+<h2>Banyak Lintasan Hamilton</h2>
+<div class="box thm"><p class="lb" id="teorema-8-6">Teorema 8.6 (Rédei)</p>
+<p>Banyak lintasan Hamilton berarah pada sebarang turnamen selalu ganjil.</p>
+</div>
+<p>Turnamen transitif memiliki tepat satu lintasan Hamilton, sedangkan sikel berarah <span class="math inline">\(C_3\)</span> memiliki tiga.</p>
+<h2>Latihan</h2>
+<p class="lead">Gambarlah turnamen kecil untuk menguji dugaan Anda.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Turnamen Kuat dan Sikel</p><ol start="1"><li>Gambarlah semua turnamen berorde 3 yang tidak isomorfik. Mana yang kuat?</li><li>Ada berapa turnamen kuat berorde 4 yang tidak isomorfik?</li><li>Pada turnamen di <span class="math inline">\(\mathbb Z_5\)</span> dengan <span class="math inline">\(i\to i+1\)</span> dan <span class="math inline">\(i\to i+2\)</span>, carilah sikel berpanjang 3, 4, dan 5 yang memuat 0.</li><li>Pada turnamen di <span class="math inline">\(\mathbb Z_7\)</span> dengan <span class="math inline">\(i\to i+d\)</span> untuk <span class="math inline">\(d\in\{1,2,4\}\)</span>, carilah sikel Hamilton.</li><li>Buktikan turnamen kuat berorde <span class="math inline">\(n\ge3\)</span> memiliki sedikitnya <span class="math inline">\(n-2\)</span> sikel berpanjang 3.</li><li>Buktikan turnamen kuat berorde <span class="math inline">\(n\ge4\)</span> memiliki titik <span class="math inline">\(v\)</span> sehingga <span class="math inline">\(T-v\)</span> tetap kuat.</li><li>Buktikan turnamen dengan skor <span class="math inline">\(s_1\le\dots\le s_n\)</span> kuat jika dan hanya jika <span class="math inline">\(s_1+\dots+s_k&gt;\binom k2\)</span> untuk setiap <span class="math inline">\(k&lt;n\)</span>.</li><li>Apakah turnamen dengan barisan skor <span class="math inline">\((1,1,2,3,3)\)</span> pasti kuat?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–15: Digraf Umum</p><ol start="9"><li>Berikan digraf kuat yang tidak memiliki sikel Hamilton.</li><li>Berapa banyak sikel Hamilton pada digraf lengkap simetris berorde <span class="math inline">\(n\)</span>?</li><li>Tunjukkan dengan contoh bahwa syarat kuat pada teorema Ghouila-Houri tidak dapat dibuang.</li><li>Buktikan digraf dengan <span class="math inline">\(\delta^+\ge1\)</span> memiliki sikel berarah.</li><li>Buktikan graf berorientasi dengan <span class="math inline">\(\delta^+\ge k\)</span> berorde sedikitnya <span class="math inline">\(2k+1\)</span>.</li><li>Apakah digraf berorde 4 dengan <span class="math inline">\(\delta^+=\delta^-=1\)</span> pasti Hamilton?</li><li>Turunkan teorema Dirac untuk graf tak berarah dari akibat teorema Ghouila-Houri.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–22: Lintasan Hamilton</p><ol start="16"><li>Tentukan banyak lintasan Hamilton pada turnamen kuat berorde 4.</li><li>Tentukan banyak lintasan Hamilton pada turnamen reguler berorde 5.</li><li>Buktikan turnamen transitif memiliki tepat satu lintasan Hamilton.</li><li>Periksa teorema Rédei tentang keganjilan untuk semua turnamen berorde 4.</li><li>Buktikan pada turnamen kuat setiap titik menjadi awal suatu lintasan Hamilton.</li><li>Buktikan pada turnamen kuat setiap titik menjadi akhir suatu lintasan Hamilton.</li><li>Berikan digraf yang tidak memiliki lintasan Hamilton berarah meskipun graf dasarnya lengkap bipartit.</li></ol></div>
