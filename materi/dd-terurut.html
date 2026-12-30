@@ -1,0 +1,83 @@
+<p class="intro">Selain mengelompokkan, relasi dapat mengurutkan. Bab ini membahas himpunan terurut parsial dan total, diagram Hasse, unsur istimewa dan batas, himpunan terurut baik, serta Aksioma Pemilihan dan <a class="xr" href="#dd-terurut/teorema-11-3" title="Teorema 11.3, Dasar-Dasar Matematika, Bab 11: Himpunan Terurut Parsial dan Total">Lemma Zorn</a>.</p>
+<h2>Relasi Urutan</h2>
+<div class="box def"><p class="lb" id="definisi-11-1">Definisi 11.1 (Urutan parsial)</p>
+<p>Relasi <span class="math inline">\(\preceq\)</span> pada <span class="math inline">\(A\)</span> disebut <b>urutan parsial</b> jika refleksif, antisimetris, dan transitif. Pasangan <span class="math inline">\((A,\preceq)\)</span> disebut <b>himpunan terurut parsial</b> (<i>poset</i>).</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-1">Contoh 11.1</p>
+<p>Tunjukkan bahwa keterbagian pada <span class="math inline">\(\mathbb N\)</span> adalah urutan parsial.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Refleksif: <span class="math inline">\(a\mid a\)</span>. Antisimetris: jika <span class="math inline">\(a\mid b\)</span> dan <span class="math inline">\(b\mid a\)</span> dengan <span class="math inline">\(a,b\in\mathbb N\)</span>, maka <span class="math inline">\(a\le b\)</span> dan <span class="math inline">\(b\le a\)</span>. Transitif: telah dibuktikan pada Bab 4. ∎</p>
+</details>
+</div>
+<p>Contoh lain: <span class="math inline">\((\mathbb R,\le)\)</span> dan <span class="math inline">\((\mathcal P(S),\subseteq)\)</span>. Keterbagian pada <span class="math inline">\(\mathbb Z\)</span> <b>bukan</b> urutan parsial karena <span class="math inline">\(1\mid -1\)</span> dan <span class="math inline">\(-1\mid 1\)</span> tetapi <span class="math inline">\(1\neq-1\)</span>.</p>
+<div class="box def"><p class="lb" id="definisi-11-2">Definisi 11.2 (Terbandingkan dan urutan total)</p>
+<p><span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> <b>terbandingkan</b> jika <span class="math inline">\(a\preceq b\)</span> atau <span class="math inline">\(b\preceq a\)</span>. Urutan parsial yang setiap dua anggotanya terbandingkan disebut <b>urutan total</b> (urutan linear). Himpunan bagian yang terurut total disebut <b>rantai</b>, sedangkan himpunan bagian yang anggotanya tidak saling terbandingkan disebut <b>antirantai</b>.</p>
+</div>
+<p><span class="math inline">\((\mathbb R,\le)\)</span> terurut total. <span class="math inline">\((\mathbb N,\mid)\)</span> tidak, karena 2 dan 3 tidak terbandingkan; tetapi <span class="math inline">\(\{1,2,4,8,16\}\)</span> adalah rantai di dalamnya, dan <span class="math inline">\(\{2,3,5,7\}\)</span> antirantai.</p>
+<h2>Diagram Hasse</h2>
+<p class="lead">Diagram Hasse menyajikan poset berhingga tanpa gelung dan tanpa sisi yang mengikuti dari transitivitas.</p>
+<p>Ditulis <span class="math inline">\(a\prec b\)</span> jika <span class="math inline">\(a\preceq b\)</span> dan <span class="math inline">\(a\neq b\)</span>. Anggota <span class="math inline">\(b\)</span> <b>menutupi</b> <span class="math inline">\(a\)</span> jika <span class="math inline">\(a\prec b\)</span> dan tidak ada <span class="math inline">\(c\)</span> dengan <span class="math inline">\(a\prec c\prec b\)</span>. Pada diagram Hasse, <span class="math inline">\(b\)</span> diletakkan di atas <span class="math inline">\(a\)</span> dan keduanya dihubungkan jika <span class="math inline">\(b\)</span> menutupi <span class="math inline">\(a\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/dd11-1.svg" alt="Diagram Hasse pembagi 36"><figcaption>Diagram Hasse pembagi positif 36 dengan urutan keterbagian.</figcaption></figure>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/dd11-2.svg" alt="Diagram Hasse himpunan kuasa dari a, b, c"><figcaption>Diagram Hasse <span class="math inline">\((\mathcal P(\{a,b,c\}),\subseteq)\)</span>.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-11-2">Contoh 11.2</p>
+<p>Gambarkan urutan penutupan pada pembagi positif 12.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Pembaginya 1, 2, 3, 4, 6, 12. Sisinya: 1–2, 1–3, 2–4, 2–6, 3–6, 4–12, dan 6–12.</p>
+</details>
+</div>
+<h2>Unsur Istimewa</h2>
+<div class="box def"><p class="lb" id="definisi-11-3">Definisi 11.3 (Maksimal, minimal, terbesar, terkecil)</p>
+<p>Misalkan <span class="math inline">\((A,\preceq)\)</span> poset dan <span class="math inline">\(m\in A\)</span>.</p><ul><li><span class="math inline">\(m\)</span> <b>maksimal</b> jika tidak ada <span class="math inline">\(x\in A\)</span> dengan <span class="math inline">\(m\prec x\)</span>; <b>minimal</b> jika tidak ada <span class="math inline">\(x\)</span> dengan <span class="math inline">\(x\prec m\)</span>.</li><li><span class="math inline">\(m\)</span> <b>terbesar</b> jika <span class="math inline">\(x\preceq m\)</span> untuk setiap <span class="math inline">\(x\in A\)</span>; <b>terkecil</b> jika <span class="math inline">\(m\preceq x\)</span> untuk setiap <span class="math inline">\(x\in A\)</span>.</li></ul>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-1">Teorema 11.1</p>
+<p>Unsur terbesar, jika ada, tunggal. Unsur terbesar pasti maksimal, tetapi unsur maksimal belum tentu terbesar.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(m\)</span> dan <span class="math inline">\(m'\)</span> terbesar, maka <span class="math inline">\(m'\preceq m\)</span> dan <span class="math inline">\(m\preceq m'\)</span>, sehingga <span class="math inline">\(m=m'\)</span>. Jika <span class="math inline">\(m\)</span> terbesar dan <span class="math inline">\(m\prec x\)</span>, maka <span class="math inline">\(x\preceq m\)</span> dan antisimetri memberi <span class="math inline">\(x=m\)</span>, kontradiksi. Untuk bagian terakhir, pada <span class="math inline">\(\{2,3\}\)</span> dengan keterbagian, 2 dan 3 keduanya maksimal tetapi tidak ada yang terbesar.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-2">Teorema 11.2</p>
+<p>Setiap poset berhingga tak kosong mempunyai unsur maksimal dan unsur minimal.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil <span class="math inline">\(a_1\in A\)</span>. Jika <span class="math inline">\(a_1\)</span> tidak maksimal, ada <span class="math inline">\(a_2\)</span> dengan <span class="math inline">\(a_1\prec a_2\)</span>, dan seterusnya. Karena urutan ketat <span class="math inline">\(\prec\)</span> bersifat transitif dan irefleksif, unsur-unsur ini berbeda. Karena <span class="math inline">\(A\)</span> berhingga, proses berhenti pada unsur maksimal.</p>
+</div>
+<h2>Batas Atas dan Batas Bawah</h2>
+<div class="box def"><p class="lb" id="definisi-11-4">Definisi 11.4 (Supremum dan infimum)</p>
+<p>Misalkan <span class="math inline">\(B\subseteq A\)</span>. <span class="math inline">\(u\in A\)</span> <b>batas atas</b> <span class="math inline">\(B\)</span> jika <span class="math inline">\(b\preceq u\)</span> untuk setiap <span class="math inline">\(b\in B\)</span>. Batas atas terkecil disebut <b>supremum</b> (<span class="math inline">\(\sup B\)</span>). Secara serupa didefinisikan <b>batas bawah</b> dan <b>infimum</b> (<span class="math inline">\(\inf B\)</span>). Poset yang setiap dua anggotanya mempunyai supremum dan infimum disebut <b>kisi</b> (<i>lattice</i>).</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-3">Contoh 11.3</p>
+<p>Di <span class="math inline">\((\mathbb N,\mid)\)</span>, tentukan <span class="math inline">\(\sup\{4,6\}\)</span> dan <span class="math inline">\(\inf\{4,6\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Batas atas <span class="math inline">\(\{4,6\}\)</span> adalah kelipatan persekutuan, sehingga <span class="math inline">\(\sup=\operatorname{KPK}(4,6)=12\)</span> dan <span class="math inline">\(\inf=\operatorname{FPB}(4,6)=2\)</span>.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-11-4">Contoh 11.4</p>
+<p>Di <span class="math inline">\((\mathcal P(S),\subseteq)\)</span>, tentukan <span class="math inline">\(\sup\{A,B\}\)</span> dan <span class="math inline">\(\inf\{A,B\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\sup\{A,B\}=A\cup B\)</span> dan <span class="math inline">\(\inf\{A,B\}=A\cap B\)</span>. Jadi <span class="math inline">\((\mathcal P(S),\subseteq)\)</span> adalah kisi.</p>
+</details>
+</div>
+<h2>Urutan Leksikografis dan Terurut Baik</h2>
+<p>Jika <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> terurut total, <b>urutan leksikografis</b> (urutan kamus) pada <span class="math inline">\(A\times B\)</span> adalah <span class="math inline">\((a,b)\preceq(c,d)\)</span> jika <span class="math inline">\(a\prec c\)</span>, atau <span class="math inline">\(a=c\)</span> dan <span class="math inline">\(b\preceq d\)</span>. Urutan ini juga total.</p>
+<div class="box def"><p class="lb" id="definisi-11-5">Definisi 11.5 (Himpunan terurut baik)</p>
+<p>Himpunan terurut total yang setiap himpunan bagian tak kosongnya mempunyai unsur terkecil disebut <b>terurut baik</b>.</p>
+</div>
+<p><span class="math inline">\((\mathbb N,\le)\)</span> terurut baik, sedangkan <span class="math inline">\((\mathbb Z,\le)\)</span> tidak, dan <span class="math inline">\(([0,1],\le)\)</span> juga tidak karena <span class="math inline">\((0,1]\)</span> tidak mempunyai unsur terkecil.</p>
+<h2>Aksioma Pemilihan dan Lemma Zorn</h2>
+<p class="lead">Untuk himpunan tak berhingga, keberadaan unsur maksimal atau pilihan serentak memerlukan aksioma tambahan.</p>
+<div class="box def"><p class="lb" id="definisi-11-6">Definisi 11.6 (Aksioma Pemilihan)</p>
+<p>Untuk setiap keluarga <span class="math inline">\(\{A_i\}_{i\in I}\)</span> himpunan tak kosong, ada fungsi <span class="math inline">\(f\)</span> yang memilih <span class="math inline">\(f(i)\in A_i\)</span> untuk setiap <span class="math inline">\(i\in I\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-3">Teorema 11.3 (Lemma Zorn)</p>
+<p>Jika <span class="math inline">\((A,\preceq)\)</span> poset tak kosong dan setiap rantai di <span class="math inline">\(A\)</span> mempunyai batas atas di <span class="math inline">\(A\)</span>, maka <span class="math inline">\(A\)</span> mempunyai unsur maksimal.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-11-4">Teorema 11.4 (Teorema terurut baik, Zermelo)</p>
+<p>Setiap himpunan dapat diberi urutan sehingga menjadi terurut baik.</p>
+</div>
+<p>Aksioma Pemilihan, <a class="xr" href="#dd-terurut/teorema-11-3" title="Teorema 11.3, Dasar-Dasar Matematika, Bab 11: Himpunan Terurut Parsial dan Total">Lemma Zorn</a>, dan Teorema Zermelo saling ekuivalen (dengan aksioma teori himpunan lainnya); buktinya berada di luar cakupan mata kuliah ini. Lemma Zorn dipakai, misalnya, untuk membuktikan bahwa setiap ruang vektor mempunyai basis dan setiap ring komutatif dengan unsur satuan <span class="math inline">\(1\neq0\)</span> mempunyai ideal maksimal.</p>
+<h2>Latihan</h2>
+<p class="lead">Gambar diagram Hasse bila membantu.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Urutan parsial</p><ol start="1"><li>Periksa apakah <span class="math inline">\((\mathbb Z,\ge)\)</span> poset.</li><li>Periksa apakah relasi <span class="math inline">\(a\preceq b\iff\lvert a\rvert\le\lvert b\rvert\)</span> pada <span class="math inline">\(\mathbb Z\)</span> urutan parsial.</li><li>Buktikan <span class="math inline">\((\mathcal P(S),\subseteq)\)</span> poset. Kapan ia terurut total?</li><li>Tentukan rantai terpanjang dan antirantai terbesar pada pembagi 30 dengan keterbagian.</li><li>Buktikan invers suatu urutan parsial juga urutan parsial.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–13: Diagram Hasse dan unsur istimewa</p><ol start="6"><li>Gambarkan diagram Hasse pembagi positif 24.</li><li>Gambarkan diagram Hasse <span class="math inline">\(\{2,3,4,6,8,12\}\)</span> dengan keterbagian.</li><li>Untuk poset soal sebelumnya, tentukan unsur maksimal dan minimal.</li><li>Gambarkan diagram Hasse <span class="math inline">\(\mathcal P(\{1,2\})\)</span> tanpa <span class="math inline">\(\varnothing\)</span> dan tentukan unsur minimalnya.</li><li>Beri contoh poset tak berhingga tanpa unsur maksimal.</li><li>Beri contoh poset dengan tepat satu unsur maksimal tetapi tanpa unsur terbesar.</li><li>Buktikan pada urutan total, unsur maksimal adalah unsur terbesar.</li><li>Berapa banyak urutan total pada himpunan 4 unsur?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–19: Batas dan kisi</p><ol start="14"><li>Di <span class="math inline">\((\mathbb N,\mid)\)</span>, tentukan <span class="math inline">\(\sup\)</span> dan <span class="math inline">\(\inf\)</span> dari <span class="math inline">\(\{6,10,15\}\)</span>.</li><li>Di <span class="math inline">\((\mathbb R,\le)\)</span>, tentukan <span class="math inline">\(\sup\)</span> dan <span class="math inline">\(\inf\)</span> dari <span class="math inline">\(\{1-\frac1n: n\in\mathbb N\}\)</span>.</li><li>Di <span class="math inline">\((\mathbb Q,\le)\)</span>, apakah <span class="math inline">\(\{x: x^2&lt;2\}\)</span> mempunyai supremum?</li><li>Buktikan supremum, jika ada, tunggal.</li><li>Apakah pembagi positif 30 dengan keterbagian membentuk kisi?</li><li>Beri contoh poset berhingga yang bukan kisi.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 20–25: Terurut baik dan Zorn</p><ol start="20"><li>Urutkan <span class="math inline">\((2,1),(1,3),(1,2),(2,0)\)</span> dengan urutan leksikografis pada <span class="math inline">\(\mathbb N_0\times\mathbb N_0\)</span>.</li><li>Apakah <span class="math inline">\(\mathbb N\times\mathbb N\)</span> dengan urutan leksikografis terurut baik? Jelaskan.</li><li>Beri urutan pada <span class="math inline">\(\mathbb Z\)</span> sehingga menjadi terurut baik.</li><li>Apakah <span class="math inline">\((\mathbb Q\cap[0,\infty),\le)\)</span> terurut baik?</li><li>Buktikan setiap himpunan bagian dari himpunan terurut baik juga terurut baik.</li><li>Pada <span class="math inline">\(A=\{x\in\mathbb R: 0\le x&lt;1\}\)</span> dengan <span class="math inline">\(\le\)</span>, tunjukkan syarat <a class="xr" href="#dd-terurut/teorema-11-3" title="Teorema 11.3, Dasar-Dasar Matematika, Bab 11: Himpunan Terurut Parsial dan Total">Lemma Zorn</a> tidak terpenuhi.</li></ol></div>

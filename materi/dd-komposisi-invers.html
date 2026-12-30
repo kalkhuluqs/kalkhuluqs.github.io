@@ -1,0 +1,100 @@
+<p class="intro">Fungsi dapat dirangkai dan, jika bijektif, dibalik. Bab ini membahas komposisi, fungsi invers, sifat peta dan prapeta, lalu memakai bijeksi untuk membandingkan ukuran himpunan tak berhingga.</p>
+<h2>Komposisi Fungsi</h2>
+<div class="box def"><p class="lb" id="definisi-13-1">Definisi 13.1 (Komposisi)</p>
+<p>Untuk <span class="math inline">\(f:A\to B\)</span> dan <span class="math inline">\(g:B\to C\)</span>, <b>komposisi</b> <span class="math inline">\(g\circ f:A\to C\)</span> didefinisikan oleh <span class="math inline">\((g\circ f)(a)=g(f(a))\)</span>.</p>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/dd13-1.svg" alt="Diagram komposisi dari A ke B ke C"><figcaption><span class="math inline">\(g\circ f\)</span> berarti <span class="math inline">\(f\)</span> dikerjakan lebih dahulu.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-13-1">Contoh 13.1</p>
+<p>Untuk <span class="math inline">\(f(x)=2x+1\)</span> dan <span class="math inline">\(g(x)=x^2\)</span> pada <span class="math inline">\(\mathbb R\)</span>, tentukan <span class="math inline">\(g\circ f\)</span> dan <span class="math inline">\(f\circ g\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\((g\circ f)(x)=(2x+1)^2\)</span> dan <span class="math inline">\((f\circ g)(x)=2x^2+1\)</span>. Komposisi umumnya tidak komutatif.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Asosiatif)</p>
+<p>Jika <span class="math inline">\(f:A\to B\)</span>, <span class="math inline">\(g:B\to C\)</span>, dan <span class="math inline">\(h:C\to D\)</span>, maka <span class="math inline">\(h\circ(g\circ f)=(h\circ g)\circ f\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk setiap <span class="math inline">\(a\in A\)</span>, kedua ruas bernilai <span class="math inline">\(h(g(f(a)))\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Komposisi dan jenis fungsi)</p>
+<ol><li>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> injektif, maka <span class="math inline">\(g\circ f\)</span> injektif.</li><li>Jika <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> surjektif, maka <span class="math inline">\(g\circ f\)</span> surjektif.</li><li>Jika <span class="math inline">\(g\circ f\)</span> injektif, maka <span class="math inline">\(f\)</span> injektif.</li><li>Jika <span class="math inline">\(g\circ f\)</span> surjektif, maka <span class="math inline">\(g\)</span> surjektif.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> (1) Jika <span class="math inline">\(g(f(a))=g(f(a'))\)</span>, maka <span class="math inline">\(f(a)=f(a')\)</span>, lalu <span class="math inline">\(a=a'\)</span>. (2) Untuk <span class="math inline">\(c\in C\)</span> ada <span class="math inline">\(b\)</span> dengan <span class="math inline">\(g(b)=c\)</span>, dan ada <span class="math inline">\(a\)</span> dengan <span class="math inline">\(f(a)=b\)</span>. (3) Jika <span class="math inline">\(f(a)=f(a')\)</span>, maka <span class="math inline">\(g(f(a))=g(f(a'))\)</span>, sehingga <span class="math inline">\(a=a'\)</span>. (4) Untuk <span class="math inline">\(c\in C\)</span> ada <span class="math inline">\(a\)</span> dengan <span class="math inline">\(g(f(a))=c\)</span>; ambil <span class="math inline">\(b=f(a)\)</span>.</p>
+</div>
+<h2>Fungsi Invers</h2>
+<div class="box def"><p class="lb" id="definisi-13-2">Definisi 13.2 (Fungsi invers)</p>
+<p><span class="math inline">\(g:B\to A\)</span> disebut <b>invers</b> dari <span class="math inline">\(f:A\to B\)</span> jika <span class="math inline">\(g\circ f=\mathrm{id}_A\)</span> dan <span class="math inline">\(f\circ g=\mathrm{id}_B\)</span>, dengan <span class="math inline">\(\mathrm{id}\)</span> fungsi identitas. Invers ditulis <span class="math inline">\(f^{-1}\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3 (Syarat mempunyai invers)</p>
+<p><span class="math inline">\(f:A\to B\)</span> mempunyai invers jika dan hanya jika <span class="math inline">\(f\)</span> bijektif. Invers tersebut tunggal.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\((\Rightarrow)\)</span> Jika <span class="math inline">\(g\)</span> invers <span class="math inline">\(f\)</span>, maka <span class="math inline">\(g\circ f=\mathrm{id}_A\)</span> injektif, sehingga <span class="math inline">\(f\)</span> injektif, dan <span class="math inline">\(f\circ g=\mathrm{id}_B\)</span> surjektif, sehingga <span class="math inline">\(f\)</span> surjektif. <span class="math inline">\((\Leftarrow)\)</span> Untuk setiap <span class="math inline">\(b\in B\)</span> ada tepat satu <span class="math inline">\(a\)</span> dengan <span class="math inline">\(f(a)=b\)</span>; definisikan <span class="math inline">\(g(b)=a\)</span>. Ketunggalan: jika <span class="math inline">\(g,h\)</span> invers, maka <span class="math inline">\(g=g\circ(f\circ h)=(g\circ f)\circ h=h\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-13-4">Teorema 13.4</p>
+<p>Jika <span class="math inline">\(f:A\to B\)</span> dan <span class="math inline">\(g:B\to C\)</span> bijektif, maka <span class="math inline">\((g\circ f)^{-1}=f^{-1}\circ g^{-1}\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\((f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ(g^{-1}\circ g)\circ f=\mathrm{id}_A\)</span>, dan urutan sebaliknya serupa.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
+<p>Tentukan invers dari <span class="math inline">\(f:\mathbb R\setminus\{1\}\to\mathbb R\setminus\{2\}\)</span>, <span class="math inline">\(f(x)=\dfrac{2x+3}{x-1}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dari <span class="math inline">\(y=\frac{2x+3}{x-1}\)</span> diperoleh <span class="math inline">\(x(y-2)=y+3\)</span>, sehingga <span class="math inline">\(f^{-1}(y)=\dfrac{y+3}{y-2}\)</span>. Keduanya terdefinisi karena <span class="math inline">\(f(x)\neq2\)</span> dan <span class="math inline">\(f^{-1}(y)\neq1\)</span>.</p>
+</details>
+</div>
+<h2>Sifat Peta dan Prapeta</h2>
+<div class="box thm"><p class="lb" id="teorema-13-5">Teorema 13.5</p>
+<p>Misalkan <span class="math inline">\(f:A\to B\)</span>, <span class="math inline">\(X_1,X_2\subseteq A\)</span>, dan <span class="math inline">\(Y_1,Y_2\subseteq B\)</span>.</p><ol><li><span class="math inline">\(f(X_1\cup X_2)=f(X_1)\cup f(X_2)\)</span> dan <span class="math inline">\(f(X_1\cap X_2)\subseteq f(X_1)\cap f(X_2)\)</span>.</li><li><span class="math inline">\(f^{-1}(Y_1\cup Y_2)=f^{-1}(Y_1)\cup f^{-1}(Y_2)\)</span> dan <span class="math inline">\(f^{-1}(Y_1\cap Y_2)=f^{-1}(Y_1)\cap f^{-1}(Y_2)\)</span>.</li><li><span class="math inline">\(X_1\subseteq f^{-1}(f(X_1))\)</span> dan <span class="math inline">\(f(f^{-1}(Y_1))\subseteq Y_1\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Untuk inklusi irisan: jika <span class="math inline">\(y=f(x)\)</span> dengan <span class="math inline">\(x\in X_1\cap X_2\)</span>, maka <span class="math inline">\(y\in f(X_1)\)</span> dan <span class="math inline">\(y\in f(X_2)\)</span>. Untuk prapeta: <span class="math inline">\(a\in f^{-1}(Y_1\cap Y_2)\)</span> setara dengan <span class="math inline">\(f(a)\in Y_1\)</span> dan <span class="math inline">\(f(a)\in Y_2\)</span>. Bagian lain serupa.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-13-3">Contoh 13.3</p>
+<p>Beri contoh <span class="math inline">\(f(X_1\cap X_2)\neq f(X_1)\cap f(X_2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(f(x)=x^2\)</span>, <span class="math inline">\(X_1=\{-1\}\)</span>, <span class="math inline">\(X_2=\{1\}\)</span>. Maka <span class="math inline">\(f(X_1\cap X_2)=\varnothing\)</span>, tetapi <span class="math inline">\(f(X_1)\cap f(X_2)=\{1\}\)</span>.</p>
+</details>
+</div>
+<h2>Kardinalitas Himpunan Tak Berhingga</h2>
+<p class="lead">Dua himpunan sama banyak jika anggotanya dapat dipasangkan satu-satu.</p>
+<div class="box def"><p class="lb" id="definisi-13-3">Definisi 13.3 (Ekuipoten dan terhitung)</p>
+<p><span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> disebut <b>ekuipoten</b>, ditulis <span class="math inline">\(\lvert A\rvert=\lvert B\rvert\)</span>, jika ada bijeksi <span class="math inline">\(f:A\to B\)</span>. Himpunan yang ekuipoten dengan <span class="math inline">\(\mathbb N\)</span> disebut <b>terbilang</b>. Himpunan yang berhingga atau terbilang disebut <b>terhitung</b>, selainnya <b>tak terhitung</b>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-13-4">Contoh 13.4</p>
+<p>Tunjukkan bahwa himpunan bilangan genap positif dan <span class="math inline">\(\mathbb Z\)</span> terbilang.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(n\mapsto 2n\)</span> adalah bijeksi dari <span class="math inline">\(\mathbb N\)</span> ke bilangan genap positif. Bijeksi <span class="math inline">\(\mathbb N\to\mathbb Z\)</span> telah diberikan pada Bab 12. Himpunan tak berhingga dapat ekuipoten dengan himpunan bagian sejatinya.</p>
+</details>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/dd13-2.svg" alt="Kisi titik dengan lintasan zigzag diagonal yang mengunjungi semua pasangan bilangan asli"><figcaption>Pencacahan diagonal menunjukkan <span class="math inline">\(\mathbb N\times\mathbb N\)</span> terbilang.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-13-6">Teorema 13.6</p>
+<p><span class="math inline">\(\mathbb N\times\mathbb N\)</span> dan <span class="math inline">\(\mathbb Q\)</span> terbilang.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pasangan <span class="math inline">\((m,n)\)</span> didaftar per diagonal <span class="math inline">\(m+n=2,3,4,\dots\)</span>; setiap pasangan mendapat tepat satu nomor. Untuk <span class="math inline">\(\mathbb Q\)</span>, bilangan rasional positif didaftar dengan urutan yang sama sambil melewati pecahan yang sudah muncul, lalu disisipkan 0 dan bilangan negatifnya.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-13-7">Teorema 13.7 (Cantor)</p>
+<p>Selang <span class="math inline">\((0,1)\)</span>, dan karena itu <span class="math inline">\(\mathbb R\)</span>, tak terhitung.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Andaikan semua bilangan di <span class="math inline">\((0,1)\)</span> dapat didaftar <span class="math inline">\(x_1,x_2,x_3,\dots\)</span> dengan penulisan desimal tanpa ekor angka 9. Bentuk <span class="math inline">\(y=0{,}d_1d_2d_3\dots\)</span> dengan <span class="math inline">\(d_n=5\)</span> jika digit ke-<span class="math inline">\(n\)</span> dari <span class="math inline">\(x_n\)</span> bukan 5, dan <span class="math inline">\(d_n=4\)</span> jika digit itu 5. Maka <span class="math inline">\(y\in(0,1)\)</span> berbeda dari setiap <span class="math inline">\(x_n\)</span> pada digit ke-<span class="math inline">\(n\)</span>. Kontradiksi.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-13-8">Teorema 13.8 (Teorema Cantor)</p>
+<p>Untuk setiap himpunan <span class="math inline">\(A\)</span>, tidak ada fungsi surjektif dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(\mathcal P(A)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(f:A\to\mathcal P(A)\)</span> dan <span class="math inline">\(D=\{a\in A: a\notin f(a)\}\)</span>. Jika <span class="math inline">\(D=f(d)\)</span>, maka <span class="math inline">\(d\in D\leftrightarrow d\notin f(d)=D\)</span>. Kontradiksi, sehingga <span class="math inline">\(D\)</span> tidak tercapai.</p>
+</div>
+<p>Karena <span class="math inline">\(a\mapsto\{a\}\)</span> injektif, Teorema Cantor menyatakan bahwa <span class="math inline">\(\mathcal P(A)\)</span> selalu "lebih besar" daripada <span class="math inline">\(A\)</span>. Jadi ada tak berhingga banyak tingkat ketakberhinggaan.</p>
+<div class="box thm"><p class="lb" id="teorema-13-9">Teorema 13.9 (Schröder–Bernstein)</p>
+<p>Jika ada fungsi injektif <span class="math inline">\(f:A\to B\)</span> dan <span class="math inline">\(g:B\to A\)</span>, maka <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> ekuipoten.</p>
+</div>
+<p>Bukti teorema ini tidak dibahas di sini. Contoh pemakaiannya: karena <span class="math inline">\(x\mapsto x\)</span> injektif dari <span class="math inline">\((0,1)\)</span> ke <span class="math inline">\([0,1]\)</span> dan <span class="math inline">\(x\mapsto\frac{x+1}3\)</span> injektif dari <span class="math inline">\([0,1]\)</span> ke <span class="math inline">\((0,1)\)</span>, kedua selang itu ekuipoten.</p>
+<h2>Latihan</h2>
+<p class="lead">Untuk kardinalitas, tunjukkan bijeksinya atau gunakan teorema yang ada.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Komposisi</p><ol start="1"><li>Untuk <span class="math inline">\(f(x)=x+3\)</span> dan <span class="math inline">\(g(x)=2x\)</span>, tentukan <span class="math inline">\(g\circ f\)</span>, <span class="math inline">\(f\circ g\)</span>, dan <span class="math inline">\(f\circ f\)</span>.</li><li>Tentukan <span class="math inline">\(f\)</span> dan <span class="math inline">\(g\)</span> sehingga <span class="math inline">\(h(x)=\sqrt{x^2+1}=(g\circ f)(x)\)</span>.</li><li>Beri contoh <span class="math inline">\(g\circ f\)</span> injektif tetapi <span class="math inline">\(g\)</span> tidak injektif.</li><li>Beri contoh <span class="math inline">\(g\circ f\)</span> surjektif tetapi <span class="math inline">\(f\)</span> tidak surjektif.</li><li>Jika <span class="math inline">\(f:A\to A\)</span> dan <span class="math inline">\(f\circ f=\mathrm{id}_A\)</span>, buktikan <span class="math inline">\(f\)</span> bijektif.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–10: Invers</p><ol start="6"><li>Tentukan invers <span class="math inline">\(f(x)=5x-7\)</span> pada <span class="math inline">\(\mathbb R\)</span>.</li><li>Tentukan invers <span class="math inline">\(f:[0,\infty)\to[1,\infty)\)</span>, <span class="math inline">\(f(x)=x^2+1\)</span>.</li><li>Tentukan invers <span class="math inline">\(f(x,y)=(x+y,x-y)\)</span> pada <span class="math inline">\(\mathbb R^2\)</span>.</li><li>Buktikan <span class="math inline">\((f^{-1})^{-1}=f\)</span> untuk <span class="math inline">\(f\)</span> bijektif.</li><li>Buktikan <span class="math inline">\(f\)</span> injektif jika dan hanya jika <span class="math inline">\(f\)</span> mempunyai invers kiri (<span class="math inline">\(A\neq\varnothing\)</span>).</li></ol></div>
+<div class="box soal"><p class="lb">Soal 11–13: Peta dan prapeta</p><ol start="11"><li>Buktikan <span class="math inline">\(f(X_1\cap X_2)=f(X_1)\cap f(X_2)\)</span> jika <span class="math inline">\(f\)</span> injektif.</li><li>Buktikan <span class="math inline">\(f^{-1}(B\setminus Y)=A\setminus f^{-1}(Y)\)</span>.</li><li>Buktikan <span class="math inline">\(f(f^{-1}(Y))=Y\cap f(A)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 14–23: Kardinalitas</p><ol start="14"><li>Buktikan himpunan bilangan ganjil terbilang.</li><li>Tentukan bijeksi dari <span class="math inline">\((0,1)\)</span> ke <span class="math inline">\((a,b)\)</span>.</li><li>Tentukan bijeksi dari <span class="math inline">\((0,1)\)</span> ke <span class="math inline">\((0,\infty)\)</span>.</li><li>Buktikan gabungan dua himpunan terbilang adalah terbilang.</li><li>Buktikan himpunan bagian tak berhingga dari himpunan terbilang adalah terbilang.</li><li>Buktikan himpunan semua himpunan bagian berhingga dari <span class="math inline">\(\mathbb N\)</span> terbilang.</li><li>Buktikan himpunan bilangan irasional tak terhitung.</li><li>Buktikan himpunan semua barisan 0 dan 1 tak terhitung.</li><li>Apakah himpunan polinom berkoefisien bulat terhitung? Jelaskan.</li><li>Gunakan Schröder–Bernstein untuk menunjukkan <span class="math inline">\((0,1)\)</span> dan <span class="math inline">\([0,1)\)</span> ekuipoten.</li></ol></div>

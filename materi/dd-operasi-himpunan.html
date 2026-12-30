@@ -1,0 +1,84 @@
+<p class="intro">Dari himpunan yang ada dapat dibentuk himpunan baru dengan operasi gabungan, irisan, selisih, dan komplemen. Bab ini membahas sifat-sifat operasi tersebut, cara membuktikannya, prinsip inklusi dan eksklusi, serta keluarga himpunan.</p>
+<h2>Operasi Dasar</h2>
+<div class="box def"><p class="lb" id="definisi-8-1">Definisi 8.1 (Operasi himpunan)</p>
+<p>Misalkan <span class="math inline">\(A,B\subseteq S\)</span>.</p><ul><li><b>Gabungan</b>: <span class="math inline">\(A\cup B=\{x: x\in A \text{ atau } x\in B\}\)</span>.</li><li><b>Irisan</b>: <span class="math inline">\(A\cap B=\{x: x\in A \text{ dan } x\in B\}\)</span>.</li><li><b>Selisih</b>: <span class="math inline">\(A\setminus B=\{x: x\in A \text{ dan } x\notin B\}\)</span>.</li><li><b>Komplemen</b>: <span class="math inline">\(A^c=S\setminus A\)</span>.</li><li><b>Selisih simetris</b>: <span class="math inline">\(A\triangle B=(A\setminus B)\cup(B\setminus A)\)</span>.</li></ul>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/dd08-1.svg" alt="Diagram Venn gabungan, irisan, selisih, dan selisih simetris"><figcaption>Daerah berwarna menunjukkan hasil operasi.</figcaption></figure>
+<p>Himpunan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> disebut <b>saling lepas</b> jika <span class="math inline">\(A\cap B=\varnothing\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-8-1">Contoh 8.1</p>
+<p>Misalkan <span class="math inline">\(S=\{1,2,\dots,10\}\)</span>, <span class="math inline">\(A=\{1,2,3,4,5\}\)</span>, dan <span class="math inline">\(B=\{4,5,6,7\}\)</span>. Tentukan <span class="math inline">\(A\cup B\)</span>, <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\setminus B\)</span>, <span class="math inline">\(A^c\)</span>, dan <span class="math inline">\(A\triangle B\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(A\cup B=\{1,\dots,7\}\)</span>, <span class="math inline">\(A\cap B=\{4,5\}\)</span>, <span class="math inline">\(A\setminus B=\{1,2,3\}\)</span>, <span class="math inline">\(A^c=\{6,7,8,9,10\}\)</span>, dan <span class="math inline">\(A\triangle B=\{1,2,3,6,7\}\)</span>.</p>
+</details>
+</div>
+<h2>Hukum-hukum Aljabar Himpunan</h2>
+<p class="lead"><a class="xr" href="#dd-operasi-himpunan/teorema-8-1" title="Teorema 8.1, Dasar-Dasar Matematika, Bab 8: Operasi Himpunan">Hukum himpunan</a> adalah bayangan hukum logika: <span class="math inline">\(\cup\)</span> seperti <span class="math inline">\(\lor\)</span>, <span class="math inline">\(\cap\)</span> seperti <span class="math inline">\(\land\)</span>, dan komplemen seperti <span class="math inline">\(\neg\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-8-1">Teorema 8.1 (Hukum himpunan)</p>
+<p>Untuk <span class="math inline">\(A,B,C\subseteq S\)</span>:</p><ol><li>komutatif: <span class="math inline">\(A\cup B=B\cup A\)</span>, <span class="math inline">\(A\cap B=B\cap A\)</span>;</li><li>asosiatif: <span class="math inline">\((A\cup B)\cup C=A\cup(B\cup C)\)</span>, <span class="math inline">\((A\cap B)\cap C=A\cap(B\cap C)\)</span>;</li><li>distributif: <span class="math inline">\(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\)</span>, <span class="math inline">\(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\)</span>;</li><li>identitas: <span class="math inline">\(A\cup\varnothing=A\)</span>, <span class="math inline">\(A\cap S=A\)</span>;</li><li>komplemen: <span class="math inline">\(A\cup A^c=S\)</span>, <span class="math inline">\(A\cap A^c=\varnothing\)</span>, <span class="math inline">\((A^c)^c=A\)</span>;</li><li>idempoten: <span class="math inline">\(A\cup A=A\)</span>, <span class="math inline">\(A\cap A=A\)</span>;</li><li>absorpsi: <span class="math inline">\(A\cup(A\cap B)=A\)</span>, <span class="math inline">\(A\cap(A\cup B)=A\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Semua hukum diturunkan dari hukum logika. Sebagai contoh, untuk distributif pertama: <span class="math inline">\(x\in A\cap(B\cup C)\)</span> setara dengan <span class="math inline">\(x\in A\land(x\in B\lor x\in C)\)</span>, yang setara dengan <span class="math inline">\((x\in A\land x\in B)\lor(x\in A\land x\in C)\)</span>, yaitu <span class="math inline">\(x\in(A\cap B)\cup(A\cap C)\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-2">Teorema 8.2 (De Morgan)</p>
+<p><span class="math display">\[(A\cup B)^c=A^c\cap B^c,\qquad(A\cap B)^c=A^c\cup B^c.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> <span class="math inline">\(x\in(A\cup B)^c\)</span> berarti <span class="math inline">\(\neg(x\in A\lor x\in B)\)</span>, setara dengan <span class="math inline">\(x\notin A\land x\notin B\)</span>, yaitu <span class="math inline">\(x\in A^c\cap B^c\)</span>. Persamaan kedua serupa.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-2">Contoh 8.2</p>
+<p>Buktikan secara aljabar <span class="math inline">\(A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Dengan <span class="math inline">\(A\setminus X=A\cap X^c\)</span>:
+<span class="math display">\[\begin{aligned}A\setminus(B\cup C)&amp;=A\cap(B\cup C)^c=A\cap B^c\cap C^c\\&amp;=(A\cap B^c)\cap(A\cap C^c)=(A\setminus B)\cap(A\setminus C).\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-3">Contoh 8.3</p>
+<p>Buktikan <span class="math inline">\(A\subseteq B\)</span> jika dan hanya jika <span class="math inline">\(A\cap B=A\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\((\Rightarrow)\)</span> Jelas <span class="math inline">\(A\cap B\subseteq A\)</span>. Jika <span class="math inline">\(x\in A\)</span>, maka <span class="math inline">\(x\in B\)</span>, sehingga <span class="math inline">\(x\in A\cap B\)</span>. <span class="math inline">\((\Leftarrow)\)</span> Jika <span class="math inline">\(x\in A=A\cap B\)</span>, maka <span class="math inline">\(x\in B\)</span>. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-4">Contoh 8.4</p>
+<p>Benarkah <span class="math inline">\(A\cup B=A\cup C\)</span> mengakibatkan <span class="math inline">\(B=C\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tidak. Ambil <span class="math inline">\(A=\{1\}\)</span>, <span class="math inline">\(B=\{1\}\)</span>, dan <span class="math inline">\(C=\varnothing\)</span>. Maka <span class="math inline">\(A\cup B=A\cup C=\{1\}\)</span>, tetapi <span class="math inline">\(B\neq C\)</span>.</p>
+</details>
+</div>
+<h2>Prinsip Inklusi dan Eksklusi</h2>
+<div class="box thm"><p class="lb" id="teorema-8-3">Teorema 8.3 (Inklusi dan eksklusi)</p>
+<p>Untuk himpunan berhingga:</p><ol><li><span class="math inline">\(\lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert\)</span>;</li><li><span class="math inline">\(\lvert A\cup B\cup C\rvert=\lvert A\rvert+\lvert B\rvert+\lvert C\rvert-\lvert A\cap B\rvert-\lvert A\cap C\rvert-\lvert B\cap C\rvert+\lvert A\cap B\cap C\rvert\)</span>.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada bagian pertama, anggota <span class="math inline">\(A\cap B\)</span> terhitung dua kali dalam <span class="math inline">\(\lvert A\rvert+\lvert B\rvert\)</span>, sehingga dikurangkan sekali. Bagian kedua diperoleh dengan menerapkan bagian pertama pada <span class="math inline">\((A\cup B)\cup C\)</span> dan hukum distributif.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-5">Contoh 8.5</p>
+<p>Dari 100 mahasiswa, 60 mengambil Kalkulus, 45 mengambil Aljabar, dan 20 mengambil keduanya. Berapa mahasiswa yang tidak mengambil keduanya?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(\lvert K\cup A\rvert=60+45-20=85\)</span>. Jadi 15 mahasiswa tidak mengambil Kalkulus maupun Aljabar.</p>
+</details>
+</div>
+<h2>Keluarga Himpunan</h2>
+<p class="lead">Operasi gabungan dan irisan dapat diperluas ke sebanyak apa pun himpunan.</p>
+<div class="box def"><p class="lb" id="definisi-8-2">Definisi 8.2 (Keluarga berindeks)</p>
+<p>Misalkan <span class="math inline">\(I\)</span> himpunan indeks dan <span class="math inline">\(A_i\subseteq S\)</span> untuk setiap <span class="math inline">\(i\in I\)</span>. Didefinisikan
+<span class="math display">\[\bigcup_{i\in I}A_i=\{x:\exists i\in I\,(x\in A_i)\},\qquad\bigcap_{i\in I}A_i=\{x:\forall i\in I\,(x\in A_i)\},\]</span>
+dengan <span class="math inline">\(I\neq\varnothing\)</span> untuk irisan.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-8-4">Teorema 8.4 (De Morgan untuk keluarga)</p>
+<p><span class="math display">\[\Big(\bigcup_{i\in I}A_i\Big)^c=\bigcap_{i\in I}A_i^c,\qquad\Big(\bigcap_{i\in I}A_i\Big)^c=\bigcup_{i\in I}A_i^c.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Keduanya adalah <a class="xr" href="#dd-predikat/teorema-3-1" title="Teorema 3.1, Dasar-Dasar Matematika, Bab 3: Predikat dan Kuantor">De Morgan untuk kuantor</a>: <span class="math inline">\(\neg\exists i\,(x\in A_i)\equiv\forall i\,(x\notin A_i)\)</span> dan <span class="math inline">\(\neg\forall i\,(x\in A_i)\equiv\exists i\,(x\notin A_i)\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-8-6">Contoh 8.6</p>
+<p>Untuk <span class="math inline">\(A_n=\left(0,\tfrac1n\right)\)</span> dan <span class="math inline">\(B_n=\left[0,1+\tfrac1n\right)\)</span>, <span class="math inline">\(n\in\mathbb N\)</span>, tentukan <span class="math inline">\(\bigcup A_n\)</span>, <span class="math inline">\(\bigcap A_n\)</span>, dan <span class="math inline">\(\bigcap B_n\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(A_n\)</span> makin mengecil, <span class="math inline">\(\bigcup A_n=A_1=(0,1)\)</span>. Tidak ada <span class="math inline">\(x&gt;0\)</span> yang lebih kecil daripada semua <span class="math inline">\(\frac1n\)</span>, sehingga <span class="math inline">\(\bigcap A_n=\varnothing\)</span>. Untuk <span class="math inline">\(B_n\)</span>: <span class="math inline">\(\bigcap B_n=[0,1]\)</span>.</p>
+</details>
+</div>
+<h2>Latihan</h2>
+<p class="lead">Buktikan kesamaan himpunan dengan dua inklusi atau <a class="xr" href="#dd-operasi-himpunan/teorema-8-1" title="Teorema 8.1, Dasar-Dasar Matematika, Bab 8: Operasi Himpunan">hukum himpunan</a>.</p>
+<div class="box soal"><p class="lb">Soal 1–3: Perhitungan</p><ol start="1"><li>Untuk <span class="math inline">\(A=\{1,3,5,7\}\)</span>, <span class="math inline">\(B=\{2,3,5\}\)</span>, <span class="math inline">\(S=\{1,\dots,8\}\)</span>, tentukan <span class="math inline">\(A\cup B\)</span>, <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\setminus B\)</span>, <span class="math inline">\(B\setminus A\)</span>, dan <span class="math inline">\((A\cup B)^c\)</span>.</li><li>Tentukan <span class="math inline">\(A\triangle B\)</span> untuk himpunan pada soal sebelumnya.</li><li>Untuk <span class="math inline">\(A=[0,3]\)</span> dan <span class="math inline">\(B=(1,5)\)</span>, tentukan <span class="math inline">\(A\cup B\)</span>, <span class="math inline">\(A\cap B\)</span>, dan <span class="math inline">\(A\setminus B\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 4–14: Pembuktian</p><ol start="4"><li>Buktikan <span class="math inline">\(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\)</span>.</li><li>Buktikan <span class="math inline">\((A\cap B)^c=A^c\cup B^c\)</span> dengan pembuktian anggota.</li><li>Buktikan <span class="math inline">\(A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)\)</span>.</li><li>Buktikan <span class="math inline">\((A\setminus B)\setminus C=A\setminus(B\cup C)\)</span>.</li><li>Buktikan <span class="math inline">\(A\subseteq B\)</span> jika dan hanya jika <span class="math inline">\(B^c\subseteq A^c\)</span>.</li><li>Buktikan <span class="math inline">\(A\subseteq B\)</span> jika dan hanya jika <span class="math inline">\(A\cup B=B\)</span>.</li><li>Buktikan <span class="math inline">\(A\triangle B=(A\cup B)\setminus(A\cap B)\)</span>.</li><li>Buktikan <span class="math inline">\(A\triangle B=\varnothing\)</span> jika dan hanya jika <span class="math inline">\(A=B\)</span>.</li><li>Buktikan atau sangkal: <span class="math inline">\((A\setminus B)\cup B=A\)</span>.</li><li>Buktikan atau sangkal: <span class="math inline">\(\mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)\)</span>.</li><li>Buktikan atau sangkal: <span class="math inline">\(\mathcal P(A\cup B)=\mathcal P(A)\cup\mathcal P(B)\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–18: Inklusi dan eksklusi</p><ol start="15"><li>Dari 40 orang, 25 suka teh, 22 suka kopi, dan 10 suka keduanya. Berapa yang tidak suka keduanya?</li><li>Berapa banyak bilangan dari 1 sampai 100 yang habis dibagi 2 atau 5?</li><li>Berapa banyak bilangan dari 1 sampai 300 yang habis dibagi 3, 5, atau 7?</li><li>Dari 1 sampai 100, berapa banyak bilangan yang tidak habis dibagi 2, 3, maupun 5?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 19–23: Keluarga himpunan</p><ol start="19"><li>Untuk <span class="math inline">\(A_n=[-n,n]\)</span>, tentukan <span class="math inline">\(\bigcup A_n\)</span> dan <span class="math inline">\(\bigcap A_n\)</span>.</li><li>Untuk <span class="math inline">\(A_n=\left(-\frac1n,\frac1n\right)\)</span>, tentukan <span class="math inline">\(\bigcap A_n\)</span>.</li><li>Untuk <span class="math inline">\(A_n=\left[\frac1n,1\right]\)</span>, tentukan <span class="math inline">\(\bigcup A_n\)</span>.</li><li>Buktikan <span class="math inline">\(B\cap\bigcup_{i\in I}A_i=\bigcup_{i\in I}(B\cap A_i)\)</span>.</li><li>Buktikan <span class="math inline">\(B\cup\bigcap_{i\in I}A_i=\bigcap_{i\in I}(B\cup A_i)\)</span>.</li></ol></div>

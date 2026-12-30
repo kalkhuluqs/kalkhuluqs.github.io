@@ -1,0 +1,83 @@
+<p class="intro">Fungsi adalah relasi khusus yang memasangkan setiap anggota daerah asal dengan tepat satu anggota daerah kawan. Bab ini membahas peta dan prapeta, sifat injektif, surjektif, dan bijektif, serta operasi biner.</p>
+<h2>Pengertian Fungsi</h2>
+<div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Fungsi)</p>
+<p><b>Fungsi</b> <span class="math inline">\(f:A\to B\)</span> adalah relasi dari <span class="math inline">\(A\)</span> ke <span class="math inline">\(B\)</span> sehingga untuk setiap <span class="math inline">\(a\in A\)</span> ada <b>tepat satu</b> <span class="math inline">\(b\in B\)</span> dengan <span class="math inline">\((a,b)\in f\)</span>, ditulis <span class="math inline">\(f(a)=b\)</span>. <span class="math inline">\(A\)</span> disebut <b>domain</b>, <span class="math inline">\(B\)</span> <b>kodomain</b>, dan <span class="math inline">\(f(A)=\{f(a):a\in A\}\)</span> disebut <b>range</b>.</p>
+</div>
+<p>Dua fungsi <span class="math inline">\(f,g:A\to B\)</span> sama jika <span class="math inline">\(f(a)=g(a)\)</span> untuk setiap <span class="math inline">\(a\in A\)</span>. Untuk memeriksa apakah suatu aturan benar-benar fungsi, pastikan setiap anggota domain mempunyai bayangan, bayangannya tunggal, dan berada di kodomain.</p>
+<div class="box ex"><p class="lb" id="contoh-12-1">Contoh 12.1</p>
+<p>Apakah <span class="math inline">\(f:\mathbb Q\to\mathbb Z\)</span>, <span class="math inline">\(f(\tfrac ab)=a\)</span>, sebuah fungsi?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Bukan, karena <span class="math inline">\(\frac12=\frac24\)</span> tetapi aturan memberi 1 dan 2. Aturan ini tidak terdefinisi dengan baik.</p>
+</details>
+</div>
+<h2>Peta dan Prapeta</h2>
+<div class="box def"><p class="lb" id="definisi-12-2">Definisi 12.2 (Peta dan prapeta)</p>
+<p>Untuk <span class="math inline">\(X\subseteq A\)</span> dan <span class="math inline">\(Y\subseteq B\)</span>: <b>peta</b> <span class="math inline">\(f(X)=\{f(x):x\in X\}\)</span> dan <b>prapeta</b> <span class="math inline">\(f^{-1}(Y)=\{a\in A: f(a)\in Y\}\)</span>.</p>
+</div>
+<p>Notasi <span class="math inline">\(f^{-1}(Y)\)</span> tidak mensyaratkan <span class="math inline">\(f\)</span> mempunyai invers.</p>
+<div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p>
+<p>Untuk <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span>, <span class="math inline">\(f(x)=x^2\)</span>, tentukan <span class="math inline">\(f([-1,2])\)</span>, <span class="math inline">\(f^{-1}([1,4])\)</span>, dan <span class="math inline">\(f^{-1}(\{-1\})\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math inline">\(f([-1,2])=[0,4]\)</span>, <span class="math inline">\(f^{-1}([1,4])=[-2,-1]\cup[1,2]\)</span>, dan <span class="math inline">\(f^{-1}(\{-1\})=\varnothing\)</span>.</p>
+</details>
+</div>
+<h2>Injektif, Surjektif, dan Bijektif</h2>
+<div class="box def"><p class="lb" id="definisi-12-3">Definisi 12.3 (Jenis fungsi)</p>
+<p>Fungsi <span class="math inline">\(f:A\to B\)</span> disebut</p><ul><li><b>injektif</b> (satu-satu) jika <span class="math inline">\(f(a_1)=f(a_2)\)</span> mengakibatkan <span class="math inline">\(a_1=a_2\)</span>;</li><li><b>surjektif</b> (pada) jika untuk setiap <span class="math inline">\(b\in B\)</span> ada <span class="math inline">\(a\in A\)</span> dengan <span class="math inline">\(f(a)=b\)</span>;</li><li><b>bijektif</b> jika injektif sekaligus surjektif.</li></ul>
+</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/dd12-1.svg" alt="Tiga diagram panah: injektif tetapi tidak surjektif, surjektif tetapi tidak injektif, dan bijektif"><figcaption>Diagram panah tiga jenis fungsi.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-12-3">Contoh 12.3</p>
+<p>Periksa <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span>, <span class="math inline">\(f(x)=3x-5\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Injektif: <span class="math inline">\(3x_1-5=3x_2-5\)</span> memberi <span class="math inline">\(x_1=x_2\)</span>. Surjektif: untuk <span class="math inline">\(y\in\mathbb R\)</span>, ambil <span class="math inline">\(x=\frac{y+5}3\)</span>. Jadi <span class="math inline">\(f\)</span> bijektif. ∎</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-4">Contoh 12.4</p>
+<p>Periksa <span class="math inline">\(f(x)=x^2\)</span> sebagai fungsi <span class="math inline">\(\mathbb R\to\mathbb R\)</span>, <span class="math inline">\(\mathbb R\to[0,\infty)\)</span>, dan <span class="math inline">\([0,\infty)\to[0,\infty)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Sebagai <span class="math inline">\(\mathbb R\to\mathbb R\)</span>: tidak injektif (<span class="math inline">\(f(1)=f(-1)\)</span>) dan tidak surjektif (<span class="math inline">\(-1\)</span> tidak tercapai). Sebagai <span class="math inline">\(\mathbb R\to[0,\infty)\)</span>: surjektif tetapi tidak injektif. Sebagai <span class="math inline">\([0,\infty)\to[0,\infty)\)</span>: bijektif. Sifat fungsi bergantung pada domain dan kodomain.</p>
+</details>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-5">Contoh 12.5</p>
+<p>Buktikan <span class="math inline">\(f:\mathbb N\to\mathbb Z\)</span> dengan <span class="math inline">\(f(n)=\frac n2\)</span> untuk <span class="math inline">\(n\)</span> genap dan <span class="math inline">\(f(n)=-\frac{n-1}2\)</span> untuk <span class="math inline">\(n\)</span> ganjil bersifat bijektif.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Nilai untuk <span class="math inline">\(n\)</span> genap positif, sedangkan untuk <span class="math inline">\(n\)</span> ganjil tidak positif, sehingga dua kasus tidak mungkin bernilai sama. Pada masing-masing kasus aturan jelas injektif. Untuk surjektif: jika <span class="math inline">\(m&gt;0\)</span>, ambil <span class="math inline">\(n=2m\)</span>; jika <span class="math inline">\(m\le0\)</span>, ambil <span class="math inline">\(n=1-2m\)</span>. ∎</p>
+</details>
+</div>
+<h2>Fungsi pada Himpunan Berhingga</h2>
+<div class="box thm"><p class="lb" id="teorema-12-1">Teorema 12.1</p>
+<p>Misalkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> berhingga dan <span class="math inline">\(f:A\to B\)</span>.</p><ol><li>Jika <span class="math inline">\(f\)</span> injektif, maka <span class="math inline">\(\lvert A\rvert\le\lvert B\rvert\)</span>.</li><li>Jika <span class="math inline">\(f\)</span> surjektif, maka <span class="math inline">\(\lvert A\rvert\ge\lvert B\rvert\)</span>.</li><li>Jika <span class="math inline">\(\lvert A\rvert=\lvert B\rvert\)</span>, maka <span class="math inline">\(f\)</span> injektif jika dan hanya jika surjektif.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Perhatikan <span class="math inline">\(\lvert f(A)\rvert\le\lvert A\rvert\)</span>, dengan kesamaan tepat ketika <span class="math inline">\(f\)</span> injektif. Jika <span class="math inline">\(f\)</span> injektif, <span class="math inline">\(\lvert A\rvert=\lvert f(A)\rvert\le\lvert B\rvert\)</span>. Jika surjektif, <span class="math inline">\(f(A)=B\)</span>, sehingga <span class="math inline">\(\lvert B\rvert\le\lvert A\rvert\)</span>. Untuk bagian ketiga, <span class="math inline">\(f\)</span> injektif setara dengan <span class="math inline">\(\lvert f(A)\rvert=\lvert A\rvert=\lvert B\rvert\)</span>, yaitu <span class="math inline">\(f(A)=B\)</span>.</p>
+</div>
+<p>Banyak fungsi dari himpunan beranggotakan <span class="math inline">\(m\)</span> ke himpunan beranggotakan <span class="math inline">\(n\)</span> adalah <span class="math inline">\(n^m\)</span>. Banyak fungsi injektif (untuk <span class="math inline">\(m\le n\)</span>) adalah <span class="math inline">\(n(n-1)\cdots(n-m+1)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-12-6">Contoh 12.6</p>
+<p>Berapa banyak fungsi injektif dan surjektif dari <span class="math inline">\(\{1,2,3\}\)</span> ke <span class="math inline">\(\{a,b\}\)</span>?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Tidak ada fungsi injektif karena <span class="math inline">\(3&gt;2\)</span>. Banyak fungsi seluruhnya <span class="math inline">\(2^3=8\)</span>, dan yang tidak surjektif hanya dua fungsi konstan, sehingga ada 6 fungsi surjektif.</p>
+</details>
+</div>
+<h2>Operasi Biner</h2>
+<p class="lead">Penjumlahan dan perkalian adalah fungsi dari pasangan ke satu anggota.</p>
+<div class="box def"><p class="lb" id="definisi-12-4">Definisi 12.4 (Operasi biner)</p>
+<p><b>Operasi biner</b> pada <span class="math inline">\(A\)</span> adalah fungsi <span class="math inline">\(*:A\times A\to A\)</span>. Operasi <span class="math inline">\(*\)</span> disebut <b>komutatif</b> jika <span class="math inline">\(a*b=b*a\)</span>, dan <b>asosiatif</b> jika <span class="math inline">\((a*b)*c=a*(b*c)\)</span>. Anggota <span class="math inline">\(e\)</span> disebut <b>identitas</b> jika <span class="math inline">\(e*a=a*e=a\)</span> untuk setiap <span class="math inline">\(a\)</span>. Jika <span class="math inline">\(a*b=b*a=e\)</span>, maka <span class="math inline">\(b\)</span> disebut <b>invers</b> <span class="math inline">\(a\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-12-2">Teorema 12.2</p>
+<p>Identitas suatu operasi biner, jika ada, tunggal. Jika operasinya asosiatif, invers suatu unsur, jika ada, juga tunggal.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(e\)</span> dan <span class="math inline">\(e'\)</span> identitas, maka <span class="math inline">\(e=e*e'=e'\)</span>. Jika <span class="math inline">\(b\)</span> dan <span class="math inline">\(c\)</span> invers dari <span class="math inline">\(a\)</span>, maka <span class="math inline">\(b=b*e=b*(a*c)=(b*a)*c=e*c=c\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-12-7">Contoh 12.7</p>
+<p>Pada <span class="math inline">\(\mathbb Z\)</span>, definisikan <span class="math inline">\(a*b=a+b+ab\)</span>. Periksa sifatnya.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Komutatif jelas. Karena <span class="math inline">\(a*b=(a+1)(b+1)-1\)</span>, diperoleh <span class="math inline">\((a*b)*c=(a+1)(b+1)(c+1)-1=a*(b*c)\)</span>, jadi asosiatif. Identitasnya 0. Invers <span class="math inline">\(a\)</span> harus memenuhi <span class="math inline">\((a+1)(b+1)=1\)</span>, sehingga hanya <span class="math inline">\(a=0\)</span> dan <span class="math inline">\(a=-2\)</span> yang mempunyai invers di <span class="math inline">\(\mathbb Z\)</span>.</p>
+</details>
+</div>
+<p>Himpunan dengan operasi biner yang asosiatif, beridentitas, dan setiap unsurnya berinvers disebut <b>grup</b>, yang dipelajari pada Aljabar Abstrak.</p>
+<h2>Latihan</h2>
+<p class="lead">Perhatikan domain dan kodomain.</p>
+<div class="box soal"><p class="lb">Soal 1–5: Fungsi dan peta</p><ol start="1"><li>Manakah fungsi dari <span class="math inline">\(\{1,2,3\}\)</span> ke <span class="math inline">\(\{a,b\}\)</span>: <span class="math inline">\(\{(1,a),(2,a),(3,b)\}\)</span>, <span class="math inline">\(\{(1,a),(1,b),(2,a),(3,a)\}\)</span>, <span class="math inline">\(\{(1,a),(2,b)\}\)</span>?</li><li>Tentukan domain terbesar <span class="math inline">\(f(x)=\sqrt{4-x^2}\)</span> dan range-nya.</li><li>Apakah <span class="math inline">\(f:\mathbb Z_4\to\mathbb Z_8\)</span>, <span class="math inline">\(f([a])=[2a]\)</span>, terdefinisi dengan baik?</li><li>Untuk <span class="math inline">\(f(x)=\sin x\)</span>, tentukan <span class="math inline">\(f([0,\pi])\)</span> dan <span class="math inline">\(f^{-1}(\{0\})\)</span>.</li><li>Untuk <span class="math inline">\(f(x)=\lfloor x\rfloor\)</span>, tentukan <span class="math inline">\(f^{-1}(\{2\})\)</span> dan <span class="math inline">\(f([-1{,}5;\,1{,}5])\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 6–17: Injektif, surjektif, bijektif</p><ol start="6"><li>Periksa <span class="math inline">\(f:\mathbb Z\to\mathbb Z\)</span>, <span class="math inline">\(f(n)=2n+1\)</span>.</li><li>Periksa <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span>, <span class="math inline">\(f(x)=x^3\)</span>.</li><li>Periksa <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span>, <span class="math inline">\(f(x)=x^3-x\)</span>.</li><li>Periksa <span class="math inline">\(f:\mathbb Z\times\mathbb Z\to\mathbb Z\)</span>, <span class="math inline">\(f(m,n)=m+n\)</span>.</li><li>Periksa <span class="math inline">\(f:\mathbb R^2\to\mathbb R^2\)</span>, <span class="math inline">\(f(x,y)=(x+y,x-y)\)</span>.</li><li>Periksa <span class="math inline">\(f:\mathbb N\to\mathbb N\)</span>, <span class="math inline">\(f(n)=n+1\)</span>.</li><li>Buktikan <span class="math inline">\(f:(0,\infty)\to(0,1)\)</span>, <span class="math inline">\(f(x)=\frac x{x+1}\)</span>, bijektif.</li><li>Buktikan fungsi naik tegas <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span> injektif.</li><li>Berapa banyak bijeksi dari <span class="math inline">\(\{1,2,3,4\}\)</span> ke dirinya?</li><li>Berapa banyak fungsi injektif dari himpunan 3 unsur ke himpunan 5 unsur?</li><li>Berapa banyak fungsi surjektif dari himpunan 4 unsur ke himpunan 2 unsur?</li><li>Beri contoh fungsi <span class="math inline">\(\mathbb N\to\mathbb N\)</span> yang surjektif tetapi tidak injektif.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 18–23: Operasi biner</p><ol start="18"><li>Apakah pengurangan operasi biner pada <span class="math inline">\(\mathbb N\)</span>? Pada <span class="math inline">\(\mathbb Z\)</span>?</li><li>Periksa sifat <span class="math inline">\(a*b=\frac{a+b}2\)</span> pada <span class="math inline">\(\mathbb Q\)</span>.</li><li>Periksa sifat <span class="math inline">\(a*b=\max\{a,b\}\)</span> pada <span class="math inline">\(\mathbb N\)</span>.</li><li>Pada <span class="math inline">\(\mathbb Q\setminus\{-1\}\)</span>, <span class="math inline">\(a*b=a+b+ab\)</span>. Buktikan tertutup dan setiap unsur mempunyai invers.</li><li>Berapa banyak operasi biner pada himpunan 2 unsur? Berapa yang komutatif?</li><li>Buktikan komposisi adalah operasi biner asosiatif pada himpunan semua fungsi <span class="math inline">\(A\to A\)</span> dan tentukan identitasnya.</li></ol></div>

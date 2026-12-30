@@ -1,0 +1,78 @@
+<p class="intro">Pernyataan seperti "setiap bilangan genap habis dibagi 2" atau "ada bilangan real yang kuadratnya 2" tidak cukup ditangani dengan logika proposisi. Bab ini memperkenalkan predikat dan kuantor, bahasa baku untuk menuliskan definisi dan teorema.</p>
+<h2>Predikat</h2>
+<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Predikat)</p>
+<p><b>Predikat</b> <span class="math inline">\(P(x)\)</span> adalah kalimat yang memuat variabel <span class="math inline">\(x\)</span> dan menjadi proposisi setiap kali <span class="math inline">\(x\)</span> diganti dengan anggota <b>semesta pembicaraan</b> <span class="math inline">\(U\)</span>. Himpunan semua <span class="math inline">\(x\in U\)</span> yang membuat <span class="math inline">\(P(x)\)</span> benar disebut <b>himpunan kebenaran</b> dari <span class="math inline">\(P\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
+<p>Tentukan himpunan kebenaran <span class="math inline">\(P(x): x^2&lt;10\)</span> jika <span class="math inline">\(U=\mathbb Z\)</span> dan jika <span class="math inline">\(U=\mathbb N=\{1,2,3,\dots\}\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Untuk <span class="math inline">\(U=\mathbb Z\)</span> diperoleh <span class="math inline">\(\{-3,-2,-1,0,1,2,3\}\)</span>. Untuk <span class="math inline">\(U=\mathbb N\)</span> diperoleh <span class="math inline">\(\{1,2,3\}\)</span>.</p>
+</details>
+</div>
+<h2>Kuantor</h2>
+<p class="lead">Kuantor menyatakan seberapa banyak anggota semesta yang memenuhi predikat.</p>
+<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Kuantor universal dan eksistensial)</p>
+<ul><li><span class="math inline">\(\forall x\,P(x)\)</span>, dibaca "untuk setiap <span class="math inline">\(x\)</span>, <span class="math inline">\(P(x)\)</span>", benar jika <span class="math inline">\(P(x)\)</span> benar untuk semua <span class="math inline">\(x\in U\)</span>.</li><li><span class="math inline">\(\exists x\,P(x)\)</span>, dibaca "ada <span class="math inline">\(x\)</span> sehingga <span class="math inline">\(P(x)\)</span>", benar jika <span class="math inline">\(P(x)\)</span> benar untuk paling sedikit satu <span class="math inline">\(x\in U\)</span>.</li><li><span class="math inline">\(\exists!\,x\,P(x)\)</span>, dibaca "ada tepat satu <span class="math inline">\(x\)</span> sehingga <span class="math inline">\(P(x)\)</span>".</li></ul>
+</div>
+<p>Satu contoh yang membuat <span class="math inline">\(P(x)\)</span> salah sudah cukup untuk menyangkal <span class="math inline">\(\forall x\,P(x)\)</span>. Contoh seperti itu disebut <b>contoh penyangkal</b> (<i>counterexample</i>). Jika semesta berhingga <span class="math inline">\(U=\{a_1,\dots,a_n\}\)</span>, maka <span class="math inline">\(\forall x\,P(x)\)</span> sama dengan <span class="math inline">\(P(a_1)\land\dots\land P(a_n)\)</span>, dan <span class="math inline">\(\exists x\,P(x)\)</span> sama dengan <span class="math inline">\(P(a_1)\lor\dots\lor P(a_n)\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
+<p>Tentukan nilai kebenaran dalam <span class="math inline">\(\mathbb R\)</span>: (a) <span class="math inline">\(\forall x\,(x^2\ge 0)\)</span>; (b) <span class="math inline">\(\forall x\,(x^2&gt; x)\)</span>; (c) <span class="math inline">\(\exists x\,(x^2=2)\)</span>; (d) <span class="math inline">\(\exists! x\,(x^2=4)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) Benar. (b) Salah, contoh penyangkalnya <span class="math inline">\(x=\tfrac12\)</span>. (c) Benar, <span class="math inline">\(x=\sqrt2\)</span>. (d) Salah, karena ada dua penyelesaian, <span class="math inline">\(2\)</span> dan <span class="math inline">\(-2\)</span>.</p>
+</details>
+</div>
+<p>Kuantor sering dibatasi, misalnya <span class="math inline">\(\forall x&gt;0\,P(x)\)</span> yang berarti <span class="math inline">\(\forall x\,(x&gt;0\to P(x))\)</span>, dan <span class="math inline">\(\exists x&gt;0\,P(x)\)</span> yang berarti <span class="math inline">\(\exists x\,(x&gt;0\land P(x))\)</span>. Perhatikan bahwa universal dipasangkan dengan implikasi, sedangkan eksistensial dengan konjungsi.</p>
+<h2>Negasi Pernyataan Berkuantor</h2>
+<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (De Morgan untuk kuantor)</p>
+<p><span class="math display">\[\neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x).\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pernyataan <span class="math inline">\(\neg\forall x\,P(x)\)</span> benar tepat ketika tidak semua <span class="math inline">\(x\)</span> memenuhi <span class="math inline">\(P\)</span>, yaitu ketika ada <span class="math inline">\(x\)</span> yang membuat <span class="math inline">\(P(x)\)</span> salah. Ekuivalensi kedua diperoleh dengan cara serupa.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<p>Tuliskan negasi dari "Setiap mahasiswa di kelas ini sudah mengerjakan tugas" dan dari <span class="math inline">\(\forall x\,(x&gt;3\to x^2&gt;9)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Negasi pertama: "Ada mahasiswa di kelas ini yang belum mengerjakan tugas." Negasi kedua:
+<span class="math display">\[\neg\forall x\,(x&gt;3\to x^2&gt;9)\equiv\exists x\,(x&gt;3\land x^2\le 9).\]</span></p>
+</details>
+</div>
+<h2>Kuantor Bersarang</h2>
+<p class="lead">Urutan kuantor yang berbeda dapat menghasilkan pernyataan yang sangat berbeda.</p>
+<p>Pada <span class="math inline">\(\forall x\,\exists y\,P(x,y)\)</span>, nilai <span class="math inline">\(y\)</span> boleh bergantung pada <span class="math inline">\(x\)</span>. Pada <span class="math inline">\(\exists y\,\forall x\,P(x,y)\)</span>, satu <span class="math inline">\(y\)</span> harus berlaku untuk semua <span class="math inline">\(x\)</span>.</p>
+<div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
+<p>Dengan <span class="math inline">\(U=\mathbb R\)</span>, bandingkan <span class="math inline">\(\forall x\,\exists y\,(x+y=0)\)</span> dan <span class="math inline">\(\exists y\,\forall x\,(x+y=0)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Yang pertama benar: untuk setiap <span class="math inline">\(x\)</span> pilih <span class="math inline">\(y=-x\)</span>. Yang kedua salah: tidak ada satu bilangan <span class="math inline">\(y\)</span> yang memenuhi <span class="math inline">\(x+y=0\)</span> untuk semua <span class="math inline">\(x\)</span>.</p>
+</details>
+</div>
+<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2 (Urutan kuantor)</p>
+<ol><li><span class="math inline">\(\forall x\,\forall y\,P\equiv\forall y\,\forall x\,P\)</span> dan <span class="math inline">\(\exists x\,\exists y\,P\equiv\exists y\,\exists x\,P\)</span>.</li><li>Jika <span class="math inline">\(\exists y\,\forall x\,P(x,y)\)</span> benar, maka <span class="math inline">\(\forall x\,\exists y\,P(x,y)\)</span> benar. Sebaliknya belum tentu.</li></ol>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Bagian pertama jelas dari arti kuantor. Untuk bagian kedua, ambil <span class="math inline">\(y_0\)</span> yang berlaku untuk semua <span class="math inline">\(x\)</span>; maka untuk setiap <span class="math inline">\(x\)</span> pilihan <span class="math inline">\(y=y_0\)</span> memenuhi <span class="math inline">\(P(x,y)\)</span>. Contoh sebelumnya menunjukkan konversnya salah.</p>
+</div>
+<p>Negasi kuantor bersarang dikerjakan dari luar ke dalam: setiap <span class="math inline">\(\forall\)</span> menjadi <span class="math inline">\(\exists\)</span>, setiap <span class="math inline">\(\exists\)</span> menjadi <span class="math inline">\(\forall\)</span>, lalu predikat paling dalam dinegasikan.</p>
+<div class="box ex"><p class="lb" id="contoh-3-5">Contoh 3.5</p>
+<p>Barisan <span class="math inline">\((a_n)\)</span> <b>konvergen ke</b> <span class="math inline">\(L\)</span> jika <span class="math inline">\(\forall\varepsilon&gt;0\,\exists N\,\forall n\ge N\,(\lvert a_n-L\rvert&lt;\varepsilon)\)</span>. Tuliskan arti "<span class="math inline">\((a_n)\)</span> tidak konvergen ke <span class="math inline">\(L\)</span>".</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p><span class="math display">\[\exists\varepsilon&gt;0\,\forall N\,\exists n\ge N\,(\lvert a_n-L\rvert\ge\varepsilon).\]</span>
+Artinya ada jarak <span class="math inline">\(\varepsilon\)</span> yang terus dilampaui oleh suku-suku sejauh apa pun.</p>
+</details>
+</div>
+<h2>Menerjemahkan Kalimat ke Simbol</h2>
+<div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
+<p>Dengan semesta <span class="math inline">\(\mathbb Z\)</span>, tuliskan: (a) "<span class="math inline">\(n\)</span> genap"; (b) "jumlah dua bilangan genap adalah genap"; (c) "tidak ada bilangan bulat terbesar".</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>(a) <span class="math inline">\(E(n):\exists k\,(n=2k)\)</span>. (b) <span class="math inline">\(\forall m\,\forall n\,\big((E(m)\land E(n))\to E(m+n)\big)\)</span>. (c) <span class="math inline">\(\forall n\,\exists m\,(m&gt;n)\)</span>.</p>
+</details>
+</div>
+<h2>Inferensi pada Kuantor</h2>
+<p>Empat aturan berikut menghubungkan pernyataan umum dengan pernyataan khusus.</p>
+<div class="scroll"><table><thead><tr><th>Aturan</th><th>Dari</th><th>Disimpulkan</th></tr></thead><tbody><tr><td>Instansiasi universal</td><td><span class="math inline">\(\forall x\,P(x)\)</span></td><td><span class="math inline">\(P(c)\)</span> untuk sebarang <span class="math inline">\(c\)</span></td></tr><tr><td>Generalisasi universal</td><td><span class="math inline">\(P(c)\)</span> untuk <span class="math inline">\(c\)</span> sebarang</td><td><span class="math inline">\(\forall x\,P(x)\)</span></td></tr><tr><td>Instansiasi eksistensial</td><td><span class="math inline">\(\exists x\,P(x)\)</span></td><td><span class="math inline">\(P(c)\)</span> untuk suatu <span class="math inline">\(c\)</span></td></tr><tr><td>Generalisasi eksistensial</td><td><span class="math inline">\(P(c)\)</span> untuk suatu <span class="math inline">\(c\)</span></td><td><span class="math inline">\(\exists x\,P(x)\)</span></td></tr></tbody></table></div>
+<p>Generalisasi universal adalah cara kerja hampir semua bukti: kita ambil <span class="math inline">\(c\)</span> <b>sebarang</b>, tanpa sifat tambahan, lalu membuktikan <span class="math inline">\(P(c)\)</span>.</p>
+<h2>Latihan</h2>
+<p class="lead">Perhatikan semesta pembicaraan dan urutan kuantor.</p>
+<div class="box soal"><p class="lb">Soal 1–3: Himpunan kebenaran</p><ol start="1"><li>Tentukan himpunan kebenaran <span class="math inline">\(x^2=x\)</span> untuk <span class="math inline">\(U=\mathbb R\)</span>.</li><li>Tentukan himpunan kebenaran <span class="math inline">\(\lvert x-2\rvert&lt;3\)</span> untuk <span class="math inline">\(U=\mathbb Z\)</span>.</li><li>Tentukan himpunan kebenaran "<span class="math inline">\(n\)</span> membagi 12" untuk <span class="math inline">\(U=\mathbb N\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 4–12: Nilai kebenaran</p><ol start="4"><li>Dalam <span class="math inline">\(\mathbb R\)</span>, tentukan nilai kebenaran <span class="math inline">\(\forall x\,(x^2+1&gt;0)\)</span>.</li><li>Dalam <span class="math inline">\(\mathbb Z\)</span>, tentukan nilai kebenaran <span class="math inline">\(\exists x\,(2x=5)\)</span>.</li><li>Dalam <span class="math inline">\(\mathbb R\)</span>, tentukan nilai kebenaran <span class="math inline">\(\forall x\,\exists y\,(y^2=x)\)</span>.</li><li>Dalam <span class="math inline">\(\mathbb R\)</span>, tentukan nilai kebenaran <span class="math inline">\(\forall x\,\exists y\,(x&lt;y)\)</span> dan <span class="math inline">\(\exists y\,\forall x\,(x&lt;y)\)</span>.</li><li>Dalam <span class="math inline">\(\mathbb R\)</span>, tentukan nilai kebenaran <span class="math inline">\(\exists y\,\forall x\,(xy=0)\)</span>.</li><li>Dalam <span class="math inline">\(\mathbb R\)</span>, tentukan nilai kebenaran <span class="math inline">\(\forall x\neq0\,\exists! y\,(xy=1)\)</span>.</li><li>Dalam <span class="math inline">\(\mathbb N\)</span>, tentukan nilai kebenaran <span class="math inline">\(\forall n\,\exists m\,(m&lt;n)\)</span>.</li><li>Cari contoh penyangkal untuk "Setiap bilangan prima ganjil".</li><li>Cari contoh penyangkal untuk "<span class="math inline">\(\forall x\in\mathbb R\,(x^3\ge x)\)</span>".</li></ol></div>
+<div class="box soal"><p class="lb">Soal 13–17: Negasi</p><ol start="13"><li>Tulis negasi <span class="math inline">\(\forall x\,(P(x)\to Q(x))\)</span>.</li><li>Tulis negasi <span class="math inline">\(\exists x\,(P(x)\land Q(x))\)</span> dan artikan dengan kata-kata.</li><li>Tulis negasi "Ada bilangan real yang kuadratnya negatif".</li><li>Tulis negasi <span class="math inline">\(\forall\varepsilon&gt;0\,\exists\delta&gt;0\,\forall x\,(\lvert x-a\rvert&lt;\delta\to\lvert f(x)-f(a)\rvert&lt;\varepsilon)\)</span>.</li><li>Tulis negasi "Setiap kelas mempunyai mahasiswa yang menyukai semua mata kuliah".</li></ol></div>
+<div class="box soal"><p class="lb">Soal 18–23: Menerjemahkan</p><ol start="18"><li>Dengan semesta <span class="math inline">\(\mathbb Z\)</span>, tulis "hasil kali dua bilangan ganjil adalah ganjil" dengan kuantor.</li><li>Tulis "setiap bilangan real positif mempunyai akar kuadrat positif" dengan kuantor.</li><li>Tulis "fungsi <span class="math inline">\(f\)</span> terbatas pada <span class="math inline">\(\mathbb R\)</span>" dengan kuantor.</li><li>Tulis "fungsi <span class="math inline">\(f\)</span> naik tegas" dengan kuantor.</li><li>Dengan <span class="math inline">\(M(x,y)\)</span>: "<span class="math inline">\(x\)</span> mengirim pesan kepada <span class="math inline">\(y\)</span>", tulis "ada orang yang mengirim pesan kepada setiap orang lain".</li><li>Jelaskan mengapa <span class="math inline">\(\forall x\,(P(x)\lor Q(x))\)</span> tidak ekuivalen dengan <span class="math inline">\(\forall x\,P(x)\lor\forall x\,Q(x)\)</span>.</li></ol></div>
