@@ -1,65 +1,58 @@
-<p class="intro">Pada pewarnaan merah dan biru sisi graf lengkap yang cukup besar, pola tertentu pasti muncul. Pada mata kuliah Kombinatorika yang dicari adalah graf lengkap. Di sini yang dicari graf apa saja, misalnya pohon, penjodohan, atau bintang.</p>
+<p class="intro">Pada pewarnaan merah dan biru sisi graf lengkap yang cukup besar, pola tertentu pasti muncul. Pada <a href="#ko-ramsey">Kombinatorika</a> yang dicari adalah graf lengkap. Di sini yang dicari graf apa saja, misalnya pohon, penjodohan, atau bintang.</p>
 <h2>Bilangan Ramsey Graf</h2>
-<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Bilangan Ramsey graf)</p>
+<div class="box def"><p class="lb" id="definisi-7-1">Definisi 7.1 (Bilangan Ramsey graf)</p>
 <p>Untuk graf <span class="math inline">\(F\)</span> dan <span class="math inline">\(H\)</span>, <b>bilangan Ramsey</b> <span class="math inline">\(R(F,H)\)</span> adalah <span class="math inline">\(n\)</span> terkecil sehingga setiap pewarnaan merah–biru sisi <span class="math inline">\(K_n\)</span> memuat <span class="math inline">\(F\)</span> merah atau <span class="math inline">\(H\)</span> biru.</p>
 </div>
 <p>Jika <span class="math inline">\(F\)</span> berorde <span class="math inline">\(p\)</span> dan <span class="math inline">\(H\)</span> berorde <span class="math inline">\(q\)</span>, maka <span class="math inline">\(R(F,H)\le R(K_p,K_q)\)</span>, sehingga bilangan ini selalu ada.</p>
-<p>Beberapa nilai klasik <span class="math inline">\(R(K_s,K_t)\)</span>:</p>
-<div class="scroll"><table><thead><tr><th><span class="math inline">\((s,t)\)</span></th><th>(3,3)</th><th>(3,4)</th><th>(3,5)</th><th>(4,4)</th><th>(4,5)</th></tr></thead><tbody><tr><td><span class="math inline">\(R\)</span></td><td>6</td><td>9</td><td>14</td><td>18</td><td>25</td></tr></tbody></table></div>
-<p>Nilai <span class="math inline">\(R(5,5)\)</span> belum diketahui; sejauh ini <span class="math inline">\(43\le R(5,5)\le46\)</span>.</p>
+<p>Untuk <span class="math inline">\(F\)</span> dan <span class="math inline">\(H\)</span> lengkap diperoleh bilangan Ramsey klasik, yang nilainya sangat sulit ditentukan. Begitu salah satu graf diganti dengan yang lebih jarang, sering kali tersedia rumus yang tepat.</p>
 <h2>Pohon Lawan Graf Lengkap</h2>
-<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1 (Chvátal)</p>
+<div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1 (Chvátal)</p>
 <p>Untuk pohon <span class="math inline">\(T\)</span> berorde <span class="math inline">\(m\)</span>, <span class="math display">\[R(T,K_n)=(m-1)(n-1)+1.\]</span></p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Batas bawah: ambil <span class="math inline">\(n-1\)</span> salinan <span class="math inline">\(K_{m-1}\)</span> merah dan beri warna biru pada sisi antarsalinan. Komponen merah terlalu kecil untuk memuat <span class="math inline">\(T\)</span>, dan <span class="math inline">\(K_n\)</span> biru memerlukan titik dari <span class="math inline">\(n\)</span> salinan.</p>
 <p>Batas atas, induksi pada <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>. Ambil daun <span class="math inline">\(x\)</span> dengan tetangga <span class="math inline">\(y\)</span>, dan <span class="math inline">\(T'=T-x\)</span>. Pada <span class="math inline">\(K_N\)</span> dengan <span class="math inline">\(N=(m-1)(n-1)+1\)</span> tanpa <span class="math inline">\(K_n\)</span> biru, ada <span class="math inline">\(T'\)</span> merah. Di luar <span class="math inline">\(T'\)</span> tersisa <span class="math inline">\((m-1)(n-2)+1\)</span> titik, yang memuat <span class="math inline">\(T\)</span> merah (selesai) atau <span class="math inline">\(K_{n-1}\)</span> biru. Jika bayangan <span class="math inline">\(y\)</span> terhubung merah ke salah satu titik <span class="math inline">\(K_{n-1}\)</span> itu, <span class="math inline">\(T'\)</span> dapat diperluas menjadi <span class="math inline">\(T\)</span>. Jika tidak, diperoleh <span class="math inline">\(K_n\)</span> biru.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl05-1.svg" alt="pewarnaan batas bawah teorema Chvatal"><figcaption>Tiga <span class="math inline">\(K_3\)</span> merah dengan sisi antarkelompok biru: tidak ada pohon merah berorde 4 dan tidak ada <span class="math inline">\(K_4\)</span> biru.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl07-1.svg" alt="pewarnaan batas bawah teorema Chvatal"><figcaption>Tiga <span class="math inline">\(K_3\)</span> merah dengan sisi antarkelompok biru: tidak ada pohon merah berorde 4 dan tidak ada <span class="math inline">\(K_4\)</span> biru.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Tentukan <span class="math inline">\(R(P_5,K_4)\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p><span class="math inline">\(P_5\)</span> pohon berorde 5, sehingga <span class="math inline">\(R=4\cdot3+1=13\)</span>. ∎</p>
 </details>
 </div>
 <h2>Penjodohan dan Bintang</h2>
-<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2</p>
+<p>Rumus Chvátal bukan satu-satunya. Untuk penjodohan dan bintang, nilainya pun dapat ditentukan seluruhnya.</p>
+<div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p>
 <p>Untuk <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(R(nK_2,nK_2)=3n-1\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Batas bawah: pada <span class="math inline">\(K_{3n-2}\)</span>, warnai merah sebuah <span class="math inline">\(K_{2n-1}\)</span> dan biru semua sisi lain. Penjodohan merah paling banyak berukuran <span class="math inline">\(n-1\)</span>, dan setiap sisi biru menyentuh salah satu dari <span class="math inline">\(n-1\)</span> titik luar.</p>
 <p>Batas atas: induksi pada <span class="math inline">\(n\)</span>. Jika <span class="math inline">\(K_{3n-1}\)</span> ekawarna, selesai. Jika tidak, ada titik <span class="math inline">\(v\)</span> dengan sisi merah <span class="math inline">\(vu\)</span> dan sisi biru <span class="math inline">\(vw\)</span>. Buang <span class="math inline">\(u,v,w\)</span>. Pada <span class="math inline">\(K_{3n-4}\)</span> tersisa <span class="math inline">\((n-1)K_2\)</span> ekawarna; tambahkan <span class="math inline">\(vu\)</span> atau <span class="math inline">\(vw\)</span> sesuai warnanya.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3 (Burr–Roberts)</p>
+<div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3 (Burr–Roberts)</p>
 <p><span class="math inline">\(R(K_{1,m},K_{1,n})=m+n-1\)</span> jika <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> genap, dan <span class="math inline">\(m+n\)</span> jika tidak.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Pewarnaan <span class="math inline">\(K_N\)</span> tanpa keduanya berarti derajat merah <span class="math inline">\(\le m-1\)</span> dan biru <span class="math inline">\(\le n-1\)</span>, sehingga <span class="math inline">\(N\le m+n-1\)</span>. Pada <span class="math inline">\(N=m+n-1\)</span>, graf merah harus <span class="math inline">\((m-1)\)</span>-reguler pada <span class="math inline">\(N\)</span> titik, yang ada jika dan hanya jika <span class="math inline">\((m-1)N\)</span> genap. Hasil kali itu ganjil tepat ketika <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span> genap. Dalam kasus itu, graf merah <span class="math inline">\((m-1)\)</span>-reguler pada <span class="math inline">\(m+n-2\)</span> titik masih ada.</p>
 </div>
 <h2>Teorema Turán</h2>
-<p>Berapa sisi terbanyak graf berorde <span class="math inline">\(n\)</span> tanpa <span class="math inline">\(K_{r+1}\)</span>? Jawabannya dipakai berulang kali dalam teori Ramsey.</p>
-<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4 (Mantel)</p>
+<p>Teori Ramsey memaksa suatu pola muncul lewat ukuran graf. Cara lain memaksanya adalah lewat banyak sisi: berapa sisi terbanyak graf berorde <span class="math inline">\(n\)</span> tanpa <span class="math inline">\(K_{r+1}\)</span>?</p>
+<div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Mantel)</p>
 <p>Graf berorde <span class="math inline">\(n\)</span> tanpa segitiga memiliki paling banyak <span class="math inline">\(\lfloor n^2/4\rfloor\)</span> sisi.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk sisi <span class="math inline">\(uv\)</span>, himpunan tetangga <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> saling lepas, sehingga <span class="math inline">\(\deg u+\deg v\le n\)</span>. Jumlahkan atas semua sisi: <span class="math inline">\(\sum_v\deg^2 v\le mn\)</span>. Menurut Cauchy–Schwarz, ruas kiri sedikitnya <span class="math inline">\(4m^2/n\)</span>. Jadi <span class="math inline">\(m\le n^2/4\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-5-5">Teorema 5.5 (Turán)</p>
+<div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Turán)</p>
 <p>Di antara graf berorde <span class="math inline">\(n\)</span> tanpa <span class="math inline">\(K_{r+1}\)</span>, banyak sisi terbesar dicapai oleh <b>graf Turán</b> <span class="math inline">\(T_r(n)\)</span>, yaitu graf <span class="math inline">\(r\)</span>-partit lengkap dengan ukuran bagian selisih paling banyak 1.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Induksi pada <span class="math inline">\(n\)</span>; untuk <span class="math inline">\(n\le r\)</span> pernyataannya jelas. Graf maksimal tanpa <span class="math inline">\(K_{r+1}\)</span> memuat <span class="math inline">\(K_r\)</span>, sebut <span class="math inline">\(A\)</span>. Setiap titik di luar <span class="math inline">\(A\)</span> bertetangga dengan paling banyak <span class="math inline">\(r-1\)</span> titik <span class="math inline">\(A\)</span>. Jadi banyak sisi paling banyak <span class="math display">\[\binom r2+(r-1)(n-r)+e(T_r(n-r)),\]</span> yang tepat sama dengan <span class="math inline">\(e(T_r(n))\)</span>.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl05-2.svg" alt="graf Turan T3(7)"><figcaption><span class="math inline">\(T_3(7)\)</span> memiliki 16 sisi dan tidak memuat <span class="math inline">\(K_4\)</span>.</figcaption></figure>
-<h2>Batas Bawah Probabilistik</h2>
-<div class="box thm"><p class="lb" id="teorema-5-6">Teorema 5.6 (Erdős)</p>
-<p>Untuk <span class="math inline">\(k\ge3\)</span>, <span class="math inline">\(R(K_k,K_k)&gt;2^{k/2}\)</span>.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Ambil <span class="math inline">\(n=\lfloor 2^{k/2}\rfloor\)</span> dan warnai tiap sisi <span class="math inline">\(K_n\)</span> secara acak. Peluang adanya <span class="math inline">\(K_k\)</span> ekawarna paling banyak <span class="math display">\[\binom nk 2^{1-\binom k2}\le\frac{2^{1+k/2}}{k!}&lt;1.\]</span> Jadi ada pewarnaan tanpa <span class="math inline">\(K_k\)</span> ekawarna.</p>
-</div>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl07-2.svg" alt="graf Turan T3(7)"><figcaption><span class="math inline">\(T_3(7)\)</span> memiliki 16 sisi dan tidak memuat <span class="math inline">\(K_4\)</span>.</figcaption></figure>
+<p>Sampai di sini graf diberikan secara sebarang. Dua bab terakhir membangun graf dari struktur yang sangat teratur, yaitu struktur aljabar.</p>
 <h2>Latihan</h2>
 <p class="lead">Untuk batas bawah, sebutkan pewarnaan yang dipakai.</p>
-<div class="box soal"><p class="lb">Soal 1–8: Bilangan Ramsey Graf Kecil</p><ol start="1"><li>Tentukan <span class="math inline">\(R(K_2,H)\)</span> untuk graf <span class="math inline">\(H\)</span> berorde <span class="math inline">\(q\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(P_3,P_3)=3\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(P_3,K_3)=5\)</span>.</li><li>Berikan pewarnaan <span class="math inline">\(K_5\)</span> tanpa <span class="math inline">\(C_4\)</span> ekawarna.</li><li>Buktikan <span class="math inline">\(R(C_4,C_4)=6\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(2K_2,2K_2)=5\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(P_4,P_4)=5\)</span>.</li><li>Buktikan <span class="math inline">\(R(K_3,K_3)=6\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 1–8: Bilangan Ramsey Graf Kecil</p><ol start="1"><li>Tentukan <span class="math inline">\(R(K_2,H)\)</span> untuk graf <span class="math inline">\(H\)</span> berorde <span class="math inline">\(q\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(P_3,P_3)=3\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(P_3,K_3)=5\)</span>.</li><li>Berikan pewarnaan <span class="math inline">\(K_5\)</span> tanpa <span class="math inline">\(C_4\)</span> ekawarna.</li><li>Buktikan <span class="math inline">\(R(C_4,C_4)=6\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(2K_2,2K_2)=5\)</span>.</li><li>Tunjukkan <span class="math inline">\(R(P_4,P_4)=5\)</span>.</li><li>Tentukan <span class="math inline">\(R(P_3,K_4)\)</span>.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 9–15: Pohon, Penjodohan, dan Bintang</p><ol start="9"><li>Tentukan <span class="math inline">\(R(T,K_4)\)</span> untuk pohon <span class="math inline">\(T\)</span> berorde 6.</li><li>Berikan pewarnaan batas bawah untuk <span class="math inline">\(R(P_4,K_3)\)</span>.</li><li>Tentukan <span class="math inline">\(R(3K_2,3K_2)\)</span>.</li><li>Buktikan <span class="math inline">\(R(K_{1,4},K_{1,4})=7\)</span>.</li><li>Tentukan <span class="math inline">\(R(K_{1,3},K_{1,5})\)</span>.</li><li>Untuk <span class="math inline">\(n\ge m\)</span>, buktikan <span class="math inline">\(R(nK_2,mK_2)\ge2n+m-1\)</span>.</li><li>Tentukan <span class="math inline">\(R(K_{1,3},K_3)\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 16–23: Turán dan Metode Probabilistik</p><ol start="16"><li>Berapa banyak sisi <span class="math inline">\(T_4(10)\)</span>?</li><li>Berapa sisi terbanyak graf berorde 9 tanpa segitiga?</li><li>Buktikan setiap pewarnaan <span class="math inline">\(K_6\)</span> memuat sedikitnya dua segitiga ekawarna.</li><li>Tambahkan satu sisi pada <span class="math inline">\(K_{\lfloor n/2\rfloor,\lceil n/2\rceil}\)</span> sehingga muncul tepat <span class="math inline">\(\lfloor n/2\rfloor\)</span> segitiga.</li><li>Buktikan banyak sisi <span class="math inline">\(T_r(n)\)</span> paling banyak <span class="math inline">\((1-1/r)\,n^2/2\)</span>.</li><li>Gunakan batas Erdős untuk menunjukkan <span class="math inline">\(R(K_{10},K_{10})&gt;32\)</span>.</li><li>Buktikan <span class="math inline">\(R(K_s,K_t)\le\binom{s+t-2}{s-1}\)</span>.</li><li>Buktikan pada setiap pewarnaan merah–biru <span class="math inline">\(K_n\)</span>, salah satu warna membentuk graf rentang terhubung.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 16–23: Turán dan Metode Probabilistik</p><ol start="16"><li>Berapa banyak sisi <span class="math inline">\(T_4(10)\)</span>?</li><li>Berapa sisi terbanyak graf berorde 9 tanpa segitiga?</li><li>Tentukan graf berorde 8 tanpa segitiga dengan sisi terbanyak.</li><li>Tambahkan satu sisi pada <span class="math inline">\(K_{\lfloor n/2\rfloor,\lceil n/2\rceil}\)</span> sehingga muncul tepat <span class="math inline">\(\lfloor n/2\rfloor\)</span> segitiga.</li><li>Buktikan banyak sisi <span class="math inline">\(T_r(n)\)</span> paling banyak <span class="math inline">\((1-1/r)\,n^2/2\)</span>.</li><li>Berapa sisi terbanyak graf berorde 10 tanpa <span class="math inline">\(K_4\)</span>?</li><li>Tentukan <span class="math inline">\(R(K_{1,3},P_3)\)</span>.</li><li>Buktikan pada setiap pewarnaan merah–biru <span class="math inline">\(K_n\)</span>, salah satu warna membentuk graf rentang terhubung.</li></ol></div>

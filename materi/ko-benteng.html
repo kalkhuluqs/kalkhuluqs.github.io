@@ -1,28 +1,16 @@
-<p class="intro">Banyak soal penugasan dengan larangan dapat digambar sebagai soal menaruh benteng pada papan catur yang sebagian petaknya terlarang.</p>
-<h2>Polinom Benteng</h2>
-<div class="box def"><p class="lb" id="definisi-5-1">Definisi 5.1 (Polinom benteng)</p>
-<p>Untuk papan <span class="math inline">\(B\)</span> (kumpulan petak pada kisi), <span class="math inline">\(r_k(B)\)</span> adalah banyak cara menaruh <span class="math inline">\(k\)</span> benteng yang tidak saling menyerang, dengan <span class="math inline">\(r_0=1\)</span>. <b>Polinom benteng</b> papan itu adalah <span class="math inline">\(R_B(x)=\sum_kr_k(B)\,x^k\)</span>.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-5-1">Contoh 5.1</p>
-<p>Tentukan polinom benteng papan <span class="math inline">\(2\times2\)</span>, dan papan berbentuk L yang terdiri dari petak <span class="math inline">\((1,1),(1,2),(2,1)\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Papan <span class="math inline">\(2\times2\)</span>: <span class="math inline">\(1+4x+2x^2\)</span>. Papan L: <span class="math inline">\(1+3x+x^2\)</span>. ∎</p>
-</details>
-</div>
-<div class="box thm"><p class="lb" id="teorema-5-1">Teorema 5.1</p>
+<p class="intro">Banyak soal penugasan dengan larangan dapat digambar sebagai soal menaruh benteng pada papan catur yang sebagian petaknya terlarang. Di Matematika Diskret bilangan benteng sudah dipakai untuk menghitung permutasi dengan posisi terlarang. Di sini kita mempelajari polinomnya sendiri: cara menghitungnya untuk papan sebarang dan apa saja yang tersimpan di dalamnya.</p>
+<h2>Titik Awal</h2>
+<p>Ingat kembali <a href="#md-gpie/definisi-12-2">bilangan benteng dan polinomial benteng</a>: <span class="math inline">\(r_k(B)\)</span> adalah banyak cara menaruh <span class="math inline">\(k\)</span> benteng yang tidak saling menyerang pada petak-petak papan <span class="math inline">\(B\)</span>, dengan <span class="math inline">\(r_0=1\)</span>, dan <span class="math inline">\(R_B(x)=\sum_kr_k(B)\,x^k\)</span>. Di sana juga sudah dibuktikan <a href="#md-gpie/teorema-12-4">rumus untuk posisi terlarang</a> dan <a href="#md-gpie/teorema-12-5">aturan hasil kali</a> untuk papan yang tidak berbagi baris maupun kolom.</p>
+<p>Papan yang paling dasar adalah papan penuh.</p>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1</p>
 <p>Untuk papan penuh <span class="math inline">\(m\times n\)</span>, <span class="math inline">\(r_k=\binom mk\binom nk k!\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Pilih <span class="math inline">\(k\)</span> baris dan <span class="math inline">\(k\)</span> kolom, lalu pasangkan baris dengan kolom dalam <span class="math inline">\(k!\)</span> cara.</p>
 </div>
-<h2>Aturan Perhitungan</h2>
-<div class="box thm"><p class="lb" id="teorema-5-2">Teorema 5.2 (Papan yang saling lepas)</p>
-<p>Jika <span class="math inline">\(B_1\)</span> dan <span class="math inline">\(B_2\)</span> tidak berbagi baris maupun kolom, maka <span class="math inline">\(R_{B_1\cup B_2}=R_{B_1}R_{B_2}\)</span>.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Penempatan pada kedua bagian dapat dipilih secara bebas, sehingga <span class="math inline">\(r_k=\sum_ir_i(B_1)\,r_{k-i}(B_2)\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-5-3">Teorema 5.3 (Rekurensi penghapusan)</p>
+<h2>Rekurensi Penghapusan</h2>
+<p>Aturan hasil kali hanya berlaku jika papan terpisah. Untuk papan yang bagian-bagiannya saling berhubungan, kita menghilangkan petak satu demi satu.</p>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2 (Rekurensi penghapusan)</p>
 <p>Untuk petak <span class="math inline">\(s\in B\)</span>,
 <span class="math display">\[R_B(x)=R_{B-s}(x)+x\,R_{B_s}(x),\]</span>
 dengan <span class="math inline">\(B-s\)</span> papan tanpa petak <span class="math inline">\(s\)</span>, dan <span class="math inline">\(B_s\)</span> papan tanpa baris dan kolom petak <span class="math inline">\(s\)</span>.</p>
@@ -30,33 +18,72 @@ dengan <span class="math inline">\(B-s\)</span> papan tanpa petak <span class="m
 <div class="box pf-b">
 <p><i>Bukti.</i> Pisahkan penempatan menurut ada atau tidaknya benteng pada <span class="math inline">\(s\)</span>.</p>
 </div>
-<h2>Posisi Terlarang</h2>
-<div class="box thm"><p class="lb" id="teorema-5-4">Teorema 5.4</p>
-<p>Banyak cara menaruh <span class="math inline">\(n\)</span> benteng tak saling menyerang pada papan <span class="math inline">\(n\times n\)</span> dengan menghindari petak terlarang <span class="math inline">\(B\)</span> adalah
-<span class="math display">\[N=\sum_{k=0}^n(-1)^kr_k(B)\,(n-k)!.\]</span></p>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
+<p>Tentukan polinom benteng papan berbentuk T yang terdiri atas petak <span class="math inline">\((1,1),(1,2),(1,3),(2,2)\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ambil <span class="math inline">\(s=(2,2)\)</span>. Papan <span class="math inline">\(B-s\)</span> adalah satu baris berisi 3 petak, dengan polinom <span class="math inline">\(1+3x\)</span>. Papan <span class="math inline">\(B_s\)</span> tinggal petak <span class="math inline">\((1,1)\)</span> dan <span class="math inline">\((1,3)\)</span>, dengan polinom <span class="math inline">\(1+2x\)</span>. Jadi <span class="math inline">\(R_B=1+3x+x(1+2x)=1+4x+2x^2\)</span>. ∎</p>
+</details>
+</div>
+<h2>Papan Ferrers</h2>
+<p>Ada satu keluarga papan yang polinomnya dapat ditulis tanpa rekurensi sama sekali.</p>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Papan Ferrers)</p>
+<p><b>Papan Ferrers</b> dengan tinggi kolom <span class="math inline">\(c_1\le c_2\le\dots\le c_n\)</span> adalah papan yang kolom ke-<span class="math inline">\(i\)</span>-nya berisi <span class="math inline">\(c_i\)</span> petak, semuanya beralas pada satu garis.</p>
+</div>
+<p>Tulis <span class="math inline">\((x)_m=x(x-1)\cdots(x-m+1)\)</span> dengan <span class="math inline">\((x)_0=1\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3 (Goldman–Joni–White)</p>
+<p>Untuk papan Ferrers di atas,
+<span class="math display">\[\sum_{k=0}^nr_k\,(x)_{n-k}=\prod_{i=1}^n(x+c_i-i+1).\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Terapkan inklusi-eksklusi pada sifat "benteng di baris <span class="math inline">\(i\)</span> berada pada petak terlarang". Menaruh <span class="math inline">\(k\)</span> benteng di petak terlarang dapat dilakukan dengan <span class="math inline">\(r_k\)</span> cara, dan sisanya dengan <span class="math inline">\((n-k)!\)</span> cara.</p>
+<p><i>Bukti.</i> Untuk bilangan asli <span class="math inline">\(x\)</span> yang besar, tambahkan <span class="math inline">\(x\)</span> baris penuh di bawah alas, lalu hitung cara menaruh <span class="math inline">\(n\)</span> benteng tak saling menyerang, satu di tiap kolom, dengan dua cara. Kolom demi kolom: kolom ke-<span class="math inline">\(i\)</span> mempunyai <span class="math inline">\(c_i+x\)</span> petak, dan <span class="math inline">\(i-1\)</span> barisnya sudah terpakai karena kolom-kolom sebelumnya tidak lebih tinggi. Jadi diperoleh ruas kanan. Menurut banyak benteng <span class="math inline">\(k\)</span> pada papan asli: sisanya, <span class="math inline">\(n-k\)</span> benteng, ditaruh pada baris tambahan dengan <span class="math inline">\((x)_{n-k}\)</span> cara. Kedua ruas adalah polinom yang sama di tak hingga banyak titik.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-5-2">Contoh 5.2</p>
-<p>Turunkan rumus banyak derangemen <span class="math inline">\(D_n\)</span>.</p>
+<p>Perhatikan bahwa ini sekali lagi <a class="xr" href="#ko-dua-cara/teorema-2-1" title="Teorema 2.1, Kombinatorika, Bab 2: Prinsip Fubini">Teorema 2.1</a> yang bekerja. Akibat langsungnya, dua papan yang tampak berbeda dapat mempunyai polinom yang sama.</p>
+<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Setara benteng)</p>
+<p>Dua papan disebut <b>setara benteng</b> jika polinom bentengnya sama.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
+<p>Tunjukkan bahwa papan Ferrers <span class="math inline">\((2,2)\)</span> dan <span class="math inline">\((1,3)\)</span> setara benteng.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Petak terlarangnya adalah diagonal, sehingga <span class="math inline">\(r_k=\binom nk\)</span>. Jadi
-<span class="math display">\[\begin{aligned}D_n&amp;=\sum_{k=0}^n(-1)^k\binom nk(n-k)!\\&amp;=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.\end{aligned}\]</span>
-Contohnya <span class="math inline">\(D_4=9\)</span> dan <span class="math inline">\(D_5=44\)</span>. ∎</p>
+<p>Ruas kanan teorema untuk <span class="math inline">\((2,2)\)</span> adalah <span class="math inline">\((x+2)(x+1)\)</span>, dan untuk <span class="math inline">\((1,3)\)</span> adalah <span class="math inline">\((x+1)(x+2)\)</span>. Keduanya sama, dan memang keduanya berpolinom <span class="math inline">\(1+4x+2x^2\)</span>. ∎</p>
 </details>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko05-1.svg" alt="Papan 4 kali 4 dengan enam petak terlarang"><figcaption>Petak gelap terlarang; kedua kelompoknya tidak berbagi baris maupun kolom.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-5-3">Contoh 5.3</p>
-<p>Empat orang A, B, C, D mengisi pekerjaan 1 sampai 4. A menolak 1 dan 2, B menolak 2, C menolak 3 dan 4, D menolak 4. Berapa penugasan yang mungkin?</p>
+<h2>Papan Tangga dan Partisi Himpunan</h2>
+<p>Papan tangga <span class="math inline">\(\Delta_n\)</span> adalah papan Ferrers dengan tinggi kolom <span class="math inline">\(0,1,\dots,n-1\)</span>. Penempatan benteng padanya ternyata menyandikan partisi himpunan.</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4</p>
+<p><span class="math inline">\(r_k(\Delta_n)=S(n,n-k)\)</span>, yaitu banyak cara mempartisi <span class="math inline">\(\{1,\dots,n\}\)</span> menjadi <span class="math inline">\(n-k\)</span> blok tak kosong.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Petak pada kolom <span class="math inline">\(j\)</span> dan baris <span class="math inline">\(i\)</span>, dengan <span class="math inline">\(i&lt;j\)</span>, dibaca "<span class="math inline">\(j\)</span> menyusul tepat setelah <span class="math inline">\(i\)</span> dalam blok yang sama". Benteng tak saling menyerang berarti setiap bilangan mempunyai paling banyak satu penerus dan paling banyak satu pendahulu, sehingga terbentuk blok-blok berupa rantai naik. Setiap benteng menggabungkan dua rantai, jadi <span class="math inline">\(k\)</span> benteng menghasilkan <span class="math inline">\(n-k\)</span> blok. Prosesnya dapat dibalik.</p>
+</div>
+<div class="box thm"><p class="lb" id="akibat-4-1">Akibat 4.1</p>
+<p><span class="math inline">\(\displaystyle x^n=\sum_{m=0}^nS(n,m)\,(x)_m\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada papan tangga, setiap faktor di ruas kanan <a class="xr" href="#ko-benteng/teorema-4-3" title="Teorema 4.3, Kombinatorika, Bab 4: Polinom Benteng">Teorema 4.3</a> sama dengan <span class="math inline">\(x\)</span>. Masukkan <span class="math inline">\(r_{n-m}=S(n,m)\)</span> pada ruas kiri.</p>
+</div>
+<h2>Polinom Hit</h2>
+<p>Rumus posisi terlarang menghitung permutasi yang sama sekali tidak menyentuh petak terlarang. Dengan polinom yang sama kita dapat mengetahui lebih banyak, yaitu berapa permutasi yang menyentuh tepat <span class="math inline">\(m\)</span> petak.</p>
+<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p>
+<p>Misalkan <span class="math inline">\(B\)</span> papan terlarang di dalam papan <span class="math inline">\(n\times n\)</span>, dan <span class="math inline">\(N_m\)</span> banyak permutasi yang tepat <span class="math inline">\(m\)</span> bentengnya berada di <span class="math inline">\(B\)</span>. Maka
+<span class="math display">\[\sum_mN_m\,x^m=\sum_{k=0}^nr_k(B)\,(n-k)!\,(x-1)^k.\]</span></p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika permutasi <span class="math inline">\(\sigma\)</span> menaruh <span class="math inline">\(h\)</span> benteng di <span class="math inline">\(B\)</span>, maka <span class="math inline">\(x^h=\big(1+(x-1)\big)^h\)</span> adalah jumlah <span class="math inline">\((x-1)^{\lvert T\rvert}\)</span> atas semua himpunan bagian <span class="math inline">\(T\)</span> dari benteng-benteng itu. Jumlahkan atas <span class="math inline">\(\sigma\)</span>, lalu tukar urutannya: setiap <span class="math inline">\(T\)</span> berisi <span class="math inline">\(k\)</span> petak tak saling menyerang termuat dalam <span class="math inline">\((n-k)!\)</span> permutasi.</p>
+</div>
+<p>Untuk <span class="math inline">\(x=0\)</span> diperoleh kembali rumus posisi terlarang.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko04-1.svg" alt="Papan 4 kali 4 dengan enam petak terlarang"><figcaption>Petak gelap terlarang; kedua kelompoknya tidak berbagi baris maupun kolom.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
+<p>Empat orang A, B, C, D mengisi pekerjaan 1 sampai 4. A tidak menyukai 1 dan 2, B tidak menyukai 2, C tidak menyukai 3 dan 4, D tidak menyukai 4. Berapa penugasan dengan tepat <span class="math inline">\(m\)</span> orang mendapat pekerjaan yang tidak disukainya?</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
-<p>Papan terlarang terdiri dari dua bentuk L yang saling lepas, sehingga
-<span class="math display">\[\begin{aligned}R(x)&amp;=(1+3x+x^2)^2\\&amp;=1+6x+11x^2+6x^3+x^4.\end{aligned}\]</span>
-Maka <span class="math inline">\(N=24-36+22-6+1=5\)</span>. ∎</p>
+<p>Papan terlarang terdiri atas dua bentuk L yang saling lepas, sehingga <span class="math inline">\(R(x)=(1+3x+x^2)^2=1+6x+11x^2+6x^3+x^4\)</span>. Maka
+<span class="math display">\[\begin{aligned}\sum N_mx^m&amp;=24+36(x-1)+22(x-1)^2\\&amp;\quad+6(x-1)^3+(x-1)^4\\&amp;=5+6x+10x^2+2x^3+x^4.\end{aligned}\]</span>
+Jadi <span class="math inline">\(N_0,\dots,N_4\)</span> berturut-turut <span class="math inline">\(5,6,10,2,1\)</span>. ∎</p>
 </details>
 </div>
+<p>Bilangan <span class="math inline">\(S(n,m)\)</span> yang muncul dari papan tangga adalah salah satu dari tiga keluarga bilangan yang dibahas pada <a class="xr" href="#ko-catalan" title="Kombinatorika, Bab 5: Bilangan Catalan, Stirling, dan Bell">bab berikutnya</a>.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–8: Polinom Benteng</p><ol start="1"><li>Tentukan polinom benteng papan <span class="math inline">\(1\times n\)</span>.</li><li>Tentukan polinom benteng papan <span class="math inline">\(2\times3\)</span>.</li><li>Tentukan polinom benteng papan <span class="math inline">\(3\times3\)</span>.</li><li>Tentukan polinom benteng <span class="math inline">\(n\)</span> petak pada diagonal.</li><li>Tentukan polinom benteng papan dengan petak <span class="math inline">\((1,1),(1,2),(2,2),(2,3)\)</span>.</li><li>Berapa cara menaruh 8 benteng tak saling menyerang pada papan catur?</li><li>Berapa cara menaruh 3 benteng tak saling menyerang pada papan catur?</li><li>Berapa cara menaruh dua benteng tak saling menyerang hanya pada petak hitam papan catur?</li></ol></div>
 <div class="box soal"><p class="lb">Soal 9–14: Aturan Perhitungan</p><ol start="9"><li>Gunakan rekurensi penghapusan untuk menghitung polinom benteng papan <span class="math inline">\(2\times2\)</span>.</li><li>Nyatakan <span class="math inline">\(r_2\)</span> suatu papan dengan banyak petak dan banyak pasangan petak yang sebaris atau sekolom.</li><li>Jika <span class="math inline">\(R_{m,n}\)</span> polinom papan penuh, buktikan <span class="math inline">\(R_{m,n}=R_{m-1,n}+nx\,R_{m-1,n-1}\)</span>.</li><li>Buktikan polinom benteng tidak berubah jika baris atau kolom papan dipertukarkan.</li><li>Temukan papan bukan <span class="math inline">\(2\times2\)</span> yang polinom bentengnya sama dengan papan <span class="math inline">\(2\times2\)</span>.</li><li>Berapa banyak matriks 0-1 berukuran <span class="math inline">\(3\times3\)</span> dengan paling banyak satu angka 1 di setiap baris dan kolom?</li></ol></div>
-<div class="box soal"><p class="lb">Soal 15–22: Derangemen dan Larangan</p><ol start="15"><li>Hitung <span class="math inline">\(D_6\)</span>.</li><li>Buktikan <span class="math inline">\(D_n=(n-1)(D_{n-1}+D_{n-2})\)</span>.</li><li>Buktikan <span class="math inline">\(D_n=nD_{n-1}+(-1)^n\)</span>.</li><li>Lima surat dimasukkan ke lima amplop. Berapa cara agar tepat dua surat benar?</li><li>Berapa banyak permutasi <span class="math inline">\(\pi\)</span> dari <span class="math inline">\(\{1,2,3,4\}\)</span> dengan <span class="math inline">\(\pi(i)\ne i\)</span> untuk setiap <span class="math inline">\(i\)</span> dan <span class="math inline">\(\pi(i)\ne i+1\)</span> untuk <span class="math inline">\(i\le3\)</span>?</li><li>Untuk papan tangga <span class="math inline">\((1,1),(1,2),(2,2),\dots,(n,n)\)</span> dengan <span class="math inline">\(2n-1\)</span> petak, buktikan <span class="math inline">\(r_k=\binom{2n-k}k\)</span>.</li><li>Guru 1 tidak boleh di kelas 1, guru 2 tidak di kelas 2, guru 3 dan 4 tidak di kelas 3 maupun 4. Berapa penugasan empat guru ke empat kelas?</li><li>Buktikan bahwa untuk <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(D_n\)</span> adalah bilangan bulat terdekat dengan <span class="math inline">\(n!/e\)</span>.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–18: Larangan</p><ol start="15"><li>Lima surat dimasukkan ke lima amplop. Berapa cara agar tepat dua surat benar?</li><li>Berapa banyak permutasi <span class="math inline">\(\pi\)</span> dari <span class="math inline">\(\{1,2,3,4\}\)</span> dengan <span class="math inline">\(\pi(i)\ne i\)</span> untuk setiap <span class="math inline">\(i\)</span> dan <span class="math inline">\(\pi(i)\ne i+1\)</span> untuk <span class="math inline">\(i\le3\)</span>?</li><li>Untuk papan zig-zag <span class="math inline">\((1,1),(1,2),(2,2),\dots,(n,n)\)</span> dengan <span class="math inline">\(2n-1\)</span> petak, buktikan <span class="math inline">\(r_k=\binom{2n-k}k\)</span>.</li><li>Guru 1 tidak boleh di kelas 1, guru 2 tidak di kelas 2, guru 3 dan 4 tidak di kelas 3 maupun 4. Berapa penugasan empat guru ke empat kelas?</li></ol></div>
+<div class="box soal"><p class="lb">Soal 19–25: Papan Ferrers dan Polinom Hit</p><ol start="19"><li>Tentukan semua bilangan benteng papan Ferrers dengan tinggi kolom <span class="math inline">\((1,2,2,3)\)</span>.</li><li>Tunjukkan bahwa papan Ferrers <span class="math inline">\((3,3)\)</span> dan <span class="math inline">\((2,4)\)</span> setara benteng.</li><li>Gunakan teorema Goldman–Joni–White untuk memeriksa bilangan benteng papan penuh <span class="math inline">\(3\times2\)</span>.</li><li>Hitung <span class="math inline">\(r_2(\Delta_4)\)</span> secara langsung dan bandingkan dengan <span class="math inline">\(S(4,2)\)</span>.</li><li>Partisi manakah yang bersesuaian dengan benteng pada petak <span class="math inline">\((1,3)\)</span> dan <span class="math inline">\((3,4)\)</span> papan <span class="math inline">\(\Delta_4\)</span>?</li><li>Jika papan terlarang adalah diagonal utama <span class="math inline">\(n\times n\)</span>, tulis polinom hitnya dan tentukan banyak permutasi dengan tepat <span class="math inline">\(m\)</span> titik tetap.</li><li>Dengan notasi polinom hit, buktikan <span class="math inline">\(\sum_mmN_m=\lvert B\rvert\,(n-1)!\)</span>.</li></ol></div>

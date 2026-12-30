@@ -41,6 +41,7 @@
 <nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Orde Bilangan</a><a href="#s-2">Akar Primitif</a><a href="#s-3">Indeks (Logaritma Diskret)</a><a href="#s-4">Latihan</a></nav>
 <article class="isi"><p class="intro">Pangkat-pangkat suatu bilangan modulo <span class="math inline">\(m\)</span> selalu berulang. Bab ini mempelajari panjang perulangannya, dan bilangan yang pangkatnya menghasilkan semua sisa yang saling prima dengan <span class="math inline">\(m\)</span>.</p>
 <h2 id="s-1">Orde Bilangan</h2>
+<p>Teorema Euler menjamin <span class="math inline">\(a^{\varphi(m)}\equiv1\)</span>, tetapi sering kali 1 sudah tercapai lebih awal. Pangkat pertama yang menghasilkan 1 inilah yang diberi nama.</p>
 <div class="box def"><p class="lb" id="definisi-11-1">Definisi 11.1 (Orde)</p>
 <p>Jika <span class="math inline">\(\operatorname{FPB}(a,m)=1\)</span>, <b>orde</b> <span class="math inline">\(a\)</span> modulo <span class="math inline">\(m\)</span>, ditulis <span class="math inline">\(\operatorname{ord}_ma\)</span>, adalah bilangan asli terkecil <span class="math inline">\(k\)</span> dengan <span class="math inline">\(a^k\equiv1\pmod m\)</span>.</p>
 </div>
@@ -48,13 +49,13 @@
 <p>Misalkan <span class="math inline">\(h=\operatorname{ord}_ma\)</span>. Maka <span class="math inline">\(a^n\equiv1\pmod m\)</span> jika dan hanya jika <span class="math inline">\(h\mid n\)</span>. Khususnya <span class="math inline">\(h\mid\varphi(m)\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Tulis <span class="math inline">\(n=qh+r\)</span> dengan <span class="math inline">\(0\le r&lt;h\)</span>. Maka <span class="math inline">\(a^n\equiv a^r\)</span>, dan <span class="math inline">\(a^r\equiv1\)</span> hanya jika <span class="math inline">\(r=0\)</span> karena <span class="math inline">\(h\)</span> terkecil. Bagian kedua dari Teorema Euler.</p>
+<p><i>Bukti.</i> Tulis <span class="math inline">\(n=qh+r\)</span> dengan <span class="math inline">\(0\le r&lt;h\)</span>. Maka <span class="math inline">\(a^n=(a^h)^qa^r\equiv a^r\)</span>. Karena <span class="math inline">\(h\)</span> bilangan asli terkecil dengan <span class="math inline">\(a^h\equiv1\)</span>, <span class="math inline">\(a^r\equiv1\)</span> hanya mungkin jika <span class="math inline">\(r=0\)</span>. Bagian kedua mengikuti dari Teorema Euler.</p>
 </div>
 <div class="box thm"><p class="lb" id="teorema-11-2">Teorema 11.2</p>
 <p><span class="math inline">\(\displaystyle\operatorname{ord}_m(a^k)=\frac{h}{\operatorname{FPB}(h,k)}\)</span> dengan <span class="math inline">\(h=\operatorname{ord}_ma\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> <span class="math inline">\((a^k)^n\equiv1\)</span> setara dengan <span class="math inline">\(h\mid kn\)</span>, yaitu <span class="math inline">\(\frac hd\mid\frac kd n\)</span> dengan <span class="math inline">\(d=\operatorname{FPB}(h,k)\)</span>, yang setara dengan <span class="math inline">\(\frac hd\mid n\)</span>.</p>
+<p><i>Bukti.</i> <span class="math inline">\((a^k)^n\equiv1\)</span> setara dengan <span class="math inline">\(h\mid kn\)</span> menurut <a class="xr" href="tb-akar-primitif.html#teorema-11-1" title="Teorema 11.1, Teori Bilangan Elementer, Bab 11: Akar Primitif">Teorema 11.1</a>. Dengan <span class="math inline">\(d=\operatorname{FPB}(h,k)\)</span>, ini setara dengan <span class="math inline">\(\frac hd\mid\frac kd\,n\)</span>. Karena <span class="math inline">\(\frac hd\)</span> dan <span class="math inline">\(\frac kd\)</span> saling prima, <a class="xr" href="tb-fpb-kpk.html#teorema-4-2" title="Teorema 4.2, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Lemma Euclid</a> mengubahnya menjadi <span class="math inline">\(\frac hd\mid n\)</span>. Nilai <span class="math inline">\(n\)</span> terkecil adalah <span class="math inline">\(\frac hd\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-11-1">Contoh 11.1</p>
 <p>Tentukan orde 2 dan 3 modulo 7.</p>
@@ -63,6 +64,7 @@
 </details>
 </div>
 <h2 id="s-2">Akar Primitif</h2>
+<p>Orde paling besar yang mungkin adalah <span class="math inline">\(\varphi(m)\)</span>. Bilangan yang mencapainya istimewa, karena pangkat-pangkatnya melewati semua sisa yang saling prima dengan <span class="math inline">\(m\)</span>.</p>
 <div class="box def"><p class="lb" id="definisi-11-2">Definisi 11.2 (Akar primitif)</p>
 <p><span class="math inline">\(g\)</span> disebut <b>akar primitif</b> modulo <span class="math inline">\(m\)</span> jika <span class="math inline">\(\operatorname{ord}_mg=\varphi(m)\)</span>.</p>
 </div>
@@ -70,9 +72,10 @@
 <p>Jika <span class="math inline">\(g\)</span> akar primitif modulo <span class="math inline">\(m\)</span>, maka <span class="math inline">\(g,g^2,\dots,g^{\varphi(m)}\)</span> adalah sistem residu tereduksi. Banyak akar primitif modulo <span class="math inline">\(m\)</span> adalah <span class="math inline">\(\varphi(\varphi(m))\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Pangkat-pangkat itu saling tidak kongruen, saling prima dengan <span class="math inline">\(m\)</span>, dan banyaknya <span class="math inline">\(\varphi(m)\)</span>. Menurut teorema orde pangkat, <span class="math inline">\(g^k\)</span> akar primitif tepat ketika <span class="math inline">\(\operatorname{FPB}(k,\varphi(m))=1\)</span>.</p>
+<p><i>Bukti.</i> Seandainya <span class="math inline">\(g^i\equiv g^j\)</span> dengan <span class="math inline">\(1\le i&lt;j\le\varphi(m)\)</span>, maka <span class="math inline">\(g^{j-i}\equiv1\)</span> dengan <span class="math inline">\(0&lt;j-i&lt;\varphi(m)\)</span>, bertentangan dengan orde <span class="math inline">\(g\)</span>. Jadi <span class="math inline">\(\varphi(m)\)</span> pangkat itu berbeda dan saling prima dengan <span class="math inline">\(m\)</span>, sehingga membentuk sistem residu tereduksi. Setiap akar primitif berbentuk <span class="math inline">\(g^k\)</span>, dan menurut <a class="xr" href="tb-akar-primitif.html#teorema-11-2" title="Teorema 11.2, Teori Bilangan Elementer, Bab 11: Akar Primitif">Teorema 11.2</a>, ordenya <span class="math inline">\(\varphi(m)\)</span> tepat ketika <span class="math inline">\(\operatorname{FPB}(k,\varphi(m))=1\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="../fig/tb11-1.svg" alt="Pangkat 3 modulo 7 pada lingkaran"><figcaption>Pangkat 3 modulo 7 mengunjungi semua sisa 1 sampai 6, jadi 3 akar primitif.</figcaption></figure>
+<p>Apakah akar primitif selalu ada? Untuk modulus prima jawabannya ya, dan buktinya memadukan Teorema Lagrange dengan Teorema Gauss.</p>
 <div class="box thm"><p class="lb" id="teorema-11-4">Teorema 11.4</p>
 <p>Setiap bilangan prima <span class="math inline">\(p\)</span> mempunyai akar primitif.</p>
 </div>
@@ -96,6 +99,7 @@
 </details>
 </div>
 <h2 id="s-3">Indeks (Logaritma Diskret)</h2>
+<p>Jika <span class="math inline">\(g\)</span> akar primitif, setiap sisa adalah pangkat <span class="math inline">\(g\)</span>. Pangkatnya dapat dipakai seperti logaritma: perkalian berubah menjadi penjumlahan.</p>
 <div class="box def"><p class="lb" id="definisi-11-3">Definisi 11.3 (Indeks)</p>
 <p>Misalkan <span class="math inline">\(g\)</span> akar primitif modulo <span class="math inline">\(m\)</span> dan <span class="math inline">\(\operatorname{FPB}(a,m)=1\)</span>. <b>Indeks</b> <span class="math inline">\(a\)</span>, ditulis <span class="math inline">\(\operatorname{ind}_ga\)</span>, adalah <span class="math inline">\(k\in\{0,\dots,\varphi(m)-1\}\)</span> dengan <span class="math inline">\(g^k\equiv a\)</span>.</p>
 </div>
@@ -119,6 +123,7 @@
 <p><span class="math inline">\(3\operatorname{ind}x\equiv9\pmod{12}\)</span> memberi <span class="math inline">\(\operatorname{ind}x\equiv3,7,11\)</span>. Jadi <span class="math inline">\(x\equiv8,11,7\)</span>. ∎</p>
 </details>
 </div>
+<p>Logaritma diskret membuat persamaan <span class="math inline">\(x^n\equiv a\)</span> menjadi persamaan linear. Kasus <span class="math inline">\(n=2\)</span> mempunyai teori sendiri yang sangat indah, dan itulah <a class="xr" href="tb-residu.html" title="Teori Bilangan Elementer, Bab 12: Residu Kuadratik">bab berikutnya</a>.</p>
 <h2 id="s-4">Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Orde</p><ol start="1"><li>Tentukan orde setiap unsur taknol modulo 11.</li><li>Tentukan <span class="math inline">\(\operatorname{ord}_{17}2\)</span> dan <span class="math inline">\(\operatorname{ord}_{17}3\)</span>.</li><li>Jika <span class="math inline">\(\operatorname{ord}_ma=12\)</span>, tentukan orde <span class="math inline">\(a^2\)</span>, <span class="math inline">\(a^5\)</span>, dan <span class="math inline">\(a^8\)</span>.</li><li>Buktikan bahwa <span class="math inline">\(a^i\equiv a^j\pmod m\)</span> jika dan hanya jika <span class="math inline">\(i\equiv j\pmod{\operatorname{ord}_ma}\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(ab\equiv1\pmod m\)</span>, maka <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> berorde sama.</li><li>Buktikan <span class="math inline">\(n\mid\varphi(2^n-1)\)</span> untuk <span class="math inline">\(n\ge2\)</span>.</li><li>Buktikan bahwa setiap pembagi prima <span class="math inline">\(2^p-1\)</span> (<span class="math inline">\(p\)</span> prima ganjil) berbentuk <span class="math inline">\(2kp+1\)</span>.</li></ol></div>

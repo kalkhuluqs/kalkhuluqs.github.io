@@ -1,22 +1,29 @@
 <p class="intro">Faktor persekutuan terbesar adalah alat kerja utama teori bilangan. Bab ini membahas FPB dan KPK, algoritma Euclid, <a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Teori Bilangan Elementer, Bab 4: FPB dan KPK">identitas Bezout</a>, serta persamaan linear <span class="math inline">\(ax+by=c\)</span>.</p>
 <h2>Faktor Persekutuan Terbesar</h2>
+<p>Dua bilangan selalu mempunyai pembagi bersama, yaitu <span class="math inline">\(1\)</span>, dan banyaknya pembagi bersama terbatas. Karena itu ada yang terbesar.</p>
 <div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (FPB)</p>
 <p>Misalkan <span class="math inline">\(a,b\)</span> tidak keduanya nol. <b>FPB</b> <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>, ditulis <span class="math inline">\(\operatorname{FPB}(a,b)\)</span>, adalah bilangan bulat terbesar yang membagi keduanya. Jika <span class="math inline">\(\operatorname{FPB}(a,b)=1\)</span>, <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> disebut <b>saling prima</b> (relatif prima).</p>
 </div>
+<p>Sifat FPB yang paling berguna tidak terlihat dari definisinya: ia selalu dapat dirakit dari kedua bilangan itu.</p>
 <div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Identitas Bezout)</p>
 <p>Ada <span class="math inline">\(x,y\in\mathbb Z\)</span> dengan <span class="math inline">\(\operatorname{FPB}(a,b)=ax+by\)</span>. Bahkan FPB adalah kombinasi linear positif terkecil dari <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(d=ax+by\)</span> unsur positif terkecil dari <span class="math inline">\(\{au+bv&gt;0\}\)</span>. Tulis <span class="math inline">\(a=dq+r\)</span> dengan <span class="math inline">\(0\le r&lt;d\)</span>. Maka <span class="math inline">\(r=a(1-qx)+b(-qy)\)</span>, sehingga <span class="math inline">\(r=0\)</span> karena <span class="math inline">\(d\)</span> terkecil. Jadi <span class="math inline">\(d\mid a\)</span>, dan serupa <span class="math inline">\(d\mid b\)</span>. Setiap pembagi persekutuan <span class="math inline">\(c\)</span> membagi <span class="math inline">\(ax+by=d\)</span>, sehingga <span class="math inline">\(c\le d\)</span>.</p>
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(T\)</span> himpunan semua bilangan positif berbentuk <span class="math inline">\(au+bv\)</span>. Himpunan ini tidak kosong, sehingga mempunyai unsur terkecil <span class="math inline">\(d=ax+by\)</span>. Bagi <span class="math inline">\(a\)</span> oleh <span class="math inline">\(d\)</span>: <span class="math inline">\(a=dq+r\)</span> dengan <span class="math inline">\(0\le r&lt;d\)</span>. Maka
+<span class="math display">\[r=a-dq=a(1-qx)+b(-qy).\]</span>
+Seandainya <span class="math inline">\(r&gt;0\)</span>, ia anggota <span class="math inline">\(T\)</span> yang lebih kecil daripada <span class="math inline">\(d\)</span>. Jadi <span class="math inline">\(r=0\)</span>, yaitu <span class="math inline">\(d\mid a\)</span>. Dengan cara yang sama <span class="math inline">\(d\mid b\)</span>. Akhirnya, setiap pembagi persekutuan <span class="math inline">\(c\)</span> membagi <span class="math inline">\(ax+by=d\)</span>, sehingga <span class="math inline">\(c\le d\)</span>. Jadi <span class="math inline">\(d\)</span> adalah FPB.</p>
 </div>
 <div class="box thm"><p class="lb" id="akibat-4-1">Akibat 4.1</p>
 <p>Setiap pembagi persekutuan <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> membagi <span class="math inline">\(\operatorname{FPB}(a,b)\)</span>. Selain itu <span class="math inline">\(\operatorname{FPB}(a,b)=1\)</span> jika dan hanya jika <span class="math inline">\(ax+by=1\)</span> mempunyai penyelesaian bulat.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Jika <span class="math inline">\(c\)</span> membagi <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>, maka <span class="math inline">\(c\)</span> membagi <span class="math inline">\(ax+by=\operatorname{FPB}(a,b)\)</span>. Untuk pernyataan kedua, satu arah adalah <a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Teori Bilangan Elementer, Bab 4: FPB dan KPK">identitas Bezout</a>. Arah sebaliknya: jika <span class="math inline">\(ax+by=1\)</span>, maka setiap pembagi persekutuan membagi <span class="math inline">\(1\)</span>.</p>
 </div>
 <div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2 (Lemma Euclid)</p>
 <p>Jika <span class="math inline">\(a\mid bc\)</span> dan <span class="math inline">\(\operatorname{FPB}(a,b)=1\)</span>, maka <span class="math inline">\(a\mid c\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Dari <span class="math inline">\(ax+by=1\)</span> diperoleh <span class="math inline">\(c=acx+bcy\)</span>. Kedua suku habis dibagi <span class="math inline">\(a\)</span>.</p>
+<p><i>Bukti.</i> Karena <span class="math inline">\(\operatorname{FPB}(a,b)=1\)</span>, ada <span class="math inline">\(x,y\)</span> dengan <span class="math inline">\(ax+by=1\)</span>. Kalikan dengan <span class="math inline">\(c\)</span>: <span class="math inline">\(c=acx+bcy\)</span>. Suku pertama jelas habis dibagi <span class="math inline">\(a\)</span>, dan suku kedua habis dibagi <span class="math inline">\(a\)</span> karena <span class="math inline">\(a\mid bc\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
 <p>Buktikan <span class="math inline">\(\operatorname{FPB}(ka,kb)=k\,\operatorname{FPB}(a,b)\)</span> untuk <span class="math inline">\(k&gt;0\)</span>.</p>
@@ -25,14 +32,14 @@
 </details>
 </div>
 <h2>Algoritma Euclid</h2>
-<p class="lead">Masalah mencari FPB dua bilangan besar direduksi menjadi bilangan yang semakin kecil.</p>
+<p><a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Identitas Bezout</a> menjamin keberadaan <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>, tetapi tidak memberi tahu cara mencarinya. Algoritma Euclid melakukan keduanya sekaligus: masalah untuk dua bilangan besar diganti dengan masalah yang sama untuk bilangan yang lebih kecil.</p>
 <div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3</p>
 <p>Jika <span class="math inline">\(a=bq+r\)</span>, maka <span class="math inline">\(\operatorname{FPB}(a,b)=\operatorname{FPB}(b,r)\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Pembagi persekutuan <span class="math inline">\(a,b\)</span> juga membagi <span class="math inline">\(r=a-bq\)</span>. Sebaliknya, pembagi persekutuan <span class="math inline">\(b,r\)</span> membagi <span class="math inline">\(a=bq+r\)</span>. Jadi kedua pasangan mempunyai pembagi persekutuan yang sama.</p>
 </div>
-<p><a class="xr" href="#tb-keterbagian/teorema-3-2" title="Teorema 3.2, Teori Bilangan Elementer, Bab 3: Keterbagian">Algoritma pembagian</a> diterapkan berulang sampai bersisa nol. FPB adalah sisa tak nol terakhir.</p>
+<p><a class="xr" href="#tb-keterbagian/teorema-3-2" title="Teorema 3.2, Teori Bilangan Elementer, Bab 3: Keterbagian">Algoritma pembagian</a> diterapkan berulang sampai bersisa nol. Proses ini pasti berhenti karena sisanya terus mengecil dan tidak pernah negatif. FPB adalah sisa tak nol terakhir.</p>
 <div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
 <p>Tentukan <span class="math inline">\(d=\operatorname{FPB}(1071,462)\)</span> dan bilangan <span class="math inline">\(x,y\)</span> dengan <span class="math inline">\(1071x+462y=d\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -41,6 +48,7 @@ Jadi <span class="math inline">\(d=21\)</span>. Dengan substitusi balik, <span c
 </details>
 </div>
 <h2>Kelipatan Persekutuan Terkecil</h2>
+<p>Pasangan dari pembagi bersama adalah kelipatan bersama. Keduanya terhubung oleh rumus yang sederhana.</p>
 <div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (KPK)</p>
 <p><b>KPK</b> dua bilangan tak nol, <span class="math inline">\(\operatorname{KPK}(a,b)\)</span>, adalah bilangan bulat positif terkecil yang habis dibagi <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span>.</p>
 </div>
@@ -48,9 +56,9 @@ Jadi <span class="math inline">\(d=21\)</span>. Dengan substitusi balik, <span c
 <p>Untuk <span class="math inline">\(a,b&gt;0\)</span> berlaku <span class="math inline">\(\operatorname{FPB}(a,b)\cdot\operatorname{KPK}(a,b)=ab\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(d=\operatorname{FPB}(a,b)=ax+by\)</span> dan <span class="math inline">\(m=ab/d\)</span>. Karena <span class="math inline">\(m=a(b/d)=b(a/d)\)</span>, <span class="math inline">\(m\)</span> kelipatan persekutuan. Jika <span class="math inline">\(c\)</span> kelipatan persekutuan, maka
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(d=\operatorname{FPB}(a,b)=ax+by\)</span> dan <span class="math inline">\(m=ab/d\)</span>. Karena <span class="math inline">\(m=a(b/d)=b(a/d)\)</span>, <span class="math inline">\(m\)</span> kelipatan persekutuan. Tinggal ditunjukkan bahwa tidak ada yang lebih kecil. Jika <span class="math inline">\(c\)</span> kelipatan persekutuan, maka
 <span class="math display">\[\frac cm=\frac{c(ax+by)}{ab}=\frac cb\,x+\frac ca\,y\in\mathbb Z,\]</span>
-sehingga <span class="math inline">\(m\mid c\)</span>.</p>
+sehingga <span class="math inline">\(m\mid c\)</span>. Jadi <span class="math inline">\(m\)</span> membagi setiap kelipatan persekutuan, dan karena itu yang terkecil.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-4-3">Contoh 4.3</p>
 <p>Tentukan <span class="math inline">\(\operatorname{KPK}(1071,462)\)</span>.</p>
@@ -60,12 +68,16 @@ sehingga <span class="math inline">\(m\mid c\)</span>.</p>
 </div>
 <p>Untuk tiga bilangan atau lebih dipakai <span class="math inline">\(\operatorname{FPB}(a,b,c)=\operatorname{FPB}(\operatorname{FPB}(a,b),c)\)</span>, dan serupa untuk KPK.</p>
 <h2>Persamaan Linear <span class="math inline">\(ax+by=c\)</span></h2>
+<p><a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Identitas Bezout</a> sebenarnya sudah menyelesaikan satu persamaan, yaitu <span class="math inline">\(ax+by=\operatorname{FPB}(a,b)\)</span>. Dari sini semua persamaan linear dua peubah dapat diselesaikan.</p>
 <div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p>
 <p>Misalkan <span class="math inline">\(d=\operatorname{FPB}(a,b)\)</span> dengan <span class="math inline">\(a,b\neq0\)</span>. Persamaan <span class="math inline">\(ax+by=c\)</span> mempunyai penyelesaian bulat jika dan hanya jika <span class="math inline">\(d\mid c\)</span>. Jika <span class="math inline">\((x_0,y_0)\)</span> satu penyelesaian, maka semua penyelesaiannya
 <span class="math display">\[\begin{gathered}x=x_0+\frac bd\,t,\quad y=y_0-\frac ad\,t,\\ t\in\mathbb Z.\end{gathered}\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Syarat perlu jelas. Jika <span class="math inline">\(c=de\)</span>, kalikan <a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Teori Bilangan Elementer, Bab 4: FPB dan KPK">identitas Bezout</a> dengan <span class="math inline">\(e\)</span>. Jika <span class="math inline">\((x,y)\)</span> penyelesaian lain, maka <span class="math inline">\(\frac ad(x-x_0)=-\frac bd(y-y_0)\)</span>. Karena <span class="math inline">\(\frac ad\)</span> dan <span class="math inline">\(\frac bd\)</span> saling prima, <a class="xr" href="#tb-fpb-kpk/teorema-4-2" title="Teorema 4.2, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Lemma Euclid</a> memberi <span class="math inline">\(\frac bd\mid(x-x_0)\)</span>.</p>
+<p><i>Bukti.</i> <b>Syarat.</b> Jika <span class="math inline">\(ax+by=c\)</span> terselesaikan, maka <span class="math inline">\(d\)</span> membagi ruas kiri, sehingga <span class="math inline">\(d\mid c\)</span>. Sebaliknya, jika <span class="math inline">\(c=de\)</span>, kalikan <a class="xr" href="#tb-fpb-kpk/teorema-4-1" title="Teorema 4.1, Teori Bilangan Elementer, Bab 4: FPB dan KPK">identitas Bezout</a> <span class="math inline">\(au+bv=d\)</span> dengan <span class="math inline">\(e\)</span>.</p>
+<p><b>Semua penyelesaian.</b> Mudah diperiksa bahwa <span class="math inline">\(x_0+\frac bd t\)</span>, <span class="math inline">\(y_0-\frac ad t\)</span> memenuhi persamaan. Jika <span class="math inline">\((x,y)\)</span> sebarang penyelesaian, kurangkan kedua persamaan dan bagi dengan <span class="math inline">\(d\)</span>:
+<span class="math display">\[\frac ad(x-x_0)=-\frac bd(y-y_0).\]</span>
+Karena <span class="math inline">\(\frac ad\)</span> dan <span class="math inline">\(\frac bd\)</span> saling prima, <a class="xr" href="#tb-fpb-kpk/teorema-4-2" title="Teorema 4.2, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Lemma Euclid</a> memberi <span class="math inline">\(\frac bd\mid(x-x_0)\)</span>, yaitu <span class="math inline">\(x=x_0+\frac bd t\)</span>. Substitusi memberi <span class="math inline">\(y\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-4-4">Contoh 4.4</p>
 <p>Selesaikan <span class="math inline">\(1071x+462y=42\)</span>.</p>
@@ -79,6 +91,7 @@ sehingga <span class="math inline">\(m\mid c\)</span>.</p>
 <p><span class="math inline">\(7x+5y=100\)</span> dengan <span class="math inline">\(x,y\ge0\)</span> mengharuskan <span class="math inline">\(5\mid x\)</span>. Jadi <span class="math inline">\((x,y)=(0,20),(5,13),(10,6)\)</span>. ∎</p>
 </details>
 </div>
+<p><a class="xr" href="#tb-fpb-kpk/teorema-4-2" title="Teorema 4.2, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Lemma Euclid</a> tampak sederhana, tetapi darinya lahir hasil paling mendasar tentang bilangan prima, yaitu ketunggalan faktorisasi.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–11: FPB dan algoritma Euclid</p><ol start="1"><li>Tentukan <span class="math inline">\(\operatorname{FPB}(2024,748)\)</span>.</li><li>Tentukan <span class="math inline">\(x,y\)</span> dengan <span class="math inline">\(252x+198y=\operatorname{FPB}(252,198)\)</span>.</li><li>Tentukan <span class="math inline">\(\operatorname{FPB}(3587,1819)\)</span> dan nyatakan sebagai kombinasi linear keduanya.</li><li>Buktikan <span class="math inline">\(\operatorname{FPB}(n,n+1)=1\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{FPB}(2n+1,3n+1)=1\)</span>.</li><li>Tentukan nilai yang mungkin dari <span class="math inline">\(\operatorname{FPB}(a+b,a-b)\)</span> jika <span class="math inline">\(a,b\)</span> saling prima.</li><li>Buktikan bahwa jika <span class="math inline">\(a\mid c\)</span>, <span class="math inline">\(b\mid c\)</span>, dan <span class="math inline">\(\operatorname{FPB}(a,b)=1\)</span>, maka <span class="math inline">\(ab\mid c\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(\operatorname{FPB}(a,b)=1\)</span> dan <span class="math inline">\(\operatorname{FPB}(a,c)=1\)</span>, maka <span class="math inline">\(\operatorname{FPB}(a,bc)=1\)</span>.</li><li>Buktikan <span class="math inline">\(\operatorname{FPB}(2^m-1,2^n-1)=2^{\operatorname{FPB}(m,n)}-1\)</span>.</li><li>Buktikan bahwa dua bilangan Fibonacci berurutan saling prima.</li><li>Tentukan <span class="math inline">\(\operatorname{FPB}(84,126,210)\)</span>.</li></ol></div>

@@ -1,10 +1,11 @@
-<p class="intro">Bab ini memperluas <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a> ke modulus yang tidak saling prima, lalu membahas sistem dengan beberapa variabel dan kongruensi polinomial.</p>
+<p class="intro"><a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a> menjawab sistem dengan modulus yang saling prima. Bab ini memperluasnya ke modulus sebarang, lalu membahas sistem dengan dua peubah dan kongruensi polinomial.</p>
 <h2>Modulus Tidak Saling Prima</h2>
+<p>Jika kedua modulus mempunyai faktor bersama <span class="math inline">\(d\)</span>, kedua kongruensi sama-sama berbicara tentang sisa modulo <span class="math inline">\(d\)</span>. Karena itu keduanya harus sepakat di sana.</p>
 <div class="box thm"><p class="lb" id="teorema-7-1">Teorema 7.1</p>
 <p>Sistem <span class="math inline">\(x\equiv a\pmod m\)</span>, <span class="math inline">\(x\equiv b\pmod n\)</span> mempunyai penyelesaian jika dan hanya jika <span class="math inline">\(\operatorname{FPB}(m,n)\mid(a-b)\)</span>. Penyelesaiannya tunggal modulo <span class="math inline">\(\operatorname{KPK}(m,n)\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Substitusi <span class="math inline">\(x=a+mt\)</span> memberi <span class="math inline">\(mt\equiv b-a\pmod n\)</span>, yang terselesaikan tepat ketika <span class="math inline">\(\operatorname{FPB}(m,n)\mid(b-a)\)</span>. Selisih dua penyelesaian habis dibagi <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>, sehingga habis dibagi KPK-nya.</p>
+<p><i>Bukti.</i> Penyelesaian kongruensi pertama berbentuk <span class="math inline">\(x=a+mt\)</span>. Substitusi ke kongruensi kedua memberi <span class="math inline">\(mt\equiv b-a\pmod n\)</span>. Menurut <a class="xr" href="#tb-kongruensi/teorema-6-4" title="Teorema 6.4, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema 6.4</a>, kongruensi linear ini terselesaikan tepat ketika <span class="math inline">\(\operatorname{FPB}(m,n)\mid(b-a)\)</span>. Selanjutnya, selisih dua penyelesaian sistem habis dibagi <span class="math inline">\(m\)</span> dan <span class="math inline">\(n\)</span>, sehingga habis dibagi <span class="math inline">\(\operatorname{KPK}(m,n)\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-7-1">Contoh 7.1</p>
 <p>Selesaikan <span class="math inline">\(x\equiv3\pmod8\)</span>, <span class="math inline">\(x\equiv7\pmod{12}\)</span>.</p>
@@ -19,6 +20,7 @@
 </details>
 </div>
 <h2>Sistem Dua Variabel</h2>
+<p>Sistem kongruensi linear dua peubah dapat diselesaikan dengan eliminasi, persis seperti sistem persamaan linear. Bedanya, pembagian diganti dengan perkalian invers modulo.</p>
 <div class="box thm"><p class="lb" id="teorema-7-2">Teorema 7.2</p>
 <p>Misalkan <span class="math inline">\(\Delta=ad-bc\)</span> dan <span class="math inline">\(\operatorname{FPB}(\Delta,m)=1\)</span>. Sistem
 <span class="math display">\[\begin{gathered}ax+by\equiv e,\\ cx+dy\equiv f\pmod m\end{gathered}\]</span>
@@ -26,7 +28,7 @@ mempunyai penyelesaian tunggal modulo <span class="math inline">\(m\)</span>:
 <span class="math display">\[\begin{gathered}x\equiv\Delta^{-1}(de-bf),\\ y\equiv\Delta^{-1}(af-ce)\pmod m.\end{gathered}\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Kalikan persamaan pertama dengan <span class="math inline">\(d\)</span> dan kedua dengan <span class="math inline">\(b\)</span>, lalu kurangkan: <span class="math inline">\(\Delta x\equiv de-bf\)</span>. Serupa untuk <span class="math inline">\(y\)</span>. Substitusi balik menunjukkan bahwa keduanya memang penyelesaian.</p>
+<p><i>Bukti.</i> Kalikan kongruensi pertama dengan <span class="math inline">\(d\)</span> dan kedua dengan <span class="math inline">\(b\)</span>, lalu kurangkan: <span class="math inline">\((ad-bc)x\equiv de-bf\)</span>. Kalikan dengan <span class="math inline">\(\Delta^{-1}\)</span>, yang ada karena <span class="math inline">\(\operatorname{FPB}(\Delta,m)=1\)</span>. Peubah <span class="math inline">\(y\)</span> diperoleh serupa. Substitusi balik menunjukkan bahwa keduanya memang penyelesaian, sehingga penyelesaian itu ada dan tunggal.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-7-3">Contoh 7.3</p>
 <p>Selesaikan <span class="math inline">\(3x+4y\equiv5\)</span>, <span class="math inline">\(2x+5y\equiv7\pmod{13}\)</span>.</p>
@@ -34,13 +36,14 @@ mempunyai penyelesaian tunggal modulo <span class="math inline">\(m\)</span>:
 <p><span class="math inline">\(\Delta=7\)</span> dan <span class="math inline">\(7^{-1}\equiv2\)</span>. Maka <span class="math inline">\(x\equiv2(25-28)\equiv7\)</span> dan <span class="math inline">\(y\equiv2(21-10)\equiv9\pmod{13}\)</span>. ∎</p>
 </details>
 </div>
-<p>Dalam bentuk matriks, <span class="math inline">\(A\mathbf x\equiv\mathbf b\pmod m\)</span> diselesaikan dengan <span class="math inline">\(A^{-1}\equiv\Delta^{-1}\operatorname{adj}A\)</span>, asalkan <span class="math inline">\(\operatorname{FPB}(\det A,m)=1\)</span>.</p>
+<p>Rumus ini sejalan dengan <a href="#al-invers">invers matriks</a> pada Aljabar Linear Elementer. Dalam bentuk matriks, <span class="math inline">\(A\mathbf x\equiv\mathbf b\pmod m\)</span> diselesaikan dengan <span class="math inline">\(A^{-1}\equiv\Delta^{-1}\operatorname{adj}A\)</span>, asalkan <span class="math inline">\(\operatorname{FPB}(\det A,m)=1\)</span>.</p>
 <h2>Kongruensi Polinomial</h2>
+<p>Bagaimana jika peubahnya berpangkat, misalnya <span class="math inline">\(x^2\equiv1\)</span>? Strateginya adalah memecah modulus menjadi pangkat-pangkat prima.</p>
 <div class="box thm"><p class="lb" id="teorema-7-3">Teorema 7.3</p>
 <p>Misalkan <span class="math inline">\(m=p_1^{a_1}\cdots p_k^{a_k}\)</span>. Kongruensi <span class="math inline">\(f(x)\equiv0\pmod m\)</span> setara dengan sistem <span class="math inline">\(f(x)\equiv0\pmod{p_i^{a_i}}\)</span>. Banyak penyelesaiannya modulo <span class="math inline">\(m\)</span> adalah hasil kali banyak penyelesaian tiap modulus.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Ini akibat <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a>: setiap pilihan penyelesaian modulo <span class="math inline">\(p_i^{a_i}\)</span> bersesuaian dengan tepat satu penyelesaian modulo <span class="math inline">\(m\)</span>.</p>
+<p><i>Bukti.</i> Karena pangkat-pangkat prima itu saling prima sepasang-sepasang, <span class="math inline">\(m\)</span> membagi <span class="math inline">\(f(x)\)</span> jika dan hanya jika setiap <span class="math inline">\(p_i^{a_i}\)</span> membaginya. Menurut <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a>, setiap pilihan penyelesaian <span class="math inline">\(x_i\)</span> modulo <span class="math inline">\(p_i^{a_i}\)</span> menentukan tepat satu <span class="math inline">\(x\)</span> modulo <span class="math inline">\(m\)</span> dengan <span class="math inline">\(x\equiv x_i\)</span>, dan <span class="math inline">\(f(x)\equiv f(x_i)\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-7-4">Contoh 7.4</p>
 <p>Selesaikan <span class="math inline">\(x^2\equiv1\pmod{15}\)</span>.</p>
@@ -48,19 +51,22 @@ mempunyai penyelesaian tunggal modulo <span class="math inline">\(m\)</span>:
 <p>Modulo 3 dan 5 masing-masing <span class="math inline">\(x\equiv\pm1\)</span>. Keempat pasangan memberi <span class="math inline">\(x\equiv1,4,11,14\pmod{15}\)</span>. ∎</p>
 </details>
 </div>
+<p>Jadi persoalannya tinggal pada modulus prima dan pangkatnya. Untuk modulus prima, banyak akar tidak dapat melebihi derajat, sama seperti pada persamaan biasa.</p>
 <div class="box thm"><p class="lb" id="teorema-7-4">Teorema 7.4 (Lagrange)</p>
 <p>Jika <span class="math inline">\(p\)</span> prima dan <span class="math inline">\(f\)</span> polinom berderajat <span class="math inline">\(n\)</span> dengan koefisien utama tidak habis dibagi <span class="math inline">\(p\)</span>, maka <span class="math inline">\(f(x)\equiv0\pmod p\)</span> mempunyai paling banyak <span class="math inline">\(n\)</span> penyelesaian yang tidak kongruen.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Induksi pada <span class="math inline">\(n\)</span>. Kasus <span class="math inline">\(n=1\)</span> adalah kongruensi linear. Jika <span class="math inline">\(r\)</span> akar, pembagian polinom memberi <span class="math inline">\(f(x)=(x-r)g(x)+f(r)\)</span>, sehingga <span class="math inline">\(f(x)\equiv(x-r)g(x)\)</span>. Akar lain <span class="math inline">\(s\not\equiv r\)</span> harus akar <span class="math inline">\(g\)</span>, sebab <span class="math inline">\(p\)</span> prima. Jadi banyak akar paling banyak <span class="math inline">\(1+(n-1)\)</span>.</p>
+<p><i>Bukti.</i> Induksi pada <span class="math inline">\(n\)</span>. Kasus <span class="math inline">\(n=1\)</span> adalah kongruensi linear <span class="math inline">\(ax\equiv b\)</span> dengan <span class="math inline">\(p\nmid a\)</span>, yang mempunyai satu penyelesaian. Misalkan <span class="math inline">\(r\)</span> sebuah akar. Karena <span class="math inline">\(x^k-r^k=(x-r)(x^{k-1}+x^{k-2}r+\dots+r^{k-1})\)</span>, ada polinom <span class="math inline">\(g\)</span> berkoefisien bulat dan berderajat <span class="math inline">\(n-1\)</span> dengan <span class="math inline">\(f(x)-f(r)=(x-r)g(x)\)</span>. Jika <span class="math inline">\(s\)</span> akar lain yang tidak kongruen dengan <span class="math inline">\(r\)</span>, maka <span class="math inline">\(p\mid(s-r)g(s)\)</span>, sedangkan <span class="math inline">\(p\nmid(s-r)\)</span>. Jadi <span class="math inline">\(s\)</span> akar <span class="math inline">\(g\)</span>. Banyak akar <span class="math inline">\(f\)</span> paling banyak <span class="math inline">\(1+(n-1)=n\)</span>.</p>
 </div>
 <h2>Pengangkatan Hensel</h2>
-<p class="lead">Penyelesaian modulo <span class="math inline">\(p\)</span> dapat dinaikkan menjadi penyelesaian modulo <span class="math inline">\(p^2\)</span>, <span class="math inline">\(p^3\)</span>, dan seterusnya.</p>
+<p>Tinggal pangkat prima. Gagasannya: akar modulo <span class="math inline">\(p^{k+1}\)</span> pasti juga akar modulo <span class="math inline">\(p^k\)</span>, sehingga dapat dicari di antara <span class="math inline">\(r+tp^k\)</span>. Penyelesaian modulo <span class="math inline">\(p\)</span> dinaikkan setingkat demi setingkat.</p>
 <div class="box thm"><p class="lb" id="teorema-7-5">Teorema 7.5 (Lemma Hensel)</p>
 <p>Misalkan <span class="math inline">\(f(r)\equiv0\pmod{p^k}\)</span>.</p><ol><li>Jika <span class="math inline">\(f'(r)\not\equiv0\pmod p\)</span>, ada tepat satu <span class="math inline">\(t\)</span> modulo <span class="math inline">\(p\)</span> dengan <span class="math inline">\(f(r+tp^k)\equiv0\pmod{p^{k+1}}\)</span>, yaitu <span class="math inline">\(tf'(r)\equiv-f(r)/p^k\pmod p\)</span>.</li><li>Jika <span class="math inline">\(f'(r)\equiv0\pmod p\)</span> dan <span class="math inline">\(f(r)\equiv0\pmod{p^{k+1}}\)</span>, semua <span class="math inline">\(t\)</span> memenuhi.</li><li>Jika <span class="math inline">\(f'(r)\equiv0\pmod p\)</span> dan <span class="math inline">\(f(r)\not\equiv0\pmod{p^{k+1}}\)</span>, tidak ada yang memenuhi.</li></ol>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Uraian Taylor memberi <span class="math inline">\(f(r+tp^k)\equiv f(r)+tp^kf'(r)\pmod{p^{k+1}}\)</span>. Bagi dengan <span class="math inline">\(p^k\)</span>, lalu selesaikan kongruensi linear dalam <span class="math inline">\(t\)</span>.</p>
+<p><i>Bukti.</i> Untuk polinom berkoefisien bulat, penguraian <span class="math inline">\((r+h)^n\)</span> dengan teorema binomial menunjukkan bahwa <span class="math inline">\(f(r+h)=f(r)+f'(r)\,h+h^2q\)</span> dengan <span class="math inline">\(q\)</span> bilangan bulat. Ambil <span class="math inline">\(h=tp^k\)</span>. Suku <span class="math inline">\(h^2q\)</span> habis dibagi <span class="math inline">\(p^{2k}\)</span>, sehingga hilang modulo <span class="math inline">\(p^{k+1}\)</span>:
+<span class="math display">\[f(r+tp^k)\equiv f(r)+tp^kf'(r)\pmod{p^{k+1}}.\]</span>
+Karena <span class="math inline">\(p^k\mid f(r)\)</span>, syaratnya menjadi <span class="math inline">\(f(r)/p^k+tf'(r)\equiv0\pmod p\)</span>. Ketiga kasus teorema adalah ketiga kemungkinan kongruensi linear dalam <span class="math inline">\(t\)</span> ini.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-7-5">Contoh 7.5</p>
 <p>Selesaikan <span class="math inline">\(x^2\equiv2\pmod{49}\)</span>.</p>
@@ -74,6 +80,7 @@ mempunyai penyelesaian tunggal modulo <span class="math inline">\(m\)</span>:
 <p>Modulo 3 hanya <span class="math inline">\(x\equiv1\)</span>, dan <span class="math inline">\(f'(1)=3\equiv0\)</span>. Karena <span class="math inline">\(f(1)=9\)</span>, modulo 9 diperoleh <span class="math inline">\(x=1,4,7\)</span>. Hanya <span class="math inline">\(x=4\)</span> yang memenuhi <span class="math inline">\(f(x)\equiv0\pmod{27}\)</span> di antara ketiganya, dan angkatannya <span class="math inline">\(x\equiv4,13,22\pmod{27}\)</span>. ∎</p>
 </details>
 </div>
+<p>Sampai di sini yang dicari adalah penyelesaian modulo suatu bilangan. <a class="xr" href="#tb-diophantine" title="Teori Bilangan Elementer, Bab 8: Persamaan Diophantine">Bab berikutnya</a> meminta lebih: penyelesaian yang tepat, di bilangan bulat.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–6: Modulus tidak saling prima</p><ol start="1"><li>Selesaikan <span class="math inline">\(x\equiv5\pmod6\)</span>, <span class="math inline">\(x\equiv11\pmod{15}\)</span>.</li><li>Tunjukkan <span class="math inline">\(x\equiv2\pmod4\)</span>, <span class="math inline">\(x\equiv3\pmod6\)</span> tidak mempunyai penyelesaian.</li><li>Selesaikan <span class="math inline">\(x\equiv7\pmod{10}\)</span>, <span class="math inline">\(x\equiv2\pmod{15}\)</span>.</li><li>Selesaikan <span class="math inline">\(x\equiv2\pmod{12}\)</span>, <span class="math inline">\(x\equiv8\pmod{10}\)</span>, <span class="math inline">\(x\equiv8\pmod{15}\)</span>.</li><li>Tentukan semua <span class="math inline">\(a\)</span> modulo 9 sehingga <span class="math inline">\(x\equiv a\pmod9\)</span>, <span class="math inline">\(x\equiv1\pmod6\)</span> mempunyai penyelesaian.</li><li>Telur dalam keranjang bersisa 1 jika diambil 2, 3, 4, 5, atau 6 sekaligus, tetapi habis jika diambil 7. Berapa paling sedikit telurnya?</li></ol></div>

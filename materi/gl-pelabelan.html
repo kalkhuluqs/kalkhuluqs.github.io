@@ -1,80 +1,87 @@
 <p class="intro">Pelabelan graf memberi bilangan pada titik atau sisi dengan syarat tertentu. Syarat sederhana seperti "semua bobot sama" atau "semua bobot berbeda" sudah melahirkan banyak masalah terbuka. Gambar dan pelabelan Anda sendiri dapat dicoba di <a href="#lab">Lab Graf</a>.</p>
 <h2>Pelabelan Graceful dan Harmonis</h2>
-<p>Pelabelan graceful sudah diperkenalkan pada <a class="xr" href="#gl-faktorisasi/definisi-3-3" title="Definisi 3.3, Teori Graf Lanjut, Bab 3: Faktorisasi dan Dekomposisi">Definisi 3.3</a>.</p>
-<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1 (Rosa)</p>
+<p>Pelabelan yang paling terkenal menuntut selisih label pada sisi berbeda semua.</p>
+<div class="box def"><p class="lb" id="definisi-4-1">Definisi 4.1 (Pelabelan graceful)</p>
+<p>Untuk graf dengan <span class="math inline">\(m\)</span> sisi, <b>pelabelan graceful</b> adalah fungsi injektif <span class="math inline">\(f:V\to\{0,1,\dots,m\}\)</span> sehingga nilai <span class="math inline">\(\lvert f(u)-f(v)\rvert\)</span> pada semua sisi <span class="math inline">\(uv\)</span> tepat <span class="math inline">\(1,2,\dots,m\)</span>.</p>
+</div>
+<div class="box thm"><p class="lb" id="teorema-4-1">Teorema 4.1 (Rosa)</p>
 <p>Graf Euler dengan <span class="math inline">\(m\equiv1\)</span> atau <span class="math inline">\(2\pmod4\)</span> sisi tidak memiliki pelabelan graceful.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Karena <span class="math inline">\(\lvert a-b\rvert\equiv a+b\pmod2\)</span>, jumlah semua label sisi berparitas sama dengan <span class="math inline">\(\sum_v f(v)\deg v\)</span>, yang genap. Padahal <span class="math inline">\(1+2+\dots+m=m(m+1)/2\)</span> ganjil untuk <span class="math inline">\(m\equiv1,2\pmod4\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2</p>
+<div class="box thm"><p class="lb" id="teorema-4-2">Teorema 4.2</p>
 <p><span class="math inline">\(K_{m,n}\)</span> memiliki pelabelan graceful.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Beri bagian pertama label <span class="math inline">\(0,1,\dots,m-1\)</span> dan bagian kedua <span class="math inline">\(m,2m,\dots,nm\)</span>. Selisih <span class="math inline">\(km-i\)</span> memuat setiap bilangan <span class="math inline">\(1,\dots,mn\)</span> tepat sekali.</p>
 </div>
 <p>Sikel <span class="math inline">\(C_n\)</span> graceful jika dan hanya jika <span class="math inline">\(n\equiv0,3\pmod4\)</span>, dan <span class="math inline">\(K_n\)</span> graceful jika dan hanya jika <span class="math inline">\(n\le4\)</span>. Dugaan bahwa semua pohon graceful masih terbuka.</p>
-<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Pelabelan harmonis)</p>
+<div class="box def"><p class="lb" id="definisi-4-2">Definisi 4.2 (Pelabelan harmonis)</p>
 <p>Untuk graf dengan <span class="math inline">\(m\ge\lvert V\rvert\)</span> sisi, pelabelan <b>harmonis</b> adalah injeksi <span class="math inline">\(f:V\to\mathbb Z_m\)</span> sehingga nilai <span class="math inline">\(f(u)+f(v)\)</span> pada semua sisi berbeda.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Graham–Sloane)</p>
+<div class="box thm"><p class="lb" id="teorema-4-3">Teorema 4.3 (Graham–Sloane)</p>
 <p><span class="math inline">\(C_n\)</span> harmonis jika dan hanya jika <span class="math inline">\(n\)</span> ganjil.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk <span class="math inline">\(n\)</span> ganjil, <span class="math inline">\(f(v_i)=i\)</span> memberi label sisi <span class="math inline">\(2i+1\)</span> yang berbeda semua. Untuk <span class="math inline">\(n\)</span> genap, titik memakai seluruh <span class="math inline">\(\mathbb Z_n\)</span> dan sisi pun demikian. Jumlah label sisi adalah <span class="math inline">\(2\sum f(v)=n(n-1)\equiv0\)</span>, padahal jumlah semua unsur <span class="math inline">\(\mathbb Z_n\)</span> adalah <span class="math inline">\(n/2\)</span>.</p>
 </div>
 <h2>Pelabelan Ajaib</h2>
-<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Pelabelan total sisi ajaib)</p>
+<p>Pada pelabelan graceful dan harmonis, nilai pada sisi dituntut berbeda. Pelabelan ajaib menuntut kebalikannya, yaitu nilai yang sama di mana-mana.</p>
+<div class="box def"><p class="lb" id="definisi-4-3">Definisi 4.3 (Pelabelan total sisi ajaib)</p>
 <p>Pada graf berorde <span class="math inline">\(n\)</span> dengan <span class="math inline">\(m\)</span> sisi, bijeksi <span class="math inline">\(f:V\cup E\to\{1,\dots,n+m\}\)</span> disebut <b>total sisi ajaib</b> jika <span class="math inline">\(f(u)+f(uv)+f(v)=k\)</span> untuk setiap sisi. Disebut <b>super</b> jika titik memakai label <span class="math inline">\(1,\dots,n\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4</p>
+<div class="box thm"><p class="lb" id="teorema-4-4">Teorema 4.4</p>
 <p>Graf <span class="math inline">\(G\)</span> memiliki pelabelan total sisi ajaib super jika dan hanya jika ada bijeksi <span class="math inline">\(f:V\to\{1,\dots,n\}\)</span> sehingga himpunan <span class="math inline">\(\{f(u)+f(v):uv\in E\}\)</span> terdiri atas <span class="math inline">\(m\)</span> bilangan berurutan.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika jumlah titik tersebut adalah <span class="math inline">\(s,s+1,\dots,s+m-1\)</span>, beri sisi dengan jumlah <span class="math inline">\(s+j\)</span> label <span class="math inline">\(n+m-j\)</span>. Maka <span class="math inline">\(k=n+m+s\)</span>. Arah sebaliknya sama: <span class="math inline">\(f(u)+f(v)=k-f(uv)\)</span> berurutan karena label sisi berurutan.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl06-1.svg" alt="pelabelan total sisi ajaib super pada C5"><figcaption>Pelabelan total sisi ajaib super pada <span class="math inline">\(C_5\)</span> dengan <span class="math inline">\(k=14\)</span>.</figcaption></figure>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl04-1.svg" alt="pelabelan total sisi ajaib super pada C5"><figcaption>Pelabelan total sisi ajaib super pada <span class="math inline">\(C_5\)</span> dengan <span class="math inline">\(k=14\)</span>.</figcaption></figure>
 <p>Sikel <span class="math inline">\(C_n\)</span> memiliki pelabelan total sisi ajaib super jika dan hanya jika <span class="math inline">\(n\)</span> ganjil. Kotzig dan Rosa menunjukkan <span class="math inline">\(K_n\)</span> memiliki pelabelan total sisi ajaib hanya untuk <span class="math inline">\(n=1,2,3,5,6\)</span>.</p>
-<div class="box def"><p class="lb" id="definisi-6-3">Definisi 6.3 (Pelabelan total titik ajaib)</p>
+<div class="box def"><p class="lb" id="definisi-4-4">Definisi 4.4 (Pelabelan total titik ajaib)</p>
 <p>Bijeksi <span class="math inline">\(f:V\cup E\to\{1,\dots,n+m\}\)</span> disebut <b>total titik ajaib</b> jika <span class="math inline">\(f(v)+\sum_{e\ni v}f(e)=h\)</span> untuk setiap titik <span class="math inline">\(v\)</span>.</p>
 </div>
 <h2>Pelabelan Antiajaib</h2>
-<div class="box def"><p class="lb" id="definisi-6-4">Definisi 6.4 (Pelabelan antiajaib)</p>
+<p>Jika syarat "semua sama" diganti "semua berbeda", diperoleh pelabelan antiajaib.</p>
+<div class="box def"><p class="lb" id="definisi-4-5">Definisi 4.5 (Pelabelan antiajaib)</p>
 <p>Bijeksi <span class="math inline">\(f:E\to\{1,\dots,m\}\)</span> disebut <b>antiajaib</b> jika jumlah label sisi di setiap titik berbeda semua.</p>
 </div>
 <p>Hartsfield dan Ringel menduga setiap graf terhubung selain <span class="math inline">\(K_2\)</span> memiliki pelabelan antiajaib. Alon dkk. membuktikannya untuk graf padat, dan kasus graf reguler sudah dibuktikan. Untuk pohon, dugaan ini masih terbuka.</p>
-<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5</p>
+<div class="box thm"><p class="lb" id="teorema-4-5">Teorema 4.5</p>
 <p>Bintang <span class="math inline">\(K_{1,n}\)</span> dengan <span class="math inline">\(n\ge2\)</span> antiajaib.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Bobot daun adalah label sisinya, semuanya berbeda dan paling besar <span class="math inline">\(n\)</span>. Bobot pusat <span class="math inline">\(n(n+1)/2&gt;n\)</span>.</p>
 </div>
 <h2>Pelabelan Ajaib Jarak</h2>
-<div class="box def"><p class="lb" id="definisi-6-5">Definisi 6.5 (Pelabelan ajaib jarak)</p>
+<p>Di sini hanya titik yang dilabeli, dan bobot sebuah titik dikumpulkan dari titik-titik pada jarak tertentu. Konsep jarak dari bab pertama dipakai lagi.</p>
+<div class="box def"><p class="lb" id="definisi-4-6">Definisi 4.6 (Pelabelan ajaib jarak)</p>
 <p>Bijeksi <span class="math inline">\(f:V\to\{1,\dots,n\}\)</span> disebut <b>ajaib jarak</b> jika <span class="math inline">\(w(v)=\sum_{u\in N(v)}f(u)\)</span> bernilai sama, yaitu <span class="math inline">\(k\)</span>, untuk semua titik.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl06-2.svg" alt="pelabelan ajaib jarak pada oktahedron"><figcaption>Pelabelan ajaib jarak pada <span class="math inline">\(K_{2,2,2}\)</span>: setiap titik berbobot 14.</figcaption></figure>
-<div class="box thm"><p class="lb" id="teorema-6-6">Teorema 6.6</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl04-2.svg" alt="pelabelan ajaib jarak pada oktahedron"><figcaption>Pelabelan ajaib jarak pada <span class="math inline">\(K_{2,2,2}\)</span>: setiap titik berbobot 14.</figcaption></figure>
+<div class="box thm"><p class="lb" id="teorema-4-6">Teorema 4.6</p>
 <p>Graf <span class="math inline">\(r\)</span>-reguler dengan <span class="math inline">\(r\)</span> ganjil tidak memiliki pelabelan ajaib jarak.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jumlahkan bobot semua titik. Setiap label terhitung <span class="math inline">\(r\)</span> kali, sehingga <span class="math inline">\(nk=rn(n+1)/2\)</span> dan <span class="math inline">\(k=r(n+1)/2\)</span>. Karena <span class="math inline">\(r\)</span> ganjil, <span class="math inline">\(n\)</span> harus ganjil. Padahal graf reguler berderajat ganjil selalu berorde genap.</p>
 </div>
-<div class="box def"><p class="lb" id="definisi-6-6">Definisi 6.6 (Pelabelan <span class="math inline">\(D\)</span>-jarak)</p>
+<div class="box def"><p class="lb" id="definisi-4-7">Definisi 4.7 (Pelabelan <span class="math inline">\(D\)</span>-jarak)</p>
 <p>Untuk <span class="math inline">\(D\subseteq\{0,1,\dots,\operatorname{diam}(G)\}\)</span>, misalkan <span class="math inline">\(N_D(v)=\{u:d(u,v)\in D\}\)</span>. Bijeksi <span class="math inline">\(f:V\to\{1,\dots,n\}\)</span> disebut <b><span class="math inline">\(D\)</span>-ajaib jarak</b> jika bobot <span class="math inline">\(\sum_{u\in N_D(v)}f(u)\)</span> konstan, dan <b><span class="math inline">\(D\)</span>-antiajaib jarak</b> jika bobotnya berbeda semua. Jika bobot membentuk barisan <span class="math inline">\(a,a+d,\dots\)</span>, disebut <b><span class="math inline">\((a,d)\)</span>-<span class="math inline">\(D\)</span>-antiajaib jarak</b>.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
+<div class="box ex"><p class="lb" id="contoh-4-1">Contoh 4.1</p>
 <p>Tunjukkan bahwa <span class="math inline">\(C_4\)</span> ajaib jarak.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Beri label <span class="math inline">\(1,2,4,3\)</span> berurutan pada sikel. Tetangga setiap titik adalah dua titik berseberangan yang jumlah labelnya 5. ∎</p>
 </details>
 </div>
-<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
+<div class="box ex"><p class="lb" id="contoh-4-2">Contoh 4.2</p>
 <p>Tunjukkan bahwa setiap graf memiliki pelabelan <span class="math inline">\(\{0\}\)</span>-antiajaib jarak, dan <span class="math inline">\(K_n\)</span> memiliki pelabelan <span class="math inline">\(\{0,1\}\)</span>-ajaib jarak.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Untuk <span class="math inline">\(D=\{0\}\)</span>, bobot <span class="math inline">\(v\)</span> adalah <span class="math inline">\(f(v)\)</span> sendiri. Pada <span class="math inline">\(K_n\)</span>, <span class="math inline">\(N_{\{0,1\}}(v)=V\)</span>, sehingga setiap bobot <span class="math inline">\(n(n+1)/2\)</span>. ∎</p>
 </details>
 </div>
+<p>Semua bobot pada bab ini dihitung tanpa memedulikan arah. Pada digraf, masuk dan keluar dapat dibedakan.</p>
 <h2>Latihan</h2>
 <p class="lead">Pelabelan yang ditemukan dapat diperiksa di Lab Graf.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Graceful dan Harmonis</p><ol start="1"><li>Berikan pelabelan graceful untuk <span class="math inline">\(P_7\)</span>.</li><li>Berikan pelabelan graceful untuk <span class="math inline">\(C_7\)</span>.</li><li>Berikan pelabelan graceful untuk <span class="math inline">\(K_4\)</span>.</li><li>Buktikan <span class="math inline">\(C_5\)</span> tidak graceful.</li><li>Apakah dua segitiga yang berbagi satu titik graceful? Jelaskan.</li><li>Berikan pelabelan harmonis untuk <span class="math inline">\(C_7\)</span>.</li><li>Tunjukkan <span class="math inline">\(K_4\)</span> harmonis.</li></ol></div>

@@ -41,6 +41,7 @@
 <nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Kongruensi</a><a href="#s-2">Uji Keterbagian</a><a href="#s-3">Kongruensi Linear</a><a href="#s-4">Teorema Sisa Cina</a><a href="#s-5">Latihan</a></nav>
 <article class="isi"><p class="intro">Kongruensi adalah cara berhitung dengan sisa pembagian. Notasi ini, yang dipopulerkan Gauss, mengubah banyak soal keterbagian menjadi hitungan pendek.</p>
 <h2 id="s-1">Kongruensi</h2>
+<p>Hari apa 100 hari lagi? Yang menentukan hanyalah sisa 100 jika dibagi 7. Banyak persoalan seperti ini: bilangannya tidak penting, sisanyalah yang penting.</p>
 <div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Kongruensi)</p>
 <p>Untuk <span class="math inline">\(m\ge1\)</span>, <span class="math inline">\(a\)</span> <b>kongruen</b> dengan <span class="math inline">\(b\)</span> modulo <span class="math inline">\(m\)</span>, ditulis <span class="math inline">\(a\equiv b\pmod m\)</span>, jika <span class="math inline">\(m\mid(a-b)\)</span>.</p>
 </div>
@@ -51,9 +52,11 @@
 dan <span class="math inline">\(a^k\equiv b^k\pmod m\)</span> untuk setiap <span class="math inline">\(k\in\mathbb N\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Sifat ekuivalensi mengikuti dari sifat keterbagian. Untuk hasil kali, <span class="math inline">\(ac-bd=a(c-d)+d(a-b)\)</span> habis dibagi <span class="math inline">\(m\)</span>. Pangkat diperoleh dengan mengulang sifat hasil kali.</p>
+<p><i>Bukti.</i> Refleksif, simetris, dan transitif mengikuti dari <span class="math inline">\(m\mid0\)</span>, <span class="math inline">\(m\mid k\Rightarrow m\mid -k\)</span>, dan <span class="math inline">\((a-b)+(b-c)=a-c\)</span>. Untuk operasi, tulis <span class="math inline">\(a-b=mk\)</span> dan <span class="math inline">\(c-d=ml\)</span>. Maka
+<span class="math display">\[\begin{gathered}(a+c)-(b+d)=m(k+l),\\ (a-c)-(b-d)=m(k-l),\\ ac-bd=a(c-d)+d(a-b)=m(al+dk).\end{gathered}\]</span>
+Sifat pangkat diperoleh dengan menerapkan sifat hasil kali berulang kali.</p>
 </div>
-<p>Kelas-kelas ekuivalennya disebut <b>kelas residu</b>, dan himpunannya ditulis <span class="math inline">\(\mathbb Z_m=\{\bar0,\bar1,\dots,\overline{m-1}\}\)</span>.</p>
+<p>Artinya, dalam penjumlahan, pengurangan, dan perkalian, suatu bilangan boleh diganti dengan bilangan lain yang kongruen dengannya. Kelas-kelas ekuivalennya, yang sudah dikenal dari <a href="dd-relasi-ekuivalen.html#teorema-10-3">aritmetika modulo</a>, disebut <b>kelas residu</b>, dan himpunannya ditulis <span class="math inline">\(\mathbb Z_m=\{\bar0,\bar1,\dots,\overline{m-1}\}\)</span>.</p>
 <div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
 <p>Tentukan sisa <span class="math inline">\(2^{50}\)</span> jika dibagi 7.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -66,18 +69,20 @@ dan <span class="math inline">\(a^k\equiv b^k\pmod m\)</span> untuk setiap <span
 <p>Untuk <span class="math inline">\(n\ge5\)</span>, <span class="math inline">\(n!\equiv0\pmod{15}\)</span>. Jadi jumlahnya kongruen dengan <span class="math inline">\(1+2+6+24=33\equiv3\)</span>. ∎</p>
 </details>
 </div>
+<p>Berbeda dengan penjumlahan, mencoret faktor pada kongruensi tidak selalu boleh. Contohnya <span class="math inline">\(2\cdot3\equiv2\cdot8\pmod{10}\)</span>, tetapi <span class="math inline">\(3\not\equiv8\pmod{10}\)</span>.</p>
 <div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Kanselasi)</p>
 <p>Misalkan <span class="math inline">\(d=\operatorname{FPB}(c,m)\)</span>. Maka <span class="math inline">\(ac\equiv bc\pmod m\)</span> jika dan hanya jika <span class="math inline">\(a\equiv b\pmod{m/d}\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> <span class="math inline">\(m\mid c(a-b)\)</span> setara dengan <span class="math inline">\(\frac md\mid\frac cd(a-b)\)</span>. Karena <span class="math inline">\(\frac md\)</span> dan <span class="math inline">\(\frac cd\)</span> saling prima, <a class="xr" href="tb-fpb-kpk.html#teorema-4-2" title="Teorema 4.2, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Lemma Euclid</a> memberi <span class="math inline">\(\frac md\mid(a-b)\)</span>. Arah sebaliknya langsung.</p>
+<p><i>Bukti.</i> Pernyataan <span class="math inline">\(ac\equiv bc\pmod m\)</span> berarti <span class="math inline">\(m\mid c(a-b)\)</span>, dan ini setara dengan <span class="math inline">\(\frac md\mid\frac cd(a-b)\)</span>. Karena <span class="math inline">\(\frac md\)</span> dan <span class="math inline">\(\frac cd\)</span> saling prima, <a class="xr" href="tb-fpb-kpk.html#teorema-4-2" title="Teorema 4.2, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Lemma Euclid</a> memberi <span class="math inline">\(\frac md\mid(a-b)\)</span>. Sebaliknya, jika <span class="math inline">\(a-b=\frac md k\)</span>, maka <span class="math inline">\(c(a-b)=m\cdot\frac cd k\)</span>.</p>
 </div>
 <h2 id="s-2">Uji Keterbagian</h2>
+<p>Kongruensi menjelaskan mengapa uji keterbagian yang dihafal sejak sekolah dasar benar.</p>
 <div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3</p>
 <p>Misalkan <span class="math inline">\(n=(a_k\dots a_1a_0)_{10}\)</span>.</p><ol><li><span class="math inline">\(n\equiv a_0+a_1+\dots+a_k\pmod9\)</span>, sehingga juga modulo 3.</li><li><span class="math inline">\(n\equiv a_0-a_1+a_2-\dots+(-1)^ka_k\pmod{11}\)</span>.</li><li><span class="math inline">\(n\equiv(a_1a_0)_{10}\pmod4\)</span>.</li></ol>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Gunakan <span class="math inline">\(10\equiv1\pmod9\)</span>, <span class="math inline">\(10\equiv-1\pmod{11}\)</span>, dan <span class="math inline">\(100\equiv0\pmod4\)</span>.</p>
+<p><i>Bukti.</i> Tulis <span class="math inline">\(n=a_0+10a_1+10^2a_2+\dots+10^ka_k\)</span>. Karena <span class="math inline">\(10\equiv1\pmod9\)</span>, setiap <span class="math inline">\(10^i\equiv1\)</span>. Karena <span class="math inline">\(10\equiv-1\pmod{11}\)</span>, <span class="math inline">\(10^i\equiv(-1)^i\)</span>. Karena <span class="math inline">\(100\equiv0\pmod4\)</span>, semua suku sejak <span class="math inline">\(10^2\)</span> hilang modulo 4.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-6-3">Contoh 6.3</p>
 <p>Periksa keterbagian <span class="math inline">\(918273645\)</span> oleh 9 dan 11.</p>
@@ -86,12 +91,13 @@ dan <span class="math inline">\(a^k\equiv b^k\pmod m\)</span> untuk setiap <span
 </details>
 </div>
 <h2 id="s-3">Kongruensi Linear</h2>
+<p>Seperti halnya persamaan, kongruensi dapat mengandung peubah. Bentuk paling sederhana, <span class="math inline">\(ax\equiv b\)</span>, ternyata tidak lain dari persamaan linear yang sudah diselesaikan pada <a class="xr" href="tb-fpb-kpk.html" title="Teori Bilangan Elementer, Bab 4: FPB dan KPK">bab FPB dan KPK</a>.</p>
 <div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4</p>
 <p>Misalkan <span class="math inline">\(d=\operatorname{FPB}(a,m)\)</span>. Kongruensi <span class="math inline">\(ax\equiv b\pmod m\)</span> mempunyai penyelesaian jika dan hanya jika <span class="math inline">\(d\mid b\)</span>. Jika ada, tepat terdapat <span class="math inline">\(d\)</span> penyelesaian modulo <span class="math inline">\(m\)</span>:
 <span class="math display">\[x\equiv x_0+t\,\frac md,\qquad t=0,1,\dots,d-1.\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Kongruensi setara dengan <span class="math inline">\(ax-my=b\)</span>, lalu gunakan teorema persamaan linear. Penyelesaiannya <span class="math inline">\(x=x_0+\frac md t\)</span>, dan nilai yang berbeda modulo <span class="math inline">\(m\)</span> diperoleh dari <span class="math inline">\(t=0,\dots,d-1\)</span>.</p>
+<p><i>Bukti.</i> Kongruensi <span class="math inline">\(ax\equiv b\pmod m\)</span> berarti ada <span class="math inline">\(y\)</span> dengan <span class="math inline">\(ax-my=b\)</span>. Menurut <a class="xr" href="tb-fpb-kpk.html#teorema-4-5" title="Teorema 4.5, Teori Bilangan Elementer, Bab 4: FPB dan KPK">Teorema 4.5</a>, persamaan ini terselesaikan jika dan hanya jika <span class="math inline">\(d\mid b\)</span>, dan semua nilai <span class="math inline">\(x\)</span> berbentuk <span class="math inline">\(x_0+\frac md t\)</span>. Dua nilai <span class="math inline">\(t\)</span> memberi <span class="math inline">\(x\)</span> yang kongruen modulo <span class="math inline">\(m\)</span> tepat ketika selisihnya habis dibagi <span class="math inline">\(d\)</span>. Jadi cukup diambil <span class="math inline">\(t=0,1,\dots,d-1\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
 <p>Selesaikan <span class="math inline">\(9x\equiv15\pmod{24}\)</span>.</p>
@@ -109,14 +115,16 @@ dan <span class="math inline">\(a^k\equiv b^k\pmod m\)</span> untuk setiap <span
 </details>
 </div>
 <h2 id="s-4">Teorema Sisa Cina</h2>
-<p class="lead">Soal klasik dari Tiongkok kuno: carilah bilangan yang bersisa 2, 3, dan 2 jika dibagi 3, 5, dan 7.</p>
+<p>Soal klasik dari Tiongkok kuno: carilah bilangan yang bersisa 2, 3, dan 2 jika dibagi 3, 5, dan 7.</p>
+<p>Sekarang beberapa kongruensi dengan modulus berbeda harus dipenuhi sekaligus.</p>
 <div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5 (Teorema Sisa Cina)</p>
 <p>Jika <span class="math inline">\(m_1,\dots,m_k\)</span> saling prima sepasang-sepasang, maka sistem <span class="math inline">\(x\equiv a_i\pmod{m_i}\)</span> mempunyai penyelesaian yang tunggal modulo <span class="math inline">\(M=m_1m_2\cdots m_k\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(M_i=M/m_i\)</span>. Karena <span class="math inline">\(\operatorname{FPB}(M_i,m_i)=1\)</span>, ada <span class="math inline">\(y_i\)</span> dengan <span class="math inline">\(M_iy_i\equiv1\pmod{m_i}\)</span>. Maka
-<span class="math display">\[x=\sum_{i=1}^ka_iM_iy_i\]</span>
-memenuhi semua kongruensi, sebab <span class="math inline">\(M_j\equiv0\pmod{m_i}\)</span> untuk <span class="math inline">\(j\neq i\)</span>. Jika <span class="math inline">\(x'\)</span> penyelesaian lain, setiap <span class="math inline">\(m_i\)</span> membagi <span class="math inline">\(x-x'\)</span>, sehingga <span class="math inline">\(M\mid(x-x')\)</span>.</p>
+<p><i>Bukti.</i> <b>Keberadaan.</b> Misalkan <span class="math inline">\(M_i=M/m_i\)</span>. Karena modulus-modulus itu saling prima sepasang-sepasang, <span class="math inline">\(\operatorname{FPB}(M_i,m_i)=1\)</span>, sehingga ada <span class="math inline">\(y_i\)</span> dengan <span class="math inline">\(M_iy_i\equiv1\pmod{m_i}\)</span>. Ambil
+<span class="math display">\[x=\sum_{i=1}^ka_iM_iy_i.\]</span>
+Modulo <span class="math inline">\(m_i\)</span>, setiap suku dengan <span class="math inline">\(j\neq i\)</span> hilang karena <span class="math inline">\(m_i\mid M_j\)</span>, dan suku ke-<span class="math inline">\(i\)</span> menjadi <span class="math inline">\(a_i\)</span>.</p>
+<p><b>Ketunggalan.</b> Jika <span class="math inline">\(x'\)</span> penyelesaian lain, setiap <span class="math inline">\(m_i\)</span> membagi <span class="math inline">\(x-x'\)</span>. Karena saling prima sepasang-sepasang, hasil kalinya <span class="math inline">\(M\)</span> juga membagi <span class="math inline">\(x-x'\)</span>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-6-6">Contoh 6.6</p>
 <p>Selesaikan <span class="math inline">\(x\equiv2\pmod3\)</span>, <span class="math inline">\(x\equiv3\pmod5\)</span>, <span class="math inline">\(x\equiv2\pmod7\)</span>.</p>
@@ -124,6 +132,7 @@ memenuhi semua kongruensi, sebab <span class="math inline">\(M_j\equiv0\pmod{m_i
 <p><span class="math inline">\(M=105\)</span>, <span class="math inline">\(M_i=35,21,15\)</span>, dan <span class="math inline">\(y_i=2,1,1\)</span>. Maka <span class="math inline">\(x=2\cdot35\cdot2+3\cdot21+2\cdot15=233\equiv23\pmod{105}\)</span>. ∎</p>
 </details>
 </div>
+<p><a class="xr" href="tb-kongruensi.html#teorema-6-5" title="Teorema 6.5, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a> mensyaratkan modulus yang saling prima. <a class="xr" href="tb-sistem.html" title="Teori Bilangan Elementer, Bab 7: Sistem Kongruensi">Bab berikutnya</a> melepas syarat itu dan memperluasnya ke sistem serta kongruensi berderajat tinggi.</p>
 <h2 id="s-5">Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–8: Berhitung modulo</p><ol start="1"><li>Tentukan sisa <span class="math inline">\(3^{45}\)</span> jika dibagi 11.</li><li>Tentukan digit terakhir <span class="math inline">\(7^{2026}\)</span>.</li><li>Tentukan sisa <span class="math inline">\(1^5+2^5+\dots+100^5\)</span> jika dibagi 4.</li><li>Buktikan <span class="math inline">\(13\mid(3^{3n}-1)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb N\)</span>.</li><li>Buktikan <span class="math inline">\(41\mid(2^{20}-1)\)</span>.</li><li>Berikan contoh yang menunjukkan <span class="math inline">\(ac\equiv bc\pmod m\)</span> tidak selalu mengakibatkan <span class="math inline">\(a\equiv b\pmod m\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(a\equiv b\pmod m\)</span>, maka <span class="math inline">\(\operatorname{FPB}(a,m)=\operatorname{FPB}(b,m)\)</span>.</li><li>Jika hari ini Rabu, hari apa 1000 hari lagi?</li></ol></div>

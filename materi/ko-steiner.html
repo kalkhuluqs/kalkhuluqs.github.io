@@ -1,0 +1,90 @@
+<p class="intro">Pada <a class="xr" href="#ko-dua-cara" title="Kombinatorika, Bab 2: Prinsip Fubini">bab Prinsip Fubini</a> kita bertanya apakah 7 pemain dapat dibagi ke dalam regu bertiga sehingga setiap dua pemain seregu tepat sekali. Hitungan memberi 7 regu, tetapi tidak membuktikan susunannya ada. Sistem tripel Steiner menjawab pertanyaan ini untuk sebarang banyak pemain.</p>
+<h2>Definisi dan Contoh</h2>
+<div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Sistem tripel Steiner)</p>
+<p><b>Sistem tripel Steiner</b> berorde <span class="math inline">\(v\)</span>, ditulis STS<span class="math inline">\((v)\)</span>, adalah himpunan <span class="math inline">\(v\)</span> titik bersama sekumpulan blok beranggota 3 sehingga setiap dua titik berbeda termuat bersama dalam tepat satu blok.</p>
+</div>
+<p>Sistem paling kecil yang menarik adalah STS(3), yang hanya mempunyai satu blok.</p>
+<div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
+<p>Periksa bahwa blok <span class="math inline">\(124,235,346,457,561,672,713\)</span> membentuk STS(7) pada titik <span class="math inline">\(1,\dots,7\)</span>.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Ada 7 blok yang masing-masing memuat 3 pasang, seluruhnya <span class="math inline">\(21=\binom72\)</span> pasang. Selisih antartitik dalam blok <span class="math inline">\(\{1,2,4\}\)</span> adalah <span class="math inline">\(\pm1,\pm2,\pm3\)</span> modulo 7, dan blok lain adalah geserannya. Jadi tidak ada pasang yang berulang. ∎</p>
+</details>
+</div>
+<p>Sistem ini disebut <b>bidang Fano</b>. Titik-titiknya dapat digambar pada sebuah segitiga, dengan setiap blok sebagai satu garis atau lingkaran.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko09-1.svg" alt="Bidang Fano sebagai sistem tripel Steiner berorde 7"><figcaption>Enam ruas garis dan satu lingkaran menyatakan tujuh blok.</figcaption></figure>
+<p>Dalam bahasa graf, STS<span class="math inline">\((v)\)</span> adalah pemecahan semua sisi <span class="math inline">\(K_v\)</span> menjadi segitiga yang tidak berbagi sisi.</p>
+<h2>Syarat Perlu</h2>
+<p>Tidak semua <span class="math inline">\(v\)</span> mungkin. Dua hitungan dengan cara ganda sudah menyingkirkan sebagian besar bilangan.</p>
+<div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1</p>
+<p>Jika ada STS<span class="math inline">\((v)\)</span> dengan <span class="math inline">\(v\ge3\)</span>, maka setiap titik termuat dalam <span class="math inline">\(r=\frac{v-1}2\)</span> blok, banyak blok <span class="math inline">\(b=\frac{v(v-1)}6\)</span>, dan <span class="math inline">\(v\equiv1\)</span> atau <span class="math inline">\(3\pmod 6\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Terapkan <a class="xr" href="#ko-dua-cara/teorema-2-2" title="Teorema 2.2, Kombinatorika, Bab 2: Prinsip Fubini">Teorema 2.2</a> dengan <span class="math inline">\(k=3\)</span> dan <span class="math inline">\(\lambda=1\)</span>: <span class="math inline">\(2r=v-1\)</span> dan <span class="math inline">\(3b=vr\)</span>. Jadi <span class="math inline">\(v\)</span> ganjil, yaitu bersisa <span class="math inline">\(1,3\)</span>, atau <span class="math inline">\(5\)</span> modulo 6. Jika <span class="math inline">\(v=6m+5\)</span>, maka <span class="math inline">\(v(v-1)\)</span> bersisa 2 modulo 6, sehingga <span class="math inline">\(b\)</span> tidak bulat.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
+<p>Adakah STS(11)? Bagaimana dengan STS(13)?</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Karena <span class="math inline">\(11\equiv5\pmod 6\)</span>, STS(11) tidak ada. Untuk 13, syarat perlu dipenuhi: <span class="math inline">\(r=6\)</span> dan <span class="math inline">\(b=26\)</span>. ∎</p>
+</details>
+</div>
+<p>Kirkman membuktikan pada 1847 bahwa syarat ini juga cukup. Dua konstruksi berikut bersama-sama membuktikannya.</p>
+<h2>Konstruksi Bose untuk <span class="math inline">\(v=6n+3\)</span></h2>
+<p>Ambil <span class="math inline">\(m=2n+1\)</span> dan definisikan <span class="math inline">\(i\circ j=(n+1)(i+j)\bmod m\)</span>. Karena <span class="math inline">\(2(n+1)\equiv1\)</span>, operasi ini bersifat komutatif, memenuhi <span class="math inline">\(i\circ i=i\)</span>, dan untuk <span class="math inline">\(i\)</span> tetap pemetaan <span class="math inline">\(j\mapsto i\circ j\)</span> bijektif. Tabel operasinya adalah persegi Latin simetris.</p>
+<div class="box thm"><p class="lb" id="teorema-9-2">Teorema 9.2 (Bose)</p>
+<p>Pada titik-titik <span class="math inline">\((i,k)\)</span> dengan <span class="math inline">\(i\in\mathbb Z_m\)</span> dan <span class="math inline">\(k\in\mathbb Z_3\)</span>, blok-blok berikut membentuk STS<span class="math inline">\((6n+3)\)</span>:</p>
+<ul><li>tipe I: <span class="math inline">\(\{(i,0),(i,1),(i,2)\}\)</span> untuk setiap <span class="math inline">\(i\)</span>;</li><li>tipe II: <span class="math inline">\(\{(i,k),(j,k),(i\circ j,k+1)\}\)</span> untuk <span class="math inline">\(i&lt;j\)</span> dan setiap <span class="math inline">\(k\)</span>.</li></ul>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Banyak blok adalah <span class="math inline">\(m+3\binom m2\)</span>, tepat sama dengan <span class="math inline">\(v(v-1)/6\)</span> untuk <span class="math inline">\(v=3m\)</span>. Jadi cukup ditunjukkan setiap pasang titik termuat dalam sedikitnya satu blok. Pasang dengan <span class="math inline">\(i\)</span> sama termuat dalam blok tipe I, dan pasang pada lapis <span class="math inline">\(k\)</span> yang sama dalam blok tipe II. Tersisa <span class="math inline">\((i,k)\)</span> dan <span class="math inline">\((j,k+1)\)</span> dengan <span class="math inline">\(i\ne j\)</span>. Ada tepat satu <span class="math inline">\(x\)</span> dengan <span class="math inline">\(i\circ x=j\)</span>, dan <span class="math inline">\(x\ne i\)</span> karena <span class="math inline">\(i\circ i=i\)</span>. Pasang itu termuat dalam blok <span class="math inline">\(\{(i,k),(x,k),(j,k+1)\}\)</span>.</p>
+</div>
+<div class="box ex"><p class="lb" id="contoh-9-3">Contoh 9.3</p>
+<p>Susun STS(9) dengan konstruksi ini.</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Di sini <span class="math inline">\(n=1\)</span>, <span class="math inline">\(m=3\)</span>, dan <span class="math inline">\(i\circ j=2(i+j)\bmod3\)</span>, sehingga <span class="math inline">\(0\circ1=2\)</span>, <span class="math inline">\(0\circ2=1\)</span>, <span class="math inline">\(1\circ2=0\)</span>. Diperoleh 3 blok tipe I dan 9 blok tipe II, seluruhnya 12 blok. ∎</p>
+</details>
+</div>
+<h2>Konstruksi Skolem untuk <span class="math inline">\(v=6n+1\)</span></h2>
+<p>Kali ini <span class="math inline">\(m=2n\)</span> genap. Definisikan <span class="math inline">\(\pi(x)=x/2\)</span> untuk <span class="math inline">\(x\)</span> genap dan <span class="math inline">\(\pi(x)=n+(x-1)/2\)</span> untuk <span class="math inline">\(x\)</span> ganjil, lalu <span class="math inline">\(i\circ j=\pi\big((i+j)\bmod 2n\big)\)</span>. Operasi ini komutatif, tabelnya persegi Latin, dan diagonalnya memenuhi <span class="math inline">\(i\circ i=i\)</span> serta <span class="math inline">\((n+i)\circ(n+i)=i\)</span> untuk <span class="math inline">\(0\le i&lt;n\)</span>.</p>
+<div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Skolem)</p>
+<p>Pada titik <span class="math inline">\(\infty\)</span> dan <span class="math inline">\((i,k)\)</span> dengan <span class="math inline">\(i\in\mathbb Z_{2n}\)</span>, <span class="math inline">\(k\in\mathbb Z_3\)</span>, blok-blok berikut membentuk STS<span class="math inline">\((6n+1)\)</span>:</p>
+<ul><li>tipe I: <span class="math inline">\(\{(i,0),(i,1),(i,2)\}\)</span> untuk <span class="math inline">\(0\le i&lt;n\)</span>;</li><li>tipe II: <span class="math inline">\(\{\infty,(n+i,k),(i,k+1)\}\)</span> untuk <span class="math inline">\(0\le i&lt;n\)</span> dan setiap <span class="math inline">\(k\)</span>;</li><li>tipe III: <span class="math inline">\(\{(i,k),(j,k),(i\circ j,k+1)\}\)</span> untuk <span class="math inline">\(i&lt;j\)</span> dan setiap <span class="math inline">\(k\)</span>.</li></ul>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Banyak blok adalah <span class="math inline">\(n+3n+3\binom{2n}2=n(6n+1)\)</span>, sesuai dengan yang diperlukan, sehingga cukup ditunjukkan setiap pasang termuat. Titik <span class="math inline">\(\infty\)</span> bertemu setiap titik lewat tipe II. Dua titik pada lapis yang sama termuat dalam tipe III. Untuk <span class="math inline">\(x&lt;n\)</span>, titik <span class="math inline">\((x,0),(x,1),(x,2)\)</span> termuat dalam tipe I. Untuk <span class="math inline">\(x\ge n\)</span>, pasang <span class="math inline">\((x,k),(x,k+1)\)</span> termuat dalam tipe III karena ada <span class="math inline">\(y\ne x\)</span> dengan <span class="math inline">\(x\circ y=x\)</span>. Terakhir ambil <span class="math inline">\((x,k)\)</span> dan <span class="math inline">\((y,k+1)\)</span> dengan <span class="math inline">\(x\ne y\)</span>, dan <span class="math inline">\(z\)</span> dengan <span class="math inline">\(x\circ z=y\)</span>. Jika <span class="math inline">\(z\ne x\)</span>, pakai tipe III. Jika <span class="math inline">\(z=x\)</span>, maka <span class="math inline">\(x\circ x=y\ne x\)</span>, sehingga <span class="math inline">\(x=n+y\)</span> dan pasang itu ada pada tipe II.</p>
+</div>
+<h2>Membesarkan Sistem</h2>
+<p>Selain dibangun dari awal, sistem yang besar dapat diperoleh dari yang kecil.</p>
+<div class="box thm"><p class="lb" id="teorema-9-4">Teorema 9.4</p>
+<p>Jika ada STS<span class="math inline">\((v)\)</span>, maka ada STS<span class="math inline">\((2v+1)\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Beri nama titik lama <span class="math inline">\(a_1,\dots,a_v\)</span> dan tambahkan titik baru <span class="math inline">\(b_0,\dots,b_v\)</span>. Karena <span class="math inline">\(v+1\)</span> genap, graf lengkap pada titik-titik <span class="math inline">\(b\)</span> <a href="#tg-penjodohan">dapat difaktorkan</a> menjadi <span class="math inline">\(v\)</span> penjodohan sempurna <span class="math inline">\(F_1,\dots,F_v\)</span>. Blok barunya adalah blok lama ditambah <span class="math inline">\(\{a_i,b_x,b_y\}\)</span> untuk setiap sisi <span class="math inline">\(b_xb_y\)</span> di <span class="math inline">\(F_i\)</span>. Pasang dua titik lama termuat dalam blok lama, dua titik baru dalam tepat satu <span class="math inline">\(F_i\)</span>, dan <span class="math inline">\(a_i\)</span> dengan <span class="math inline">\(b_x\)</span> lewat satu-satunya sisi <span class="math inline">\(F_i\)</span> di <span class="math inline">\(b_x\)</span>.</p>
+</div>
+<p>Jadi dari STS(3) diperoleh STS(7), lalu STS(15), STS(31), dan seterusnya.</p>
+<h2>Sistem Siklik</h2>
+<p>Contoh STS(7) di atas diperoleh dengan menggeser satu blok. Sistem pada <span class="math inline">\(\mathbb Z_v\)</span> yang kumpulan bloknya tertutup terhadap <span class="math inline">\(x\mapsto x+1\)</span> disebut <b>siklik</b>. Untuk membangunnya cukup dicari beberapa blok dasar yang selisih-selisihnya meliputi setiap sisa tak nol tepat sekali.</p>
+<div class="box ex"><p class="lb" id="contoh-9-4">Contoh 9.4</p>
+<p>Tunjukkan bahwa <span class="math inline">\(\{0,1,4\}\)</span> dan <span class="math inline">\(\{0,2,7\}\)</span> menghasilkan STS(13).</p>
+<details class="pb"><summary>Lihat pembahasan</summary>
+<p>Blok pertama memberi selisih <span class="math inline">\(\pm1,\pm3,\pm4\)</span>, blok kedua <span class="math inline">\(\pm2,\pm5,\pm7\)</span>. Modulo 13, keduabelas bilangan ini berbeda semua. Menggeser kedua blok sebanyak 13 kali memberi 26 blok. ∎</p>
+</details>
+</div>
+<h2>Masalah Siswi Kirkman</h2>
+<div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Sistem terurai)</p>
+<p>STS disebut <b>terurai</b> jika blok-bloknya dapat dibagi ke dalam kelas-kelas, dan setiap kelas memuat setiap titik tepat sekali. Sistem seperti ini disebut <b>sistem tripel Kirkman</b>.</p>
+</div>
+<p>Karena satu kelas berisi <span class="math inline">\(v/3\)</span> blok, syarat perlunya <span class="math inline">\(v\equiv3\pmod6\)</span>. Ray-Chaudhuri dan Wilson (1971) membuktikan bahwa syarat itu juga cukup. STS(9) terurai menjadi 4 kelas.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/ko09-2.svg" alt="Empat kelas paralel sistem tripel Steiner berorde 9"><figcaption>Sembilan titik tersusun tiga kali tiga; setiap panel memuat tiga blok yang saling lepas.</figcaption></figure>
+<p>Pada 1850 Kirkman mengajukan soal ini: 15 siswi berjalan dalam 5 baris bertiga selama 7 hari, dan tidak ada dua siswi yang sebaris lebih dari sekali. Salah satu jawabannya, dengan siswi bernomor 1 sampai 15, adalah sebagai berikut.</p>
+<ul><li>Hari 1: 1 2 9 · 3 4 6 · 5 10 14 · 7 13 15 · 8 11 12</li><li>Hari 2: 1 3 10 · 2 12 13 · 4 5 7 · 6 11 15 · 8 9 14</li><li>Hari 3: 1 4 11 · 2 10 15 · 3 13 14 · 5 6 8 · 7 9 12</li><li>Hari 4: 1 5 12 · 2 6 7 · 3 9 11 · 4 14 15 · 8 10 13</li><li>Hari 5: 1 6 13 · 2 11 14 · 3 7 8 · 4 10 12 · 5 9 15</li><li>Hari 6: 1 7 14 · 2 4 8 · 3 12 15 · 5 11 13 · 6 9 10</li><li>Hari 7: 1 8 15 · 2 3 5 · 4 9 13 · 6 12 14 · 7 10 11</li></ul>
+<p>Banyak blok seluruhnya <span class="math inline">\(7\cdot5=35=\binom{15}2/3\)</span>, sehingga setiap dua siswi sebaris tepat sekali.</p>
+<h2>Berapa Banyak Sistem</h2>
+<p>Dua STS disebut <b>isomorfik</b> jika ada penamaan ulang titik yang membawa blok yang satu menjadi blok yang lain. Banyak sistem yang tidak isomorfik tumbuh sangat cepat.</p>
+<div class="scroll"><table><thead><tr><th><span class="math inline">\(v\)</span></th><th>3</th><th>7</th><th>9</th><th>13</th><th>15</th></tr></thead><tbody><tr><td>banyak</td><td>1</td><td>1</td><td>1</td><td>2</td><td>80</td></tr></tbody></table></div>
+<p>Untuk <span class="math inline">\(v=19\)</span> sudah ada lebih dari 11 miliar.</p>
+<p>Pada sistem tripel, keteraturan kita bangun dengan sengaja. Bab terakhir menunjukkan sisi sebaliknya: dalam struktur yang cukup besar, keteraturan muncul dengan sendirinya.</p>
+<h2>Latihan</h2>
+<p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
+<div class="box soal"><p class="lb">Soal 1–8: Sifat Dasar</p><ol start="1"><li>Tentukan <span class="math inline">\(r\)</span> dan <span class="math inline">\(b\)</span> untuk STS(15).</li><li>Untuk <span class="math inline">\(v\)</span> manakah di antara <span class="math inline">\(17,19,21,23,25\)</span> terdapat STS<span class="math inline">\((v)\)</span>?</li><li>Buktikan langsung dari definisi bahwa tidak ada STS(5).</li><li>Dalam STS<span class="math inline">\((v)\)</span>, berapa banyak blok yang tidak memuat suatu titik tertentu?</li><li>Berapa banyak blok yang beririsan dengan suatu blok tepat di satu titik?</li><li>Buktikan setiap dua blok bidang Fano beririsan di tepat satu titik.</li><li>Tunjukkan bahwa komplemen blok-blok bidang Fano membentuk rancangan dengan <span class="math inline">\(k=4\)</span> dan <span class="math inline">\(\lambda=2\)</span>.</li><li>Buktikan titik-titik bidang Fano tidak dapat diwarnai dua warna tanpa blok yang satu warna.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 9–16: Konstruksi</p><ol start="9"><li>Tulis ke-12 blok STS(9) yang dihasilkan konstruksi Bose.</li><li>Pada konstruksi Bose untuk STS(15), berapa banyak blok tipe I dan tipe II?</li><li>Susun STS(7) dengan konstruksi Skolem.</li><li>Tulis tabel <span class="math inline">\(i\circ j\)</span> konstruksi Skolem untuk <span class="math inline">\(2n=4\)</span> dan periksa bahwa ia persegi Latin.</li><li>Susun STS(7) dari STS(3) dengan konstruksi <span class="math inline">\(2v+1\)</span>.</li><li>Berapa banyak blok baru yang ditambahkan ketika STS(15) dibangun dari STS(7)?</li><li>Tunjukkan bahwa geseran <span class="math inline">\(\{0,1,3\}\)</span> modulo 7 memberikan sebuah STS(7).</li><li>Periksa bahwa <span class="math inline">\(\{0,1,4\},\{0,2,9\},\{0,5,11\}\)</span> adalah blok dasar STS(19) siklik.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 17–23: Struktur dan Penerapan</p><ol start="17"><li>Pada STS<span class="math inline">\((v)\)</span>, misalkan <span class="math inline">\(x\circ y\)</span> titik ketiga blok yang memuat <span class="math inline">\(x,y\)</span>, dan <span class="math inline">\(x\circ x=x\)</span>. Buktikan tabelnya persegi Latin simetris.</li><li>Untuk operasi pada soal sebelumnya, buktikan <span class="math inline">\((x\circ y)\circ y=x\)</span>.</li><li>Tunjukkan bahwa blok tipe I pada konstruksi Bose membentuk satu kelas paralel.</li><li>Buktikan bahwa STS<span class="math inline">\((v)\)</span> yang terurai harus memenuhi <span class="math inline">\(v\equiv3\pmod6\)</span>.</li><li>Pada jadwal siswi Kirkman, pada hari ke berapa siswi 4 dan 9 sebaris?</li><li>Susun jadwal 9 orang di 3 meja selama 4 hari sehingga setiap dua orang semeja tepat sekali.</li><li>Tujuh varietas diuji pada petak berisi 3 sehingga setiap pasang diuji bersama sekali. Rancang percobaannya.</li></ol></div>

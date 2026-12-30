@@ -1,5 +1,6 @@
-<p class="intro">Kapan sebuah bilangan merupakan kuadrat modulo <span class="math inline">\(p\)</span>? Jawabannya melibatkan salah satu hasil paling indah dalam teori bilangan, yaitu <a class="xr" href="#tb-residu/teorema-12-5" title="Teorema 12.5, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Hukum Resiprositas Kuadratik</a>.</p>
+<p class="intro">Kapan sebuah bilangan merupakan kuadrat modulo <span class="math inline">\(p\)</span>? Jawabannya melibatkan salah satu hasil paling indah dalam teori bilangan, yaitu <a class="xr" href="#tb-residu/teorema-12-6" title="Teorema 12.6, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Hukum Resiprositas Kuadratik</a>.</p>
 <h2>Residu Kuadratik</h2>
+<p>Persamaan kuadrat modulo <span class="math inline">\(p\)</span> dapat diubah menjadi <span class="math inline">\(x^2\equiv a\)</span> dengan melengkapkan kuadrat. Jadi pertanyaan pokoknya: bilangan <span class="math inline">\(a\)</span> mana yang mempunyai akar?</p>
 <div class="box def"><p class="lb" id="definisi-12-1">Definisi 12.1 (Residu kuadratik)</p>
 <p>Misalkan <span class="math inline">\(p\)</span> prima ganjil dan <span class="math inline">\(p\nmid a\)</span>. <span class="math inline">\(a\)</span> disebut <b>residu kuadratik</b> modulo <span class="math inline">\(p\)</span> jika <span class="math inline">\(x^2\equiv a\pmod p\)</span> mempunyai penyelesaian; jika tidak, disebut <b>non-residu</b>.</p>
 </div>
@@ -16,6 +17,7 @@
 </details>
 </div>
 <h2>Simbol Legendre</h2>
+<p>Agar mudah dihitung, jawaban "ya" dan "tidak" disandikan dengan <span class="math inline">\(1\)</span> dan <span class="math inline">\(-1\)</span>.</p>
 <div class="box def"><p class="lb" id="definisi-12-2">Definisi 12.2 (Simbol Legendre)</p>
 <p><span class="math inline">\(\left(\frac ap\right)\)</span> bernilai <span class="math inline">\(1\)</span> jika <span class="math inline">\(a\)</span> residu, <span class="math inline">\(-1\)</span> jika non-residu, dan <span class="math inline">\(0\)</span> jika <span class="math inline">\(p\mid a\)</span>.</p>
 </div>
@@ -29,11 +31,14 @@
 <p><span class="math inline">\(\left(\frac{ab}p\right)=\left(\frac ap\right)\left(\frac bp\right)\)</span> dan <span class="math inline">\(\left(\frac{-1}p\right)=(-1)^{(p-1)/2}\)</span>. Selain itu, simbol Legendre hanya bergantung pada <span class="math inline">\(a\)</span> modulo <span class="math inline">\(p\)</span>.</p>
 </div>
 <h2>Lemma Gauss</h2>
+<p><a class="xr" href="#tb-residu/teorema-12-2" title="Teorema 12.2, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Kriteria Euler</a> menjadi berat jika <span class="math inline">\(p\)</span> besar. Gauss menemukan cara lain yang hanya menghitung banyak sisa yang "terlalu besar".</p>
 <div class="box thm"><p class="lb" id="teorema-12-3">Teorema 12.3 (Lemma Gauss)</p>
 <p>Misalkan <span class="math inline">\(p\nmid a\)</span> dan <span class="math inline">\(n\)</span> banyak bilangan di antara <span class="math inline">\(a,2a,\dots,\frac{p-1}2a\)</span> yang sisanya modulo <span class="math inline">\(p\)</span> lebih dari <span class="math inline">\(p/2\)</span>. Maka <span class="math inline">\(\left(\frac ap\right)=(-1)^n\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Ganti setiap sisa <span class="math inline">\(r&gt;p/2\)</span> dengan <span class="math inline">\(p-r\)</span>. Diperoleh <span class="math inline">\(1,2,\dots,\frac{p-1}2\)</span> masing-masing tepat sekali. Mengalikan semuanya memberi <span class="math inline">\(a^{(p-1)/2}\big(\tfrac{p-1}2\big)!\equiv(-1)^n\big(\tfrac{p-1}2\big)!\)</span>. Kanselasi lalu gunakan <a class="xr" href="#tb-residu/teorema-12-2" title="Teorema 12.2, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Kriteria Euler</a>.</p>
+<p><i>Bukti.</i> Untuk <span class="math inline">\(1\le k\le\frac{p-1}2\)</span>, misalkan <span class="math inline">\(r_k\)</span> sisa <span class="math inline">\(ka\)</span> modulo <span class="math inline">\(p\)</span>. Ganti setiap <span class="math inline">\(r_k&gt;p/2\)</span> dengan <span class="math inline">\(p-r_k\)</span>, sehingga semua bilangan berada di antara <span class="math inline">\(1\)</span> dan <span class="math inline">\(\frac{p-1}2\)</span>. Tidak ada dua yang sama: <span class="math inline">\(ja\equiv\pm ka\)</span> mengharuskan <span class="math inline">\(j\equiv\pm k\)</span>, dan itu hanya mungkin jika <span class="math inline">\(j=k\)</span>. Jadi diperoleh <span class="math inline">\(1,2,\dots,\frac{p-1}2\)</span> masing-masing tepat sekali. Mengalikan semuanya,
+<span class="math display">\[a^{\frac{p-1}2}\Big(\frac{p-1}2\Big)!\equiv(-1)^n\Big(\frac{p-1}2\Big)!\pmod p.\]</span>
+Kanselasikan faktorialnya, lalu gunakan <a class="xr" href="#tb-residu/teorema-12-2" title="Teorema 12.2, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Kriteria Euler</a>.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-12-2">Contoh 12.2</p>
 <p>Hitung <span class="math inline">\(\left(\frac7{13}\right)\)</span> dengan <a class="xr" href="#tb-residu/teorema-12-3" title="Teorema 12.3, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Lemma Gauss</a>.</p>
@@ -45,15 +50,25 @@
 <p><span class="math inline">\(\left(\frac2p\right)=(-1)^{(p^2-1)/8}\)</span>. Jadi <span class="math inline">\(2\)</span> residu tepat ketika <span class="math inline">\(p\equiv\pm1\pmod8\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Bilangan <span class="math inline">\(2,4,\dots,p-1\)</span> yang melebihi <span class="math inline">\(p/2\)</span> banyaknya <span class="math inline">\(n=\frac{p-1}2-\lfloor p/4\rfloor\)</span>. Periksa <span class="math inline">\(p=8k+1,3,5,7\)</span>: <span class="math inline">\(n\)</span> genap tepat untuk <span class="math inline">\(p\equiv\pm1\)</span>.</p>
+<p><i>Bukti.</i> Bilangan <span class="math inline">\(2,4,\dots,p-1\)</span> yang melebihi <span class="math inline">\(p/2\)</span> banyaknya <span class="math inline">\(n=\frac{p-1}2-\lfloor p/4\rfloor\)</span>. Untuk <span class="math inline">\(p=8k+1\)</span> dan <span class="math inline">\(8k+7\)</span> diperoleh <span class="math inline">\(n=2k\)</span> dan <span class="math inline">\(2k+2\)</span>, yang genap. Untuk <span class="math inline">\(p=8k+3\)</span> dan <span class="math inline">\(8k+5\)</span> diperoleh <span class="math inline">\(n=2k+1\)</span>, yang ganjil. Paritas ini sama dengan paritas <span class="math inline">\((p^2-1)/8\)</span>.</p>
 </div>
 <h2>Resiprositas Kuadratik</h2>
-<div class="box thm"><p class="lb" id="teorema-12-5">Teorema 12.5 (Hukum Resiprositas Kuadratik)</p>
+<p>Untuk <span class="math inline">\(a\)</span> ganjil, banyaknya sisa yang besar dapat diganti dengan jumlah yang lebih mudah dikerjakan.</p>
+<div class="box thm"><p class="lb" id="teorema-12-5">Teorema 12.5 (Lemma Eisenstein)</p>
+<p>Jika <span class="math inline">\(a\)</span> ganjil dan <span class="math inline">\(p\nmid a\)</span>, maka <span class="math inline">\(\left(\frac ap\right)=(-1)^{S}\)</span> dengan <span class="math inline">\(S=\sum_{k=1}^{(p-1)/2}\lfloor ka/p\rfloor\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Tulis <span class="math inline">\(ka=p\lfloor ka/p\rfloor+r_k\)</span>. Misalkan <span class="math inline">\(\alpha\)</span> jumlah sisa yang kurang dari <span class="math inline">\(p/2\)</span>, <span class="math inline">\(\beta\)</span> jumlah sisa yang lebih dari <span class="math inline">\(p/2\)</span>, <span class="math inline">\(n\)</span> banyak sisa jenis kedua, dan <span class="math inline">\(T=1+2+\dots+\frac{p-1}2\)</span>. Menjumlahkan semua persamaan memberi <span class="math inline">\(aT=pS+\alpha+\beta\)</span>. Dari bukti <a class="xr" href="#tb-residu/teorema-12-3" title="Teorema 12.3, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Lemma Gauss</a>, <span class="math inline">\(T=\alpha+np-\beta\)</span>. Kurangkan:
+<span class="math display">\[(a-1)\,T=p\,(S-n)+2\beta.\]</span>
+Ruas kiri genap karena <span class="math inline">\(a\)</span> ganjil, sedangkan <span class="math inline">\(p\)</span> ganjil. Jadi <span class="math inline">\(S\equiv n\pmod 2\)</span>.</p>
+</div>
+<p>Sekarang semua bahan untuk hukum utama sudah tersedia.</p>
+<div class="box thm"><p class="lb" id="teorema-12-6">Teorema 12.6 (Hukum Resiprositas Kuadratik)</p>
 <p>Untuk prima ganjil berbeda <span class="math inline">\(p\)</span> dan <span class="math inline">\(q\)</span>,
 <span class="math display">\[\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}.\]</span></p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Dari <a class="xr" href="#tb-residu/teorema-12-3" title="Teorema 12.3, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Lemma Gauss</a> dapat diturunkan (Eisenstein) bahwa <span class="math inline">\(\left(\frac qp\right)=(-1)^{S}\)</span> dengan <span class="math inline">\(S=\sum_{k=1}^{(p-1)/2}\lfloor kq/p\rfloor\)</span>, dan serupa <span class="math inline">\(\left(\frac pq\right)=(-1)^{T}\)</span>. Sekarang hitung titik kisi <span class="math inline">\((x,y)\)</span> dengan <span class="math inline">\(1\le x\le\frac{p-1}2\)</span>, <span class="math inline">\(1\le y\le\frac{q-1}2\)</span>. Tidak ada yang tepat pada garis <span class="math inline">\(py=qx\)</span>. Titik di bawah garis ada <span class="math inline">\(S\)</span>, di atasnya <span class="math inline">\(T\)</span>. Jadi <span class="math inline">\(S+T=\frac{p-1}2\cdot\frac{q-1}2\)</span>.</p>
+<p><i>Bukti.</i> Menurut <a class="xr" href="#tb-residu/teorema-12-5" title="Teorema 12.5, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Teorema 12.5</a>, <span class="math inline">\(\left(\frac qp\right)=(-1)^{S}\)</span> dengan <span class="math inline">\(S=\sum_{k=1}^{(p-1)/2}\lfloor kq/p\rfloor\)</span>, dan <span class="math inline">\(\left(\frac pq\right)=(-1)^{T}\)</span> dengan <span class="math inline">\(T=\sum_{j=1}^{(q-1)/2}\lfloor jp/q\rfloor\)</span>. Tinjau titik kisi <span class="math inline">\((x,y)\)</span> dengan <span class="math inline">\(1\le x\le\frac{p-1}2\)</span> dan <span class="math inline">\(1\le y\le\frac{q-1}2\)</span>. Tidak ada yang tepat pada garis <span class="math inline">\(py=qx\)</span>. Banyak titik di bawah garis pada kolom <span class="math inline">\(x=k\)</span> adalah <span class="math inline">\(\lfloor kq/p\rfloor\)</span>, seluruhnya <span class="math inline">\(S\)</span>. Banyak titik di atas garis pada baris <span class="math inline">\(y=j\)</span> adalah <span class="math inline">\(\lfloor jp/q\rfloor\)</span>, seluruhnya <span class="math inline">\(T\)</span>. Jadi <span class="math inline">\(S+T=\frac{p-1}2\cdot\frac{q-1}2\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tb12-1.svg" alt="Titik kisi di bawah dan di atas garis py = qx untuk p = 11 dan q = 7"><figcaption>Penghitungan titik kisi pada bukti resiprositas, untuk p = 11 dan q = 7.</figcaption></figure>
 <p>Artinya <span class="math inline">\(\left(\frac pq\right)=\left(\frac qp\right)\)</span>, kecuali jika <span class="math inline">\(p\equiv q\equiv3\pmod4\)</span>, ketika tandanya berlawanan.</p>
@@ -70,12 +85,14 @@
 </details>
 </div>
 <h2>Simbol Jacobi</h2>
+<p>Resiprositas hanya berlaku untuk bilangan prima, sehingga kita masih harus memfaktorkan. Perluasan berikut menghilangkan keharusan itu.</p>
 <div class="box def"><p class="lb" id="definisi-12-3">Definisi 12.3 (Simbol Jacobi)</p>
 <p>Untuk <span class="math inline">\(n=p_1\cdots p_k\)</span> ganjil (prima boleh berulang), <span class="math inline">\(\left(\frac an\right)=\prod\left(\frac a{p_i}\right)\)</span>.</p>
 </div>
 <p>Simbol Jacobi memenuhi resiprositas yang sama, sehingga dapat dihitung tanpa memfaktorkan. Namun nilai <span class="math inline">\(1\)</span> belum menjamin <span class="math inline">\(a\)</span> kuadrat: <span class="math inline">\(\left(\frac2{15}\right)=1\)</span>, padahal <span class="math inline">\(x^2\equiv2\pmod{15}\)</span> tidak terselesaikan.</p>
 <h2>Menghitung Akar Kuadrat</h2>
-<div class="box thm"><p class="lb" id="teorema-12-6">Teorema 12.6</p>
+<p>Mengetahui bahwa akar ada belum berarti mengetahui akarnya. Untuk separuh bilangan prima, ada rumus langsung.</p>
+<div class="box thm"><p class="lb" id="teorema-12-7">Teorema 12.7</p>
 <p>Jika <span class="math inline">\(p\equiv3\pmod4\)</span> dan <span class="math inline">\(a\)</span> residu, maka penyelesaian <span class="math inline">\(x^2\equiv a\)</span> adalah <span class="math inline">\(x\equiv\pm a^{(p+1)/4}\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -87,6 +104,7 @@
 <p><span class="math inline">\(x\equiv\pm2^6=\pm64\equiv\pm18\)</span>. Jadi <span class="math inline">\(x\equiv5\)</span> atau <span class="math inline">\(18\)</span>. ∎</p>
 </details>
 </div>
+<p>Dengan bab ini teori kongruensi selesai. Berikutnya kita memperluas sistem bilangan sekali lagi, agar pembagian dapat dilakukan.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–6: Residu dan Kriteria Euler</p><ol start="1"><li>Tentukan semua residu kuadratik modulo 17 dan modulo 19.</li><li>Gunakan <a class="xr" href="#tb-residu/teorema-12-2" title="Teorema 12.2, Teori Bilangan Elementer, Bab 12: Residu Kuadratik">Kriteria Euler</a> untuk memeriksa apakah 5 residu modulo 23.</li><li>Buktikan bahwa hasil kali dua non-residu adalah residu.</li><li>Buktikan <span class="math inline">\(\displaystyle\sum_{a=1}^{p-1}\left(\frac ap\right)=0\)</span>.</li><li>Buktikan bahwa akar primitif selalu non-residu.</li><li>Buktikan bahwa jumlah semua residu kuadratik habis dibagi <span class="math inline">\(p\)</span> jika <span class="math inline">\(p&gt;3\)</span>.</li></ol></div>

@@ -1,76 +1,54 @@
 <p class="intro">Enam tim ingin bertanding setengah kompetisi dalam lima hari, setiap tim sekali sehari. Jadwalnya sama dengan memecah <span class="math inline">\(K_6\)</span> menjadi lima penjodohan sempurna. Bab ini membahas cara memecah graf menjadi bagian-bagian yang teratur.</p>
-<h2>Faktor dan Faktorisasi</h2>
-<div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Faktor dan faktorisasi)</p>
-<p><b>Faktor</b> dari <span class="math inline">\(G\)</span> adalah subgraf rentang. Faktor yang <span class="math inline">\(r\)</span>-reguler disebut <b><span class="math inline">\(r\)</span>-faktor</b>. Graf <span class="math inline">\(G\)</span> <b><span class="math inline">\(r\)</span>-terfaktorkan</b> jika sisi-sisinya dapat dipartisi menjadi <span class="math inline">\(r\)</span>-faktor.</p>
-</div>
-<p>Jadi 1-faktor sama dengan penjodohan sempurna, dan 2-faktor adalah gabungan sikel yang memuat semua titik.</p>
-<div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1</p>
-<p>Graf lengkap <span class="math inline">\(K_{2n}\)</span> 1-terfaktorkan.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Letakkan <span class="math inline">\(2n-1\)</span> titik <span class="math inline">\(0,1,\dots,2n-2\)</span> pada lingkaran dan satu titik <span class="math inline">\(\infty\)</span> di pusat. Untuk setiap <span class="math inline">\(i\)</span>, ambil sisi <span class="math inline">\(\infty i\)</span> bersama sisi <span class="math inline">\(\{i-k,i+k\}\)</span> (modulo <span class="math inline">\(2n-1\)</span>) untuk <span class="math inline">\(k=1,\dots,n-1\)</span>. Sisi <span class="math inline">\(\{a,b\}\)</span> hanya muncul pada faktor ke-<span class="math inline">\(i\)</span> dengan <span class="math inline">\(2i\equiv a+b\)</span>, sehingga setiap sisi terpakai tepat sekali.</p>
-</div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl03-1.svg" alt="lima 1-faktor pada K6"><figcaption>Putar pola ini lima kali untuk memperoleh jadwal lima hari bagi enam tim.</figcaption></figure>
-<div class="box ex"><p class="lb" id="contoh-3-1">Contoh 3.1</p>
-<p>Susun jadwal enam tim dari konstruksi di atas.</p>
+<h2>Faktor yang Sudah Dikenal</h2>
+<p>Ingat dari <a href="#tg-penjodohan">faktor dan faktorisasi</a>: <b>faktor</b> adalah subgraf rentang, faktor-<span class="math inline">\(1\)</span> adalah penjodohan sempurna, dan faktor-<span class="math inline">\(2\)</span> adalah gabungan sikel yang memuat semua titik. Beberapa hasil pokoknya juga sudah dibuktikan:</p>
+<ul><li><span class="math inline">\(K_{2n}\)</span> terfaktorkan-<span class="math inline">\(1\)</span>, dengan konstruksi putar pada <a href="#tg-pewarnaan/teorema-7-5">indeks kromatik</a>;</li><li>graf bipartit reguler terfaktorkan-<span class="math inline">\(1\)</span>;</li><li>setiap graf <span class="math inline">\(2k\)</span>-reguler <a href="#tg-penjodohan/teorema-8-6">terfaktorkan-<span class="math inline">\(2\)</span></a>.</li></ul>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl06-1.svg" alt="lima 1-faktor pada K6"><figcaption>Putar pola ini lima kali untuk memperoleh jadwal lima hari bagi enam tim.</figcaption></figure>
+<div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
+<p>Susun jadwal enam tim dari konstruksi putar.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Dengan titik <span class="math inline">\(0\)</span> sampai <span class="math inline">\(4\)</span> dan <span class="math inline">\(\infty\)</span>: hari ke-1 <span class="math inline">\(\infty0,\;14,\;23\)</span>; hari ke-2 <span class="math inline">\(\infty1,\;02,\;34\)</span>; hari ke-3 <span class="math inline">\(\infty2,\;13,\;04\)</span>; hari ke-4 <span class="math inline">\(\infty3,\;24,\;01\)</span>; hari ke-5 <span class="math inline">\(\infty4,\;03,\;12\)</span>. ∎</p>
 </details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-3-2">Teorema 3.2</p>
-<p>Setiap graf bipartit <span class="math inline">\(r\)</span>-reguler dengan <span class="math inline">\(r\ge1\)</span> 1-terfaktorkan.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Teorema Hall menjamin graf bipartit reguler memiliki penjodohan sempurna. Buang penjodohan itu; sisanya <span class="math inline">\((r-1)\)</span>-reguler. Gunakan induksi.</p>
-</div>
-<h2>Graf yang Tidak Terfaktorkan</h2>
-<div class="box thm"><p class="lb" id="teorema-3-3">Teorema 3.3</p>
-<p>Graf Petersen tidak 1-terfaktorkan.</p>
+<p>Tidak semua graf kubik seberuntung itu. Di Teori Graf sudah disebutkan bahwa graf Petersen tidak terfaktorkan-<span class="math inline">\(1\)</span>, walaupun mempunyai penjodohan sempurna. Berikut alasannya.</p>
+<div class="box thm"><p class="lb" id="teorema-6-1">Teorema 6.1</p>
+<p>Graf Petersen tidak terfaktorkan-<span class="math inline">\(1\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Andaikan ada tiga 1-faktor. Dengan membuang satu di antaranya, tersisa 2-faktor, yaitu gabungan sikel. Graf Petersen tidak memiliki sikel berpanjang 3 atau 4 dan tidak Hamilton, sehingga 2-faktornya adalah dua sikel berpanjang 5. Sikel ganjil tidak dapat dipecah menjadi dua penjodohan.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-3-4">Teorema 3.4</p>
-<p>Graf kubik yang memiliki jembatan tidak 1-terfaktorkan.</p>
+<p>Penghalang lain lebih mudah dikenali.</p>
+<div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2</p>
+<p>Graf kubik yang memiliki jembatan tidak terfaktorkan-<span class="math inline">\(1\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Buang jembatan <span class="math inline">\(e\)</span> dan ambil salah satu komponen, berorde <span class="math inline">\(k\)</span>. Jumlah derajatnya <span class="math inline">\(3k-1\)</span> harus genap, sehingga <span class="math inline">\(k\)</span> ganjil. Setiap penjodohan sempurna harus memakai <span class="math inline">\(e\)</span> untuk melayani komponen ganjil ini. Tiga penjodohan yang saling lepas tidak mungkin semuanya memuat <span class="math inline">\(e\)</span>.</p>
 </div>
-<h2>Faktorisasi-2</h2>
-<div class="box thm"><p class="lb" id="teorema-3-5">Teorema 3.5 (Petersen)</p>
-<p>Setiap graf <span class="math inline">\(2r\)</span>-reguler dapat difaktorkan menjadi <span class="math inline">\(r\)</span> buah 2-faktor.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Cukup untuk graf terhubung. Karena semua derajat genap, ada sirkuit Euler; arahkan sisi mengikuti sirkuit itu. Setiap titik mempunyai <span class="math inline">\(r\)</span> busur masuk dan <span class="math inline">\(r\)</span> busur keluar. Buat graf bipartit dengan titik <span class="math inline">\(v^+\)</span> dan <span class="math inline">\(v^-\)</span>, dengan sisi <span class="math inline">\(u^+v^-\)</span> untuk setiap busur <span class="math inline">\(u\to v\)</span>. Graf ini <span class="math inline">\(r\)</span>-reguler, sehingga menurut <a class="xr" href="#gl-faktorisasi/teorema-3-2" title="Teorema 3.2, Teori Graf Lanjut, Bab 3: Faktorisasi dan Dekomposisi">Teorema 3.2</a> terbagi menjadi <span class="math inline">\(r\)</span> penjodohan sempurna. Tiap penjodohan memberi 2-faktor di <span class="math inline">\(G\)</span>.</p>
-</div>
 <h2>Dekomposisi</h2>
-<div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Dekomposisi)</p>
+<p>Faktorisasi menuntut setiap bagian memuat semua titik. Jika tuntutan itu dilepas, kita dapat meminta semua bagian berbentuk sama.</p>
+<div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Dekomposisi)</p>
 <p><b>Dekomposisi</b> <span class="math inline">\(G\)</span> adalah kumpulan subgraf yang sisi-sisinya mempartisi <span class="math inline">\(E(G)\)</span>. Jika semua subgraf isomorfik dengan <span class="math inline">\(H\)</span>, disebut <b><span class="math inline">\(H\)</span>-dekomposisi</b>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-3-6">Teorema 3.6 (Walecki)</p>
+<p>Dekomposisi <span class="math inline">\(K_n\)</span> menjadi segitiga tidak lain adalah <a href="#ko-steiner">sistem tripel Steiner</a>, yang ada tepat ketika <span class="math inline">\(n\equiv1\)</span> atau <span class="math inline">\(3\pmod6\)</span>. Untuk bagian berupa sikel yang memuat semua titik, jawabannya diberikan Walecki.</p>
+<div class="box thm"><p class="lb" id="teorema-6-3">Teorema 6.3 (Walecki)</p>
 <p><span class="math inline">\(K_{2n+1}\)</span> dapat didekomposisi menjadi <span class="math inline">\(n\)</span> sikel Hamilton.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Letakkan titik <span class="math inline">\(0,\dots,2n-1\)</span> pada lingkaran dan titik <span class="math inline">\(\infty\)</span> di pusat. Ambil lintasan zigzag <span class="math inline">\(0,1,2n-1,2,2n-2,\dots,n\)</span> lalu tutup lewat <span class="math inline">\(\infty\)</span>. Putaran sebesar <span class="math inline">\(0,1,\dots,n-1\)</span> langkah menghasilkan <span class="math inline">\(n\)</span> sikel Hamilton yang saling lepas sisi.</p>
 </div>
-<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl03-2.svg" alt="sikel Hamilton zigzag pada K7"><figcaption>Sikel zigzag pada <span class="math inline">\(K_7\)</span>. Dua putarannya melengkapi dekomposisi.</figcaption></figure>
-<div class="box thm"><p class="lb" id="teorema-3-7">Teorema 3.7 (Kirkman)</p>
-<p><span class="math inline">\(K_n\)</span> memiliki <span class="math inline">\(K_3\)</span>-dekomposisi jika dan hanya jika <span class="math inline">\(n\equiv1\)</span> atau <span class="math inline">\(3\pmod 6\)</span>.</p>
+<figure class="tzf"><img class="tz" loading="lazy" src="fig/gl06-2.svg" alt="sikel Hamilton zigzag pada K7"><figcaption>Sikel zigzag pada <span class="math inline">\(K_7\)</span>. Dua putarannya melengkapi dekomposisi.</figcaption></figure>
+<h2>Dekomposisi Bipartit</h2>
+<p>Bagaimana jika bagiannya graf bipartit lengkap, tidak harus sama bentuk? <span class="math inline">\(K_n\)</span> jelas dapat dipecah menjadi <span class="math inline">\(n-1\)</span> bintang. Ternyata tidak ada cara yang lebih hemat.</p>
+<div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Graham–Pollak)</p>
+<p>Setiap dekomposisi <span class="math inline">\(K_n\)</span> menjadi graf bipartit lengkap memerlukan sedikitnya <span class="math inline">\(n-1\)</span> graf.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Syarat perlu: setiap titik berderajat genap, sehingga <span class="math inline">\(n\)</span> ganjil, dan banyak sisi <span class="math inline">\(n(n-1)/2\)</span> habis dibagi 3. Keduanya memberi <span class="math inline">\(n\equiv1,3\pmod6\)</span>. Syarat cukup dibuktikan dengan konstruksi sistem tripel Steiner.</p>
-</div>
-<div class="box ex"><p class="lb" id="contoh-3-2">Contoh 3.2</p>
-<p>Buat <span class="math inline">\(K_3\)</span>-dekomposisi dari <span class="math inline">\(K_7\)</span>.</p>
-<details class="pb"><summary>Lihat pembahasan</summary>
-<p>Pada titik <span class="math inline">\(\mathbb Z_7\)</span>, ambil segitiga <span class="math inline">\(\{i,i+1,i+3\}\)</span> untuk <span class="math inline">\(i=0,\dots,6\)</span>. Selisih <span class="math inline">\(\pm1,\pm2,\pm3\)</span> masing-masing muncul tepat sekali pada segitiga awal, sehingga setiap sisi terpakai tepat sekali. ∎</p>
-</details>
+<p><i>Bukti.</i> Misalkan bagian-bagiannya mempunyai partit <span class="math inline">\(X_k,Y_k\)</span> untuk <span class="math inline">\(k=1,\dots,m\)</span>, dan andaikan <span class="math inline">\(m&lt;n-1\)</span>. Sistem linear yang terdiri atas <span class="math inline">\(\sum_{i\in X_k}x_i=0\)</span> untuk setiap <span class="math inline">\(k\)</span> dan <span class="math inline">\(\sum_ix_i=0\)</span> mempunyai <span class="math inline">\(m+1&lt;n\)</span> persamaan, sehingga mempunyai penyelesaian taknol. Karena setiap sisi terpakai tepat sekali,
+<span class="math display">\[\sum_{i&lt;j}x_ix_j=\sum_{k=1}^m\Big(\sum_{i\in X_k}x_i\Big)\Big(\sum_{j\in Y_k}x_j\Big)=0.\]</span>
+Akibatnya <span class="math inline">\(\sum_ix_i^2=\big(\sum_ix_i\big)^2-2\sum_{i&lt;j}x_ix_j=0\)</span>, suatu kontradiksi.</p>
 </div>
 <h2>Dekomposisi Siklik</h2>
-<div class="box def"><p class="lb" id="definisi-3-3">Definisi 3.3 (Pelabelan graceful)</p>
-<p>Untuk graf dengan <span class="math inline">\(m\)</span> sisi, <b>pelabelan graceful</b> adalah fungsi injektif <span class="math inline">\(f:V\to\{0,1,\dots,m\}\)</span> sehingga nilai <span class="math inline">\(\lvert f(u)-f(v)\rvert\)</span> pada semua sisi <span class="math inline">\(uv\)</span> tepat <span class="math inline">\(1,2,\dots,m\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-3-8">Teorema 3.8 (Rosa)</p>
+<p>Cara paling praktis membuat <span class="math inline">\(H\)</span>-dekomposisi adalah memutar satu salinan. Pelabelan graceful (<a class="xr" href="#gl-pelabelan/definisi-4-1" title="Definisi 4.1, Teori Graf Lanjut, Bab 4: Pelabelan Graf">Definisi 4.1</a>) menjamin putaran itu tidak bertabrakan.</p>
+<div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5 (Rosa)</p>
 <p>Jika graf <span class="math inline">\(H\)</span> dengan <span class="math inline">\(m\)</span> sisi memiliki pelabelan graceful, maka <span class="math inline">\(K_{2m+1}\)</span> dapat didekomposisi menjadi <span class="math inline">\(2m+1\)</span> salinan <span class="math inline">\(H\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -80,20 +58,22 @@
 <p>Ringel menduga <span class="math inline">\(K_{2m+1}\)</span> dapat didekomposisi menjadi salinan sebarang pohon bersisi <span class="math inline">\(m\)</span>. Montgomery, Pokrovskiy, dan Sudakov membuktikannya untuk semua <span class="math inline">\(m\)</span> yang cukup besar.</p>
 </div>
 <h2>Arborisitas</h2>
-<div class="box def"><p class="lb" id="definisi-3-4">Definisi 3.4 (Arborisitas)</p>
+<p>Terakhir, jika bagian yang diperbolehkan hanya hutan, berapa bagian yang diperlukan?</p>
+<div class="box def"><p class="lb" id="definisi-6-2">Definisi 6.2 (Arborisitas)</p>
 <p><b>Arborisitas</b> <span class="math inline">\(a(G)\)</span> adalah banyak hutan rentang tersedikit yang mendekomposisi <span class="math inline">\(G\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-3-9">Teorema 3.9 (Nash-Williams)</p>
+<div class="box thm"><p class="lb" id="teorema-6-6">Teorema 6.6 (Nash-Williams)</p>
 <p><span class="math inline">\(a(G)=\max\left\lceil\dfrac{\lvert E(H)\rvert}{\lvert V(H)\rvert-1}\right\rceil\)</span>, dengan maksimum atas semua subgraf <span class="math inline">\(H\)</span> yang berorde sedikitnya 2.</p>
 </div>
-<div class="box ex"><p class="lb" id="contoh-3-3">Contoh 3.3</p>
+<div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
 <p>Tentukan arborisitas <span class="math inline">\(K_n\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
 <p>Maksimum dicapai oleh <span class="math inline">\(K_n\)</span> sendiri, sebab subgraf berorde <span class="math inline">\(k\)</span> paling banyak memberi <span class="math inline">\(k/2\)</span>. Jadi <span class="math inline">\(a(K_n)=\lceil n/2\rceil\)</span>. ∎</p>
 </details>
 </div>
+<p>Pada bab ini pembagian sisi dirancang dengan cermat. <a class="xr" href="#gl-ramsey" title="Teori Graf Lanjut, Bab 7: Bilangan Ramsey">Bab berikutnya</a> menanyakan apa yang tetap muncul jika sisi dibagi ke dalam dua warna secara sebarang.</p>
 <h2>Latihan</h2>
 <p class="lead">Gambarlah faktor atau dekomposisi yang diminta dengan warna berbeda.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Faktor dan Faktorisasi-1</p><ol start="1"><li>Berapa banyak 1-faktor yang dimiliki <span class="math inline">\(K_4\)</span> dan <span class="math inline">\(K_6\)</span>?</li><li>Susun jadwal setengah kompetisi untuk 8 tim.</li><li>Tuliskan sebuah faktorisasi-1 dari <span class="math inline">\(K_{3,3}\)</span>.</li><li>Apakah <span class="math inline">\(C_7\)</span> 1-terfaktorkan? Bagaimana dengan <span class="math inline">\(C_8\)</span>?</li><li>Buktikan kubus <span class="math inline">\(Q_n\)</span> 1-terfaktorkan.</li><li>Buktikan setiap graf kubik Hamilton 1-terfaktorkan.</li><li>Gambarlah graf kubik berorde 10 yang memiliki jembatan.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 8–14: Faktor-2 dan Sikel Hamilton</p><ol start="8"><li>Faktorkan <span class="math inline">\(K_5\)</span> menjadi dua 2-faktor.</li><li>Dekomposisikan <span class="math inline">\(K_7\)</span> menjadi tiga sikel Hamilton.</li><li>Buktikan <span class="math inline">\(K_{2n}\)</span> dapat didekomposisi menjadi <span class="math inline">\(n\)</span> lintasan Hamilton.</li><li>Buktikan <span class="math inline">\(K_{2n}\)</span> dapat didekomposisi menjadi <span class="math inline">\(n-1\)</span> sikel Hamilton dan satu penjodohan sempurna.</li><li>Faktorkan oktahedron <span class="math inline">\(K_{2,2,2}\)</span> menjadi dua 2-faktor.</li><li>Berikan graf 4-reguler yang tidak memiliki 1-faktor.</li><li>Dekomposisikan <span class="math inline">\(K_{4,4}\)</span> menjadi dua sikel Hamilton.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 15–22: Dekomposisi, Graceful, dan Arborisitas</p><ol start="15"><li>Berapa banyak segitiga dalam <span class="math inline">\(K_3\)</span>-dekomposisi <span class="math inline">\(K_9\)</span> dan <span class="math inline">\(K_{13}\)</span>?</li><li>Jelaskan mengapa <span class="math inline">\(K_8\)</span> tidak memiliki <span class="math inline">\(K_3\)</span>-dekomposisi.</li><li>Susun <span class="math inline">\(K_3\)</span>-dekomposisi <span class="math inline">\(K_9\)</span> dari baris, kolom, dan diagonal susunan <span class="math inline">\(3\times3\)</span>.</li><li>Dekomposisikan <span class="math inline">\(K_4\)</span> menjadi dua salinan <span class="math inline">\(P_4\)</span>.</li><li>Berikan pelabelan graceful untuk <span class="math inline">\(P_6\)</span> dan <span class="math inline">\(K_{1,5}\)</span>.</li><li>Gunakan pelabelan graceful <span class="math inline">\(P_4\)</span> untuk mendekomposisikan <span class="math inline">\(K_7\)</span> menjadi 7 salinan <span class="math inline">\(P_4\)</span>.</li><li>Tentukan arborisitas <span class="math inline">\(K_{3,3}\)</span> dan graf Petersen.</li><li>Buktikan bahwa arborisitas graf planar paling banyak 3.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–14: Faktor-2 dan Dekomposisi Hamilton</p><ol start="8"><li>Faktorkan <span class="math inline">\(K_5\)</span> menjadi dua 2-faktor.</li><li>Dekomposisikan <span class="math inline">\(K_7\)</span> menjadi tiga sikel Hamilton.</li><li>Buktikan <span class="math inline">\(K_{2n}\)</span> dapat didekomposisi menjadi <span class="math inline">\(n\)</span> lintasan Hamilton.</li><li>Buktikan <span class="math inline">\(K_{2n}\)</span> dapat didekomposisi menjadi <span class="math inline">\(n-1\)</span> sikel Hamilton dan satu penjodohan sempurna.</li><li>Faktorkan oktahedron <span class="math inline">\(K_{2,2,2}\)</span> menjadi dua 2-faktor.</li><li>Berikan graf 4-reguler yang tidak memiliki 1-faktor.</li><li>Dekomposisikan <span class="math inline">\(K_{4,4}\)</span> menjadi dua sikel Hamilton.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 15–22: Dekomposisi, Graceful, dan Arborisitas</p><ol start="15"><li>Dekomposisikan <span class="math inline">\(K_5\)</span> menjadi empat graf bipartit lengkap.</li><li>Dapatkah <span class="math inline">\(K_6\)</span> didekomposisi menjadi empat graf bipartit lengkap? Jelaskan.</li><li>Tentukan syarat perlu agar <span class="math inline">\(K_n\)</span> mempunyai <span class="math inline">\(P_4\)</span>-dekomposisi.</li><li>Dekomposisikan <span class="math inline">\(K_4\)</span> menjadi dua salinan <span class="math inline">\(P_4\)</span>.</li><li>Berikan pelabelan graceful untuk <span class="math inline">\(P_6\)</span> dan <span class="math inline">\(K_{1,5}\)</span>.</li><li>Gunakan pelabelan graceful <span class="math inline">\(P_4\)</span> untuk mendekomposisikan <span class="math inline">\(K_7\)</span> menjadi 7 salinan <span class="math inline">\(P_4\)</span>.</li><li>Tentukan arborisitas <span class="math inline">\(K_{3,3}\)</span> dan graf Petersen.</li><li>Buktikan bahwa arborisitas graf planar paling banyak 3.</li></ol></div>

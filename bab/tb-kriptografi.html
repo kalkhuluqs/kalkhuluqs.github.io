@@ -47,6 +47,7 @@
 <p>Huruf A sampai Z dinyatakan sebagai bilangan <span class="math inline">\(0\)</span> sampai <span class="math inline">\(25\)</span>.</p>
 <div class="scroll"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td><b>H</b></td><td><b>I</b></td><td><b>J</b></td><td><b>K</b></td><td><b>L</b></td><td><b>M</b></td><td><b>N</b></td></tr><tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td><b>O</b></td><td><b>P</b></td><td><b>Q</b></td><td><b>R</b></td><td><b>S</b></td><td><b>T</b></td><td><b>U</b></td></tr><tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr><tr><td><b>V</b></td><td><b>W</b></td><td><b>X</b></td><td><b>Y</b></td><td><b>Z</b></td><td></td><td></td></tr><tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td></td><td></td></tr></tbody></table></div>
 <h2 id="s-2">Sandi Klasik</h2>
+<p>Sandi paling tua hanya memakai penjumlahan dan perkalian modulo 26, tetapi sudah memperlihatkan gagasan pokoknya: enkripsi harus dapat dibalik.</p>
 <div class="box def"><p class="lb" id="definisi-14-2">Definisi 14.2 (Sandi geser dan sandi afin)</p>
 <p><b>Sandi geser</b>: <span class="math inline">\(C\equiv P+k\pmod{26}\)</span>. Kasus <span class="math inline">\(k=3\)</span> dikenal sebagai sandi Caesar. <b>Sandi afin</b>: <span class="math inline">\(C\equiv aP+b\pmod{26}\)</span> dengan <span class="math inline">\(\operatorname{FPB}(a,26)=1\)</span>, dan dekripsinya <span class="math inline">\(P\equiv a^{-1}(C-b)\)</span>.</p>
 </div>
@@ -78,6 +79,7 @@
 </details>
 </div>
 <h2 id="s-3">Perpangkatan Modular Cepat</h2>
+<p>Sandi modern bertumpu pada pangkat yang sangat besar. Pangkat itu tidak dihitung dengan mengalikan satu demi satu.</p>
 <p>Untuk menghitung <span class="math inline">\(a^e\bmod n\)</span>, tulis <span class="math inline">\(e\)</span> dalam basis 2, hitung <span class="math inline">\(a,a^2,a^4,\dots\)</span> dengan pengkuadratan berulang, lalu kalikan yang diperlukan.</p>
 <div class="box ex"><p class="lb" id="contoh-14-5">Contoh 14.5</p>
 <p>Hitung <span class="math inline">\(3^{45}\bmod53\)</span>.</p>
@@ -86,7 +88,7 @@
 </details>
 </div>
 <h2 id="s-4">RSA</h2>
-<p class="lead">Kunci enkripsi boleh diumumkan, karena mencari kunci dekripsi setara sulitnya dengan memfaktorkan bilangan yang sangat besar, sejauh metode yang dikenal.</p>
+<p>Pada sandi klasik, siapa pun yang tahu cara mengunci juga tahu cara membuka. RSA memisahkan keduanya. Kunci enkripsi boleh diumumkan, karena sejauh metode yang dikenal, mencari kunci dekripsi memerlukan pemfaktoran bilangan yang sangat besar.</p>
 <div class="box def"><p class="lb" id="definisi-14-3">Definisi 14.3 (RSA)</p>
 <p>Pilih prima berbeda <span class="math inline">\(p,q\)</span>, lalu <span class="math inline">\(n=pq\)</span> dan <span class="math inline">\(\varphi(n)=(p-1)(q-1)\)</span>. Pilih <span class="math inline">\(e\)</span> saling prima dengan <span class="math inline">\(\varphi(n)\)</span>, dan <span class="math inline">\(d\equiv e^{-1}\pmod{\varphi(n)}\)</span>. Kunci publik <span class="math inline">\((n,e)\)</span>, kunci privat <span class="math inline">\(d\)</span>. Enkripsi <span class="math inline">\(C\equiv M^e\)</span>, dekripsi <span class="math inline">\(M\equiv C^d\pmod n\)</span>, dengan <span class="math inline">\(0\le M&lt;n\)</span>.</p>
 </div>
@@ -107,6 +109,7 @@
 <p>Bilangan kecil di atas hanya untuk belajar. Pemakaian nyata menggunakan modulus sedikitnya 2048 bit serta skema penambahan acak (padding) dan fungsi hash.</p>
 </div>
 <h2 id="s-5">Pertukaran Kunci Diffie-Hellman</h2>
+<p>RSA menyandikan pesan. Persoalan lain adalah bagaimana dua orang menyepakati kunci rahasia lewat saluran yang dapat disadap. Jawabannya memakai akar primitif.</p>
 <div class="box def"><p class="lb" id="definisi-14-4">Definisi 14.4</p>
 <p>Diumumkan prima <span class="math inline">\(p\)</span> dan akar primitif <span class="math inline">\(g\)</span>. Alice memilih rahasia <span class="math inline">\(a\)</span> dan mengirim <span class="math inline">\(A\equiv g^a\)</span>. Bob memilih <span class="math inline">\(b\)</span> dan mengirim <span class="math inline">\(B\equiv g^b\)</span>. Keduanya memperoleh kunci bersama <span class="math inline">\(K\equiv B^a\equiv A^b\equiv g^{ab}\pmod p\)</span>.</p>
 </div>
@@ -118,6 +121,7 @@
 </div>
 <p>Keamanannya bertumpu pada sulitnya masalah logaritma diskret untuk <span class="math inline">\(p\)</span> yang besar.</p>
 <h2 id="s-6">ElGamal</h2>
+<p>Gagasan Diffie-Hellman dapat diubah menjadi sistem sandi.</p>
 <div class="box def"><p class="lb" id="definisi-14-5">Definisi 14.5</p>
 <p>Kunci privat <span class="math inline">\(x\)</span>, kunci publik <span class="math inline">\((p,g,h)\)</span> dengan <span class="math inline">\(h\equiv g^x\)</span>. Untuk pesan <span class="math inline">\(m\)</span>, pilih <span class="math inline">\(k\)</span> acak dan kirim <span class="math inline">\((c_1,c_2)\equiv(g^k,\,mh^k)\)</span>. Dekripsi: <span class="math inline">\(m\equiv c_2\,(c_1^x)^{-1}\pmod p\)</span>.</p>
 </div>
@@ -127,6 +131,7 @@
 <p><span class="math inline">\(h\equiv12\)</span>. Diperoleh <span class="math inline">\(c_1\equiv3\)</span> dan <span class="math inline">\(c_2\equiv10\cdot12^5\equiv4\)</span>. Dekripsinya <span class="math inline">\(c_1^7\equiv12\)</span>, <span class="math inline">\(12^{-1}\equiv17\)</span>, dan <span class="math inline">\(4\cdot17\equiv10\)</span>. ∎</p>
 </details>
 </div>
+<p>Perjalanan mata kuliah ini dimulai dari lima aksioma tentang penerus dan berakhir pada pengamanan pesan. Di antara keduanya, hampir setiap langkah bertumpu pada satu hal yang sama, yaitu <a class="xr" href="tb-keterbagian.html#teorema-3-2" title="Teorema 3.2, Teori Bilangan Elementer, Bab 3: Keterbagian">algoritma pembagian</a>.</p>
 <h2 id="s-7">Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–9: Sandi klasik</p><ol start="1"><li>Enkripsikan SURABAYA dengan sandi Caesar.</li><li>Dekripsikan NDONXOXV dengan sandi Caesar.</li><li>Enkripsikan PRIMA dengan <span class="math inline">\(C\equiv7P+3\pmod{26}\)</span>.</li><li>Tentukan fungsi dekripsi untuk <span class="math inline">\(C\equiv11P+4\pmod{26}\)</span>.</li><li>Berapa banyak kunci sandi afin modulo 26?</li><li>Suatu sandi afin memetakan E ke R dan T ke K. Tentukan kuncinya.</li><li>Enkripsikan MATEMATIKA dengan sandi Vigenere berkunci PRIMA.</li><li>Enkripsikan KODE dengan sandi Hill berkunci <span class="math inline">\(\begin{pmatrix}3&amp;3\\2&amp;5\end{pmatrix}\)</span>.</li><li>Mengapa sandi geser mudah dipecahkan dengan analisis frekuensi?</li></ol></div>

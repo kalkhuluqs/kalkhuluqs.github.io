@@ -1,31 +1,17 @@
-<p class="intro">Di mana sebaiknya pos pemadam kebakaran diletakkan agar lokasi terjauh tetap cepat dicapai? Pertanyaan seperti ini dijawab dengan konsep jarak. Bab ini memperdalam eksentrisitas, pusat, periferi, indeks Wiener, dan dimensi metrik.</p>
-<h2>Jarak sebagai Metrik</h2>
-<p>Pada seluruh bab ini <span class="math inline">\(G\)</span> graf terhubung. Ingat bahwa <b>jarak</b> <span class="math inline">\(d(u,v)\)</span> adalah panjang lintasan terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span>.</p>
-<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1 (Jarak adalah metrik)</p>
-<p>Untuk semua <span class="math inline">\(u,v,w\in V(G)\)</span> berlaku</p><ol><li><span class="math inline">\(d(u,v)\ge0\)</span>, dan <span class="math inline">\(d(u,v)=0\)</span> jika dan hanya jika <span class="math inline">\(u=v\)</span>;</li><li><span class="math inline">\(d(u,v)=d(v,u)\)</span>;</li><li><span class="math inline">\(d(u,w)\le d(u,v)+d(v,w)\)</span>.</li></ol>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Dua sifat pertama jelas. Untuk yang ketiga, sambungkan lintasan terpendek dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(v\)</span> dengan lintasan terpendek dari <span class="math inline">\(v\)</span> ke <span class="math inline">\(w\)</span>. Hasilnya jalan dari <span class="math inline">\(u\)</span> ke <span class="math inline">\(w\)</span> sepanjang <span class="math inline">\(d(u,v)+d(v,w)\)</span>, dan setiap jalan memuat lintasan yang tidak lebih panjang.</p>
-</div>
-<h2>Radius dan Diameter</h2>
-<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Eksentrisitas, radius, diameter)</p>
-<p><b>Eksentrisitas</b> titik <span class="math inline">\(v\)</span> adalah <span class="math inline">\(e(v)=\max_{u}d(u,v)\)</span>. <b>Radius</b> <span class="math inline">\(\operatorname{rad}(G)\)</span> adalah eksentrisitas terkecil, dan <b>diameter</b> <span class="math inline">\(\operatorname{diam}(G)\)</span> eksentrisitas terbesar.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2</p>
-<p>Setiap graf terhubung memenuhi <span class="math inline">\(\operatorname{rad}(G)\le\operatorname{diam}(G)\le2\operatorname{rad}(G)\)</span>.</p>
-</div>
-<div class="box pf-b">
-<p><i>Bukti.</i> Ketaksamaan kiri jelas. Ambil <span class="math inline">\(u,v\)</span> dengan <span class="math inline">\(d(u,v)=\operatorname{diam}(G)\)</span> dan titik <span class="math inline">\(w\)</span> dengan <span class="math inline">\(e(w)=\operatorname{rad}(G)\)</span>. Maka <span class="math inline">\(d(u,v)\le d(u,w)+d(w,v)\le 2e(w)\)</span>.</p>
-</div>
-<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3</p>
+<p class="intro">Di mana sebaiknya pos pemadam kebakaran diletakkan agar lokasi terjauh tetap cepat dicapai? Pertanyaan seperti ini dijawab dengan konsep jarak. Pengertian dasarnya sudah dipelajari pada Teori Graf; bab pertama ini memakainya sebagai pijakan untuk melangkah lebih jauh.</p>
+<h2>Bekal dari Teori Graf</h2>
+<p>Pada seluruh bab ini <span class="math inline">\(G\)</span> graf terhubung. Ingat kembali <a href="#tg-graf/definisi-1-8">jarak, eksentrisitas, radius, dan diameter</a>: <span class="math inline">\(d(u,v)\)</span> adalah panjang lintasan terpendek, <span class="math inline">\(e(v)\)</span> jarak terjauh dari <span class="math inline">\(v\)</span>, sedangkan <span class="math inline">\(\operatorname{rad}(G)\)</span> dan <span class="math inline">\(\operatorname{diam}(G)\)</span> adalah eksentrisitas terkecil dan terbesar. Di sana juga ditunjukkan bahwa <span class="math inline">\(d\)</span> sebuah metrik dan <span class="math inline">\(\operatorname{rad}(G)\le\operatorname{diam}(G)\le2\operatorname{rad}(G)\)</span>.</p>
+<p>Satu sifat lagi menghubungkan diameter sebuah graf dengan diameter komplemennya.</p>
+<div class="box thm"><p class="lb" id="teorema-1-1">Teorema 1.1</p>
 <p>Jika <span class="math inline">\(\operatorname{diam}(G)\ge3\)</span>, maka <span class="math inline">\(\operatorname{diam}(\overline G)\le3\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Ambil <span class="math inline">\(u,v\)</span> dengan <span class="math inline">\(d(u,v)\ge3\)</span>. Keduanya tidak bertetangga di <span class="math inline">\(G\)</span>, sehingga <span class="math inline">\(uv\)</span> sisi di <span class="math inline">\(\overline G\)</span>. Setiap titik lain <span class="math inline">\(x\)</span> tidak bertetangga di <span class="math inline">\(G\)</span> dengan sedikitnya satu di antara <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span>, sebab jika tidak maka <span class="math inline">\(d(u,v)\le2\)</span>. Jadi di <span class="math inline">\(\overline G\)</span> setiap titik bertetangga dengan <span class="math inline">\(u\)</span> atau <span class="math inline">\(v\)</span>. Dengan melewati sisi <span class="math inline">\(uv\)</span>, dua titik mana pun berjarak paling jauh 3.</p>
 </div>
 <h2>Pusat dan Periferi</h2>
-<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Pusat dan periferi)</p>
-<p><b>Pusat</b> <span class="math inline">\(C(G)\)</span> adalah himpunan titik dengan <span class="math inline">\(e(v)=\operatorname{rad}(G)\)</span>. <b>Periferi</b> <span class="math inline">\(P(G)\)</span> adalah himpunan titik dengan <span class="math inline">\(e(v)=\operatorname{diam}(G)\)</span>.</p>
+<p>Pos pemadam yang baik terletak di pusat, sedangkan lokasi yang paling sulit dilayani berada di tepi.</p>
+<div class="box def"><p class="lb" id="definisi-1-1">Definisi 1.1 (Pusat dan periferi)</p>
+<p><b>Pusat</b> <span class="math inline">\(C(G)\)</span>, seperti sudah dikenal, adalah himpunan titik dengan <span class="math inline">\(e(v)=\operatorname{rad}(G)\)</span>. Lawannya adalah <b>periferi</b> <span class="math inline">\(P(G)\)</span> adalah himpunan titik dengan <span class="math inline">\(e(v)=\operatorname{diam}(G)\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/gl01-1.svg" alt="graf dengan eksentrisitas tiap titik"><figcaption>Angka di samping titik adalah eksentrisitasnya. Titik marun adalah pusat, titik emas periferi.</figcaption></figure>
 <div class="box ex"><p class="lb" id="contoh-1-1">Contoh 1.1</p>
@@ -34,31 +20,34 @@
 <p>Eksentrisitas terkecil 2 dan terbesar 4. Jadi <span class="math inline">\(\operatorname{rad}=2\)</span>, <span class="math inline">\(\operatorname{diam}=4\)</span>, pusat terdiri atas satu titik (marun), dan periferi terdiri atas titik berlabel 4. ∎</p>
 </details>
 </div>
-<div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4 (Hedetniemi)</p>
+<p>Graf seperti apa yang dapat menjadi pusat? Ternyata tidak ada pembatasan sama sekali.</p>
+<div class="box thm"><p class="lb" id="teorema-1-2">Teorema 1.2 (Hedetniemi)</p>
 <p>Setiap graf <span class="math inline">\(G\)</span> adalah pusat dari suatu graf.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Tambahkan titik <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> yang bertetangga dengan semua titik <span class="math inline">\(G\)</span>, lalu titik daun <span class="math inline">\(x'\)</span> pada <span class="math inline">\(x\)</span> dan <span class="math inline">\(y'\)</span> pada <span class="math inline">\(y\)</span>. Pada graf baru, setiap titik <span class="math inline">\(G\)</span> bereksentrisitas 2, titik <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> bereksentrisitas 3, serta <span class="math inline">\(x'\)</span> dan <span class="math inline">\(y'\)</span> bereksentrisitas 4. Jadi pusatnya adalah <span class="math inline">\(G\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-1-5">Teorema 1.5 (Bielak–Sysło)</p>
+<p>Untuk periferi jawabannya berbeda.</p>
+<div class="box thm"><p class="lb" id="teorema-1-3">Teorema 1.3 (Bielak–Sysło)</p>
 <p>Graf taktrivial <span class="math inline">\(G\)</span> adalah periferi suatu graf terhubung jika dan hanya jika <span class="math inline">\(G\)</span> lengkap atau tidak ada titik <span class="math inline">\(G\)</span> yang bertetangga dengan semua titik lain.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Jika <span class="math inline">\(G\)</span> lengkap, maka <span class="math inline">\(G\)</span> periferi dirinya sendiri. Jika tidak ada titik yang bertetangga dengan semua titik lain, tambahkan satu titik <span class="math inline">\(w\)</span> yang bertetangga dengan semuanya. Maka <span class="math inline">\(e(w)=1\)</span> dan setiap titik <span class="math inline">\(G\)</span> bereksentrisitas 2.</p>
 <p>Sebaliknya, misalkan <span class="math inline">\(G=P(H)\)</span> dan <span class="math inline">\(v\)</span> bertetangga dengan semua titik lain di <span class="math inline">\(G\)</span>. Jika <span class="math inline">\(H\)</span> lengkap, maka <span class="math inline">\(G=H\)</span> lengkap. Jika tidak, <span class="math inline">\(\operatorname{diam}(H)\ge2\)</span> dan ada <span class="math inline">\(w\)</span> dengan <span class="math inline">\(d_H(v,w)=\operatorname{diam}(H)\)</span>. Titik <span class="math inline">\(w\)</span> juga periferi, jadi <span class="math inline">\(w\in V(G)\)</span> dan <span class="math inline">\(d_H(v,w)=1\)</span>, suatu kontradiksi.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-1-6">Teorema 1.6 (Jordan)</p>
+<div class="box thm"><p class="lb" id="teorema-1-4">Teorema 1.4 (Jordan)</p>
 <p>Pusat suatu pohon terdiri atas satu titik atau dua titik yang bertetangga.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Untuk pohon berorde paling banyak 2 hal ini jelas. Pada pohon yang lebih besar, titik terjauh dari sebarang titik selalu daun. Jika semua daun dibuang, eksentrisitas setiap titik yang tersisa turun tepat 1, sehingga pusatnya tidak berubah. Ulangi sampai tersisa satu atau dua titik.</p>
 </div>
 <h2>Indeks Wiener</h2>
-<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3 (Indeks Wiener)</p>
+<p>Eksentrisitas hanya mencatat jarak terjauh. Untuk mengukur kerapatan graf secara keseluruhan, semua jarak dijumlahkan.</p>
+<div class="box def"><p class="lb" id="definisi-1-2">Definisi 1.2 (Indeks Wiener)</p>
 <p><b>Indeks Wiener</b> <span class="math inline">\(W(G)\)</span> adalah jumlah <span class="math inline">\(d(u,v)\)</span> atas semua pasangan tak terurut <span class="math inline">\(\{u,v\}\)</span>.</p>
 </div>
 <p>Indeks ini diperkenalkan ahli kimia H. Wiener untuk menghubungkan bentuk molekul dengan titik didihnya.</p>
-<div class="box thm"><p class="lb" id="teorema-1-7">Teorema 1.7</p>
+<div class="box thm"><p class="lb" id="teorema-1-5">Teorema 1.5</p>
 <p>Di antara semua pohon berorde <span class="math inline">\(n\)</span>, bintang memiliki indeks Wiener terkecil, yaitu <span class="math inline">\((n-1)^2\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -72,24 +61,24 @@
 </div>
 <h2>Dimensi Metrik</h2>
 <p>Bayangkan beberapa sensor dipasang pada jaringan. Setiap lokasi harus dapat dikenali dari jaraknya ke sensor-sensor itu.</p>
-<div class="box def"><p class="lb" id="definisi-1-4">Definisi 1.4 (Himpunan pembeda)</p>
+<div class="box def"><p class="lb" id="definisi-1-3">Definisi 1.3 (Himpunan pembeda)</p>
 <p>Untuk himpunan terurut <span class="math inline">\(W=\{w_1,\dots,w_k\}\)</span>, <b>representasi</b> titik <span class="math inline">\(v\)</span> adalah <span class="math inline">\(r(v\mid W)=(d(v,w_1),\dots,d(v,w_k))\)</span>. Himpunan <span class="math inline">\(W\)</span> disebut <b>himpunan pembeda</b> jika semua titik memiliki representasi berbeda. Kardinalitas terkecil himpunan pembeda adalah <b>dimensi metrik</b> <span class="math inline">\(\dim(G)\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/gl01-2.svg" alt="graf dengan dua titik pembeda dan representasinya"><figcaption>Dua titik emas membedakan semua titik lewat pasangan jaraknya.</figcaption></figure>
-<div class="box thm"><p class="lb" id="teorema-1-8">Teorema 1.8</p>
+<div class="box thm"><p class="lb" id="teorema-1-6">Teorema 1.6</p>
 <p>Untuk graf terhubung berorde <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(\dim(G)=1\)</span> jika dan hanya jika <span class="math inline">\(G=P_n\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Pada <span class="math inline">\(P_n\)</span>, satu titik ujung sudah membedakan semua titik. Sebaliknya, jika <span class="math inline">\(\{w\}\)</span> pembeda, maka jarak <span class="math inline">\(d(v,w)\)</span> untuk <span class="math inline">\(n\)</span> titik berbeda semua, sehingga nilainya <span class="math inline">\(0,1,\dots,n-1\)</span>. Lintasan terpendek ke titik berjarak <span class="math inline">\(n-1\)</span> memuat semua titik, dan sisi tambahan apa pun akan memperpendek suatu jarak. Jadi <span class="math inline">\(G=P_n\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-1-9">Teorema 1.9</p>
+<div class="box thm"><p class="lb" id="teorema-1-7">Teorema 1.7</p>
 <p>Untuk <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(\dim(K_n)=n-1\)</span>. Untuk <span class="math inline">\(n\ge3\)</span>, <span class="math inline">\(\dim(C_n)=2\)</span>.</p>
 </div>
 <div class="box pf-b">
 <p><i>Bukti.</i> Pada <span class="math inline">\(K_n\)</span>, dua titik di luar <span class="math inline">\(W\)</span> selalu memiliki representasi <span class="math inline">\((1,\dots,1)\)</span>. Jadi paling banyak satu titik berada di luar <span class="math inline">\(W\)</span>.</p>
 <p>Pada <span class="math inline">\(C_n\)</span>, dimensi sedikitnya 2 karena <span class="math inline">\(C_n\)</span> bukan lintasan. Ambil dua titik bertetangga <span class="math inline">\(v_0,v_1\)</span>. Dua titik yang berjarak sama <span class="math inline">\(k\)</span> dari <span class="math inline">\(v_0\)</span>, dengan <span class="math inline">\(0&lt;k&lt;n/2\)</span>, adalah <span class="math inline">\(v_k\)</span> dan <span class="math inline">\(v_{n-k}\)</span>. Jarak keduanya ke <span class="math inline">\(v_1\)</span> berbeda, yaitu <span class="math inline">\(k-1\)</span> dan <span class="math inline">\(\min\{k+1,n-k-1\}\)</span>.</p>
 </div>
-<div class="box thm"><p class="lb" id="teorema-1-10">Teorema 1.10</p>
+<div class="box thm"><p class="lb" id="teorema-1-8">Teorema 1.8</p>
 <p>Jika <span class="math inline">\(\operatorname{diam}(G)=D\)</span> dan <span class="math inline">\(\dim(G)=k\)</span>, maka <span class="math inline">\(n\le D^k+k\)</span>.</p>
 </div>
 <div class="box pf-b">
@@ -101,6 +90,7 @@
 <p>Graf Petersen berorde 10 dan berdiameter 2. Jika <span class="math inline">\(\dim=2\)</span>, maka <span class="math inline">\(n\le 2^2+2=6\)</span>, suatu kontradiksi. ∎</p>
 </details>
 </div>
+<p>Sensor pada dimensi metrik membaca jarak yang bisa sejauh apa pun. <a class="xr" href="#gl-dominasi" title="Teori Graf Lanjut, Bab 2: Bilangan Dominasi">Bab berikutnya</a> membatasi jangkauan menjadi satu langkah saja, dan dari situ lahir teori dominasi.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–8: Jarak, Radius, dan Diameter</p><ol start="1"><li>Tentukan eksentrisitas setiap titik, radius, dan diameter <span class="math inline">\(P_7\)</span>.</li><li>Tentukan radius dan diameter <span class="math inline">\(C_n\)</span>, <span class="math inline">\(K_{m,n}\)</span> dengan <span class="math inline">\(m,n\ge2\)</span>, serta graf Petersen.</li><li>Buktikan <span class="math inline">\(\lvert e(u)-e(v)\rvert\le1\)</span> jika <span class="math inline">\(u\)</span> dan <span class="math inline">\(v\)</span> bertetangga.</li><li>Buktikan bahwa setiap bilangan bulat di antara <span class="math inline">\(\operatorname{rad}(G)\)</span> dan <span class="math inline">\(\operatorname{diam}(G)\)</span> merupakan eksentrisitas suatu titik.</li><li>Berikan contoh graf dengan <span class="math inline">\(\operatorname{diam}=\operatorname{rad}\)</span> dan contoh dengan <span class="math inline">\(\operatorname{diam}=2\operatorname{rad}\)</span>.</li><li>Tentukan radius dan diameter graf kisi <span class="math inline">\(P_m\square P_n\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(\operatorname{diam}(G)\ge4\)</span>, maka <span class="math inline">\(\operatorname{diam}(\overline G)\le2\)</span>.</li><li>Tentukan radius dan diameter komplemen <span class="math inline">\(P_5\)</span>.</li></ol></div>

@@ -1,10 +1,11 @@
 <p class="intro">Tiga teorema klasik ini menjawab pertanyaan: apa yang terjadi pada pangkat dan faktorial jika dihitung modulo suatu bilangan?</p>
 <h2>Teorema Kecil Fermat</h2>
+<p>Hitung pangkat-pangkat 3 modulo 7: <span class="math inline">\(3,2,6,4,5,1\)</span>. Sesudah enam langkah kembali ke 1. Fermat menemukan bahwa ini bukan kebetulan.</p>
 <div class="box thm"><p class="lb" id="teorema-9-1">Teorema 9.1 (Fermat)</p>
 <p>Jika <span class="math inline">\(p\)</span> prima dan <span class="math inline">\(p\nmid a\)</span>, maka <span class="math inline">\(a^{p-1}\equiv1\pmod p\)</span>. Untuk setiap <span class="math inline">\(a\in\mathbb Z\)</span> berlaku <span class="math inline">\(a^p\equiv a\pmod p\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Bilangan <span class="math inline">\(a,2a,\dots,(p-1)a\)</span> tak ada yang habis dibagi <span class="math inline">\(p\)</span> dan saling tidak kongruen. Jadi modulo <span class="math inline">\(p\)</span> mereka adalah <span class="math inline">\(1,2,\dots,p-1\)</span> dalam urutan lain. Mengalikan semuanya memberi <span class="math inline">\(a^{p-1}(p-1)!\equiv(p-1)!\)</span>. Kanselasi <span class="math inline">\((p-1)!\)</span> menyelesaikan bukti.</p>
+<p><i>Bukti.</i> Tinjau <span class="math inline">\(a,2a,\dots,(p-1)a\)</span>. Tidak ada yang habis dibagi <span class="math inline">\(p\)</span>, karena <span class="math inline">\(p\)</span> tidak membagi <span class="math inline">\(a\)</span> maupun faktor <span class="math inline">\(k&lt;p\)</span>. Tidak ada dua yang kongruen, karena <span class="math inline">\(ja\equiv ka\)</span> memberi <span class="math inline">\(j\equiv k\)</span> setelah kanselasi. Jadi modulo <span class="math inline">\(p\)</span> mereka adalah <span class="math inline">\(1,2,\dots,p-1\)</span> dalam urutan lain. Mengalikan semuanya memberi <span class="math inline">\(a^{p-1}(p-1)!\equiv(p-1)!\)</span>, lalu <span class="math inline">\((p-1)!\)</span> dapat dikanselasi. Pernyataan kedua mengikuti dengan mengalikan <span class="math inline">\(a\)</span>, dan jelas jika <span class="math inline">\(p\mid a\)</span>.</p>
 </div>
 <figure class="tzf"><img class="tz" loading="lazy" src="fig/tb09-1.svg" alt="Perkalian dengan 3 mempermutasikan sisa 1 sampai 6 modulo 7"><figcaption>Perkalian dengan 3 modulo 7 hanya mengacak urutan sisa 1 sampai 6.</figcaption></figure>
 <div class="box ex"><p class="lb" id="contoh-9-1">Contoh 9.1</p>
@@ -14,6 +15,7 @@
 </details>
 </div>
 <h2>Fungsi Phi dan Teorema Euler</h2>
+<p>Pada modulus komposit tidak semua sisa dapat dikanselasi. Euler menyiasatinya dengan hanya memakai sisa yang saling prima dengan modulus, lalu mengulang argumen Fermat.</p>
 <div class="box def"><p class="lb" id="definisi-9-1">Definisi 9.1 (Fungsi phi Euler)</p>
 <p><span class="math inline">\(\varphi(n)\)</span> adalah banyak bilangan <span class="math inline">\(k\)</span> dengan <span class="math inline">\(1\le k\le n\)</span> dan <span class="math inline">\(\operatorname{FPB}(k,n)=1\)</span>. Himpunan wakil kelas semacam itu disebut <b>sistem residu tereduksi</b> modulo <span class="math inline">\(n\)</span>.</p>
 </div>
@@ -21,7 +23,9 @@
 <p>Jika <span class="math inline">\(\operatorname{FPB}(a,n)=1\)</span>, maka <span class="math inline">\(a^{\varphi(n)}\equiv1\pmod n\)</span>.</p>
 </div>
 <div class="box pf-b">
-<p><i>Bukti.</i> Misalkan <span class="math inline">\(r_1,\dots,r_{\varphi(n)}\)</span> sistem residu tereduksi. Bilangan <span class="math inline">\(ar_i\)</span> juga sistem residu tereduksi. Maka <span class="math inline">\(a^{\varphi(n)}\prod r_i\equiv\prod r_i\)</span>, dan <span class="math inline">\(\prod r_i\)</span> dapat dikanselasi.</p>
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(r_1,\dots,r_{\varphi(n)}\)</span> sistem residu tereduksi. Setiap <span class="math inline">\(ar_i\)</span> saling prima dengan <span class="math inline">\(n\)</span>, dan <span class="math inline">\(ar_i\equiv ar_j\)</span> memberi <span class="math inline">\(r_i\equiv r_j\)</span>. Jadi <span class="math inline">\(ar_1,\dots,ar_{\varphi(n)}\)</span> juga sistem residu tereduksi, sehingga hasil kalinya sama:
+<span class="math display">\[a^{\varphi(n)}\prod r_i\equiv\prod r_i\pmod n.\]</span>
+Hasil kali <span class="math inline">\(\prod r_i\)</span> saling prima dengan <span class="math inline">\(n\)</span>, sehingga dapat dikanselasi.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-9-2">Contoh 9.2</p>
 <p>Tentukan dua digit terakhir <span class="math inline">\(7^{222}\)</span>.</p>
@@ -30,6 +34,7 @@
 </details>
 </div>
 <h2>Teorema Wilson</h2>
+<p>Dua teorema di atas berbicara tentang pangkat. Yang ketiga berbicara tentang faktorial, dan sekaligus memberi ciri bilangan prima.</p>
 <div class="box thm"><p class="lb" id="teorema-9-3">Teorema 9.3 (Wilson)</p>
 <p>Bilangan <span class="math inline">\(n&gt;1\)</span> prima jika dan hanya jika <span class="math inline">\((n-1)!\equiv-1\pmod n\)</span>.</p>
 </div>
@@ -55,6 +60,7 @@
 </details>
 </div>
 <h2>Prima Semu</h2>
+<p>Apakah Teorema Fermat dapat dipakai untuk menguji keprimaan?</p>
 <p>Kebalikan Teorema Fermat tidak berlaku. Bilangan <span class="math inline">\(341=11\cdot31\)</span> komposit, tetapi <span class="math inline">\(2^{10}\equiv1\pmod{341}\)</span>, sehingga <span class="math inline">\(2^{340}\equiv1\)</span>.</p>
 <div class="box def"><p class="lb" id="definisi-9-2">Definisi 9.2 (Bilangan Carmichael)</p>
 <p>Bilangan komposit <span class="math inline">\(n\)</span> dengan <span class="math inline">\(a^{n-1}\equiv1\pmod n\)</span> untuk setiap <span class="math inline">\(a\)</span> yang saling prima dengan <span class="math inline">\(n\)</span>.</p>
@@ -65,6 +71,7 @@
 <p>Bilangan 560 habis dibagi <span class="math inline">\(2\)</span>, <span class="math inline">\(10\)</span>, dan <span class="math inline">\(16\)</span>. Teorema Fermat memberi <span class="math inline">\(a^{560}\equiv1\)</span> modulo 3, 11, dan 17. Menurut <a class="xr" href="#tb-kongruensi/teorema-6-5" title="Teorema 6.5, Teori Bilangan Elementer, Bab 6: Kongruensi dan Teorema Sisa Cina">Teorema Sisa Cina</a>, <span class="math inline">\(a^{560}\equiv1\pmod{561}\)</span>. ∎</p>
 </details>
 </div>
+<p>Fungsi <span class="math inline">\(\varphi\)</span> muncul pada Teorema Euler. Ia anggota satu keluarga besar fungsi yang dibahas pada <a class="xr" href="#tb-aritmetik" title="Teori Bilangan Elementer, Bab 10: Fungsi Aritmetik dan Multiplikatif">bab berikutnya</a>.</p>
 <h2>Latihan</h2>
 <p class="lead">Kerjakan tanpa melihat contoh terlebih dahulu.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Teorema Fermat</p><ol start="1"><li>Tentukan sisa <span class="math inline">\(5^{2026}\)</span> jika dibagi 13.</li><li>Tentukan sisa <span class="math inline">\(2^{1000}\)</span> jika dibagi 17.</li><li>Buktikan <span class="math inline">\(42\mid(n^7-n)\)</span> untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</li><li>Buktikan <span class="math inline">\(a^{13}\equiv a\pmod{35}\)</span> untuk setiap <span class="math inline">\(a\)</span>.</li><li>Buktikan <span class="math inline">\(\dfrac{n^5}5+\dfrac{n^3}3+\dfrac{7n}{15}\)</span> bulat untuk setiap <span class="math inline">\(n\in\mathbb Z\)</span>.</li><li>Buktikan bahwa jika <span class="math inline">\(p\)</span> prima, maka <span class="math inline">\(1^{p-1}+2^{p-1}+\dots+(p-1)^{p-1}\equiv-1\pmod p\)</span>.</li><li>Buktikan <span class="math inline">\((a+b)^p\equiv a^p+b^p\pmod p\)</span>.</li></ol></div>

@@ -1,5 +1,6 @@
 <p class="intro">Pernyataan seperti "setiap bilangan genap habis dibagi 2" atau "ada bilangan real yang kuadratnya 2" tidak cukup ditangani dengan logika proposisi. Bab ini memperkenalkan predikat dan kuantor, bahasa baku untuk menuliskan definisi dan teorema.</p>
 <h2>Predikat</h2>
+<p>Kalimat <span class="math inline">\(x&gt;3\)</span> belum dapat dikatakan benar atau salah selama <span class="math inline">\(x\)</span> belum ditentukan. Kalimat semacam ini tetap berguna asalkan diberi nama yang tepat.</p>
 <div class="box def"><p class="lb" id="definisi-3-1">Definisi 3.1 (Predikat)</p>
 <p><b>Predikat</b> <span class="math inline">\(P(x)\)</span> adalah kalimat yang memuat variabel <span class="math inline">\(x\)</span> dan menjadi proposisi setiap kali <span class="math inline">\(x\)</span> diganti dengan anggota <b>semesta pembicaraan</b> <span class="math inline">\(U\)</span>. Himpunan semua <span class="math inline">\(x\in U\)</span> yang membuat <span class="math inline">\(P(x)\)</span> benar disebut <b>himpunan kebenaran</b> dari <span class="math inline">\(P\)</span>.</p>
 </div>
@@ -10,7 +11,7 @@
 </details>
 </div>
 <h2>Kuantor</h2>
-<p class="lead">Kuantor menyatakan seberapa banyak anggota semesta yang memenuhi predikat.</p>
+<p>Ada dua cara mengubah predikat menjadi proposisi: mengisi peubahnya, atau menyatakan seberapa banyak anggota semesta yang memenuhinya. Cara kedua memakai kuantor.</p>
 <div class="box def"><p class="lb" id="definisi-3-2">Definisi 3.2 (Kuantor universal dan eksistensial)</p>
 <ul><li><span class="math inline">\(\forall x\,P(x)\)</span>, dibaca "untuk setiap <span class="math inline">\(x\)</span>, <span class="math inline">\(P(x)\)</span>", benar jika <span class="math inline">\(P(x)\)</span> benar untuk semua <span class="math inline">\(x\in U\)</span>.</li><li><span class="math inline">\(\exists x\,P(x)\)</span>, dibaca "ada <span class="math inline">\(x\)</span> sehingga <span class="math inline">\(P(x)\)</span>", benar jika <span class="math inline">\(P(x)\)</span> benar untuk paling sedikit satu <span class="math inline">\(x\in U\)</span>.</li><li><span class="math inline">\(\exists!\,x\,P(x)\)</span>, dibaca "ada tepat satu <span class="math inline">\(x\)</span> sehingga <span class="math inline">\(P(x)\)</span>".</li></ul>
 </div>
@@ -23,6 +24,7 @@
 </div>
 <p>Kuantor sering dibatasi, misalnya <span class="math inline">\(\forall x&gt;0\,P(x)\)</span> yang berarti <span class="math inline">\(\forall x\,(x&gt;0\to P(x))\)</span>, dan <span class="math inline">\(\exists x&gt;0\,P(x)\)</span> yang berarti <span class="math inline">\(\exists x\,(x&gt;0\land P(x))\)</span>. Perhatikan bahwa universal dipasangkan dengan implikasi, sedangkan eksistensial dengan konjungsi.</p>
 <h2>Negasi Pernyataan Berkuantor</h2>
+<p>Menyangkal pernyataan berkuantor sering keliru dilakukan. Aturannya sederhana: kuantornya bertukar dan predikatnya dinegasikan.</p>
 <div class="box thm"><p class="lb" id="teorema-3-1">Teorema 3.1 (De Morgan untuk kuantor)</p>
 <p><span class="math display">\[\neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x).\]</span></p>
 </div>
@@ -37,7 +39,7 @@
 </details>
 </div>
 <h2>Kuantor Bersarang</h2>
-<p class="lead">Urutan kuantor yang berbeda dapat menghasilkan pernyataan yang sangat berbeda.</p>
+<p>Definisi yang menarik biasanya memakai lebih dari satu kuantor. Di sini urutan menjadi penting, karena urutan yang berbeda dapat menghasilkan pernyataan yang sangat berbeda.</p>
 <p>Pada <span class="math inline">\(\forall x\,\exists y\,P(x,y)\)</span>, nilai <span class="math inline">\(y\)</span> boleh bergantung pada <span class="math inline">\(x\)</span>. Pada <span class="math inline">\(\exists y\,\forall x\,P(x,y)\)</span>, satu <span class="math inline">\(y\)</span> harus berlaku untuk semua <span class="math inline">\(x\)</span>.</p>
 <div class="box ex"><p class="lb" id="contoh-3-4">Contoh 3.4</p>
 <p>Dengan <span class="math inline">\(U=\mathbb R\)</span>, bandingkan <span class="math inline">\(\forall x\,\exists y\,(x+y=0)\)</span> dan <span class="math inline">\(\exists y\,\forall x\,(x+y=0)\)</span>.</p>
@@ -60,6 +62,7 @@ Artinya ada jarak <span class="math inline">\(\varepsilon\)</span> yang terus di
 </details>
 </div>
 <h2>Menerjemahkan Kalimat ke Simbol</h2>
+<p>Dengan predikat dan kuantor, kalimat sehari-hari dapat ditulis tanpa makna ganda. Latihan ini berguna karena setiap bukti dimulai dengan membaca pernyataannya secara teliti.</p>
 <div class="box ex"><p class="lb" id="contoh-3-6">Contoh 3.6</p>
 <p>Dengan semesta <span class="math inline">\(\mathbb Z\)</span>, tuliskan: (a) "<span class="math inline">\(n\)</span> genap"; (b) "jumlah dua bilangan genap adalah genap"; (c) "tidak ada bilangan bulat terbesar".</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -67,9 +70,11 @@ Artinya ada jarak <span class="math inline">\(\varepsilon\)</span> yang terus di
 </details>
 </div>
 <h2>Inferensi pada Kuantor</h2>
+<p>Terakhir, aturan inferensi pada <a class="xr" href="#dd-ekuivalensi" title="Dasar-Dasar Matematika, Bab 2: Ekuivalensi Logika dan Penarikan Kesimpulan">bab sebelumnya</a> perlu dilengkapi agar dapat dipakai pada pernyataan berkuantor. Empat aturan berikut menghubungkan pernyataan umum dengan pernyataan khusus.</p>
 <p>Empat aturan berikut menghubungkan pernyataan umum dengan pernyataan khusus.</p>
 <div class="scroll"><table><thead><tr><th>Aturan</th><th>Dari</th><th>Disimpulkan</th></tr></thead><tbody><tr><td>Instansiasi universal</td><td><span class="math inline">\(\forall x\,P(x)\)</span></td><td><span class="math inline">\(P(c)\)</span> untuk sebarang <span class="math inline">\(c\)</span></td></tr><tr><td>Generalisasi universal</td><td><span class="math inline">\(P(c)\)</span> untuk <span class="math inline">\(c\)</span> sebarang</td><td><span class="math inline">\(\forall x\,P(x)\)</span></td></tr><tr><td>Instansiasi eksistensial</td><td><span class="math inline">\(\exists x\,P(x)\)</span></td><td><span class="math inline">\(P(c)\)</span> untuk suatu <span class="math inline">\(c\)</span></td></tr><tr><td>Generalisasi eksistensial</td><td><span class="math inline">\(P(c)\)</span> untuk suatu <span class="math inline">\(c\)</span></td><td><span class="math inline">\(\exists x\,P(x)\)</span></td></tr></tbody></table></div>
 <p>Generalisasi universal adalah cara kerja hampir semua bukti: kita ambil <span class="math inline">\(c\)</span> <b>sebarang</b>, tanpa sifat tambahan, lalu membuktikan <span class="math inline">\(P(c)\)</span>.</p>
+<p>Perangkat logika sudah lengkap. Mulai <a class="xr" href="#dd-bukti-langsung" title="Dasar-Dasar Matematika, Bab 4: Bukti Langsung">bab berikutnya</a> perangkat itu dipakai untuk membuktikan pernyataan matematika.</p>
 <h2>Latihan</h2>
 <p class="lead">Perhatikan semesta pembicaraan dan urutan kuantor.</p>
 <div class="box soal"><p class="lb">Soal 1–3: Himpunan kebenaran</p><ol start="1"><li>Tentukan himpunan kebenaran <span class="math inline">\(x^2=x\)</span> untuk <span class="math inline">\(U=\mathbb R\)</span>.</li><li>Tentukan himpunan kebenaran <span class="math inline">\(\lvert x-2\rvert&lt;3\)</span> untuk <span class="math inline">\(U=\mathbb Z\)</span>.</li><li>Tentukan himpunan kebenaran "<span class="math inline">\(n\)</span> membagi 12" untuk <span class="math inline">\(U=\mathbb N\)</span>.</li></ol></div>

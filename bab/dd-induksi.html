@@ -41,7 +41,7 @@
 <nav class="toc scroll" aria-label="Bagian bab ini"><a href="#s-1">Prinsip Induksi Matematika</a><a href="#s-2">Contoh Kesamaan</a><a href="#s-3">Induksi dengan Basis Lain</a><a href="#s-4">Induksi Kuat</a><a href="#s-5">Definisi Rekursif</a><a href="#s-6">Awas Basis dan Langkah Induktif</a><a href="#s-7">Latihan</a></nav>
 <article class="isi"><p class="intro">Induksi matematika adalah alat untuk membuktikan pernyataan yang berlaku bagi semua bilangan asli. Bab ini membahas prinsip induksi, induksi yang dimulai dari bilangan lain, induksi kuat, dan hubungannya dengan sifat terurut baik.</p>
 <h2 id="s-1">Prinsip Induksi Matematika</h2>
-<p class="lead">Jika domino pertama jatuh, dan setiap domino yang jatuh merobohkan domino berikutnya, maka semua domino jatuh.</p>
+<p>Bayangkan deretan domino. Jika domino pertama jatuh, dan setiap domino yang jatuh merobohkan domino berikutnya, maka semua domino jatuh.</p>
 <figure class="tzf"><img class="tz" loading="lazy" src="../fig/dd06-1.svg" alt="Barisan domino yang roboh berurutan"><figcaption>Induksi: langkah awal merobohkan domino pertama, langkah induktif meneruskannya.</figcaption></figure>
 <div class="box def"><p class="lb" id="definisi-6-1">Definisi 6.1 (Sifat terurut baik)</p>
 <p>Setiap himpunan bagian tak kosong dari <span class="math inline">\(\mathbb N=\{1,2,3,\dots\}\)</span> mempunyai anggota terkecil. Sifat ini diterima sebagai aksioma.</p>
@@ -54,6 +54,7 @@
 </div>
 <p>Syarat pertama disebut <b>langkah awal</b> (basis), syarat kedua <b>langkah induktif</b>. Anggapan bahwa <span class="math inline">\(P(k)\)</span> benar di langkah induktif disebut <b>hipotesis induksi</b>.</p>
 <h2 id="s-2">Contoh Kesamaan</h2>
+<p>Penerapan yang paling sering dijumpai adalah membuktikan rumus jumlah. Perhatikan di mana hipotesis induksi dipakai pada tiap contoh.</p>
 <div class="box ex"><p class="lb" id="contoh-6-1">Contoh 6.1</p>
 <p>Buktikan <span class="math inline">\(1+2+\dots+n=\dfrac{n(n+1)}{2}\)</span> untuk setiap <span class="math inline">\(n\in\mathbb N\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -75,6 +76,7 @@ Jadi benar untuk <span class="math inline">\(k+1\)</span>. ∎</p>
 </details>
 </div>
 <h2 id="s-3">Induksi dengan Basis Lain</h2>
+<p>Domino pertama tidak harus bernomor satu. Banyak pernyataan baru benar mulai dari suatu bilangan tertentu.</p>
 <p>Jika pernyataan hanya berlaku mulai <span class="math inline">\(n=n_0\)</span>, basisnya diambil <span class="math inline">\(P(n_0)\)</span> dan langkah induktifnya untuk <span class="math inline">\(k\ge n_0\)</span>.</p>
 <div class="box ex"><p class="lb" id="contoh-6-4">Contoh 6.4</p>
 <p>Buktikan <span class="math inline">\(2^n&lt;n!\)</span> untuk setiap <span class="math inline">\(n\ge4\)</span>.</p>
@@ -99,7 +101,7 @@ Jadi benar untuk <span class="math inline">\(k+1\)</span>. ∎</p>
 </details>
 </div>
 <h2 id="s-4">Induksi Kuat</h2>
-<p class="lead">Kadang untuk membuktikan <span class="math inline">\(P(k+1)\)</span> diperlukan lebih dari sekadar <span class="math inline">\(P(k)\)</span>.</p>
+<p>Kadang untuk membuktikan <span class="math inline">\(P(k+1)\)</span> diperlukan lebih dari sekadar <span class="math inline">\(P(k)\)</span>. Dalam keadaan itu semua kasus sebelumnya boleh dipakai.</p>
 <div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Induksi kuat)</p>
 <p>Jika <span class="math inline">\(P(n_0)\)</span> benar dan untuk setiap <span class="math inline">\(k\ge n_0\)</span> berlaku <span class="math inline">\(\big(P(n_0)\land P(n_0+1)\land\dots\land P(k)\big)\to P(k+1)\)</span>, maka <span class="math inline">\(P(n)\)</span> benar untuk setiap <span class="math inline">\(n\ge n_0\)</span>.</p>
 </div>
@@ -119,6 +121,7 @@ Jadi benar untuk <span class="math inline">\(k+1\)</span>. ∎</p>
 </details>
 </div>
 <h2 id="s-5">Definisi Rekursif</h2>
+<p>Gagasan "dari yang sebelumnya ke yang berikutnya" tidak hanya berguna untuk membuktikan, tetapi juga untuk mendefinisikan.</p>
 <p>Barisan dapat didefinisikan dengan memberi suku awal dan aturan pembentuk suku berikutnya. Induksi cocok untuk membuktikan sifatnya. Contohnya <b>barisan Fibonacci</b>: <span class="math inline">\(F_1=F_2=1\)</span> dan <span class="math inline">\(F_{n+2}=F_{n+1}+F_n\)</span>.</p>
 <div class="box ex"><p class="lb" id="contoh-6-8">Contoh 6.8</p>
 <p>Buktikan <span class="math inline">\(F_1+F_2+\dots+F_n=F_{n+2}-1\)</span>.</p>
@@ -127,9 +130,11 @@ Jadi benar untuk <span class="math inline">\(k+1\)</span>. ∎</p>
 </details>
 </div>
 <h2 id="s-6">Awas Basis dan Langkah Induktif</h2>
+<p>Induksi sangat ampuh, asalkan kedua bagiannya benar-benar berlaku. Contoh berikut memperlihatkan akibatnya jika satu celah terlewat.</p>
 <div class="box blk"><p><strong>Semua kuda berwarna sama?</strong></p>
 <p>"Bukti": satu kuda jelas berwarna sama. Andaikan setiap <span class="math inline">\(k\)</span> kuda berwarna sama. Dari <span class="math inline">\(k+1\)</span> kuda, <span class="math inline">\(k\)</span> kuda pertama sewarna dan <span class="math inline">\(k\)</span> kuda terakhir sewarna, dan keduanya beririsan, sehingga semuanya sewarna. Kesalahannya pada <span class="math inline">\(k=1\)</span>: untuk dua kuda, kedua kelompok tersebut <b>tidak</b> beririsan, jadi <span class="math inline">\(P(1)\to P(2)\)</span> tidak terbukti.</p>
 </div>
+<p>Dengan ini bagian logika dan pembuktian selesai. Bab-bab berikutnya menerapkannya pada tiga objek dasar matematika: himpunan, relasi, dan fungsi.</p>
 <h2 id="s-7">Latihan</h2>
 <p class="lead">Tuliskan langkah awal dan langkah induktif secara terpisah.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Kesamaan</p><ol start="1"><li>Buktikan <span class="math inline">\(1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}6\)</span>.</li><li>Buktikan <span class="math inline">\(1^3+2^3+\dots+n^3=\left(\frac{n(n+1)}2\right)^2\)</span>.</li><li>Buktikan <span class="math inline">\(1\cdot2+2\cdot3+\dots+n(n+1)=\frac{n(n+1)(n+2)}3\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{k=1}^n\frac1{k(k+1)}=\frac n{n+1}\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{k=1}^n k\cdot k!=(n+1)!-1\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{k=0}^n r^k=\frac{r^{n+1}-1}{r-1}\)</span> untuk <span class="math inline">\(r\neq1\)</span>.</li><li>Buktikan <span class="math inline">\(\sum_{k=1}^n k\,2^k=(n-1)2^{n+1}+2\)</span>.</li></ol></div>
