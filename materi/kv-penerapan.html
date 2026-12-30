@@ -18,8 +18,18 @@ Dibagi volume <span class="math inline">\(\tfrac23\pi a^3\)</span> diperoleh <sp
 <div class="box thm"><p class="lb" id="teorema-13-1">Teorema 13.1 (Sifat pusat massa)</p>
 <ol><li>Pusat massa benda homogen terletak pada setiap bidang simetrinya.</li><li>Jika benda terdiri atas bagian-bagian bermassa <span class="math inline">\(m_i\)</span> dengan pusat massa <span class="math inline">\(\mathbf p_i\)</span>, maka</li></ol><p><span class="math display">\[\bar{\mathbf p}=\frac{\sum_im_i\,\mathbf p_i}{\sum_im_i}.\]</span></p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Butir 1: pilih koordinat sehingga bidang simetri itu <span class="math inline">\(x=0\)</span>. Karena <span class="math inline">\(\delta\)</span> konstan dan <span class="math inline">\(x\)</span> ganjil, <a class="xr" href="#kv-integral-tiga/teorema-11-1" title="Teorema 11.1, Kalkulus Vektor, Bab 11: Integral Lipat Tiga">Teorema 11.1</a> memberi <span class="math inline">\(\iiint_Wx\,dV=0\)</span>, sehingga <span class="math inline">\(\bar x=0\)</span>. Butir 2 mengikuti dari aditivitas:
+<span class="math display">\[\iiint_W\mathbf r\,\delta\,dV=\sum_i\iiint_{W_i}\mathbf r\,\delta\,dV=\sum_im_i\,\mathbf p_i,\]</span>
+lalu bagi dengan <span class="math inline">\(m=\sum_im_i\)</span>.</p>
+</div>
 <div class="box thm"><p class="lb" id="teorema-13-2">Teorema 13.2 (Teorema Pappus)</p>
 <p>Daerah bidang berluas <span class="math inline">\(A\)</span> yang diputar terhadap garis yang tidak memotong interiornya menghasilkan benda bervolume <span class="math inline">\(V=2\pi d\,A\)</span>, dengan <span class="math inline">\(d\)</span> jarak sentroid ke sumbu putar.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pilih sumbu putar sebagai sumbu <span class="math inline">\(y\)</span> dengan <span class="math inline">\(D\)</span> pada <span class="math inline">\(x\ge0\)</span>. Dalam koordinat silinder, benda putarnya adalah semua <span class="math inline">\((r,\theta,y)\)</span> dengan <span class="math inline">\((r,y)\in D\)</span>, dan determinan Jacobinya <span class="math inline">\(r\)</span>. Jadi
+<span class="math display">\[V=\int_0^{2\pi}\!\!\iint_Dr\,dr\,dy\,d\theta=2\pi\,A\,\bar r,\]</span>
+dengan <span class="math inline">\(\bar r=\frac1A\iint_Dr\,dr\,dy\)</span>, yaitu jarak sentroid ke sumbu.</p>
 </div>
 <div class="box ex"><p class="lb" id="contoh-13-2">Contoh 13.2</p>
 <p>Hitung volume torus yang terjadi dari cakram berjari-jari <span class="math inline">\(a\)</span> dengan pusat berjarak <span class="math inline">\(R&gt;a\)</span> dari sumbu.</p>
@@ -53,6 +63,11 @@ Dibagi volume <span class="math inline">\(\tfrac23\pi a^3\)</span> diperoleh <sp
 <div class="box thm"><p class="lb" id="teorema-13-3">Teorema 13.3 (Teorema sumbu sejajar)</p>
 <p>Jika <span class="math inline">\(L\)</span> sejajar dengan sumbu yang melalui pusat massa dan berjarak <span class="math inline">\(d\)</span> darinya, maka <span class="math inline">\(I_L=I_{\text{pm}}+md^2\)</span>.</p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Ambil pusat massa sebagai titik asal, sumbu yang melaluinya sebagai sumbu <span class="math inline">\(z\)</span>, dan misalkan <span class="math inline">\(L\)</span> melalui <span class="math inline">\((p,q,0)\)</span> dengan <span class="math inline">\(p^2+q^2=d^2\)</span>. Maka
+<span class="math display">\[I_L=\iiint_W\big((x-p)^2+(y-q)^2\big)\,\delta\,dV.\]</span>
+Setelah dijabarkan, suku <span class="math inline">\(x^2+y^2\)</span> memberi <span class="math inline">\(I_{\text{pm}}\)</span> dan suku <span class="math inline">\(p^2+q^2\)</span> memberi <span class="math inline">\(md^2\)</span>. Suku silang memuat <span class="math inline">\(\iiint x\,\delta\,dV\)</span> dan <span class="math inline">\(\iiint y\,\delta\,dV\)</span>, yang nol karena pusat massa berada di titik asal.</p>
+</div>
 <div class="box ex"><p class="lb" id="contoh-13-6">Contoh 13.6</p>
 <p>Hitung momen inersia pelat persegi bersisi <span class="math inline">\(a\)</span> terhadap sumbu tegak di pusatnya, lalu di salah satu sudutnya.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -64,6 +79,13 @@ Dibagi volume <span class="math inline">\(\tfrac23\pi a^3\)</span> diperoleh <sp
 <p>Potensial di titik <span class="math inline">\(\mathbf p\)</span> akibat benda <span class="math inline">\(W\)</span> adalah <span class="math inline">\(V(\mathbf p)=-G\iiint_W\dfrac{\delta(\mathbf q)}{\|\mathbf p-\mathbf q\|}\,dV\)</span>.</p>
 <div class="box thm"><p class="lb" id="teorema-13-4">Teorema 13.4 (Teorema kulit bola Newton)</p>
 <p>Untuk kulit atau bola dengan rapat massa yang hanya bergantung pada jarak ke pusat, potensial di luar benda sama dengan <span class="math inline">\(-GM/R\)</span>, dengan <span class="math inline">\(M\)</span> massa total dan <span class="math inline">\(R\)</span> jarak ke pusat. Di dalam rongga kulit bola, potensialnya konstan sehingga gaya gravitasinya nol.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Cukup diperiksa satu kulit berjari-jari <span class="math inline">\(a\)</span> dengan rapat permukaan <span class="math inline">\(\sigma\)</span>, karena bola pejal tersusun atas kulit-kulit seperti itu. Letakkan titik <span class="math inline">\(\mathbf p\)</span> pada sumbu <span class="math inline">\(z\)</span> berjarak <span class="math inline">\(R\)</span> dari pusat. Jarak <span class="math inline">\(\mathbf p\)</span> ke titik kulit bersudut <span class="math inline">\(\phi\)</span> adalah <span class="math inline">\(\ell=\sqrt{R^2+a^2-2aR\cos\phi}\)</span>, sehingga
+<span class="math display">\[V=-G\sigma\int_0^\pi\frac{2\pi a^2\sin\phi}{\ell}\,d\phi.\]</span>
+Karena <span class="math inline">\(d\ell/d\phi=aR\sin\phi/\ell\)</span>, diperoleh
+<span class="math display">\[V=-\frac{2\pi aG\sigma}{R}\,\big((R+a)-|R-a|\big).\]</span>
+Dengan massa kulit <span class="math inline">\(M=4\pi a^2\sigma\)</span>, di luar (<span class="math inline">\(R&gt;a\)</span>) berlaku <span class="math inline">\(V=-GM/R\)</span>. Di dalam (<span class="math inline">\(R&lt;a\)</span>) berlaku <span class="math inline">\(V=-GM/a\)</span>, konstan, sehingga gayanya nol.</p>
 </div>
 <p>Buktinya berupa integrasi dalam koordinat bola dengan memilih titik <span class="math inline">\(\mathbf p\)</span> pada sumbu <span class="math inline">\(z\)</span>.</p>
 <h2>Integral Tak Wajar</h2>
@@ -84,6 +106,9 @@ Dibagi volume <span class="math inline">\(\tfrac23\pi a^3\)</span> diperoleh <sp
 <div class="box thm"><p class="lb" id="teorema-13-5">Teorema 13.5 (Uji perbandingan)</p>
 <p>Misalkan <span class="math inline">\(0\le f\le g\)</span> pada <span class="math inline">\(D\)</span>. Jika <span class="math inline">\(\iint_Dg\,dA\)</span> konvergen, maka <span class="math inline">\(\iint_Df\,dA\)</span> konvergen. Jika integral <span class="math inline">\(f\)</span> divergen, maka integral <span class="math inline">\(g\)</span> divergen.</p>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Pada setiap daerah terbatas <span class="math inline">\(D_k\)</span> yang membesar menuju <span class="math inline">\(D\)</span> berlaku <span class="math inline">\(\iint_{D_k}f\,dA\le\iint_{D_k}g\,dA\le\iint_Dg\,dA\)</span>. Ruas kiri naik terhadap <span class="math inline">\(k\)</span> dan terbatas, sehingga limitnya ada. Pernyataan kedua adalah kontraposisi dari yang pertama.</p>
+</div>
 <div class="box ex"><p class="lb" id="contoh-13-9">Contoh 13.9</p>
 <p>Hitung <span class="math inline">\(\iint_Dy\,dA\)</span> pada <span class="math inline">\(D=\{x\ge1,\;0\le y\le1/x\}\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -93,6 +118,6 @@ Dibagi volume <span class="math inline">\(\tfrac23\pi a^3\)</span> diperoleh <sp
 <h2>Latihan</h2>
 <p class="lead">Manfaatkan simetri.</p>
 <div class="box soal"><p class="lb">Soal 1–7: Massa dan pusat massa</p><ol start="1"><li>Tentukan pusat massa pelat segitiga <span class="math inline">\((0,0),(1,0),(0,1)\)</span> dengan <span class="math inline">\(\delta=1\)</span>.</li><li>Tentukan pusat massa pelat <span class="math inline">\([0,1]^2\)</span> dengan <span class="math inline">\(\delta=x+y\)</span>.</li><li>Tentukan sentroid setengah cakram berjari-jari <span class="math inline">\(a\)</span>.</li><li>Tentukan massa bola berjari-jari <span class="math inline">\(a\)</span> dengan <span class="math inline">\(\delta=\rho\)</span>.</li><li>Tentukan sentroid kerucut pejal setinggi <span class="math inline">\(h\)</span> dan jari-jari alas <span class="math inline">\(a\)</span>.</li><li>Tentukan sentroid tetrahedron <span class="math inline">\(x+y+z\le1\)</span> di oktan pertama.</li><li>Tentukan nilai rata-rata jarak ke titik asal pada bola berjari-jari <span class="math inline">\(a\)</span>.</li></ol></div>
-<div class="box soal"><p class="lb">Soal 8–12: Momen inersia</p><ol start="8"><li>Hitung <span class="math inline">\(I_x\)</span> dan <span class="math inline">\(I_y\)</span> pelat <span class="math inline">\([0,a]\times[0,b]\)</span> dengan <span class="math inline">\(\delta\)</span> konstan.</li><li>Hitung <span class="math inline">\(I_z\)</span> bola pejal bermassa <span class="math inline">\(m\)</span> berjari-jari <span class="math inline">\(a\)</span>.</li><li>Hitung <span class="math inline">\(I_z\)</span> cangkang silinder pejal <span class="math inline">\(a\le r\le b\)</span>, <span class="math inline">\(0\le z\le h\)</span>.</li><li>Buktikan <a class="xr" href="#kv-penerapan/teorema-13-3" title="Teorema 13.3, Kalkulus Vektor, Bab 13: Penerapan Integral Lipat dan Integral Tak Wajar">teorema sumbu sejajar</a> <span class="math inline">\(I_L=I_{\text{pm}}+md^2\)</span>.</li><li>Tentukan momen inersia cakram terhadap diameternya.</li></ol></div>
+<div class="box soal"><p class="lb">Soal 8–12: Momen inersia</p><ol start="8"><li>Hitung <span class="math inline">\(I_x\)</span> dan <span class="math inline">\(I_y\)</span> pelat <span class="math inline">\([0,a]\times[0,b]\)</span> dengan <span class="math inline">\(\delta\)</span> konstan.</li><li>Hitung <span class="math inline">\(I_z\)</span> bola pejal bermassa <span class="math inline">\(m\)</span> berjari-jari <span class="math inline">\(a\)</span>.</li><li>Hitung <span class="math inline">\(I_z\)</span> cangkang silinder pejal <span class="math inline">\(a\le r\le b\)</span>, <span class="math inline">\(0\le z\le h\)</span>.</li><li>Buktikan <span class="math inline">\(I_x+I_y+I_z=2\iiint_W(x^2+y^2+z^2)\,\delta\,dV\)</span>.</li><li>Tentukan momen inersia cakram terhadap diameternya.</li></ol></div>
 <div class="box soal"><p class="lb">Soal 13–20: Potensial dan integral tak wajar</p><ol start="13"><li>Tentukan potensial gravitasi di pusat bola pejal berjari-jari <span class="math inline">\(a\)</span> dengan rapat tetap.</li><li>Hitung gaya gravitasi di dalam bola pejal homogen pada jarak <span class="math inline">\(r&lt;a\)</span> dari pusat.</li><li>Selidiki kekonvergenan <span class="math inline">\(\iiint\rho^{-p}\,dV\)</span> pada bola satuan.</li><li>Selidiki kekonvergenan <span class="math inline">\(\iint_{x^2+y^2\ge1}(x^2+y^2)^{-p}\,dA\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_0^1\dfrac{dx\,dy}{\sqrt{xy}}\)</span>.</li><li>Hitung <span class="math inline">\(\iint_{\mathbb R^2}\dfrac{dA}{(1+x^2+y^2)^2}\)</span>.</li><li>Hitung <span class="math inline">\(\int_0^1\!\int_0^{x}\dfrac{dy\,dx}{x}\)</span>.</li><li>Hitung <span class="math inline">\(\iiint_{\mathbb R^3}e^{-(x^2+y^2+z^2)}\,dV\)</span>.</li></ol></div>
 <p class="note">Rujukan utama: J. Hass, C. Heil, dan M. D. Weir, <i>Thomas’ Calculus</i>, edisi ke-14, Subbab 15.6; J. E. Marsden dan A. Tromba, <i>Vector Calculus</i>, edisi ke-6, Subbab 6.3–6.4.</p>

@@ -302,6 +302,46 @@ V.tambal=el=>{const F=[['Setengah bola berjari-jari 1',(u,t)=>[Math.sin(u*Math.P
     svg.innerHTML=Q.map(x=>x[1]).join('');
     r.innerHTML=`${n*nt} keping<br>`+hasil('Jumlah luas keping',S,I,'Luas permukaan')};
   c.on(draw);player(el,c.k('n'),c.b('go'),[1,2,3,4,6,8,12,16],draw,800);draw()};
+
+// --- medan vektor: gumpalan titik (divergensi) dan roda dayung (curl)
+V.medan=el=>{
+  // [nama, medan, div, curl (komponen k), keterangan, lama aliran]
+  const F=[
+    ['Sumber: F = (x, y)/2',(x,y)=>[x/2,y/2],()=>1,()=>0,'Gumpalan mengembang di mana pun diletakkan, tetapi roda tidak berputar.',1.8],
+    ['Serapan: F = −(x, y)/2',(x,y)=>[-x/2,-y/2],()=>-1,()=>0,'Gumpalan menyusut ke arah titik asal, roda tidak berputar.',4],
+    ['Pusaran kaku: F = (−y, x)/2',(x,y)=>[-y/2,x/2],()=>0,()=>1,'Luas gumpalan tetap, sedangkan roda berputar berlawanan arah jarum jam.',6.3],
+    ['Geser: F = (y/2, 0)',(x,y)=>[y/2,0],()=>0,()=>-0.5,'Garis alirnya lurus, tetapi roda tetap berputar karena aliran atas dan bawah berbeda laju.',5],
+    ['Pelana: F = (x, −y)/2',(x,y)=>[x/2,-y/2],()=>0,()=>0,'Gumpalan melar ke satu arah dan menipis ke arah lain dengan luas tetap.',2],
+    ['Pusaran bebas: F = (−y, x)/(x² + y²)',(x,y)=>{const q=Math.max(x*x+y*y,0.04);return[-y/q,x/q]},()=>0,()=>0,'Titik mengitari pusat, tetapi roda tidak berputar pada porosnya: curl nol di luar titik asal.',3],
+    ['Campuran: F = (x − y, x + y)/4',(x,y)=>[(x-y)/4,(x+y)/4],()=>0.5,()=>0.5,'Gumpalan mengembang sekaligus berputar.',3]];
+  const{c,r,s:[svg]}=frame(el,'Coba sendiri: alirkan medan vektor','Ketuk bidang untuk meletakkan gumpalan titik dan roda dayung, lalu jalankan. Gumpalan memperlihatkan divergensi, roda memperlihatkan curl.',
+    sel('f','Medan',F.map(f=>f[0])),'',`<div class="vz-b">${btn('run','▶ Alirkan')}${btn('rst','Ulang dari awal')}</div>`+svgTag(440,440,'Medan vektor dengan gumpalan titik dan roda dayung yang dapat digerakkan'),false);
+  const L=2.5,P=plane(440,440,-L,L,-L,L,22),R=0.4,N=360;
+  const lama=()=>F[c.v('f')][5];
+  let pos=[0.7,0.5],blob,wheel,ang,t,raf=null,last=null;
+  const rk=(f,[x,y],h)=>{const a=f(x,y),b=f(x+h/2*a[0],y+h/2*a[1]),d=f(x+h/2*b[0],y+h/2*b[1]),e=f(x+h*d[0],y+h*d[1]);return[x+h/6*(a[0]+2*b[0]+2*d[0]+e[0]),y+h/6*(a[1]+2*b[1]+2*d[1]+e[1])]};
+  const luas=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0))/2;
+  const arrow=(x,y,u,v)=>{const X=P.X(x),Y=P.Y(y),X2=P.X(x+u),Y2=P.Y(y+v),l=Math.hypot(X2-X,Y2-Y);if(l<3)return'';const a=(X2-X)/l,b=(Y2-Y)/l,h=Math.min(6,l*0.6);return`<path class="vec" d="M${X.toFixed(1)} ${Y.toFixed(1)}L${X2.toFixed(1)} ${Y2.toFixed(1)}M${(X2-h*a-h*0.5*b).toFixed(1)} ${(Y2-h*b+h*0.5*a).toFixed(1)}L${X2.toFixed(1)} ${Y2.toFixed(1)}L${(X2-h*a+h*0.5*b).toFixed(1)} ${(Y2-h*b-h*0.5*a).toFixed(1)}"/>`};
+  let bg='';
+  const field=()=>{const f=F[c.v('f')][1];let s=P.axes(1,1,false);for(let x=-2.25;x<=2.3;x+=0.5)for(let y=-2.25;y<=2.3;y+=0.5){const[u,v]=f(x,y),m=Math.hypot(u,v)||1,k=Math.min(0.36,0.08+0.2*m)/m;s+=arrow(x-u*k/2,y-v*k/2,u*k,v*k)}bg=s};
+  const draw=()=>{const[,f,dv,cu,ket]=F[c.v('f')];
+    const w=wheel,X=P.X(w[0]),Y=P.Y(w[1]),rr=20;let spokes='';
+    for(let k=0;k<4;k++){const a=ang+k*Math.PI/2,x=X+rr*Math.cos(a),y=Y-rr*Math.sin(a);spokes+=`<line class="${k?'ax':'l1'}" x1="${X.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke-width:${k?2.4:4}"/><circle class="${k?'po':'p1'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/>`}
+    const d='M'+blob.map(p=>P.X(p[0]).toFixed(1)+' '+P.Y(p[1]).toFixed(1)).join('L')+'Z';
+    svg.innerHTML=bg+P.clip(`<path class="area" d="${d}"/>`+blob.filter((_,i)=>i%24===0).map(p=>P.dot(p[0],p[1],'p2',3)).join('')+spokes+`<circle class="p1" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4"/>`);
+    const D=dv(),C=cu(),A0=N/2*R*R*Math.sin(2*Math.PI/N),A=luas(blob);
+    r.innerHTML=`div F = <b>${num(D,3)}</b> · (curl F)·k = <b>${num(C,3)}</b><br>Waktu t = ${num(t,2)} · Luas gumpalan: <b>${num(A/A0,3)}</b> × luas awal`+(D?` (teori e<sup>t·div F</sup> = ${num(Math.exp(D*t),3)})`:'')+`<br>Roda sudah berputar <b>${num(ang*180/Math.PI,0)}°</b><br>${ket}`};
+  const stop=()=>{if(raf!==null)cancelAnimationFrame(raf);raf=null;last=null;c.b('run').textContent=t>=lama()?'▶ Alirkan lagi':'▶ Alirkan'};
+  // pusaran bebas tidak terdefinisi di titik asal, jadi gumpalan dijauhkan darinya
+  const reset=()=>{if(c.v('f')===5){const d=Math.hypot(...pos);if(d<0.9)pos=d<1e-6?[0.9,0]:[pos[0]*0.9/d,pos[1]*0.9/d]}t=0;stop();blob=range(0,N-1).map(i=>[pos[0]+R*Math.cos(2*Math.PI*i/N),pos[1]+R*Math.sin(2*Math.PI*i/N)]);wheel=pos.slice();ang=0;draw()};
+  const advance=h=>{const[,f,,cu]=F[c.v('f')],n=Math.max(1,Math.ceil(h/0.02)),d=h/n;for(let i=0;i<n;i++){blob=blob.map(p=>rk(f,p,d));wheel=rk(f,wheel,d);ang+=cu(wheel[0],wheel[1])/2*d}t+=h};
+  const tick=now=>{if(!el.isConnected){stop();return}if(last===null)last=now;const h=Math.min(0.05,(now-last)/1000*0.8,lama()-t);last=now;if(h>0)advance(h);draw();if(t>=lama()-1e-9){t=lama();stop()}else raf=requestAnimationFrame(tick)};
+  c.b('run').addEventListener('click',()=>{if(raf!==null){stop();return}if(t>=lama())reset();if(still()){advance(lama()-t);t=lama();draw();stop();return}c.b('run').textContent='⏸ Jeda';raf=requestAnimationFrame(tick)});
+  c.b('rst').addEventListener('click',reset);
+  svg.style.cursor='crosshair';svg.style.touchAction='manipulation';
+  svg.addEventListener('click',e=>{const m=svg.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),x=(q.x-P.X(0))/(P.X(1)-P.X(0)),y=(q.y-P.Y(0))/(P.Y(1)-P.Y(0)),cl=v=>Math.max(-2,Math.min(2,v));pos=[cl(x),cl(y)];reset()});
+  el.querySelector('select').addEventListener('change',()=>{field();reset()});
+  field();reset()};
 window.vz=root=>{root.querySelectorAll('.viz[data-v]').forEach(el=>{if(el.dataset.on||!V[el.dataset.v])return;el.dataset.on=1;try{V[el.dataset.v](el)}catch(e){console.error('viz',el.dataset.v,e);el.remove()}})};
 window.vz(document);
 })();

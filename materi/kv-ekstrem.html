@@ -19,6 +19,9 @@
 <div class="box thm"><p class="lb" id="teorema-6-2">Teorema 6.2 (Sifat nilai ekstrem)</p>
 <ol><li><span class="math inline">\(f\)</span> maksimum di <span class="math inline">\(\mathbf x_0\)</span> tepat ketika <span class="math inline">\(-f\)</span> minimum di <span class="math inline">\(\mathbf x_0\)</span>.</li><li>Jika <span class="math inline">\(\varphi\)</span> naik tegas, maka <span class="math inline">\(\varphi\circ f\)</span> dan <span class="math inline">\(f\)</span> memiliki titik ekstrem yang sama.</li><li>Menambahkan konstanta atau mengalikan dengan konstanta positif tidak memindahkan titik ekstrem.</li></ol>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Butir 1: <span class="math inline">\(f(\mathbf x)\le f(\mathbf x_0)\)</span> setara dengan <span class="math inline">\(-f(\mathbf x)\ge-f(\mathbf x_0)\)</span>. Butir 2: karena <span class="math inline">\(\varphi\)</span> naik tegas, <span class="math inline">\(f(\mathbf x)\le f(\mathbf x_0)\)</span> tepat ketika <span class="math inline">\(\varphi(f(\mathbf x))\le\varphi(f(\mathbf x_0))\)</span>, begitu pula dengan tanda <span class="math inline">\(\ge\)</span>. Butir 3 adalah kasus <span class="math inline">\(\varphi(t)=ct+d\)</span> dengan <span class="math inline">\(c&gt;0\)</span>.</p>
+</div>
 <div class="box ex"><p class="lb" id="contoh-6-2">Contoh 6.2</p>
 <p>Tentukan titik pada bidang <span class="math inline">\(z=x+y+3\)</span> yang terdekat ke titik asal.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -52,6 +55,18 @@ Jika <span class="math inline">\(D&gt;0\)</span>, kedua suku bertanda sama denga
 <div class="box thm"><p class="lb" id="teorema-6-4">Teorema 6.4 (Kriteria kedefinitan)</p>
 <p>Untuk matriks simetris <span class="math inline">\(H\)</span>:</p><ol><li><span class="math inline">\(H\)</span> definit positif tepat ketika semua minor utama terdepannya positif;</li><li><span class="math inline">\(H\)</span> definit negatif tepat ketika tanda minor utama terdepan berselang-seling mulai negatif;</li><li><span class="math inline">\(H\)</span> definit positif tepat ketika semua nilai eigennya positif;</li><li>jika <span class="math inline">\(H\)</span> punya nilai eigen positif dan negatif, titik kritisnya titik pelana.</li></ol>
 </div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Karena <span class="math inline">\(H\)</span> simetris, <span class="math inline">\(H=Q\Lambda Q^T\)</span> dengan <span class="math inline">\(Q\)</span> ortogonal dan <span class="math inline">\(\Lambda\)</span> diagonal berisi nilai eigen. Dengan <span class="math inline">\(\mathbf y=Q^T\mathbf h\)</span> diperoleh <span class="math inline">\(\mathbf h^TH\mathbf h=\sum_i\lambda_iy_i^2\)</span>, yang membuktikan butir 3.</p>
+<p>Butir 1. Jika <span class="math inline">\(H\)</span> definit positif, setiap submatriks utama terdepan <span class="math inline">\(H_k\)</span> juga definit positif, sehingga <span class="math inline">\(\det H_k&gt;0\)</span> sebagai hasil kali nilai eigen positif. Sebaliknya, gunakan induksi pada ukuran matriks. Tulis
+<span class="math display">\[H=\begin{pmatrix}A&amp;\mathbf b\\ \mathbf b^T&amp;c\end{pmatrix},\]</span>
+dengan <span class="math inline">\(A\)</span> definit positif menurut induksi. Untuk <span class="math inline">\(\mathbf h=(\mathbf u,t)\)</span>, melengkapkan kuadrat memberi
+<span class="math display">\[\begin{aligned}\mathbf h^TH\mathbf h&amp;=\mathbf w^TA\,\mathbf w+s\,t^2,\\ \mathbf w&amp;=\mathbf u+tA^{-1}\mathbf b,\\ s&amp;=c-\mathbf b^TA^{-1}\mathbf b.\end{aligned}\]</span>
+Karena <span class="math inline">\(\det H=s\det A\)</span>, diperoleh <span class="math inline">\(s&gt;0\)</span>, sehingga bentuk itu positif untuk <span class="math inline">\(\mathbf h\neq\mathbf0\)</span>.</p>
+<p>Butir 2 adalah butir 1 untuk <span class="math inline">\(-H\)</span>, sebab minor utama terdepan ke-<span class="math inline">\(k\)</span> dari <span class="math inline">\(-H\)</span> sama dengan <span class="math inline">\((-1)^k\det H_k\)</span>.</p>
+<p>Butir 4. Ambil vektor eigen <span class="math inline">\(\mathbf v\)</span> dengan nilai eigen <span class="math inline">\(\lambda\)</span>. Di titik kritis, rumus Taylor orde dua memberi
+<span class="math display">\[f(\mathbf x_0+t\mathbf v)-f(\mathbf x_0)=\tfrac12\lambda t^2\|\mathbf v\|^2+o(t^2).\]</span>
+Tandanya mengikuti tanda <span class="math inline">\(\lambda\)</span>. Jadi jika ada nilai eigen positif dan negatif, <span class="math inline">\(f\)</span> naik ke satu arah dan turun ke arah lain.</p>
+</div>
 <div class="box ex"><p class="lb" id="contoh-6-5">Contoh 6.5</p>
 <p>Klasifikasikan titik kritis <span class="math inline">\(f=xy-x^2-y^2-2x-2y+4\)</span>.</p>
 <details class="pb"><summary>Lihat pembahasan</summary>
@@ -74,6 +89,9 @@ Jika <span class="math inline">\(D&gt;0\)</span>, kedua suku bertanda sama denga
 <p class="lead">Fungsi kontinu pada himpunan tertutup dan terbatas pasti mencapai ekstrem.</p>
 <div class="box thm"><p class="lb" id="teorema-6-5">Teorema 6.5 (Keberadaan ekstrem mutlak)</p>
 <p>Jika <span class="math inline">\(D\subset\mathbb R^n\)</span> tertutup dan terbatas serta <span class="math inline">\(f:D\to\mathbb R\)</span> kontinu, maka <span class="math inline">\(f\)</span> mencapai maksimum dan minimum mutlak pada <span class="math inline">\(D\)</span>.</p>
+</div>
+<div class="box pf-b">
+<p><i>Bukti.</i> Misalkan <span class="math inline">\(D\)</span> tak kosong dan <span class="math inline">\(M=\sup_Df\)</span> (sementara boleh tak hingga). Pilih barisan <span class="math inline">\(\mathbf x_k\in D\)</span> dengan <span class="math inline">\(f(\mathbf x_k)\to M\)</span>. Karena <span class="math inline">\(D\)</span> terbatas, <a href="#ra-subbarisan">Teorema Bolzano–Weierstrass</a>, yang diterapkan pada komponen demi komponen, memberi subbarisan <span class="math inline">\(\mathbf x_{k_j}\to\mathbf x^*\)</span>. Karena <span class="math inline">\(D\)</span> tertutup, <span class="math inline">\(\mathbf x^*\in D\)</span>. Kekontinuan memberi <span class="math inline">\(f(\mathbf x^*)=\lim f(\mathbf x_{k_j})=M\)</span>, sehingga <span class="math inline">\(M\)</span> berhingga dan dicapai. Minimum diperoleh dengan cara yang sama untuk <span class="math inline">\(-f\)</span>.</p>
 </div>
 <p>Strateginya: cari titik kritis di bagian dalam, cari ekstrem pada batas, lalu bandingkan semua nilainya.</p>
 <div class="box ex"><p class="lb" id="contoh-6-8">Contoh 6.8</p>
